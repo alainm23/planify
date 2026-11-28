@@ -4,7 +4,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
 "PO-Revision-Date: 2026-11-29 08:15+0000\n"
-"Last-Translator: Matheus Lima <killpop_01@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Davi B C Silva "
+"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -1349,14 +1350,14 @@ msgstr ""
 
 #: core/Utils/Util.vala:725
 msgid "Add labels to your tasks!"
-msgstr "Adicione etiqueta(s) às suas tarefas!"
+msgstr "Adicione rótulos(s) às suas tarefas!"
 
 #: core/Utils/Util.vala:726
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr ""
-"Os Rótulos permitem que você melhore seu fluxo de trabalho no Planify. Para "
+"Os rótulos permitem que você melhore seu fluxo de trabalho no Planify. Para "
 "adicionar um rótulo, clique no botão \"rótulo\" na parte inferior."
 
 #: core/Utils/Util.vala:732
@@ -1408,7 +1409,7 @@ msgstr ""
 
 #: core/Utils/Util.vala:971
 msgid "Task duplicated"
-msgstr "Duplicar"
+msgstr "Tarefa duplicada"
 
 #: core/Utils/Util.vala:1007
 msgid "Section duplicated"
@@ -1576,7 +1577,7 @@ msgstr "Sábado"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
 msgid "Time"
-msgstr "Tempo"
+msgstr "Hora"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:91
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:858
@@ -1602,7 +1603,7 @@ msgstr "até"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199
 msgid "for"
-msgstr "para"
+msgstr "por"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:861
@@ -1628,7 +1629,7 @@ msgstr "vezes"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199
 msgid "time"
-msgstr "tempo"
+msgstr "vez"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:106
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
@@ -1866,7 +1867,7 @@ msgstr "Em um mês"
 #: core/Widgets/LabelPicker/LabelButton.vala:81
 #: core/Widgets/LabelPicker/LabelButton.vala:135
 msgid "Select Labels"
-msgstr "Selecionar Etiquetas"
+msgstr "Selecionar Rótulos"
 
 #: core/Widgets/LabelPicker/LabelQuickPicker.vala:191
 #, c-format
