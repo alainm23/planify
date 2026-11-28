@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-27 18:04+0000\n"
-"Last-Translator: Davi B C Silva "
-"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-29 08:15+0000\n"
+"Last-Translator: Matheus Lima <killpop_01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -1867,7 +1866,7 @@ msgstr "Em um mês"
 #: core/Widgets/LabelPicker/LabelButton.vala:81
 #: core/Widgets/LabelPicker/LabelButton.vala:135
 msgid "Select Labels"
-msgstr "Deletar Rótulo"
+msgstr "Selecionar Etiquetas"
 
 #: core/Widgets/LabelPicker/LabelQuickPicker.vala:191
 #, c-format
