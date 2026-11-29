@@ -2249,14 +2249,11 @@ msgstr "Weergavenaam"
 msgid "Sync Server"
 msgstr "Met server synchroniseren"
 
-# Assumed error "Planner" -> "Planify"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Activeer deze instelling om Planify elke 15 minuten automatisch te laten "
-"synchroniseren met je account"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4391,6 +4388,14 @@ msgstr "Open het volgende project"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Open het vorige project"
+
+# Assumed error "Planner" -> "Planify"
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Activeer deze instelling om Planify elke 15 minuten automatisch te laten "
+#~ "synchroniseren met je account"
 
 #~ msgid "Client Certificate (mTLS)"
 #~ msgstr "Clientcertificaat (mTLS)"

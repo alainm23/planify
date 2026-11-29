@@ -2202,10 +2202,8 @@ msgstr "Máy Chủ Đồng Bộ"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Kích hoạt cài đặt này để Planify tự động đồng bộ với tài khoản của bạn mỗi "
-"15 phút"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4312,6 +4310,13 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Kích hoạt cài đặt này để Planify tự động đồng bộ với tài khoản của bạn "
+#~ "mỗi 15 phút"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Tạm dừng 10 phút"

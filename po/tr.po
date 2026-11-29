@@ -2253,10 +2253,8 @@ msgstr "Senkronizasyon Sunucusu"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Planify'ın 15 dakikada bir Todoist hesabınızla kendiliğinden senkronizasyonu "
-"için bu ayarı etkinleştirin"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4393,6 +4391,13 @@ msgstr "Sonraki Projeyi Aç"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Önceki Projeyi Aç"
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Planify'ın 15 dakikada bir Todoist hesabınızla kendiliğinden "
+#~ "senkronizasyonu için bu ayarı etkinleştirin"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"

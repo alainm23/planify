@@ -2245,10 +2245,8 @@ msgstr "Server synchronizácie"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Aktivujte toto nastavenie, aby Planify automaticky synchronizoval váš účet "
-"každých 15 minút"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4380,6 +4378,13 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Aktivujte toto nastavenie, aby Planify automaticky synchronizoval váš "
+#~ "účet každých 15 minút"
 
 #, fuzzy
 #~ msgid "Snooze for 10 minutes"

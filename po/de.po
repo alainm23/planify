@@ -2256,14 +2256,11 @@ msgstr "Anzeigename"
 msgid "Sync Server"
 msgstr "Mit Server synchronisieren"
 
-# Assumed error "Planner" -> "Planify"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Aktiviere diese Einstellung, damit Planify alle 15 Minuten automatisch mit "
-"deinem Todoist-Konto synchronisiert wird"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4418,6 +4415,14 @@ msgstr "Öffne das nächste Projekt"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Öffne das vorherige Projekt"
+
+# Assumed error "Planner" -> "Planify"
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Aktiviere diese Einstellung, damit Planify alle 15 Minuten automatisch "
+#~ "mit deinem Todoist-Konto synchronisiert wird"
 
 #, fuzzy
 #~ msgid "Client Certificate (mTLS)"

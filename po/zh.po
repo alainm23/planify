@@ -2164,8 +2164,8 @@ msgstr "同步服务器"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
-msgstr "激活此设置，使 Planify 每 15 分钟自动与您的账户同步"
+"account every 15 minutes"
+msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4242,6 +4242,11 @@ msgstr "打开下一个项目"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr "激活此设置，使 Planify 每 15 分钟自动与您的账户同步"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "暂停 10 分钟"
