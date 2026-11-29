@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-20 16:22+0000\n"
+"PO-Revision-Date: 2026-11-29 09:22+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -5020,19 +5020,20 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Jste přihlášeni. Můžete tuto kartu zavřít a vrátit se do Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Přihlášení trvalo příliš dlouho"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Propojit s Úkoly Google"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Přihlaste se v prohlížeči pomocí svého účtu Google a synchronizujte své úkoly"
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
