@@ -4,8 +4,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
 "PO-Revision-Date: 2026-11-29 14:45+0000\n"
-"Last-Translator: Davi B C Silva "
-"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Sabrina Ferreira <81946935+sabrina-"
+"fs@users.noreply.github.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -2395,7 +2395,7 @@ msgstr "A verificação SSL está desabilitada"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:500
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr "Autenticação expirou"
+msgstr "Autenticação expirada"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:512
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:518
