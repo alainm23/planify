@@ -88,7 +88,7 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
         sync_server_row.title = _("Sync Server");
         sync_server_row.subtitle =
             _(
-                "Activate this setting so that Planify automatically synchronizes with your account account every 15 minutes");
+                "Activate this setting so that Planify automatically synchronizes with your account every 15 minutes");
         sync_server_row.active = source.sync_server;
 
         var last_sync_label = new Gtk.Label (
