@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-29 14:45+0000\n"
+"PO-Revision-Date: 2026-11-29 14:59+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -1818,7 +1818,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:305
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: src/Dialogs/CompletedTasks.vala:39 src/Dialogs/CompletedTasks.vala:134
 msgid "Completed Tasks"
@@ -1826,7 +1826,7 @@ msgstr "実行済みのタスク"
 
 #: src/Dialogs/CompletedTasks.vala:59
 msgid "View Filter Menu"
-msgstr ""
+msgstr "フィルターメニューを表示"
 
 #: src/Dialogs/CompletedTasks.vala:95
 msgid "No completed tasks yet."
@@ -1959,7 +1959,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
-msgstr ""
+msgstr "受信ボックスに設定するページ"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
@@ -1977,7 +1977,7 @@ msgstr[0] ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "インポート"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
@@ -1998,22 +1998,24 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:524
 msgid "Reconnect"
-msgstr ""
+msgstr "再接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:642
 msgid "Cannot Hide This Account"
-msgstr ""
+msgstr "このアカウントは非表示にできません"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:643
 msgid ""
 "This account contains your current Inbox project. Please change your Inbox "
 "project first."
 msgstr ""
+"このアカウントには現在受信ボックスに設定されているプロジェクトが含まれます。"
+"先に別のプロジェクトを受信ボックスに設定してください。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:422
 msgid "Change Inbox"
-msgstr ""
+msgstr "受信ボックスを変更"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:756
 msgid "Syncing…"
@@ -2406,7 +2408,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:524
 msgid "Download"
-msgstr ""
+msgstr "ダウンロード"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:669
 #: src/Dialogs/Preferences/Pages/Backup.vala:710
@@ -2619,36 +2621,40 @@ msgid ""
 "Use Quick Add to create to-dos from anywhere on your desktop with just a few "
 "keystrokes. You don’t even have to leave the app you’re currently in."
 msgstr ""
+"“クイック追加”を使うと、デスクトップのどこからでも、わずか数回のキー操作で "
+"ToDo を作成できます。作業中のアプリを離れる必要もありません。"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:56
 msgid ""
 "Head to System Settings → Keyboard → Shortcuts → Custom, then add a new "
 "shortcut with the following:"
 msgstr ""
+"“システム設定” → “キーボード” → “ショートカット” → “カスタム”に移動し、以下の"
+"内容で新しいショートカットを追加してください:"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
 msgid "Settings"
-msgstr ""
+msgstr "設定"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:93
 msgid "Save Last Selected Project"
-msgstr ""
+msgstr "最後に選択したプロジェクトを保存"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:94
 msgid "If unchecked, the default project selected is Inbox"
-msgstr ""
+msgstr "チェックを外すと、選択されるデフォルトのプロジェクトは受信ボックスになります"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
-msgstr ""
+msgstr "タスクのプロパティを維持"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:105
 msgid "When 'Keep adding' is enabled, preserve date, labels, and pinned status"
-msgstr ""
+msgstr "'続けて追加'が有効な場合、日付、ラベル、ピン止めの状態を維持します"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:134
 msgid "The command was copied to the clipboard"
-msgstr ""
+msgstr "コマンドをクリップボードにコピーしました"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
@@ -2702,19 +2708,19 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
 msgid "Priority 1"
-msgstr ""
+msgstr "優先度 1"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
 msgid "Priority 2"
-msgstr ""
+msgstr "優先度 2"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
 msgid "Priority 3"
-msgstr ""
+msgstr "優先度 3"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
 msgid "Default Priority"
-msgstr ""
+msgstr "デフォルトの優先度"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
 msgid "Cross Out Completed Tasks"
@@ -2722,11 +2728,11 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
 msgid "Start"
-msgstr ""
+msgstr "先頭"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
 msgid "New Task Position"
-msgstr ""
+msgstr "新しいタスクの位置"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
 msgid "Always Show Completed Sub-Tasks"
@@ -2790,7 +2796,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
 #: src/Dialogs/Project.vala:237
 msgid "Enabled"
-msgstr ""
+msgstr "有効"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
 msgid "Automatic reminders"
