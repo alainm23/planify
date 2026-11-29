@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-22 03:32+0000\n"
+"PO-Revision-Date: 2026-11-29 08:15+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -756,210 +756,210 @@ msgstr ""
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
 msgid "Yesterday"
-msgstr ""
+msgstr "昨日"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
-msgstr ""
+msgstr "日"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
-msgstr ""
+msgstr "日"
 
 #: core/Utils/Datetime.vala:83
 #, c-format
 msgid "%s %s ago"
-msgstr ""
+msgstr "%s %s 前"
 
 #: core/Utils/Datetime.vala:85
 #, c-format
 msgid "%s %s left"
-msgstr ""
+msgstr "%s %s 後"
 
 #: core/Utils/Datetime.vala:95
 msgid "%-l:%M:%S %p"
-msgstr ""
+msgstr "%p %-l:%M:%S"
 
 #: core/Utils/Datetime.vala:98
 msgid "%-l:%M %p"
-msgstr ""
+msgstr "%p %-l:%M"
 
 #: core/Utils/Datetime.vala:103
 msgid "%H:%M:%S"
-msgstr ""
+msgstr "%H:%M:%S"
 
 #: core/Utils/Datetime.vala:106
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: core/Utils/Datetime.vala:467
 msgid "Every last day of month"
-msgstr ""
+msgstr "毎月最終日"
 
 #: core/Utils/Datetime.vala:468
 #, c-format
 msgid "Every %d months (last day)"
-msgstr ""
+msgstr "%d か月ごと (最終日)"
 
 #: core/Utils/Datetime.vala:473
 msgid "Mo,"
-msgstr ""
+msgstr "月、"
 
 #: core/Utils/Datetime.vala:477
 msgid "Tu,"
-msgstr ""
+msgstr "火、"
 
 #: core/Utils/Datetime.vala:481
 msgid "We,"
-msgstr ""
+msgstr "水、"
 
 #: core/Utils/Datetime.vala:485
 msgid "Th,"
-msgstr ""
+msgstr "木、"
 
 #: core/Utils/Datetime.vala:489
 msgid "Fr,"
-msgstr ""
+msgstr "金、"
 
 #: core/Utils/Datetime.vala:493
 msgid "Sa,"
-msgstr ""
+msgstr "土、"
 
 #: core/Utils/Datetime.vala:497
 msgid "Su,"
-msgstr ""
+msgstr "日、"
 
 #: core/Utils/Datetime.vala:782
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
-msgstr[0] ""
+msgstr[0] "%d 日後"
 
 #: core/Utils/Datetime.vala:784
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
+msgstr[0] "%d 日前"
 
 #: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57
 msgid "%Y"
-msgstr ""
+msgstr "%Y年"
 
 #: core/Utils/Datetime.vala:858
 msgid "%a %Y"
-msgstr ""
+msgstr "%Y年 %a"
 
 #: core/Utils/Datetime.vala:861
 #, c-format
 msgid "%a"
-msgstr ""
+msgstr "%a"
 
 #: core/Utils/Datetime.vala:866
 #, c-format
 msgid "%b"
-msgstr ""
+msgstr "%b"
 
 #: core/Utils/Util.vala:41
 msgid "Berry Red"
-msgstr ""
+msgstr "ベリーレッド"
 
 #: core/Utils/Util.vala:42
 msgid "Red"
-msgstr ""
+msgstr "赤"
 
 #: core/Utils/Util.vala:43
 msgid "Orange"
-msgstr ""
+msgstr "橙"
 
 #: core/Utils/Util.vala:44
 msgid "Yellow"
-msgstr ""
+msgstr "黄"
 
 #: core/Utils/Util.vala:45
 msgid "Olive Green"
-msgstr ""
+msgstr "オリーブグリーン"
 
 #: core/Utils/Util.vala:46
 msgid "Lime Green"
-msgstr ""
+msgstr "ライムグリーン"
 
 #: core/Utils/Util.vala:47
 msgid "Green"
-msgstr ""
+msgstr "緑"
 
 #: core/Utils/Util.vala:48
 msgid "Mint Green"
-msgstr ""
+msgstr "ミントグリーン"
 
 #: core/Utils/Util.vala:49
 msgid "Teal"
-msgstr ""
+msgstr "青緑"
 
 #: core/Utils/Util.vala:50
 msgid "Sky Blue"
-msgstr ""
+msgstr "スカイブルー"
 
 #: core/Utils/Util.vala:51
 msgid "Light Blue"
-msgstr ""
+msgstr "ライトブルー"
 
 #: core/Utils/Util.vala:52
 msgid "Blue"
-msgstr ""
+msgstr "青"
 
 #: core/Utils/Util.vala:53
 msgid "Grape"
-msgstr ""
+msgstr "ぶどう"
 
 #: core/Utils/Util.vala:54
 msgid "Violet"
-msgstr ""
+msgstr "すみれ"
 
 #: core/Utils/Util.vala:55
 msgid "Lavender"
-msgstr ""
+msgstr "ラベンダー"
 
 #: core/Utils/Util.vala:56
 msgid "Magenta"
-msgstr ""
+msgstr "マゼンタ"
 
 #: core/Utils/Util.vala:57
 msgid "Salmon"
-msgstr ""
+msgstr "鮭"
 
 #: core/Utils/Util.vala:58
 msgid "Charcoal"
-msgstr ""
+msgstr "炭"
 
 #: core/Utils/Util.vala:59
 msgid "Grey"
-msgstr ""
+msgstr "灰"
 
 #: core/Utils/Util.vala:60
 msgid "Taupe"
-msgstr ""
+msgstr "トープ"
 
 #: core/Utils/Util.vala:218
 msgid "Light"
-msgstr ""
+msgstr "ライト"
 
 #: core/Utils/Util.vala:221
 msgid "Dark"
-msgstr ""
+msgstr "ダーク"
 
 #: core/Utils/Util.vala:224
 msgid "Dark Blue"
-msgstr ""
+msgstr "ダークブルー"
 
 #: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:896 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
-msgstr ""
+msgstr "なし"
 
 #: core/Utils/Util.vala:264
 msgid "Today + Inbox"
-msgstr ""
+msgstr "今日 + 受信ボックス"
 
 #: core/Utils/Util.vala:480
 msgid "Delete All"
@@ -2801,31 +2801,31 @@ msgstr "設定"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:50
 msgid "Sync your favorite to-do providers"
-msgstr ""
+msgstr "お使いの ToDo 管理サービスと同期します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:65
 msgid "Set the view shown at first launch"
-msgstr ""
+msgstr "起動時に表示される画面を設定します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 msgid "Customize to your liking"
-msgstr ""
+msgstr "好みに合わせてカスタマイズします"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:101
 msgid "Customize your sidebar"
-msgstr ""
+msgstr "サイドバーをカスタマイズします"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:122
 msgid "Manage which calendars are shown"
-msgstr ""
+msgstr "表示するカレンダーを管理します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:137
 msgid "Adding to-do's from anywhere"
-msgstr ""
+msgstr "思いついたその場で ToDo を追加できます"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:148
 msgid "Backup or migrate from Planner."
-msgstr ""
+msgstr "バックアップしたり、Planner から移行したりします。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:154
 msgid "Create Tutorial Project"
@@ -4025,21 +4025,23 @@ msgstr[0] "%d 件のタスクを %s に移動しました"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
-msgstr ""
+msgstr "新しいバージョンが利用可能です!"
 
 #: src/Widgets/NewVersionPopup.vala:66
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
 msgstr ""
+"よりよくなった Planify に今すぐアップデートして、最新の機能改善、バグ修正、新"
+"機能を利用しましょう"
 
 #: src/Widgets/NewVersionPopup.vala:73
 msgid "Update Now"
-msgstr ""
+msgstr "今すぐアップデート"
 
 #: src/Widgets/NewVersionPopup.vala:98
 msgid "Dismiss"
-msgstr ""
+msgstr "後で"
 
 #: src/Widgets/ProductivityMiniWidget.vala:75
 msgid "No tasks scheduled"
@@ -4055,7 +4057,7 @@ msgstr ""
 
 #: src/Widgets/SyncButton.vala:94
 msgid "Failed to connect to server"
-msgstr ""
+msgstr "サーバーへの接続に失敗しました"
 
 #: src/Widgets/SyncButton.vala:94
 msgid ""
@@ -4064,6 +4066,10 @@ msgid ""
 "Any changes you make while disconnected\n"
 "will be synchronized when you reconnect."
 msgstr ""
+"サーバーに到達できないようです。\n"
+"インターネットに接続されていますか?\n"
+"サーバーに接続されていない間の変更内容は\n"
+"再接続時に同期されます。"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format
