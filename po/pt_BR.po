@@ -4,7 +4,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
 "PO-Revision-Date: 2026-11-29 14:39+0000\n"
-"Last-Translator: Matheus Moura <mtx@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Davi B C Silva "
+"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -2044,7 +2045,7 @@ msgstr "Nova Seção"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:40
 msgid "Select Section"
-msgstr "Deletar Seção"
+msgstr "Selecionar Seção"
 
 #: core/Widgets/StatusButton.vala:32
 msgid "Set The Status"
@@ -2087,23 +2088,24 @@ msgid ""
 "Turn your tasks into calendar events automatically. Any task with a date "
 "will appear in your calendar, making it easier to plan your day."
 msgstr ""
-"Transforme automaticamente suas tarefas em eventos na agenda. Toda tarefa "
-"com data aparecerá na sua agenda, facilitando o planejamento do seu dia."
+"Transforme automaticamente suas tarefas em eventos na agenda. Todas as "
+"tarefas com data aparecerão na sua agenda, facilitando o planejamento do seu "
+"dia."
 
 #: src/Dialogs/CalendarSync.vala:53
 msgid ""
 "Requirement: You need a calendar account configured in GNOME Calendar "
 "(Google, Nextcloud, etc.)"
 msgstr ""
-"Requisito: é necessária uma conta de agenda configurada no \"GNOME "
-"Calendar\" (Google, Nextcloud, etc.)"
+"Requisito: é necessário configurar uma conta no GNOME Calendar (Google, "
+"Nextcloud etc.)"
 
 #: src/Dialogs/CalendarSync.vala:62
 msgid ""
 "Get mobile notifications for your tasks through Google Calendar, Outlook, or "
 "any calendar app"
 msgstr ""
-"Receba notificações das suas tarefas no celular pelo Google Calendar, "
+"Receba no celular notificações sobre suas tarefas pelo Google Calendar, "
 "Outlook ou qualquer aplicativo de agenda"
 
 #: src/Dialogs/CalendarSync.vala:63
@@ -2139,8 +2141,8 @@ msgid ""
 "Your tasks are currently synced with your calendar. Any task with a date "
 "automatically appears as a calendar event."
 msgstr ""
-"Suas tarefas estão sincronizadas com seu calendário. Qualquer tarefa com uma "
-"data automaticamente aparecerá como um evento no calendário."
+"Suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com uma "
+"data aparecerá automaticamente como um evento de calendário."
 
 #: src/Dialogs/CalendarSync.vala:247
 msgid "Disable Sync"
@@ -2160,7 +2162,7 @@ msgid ""
 "Your tasks are now synced with your calendar. Any task with a date will "
 "automatically appear as a calendar event."
 msgstr ""
-"Suas tarefas estão sincronizadas com seu calendário. Qualquer tarefa com "
+"Agora suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com "
 "data aparecerá automaticamente como um evento de calendário."
 
 #: src/Dialogs/CalendarSync.vala:305
@@ -2357,7 +2359,7 @@ msgstr "Contas Detectadas"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:240
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr "Contas configuradas em Contas do GNOME Online"
+msgstr "Contas configuradas em Contas on-line do GNOME"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:282
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:288
