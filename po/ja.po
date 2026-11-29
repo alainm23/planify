@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-29 08:41+0000\n"
+"PO-Revision-Date: 2026-11-29 09:22+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -447,7 +447,7 @@ msgstr "タスクを追加しました!"
 #: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
-msgstr "To-do 名"
+msgstr "ToDo 名"
 
 #: core/QuickAddCore.vala:200
 msgid "This field is required"
@@ -482,7 +482,7 @@ msgstr "リマインダーを追加"
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
 #: src/Layouts/ItemRow.vala:2197
 msgid "Add Attachments"
-msgstr ""
+msgstr "添付ファイルを追加"
 
 #: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:622
 #: src/Layouts/SectionRow.vala:715 src/Views/Scheduled/ScheduledDay.vala:148
@@ -507,16 +507,16 @@ msgstr ""
 
 #: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
 msgid "Attachments"
-msgstr ""
+msgstr "添付ファイル"
 
 #: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
-msgstr ""
+msgstr "添付ファイルが見つかりません。ここにファイルを追加してください。"
 
 #: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
-msgstr ""
+msgstr "開く"
 
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 msgid "Keyboard Shortcuts"
@@ -979,7 +979,7 @@ msgstr "このコンピューター"
 
 #: core/Utils/Util.vala:631
 msgid "Meet Planify"
-msgstr ""
+msgstr "Planify について学ぶ"
 
 #: core/Utils/Util.vala:634
 msgid ""
@@ -1527,25 +1527,25 @@ msgstr ""
 
 #: core/Widgets/DeadlineButton.vala:224
 msgid "In 3 days"
-msgstr ""
+msgstr "3 日後"
 
 #: core/Widgets/DeadlineButton.vala:226
 msgid "In 2 weeks"
-msgstr ""
+msgstr "2 週間後"
 
 #: core/Widgets/DeadlineButton.vala:227
 msgid "In a month"
-msgstr ""
+msgstr "1 か月後"
 
 #: core/Widgets/LabelPicker/LabelButton.vala:81
 #: core/Widgets/LabelPicker/LabelButton.vala:135
 msgid "Select Labels"
-msgstr ""
+msgstr "ラベルを選択"
 
 #: core/Widgets/LabelPicker/LabelQuickPicker.vala:191
 #, c-format
 msgid "Label not found: Create '%s'"
-msgstr ""
+msgstr "ラベルが見つかりません: '%s' を作成"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:85
 msgid ""
@@ -1557,7 +1557,7 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:64
 #, c-format
 msgid "Create '%s'"
-msgstr ""
+msgstr "'%s' を作成"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
 msgid "Your list of filters will show up here."
@@ -1609,27 +1609,27 @@ msgstr ""
 #: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
 #: core/Widgets/PriorityButton.vala:200
 msgid "Priority 4: None"
-msgstr ""
+msgstr "優先度 4: なし"
 
 #: core/Widgets/PriorityButton.vala:126 core/Widgets/PriorityButton.vala:182
 msgid "Priority 1: High"
-msgstr ""
+msgstr "優先度 1: 高"
 
 #: core/Widgets/PriorityButton.vala:129
 msgid "Priority 2: Medium"
-msgstr ""
+msgstr "優先度 2: 中"
 
 #: core/Widgets/PriorityButton.vala:132
 msgid "Priority 3: Low"
-msgstr ""
+msgstr "優先度 3: 低"
 
 #: core/Widgets/PriorityButton.vala:188
 msgid "Priority 1: Medium"
-msgstr ""
+msgstr "優先度 1: 中"
 
 #: core/Widgets/PriorityButton.vala:194
 msgid "Priority 1: Low"
-msgstr ""
+msgstr "優先度 1: 低"
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:63
 msgid "Your list of section will show up here."
@@ -1653,7 +1653,7 @@ msgstr ""
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:125
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 msgid "Reminders"
-msgstr ""
+msgstr "リマインダー"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:99
 msgid ""
@@ -1663,35 +1663,35 @@ msgstr ""
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:145
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:191
 msgid "Add Reminder"
-msgstr ""
+msgstr "リマインダーを追加"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:195
 msgid "In 5 minutes"
-msgstr ""
+msgstr "5 分後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 msgid "In 15 minutes"
-msgstr ""
+msgstr "15 分後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 msgid "In 30 minutes"
-msgstr ""
+msgstr "30 分後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 msgid "In 1 hour"
-msgstr ""
+msgstr "1 時間後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 3 hours"
-msgstr ""
+msgstr "3 時間後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 6 hours"
-msgstr ""
+msgstr "6 時間後"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:241
 msgid "Suggestions"
-msgstr ""
+msgstr "提案"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:257
 msgid "Choose a time in the future"
@@ -1818,7 +1818,7 @@ msgstr ""
 
 #: src/Dialogs/CompletedTasks.vala:39 src/Dialogs/CompletedTasks.vala:134
 msgid "Completed Tasks"
-msgstr ""
+msgstr "実行済みのタスク"
 
 #: src/Dialogs/CompletedTasks.vala:59
 msgid "View Filter Menu"
@@ -1826,87 +1826,87 @@ msgstr ""
 
 #: src/Dialogs/CompletedTasks.vala:95
 msgid "No completed tasks yet."
-msgstr ""
+msgstr "実行済みのタスクはまだありません。"
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
 #: src/Views/Filter.vala:784 src/Views/Project/Project.vala:546
 #: src/Views/Project/Project.vala:668
 msgid "Delete All Completed Tasks"
-msgstr ""
+msgstr "実行済みのタスクをすべて削除"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:549
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
-msgstr[0] ""
+msgstr[0] "%d 項目の実行済みのタスクとそのサブタスクをプロジェクト %s から削除します"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:704 src/Views/Scheduled/Scheduled.vala:277
 #: src/Views/Today.vala:912
 msgid "Filter By"
-msgstr ""
+msgstr "フィルター"
 
 #: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:615
 #: src/Views/Project/Project.vala:813
 msgid "No Date"
-msgstr ""
+msgstr "日付なし"
 
 #: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:95
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #: src/Dialogs/DatePicker.vala:211
 msgid "Next Week"
-msgstr ""
+msgstr "来週"
 
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1426
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
-msgstr ""
+msgstr "変更履歴"
 
 #: src/Dialogs/ItemChangeHistory.vala:56
 msgid "Added at"
-msgstr ""
+msgstr "追加日時"
 
 #: src/Dialogs/ItemChangeHistory.vala:58
 msgid "Not available"
-msgstr ""
+msgstr "利用不可"
 
 #: src/Dialogs/ItemChangeHistory.vala:62
 msgid "Updated at"
-msgstr ""
+msgstr "更新日時"
 
 #: src/Dialogs/ItemChangeHistory.vala:71
 msgid ""
 "Your change history will be displayed here once you start making changes."
-msgstr ""
+msgstr "何か変更を加えると、ここに変更履歴が表示されます。"
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
-msgstr ""
+msgstr "新しいラベル"
 
 #: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
 msgid "Edit Label"
-msgstr ""
+msgstr "ラベルを編集"
 
 #: src/Dialogs/Label.vala:65
 msgid "Give your label a name"
-msgstr ""
+msgstr "ラベル名を設定"
 
 #: src/Dialogs/Label.vala:89
 msgid "Add Label"
-msgstr ""
+msgstr "ラベルを追加"
 
 #: src/Dialogs/Label.vala:89
 msgid "Update Label"
-msgstr ""
+msgstr "ラベルを更新"
 
 #: src/Dialogs/LabelPicker.vala:62
 msgid "Filter"
-msgstr ""
+msgstr "フィルター"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
 msgid "Archived Projects"
@@ -2516,87 +2516,89 @@ msgstr "一般"
 
 #: src/Dialogs/Preferences/Pages/General.vala:36
 msgid "Custom Sort Order"
-msgstr ""
+msgstr "カスタマイズした並び順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:593
 #: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:843
 msgid "Alphabetically"
-msgstr ""
+msgstr "アルファベット順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:40
 msgid "Sort by"
-msgstr ""
+msgstr "並べ替え"
 
 #: src/Dialogs/Preferences/Pages/General.vala:45
 msgid "Ascending"
-msgstr ""
+msgstr "昇順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:46
 msgid "Descending"
-msgstr ""
+msgstr "降順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
 msgid "Ordered"
-msgstr ""
+msgstr "順番"
 
 #: src/Dialogs/Preferences/Pages/General.vala:60
 msgid "DE Integration"
-msgstr ""
+msgstr "デスクトップ環境との統合"
 
 #: src/Dialogs/Preferences/Pages/General.vala:69
 msgid "Run on Startup"
-msgstr ""
+msgstr "起動時に実行"
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
 msgid "Launch Planify automatically when you start your computer"
-msgstr ""
+msgstr "コンピューターの起動時に Planify を自動起動します"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
 msgid "Run in Background"
-msgstr ""
+msgstr "バックグラウンドで実行"
 
 #: src/Dialogs/Preferences/Pages/General.vala:83
 msgid "Keep Planify running in the system tray when closing the window"
-msgstr ""
+msgstr "Planify のウィンドウを閉じてもシステムトレイで実行し続けます"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "GNOME Shell Search"
-msgstr ""
+msgstr "GNOME Shell 検索"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
+"GNOME Shell から直接タスクとプロジェクトを検索できます。設定 → 検索 で有効に"
+"してください"
 
 #: src/Dialogs/Preferences/Pages/General.vala:97
 msgid "Date and Time"
-msgstr ""
+msgstr "日付と時刻"
 
 #: src/Dialogs/Preferences/Pages/General.vala:100
 msgid "24h"
-msgstr ""
+msgstr "24 時制"
 
 #: src/Dialogs/Preferences/Pages/General.vala:101
 msgid "12h"
-msgstr ""
+msgstr "12 時制"
 
 #: src/Dialogs/Preferences/Pages/General.vala:104
 msgid "Clock Format"
-msgstr ""
+msgstr "時刻の書式"
 
 #: src/Dialogs/Preferences/Pages/General.vala:120
 msgid "Start of the Week"
-msgstr ""
+msgstr "週の開始日"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Smart Date Recognition"
-msgstr ""
+msgstr "自動日付検出"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr ""
+msgstr "\"明日\" や \"来週\" といった日付を自動的に検出します"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
@@ -3237,30 +3239,30 @@ msgstr "サブタスクを表示"
 
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1308
 msgid "Pick a Date"
-msgstr ""
+msgstr "日付を選択"
 
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
-msgstr ""
+msgstr "メモとして使う"
 
 #: src/Layouts/ItemRow.vala:1417 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:326
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "クリップボードにコピー"
 
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
-msgstr ""
+msgstr ".ics 形式でエクスポート"
 
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
-msgstr ""
+msgstr "更新: %s"
 
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
-msgstr ""
+msgstr "作成: %s"
 
 #: src/Layouts/ItemRow.vala:1668
 #, c-format
@@ -3273,46 +3275,46 @@ msgstr ""
 
 #: src/Layouts/ItemSidebarView.vala:80
 msgid "Close Detail"
-msgstr ""
+msgstr "詳細を閉じる"
 
 #: src/Layouts/ItemSidebarView.vala:147 src/Widgets/ItemDetailCompleted.vala:64
 msgid "Title"
-msgstr ""
+msgstr "タイトル"
 
 #: src/Layouts/ItemSidebarView.vala:179 src/Widgets/ItemDetailCompleted.vala:90
 msgid "Properties"
-msgstr ""
+msgstr "プロパティ"
 
 #: src/Layouts/ItemSidebarView.vala:195
 msgid "Expand Description"
-msgstr ""
+msgstr "説明を展開"
 
 #: src/Layouts/ItemSidebarView.vala:618
 msgid "Are you sure you want to delete?"
-msgstr ""
+msgstr "削除してもよろしいですか?"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:589
 #: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:840
 msgid "Sorting"
-msgstr ""
+msgstr "並べ替え"
 
 #: src/Layouts/ItemSortFilter.vala:67
 msgid "Project"
-msgstr ""
+msgstr "プロジェクト"
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:596
 #: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:846
 msgid "Date Added"
-msgstr ""
+msgstr "追加日"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:597
 #: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:847
 msgid "Date Modified"
-msgstr ""
+msgstr "変更日"
 
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:600
 msgid "Ascending Order"
-msgstr ""
+msgstr "昇順"
 
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:606
 msgid "Duedate"
@@ -3710,51 +3712,51 @@ msgstr ""
 
 #: src/Views/Project/Project.vala:400
 msgid "Select"
-msgstr ""
+msgstr "選択"
 
 #: src/Views/Project/Project.vala:401
 msgid "Paste"
-msgstr ""
+msgstr "貼り付け"
 
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:521
 msgid "Expand All"
-msgstr ""
+msgstr "すべて展開"
 
 #: src/Views/Project/Project.vala:525
 msgid "Collapse All"
-msgstr ""
+msgstr "すべてしまう"
 
 #: src/Views/Project/Project.vala:571
 msgid "List"
-msgstr ""
+msgstr "リスト"
 
 #: src/Views/Project/Project.vala:577
 msgid "Board"
-msgstr ""
+msgstr "ボード"
 
 #: src/Views/Project/Project.vala:592
 msgid "Custom sort order"
-msgstr ""
+msgstr "カスタマイズした並び順"
 
 #: src/Views/Project/Project.vala:650 src/Views/Today.vala:904
 msgid "Show Completed"
-msgstr ""
+msgstr "実行済みを表示"
 
 #: src/Views/Project/Project.vala:651 src/Views/Today.vala:905
 msgid "Display completed tasks in the list"
-msgstr ""
+msgstr "リストに実行済みのタスクを表示します"
 
 #: src/Views/Project/Project.vala:657
 msgid "Search completed tasks"
-msgstr ""
+msgstr "実行済みのタスクを検索"
 
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
 msgid "Reschedule"
-msgstr ""
+msgstr "再スケジュール"
 
 #: src/Views/Today.vala:889
 msgid "Me"
-msgstr ""
+msgstr "自分"
 
 #: src/Widgets/BypassResolveSwitchRow.vala:31
 msgid "Bypass Location Resolve"
@@ -3999,23 +4001,23 @@ msgstr[0] ""
 
 #: src/Widgets/MultiSelectToolbar.vala:377
 msgid "Delete To-Do"
-msgstr ""
+msgstr "ToDo を削除"
 
 #: src/Widgets/MultiSelectToolbar.vala:378
 msgid "Are you sure you want to delete this to-do?"
-msgstr ""
+msgstr "この ToDo を削除してもよろしいですか?"
 
 #: src/Widgets/MultiSelectToolbar.vala:381
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
-msgstr[0] ""
+msgstr[0] "%d 項目の ToDo を削除"
 
 #: src/Widgets/MultiSelectToolbar.vala:387
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
-msgstr[0] ""
+msgstr[0] "%d 項目の ToDo を削除してもよろしいですか?"
 
 #: src/Widgets/MultiSelectToolbar.vala:501
 #, c-format
