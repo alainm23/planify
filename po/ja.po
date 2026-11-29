@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-29 14:40+0000\n"
+"PO-Revision-Date: 2026-11-29 14:45+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -2068,9 +2068,7 @@ msgstr "Google ToDo リストに接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
-msgstr ""
-"タスクを同期するには、ブラウザーから Google アカウントでサインインしてくださ"
-"い"
+msgstr "ブラウザーから Google アカウントでサインインして、タスクを同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
@@ -2099,9 +2097,7 @@ msgstr "Nextcloud に接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:58
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
-msgstr ""
-"CalDAV 経由でタスクを同期するには、Nextcloud アカウントでサインインしてくださ"
-"い"
+msgstr "Nextcloud アカウントでサインインして、CalDAV 経由でタスクを同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:79
 msgid "https://cloud.example.com"
@@ -2211,7 +2207,7 @@ msgstr "Todoist に接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
 msgid "Sign in with your Todoist account to sync your tasks"
-msgstr "タスクを同期するには、Todoist アカウントでサインインしてください"
+msgstr "Todoist アカウントでサインインして、タスクを同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
 msgid "Use API Token instead"
