@@ -5013,6 +5013,12 @@ msgstr ""
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
+msgid ""
+"Activate this setting so that Planify automatically synchronizes with your "
+"account every 15 minutes"
+msgstr ""
+
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%Y年%m月%d日 %a"
 

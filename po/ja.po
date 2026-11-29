@@ -572,7 +572,8 @@ msgstr ""
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr "サーバーに到達できませんでした。接続状態を確認したうえで再度お試しください。"
+msgstr ""
+"サーバーに到達できませんでした。接続状態を確認したうえで再度お試しください。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -662,7 +663,8 @@ msgstr "リクエストが多すぎます"
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
-msgstr "サーバーがリクエストを制限しています。数分待ってから、再度お試しください。"
+msgstr ""
+"サーバーがリクエストを制限しています。数分待ってから、再度お試しください。"
 
 #: core/Services/CalendarEvents/Util.vala:244
 msgid "On this computer"
@@ -1843,7 +1845,8 @@ msgstr "実行済みのタスクをすべて削除"
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
-msgstr[0] "%d 項目の実行済みのタスクとそのサブタスクをプロジェクト %s から削除します"
+msgstr[0] ""
+"%d 項目の実行済みのタスクとそのサブタスクをプロジェクト %s から削除します"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:704 src/Views/Scheduled/Scheduled.vala:277
@@ -2148,7 +2151,8 @@ msgstr "サーバーと同期"
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account account every 15 minutes"
-msgstr "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
+msgstr ""
+"この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -2642,7 +2646,8 @@ msgstr "最後に選択したプロジェクトを保存"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:94
 msgid "If unchecked, the default project selected is Inbox"
-msgstr "チェックを外すと、選択されるデフォルトのプロジェクトは受信ボックスになります"
+msgstr ""
+"チェックを外すと、選択されるデフォルトのプロジェクトは受信ボックスになります"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
@@ -4222,3 +4227,9 @@ msgstr "次のプロジェクトを開く"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "前のプロジェクトを開く"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
+msgid ""
+"Activate this setting so that Planify automatically synchronizes with your "
+"account every 15 minutes"
+msgstr ""

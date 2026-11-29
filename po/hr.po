@@ -2244,10 +2244,8 @@ msgstr "Sinkronizacija sa serverom"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Aktiviraj ovu postavku kako bi se Planify automatski sinkronizirao s računom "
-"tvog računa svakih 15 minuta"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4378,6 +4376,13 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Aktiviraj ovu postavku kako bi se Planify automatski sinkronizirao s "
+#~ "računom tvog računa svakih 15 minuta"
 
 #, c-format
 #~ msgid "Task moved to %s"

@@ -2215,10 +2215,8 @@ msgstr "Sinhronizācijas serveris"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Iespējojiet šo iestatījumu, lai Planify automātiski sinhronizētu Jūsu kontu "
-"katras 15 minūtes"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4345,6 +4343,13 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Iespējojiet šo iestatījumu, lai Planify automātiski sinhronizētu Jūsu "
+#~ "kontu katras 15 minūtes"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Atlikt par 10 minūtēm"
