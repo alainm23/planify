@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-16 16:28+0000\n"
-"Last-Translator: Bart Ratgers <bratgers@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"Last-Translator: Gert <gert-dev-weblate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/nl/>\n"
 "Language: nl\n"
@@ -61,7 +61,7 @@ msgstr[1] "Elke %d minuten"
 msgid "Every hour"
 msgid_plural "Every %d hours"
 msgstr[0] "Elk uur"
-msgstr[1] "Elk %d uren"
+msgstr[1] "Elke %d uren"
 
 #: core/Enum.vala:220
 #, c-format
@@ -89,7 +89,7 @@ msgstr[1] "Elke %d maanden"
 msgid "Every year"
 msgid_plural "Every %d years"
 msgstr[0] "Elk jaar"
-msgstr[1] "Elk %d jaren"
+msgstr[1] "Elke %d jaren"
 
 #: core/Enum.vala:276 src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:45
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:39
@@ -605,6 +605,7 @@ msgstr "Combineer sneltoetsen in het titelveld om het aanmaken te versnellen"
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"Kon de server niet bereiken. Controleer de verbinding en probeer opnieuw."
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -639,13 +640,12 @@ msgstr ""
 "te doen kunt u de website van uw kalender provider gebruiken."
 
 #: core/Services/CalDAV/CalDAVClient.vala:1260
-#, fuzzy
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
 msgstr ""
 "Deze server ondersteunt het verwijderen van projecten via CalDAV niet. "
-"Verwijder het project van de server handmatig."
+"Verwijder het project handmatig van de server."
 
 #: core/Services/CalDAV/CalDAVClient.vala:1319
 #: core/Services/CalDAV/CalDAVClient.vala:1374
@@ -663,7 +663,7 @@ msgstr "Bron bestaat al"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "Client-certificaat laden mislukt: %s"
 
 #: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
@@ -721,6 +721,10 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist limiteert hoe vaak Planify kan synchroniseren.\n"
+"Synchroniseren zal automatisch verder gaan op %s.\n"
+"Aanpassingen die in de tussentijd gemaakt worden,\n"
+"worden opgeslagen en op dat moment gesynchroniseerd."
 
 #: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
@@ -756,9 +760,8 @@ msgid "Unknown error"
 msgstr "Onbekende fout"
 
 #: core/Services/Todoist/TodoistAuth.vala:96
-#, fuzzy
 msgid "Invalid API token"
-msgstr "Ongeldig API token"
+msgstr "Ongeldig API-token"
 
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
@@ -795,12 +798,10 @@ msgid "%s %s left"
 msgstr "%s %s over"
 
 #: core/Utils/Datetime.vala:95
-#, fuzzy
 msgid "%-l:%M:%S %p"
 msgstr "%-l:%M:%S %p"
 
 #: core/Utils/Datetime.vala:98
-#, fuzzy
 msgid "%-l:%M %p"
 msgstr "%-l:%M %p"
 
@@ -869,7 +870,6 @@ msgid "%Y"
 msgstr "%Y"
 
 #: core/Utils/Datetime.vala:858
-#, fuzzy
 msgid "%a %Y"
 msgstr "%a %Y"
 
@@ -1188,6 +1188,8 @@ msgstr "🏃‍♀️️ Opvolging"
 #: src/Layouts/ItemRow.vala:1859
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
+"Taken van en naar een Nextcloud Deck-bord verplaatsen wordt nog niet "
+"ondersteund"
 
 #: core/Utils/Util.vala:971
 msgid "Task duplicated"
@@ -1231,7 +1233,6 @@ msgstr "3 uren ervoor"
 
 #: core/Widgets/Calendar/CalendarDay.vala:103
 #: core/Widgets/Calendar/CalendarScroll.vala:383
-#, fuzzy
 msgid "%A, %B %e, %Y"
 msgstr "%A, %B %e, %Y"
 
@@ -1266,7 +1267,6 @@ msgstr "Vorige maand, %s"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:110
 #: core/Widgets/Calendar/CalendarHeader.vala:112
-#, fuzzy
 msgid "%B %Y"
 msgstr "%B %Y"
 
@@ -1484,13 +1484,15 @@ msgstr "Laatste dag van de maand"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
-msgstr ""
+msgstr "Herhalen vanaf afwerkingsdatum"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:290
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
 msgstr ""
+"Bereken het moment van de volgende herhaling vanaf de dag dat de taak "
+"afgerond wordt i.p.v. de deadline"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -2031,11 +2033,11 @@ msgstr "Nieuwe onderverdeling"
 
 #: src/Dialogs/ManageSectionOrder.vala:88
 msgid "No Sections"
-msgstr ""
+msgstr "Geen onderverdelingen"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
 msgid "Add a section to organize your tasks"
-msgstr ""
+msgstr "Voeg een onderverdeling toe om je taken te organiseren"
 
 #: src/Dialogs/ManageSectionOrder.vala:100
 msgid "Archived"
@@ -2060,6 +2062,7 @@ msgstr "Bron toevoegen"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
 msgstr ""
+"Bronnen van taken om mee te synchroniseren. Sleep om de volgorde te wijzigen."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:97
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:99
@@ -2071,13 +2074,13 @@ msgstr "Postvak-pagina"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:233
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "Gedetecteerde accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:234
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:240
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr ""
+msgstr "Accounts geconfigureerd via GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:282
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:288
@@ -2085,14 +2088,14 @@ msgstr ""
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d account beschikbaar om te importeren vanuit GNOME Online Accounts"
+msgstr[1] "%d accounts beschikbaar om te importeren vanuit GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "Importeren"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:411
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:778
@@ -2165,6 +2168,7 @@ msgstr "Verbind met CalDAV"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
+"Verbind met elke CalDAV-compatibele server om je taken te synchroniseren"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:74
@@ -2217,41 +2221,44 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Verbinden met Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:58
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
+"Aanmelden met je Nextcloud-account om taken te synchroniseren via CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:79
 msgid "https://cloud.example.com"
-msgstr ""
+msgstr "https://cloud.example.com"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:84
 msgid "https://example.com/nextcloud"
-msgstr ""
+msgstr "https://example.com/nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:101
 msgid "URL examples"
-msgstr ""
+msgstr "URL-voorbeelden"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
 msgid "Nextcloud Deck Detected"
-msgstr ""
+msgstr "Nextcloud Deck gedetecteerd"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:277
 msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
+"Nextcloud Deck is beschikbaar op deze server. Wil je integratie met Deck "
+"inschakelen om je borden en kaarten rechtstreeks via Planify te beheren?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 msgid "Not Now"
-msgstr ""
+msgstr "Niet nu"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:281
 msgid "Enable Deck"
-msgstr ""
+msgstr "Deck inschakelen"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:29
 #: src/Dialogs/Project.vala:183
@@ -2292,7 +2299,7 @@ msgstr "Laatste synchronisatie"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:123
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:124
@@ -3125,23 +3132,23 @@ msgstr "Verwijdert permanent al je lijsten, taken, en herinneringen"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "T"
-msgstr ""
+msgstr "D"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "W"
-msgstr ""
+msgstr "W"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "F"
-msgstr ""
+msgstr "V"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "S"
-msgstr ""
+msgstr "Z"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -3289,7 +3296,7 @@ msgstr "Over tijd"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "Voortgang"
 
 #: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 msgid "New Project"
@@ -3819,19 +3826,16 @@ msgid "Planify Backup Files"
 msgstr "Back-up-bestanden van Planify"
 
 #: src/Services/Notification.vala:196
-#, fuzzy
 msgid "10m Snooze"
-msgstr "10 minuten uitstellen"
+msgstr "10m uitstellen"
 
 #: src/Services/Notification.vala:198
-#, fuzzy
 msgid "30m Snooze"
-msgstr "30 minuten uitstellen"
+msgstr "30m uitstellen"
 
 #: src/Services/Notification.vala:200
-#, fuzzy
 msgid "1h Snooze"
-msgstr "1 uur uitstellen"
+msgstr "1u uitstellen"
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"
@@ -4291,10 +4295,10 @@ msgstr[1] "Ben je zeker dat je deze %d taken wil verwijderen?"
 
 # # c-format
 #: src/Widgets/MultiSelectToolbar.vala:501
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Taak verplaatst naar %s"
+msgstr[0] "%d taak verplaatst naar %s"
 msgstr[1] "%d taken verplaatst naar %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
@@ -4497,7 +4501,7 @@ msgstr "Google Tasks"
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Deze Google-account is reeds toegevoegd"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -4506,44 +4510,50 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Je Google-sessie is verlopen. Gelieve je account te verwijderen en opnieuw "
+"toe te voegen in de voorkeuren."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr ""
+msgstr "Deze aanmeldlink is niet langer geldig. Probeer opnieuw vanuit Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Toegang werd niet gegeven"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Aanmelden werd geannuleerd. Je mag dit tabblad sluiten."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Er ging iets mis. Gelieve opnieuw te proberen vanuit Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
 msgstr ""
+"Je bent aangemeld. Je mag dit tabblad sluiten en terug naar Planify gaan."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Aanmelden duurde te lang"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Verbinden met Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Meld je aan met je Google-account in de browser om je taken te synchroniseren"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Activeer deze instelling zodat Planify automatisch elke 15 minuten met je "
+"account kan synchroniseren"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "10 minuten uitstellen"
