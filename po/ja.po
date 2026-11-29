@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-29 09:22+0000\n"
+"PO-Revision-Date: 2026-11-29 14:40+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -141,7 +141,7 @@ msgstr "説明"
 
 #: core/Enum.vala:542 core/Objects/Filters/Scheduled.vala:48
 msgid "Scheduled"
-msgstr "スケジュール"
+msgstr "日時設定あり"
 
 #: core/Enum.vala:551 core/Widgets/PinButton.vala:47
 #: src/Layouts/ItemBoard.vala:827 src/Layouts/ItemBoard.vala:840
@@ -271,7 +271,7 @@ msgstr "繰り返し"
 
 #: core/Objects/Filters/Scheduled.vala:49
 msgid "scheduled"
-msgstr "スケジュール"
+msgstr "日時設定あり"
 
 #: core/Objects/Filters/Scheduled.vala:49
 msgid "upcoming"
@@ -438,7 +438,7 @@ msgstr "Todoist"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:31
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:127
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google ToDo リスト"
 
 #: core/QuickAddCore.vala:154
 msgid "Task added successfully!"
@@ -540,7 +540,7 @@ msgstr "ラベルを追加"
 
 #: core/QuickAddCore.vala:1704
 msgid "Opens label selector"
-msgstr "ラベルの一覧を表示"
+msgstr "ラベルの一覧を表示します"
 
 #: core/QuickAddCore.vala:1705
 msgid "Assign project"
@@ -548,7 +548,7 @@ msgstr "プロジェクトに割り当て"
 
 #: core/QuickAddCore.vala:1705
 msgid "Opens project selector"
-msgstr "プロジェクトの一覧を表示"
+msgstr "プロジェクトの一覧を表示します"
 
 #: core/QuickAddCore.vala:1706
 msgid "Set reminder"
@@ -556,15 +556,15 @@ msgstr "リマインダーを設定"
 
 #: core/QuickAddCore.vala:1706
 msgid "Opens reminder options"
-msgstr "リマインダーを設定"
+msgstr "リマインダーオプションを開きます"
 
 #: core/QuickAddCore.vala:1721
 msgid "Toggle stay open after creating task"
-msgstr "タスク作成後に続けて追加する"
+msgstr "タスク作成後に続けて追加するかどうかを切り替えます"
 
 #: core/QuickAddCore.vala:1727
 msgid "Tip"
-msgstr ""
+msgstr "ヒント"
 
 #: core/QuickAddCore.vala:1727
 msgid "Combine shortcuts in the title field for faster creation"
@@ -572,7 +572,7 @@ msgstr ""
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "サーバーに到達できませんでした。接続状態を確認したうえで再度お試しください。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -630,75 +630,79 @@ msgstr ""
 
 #: core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
-msgstr ""
+msgstr "同期を開始しています…"
 
 #: core/Services/CalDAV/Core.vala:291
 #, c-format
 msgid "Syncing %s…"
-msgstr ""
+msgstr "%s を同期しています…"
 
 #: core/Services/CalDAV/Core.vala:312
 msgid "Sync completed"
-msgstr ""
+msgstr "同期が完了しました"
 
 #: core/Services/CalDAV/Core.vala:372
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
 msgid "Authentication Expired"
-msgstr ""
+msgstr "認証期限切れ"
 
 #: core/Services/CalDAV/Core.vala:373
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"セッションの期限が切れています。“設定”から、アカウントを一度削除して再度追加"
+"してください。"
 
 #: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
-msgstr ""
+msgstr "リクエストが多すぎます"
 
 #: core/Services/CalDAV/Core.vala:381
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
-msgstr ""
+msgstr "サーバーがリクエストを制限しています。数分待ってから、再度お試しください。"
 
 #: core/Services/CalendarEvents/Util.vala:244
 msgid "On this computer"
-msgstr ""
+msgstr "このコンピューター"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "この Google アカウントはすでに追加されています"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Google セッションの期限が切れています。“設定”から、アカウントを一度削除して再"
+"度追加してください。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr ""
+msgstr "サインインリンクが無効になりました。Planify から再度お試しください。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "アクセスが拒否されました"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "サインインはキャンセルされました。このタブを閉じることができます。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "何か問題が発生しました。Planify から再度お試しください。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "サインインしました。このタブを閉じて Planify に戻ることができます。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "サインインに時間がかかりすぎました"
 
 #: core/Services/Todoist/Todoist.vala:159
 #, c-format
@@ -711,7 +715,7 @@ msgstr ""
 
 #: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
-msgstr ""
+msgstr "リクエストが正しくありませんでした。"
 
 #: core/Services/Todoist/Todoist.vala:1055 src/Widgets/ErrorView.vala:188
 msgid ""
@@ -740,7 +744,7 @@ msgstr ""
 
 #: core/Services/Todoist/Todoist.vala:1061 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
-msgstr ""
+msgstr "不明なエラー"
 
 #: core/Services/Todoist/TodoistAuth.vala:96
 msgid "Invalid API token"
@@ -1646,7 +1650,7 @@ msgstr ""
 
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
 msgid "Type a search"
-msgstr ""
+msgstr "検索ワードを入力"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:97
@@ -2013,72 +2017,74 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:756
 msgid "Syncing…"
-msgstr ""
+msgstr "同期しています…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr ""
+msgstr "CalDAV に接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
-msgstr ""
+msgstr "CalDAV と互換性のあるサーバーに接続して、タスクを同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:74
 msgid "Server URL"
-msgstr ""
+msgstr "サーバー URL"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:81
 msgid "Username"
-msgstr ""
+msgstr "ユーザー名"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:84
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:95
 msgid "Calendar Home URL"
-msgstr ""
+msgstr "カレンダーのホーム URL"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:106
 msgid "Advanced"
-msgstr ""
+msgstr "詳細"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Show advanced options"
-msgstr ""
+msgstr "詳細オプションを表示"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr ""
+msgstr "詳細オプションを隠す"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:111
 msgid "Log In"
-msgstr ""
+msgstr "ログイン"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Google ToDo リストに接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"タスクを同期するには、ブラウザーから Google アカウントでサインインしてくださ"
+"い"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
 msgid "Sign in with Browser"
-msgstr ""
+msgstr "ブラウザーでサインイン"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:113
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:255
 msgid "Waiting for login…"
-msgstr ""
+msgstr "ログインするのを待機しています…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
-msgstr ""
+msgstr "受信ボックスに設定するプロジェクト"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:37
 msgid ""
@@ -2089,11 +2095,13 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Nextcloud に接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:58
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
+"CalDAV 経由でタスクを同期するには、Nextcloud アカウントでサインインしてくださ"
+"い"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:79
 msgid "https://cloud.example.com"
@@ -2136,29 +2144,29 @@ msgstr "表示名"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:88
 msgid "Sync Server"
-msgstr ""
+msgstr "サーバーと同期"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account account every 15 minutes"
-msgstr ""
+msgstr "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
-msgstr ""
+msgstr "最終同期"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck からボードとカードを同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr ""
+msgstr "このサーバーでは Nextcloud Deck は利用できません"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:250
@@ -2199,51 +2207,51 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
 msgid "Connect to Todoist"
-msgstr ""
+msgstr "Todoist に接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
 msgid "Sign in with your Todoist account to sync your tasks"
-msgstr ""
+msgstr "タスクを同期するには、Todoist アカウントでサインインしてください"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
 msgid "Use API Token instead"
-msgstr ""
+msgstr "API トークンを代わりに使う"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:155
 msgid "API Token"
-msgstr ""
+msgstr "API トークン"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:160
 msgid "Connect using your personal Todoist API token"
-msgstr ""
+msgstr "Todoist のパーソナル API トークンを使って接続します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:176
 msgid "Paste your API token"
-msgstr ""
+msgstr "API トークンを貼り付け"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:181
 msgid "Connect"
-msgstr ""
+msgstr "接続"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:188
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
-msgstr ""
+msgstr "1. Todoist → 設定 → 連携機能 → 開発者 を開く"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:193
 msgid "2. Copy your API token"
-msgstr ""
+msgstr "2. API トークンをコピーする"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:198
 msgid "3. Paste it in the field above"
-msgstr ""
+msgstr "3. 上記入力欄に貼り付ける"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:216
 msgid "How to get your token"
-msgstr ""
+msgstr "トークンを取得する方法"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:292
 msgid "Synchronizing…"
-msgstr ""
+msgstr "同期しています…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
@@ -2268,7 +2276,7 @@ msgstr "Adwaita カラーを使う"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:90
 msgid "Use the standard GNOME colors in light and dark mode"
-msgstr ""
+msgstr "ライトモードとダークモードにおいて、GNOME の標準色を使用します"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:106
 msgid "Light Style"
@@ -2301,7 +2309,7 @@ msgstr "アクセントカラー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:163
 msgid "Custom themes are not available when using the system light theme"
-msgstr ""
+msgstr "システムのライトテーマ使用時、カスタムテーマは利用できません"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:201
 msgid "Font Size"
@@ -2954,11 +2962,11 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:87
 msgid "Use Scheduled Tasks as Goal"
-msgstr ""
+msgstr "日時設定ありのタスクを目標として使う"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:88
 msgid "Use today's scheduled tasks as your daily goal"
-msgstr ""
+msgstr "今日予定されているタスクをその日の目標として扱います"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:93
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:235
@@ -3011,7 +3019,7 @@ msgstr ""
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
 #: src/Widgets/ProductivityMiniWidget.vala:76
 msgid "(scheduled)"
-msgstr ""
+msgstr "(日時設定あり)"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:165
 msgid "All goals achieved! You're unstoppable"
@@ -3468,19 +3476,19 @@ msgstr "サイドバーをカスタマイズ"
 
 #: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
 msgid "Go to Today"
-msgstr ""
+msgstr "“今日”に移動"
 
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
 msgid "Go to Scheduled"
-msgstr ""
+msgstr "“日時設定あり”に移動"
 
 #: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
 msgid "Go to Labels"
-msgstr ""
+msgstr "“ラベル”に移動"
 
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
 msgid "Go to Pinboard"
-msgstr ""
+msgstr "“ピン止め”に移動"
 
 #: src/Layouts/SidebarSourceRow.vala:45
 msgid "No project available. Create one by clicking on the '+' button"
@@ -4047,15 +4055,15 @@ msgstr "後で"
 
 #: src/Widgets/ProductivityMiniWidget.vala:75
 msgid "No tasks scheduled"
-msgstr ""
+msgstr "予定されているタスクはありません"
 
 #: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
 msgid "Unarchive"
-msgstr ""
+msgstr "アーカイブを解除"
 
 #: src/Widgets/SubItems.vala:556
 msgid "No subtasks added yet. Get started!"
-msgstr ""
+msgstr "サブタスクはまだ追加されていません。追加してみましょう!"
 
 #: src/Widgets/SyncButton.vala:94
 msgid "Failed to connect to server"
