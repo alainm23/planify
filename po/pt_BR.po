@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-29 14:39+0000\n"
+"PO-Revision-Date: 2026-11-29 14:45+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -2367,8 +2367,8 @@ msgstr "Contas configuradas em Contas on-line do GNOME"
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] "%d conta disponível para importação de Contas Online do GNOME"
-msgstr[1] "%d contas disponíveis para importação de Contas Online do GNOME"
+msgstr[0] "%d conta disponível para importar das Contas on-line do GNOME"
+msgstr[1] "%d contas disponíveis para importar das Contas on-line do GNOME"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:332
@@ -2389,7 +2389,7 @@ msgstr "Planify está sincronizando suas tarefas, pode levar um tempinho"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:490
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
-msgstr "Verificação SSL está desabilitada"
+msgstr "A verificação SSL está desabilitada"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:494
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:500
