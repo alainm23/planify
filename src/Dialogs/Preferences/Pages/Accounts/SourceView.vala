@@ -39,11 +39,17 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
     construct {
         var avatar = new Adw.Avatar (84, source.user_displayname, true);
 
-        if (source.source_type == SourceType.TODOIST) {
+        if (source.source_type == SourceType.TODOIST || source.source_type == SourceType.GOOGLE_TASKS) {
             var file = File.new_for_path (Util.get_default ().get_avatar_path (source.avatar_path));
             if (file.query_exists ()) {
                 var image = new Gtk.Image.from_file (file.get_path ());
                 avatar.custom_image = image.get_paintable ();
+            } else if (source.source_type == SourceType.GOOGLE_TASKS) {
+                Services.GoogleTasks.get_default ().download_avatar.begin (source, (obj, res) => {
+                    if (Services.GoogleTasks.get_default ().download_avatar.end (res)) {
+                        avatar.custom_image = new Gtk.Image.from_file (file.get_path ()).get_paintable ();
+                    }
+                });
             }
         }
 
@@ -82,7 +88,7 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
         sync_server_row.title = _("Sync Server");
         sync_server_row.subtitle =
             _(
-                "Activate this setting so that Planify automatically synchronizes with your account account every 15 minutes");
+                "Activate this setting so that Planify automatically synchronizes with your account every 15 minutes");
         sync_server_row.active = source.sync_server;
 
         var last_sync_label = new Gtk.Label (
