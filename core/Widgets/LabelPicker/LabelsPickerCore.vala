@@ -89,6 +89,8 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
 
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
+    private Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> label_rows = new Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> ();
+
     public LabelsPickerCore (LabelPickerType picker_type) {
         Object (
             picker_type: picker_type
@@ -306,7 +308,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     private void add_labels (Objects.Source source) {
-        labels_widgets_map.clear ();
+        remove_label_rows ();
 
         foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
             listbox.remove (child);
@@ -318,9 +320,24 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     private void add_label (Objects.Label label) {
-        labels_widgets_map[label.id] = new Widgets.LabelPicker.LabelRow (label);
-        signals_map[labels_widgets_map[label.id].checked_toggled.connect (checked_toggled)] = labels_widgets_map[label.id];
-        listbox.append (labels_widgets_map[label.id]);
+        var row = new Widgets.LabelPicker.LabelRow (label);
+        labels_widgets_map[label.id] = row;
+        label_rows[row] = row.checked_toggled.connect (checked_toggled);
+        listbox.append (row);
+    }
+
+    private void disconnect_label_rows () {
+        foreach (var entry in label_rows.entries) {
+            entry.key.disconnect (entry.value);
+            entry.key.clean_up ();
+        }
+
+        label_rows.clear ();
+    }
+
+    private void remove_label_rows () {
+        disconnect_label_rows ();
+        labels_widgets_map.clear ();
     }
 
     private Gtk.Widget get_placeholder () {
@@ -623,7 +640,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     public void add_labels_list (Gee.ArrayList<Objects.Label> labels_list) {
-        labels_widgets_map.clear ();
+        remove_label_rows ();
 
         foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
             listbox.remove (child);
@@ -638,9 +655,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         listbox.set_sort_func (null);
         listbox.set_filter_func (null);
 
-        foreach (var entry in labels_widgets_map.entries) {
-            labels_widgets_map[entry.key].clean_up ();
-        }
+        disconnect_label_rows ();
 
         foreach (var entry in signals_map.entries) {
             entry.value.disconnect (entry.key);

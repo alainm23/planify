@@ -1710,6 +1710,7 @@ msgstr "Sabtu"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "Waktu"
 
@@ -2087,6 +2088,7 @@ msgstr "Buat '%s'"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:93
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:106
 msgid "Your list of filters will show up here."
 msgstr "Daftar filter Anda akan muncul di sini."
 
@@ -2094,16 +2096,19 @@ msgstr "Daftar filter Anda akan muncul di sini."
 #: core/Widgets/SectionPicker/SectionPicker.vala:39
 #: src/Dialogs/CompletedTasks.vala:63
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 msgid "Search"
 msgstr "Cari"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:97
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 msgid "Search or Create"
 msgstr "Cari atau Buat"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:119
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:121
 msgid "Hide unused labels"
 msgstr "Sembunyikan label yang tidak digunakan"
 
@@ -2113,18 +2118,22 @@ msgstr "Sembunyikan label yang tidak digunakan"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:399
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:338
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
 msgid "No Labels"
 msgstr "Tanpa Label"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:394
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:391
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 msgid "All Hidden"
 msgstr "Semua Tersembunyi"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:395
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:392
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Semua label disembunyikan oleh filter. Nonaktifkan filter untuk melihatnya."
@@ -2132,6 +2141,7 @@ msgstr ""
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:400
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:397
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 msgid "Press Enter to create and assign it"
 msgstr "Tekan Enter untuk membuat dan menetapkannya"
 
@@ -2196,11 +2206,14 @@ msgstr "Ketik pencarian"
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:97
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:125
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:98
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:126
 msgid "Reminders"
 msgstr "Pengingat"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:112
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:99
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:100
 msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr ""
@@ -2210,46 +2223,56 @@ msgstr ""
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:158
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:145
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:191
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:192
 msgid "Add Reminder"
 msgstr "Tambahkan pengingat"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:208
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:195
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 msgid "In 5 minutes"
 msgstr "Dalam 5 menit"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:209
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:196
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 msgid "In 15 minutes"
 msgstr "Dalam 15 menit"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:210
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:197
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 msgid "In 30 minutes"
 msgstr "Dalam 30 menit"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:211
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:198
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 1 hour"
 msgstr "Dalam 1 jam"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:212
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:199
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 3 hours"
 msgstr "Dalam 3 jam"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:213
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:200
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:201
 msgid "In 6 hours"
 msgstr "Dalam 6 jam"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:270
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:257
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
 msgstr ""
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:279
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:268
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
 msgstr ""
 
@@ -5504,6 +5527,7 @@ msgid "1h Snooze"
 msgstr "Tunda selama 1 jam"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:241
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
 msgstr ""
 
@@ -5612,6 +5636,7 @@ msgid "Will remind you again when the task repeats"
 msgstr ""
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 msgid "Label color"
 msgstr ""
 
