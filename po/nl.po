@@ -2088,8 +2088,10 @@ msgstr "Accounts geconfigureerd via GNOME Online Accounts"
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] "%d account beschikbaar om te importeren vanuit GNOME Online Accounts"
-msgstr[1] "%d accounts beschikbaar om te importeren vanuit GNOME Online Accounts"
+msgstr[0] ""
+"%d account beschikbaar om te importeren vanuit GNOME Online Accounts"
+msgstr[1] ""
+"%d accounts beschikbaar om te importeren vanuit GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:332
@@ -4515,7 +4517,8 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr "Deze aanmeldlink is niet langer geldig. Probeer opnieuw vanuit Planify."
+msgstr ""
+"Deze aanmeldlink is niet langer geldig. Probeer opnieuw vanuit Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"

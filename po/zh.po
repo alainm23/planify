@@ -1875,6 +1875,7 @@ msgid "No Labels"
 msgstr "无标签"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 msgid "Label color"
 msgstr "标签颜色"
 
