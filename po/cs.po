@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-29 14:40+0000\n"
+"PO-Revision-Date: 2026-11-30 17:01+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -2513,33 +2513,35 @@ msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Zapněte toto nastavení a Planify se bude automaticky synchronizovat s vaším "
+"účtem každých 15 minut"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:96
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:98
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
-msgstr ""
+msgstr "Poslední synchronizace"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:116
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:121
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:123
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:117
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:124
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr ""
+msgstr "Synchronizujte tabule a karty z Nextcloud Decku"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:136
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:141
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:164
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr ""
+msgstr "Nextcloud Deck není na tomto serveru dostupný"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:152
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:214
@@ -2550,7 +2552,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:250
 msgid "Delete Source"
-msgstr ""
+msgstr "Odstranit zdroj"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:197
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:271
@@ -2561,14 +2563,14 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:233
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:310
 msgid "Delete Source?"
-msgstr ""
+msgstr "Odstranit zdroj?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:380
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:417
 msgid "Cannot Delete This Source"
-msgstr ""
+msgstr "Tento zdroj nelze odstranit"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:315
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:381
@@ -2578,39 +2580,41 @@ msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
 msgstr ""
+"Tento zdroj obsahuje váš aktuální projekt Schránka. Nejprve prosím změňte "
+"svůj projekt Schránka."
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
 msgid "Connect to Todoist"
-msgstr ""
+msgstr "Připojit k Todoist"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
 msgid "Sign in with your Todoist account to sync your tasks"
-msgstr ""
+msgstr "Přihlaste se svým účtem Todoist a synchronizujte své úkoly"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 msgid "Sign in with Browser"
-msgstr ""
+msgstr "Přihlásit se v prohlížeči"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
 msgid "Use API Token instead"
-msgstr ""
+msgstr "Raději použít API token"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:155
 msgid "API Token"
-msgstr ""
+msgstr "API token"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:160
 msgid "Connect using your personal Todoist API token"
-msgstr ""
+msgstr "Připojte se pomocí svého osobního tokenu Todoist API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:176
 msgid "Paste your API token"
-msgstr ""
+msgstr "Vložte svůj API token"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:181
 msgid "Connect"
-msgstr ""
+msgstr "Připojit"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:188
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
