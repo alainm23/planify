@@ -22,6 +22,8 @@
 public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.BasePage {
     public Objects.Source source { get; construct; }
 
+    private bool cert_has_changes = false;
+
     public SourceView (Adw.PreferencesDialog preferences_dialog, Objects.Source source) {
         Object (
             preferences_dialog: preferences_dialog,
@@ -37,11 +39,17 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
     construct {
         var avatar = new Adw.Avatar (84, source.user_displayname, true);
 
-        if (source.source_type == SourceType.TODOIST) {
+        if (source.source_type == SourceType.TODOIST || source.source_type == SourceType.GOOGLE_TASKS) {
             var file = File.new_for_path (Util.get_default ().get_avatar_path (source.avatar_path));
             if (file.query_exists ()) {
                 var image = new Gtk.Image.from_file (file.get_path ());
                 avatar.custom_image = image.get_paintable ();
+            } else if (source.source_type == SourceType.GOOGLE_TASKS) {
+                Services.GoogleTasks.get_default ().download_avatar.begin (source, (obj, res) => {
+                    if (Services.GoogleTasks.get_default ().download_avatar.end (res)) {
+                        avatar.custom_image = new Gtk.Image.from_file (file.get_path ()).get_paintable ();
+                    }
+                });
             }
         }
 
@@ -80,7 +88,7 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
         sync_server_row.title = _("Sync Server");
         sync_server_row.subtitle =
             _(
-                "Activate this setting so that Planify automatically synchronizes with your account account every 15 minutes");
+                "Activate this setting so that Planify automatically synchronizes with your account every 15 minutes");
         sync_server_row.active = source.sync_server;
 
         var last_sync_label = new Gtk.Label (
@@ -128,18 +136,38 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
             };
             deck_group.add (deck_row);
 
+            var deck_spinner = new Adw.Spinner () {
+                valign = Gtk.Align.CENTER,
+                visible = false
+            };
+            deck_row.add_suffix (deck_spinner);
+
+            bool reverting_deck = false;
+
             deck_row.notify["active"].connect (() => {
+                if (reverting_deck) {
+                    return;
+                }
+
                 if (deck_row.active) {
+                    deck_spinner.visible = true;
+                    deck_row.sensitive = false;
+
                     Services.Deck.Core.get_default ().probe.begin (source, (obj, res) => {
                         bool available = Services.Deck.Core.get_default ().probe.end (res);
+
+                        deck_spinner.visible = false;
+                        deck_row.sensitive = true;
+
                         if (available) {
                             source.caldav_data.use_deck = true;
                             Services.Store.instance ().update_source (source);
                             Services.CalDAV.Core.get_default ().sync.begin (source);
                         } else {
+                            reverting_deck = true;
                             deck_row.active = false;
-                            var toast = Util.get_default ().create_toast (_("Nextcloud Deck is not available on this server"));
-                            Services.EventBus.get_default ().send_toast (toast);
+                            reverting_deck = false;
+                            popup_toast (_("Nextcloud Deck is not available on this server"));
                         }
                     });
                 } else {
@@ -320,6 +348,10 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
         });
     }
 
+    private void update_apply_button (Widgets.ClientCertificateRow cert_row, Adw.ButtonRow apply_button) {
+        apply_button.visible = cert_has_changes && (cert_row.expanded || !cert_row.enable_expansion);
+    }
+
     private Adw.PreferencesGroup create_certificate_group () {
         var cert_row = new Widgets.ClientCertificateRow ();
         cert_row.set_certificate (
@@ -329,30 +361,36 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
         );
 
         var apply_button = new Adw.ButtonRow () {
-            title = _("Apply Certificate")
+            title = _("Apply Certificate"),
+            visible = false
         };
         apply_button.add_css_class ("suggested-action");
 
         var cert_group = new Adw.PreferencesGroup () {
-            margin_top = 12,
-            title = _("Client Certificate (mTLS)"),
-            description = _("Use a client certificate to authenticate with servers that require mutual TLS")
+            margin_top = 12
         };
         cert_group.add (cert_row);
         cert_group.add (apply_button);
+
+        signal_map[cert_row.changed.connect (() => {
+            cert_has_changes = true;
+            update_apply_button (cert_row, apply_button);
+        })] = cert_row;
+
+        signal_map[cert_row.notify["expanded"].connect (() => {
+            update_apply_button (cert_row, apply_button);
+        })] = cert_row;
 
         signal_map[apply_button.activated.connect (() => {
             string new_data = cert_row.has_certificate ? cert_row.cert_data : "";
             string new_format = cert_row.has_certificate ? cert_row.cert_format : "";
             string new_password = cert_row.has_certificate ? cert_row.cert_password : "";
 
-            // Validate before persisting so a wrong password is reported immediately.
             if (new_data != "") {
                 try {
                     Objects.SourceCalDAVData.build_client_certificate (new_data, new_format, new_password);
                 } catch (Error e) {
-                    var toast = Util.get_default ().create_toast (_("Invalid certificate: %s").printf (e.message));
-                    Services.EventBus.get_default ().send_toast (toast);
+                    popup_toast (_("Invalid certificate: %s").printf (e.message));
                     return;
                 }
             }
@@ -362,14 +400,13 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
             source.caldav_data.client_cert_password = new_password;
             source.save ();
 
-            // Drop cached clients so the next request rebuilds with the new cert.
             Services.CalDAV.Core.get_default ().remove_client (source.id);
             Services.Deck.Core.get_default ().remove_client (source.id);
 
-            var applied_toast = Util.get_default ().create_toast (
-                new_data != "" ? _("Client certificate updated") : _("Client certificate removed")
-            );
-            Services.EventBus.get_default ().send_toast (applied_toast);
+            popup_toast (new_data != "" ? _("Client certificate updated") : _("Client certificate removed"));
+
+            cert_has_changes = false;
+            update_apply_button (cert_row, apply_button);
         })] = apply_button;
 
         return cert_group;
