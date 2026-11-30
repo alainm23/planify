@@ -89,11 +89,6 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
 
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
-    // Filas de etiquetas creadas por add_label, con el id de su checked_toggled. Van aparte
-    // de signals_map (que guarda referencias débiles): al recargar la lista las filas viejas
-    // se liberan, y su entrada en signals_map quedaba apuntando a memoria liberada, que
-    // clean_up () desconectaba al cerrar Quick Add (crash). Aquí se guardan con referencia
-    // fuerte y se desconectan y limpian antes de soltarlas.
     private Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> label_rows = new Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> ();
 
     public LabelsPickerCore (LabelPickerType picker_type) {
@@ -331,7 +326,6 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         listbox.append (row);
     }
 
-    // Desconecta y limpia todas las filas de etiquetas antes de soltarlas.
     private void disconnect_label_rows () {
         foreach (var entry in label_rows.entries) {
             entry.key.disconnect (entry.value);
@@ -661,7 +655,6 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         listbox.set_sort_func (null);
         listbox.set_filter_func (null);
 
-        // También cubre las filas que reset () sacó de labels_widgets_map.
         disconnect_label_rows ();
 
         foreach (var entry in signals_map.entries) {

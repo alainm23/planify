@@ -32,7 +32,6 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
 
     private Gee.HashMap<string, Widgets.ReminderPicker.ReminderRow> reminders_map = new Gee.HashMap<string, Widgets.ReminderPicker.ReminderRow> ();
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
-    // Id del "deleted" de cada fila (clave: id del recordatorio).
     private Gee.HashMap<string, ulong> reminder_deleted_ids = new Gee.HashMap<string, ulong> ();
 
     public signal void reminder_added (Objects.Reminder reminder);
@@ -365,8 +364,6 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
         }
     }
 
-    // Desconecta la fila antes de soltarla: después se libera, y desconectarla
-    // en clean_up () (como antes, vía signal_map) leía memoria liberada.
     private void disconnect_reminder_row (string id) {
         if (reminder_deleted_ids.has_key (id)) {
             reminders_map[id].disconnect (reminder_deleted_ids[id]);

@@ -55,7 +55,6 @@ public class Objects.Source : Objects.BaseObject {
         }
     }
 
-    // json puede ser NULL en la base de datos (la cuenta local no guarda datos).
     public static Objects.SourceData? data_from_json (SourceType source_type, string? json) {
         if (json == null) {
             return null;
