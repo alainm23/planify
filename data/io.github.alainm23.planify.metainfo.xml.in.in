@@ -61,6 +61,16 @@
   <url type="donation">https://useplanify.com/donate</url>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <releases>
+    <release version="4.21.1" date="2026-11-30" urgency="high">
+      <description translate="no">
+        <p>Planify 4.21.1 fixes a crash when closing the new task dialog.</p>
+        <ul>
+          <li>Fixed a crash when closing the new task dialog, after saving or cancelling a task or subtask, in accounts that have labels (for example Nextcloud).</li>
+          <li>Fixed a similar problem after deleting a reminder in the new task dialog.</li>
+          <li>Removed a warning shown at startup for the local account.</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.21.0" date="2026-11-24" urgency="medium">
       <description translate="no">
         <p>Planify 4.21.0 brings offline support for CalDAV, Nextcloud and Nextcloud Deck, a more reliable Todoist sync, client certificates (mTLS), attachments that keep working after the original file moves, and many fixes and memory improvements.</p>

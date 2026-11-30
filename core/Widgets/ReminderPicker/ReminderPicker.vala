@@ -32,6 +32,7 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
 
     private Gee.HashMap<string, Widgets.ReminderPicker.ReminderRow> reminders_map = new Gee.HashMap<string, Widgets.ReminderPicker.ReminderRow> ();
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
+    private Gee.HashMap<string, ulong> reminder_deleted_ids = new Gee.HashMap<string, ulong> ();
 
     public signal void reminder_added (Objects.Reminder reminder);
     public signal void reminder_deleted (Objects.Reminder reminder);
@@ -327,6 +328,10 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
     }
 
     public void clear () {
+        foreach (string id in reminders_map.keys.to_array ()) {
+            disconnect_reminder_row (id);
+        }
+
         reminders_view.clear ();
         reminders_map.clear ();
     }
@@ -338,7 +343,7 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
 
         reminders_map[reminder.id] = new Widgets.ReminderPicker.ReminderRow (reminder);
 
-        signal_map[reminders_map[reminder.id].deleted.connect (() => {
+        reminder_deleted_ids[reminder.id] = reminders_map[reminder.id].deleted.connect (() => {
             if (!is_creating) {
                 reminder.delete ();
             } else {
@@ -346,15 +351,23 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
             }
 
             reminder_deleted (reminder);
-        })] = reminders_map[reminder.id];
+        });
 
         reminders_view.add_child (reminders_map[reminder.id]);
     }
 
     public void delete_reminder (Objects.Reminder reminder) {
         if (reminders_map.has_key (reminder.id)) {
+            disconnect_reminder_row (reminder.id);
             reminders_map[reminder.id].hide_destroy ();
             reminders_map.unset (reminder.id);
+        }
+    }
+
+    private void disconnect_reminder_row (string id) {
+        if (reminder_deleted_ids.has_key (id)) {
+            reminders_map[id].disconnect (reminder_deleted_ids[id]);
+            reminder_deleted_ids.unset (id);
         }
     }
 
@@ -374,6 +387,10 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
         }
 
         signal_map.clear ();
+
+        foreach (string id in reminders_map.keys.to_array ()) {
+            disconnect_reminder_row (id);
+        }
 
         if (calendar != null) {
             calendar.clean_up ();
