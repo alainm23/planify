@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"Last-Translator: zhchmmx <zhchmmx@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Jiahao Li <42709836+TheJiahao@users.noreply.github.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/planner/io-github-alainm23-planify/zh_Hans/>\n"
 "Language: zh\n"
@@ -11,8 +11,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-10-27 21:51+0000\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -249,7 +249,7 @@ msgstr "记录在册"
 #: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
-msgstr "索引"
+msgstr "收集箱"
 
 #: core/Objects/Filters/Inbox.vala:34
 msgid "inbox"
@@ -571,7 +571,7 @@ msgstr "删除部分%s"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:288
 #: core/Objects/Source.vala:81 core/Objects/Source.vala:85
 msgid "Todoist"
-msgstr "Todoist 是一款用于项目管理和任务管理的任务管理器、网络服务和软件套件。"
+msgstr "Todoist"
 
 #: core/QuickAddCore.vala:154
 msgid "Task added successfully!"
@@ -1869,7 +1869,7 @@ msgstr "无标签"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
 msgid "Label color"
-msgstr ""
+msgstr "标签颜色"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
 msgid "All Hidden"
