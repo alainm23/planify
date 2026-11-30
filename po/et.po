@@ -1337,7 +1337,7 @@ msgstr "Laupäev"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:131
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "Kellaaeg"
 
@@ -1606,43 +1606,43 @@ msgstr ""
 msgid "Create '%s'"
 msgstr "Loo „%s“"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:106
 msgid "Your list of filters will show up here."
 msgstr "Sinu filtrite loend saab olema nähtav siin."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 #: core/Widgets/SectionPicker/SectionPicker.vala:39
 #: src/Dialogs/CompletedTasks.vala:63
 msgid "Search"
 msgstr "Otsi"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 msgid "Search or Create"
 msgstr "Otsi või lisa"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:119
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:121
 msgid "Hide unused labels"
 msgstr "Peita kasutamata sildid"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:338
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
 msgid "No Labels"
 msgstr "Silte pole"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 msgid "Label color"
 msgstr "Sildi värv"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 msgid "All Hidden"
 msgstr "Kõik on peidetud"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Kõik sildid on filtri poolt peidetud. Nende nägemiseks lülita filter välja."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 msgid "Press Enter to create and assign it"
 msgstr "Loomiseks ja määramiseks vajuta sisestusklahvi"
 
@@ -1697,55 +1697,55 @@ msgid "Type a search"
 msgstr "Sisesta otsing"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:97
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:125
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:98
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:126
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 msgid "Reminders"
 msgstr "Meeldetuletused"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:99
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:100
 msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr "Meeldetuletused ilmuvad siia. Lisamiseks vajuta '+' nuppu."
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:145
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:191
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:192
 msgid "Add Reminder"
 msgstr "Lisa meeldetuletus"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:195
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 msgid "In 5 minutes"
 msgstr "5 minuti pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 msgid "In 15 minutes"
 msgstr "15 minuti pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 msgid "In 30 minutes"
 msgstr "30 minuti pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 1 hour"
 msgstr "1 tunni pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 3 hours"
 msgstr "3 tunni pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:201
 msgid "In 6 hours"
 msgstr "6 tunni pärast"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:241
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
 msgstr "Soovitused"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:257
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
 msgstr "Vali aeg tulevikust"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:268
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
 msgstr "Sul juba on selleks ajaks meeldetuletuse olemas"
 

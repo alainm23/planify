@@ -1311,7 +1311,7 @@ msgstr "星期六"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:131
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "时间"
 
@@ -1574,42 +1574,42 @@ msgstr "您的筛选器列表将显示在此处。输入名称并按回车键来
 msgid "Create '%s'"
 msgstr "创建 '%s'"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:106
 msgid "Your list of filters will show up here."
 msgstr "您的筛选器列表将显示在此处。"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 #: core/Widgets/SectionPicker/SectionPicker.vala:39
 #: src/Dialogs/CompletedTasks.vala:63
 msgid "Search"
 msgstr "搜索"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 msgid "Search or Create"
 msgstr "搜索或创建"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:119
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:121
 msgid "Hide unused labels"
 msgstr "隐藏未使用的标签"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:338
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
 msgid "No Labels"
 msgstr "无标签"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 msgid "Label color"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 msgid "All Hidden"
 msgstr "全部已隐藏"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr "所有标签已被筛选器隐藏。禁用筛选器以查看它们。"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 msgid "Press Enter to create and assign it"
 msgstr "按回车键创建并分配"
 
@@ -1664,55 +1664,55 @@ msgid "Type a search"
 msgstr "输入搜索"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:97
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:125
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:98
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:126
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 msgid "Reminders"
 msgstr "提醒"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:99
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:100
 msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr "您的提醒列表将显示在此处。点击'+'按钮来添加一个。"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:145
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:191
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:192
 msgid "Add Reminder"
 msgstr "添加提醒"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:195
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 msgid "In 5 minutes"
 msgstr "5 分钟后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 msgid "In 15 minutes"
 msgstr "15 分钟后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 msgid "In 30 minutes"
 msgstr "30 分钟后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 1 hour"
 msgstr "1 小时后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 3 hours"
 msgstr "3 小时后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:201
 msgid "In 6 hours"
 msgstr "6 小时后"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:241
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:257
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
 msgstr "选择一个未来的时间"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:268
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
 msgstr "届时您已经有一个提醒"
 
