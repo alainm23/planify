@@ -2150,9 +2150,8 @@ msgstr "サーバーと同期"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -4228,8 +4227,9 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "前のプロジェクトを開く"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
-msgid ""
-"Activate this setting so that Planify automatically synchronizes with your "
-"account every 15 minutes"
-msgstr ""
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期しま"
+#~ "す"
