@@ -56,6 +56,11 @@ public class Widgets.MarkdownEditor : Adw.Bin {
     private Gtk.GestureClick gesture_click;
     private bool editing_existing_link = false;
     private bool updating_programmatically = false;
+
+    // These closures hold the editor, so they must be disconnected in cleanup () to release it.
+    private ulong spell_checking_handler = 0;
+    private ulong markdown_formatting_handler = 0;
+    private ulong theme_changed_handler = 0;
     
     public string placeholder_text {get; set; default = ""; }
     public Objects.Project? project { get; set; default = null; }
@@ -113,16 +118,16 @@ public class Widgets.MarkdownEditor : Adw.Bin {
         text_view.insert_action_group ("spelling", adapter);
         adapter.enabled = Services.Settings.get_default ().settings.get_boolean ("spell-checking-enabled");
         
-        Services.Settings.get_default ().settings.changed["spell-checking-enabled"].connect (() => {
+        spell_checking_handler = Services.Settings.get_default ().settings.changed["spell-checking-enabled"].connect (() => {
             adapter.enabled = Services.Settings.get_default ().settings.get_boolean ("spell-checking-enabled");
         });
 #endif
         
-        Services.Settings.get_default ().settings.changed["enable-markdown-formatting"].connect (() => {
+        markdown_formatting_handler = Services.Settings.get_default ().settings.changed["enable-markdown-formatting"].connect (() => {
             update_mode ();
         });
 
-        Services.EventBus.get_default ().theme_changed.connect (() => {
+        theme_changed_handler = Services.EventBus.get_default ().theme_changed.connect (() => {
             link_tag.foreground = get_theme_color ("markdown_link_color", "#0969da");
             code_tag.foreground = get_theme_color ("markdown_code_color", "#cf222e");
             apply_markdown_formatting ();
@@ -1395,6 +1400,21 @@ public class Widgets.MarkdownEditor : Adw.Bin {
     }
     
     public void cleanup () {
+        if (spell_checking_handler != 0) {
+            Services.Settings.get_default ().settings.disconnect (spell_checking_handler);
+            spell_checking_handler = 0;
+        }
+
+        if (markdown_formatting_handler != 0) {
+            Services.Settings.get_default ().settings.disconnect (markdown_formatting_handler);
+            markdown_formatting_handler = 0;
+        }
+
+        if (theme_changed_handler != 0) {
+            Services.EventBus.get_default ().disconnect (theme_changed_handler);
+            theme_changed_handler = 0;
+        }
+
         if (format_popover != null) {
             if (format_popover.get_parent () != null) {
                 format_popover.popdown ();
