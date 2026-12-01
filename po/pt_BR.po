@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-01 12:49+0000\n"
+"PO-Revision-Date: 2026-12-01 13:49+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -3234,7 +3234,7 @@ msgstr "Concluir com opção de desfazer"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
 msgid "Task Completion"
-msgstr "Som ao concluir"
+msgstr "Conclusão de tarefas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
 msgid "Choose how tasks behave when marked as complete"
@@ -3258,19 +3258,19 @@ msgstr "Prioridade Padrão"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
 msgid "Cross Out Completed Tasks"
-msgstr "Mostrar Tarefas Concluídas"
+msgstr "Mostrar tarefas concluídas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
 msgid "Start"
-msgstr "Começar"
+msgstr "Início"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
 msgid "New Task Position"
-msgstr "Nova Posição de Tarefa"
+msgstr "Posição da nova tarefa"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
 msgid "Always Show Completed Sub-Tasks"
-msgstr "Sempre Mostrar Subtarefas Concluídas"
+msgstr "Sempre mostrar subtarefas concluídas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
 msgid "Keep all completed subtasks visible without collapsing them"
@@ -3278,7 +3278,7 @@ msgstr "Mantenha todas as subtarefas concluídas visíveis sem colapsá-las"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
 msgid "Task Complete Tone"
-msgstr "Concluir Tarefa"
+msgstr "Som ao concluir tarefa"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
 msgid "Play a sound when tasks are completed"
