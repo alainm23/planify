@@ -754,9 +754,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
         if (project.sync_id == null || project.sync_id == "") {
             Services.LogService.get_default ().warn ("CalDAV", "No sync-token from server, falling back to etag-based sync for '%s'".printf (project.name));
-            project.loading = false;
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
+            project.loading = false;
             project.sync_finished ();
             return;
         }
@@ -771,9 +771,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             // sync-collection fails with a 412 Precondition Failed on Vikunja (but it sends a sync-token?)
 
             Services.LogService.get_default ().warn ("CalDAV", "sync-collection failed, falling back to ETag sync: %s".printf (e.message));
-            project.loading = false;
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
+            project.loading = false;
             project.sync_finished ();
             return;
         }
