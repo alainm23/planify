@@ -1585,6 +1585,7 @@ msgstr "Nach"
 #: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:903
 #: src/Layouts/ItemRow.vala:1350 src/Layouts/ItemBoard.vala:904
 #: src/Layouts/ItemBoard.vala:907 src/Layouts/ItemRow.vala:1352
+#: core/Widgets/MarkdownEditor.vala:1442
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -1755,10 +1756,11 @@ msgstr "Drücke Enter, um das Label zu erstellen und zuzuweisen"
 
 #: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104
 msgid "Task description"
 msgstr "Aufgabenbeschreibung"
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1427 core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "Link entfernen"
 

@@ -1894,7 +1894,7 @@ msgstr "შემდეგ"
 #: src/Layouts/ItemBoard.vala:886 src/Layouts/ItemRow.vala:1349
 #: src/Layouts/ItemRow.vala:1350 src/Layouts/ItemBoard.vala:903
 #: src/Layouts/ItemBoard.vala:904 src/Layouts/ItemBoard.vala:907
-#: src/Layouts/ItemRow.vala:1352
+#: src/Layouts/ItemRow.vala:1352 core/Widgets/MarkdownEditor.vala:1442
 msgid "Apply"
 msgstr ""
 
@@ -2082,10 +2082,12 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:2092 src/Layouts/ItemRow.vala:2096
 #: src/Layouts/ItemRow.vala:2108 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104
 msgid "Task description"
 msgstr ""
 
 #: core/Widgets/MarkdownEditor.vala:1410 core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "ბმულის წაშლა"
 

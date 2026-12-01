@@ -1516,7 +1516,7 @@ msgstr "Na"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:904
 #: src/Layouts/ItemRow.vala:1350 src/Layouts/ItemBoard.vala:907
-#: src/Layouts/ItemRow.vala:1352
+#: src/Layouts/ItemRow.vala:1352 core/Widgets/MarkdownEditor.vala:1442
 msgid "Apply"
 msgstr "Toepassen"
 
@@ -1682,11 +1682,11 @@ msgid "Press Enter to create and assign it"
 msgstr "Druk op Enter om het aan te maken en toe te voegen"
 
 #: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2128
-#: src/Layouts/ItemRow.vala:2130
+#: src/Layouts/ItemRow.vala:2130 core/Widgets/MarkdownEditor.vala:104
 msgid "Task description"
 msgstr "Taakomschrijving"
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1427 core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "Link verwijderen"
 
