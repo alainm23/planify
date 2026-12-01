@@ -173,7 +173,8 @@ public class Dialogs.Label : Adw.Dialog {
     }
 
     private void update_label (string _name, string _color) {
-        if (label.source_type == SourceType.LOCAL || label.source_type == SourceType.CALDAV) {
+        if (label.source_type == SourceType.LOCAL || label.source_type == SourceType.CALDAV ||
+            label.source_type == SourceType.GOOGLE_TASKS) {
             Services.Store.instance ().update_label (label);
             close ();
             return;
