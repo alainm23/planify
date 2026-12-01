@@ -129,7 +129,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 hide_loading_button.remove_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
-                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck;
+                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
 
                 // Due labels
                 due_box_revealer.reveal_child = false;
@@ -1290,7 +1290,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_box.append (move_item);
         menu_box.append (labels_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        if (!item.project.is_deck) {
+        if (!item.project.is_deck && !is_google_subtask ()) {
             menu_box.append (add_item);
         }
         menu_box.append (duplicate_item);
@@ -2109,6 +2109,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.remove_css_class ("drop-begin");
         main_revealer.reveal_child = item.show_item;
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
+    }
+
+    // Google Tasks only has one level of subtasks.
+    private bool is_google_subtask () {
+        return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
     private void build_markdown_editor () {
