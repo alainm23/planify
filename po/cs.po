@@ -637,6 +637,13 @@ msgstr ""
 "Úkol byl upraven na jiném zařízení. Prosím, proveďte synchronizaci pro "
 "získání aktuální verze."
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr "Zdroj už existuje"

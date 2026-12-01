@@ -629,6 +629,13 @@ msgstr ""
 "Opgaven blev ændret på en anden enhed. Synkroniser for at få de seneste "
 "ændringer."
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr "Kilden findes allerede"
