@@ -140,7 +140,7 @@ msgid "Content"
 msgstr "Зміст"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Опис"
@@ -327,24 +327,24 @@ msgstr "немає міток"
 msgid "unlabeled"
 msgstr "без міток"
 
-#: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1866 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Кінцевий термін:"
 
-#: core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "Завдання скопійовано до буфера"
 
-#: core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "Файли iCalendar"
 
-#: core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "Завдання експортовано"
 
 # c-format
-#: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
 #, c-format
 msgid "Moved to %s"
 msgstr "Переміщено до %s"
@@ -386,7 +386,7 @@ msgid "Cancel"
 msgstr "Скасувати"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1029
+#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
@@ -490,8 +490,8 @@ msgstr "Встановити пріоритет"
 msgid "Add Reminders"
 msgstr "Додати нагадування"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
-#: src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "Додати вкладення"
 
@@ -502,7 +502,7 @@ msgstr "Додати вкладення"
 msgid "Add Task"
 msgstr "Додати завдання"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Додавати далі"
 
@@ -518,68 +518,68 @@ msgstr ""
 "Вибачте, функція швидкого додавання не може знайти жодного доступного "
 "проєкту. Спробуйте створити проєкт в Planify."
 
-#: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Вкладення"
 
-#: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Вкладень не знайдено. Додайте файли сюди."
 
-#: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Відкрити"
 
-#: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
 msgid "Keyboard Shortcuts"
 msgstr "Клавіатурні скорочення"
 
-#: core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Пришвидшіть створення завдань за допомогою цих скорочень"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Встановити пріоритет"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = найвищий, p4 = найнижчий"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Додати мітки"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Відкриває селектор міток"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Призначити проєкт"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Відкриває селектор проєктів"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Встановити нагадування"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Відкриває параметри нагадування"
 
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "Не закривати після створення"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Підказка"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Поєднуйте комбінації клавіш у полі заголовка для швидшого створення"
 
@@ -668,7 +668,7 @@ msgid "Sync completed"
 msgstr "Синхронізацію завершено"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr "Термін дії автентифікації минув"
 
@@ -698,7 +698,11 @@ msgstr "На цьому комп'ютері"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1194,43 +1198,43 @@ msgstr "🏃‍♀️️ Відстежити"
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:971
+#: core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "Завдання дублювано"
 
-#: core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "Розділ дублювано"
 
-#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "Проєкт дублювано"
 
-#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Вчасно"
 
-#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "За 10 хвилин до"
 
-#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "За 30 хвилин до"
 
-#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "За 45 хвилин до"
 
-#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "За 1 годину до"
 
-#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "За 2 години до"
 
-#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "За 3 години до"
 
@@ -1675,7 +1679,7 @@ msgstr "Всі мітки приховані фільтром. Вимкніть 
 msgid "Press Enter to create and assign it"
 msgstr "Натисніть Enter, щоб створити та призначити його"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr "Опис завдання"
 

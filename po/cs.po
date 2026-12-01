@@ -146,7 +146,7 @@ msgid "Content"
 msgstr "Obsah"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Popis"
@@ -333,23 +333,23 @@ msgstr "bez štítku"
 msgid "unlabeled"
 msgstr "neoštítkované"
 
-#: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1866 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Lhůta:"
 
-#: core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "Úkol zkopírován do schránky"
 
-#: core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "Soubory iCalendar"
 
-#: core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "Úkol byl úspěšně exportován"
 
-#: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
 #, c-format
 msgid "Moved to %s"
 msgstr "Přesunuto do %s"
@@ -390,7 +390,7 @@ msgid "Cancel"
 msgstr "Zrušit"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1029
+#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
@@ -491,8 +491,8 @@ msgstr "Nastavit prioritu"
 msgid "Add Reminders"
 msgstr "Přidat připomenutí"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
-#: src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "Přidat přílohy"
 
@@ -503,7 +503,7 @@ msgstr "Přidat přílohy"
 msgid "Add Task"
 msgstr "Přidat úkol"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Přidat další"
 
@@ -519,68 +519,68 @@ msgstr ""
 "Je mi líto, ale Rychlé přidání nenašlo žádný dostupný projekt, zkuste "
 "vytvořit projekt v Planify."
 
-#: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr ""
 
-#: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr ""
 
-#: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr ""
 
-#: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové Zkratky"
 
-#: core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Zrychlete vytváření úkolů s těmito klávesovými zkratkami"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Nastavit prioritu"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = nejvyšší, p4 = nejnižší"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Přidat štítky"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Otevřít výběr štítků"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Přiřadit projekt"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Otevřít výběr projektů"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Nastavit připomenutí"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Otevřít možnosti připomenutí"
 
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr ""
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Tip"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 
@@ -672,7 +672,7 @@ msgid "Sync completed"
 msgstr "Synchronizace dokončena"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr "Platnost autentizace vypršela"
 
@@ -702,7 +702,11 @@ msgstr "Na tomto počítači"
 msgid "This Google account is already added"
 msgstr "Tento účet Google již je přidán"
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1180,43 +1184,43 @@ msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Přesouvání úkolů na nástěnku Nextcloud Deck nebo z ní zatím není podporováno"
 
-#: core/Utils/Util.vala:971
+#: core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "Úkol zduplikován"
 
-#: core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "Sekce zduplikovaná"
 
-#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "Projekt zduplikovaný"
 
-#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr ""
 
-#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr ""
 
-#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr ""
 
-#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr ""
 
@@ -1657,7 +1661,7 @@ msgstr "Všechny štítky jsou skryty filtrem. Zakažte filtr, aby se zobrazily.
 msgid "Press Enter to create and assign it"
 msgstr "Klávesou Enter štítek vytvoříte a přiřadíte"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr "Popis úkolu"
 
