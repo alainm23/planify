@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-13 22:42+0000\n"
-"Last-Translator: Hosted Weblate user 47723 "
-"<brunsc@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 11:31+0000\n"
+"Last-Translator: Julian Meergans <julianm@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/de/>\n"
 "Language: de\n"
@@ -643,6 +642,8 @@ msgstr "Kombiniere Tastenkürzel im Titelfeld für eine schnellere Erstellung"
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"Server nicht erreichbar. Überprüfe deine Internetverbindung und versuche es "
+"erneut."
 
 #: core/Services/CalDAV/CalDAVClient.vala:488
 #: core/Services/CalDAV/CalDAVClient.vala:571
@@ -777,6 +778,10 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist begrenzt, wie oft Planify synchronisieren kann.\n"
+"Die Synchronisierung wird in %s automatisch fortgesetzt.\n"
+"Zwischenzeitlich gemachte Änderungen werden gespeichert\n"
+"und dann synchronisiert."
 
 #: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
@@ -4659,7 +4664,7 @@ msgstr "Google Tasks"
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Dieser Google-Account wurde bereits hinzugefügt"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -4668,44 +4673,54 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Deine Google-Sitzung ist abgelaufen. Bitte gehe in die Einstellungen, "
+"entferne deinen Account und füge ihn dann wieder hinzu."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Dieser Anmeldelink ist nicht mehr gültig. Versuche es bitte von Planify aus "
+"erneut."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Zugriff wurde abgelehnt"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Die Anmeldung wurde abgebrochen. Du kannst diesen Tab schließen."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Etwas ist schiefgelaufen. Bitte versuche es von Planify aus erneut."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
 msgstr ""
+"Du bist angemeldet. Du Kannst diesen Tab schließen und zu Planify "
+"zurückkehren."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Die Anmeldung dauerte zu lange"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Mit Google Tasks verbinden"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Melde dich mit deinem Google-Account im Browser an, um deine Tasks zu "
+"synchronisieren"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Aktiviere diese Einstellung, damit Planify sich alle 15 Minuten automatisch "
+"mit deinem Account synchronisiert"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Für 10 Minuten schlummern"
