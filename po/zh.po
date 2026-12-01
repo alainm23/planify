@@ -5044,6 +5044,13 @@ msgid ""
 "account every 15 minutes"
 msgstr ""
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%Y年%m月%d日 %a"
 

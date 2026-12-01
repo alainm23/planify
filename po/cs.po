@@ -5067,6 +5067,13 @@ msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
 "Přihlaste se v prohlížeči pomocí svého účtu Google a synchronizujte své úkoly"
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
 
