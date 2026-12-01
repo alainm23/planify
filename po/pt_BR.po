@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-01 13:49+0000\n"
-"Last-Translator: Davi B C Silva "
-"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 21:39+0000\n"
+"Last-Translator: Fleuquer <fleuquer@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -13,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -5178,7 +5177,7 @@ msgstr "Google Tasks"
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Esta conta do Google já foi adicionada"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -5187,44 +5186,52 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Sua sessão do Google expirou. Remova e adicione sua conta novamente em "
+"Preferências."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Sua sessão do Google expirou. Remova e adicione sua conta novamente em "
+"Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "O acesso foi negado"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "O login foi cancelado. Você pode fechar esta aba."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Algo deu errado. Tente novamente pelo Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Você está conectado(a). Pode fechar esta aba e voltar ao Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "O login demorou muito"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Conecte-se ao Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Inicie sessão com a sua conta Google no navegador para sincronizar as suas "
+"tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Ative esta configuração para que o Planify sincronize automaticamente com "
+"sua conta a cada 15 minutos"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
 msgid ""
@@ -5232,6 +5239,9 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"O servidor não aceitou mover a tarefa para outra lista. Se você estiver se "
+"conectando por meio de um proxy reverso, verifique se ele está repassando os "
+"cabeçalhos Host e X-Forwarded-* e permitindo a operação MOVE."
 
 #, c-format
 #~ msgid "Backup files are stored in: %s"
