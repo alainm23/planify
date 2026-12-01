@@ -203,7 +203,8 @@ public class Dialogs.Label : Adw.Dialog {
     private void add_label () {
         label.item_order = Services.Store.instance ().get_labels_by_source (label.source_id).size;
 
-        if (label.source_type == SourceType.LOCAL || label.source_type == SourceType.CALDAV) {
+        if (label.source_type == SourceType.LOCAL || label.source_type == SourceType.CALDAV ||
+            label.source_type == SourceType.GOOGLE_TASKS) {
             label.id = Util.get_default ().generate_id (label);
             Services.Store.instance ().insert_label (label);
             close ();

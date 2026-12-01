@@ -2500,9 +2500,10 @@ public class Objects.Item : Objects.BaseObject {
             response = yield Services.GoogleTasks.get_default ().update_task (this);
             loading = false;
 
-            // Google keeps each subtask's state separately.
+            // Google completes the subtasks together with their parent, but reopening a
+            // parent leaves them as they are.
             if (response.status) {
-                Services.Store.instance ().complete_item (this, old_checked, false);
+                Services.Store.instance ().complete_item (this, old_checked, checked);
             }
 
             return response;
