@@ -921,6 +921,17 @@ We hope you’ll enjoy using Planify!""");
                 new_item.id = response.data;
                 yield insert_duplicate_item (new_item, item, notify);
             }
+        } else if (new_item.project.source_type == SourceType.GOOGLE_TASKS) {
+            HttpResponse response = yield Services.GoogleTasks.get_default ().add_task (new_item);
+
+            item.loading = false;
+            item.sensitive = true;
+
+            if (response.status) {
+                yield insert_duplicate_item (new_item, item, notify);
+            } else {
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            }
         } else if (new_item.project.source_type == SourceType.CALDAV) {
             new_item.id = Util.get_default ().generate_id (new_item);
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (new_item.project.source);

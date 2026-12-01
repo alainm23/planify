@@ -188,7 +188,7 @@ msgstr "Содержимое"
 #: src/Layouts/ItemRow.vala:2086 src/Layouts/ItemRow.vala:2098
 #: src/Layouts/ItemRow.vala:2106 src/Dialogs/Project.vala:153
 #: src/Layouts/ItemRow.vala:2118 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2120
+#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemRow.vala:2125
 msgid "Description"
 msgstr "Описание"
 
@@ -423,7 +423,7 @@ msgstr "непомеченн"
 #: core/Objects/Item.vala:1619 core/Objects/Item.vala:1650
 #: core/Objects/Item.vala:1658 core/Objects/Item.vala:1738
 #: core/Objects/Item.vala:1751 core/Objects/Item.vala:1773
-#: core/Objects/Item.vala:1838
+#: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 msgid "Deadline:"
 msgstr "Срок:"
 
@@ -434,6 +434,7 @@ msgstr "Срок:"
 #: core/Objects/Item.vala:1675 core/Objects/Item.vala:1683
 #: core/Objects/Item.vala:1763 core/Objects/Item.vala:1776
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "Задача скопирована в буфер обмена"
 
@@ -443,7 +444,7 @@ msgstr "Задача скопирована в буфер обмена"
 #: core/Objects/Item.vala:1661 core/Objects/Item.vala:1692
 #: core/Objects/Item.vala:1700 core/Objects/Item.vala:1780
 #: core/Objects/Item.vala:1793 core/Objects/Item.vala:1815
-#: core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "Файлы iCalendar"
 
@@ -453,7 +454,7 @@ msgstr "Файлы iCalendar"
 #: core/Objects/Item.vala:1677 core/Objects/Item.vala:1708
 #: core/Objects/Item.vala:1716 core/Objects/Item.vala:1796
 #: core/Objects/Item.vala:1809 core/Objects/Item.vala:1831
-#: core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "Задача успешно экспортирована"
 
@@ -468,7 +469,7 @@ msgstr "Задача успешно экспортирована"
 #: core/Objects/Item.vala:2156 core/Objects/Item.vala:2175
 #: core/Objects/Item.vala:2213 core/Objects/Item.vala:2235
 #: core/Objects/Item.vala:2254 core/Objects/Item.vala:2256
-#: core/Objects/Item.vala:2321
+#: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
 #, c-format
 msgid "Moved to %s"
 msgstr "Перемещено в %s"
@@ -587,6 +588,7 @@ msgstr "Отмена"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:308
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
+#: core/QuickAddCore.vala:1045
 msgid "Delete"
 msgstr "Удалить"
 
@@ -717,7 +719,7 @@ msgstr "Добавить задачу"
 #: core/QuickAddCore.vala:332 core/QuickAddCore.vala:1487
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:363
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1730
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Добавить заметку"
 
@@ -739,78 +741,79 @@ msgstr ""
 #: core/QuickAddCore.vala:1687 src/MainWindow.vala:808 src/MainWindow.vala:809
 #: src/MainWindow.vala:791 core/QuickAddCore.vala:1692
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
 #: core/QuickAddCore.vala:1455 core/QuickAddCore.vala:1461
 #: core/QuickAddCore.vala:1693 core/QuickAddCore.vala:1698
-#: core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1689 core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Ускорьте создание задач с помощью этих комбинаций клавиш"
 
 #: core/QuickAddCore.vala:1469 core/QuickAddCore.vala:1475
 #: core/QuickAddCore.vala:1707 core/QuickAddCore.vala:1712
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Задать важность"
 
 #: core/QuickAddCore.vala:1469 core/QuickAddCore.vala:1475
 #: core/QuickAddCore.vala:1707 core/QuickAddCore.vala:1712
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = высший, p4 = низший"
 
 #: core/QuickAddCore.vala:1470 core/QuickAddCore.vala:1476
 #: core/QuickAddCore.vala:1708 core/QuickAddCore.vala:1713
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Добавить метки"
 
 #: core/QuickAddCore.vala:1470 core/QuickAddCore.vala:1476
 #: core/QuickAddCore.vala:1708 core/QuickAddCore.vala:1713
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Открыть селектор меток"
 
 #: core/QuickAddCore.vala:1471 core/QuickAddCore.vala:1477
 #: core/QuickAddCore.vala:1709 core/QuickAddCore.vala:1714
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Начать проект"
 
 #: core/QuickAddCore.vala:1471 core/QuickAddCore.vala:1477
 #: core/QuickAddCore.vala:1709 core/QuickAddCore.vala:1714
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Открыть селектор проекта"
 
 #: core/QuickAddCore.vala:1472 core/QuickAddCore.vala:1478
 #: core/QuickAddCore.vala:1710 core/QuickAddCore.vala:1715
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Установить напоминания"
 
 #: core/QuickAddCore.vala:1472 core/QuickAddCore.vala:1478
 #: core/QuickAddCore.vala:1710 core/QuickAddCore.vala:1715
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Открыть настройки напоминания"
 
 #: core/QuickAddCore.vala:1487 core/QuickAddCore.vala:1493
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1730
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "Переключатель остаётся открытым после создания задачи"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1499
 #: core/QuickAddCore.vala:1731 core/QuickAddCore.vala:1736
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Подсказка"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1499
 #: core/QuickAddCore.vala:1731 core/QuickAddCore.vala:1736
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Комбинируйте ярлыки в поле заголовка для более быстрого создания"
 
@@ -956,6 +959,7 @@ msgstr "Синхронизация завершена"
 #: core/Services/GoogleTasks/GoogleTasks.vala:123
 #: core/Services/GoogleTasks/GoogleTasks.vala:233
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr "Срок действия аутентификации истёк"
 
@@ -1529,51 +1533,61 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Ожидает продолжения"
 
 #: core/Utils/Util.vala:936 core/Utils/Util.vala:949 core/Utils/Util.vala:971
+#: core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "Задача дублирована"
 
 #: core/Utils/Util.vala:972 core/Utils/Util.vala:985 core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "Раздел дублирован"
 
 #: core/Utils/Util.vala:998 core/Utils/Util.vala:1024 core/Utils/Util.vala:1011
 #: core/Utils/Util.vala:1037 core/Utils/Util.vala:1033
-#: core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "Проект дублирован"
 
 #: core/Utils/Util.vala:1066 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1079 core/Utils/Util.vala:1101
+#: core/Utils/Util.vala:1112
 msgid "At due time"
 msgstr "В указанное время"
 
 #: core/Utils/Util.vala:1069 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1082 core/Utils/Util.vala:1104
+#: core/Utils/Util.vala:1115
 msgid "10 minutes before"
 msgstr "За 10 минут"
 
 #: core/Utils/Util.vala:1072 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1085 core/Utils/Util.vala:1107
+#: core/Utils/Util.vala:1118
 msgid "30 minutes before"
 msgstr "За 30 минут"
 
 #: core/Utils/Util.vala:1075 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1088 core/Utils/Util.vala:1110
+#: core/Utils/Util.vala:1121
 msgid "45 minutes before"
 msgstr "За 45 минут"
 
 #: core/Utils/Util.vala:1078 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1091 core/Utils/Util.vala:1113
+#: core/Utils/Util.vala:1124
 msgid "1 hour before"
 msgstr "За 1 час"
 
 #: core/Utils/Util.vala:1081 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1094 core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1127
 msgid "2 hours before"
 msgstr "За 2 часа"
 
 #: core/Utils/Util.vala:1084 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1119
+#: core/Utils/Util.vala:1130
 msgid "3 hours before"
 msgstr "За 3 часа"
 
@@ -2171,7 +2185,7 @@ msgstr "Нажмите Enter, чтобы создать и назначить е
 #: src/Layouts/ItemRow.vala:2092 src/Layouts/ItemRow.vala:2096
 #: src/Layouts/ItemRow.vala:2108 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
-#: core/Widgets/MarkdownEditor.vala:104
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr "Описание задачи"
 
@@ -4190,6 +4204,7 @@ msgstr "Создано: %s"
 #: src/Layouts/ItemRow.vala:2175 src/Layouts/ItemRow.vala:2183
 #: core/QuickAddCore.vala:962 src/Layouts/ItemRow.vala:2195
 #: core/QuickAddCore.vala:953 src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "Добавить вложения"
 
@@ -4874,6 +4889,7 @@ msgstr "Я"
 
 #: src/Widgets/Attachments.vala:58 core/QuickAddCore.vala:944
 #: core/QuickAddCore.vala:949 core/QuickAddCore.vala:940
+#: core/QuickAddCore.vala:956
 msgid "Attachments"
 msgstr "Вложения"
 
@@ -4881,12 +4897,13 @@ msgstr "Вложения"
 #: src/Layouts/ProjectRow.vala:796 core/QuickAddCore.vala:1077
 #: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:790
 #: core/QuickAddCore.vala:1082 core/QuickAddCore.vala:1073
+#: core/QuickAddCore.vala:1089
 msgid "Open"
 msgstr "Открыть"
 
 #: src/Widgets/Attachments.vala:248 core/QuickAddCore.vala:976
 #: src/Widgets/Attachments.vala:231 core/QuickAddCore.vala:981
-#: core/QuickAddCore.vala:972
+#: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
 msgid "No attachments found. Add files here."
 msgstr "Вложения не найдены. Добавьте файлы здесь."
 
@@ -5721,6 +5738,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5769,6 +5787,10 @@ msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
 msgstr ""
 
 # # c-format

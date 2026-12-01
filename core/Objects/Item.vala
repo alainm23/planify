@@ -279,6 +279,13 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // Last due date the server returned (YYYY-MM-DD), to send "due" only when it changes.
+    public string google_due {
+        owned get {
+            return get_extra_data_member ("google_due");
+        }
+    }
+
     public string google_position {
         owned get {
             return get_extra_data_member ("google_position");
@@ -553,12 +560,21 @@ public class Objects.Item : Objects.BaseObject {
             due.reset ();
         }
 
+        update_google_extra_data (node);
+    }
+
+    public void update_google_extra_data (Json.Node node) {
+        var object = node.get_object ();
+        string due_string = google_string (object, "due");
+
         var builder = new Json.Builder ();
         builder.begin_object ();
         builder.set_member_name ("google_position");
         builder.add_string_value (google_string (object, "position"));
         builder.set_member_name ("etag");
         builder.add_string_value (google_string (object, "etag"));
+        builder.set_member_name ("google_due");
+        builder.add_string_value (due_string.length >= 10 ? due_string.substring (0, 10) : "");
         builder.end_object ();
 
         var generator = new Json.Generator ();
@@ -1071,6 +1087,18 @@ public class Objects.Item : Objects.BaseObject {
             Services.Todoist.get_default ().update.begin (this, (obj, res) => {
                 Services.Todoist.get_default ().update.end (res);
                 Services.Store.instance ().update_item (this, update_id);
+                if (show_loading) loading = false;
+            });
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            Services.GoogleTasks.get_default ().update_task.begin (this, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().update_task.end (res);
+
+                if (response.status) {
+                    Services.Store.instance ().update_item (this, update_id);
+                } else {
+                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                }
+
                 if (show_loading) loading = false;
             });
         } else if (project.source_type == SourceType.CALDAV) {
@@ -1945,6 +1973,8 @@ public class Objects.Item : Objects.BaseObject {
 
         if (project.source_type == SourceType.TODOIST) {
             response = yield Services.Todoist.get_default ().delete (this);
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            response = yield Services.GoogleTasks.get_default ().delete_task (this);
         } else if (project.is_deck) {
             response = yield Services.Deck.Core.get_default ().delete_card (this);
         } else {
@@ -2466,8 +2496,14 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         if (project.source_type == SourceType.GOOGLE_TASKS) {
-            Services.Store.instance ().complete_item (this, old_checked, false);
-            response.status = true;
+            loading = true;
+            response = yield Services.GoogleTasks.get_default ().update_task (this);
+            loading = false;
+
+            // Google keeps each subtask's state separately.
+            if (response.status) {
+                Services.Store.instance ().complete_item (this, old_checked, false);
+            }
 
             return response;
         }

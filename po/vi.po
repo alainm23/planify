@@ -167,6 +167,7 @@ msgstr "Nội Dung"
 #: src/Layouts/ItemRow.vala:2098 src/Layouts/ItemRow.vala:2106
 #: src/Dialogs/Project.vala:153 src/Layouts/ItemRow.vala:2118
 #: src/Dialogs/Section.vala:93 src/Layouts/ItemRow.vala:2120
+#: src/Layouts/ItemRow.vala:2125
 msgid "Description"
 msgstr "Mô Tả"
 
@@ -383,7 +384,7 @@ msgstr "chưa có nhãn"
 #: core/Objects/Item.vala:1594 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1658 core/Objects/Item.vala:1738
 #: core/Objects/Item.vala:1751 core/Objects/Item.vala:1773
-#: core/Objects/Item.vala:1838
+#: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 msgid "Deadline:"
 msgstr "Thời gian tới hạn:"
 
@@ -391,18 +392,21 @@ msgstr "Thời gian tới hạn:"
 #: core/Objects/Item.vala:1675 core/Objects/Item.vala:1683
 #: core/Objects/Item.vala:1763 core/Objects/Item.vala:1776
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "Nhiệm vụ đã sao chép vào bộ nhớ tạm"
 
 #: core/Objects/Item.vala:1636 core/Objects/Item.vala:1700
 #: core/Objects/Item.vala:1780 core/Objects/Item.vala:1793
 #: core/Objects/Item.vala:1815 core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "Tệp iCalendar"
 
 #: core/Objects/Item.vala:1652 core/Objects/Item.vala:1716
 #: core/Objects/Item.vala:1796 core/Objects/Item.vala:1809
 #: core/Objects/Item.vala:1831 core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "Xuất nhiệm vụ thành công"
 
@@ -411,7 +415,7 @@ msgstr "Xuất nhiệm vụ thành công"
 #: core/Objects/Item.vala:2156 core/Objects/Item.vala:2175
 #: core/Objects/Item.vala:2213 core/Objects/Item.vala:2235
 #: core/Objects/Item.vala:2254 core/Objects/Item.vala:2256
-#: core/Objects/Item.vala:2321
+#: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
 #, c-format
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
@@ -519,6 +523,7 @@ msgstr "Hủy"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:308
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
+#: core/QuickAddCore.vala:1045
 msgid "Delete"
 msgstr "Xóa"
 
@@ -642,6 +647,7 @@ msgstr "Thêm Nhiệm Vụ"
 #: core/QuickAddCore.vala:332 core/QuickAddCore.vala:1493
 #: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Tiếp tục thêm"
 
@@ -661,66 +667,79 @@ msgstr ""
 #: core/QuickAddCore.vala:1687 src/MainWindow.vala:808 src/MainWindow.vala:809
 #: src/MainWindow.vala:791 core/QuickAddCore.vala:1692
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705
 msgid "Keyboard Shortcuts"
 msgstr "Phím Tắt"
 
 #: core/QuickAddCore.vala:1461 core/QuickAddCore.vala:1693
 #: core/QuickAddCore.vala:1698 core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Tăng tốc tạo nhiệm vụ với các phím tắt này"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Đặt ưu tiên"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = cao nhất, p4 = thấp nhất"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Thêm nhãn"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Mở bộ chọn nhãn"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Giao dự án"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Mở bộ chọn dự án"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Đặt lời nhắc"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Mở tùy chọn lời nhắc"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "Chuyển đổi giữ mở sau khi tạo nhiệm vụ"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Mẹo"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Kết hợp phím tắt trong trường tiêu đề để tạo nhanh hơn"
 
@@ -831,6 +850,7 @@ msgstr "Đồng bộ hoàn tất"
 #: core/Services/GoogleTasks/GoogleTasks.vala:123
 #: core/Services/GoogleTasks/GoogleTasks.vala:233
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr ""
 
@@ -1385,51 +1405,52 @@ msgstr "🏃‍♀️️Theo Dõi"
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:949 core/Utils/Util.vala:971
+#: core/Utils/Util.vala:949 core/Utils/Util.vala:971 core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "Nhiệm vụ đã nhân bản"
 
-#: core/Utils/Util.vala:985 core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:985 core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "Phần đã nhân bản"
 
 #: core/Utils/Util.vala:1011 core/Utils/Util.vala:1037
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "Dự án đã nhân bản"
 
 #: core/Utils/Util.vala:1079 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
-#: core/Utils/Util.vala:1101
+#: core/Utils/Util.vala:1101 core/Utils/Util.vala:1112
 msgid "At due time"
 msgstr "Vào thời gian đến hạn"
 
 #: core/Utils/Util.vala:1082 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
-#: core/Utils/Util.vala:1104
+#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1115
 msgid "10 minutes before"
 msgstr "10 phút trước"
 
 #: core/Utils/Util.vala:1085 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
-#: core/Utils/Util.vala:1107
+#: core/Utils/Util.vala:1107 core/Utils/Util.vala:1118
 msgid "30 minutes before"
 msgstr "30 phút trước"
 
 #: core/Utils/Util.vala:1088 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
-#: core/Utils/Util.vala:1110
+#: core/Utils/Util.vala:1110 core/Utils/Util.vala:1121
 msgid "45 minutes before"
 msgstr "45 phút trước"
 
 #: core/Utils/Util.vala:1091 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
-#: core/Utils/Util.vala:1113
+#: core/Utils/Util.vala:1113 core/Utils/Util.vala:1124
 msgid "1 hour before"
 msgstr "1 giờ trước"
 
 #: core/Utils/Util.vala:1094 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
-#: core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1116 core/Utils/Util.vala:1127
 msgid "2 hours before"
 msgstr "2 giờ trước"
 
 #: core/Utils/Util.vala:1097 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
-#: core/Utils/Util.vala:1119
+#: core/Utils/Util.vala:1119 core/Utils/Util.vala:1130
 msgid "3 hours before"
 msgstr "3 giờ trước"
 
@@ -1925,7 +1946,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:2092 src/Layouts/ItemRow.vala:2096
 #: src/Layouts/ItemRow.vala:2108 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
-#: core/Widgets/MarkdownEditor.vala:104
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr ""
 
@@ -3879,6 +3900,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:2175 src/Layouts/ItemRow.vala:2183
 #: core/QuickAddCore.vala:962 src/Layouts/ItemRow.vala:2195
 #: core/QuickAddCore.vala:953 src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "Thêm Tệp Đính Kèm"
 
@@ -3959,6 +3981,7 @@ msgstr ""
 #: src/Layouts/ProjectRow.vala:796 core/QuickAddCore.vala:1077
 #: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:790
 #: core/QuickAddCore.vala:1082 core/QuickAddCore.vala:1073
+#: core/QuickAddCore.vala:1089
 msgid "Open"
 msgstr "Mở"
 
@@ -4552,12 +4575,13 @@ msgstr "Tôi"
 
 #: src/Widgets/Attachments.vala:58 core/QuickAddCore.vala:944
 #: core/QuickAddCore.vala:949 core/QuickAddCore.vala:940
+#: core/QuickAddCore.vala:956
 msgid "Attachments"
 msgstr "Tệp Đính Kèm"
 
 #: src/Widgets/Attachments.vala:248 core/QuickAddCore.vala:976
 #: src/Widgets/Attachments.vala:231 core/QuickAddCore.vala:981
-#: core/QuickAddCore.vala:972
+#: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
 msgid "No attachments found. Add files here."
 msgstr "Không tìm thấy tệp đính kèm nào. Thêm tệp vào đây."
 
@@ -5165,6 +5189,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5213,6 +5238,10 @@ msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
 msgstr ""
 
 #~ msgid "%a, %b %-e, %Y"
