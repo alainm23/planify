@@ -134,7 +134,7 @@ msgid "Content"
 msgstr "Konten"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2135 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Deskripsi"
@@ -337,7 +337,7 @@ msgstr "File iCalendar"
 msgid "Task exported successfully"
 msgstr "Tugas berhasil diekspor"
 
-#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #, c-format
 msgid "Moved to %s"
 msgstr "Dipindahkan ke %s"
@@ -480,7 +480,7 @@ msgid "Add Reminders"
 msgstr "Tambahkan pengingat"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2202
+#: src/Layouts/ItemRow.vala:2212
 msgid "Add Attachments"
 msgstr "Tambahkan Lampiran"
 
@@ -659,7 +659,7 @@ msgid "Sync completed"
 msgstr "Sinkronisasi selesai"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:544
+#: core/Services/GoogleTasks/GoogleTasks.vala:589
 msgid "Authentication Expired"
 msgstr "Autentikasi Kedaluwarsa"
 
@@ -691,11 +691,11 @@ msgstr "Di komputer ini"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
 msgid "No connection. Check your network and try again."
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:545
+#: core/Services/GoogleTasks/GoogleTasks.vala:590
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1185,49 +1185,49 @@ msgstr "🏡️Rumah"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Tindak Lanjut"
 
-#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1307
+#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1317
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1859
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:982
+#: core/Utils/Util.vala:997
 msgid "Task duplicated"
 msgstr "Tugas diduplikasi"
 
-#: core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033
 msgid "Section duplicated"
 msgstr "Bagian diduplikasi"
 
-#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1085
 msgid "Project duplicated"
 msgstr "Proyek diduplikasi"
 
-#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Pada waktu jatuh tempo"
 
-#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 menit sebelumnya"
 
-#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1133 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 menit sebelumnya"
 
-#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1136 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 menit sebelumnya"
 
-#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1139 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 jam sebelumnya"
 
-#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1142 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 jam sebelumnya"
 
-#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1145 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 jam sebelumnya"
 
@@ -1637,29 +1637,29 @@ msgstr "Cari atau Buat"
 msgid "Hide unused labels"
 msgstr "Sembunyikan label yang tidak digunakan"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Tanpa Label"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Semua Tersembunyi"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Semua label disembunyikan oleh filter. Nonaktifkan filter untuk melihatnya."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Tekan Enter untuk membuat dan menetapkannya"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2145
 msgid "Task description"
 msgstr "Deskripsi tugas"
 
@@ -3330,16 +3330,16 @@ msgstr "Duplikasi"
 msgid "Delete Task"
 msgstr "Hapus Tugas"
 
-#: src/Layouts/ItemBoard.vala:1157 src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemBoard.vala:1164 src/Layouts/ItemRow.vala:1974
 msgid "Order changed to 'Custom sort order'"
 msgstr "Urutan diubah menjadi 'Urutan pengurutan kustom'"
 
-#: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemBoard.vala:1294 src/Layouts/ItemRow.vala:1692
 #, c-format
 msgid "%s was deleted"
 msgstr "%s telah dihapus"
 
-#: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemBoard.vala:1295 src/Layouts/ItemRow.vala:1693
 msgid "Undo"
 msgstr "Batalkan"
 
@@ -3714,6 +3714,10 @@ msgstr "Tunda selama 30 menit"
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Tunda selama 1 jam"
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
+msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"

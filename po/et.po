@@ -140,7 +140,7 @@ msgid "Content"
 msgstr "Sisu"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2135 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Kirjeldus"
@@ -343,7 +343,7 @@ msgstr "iCalendari failid"
 msgid "Task exported successfully"
 msgstr "Ülesande eksportimine õnnestus"
 
-#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #, c-format
 msgid "Moved to %s"
 msgstr "Ümbertõstetud: %s"
@@ -486,7 +486,7 @@ msgid "Add Reminders"
 msgstr "Lisa meeldetuletusi"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2202
+#: src/Layouts/ItemRow.vala:2212
 msgid "Add Attachments"
 msgstr "Lisa manuseid"
 
@@ -665,7 +665,7 @@ msgid "Sync completed"
 msgstr "Sünkroonimine on valmis"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:544
+#: core/Services/GoogleTasks/GoogleTasks.vala:589
 msgid "Authentication Expired"
 msgstr "Autentimine on aegunud"
 
@@ -697,11 +697,11 @@ msgstr "Selles arvutis"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
 msgid "No connection. Check your network and try again."
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:545
+#: core/Services/GoogleTasks/GoogleTasks.vala:590
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1179,49 +1179,49 @@ msgstr "🏡Kodu"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Jätkuülesanded"
 
-#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1307
+#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1317
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1859
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:982
+#: core/Utils/Util.vala:997
 msgid "Task duplicated"
 msgstr "Ülesande koopia on tehtud"
 
-#: core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033
 msgid "Section duplicated"
 msgstr "Alajaotusest on koopia nüüd tehtud"
 
-#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1085
 msgid "Project duplicated"
 msgstr "Ettevõtmise koopia on tehtud"
 
-#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Tähtajal"
 
-#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minutit varem"
 
-#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1133 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minutit varem"
 
-#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1136 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minutit varem"
 
-#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1139 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 tund varem"
 
-#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1142 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 tundi varem"
 
-#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1145 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 tundi varem"
 
@@ -1635,29 +1635,29 @@ msgstr "Otsi või lisa"
 msgid "Hide unused labels"
 msgstr "Peita kasutamata sildid"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Silte pole"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr "Sildi värv"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Kõik on peidetud"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Kõik sildid on filtri poolt peidetud. Nende nägemiseks lülita filter välja."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Loomiseks ja määramiseks vajuta sisestusklahvi"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2145
 msgid "Task description"
 msgstr "Ülesande kirjeldus"
 
@@ -3271,16 +3271,16 @@ msgstr "Tee koopia"
 msgid "Delete Task"
 msgstr "Kustuta ülesanne"
 
-#: src/Layouts/ItemBoard.vala:1157 src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemBoard.vala:1164 src/Layouts/ItemRow.vala:1974
 msgid "Order changed to 'Custom sort order'"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemBoard.vala:1294 src/Layouts/ItemRow.vala:1692
 #, c-format
 msgid "%s was deleted"
 msgstr "%s on kustutatud"
 
-#: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemBoard.vala:1295 src/Layouts/ItemRow.vala:1693
 msgid "Undo"
 msgstr "Võta tegevus tagasi"
 
@@ -3643,6 +3643,10 @@ msgstr ""
 
 #: src/Services/Notification.vala:200
 msgid "1h Snooze"
+msgstr ""
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
