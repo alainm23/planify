@@ -671,7 +671,7 @@ msgid "Sync completed"
 msgstr "Синхронизация завершена"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:647
+#: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Срок действия аутентификации истёк"
 
@@ -703,15 +703,15 @@ msgstr "На этом компьютере"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:553
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:617
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:648
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
