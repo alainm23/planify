@@ -810,6 +810,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             var picked_widget = (Layouts.ItemRow) value;
             picked_widget.drag_end ();
 
+            string old_project_id = picked_widget.item.project_id;
             string old_section_id = picked_widget.item.section_id;
             string old_parent_id = picked_widget.item.parent_id;
 
@@ -860,7 +861,9 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             source_list.remove (picked_widget);
 
             listbox.append (picked_widget);
-            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
+            Utils.TaskUtils.update_single_item_order (
+                listbox, picked_widget, picked_widget.get_index (), old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 

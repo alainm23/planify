@@ -153,7 +153,7 @@ msgid "Content"
 msgstr "Vsebina"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Opis"
@@ -340,23 +340,23 @@ msgstr "brez oznake"
 msgid "unlabeled"
 msgstr "neoznačeno"
 
-#: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1866 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Skrajni rok:"
 
-#: core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "Naloga je bila kopirana v odložišče"
 
-#: core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "Datoteke iCalendar"
 
-#: core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "Naloga je bila uspešno izvožena"
 
-#: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
 #, c-format
 msgid "Moved to %s"
 msgstr "Premaknjeno v %s"
@@ -397,7 +397,7 @@ msgid "Cancel"
 msgstr "Prekliči"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1029
+#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
@@ -498,8 +498,8 @@ msgstr "Nastavi prednost"
 msgid "Add Reminders"
 msgstr "Dodaj opomnike"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
-#: src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "Dodaj priponke"
 
@@ -510,7 +510,7 @@ msgstr "Dodaj priponke"
 msgid "Add Task"
 msgstr "Dodaj nalogo"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Nadaljuj z dodajanjem"
 
@@ -526,68 +526,68 @@ msgstr ""
 "Hitro dodajanje ne najde nobenega razpoložljivega projekta. Poskusite "
 "ustvariti projekt v programu Planify."
 
-#: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Priponke"
 
-#: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Ni priponk. Tukaj dodajte datoteke."
 
-#: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Odpri"
 
-#: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovne bližnjice"
 
-#: core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Pospešite ustvarjanje nalog s temi bližnjicami"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Nastavi prednost"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = najvišja, p4 = najnižja"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Dodaj oznake"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Odpre izbirnik oznak"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Dodeli projekt"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Odpre izbirnik projektov"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Nastavi opomnik"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Odpre možnosti opomnika"
 
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "Preklopi ohranjanje odprtega okna po ustvarjanju naloge"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Namig"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Združite bližnjice v polju za naslov za hitrejše ustvarjanje"
 
@@ -643,6 +643,13 @@ msgstr ""
 "Naloga je bila spremenjena v drugi napravi. Sinhronizirajte jo, da pridobite "
 "najnovejšo različico."
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr "Vir že obstaja"
@@ -671,7 +678,7 @@ msgid "Sync completed"
 msgstr "Sinhronizacija je končana"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr "Veljavnost prijave je potekla"
 
@@ -702,7 +709,11 @@ msgstr "Na tem računalniku"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1200,43 +1211,43 @@ msgstr "🏃‍♀️️Nadaljnji koraki"
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
-#: core/Utils/Util.vala:971
+#: core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "Naloga je podvojena"
 
-#: core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "Razdelek je podvojen"
 
-#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "Projekt je podvojen"
 
-#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Ob času zapadlosti"
 
-#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minut prej"
 
-#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minut prej"
 
-#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minut prej"
 
-#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 uro prej"
 
-#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 uri prej"
 
-#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 ure prej"
 
@@ -1512,7 +1523,7 @@ msgid "After"
 msgstr "Po"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:907
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:907
 #: src/Layouts/ItemRow.vala:1352
 msgid "Apply"
 msgstr "Uveljavi"
@@ -1687,11 +1698,11 @@ msgstr "Filter skriva vse oznake. Izklopite filter, da jih prikažete."
 msgid "Press Enter to create and assign it"
 msgstr "Pritisnite Enter, da jo ustvarite in dodelite"
 
-#: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr "Opis naloge"
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "Odstrani povezavo"
 

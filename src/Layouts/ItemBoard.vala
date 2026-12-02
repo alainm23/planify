@@ -1090,6 +1090,13 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                         Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                     }
                 });
+            } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
+                Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
+                    if (Utils.TaskUtils.google_make_subtask.end (res)) {
+                        Services.Store.instance ().update_item (picked_item);
+                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
+                    }
+                });
             } else if (picked_item.project.source_type == SourceType.CALDAV) {
                 var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
                 caldav_client.add_item.begin (picked_item, true, (obj, res) => {
@@ -1159,6 +1166,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 item.project.update_local ();
             }
 
+            string old_project_id = picked_widget.item.project_id;
             string old_section_id = picked_widget.item.section_id;
             string old_parent_id = picked_widget.item.parent_id;
 
@@ -1235,7 +1243,9 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             target_list.insert (picked_widget, new_index);
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 
-            Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
+            Utils.TaskUtils.update_single_item_order (
+                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
+            );
 
             // Update counters for source and target sections
             if (old_section_id != picked_widget.item.section_id) {

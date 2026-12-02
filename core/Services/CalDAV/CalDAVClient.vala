@@ -657,10 +657,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             </cal:filter>
         </cal:calendar-query>
         """;
-        
+
         var multi_status = yield report (project.calendar_url, xml, "1", cancellable);
         var responses = sections_first (multi_status.responses ());
-        
+
         if (progress_callback != null) {
             progress_callback (0, responses.size, _ ("Loading tasks for %s…").printf (project.name));
         }
@@ -679,7 +679,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 Idle.add ((owned) callback);
                 return false;
             }
-            
+
             var response = responses[index];
             string? href = response.href;
 
@@ -754,9 +754,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
         if (project.sync_id == null || project.sync_id == "") {
             Services.LogService.get_default ().warn ("CalDAV", "No sync-token from server, falling back to etag-based sync for '%s'".printf (project.name));
-            project.loading = false;
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
+            project.loading = false;
             project.sync_finished ();
             return;
         }
@@ -771,9 +771,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             // sync-collection fails with a 412 Precondition Failed on Vikunja (but it sends a sync-token?)
 
             Services.LogService.get_default ().warn ("CalDAV", "sync-collection failed, falling back to ETag sync: %s".printf (e.message));
-            project.loading = false;
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
+            project.loading = false;
             project.sync_finished ();
             return;
         }
@@ -1034,7 +1034,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         Services.LogService.get_default ().debug ("CalDAV", "Project has %d items".printf (server_map.size));
         project.freeze_update = true;
 
-        
+
         try {
             // Step 2: delete local items and sections no longer on server
             var stale_items = new Gee.ArrayList<Objects.Item> ();
@@ -1418,8 +1418,12 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                     response.error = e.message;
                 }
             } else if ("HTTP 502" in e.message || "HTTP 405" in e.message || "HTTP 501" in e.message) {
-                Services.LogService.get_default ().warn ("CalDAV", "MOVE not supported, falling back to PUT+DELETE");
-                response = yield move_item_fallback (item, destination_project, destination);
+                // Every WebDAV server has to support MOVE (RFC 4918, 9.9). When it answers
+                // like this, the server or a proxy in front of it is set up wrongly
+                Services.LogService.get_default ().error ("CalDAV", "Failed to move item: %s".printf (e.message));
+                response.error_code = e.code;
+                response.error = _("The server did not accept moving the task to another list. If you connect through a reverse proxy, check that it passes on the Host and X-Forwarded-* headers and allows MOVE.") +
+                                 "\n\n" + e.message;
             } else {
                 Services.LogService.get_default ().error ("CalDAV", "Failed to move item: %s".printf (e.message));
                 set_request_error (response, e);
@@ -1428,27 +1432,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
         return response;
     }
-
-    private async HttpResponse move_item_fallback (Objects.Item item, Objects.Project destination_project, string destination) {
-        HttpResponse response = new HttpResponse ();
-        var body = item.to_vtodo ();
-
-        try {
-            string source_url = item.ical_url;
-            var result = yield send_request ("PUT", destination, "text/calendar", body, null, null, { Soup.Status.CREATED, Soup.Status.NO_CONTENT });
-            item.extra_data = Util.generate_extra_data (destination, result.etag ?? "", body);
-
-            yield send_request ("DELETE", source_url, "", null, null, null, { Soup.Status.NO_CONTENT, Soup.Status.OK });
-
-            response.status = true;
-        } catch (Error e) {
-            Services.LogService.get_default ().error ("CalDAV", "Failed to move item (fallback): %s".printf (e.message));
-            set_request_error (response, e);
-        }
-
-        return response;
-    }
-
 
     public async HttpResponse delete_item (Objects.Item item) {
         return yield delete_item_internal (item, true);

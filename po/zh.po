@@ -134,7 +134,7 @@ msgid "Content"
 msgstr "目录"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "描述"
@@ -321,23 +321,23 @@ msgstr "无标签"
 msgid "unlabeled"
 msgstr "尚无标签"
 
-#: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1866 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:1863
+#: core/Objects/Item.vala:1891
 msgid "Task copied to clipboard"
 msgstr "任务已复制到剪贴板"
 
-#: core/Objects/Item.vala:1880
+#: core/Objects/Item.vala:1908
 msgid "iCalendar Files"
 msgstr "iCalendar 文件"
 
-#: core/Objects/Item.vala:1896
+#: core/Objects/Item.vala:1924
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
-#: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
 #, c-format
 msgid "Moved to %s"
 msgstr "任务已移动到%s"
@@ -378,7 +378,7 @@ msgid "Cancel"
 msgstr "取消"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1029
+#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
@@ -479,8 +479,8 @@ msgstr "设置优先级"
 msgid "Add Reminders"
 msgstr "添加提醒"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
-#: src/Layouts/ItemRow.vala:2197
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2202
 msgid "Add Attachments"
 msgstr "添加附件"
 
@@ -491,7 +491,7 @@ msgstr "添加附件"
 msgid "Add Task"
 msgstr "创建任务"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "继续添加"
 
@@ -506,68 +506,68 @@ msgid ""
 msgstr ""
 "抱歉，快速添加功能找不到任何可用的项目，请先在 Planify 中创建一个项目。"
 
-#: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "附件"
 
-#: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "未找到附件。在此处添加文件。"
 
-#: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "打开"
 
-#: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
 msgid "Keyboard Shortcuts"
 msgstr "快捷键"
 
-#: core/QuickAddCore.vala:1689
+#: core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "用这些快捷键快速创建任务"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "设置优先级"
 
-#: core/QuickAddCore.vala:1703
+#: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高，p4 = 最低"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "添加标签"
 
-#: core/QuickAddCore.vala:1704
+#: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "打开标签选择器"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "分配到项目"
 
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "打开项目选择器"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "设置提醒"
 
-#: core/QuickAddCore.vala:1706
+#: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "打开提醒选项"
 
-#: core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "切换成保持开放状态，在建立任务之后"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "小贴士"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "在标题栏配合快捷指令，实现快速创建"
 
@@ -615,6 +615,13 @@ msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr "任务已在其他设备上修改。请同步以获取最新版本。"
 
+#: core/Services/CalDAV/CalDAVClient.vala:1425
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr "该来源已存在"
@@ -643,7 +650,7 @@ msgid "Sync completed"
 msgstr "同步已经完成"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:544
 msgid "Authentication Expired"
 msgstr "身份验证已过期"
 
@@ -671,7 +678,11 @@ msgstr "此电脑"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:545
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1148,43 +1159,43 @@ msgstr "🏃‍♀️️跟进"
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "暂不支持从 Nextcloud Deck board 移入或移出任务"
 
-#: core/Utils/Util.vala:971
+#: core/Utils/Util.vala:982
 msgid "Task duplicated"
 msgstr "任务已复制"
 
-#: core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1018
 msgid "Section duplicated"
 msgstr "分区已复制"
 
-#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
 msgid "Project duplicated"
 msgstr "项目已复制"
 
-#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "到期时"
 
-#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "提前 10 分钟"
 
-#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "提前 30 分钟"
 
-#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "提前 45 分钟"
 
-#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "提前 1 小时"
 
-#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "提前 2 小时"
 
-#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "提前 3 小时"
 
@@ -1458,7 +1469,7 @@ msgid "After"
 msgstr "之后"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:907
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:907
 #: src/Layouts/ItemRow.vala:1352
 msgid "Apply"
 msgstr "应用"
@@ -1613,11 +1624,11 @@ msgstr "所有标签已被筛选器隐藏。禁用筛选器以查看它们。"
 msgid "Press Enter to create and assign it"
 msgstr "按回车键创建并分配"
 
-#: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2130
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 msgid "Task description"
 msgstr "任务描述"
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "移除链接"
 

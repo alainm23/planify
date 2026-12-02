@@ -858,6 +858,22 @@ We hope you’ll enjoy using Planify!""");
             if (response.status) {
                 yield add_final_duplicate_item (new_item, item, notify);
             }
+        } else if (target_project.source_type == SourceType.GOOGLE_TASKS) {
+            // Google Tasks has one level of subtasks: nest under the top-level parent.
+            var parent_item = Services.Store.instance ().get_item (new_item.parent_id);
+            if (parent_item != null && parent_item.has_parent) {
+                new_item.parent_id = parent_item.parent_id;
+            }
+
+            HttpResponse response = yield Services.GoogleTasks.get_default ().add_task (new_item);
+            item.loading = false;
+            item.sensitive = true;
+
+            if (response.status) {
+                yield add_final_duplicate_item (new_item, item, notify);
+            } else {
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            }
         }
     }
 
