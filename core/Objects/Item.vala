@@ -2233,9 +2233,13 @@ public class Objects.Item : Objects.BaseObject {
      * the move went through; on failure an error toast has already been shown.
      */
     public async bool move_to (Objects.Project project, string _section_id, bool notify = true) {
-        if (project.source_type == SourceType.LOCAL) {
+        if (project.source_type == SourceType.LOCAL && this.project.source_type != SourceType.GOOGLE_TASKS) {
             _move (project.id, _section_id, notify);
             return true;
+        }
+
+        if (project.source_type == SourceType.GOOGLE_TASKS || this.project.source_type == SourceType.GOOGLE_TASKS) {
+            return yield move_google (project, _section_id, notify);
         }
 
         loading = true;
@@ -2265,6 +2269,36 @@ public class Objects.Item : Objects.BaseObject {
         // A row that stays in view (All Tasks, or after an error) would otherwise stay greyed out.
         sensitive = true;
         return moved;
+    }
+
+    private async bool move_google (Objects.Project destination, string _section_id, bool notify = true) {
+        if (destination.source_id != this.project.source_id) {
+            yield Util.get_default ().move_backend_type_item (this, destination, "", notify);
+            return true;
+        }
+
+        if (destination.id == project_id) {
+            return true;
+        }
+
+        loading = true;
+        sensitive = false;
+
+        string old_project_id = project_id;
+        var response = yield Services.GoogleTasks.get_default ().move_task (this, old_project_id, "", "", destination.id);
+
+        loading = false;
+        sensitive = true;
+
+        if (!response.status) {
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return false;
+        }
+
+        _move (destination.id, "", notify);
+        
+        Services.GoogleTasks.get_default ().sync.begin (destination.source);
+        return true;
     }
 
     private async bool move_caldav_recursive (Objects.Project project, string _section_id, bool notify = true) {
@@ -2500,9 +2534,10 @@ public class Objects.Item : Objects.BaseObject {
             response = yield Services.GoogleTasks.get_default ().update_task (this);
             loading = false;
 
-            // Google keeps each subtask's state separately.
+            // Google completes the subtasks together with their parent, but reopening a
+            // parent leaves them as they are.
             if (response.status) {
-                Services.Store.instance ().complete_item (this, old_checked, false);
+                Services.Store.instance ().complete_item (this, old_checked, checked);
             }
 
             return response;

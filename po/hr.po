@@ -147,7 +147,7 @@ msgid "Content"
 msgstr "Sadržaj"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2135 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Opis"
@@ -350,7 +350,7 @@ msgstr "iCalendar datoteke"
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
-#: core/Objects/Item.vala:2351 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
@@ -493,7 +493,7 @@ msgid "Add Reminders"
 msgstr "Dodaj podsjetnike"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2202
+#: src/Layouts/ItemRow.vala:2212
 msgid "Add Attachments"
 msgstr "Dodaj priloge"
 
@@ -672,7 +672,7 @@ msgid "Sync completed"
 msgstr "Sinkronizacija je završena"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:544
+#: core/Services/GoogleTasks/GoogleTasks.vala:589
 msgid "Authentication Expired"
 msgstr "Autentifikacija je istekla"
 
@@ -701,11 +701,11 @@ msgstr "Na ovom računalu"
 msgid "This Google account is already added"
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
 msgid "No connection. Check your network and try again."
 msgstr ""
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:545
+#: core/Services/GoogleTasks/GoogleTasks.vala:590
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1192,49 +1192,49 @@ msgstr "🏡️Doma"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Daljnje postupanje"
 
-#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1307
+#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1317
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1859
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:982
+#: core/Utils/Util.vala:997
 msgid "Task duplicated"
 msgstr "Zadatak je dupliciran"
 
-#: core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033
 msgid "Section duplicated"
 msgstr "Odjeljak je dupliciran"
 
-#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1085
 msgid "Project duplicated"
 msgstr "Projekt je dupliciran"
 
-#: core/Utils/Util.vala:1112 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "U vrijeme događaja"
 
-#: core/Utils/Util.vala:1115 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minuta prije"
 
-#: core/Utils/Util.vala:1118 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1133 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minuta prije"
 
-#: core/Utils/Util.vala:1121 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1136 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minuta prije"
 
-#: core/Utils/Util.vala:1124 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1139 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 sat prije"
 
-#: core/Utils/Util.vala:1127 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1142 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 sata prije"
 
-#: core/Utils/Util.vala:1130 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1145 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 sata prije"
 
@@ -1656,29 +1656,29 @@ msgstr "Traži ili stvori"
 msgid "Hide unused labels"
 msgstr "Sakrij nekorištene etikete"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Bez etiketa"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Sve skrivene"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Sve etikete su skrivene filterom. Deaktiviraj filtar za prikaz etiketa."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2145
 msgid "Task description"
 msgstr ""
 
@@ -3347,16 +3347,16 @@ msgstr "Dupliciraj"
 msgid "Delete Task"
 msgstr "Izbriši zadatak"
 
-#: src/Layouts/ItemBoard.vala:1157 src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemBoard.vala:1164 src/Layouts/ItemRow.vala:1974
 msgid "Order changed to 'Custom sort order'"
 msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
-#: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemBoard.vala:1294 src/Layouts/ItemRow.vala:1692
 #, c-format
 msgid "%s was deleted"
 msgstr "%s je izbrisan"
 
-#: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemBoard.vala:1295 src/Layouts/ItemRow.vala:1693
 msgid "Undo"
 msgstr "Poništi"
 
@@ -3732,6 +3732,10 @@ msgstr "Ponovi alarm za 30 minuta"
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Ponovi alarm za 1 sat"
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
+msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"

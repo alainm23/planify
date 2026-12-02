@@ -378,6 +378,9 @@ public class Services.GoogleTasks : GLib.Object {
             root.set_object (body);
             generator.set_root (root);
             message.set_request_body_from_bytes ("application/json", new GLib.Bytes (generator.to_data (null).data));
+        } else if (method == "POST") {
+            // Google rejects a POST without Content-Length (411), and tasks.move has no body.
+            message.set_request_body_from_bytes (null, new GLib.Bytes (new uint8[0]));
         }
 
         GLib.Bytes bytes;
@@ -450,6 +453,48 @@ public class Services.GoogleTasks : GLib.Object {
             response.status = true;
         } catch (Error e) {
             set_error (response, "update task", e);
+        }
+
+        return response;
+    }
+
+    /*
+     * Moves a task with tasks.move: under a new parent (empty for top level), after a sibling
+     * (empty for first), and optionally to another list of the same account.
+     */
+    public async HttpResponse move_task (Objects.Item item, string from_list_id, string parent_id,
+                                         string previous_id, string to_list_id = "") {
+        var response = new HttpResponse ();
+
+        var query = new Gee.ArrayList<string> ();
+        if (parent_id != "") {
+            query.add ("parent=%s".printf (escape (parent_id)));
+        }
+
+        if (previous_id != "") {
+            query.add ("previous=%s".printf (escape (previous_id)));
+        }
+
+        if (to_list_id != "") {
+            query.add ("destinationTasklist=%s".printf (escape (to_list_id)));
+        }
+
+        string url = "%s/lists/%s/tasks/%s/move".printf (Constants.GOOGLE_TASKS_API, escape (from_list_id), escape (item.id));
+        if (query.size > 0) {
+            url += "?" + string.joinv ("&", query.to_array ());
+        }
+
+        try {
+            var task = yield request (item.project.source, "POST", url);
+
+            if (task.has_member ("id") && task.get_string_member ("id") != item.id) {
+                Services.LogService.get_default ().warn ("GoogleTasks", "The task id changed after a move");
+            }
+
+            apply_server_task (item, task);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "move task", e);
         }
 
         return response;

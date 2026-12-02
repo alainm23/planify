@@ -169,7 +169,7 @@ msgstr "Contido"
 #: src/Layouts/ItemRow.vala:2098 src/Layouts/ItemRow.vala:2106
 #: src/Dialogs/Project.vala:153 src/Layouts/ItemRow.vala:2118
 #: src/Dialogs/Section.vala:93 src/Layouts/ItemRow.vala:2120
-#: src/Layouts/ItemRow.vala:2125
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemRow.vala:2135
 msgid "Description"
 msgstr "Descrición"
 
@@ -411,7 +411,8 @@ msgstr "Tarefa exportada correctamente"
 #: core/Objects/Item.vala:2175 core/Objects/Item.vala:2213
 #: core/Objects/Item.vala:2235 core/Objects/Item.vala:2254
 #: core/Objects/Item.vala:2256 core/Objects/Item.vala:2321
-#: core/Objects/Item.vala:2351
+#: core/Objects/Item.vala:2351 core/Objects/Item.vala:2385
+#: core/Utils/Util.vala:906
 #, c-format
 msgid "Moved to %s"
 msgstr "Movida para %s"
@@ -828,6 +829,7 @@ msgstr "Sincronización rematada"
 #: core/Services/GoogleTasks/GoogleTasks.vala:233
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
 #: core/Services/GoogleTasks/GoogleTasks.vala:544
+#: core/Services/GoogleTasks/GoogleTasks.vala:589
 msgid "Authentication Expired"
 msgstr "Autenticación caducada"
 
@@ -1387,55 +1389,57 @@ msgstr "🏃Para seguimento"
 #: src/Widgets/MultiSelectToolbar.vala:493 src/Layouts/ItemBoard.vala:1304
 #: src/Layouts/ItemRow.vala:1713 src/Layouts/ItemRow.vala:1857
 #: src/Layouts/ItemBoard.vala:1307 src/Layouts/ItemRow.vala:1715
-#: src/Layouts/ItemRow.vala:1859
+#: src/Layouts/ItemRow.vala:1859 src/Layouts/ItemBoard.vala:1317
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Aínda non é posíbel mover tarefas para ou desde os paneis de Nextcloud"
 
-#: core/Utils/Util.vala:971 core/Utils/Util.vala:982
+#: core/Utils/Util.vala:971 core/Utils/Util.vala:982 core/Utils/Util.vala:997
 msgid "Task duplicated"
 msgstr "A tarefa foi duplicada"
 
 #: core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033
 msgid "Section duplicated"
 msgstr "A sección foi duplicada"
 
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
 #: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1085
 msgid "Project duplicated"
 msgstr "O proxecto foi duplicado"
 
 #: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
-#: core/Utils/Util.vala:1112
+#: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
 msgid "At due time"
 msgstr ""
 
 #: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
-#: core/Utils/Util.vala:1115
+#: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
 msgid "10 minutes before"
 msgstr "10 minutos antes"
 
 #: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
-#: core/Utils/Util.vala:1118
+#: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
 msgid "30 minutes before"
 msgstr "30 minutos antes"
 
 #: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
-#: core/Utils/Util.vala:1121
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
 msgid "45 minutes before"
 msgstr "45 minutos antes"
 
 #: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
-#: core/Utils/Util.vala:1124
+#: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
 msgid "1 hour before"
 msgstr "1 hora antes"
 
 #: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
-#: core/Utils/Util.vala:1127
+#: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
 msgid "2 hours before"
 msgstr "2 horas antes"
 
 #: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
-#: core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
 msgid "3 hours before"
 msgstr "3 horas antes"
 
@@ -1908,21 +1912,26 @@ msgstr "Agochar etiquetas non empregadas"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Sen etiquetas"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr ""
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Todas agochadas"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Todas as etiquetas foron agochadas polo filtro. Desactive o filtro para "
@@ -1930,6 +1939,7 @@ msgstr ""
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Prema Intro para a crear e asignar"
 
@@ -1937,6 +1947,7 @@ msgstr "Prema Intro para a crear e asignar"
 #: src/Layouts/ItemRow.vala:2108 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
+#: src/Layouts/ItemRow.vala:2145
 msgid "Task description"
 msgstr "Descrición da tarefa"
 
@@ -3802,7 +3813,8 @@ msgstr "Eliminar tarefa"
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1952
 #: src/Layouts/ItemBoard.vala:1153 src/Layouts/ItemBoard.vala:1154
 #: src/Layouts/ItemRow.vala:1964 src/Layouts/ItemBoard.vala:1157
-#: src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemRow.vala:1966 src/Layouts/ItemBoard.vala:1164
+#: src/Layouts/ItemRow.vala:1974
 msgid "Order changed to 'Custom sort order'"
 msgstr "Orde cambiada a «Ordenación personalizada»"
 
@@ -3810,7 +3822,7 @@ msgstr "Orde cambiada a «Ordenación personalizada»"
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1678
 #: src/Layouts/ItemBoard.vala:1280 src/Layouts/ItemBoard.vala:1281
 #: src/Layouts/ItemRow.vala:1690 src/Layouts/ItemBoard.vala:1284
-#: src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemRow.vala:1692 src/Layouts/ItemBoard.vala:1294
 #, c-format
 msgid "%s was deleted"
 msgstr "Eliminouse %s"
@@ -3819,7 +3831,7 @@ msgstr "Eliminouse %s"
 #: src/Layouts/ItemRow.vala:1671 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemBoard.vala:1281 src/Layouts/ItemBoard.vala:1282
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemBoard.vala:1285
-#: src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemRow.vala:1693 src/Layouts/ItemBoard.vala:1295
 msgid "Undo"
 msgstr "Desfacer"
 
@@ -3892,6 +3904,7 @@ msgstr ""
 #: core/QuickAddCore.vala:962 src/Layouts/ItemRow.vala:2195
 #: core/QuickAddCore.vala:953 src/Layouts/ItemRow.vala:2197
 #: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
+#: src/Layouts/ItemRow.vala:2212
 msgid "Add Attachments"
 msgstr "Engadir anexos"
 
@@ -5124,6 +5137,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
 #: core/Services/GoogleTasks/GoogleTasks.vala:545
+#: core/Services/GoogleTasks/GoogleTasks.vala:590
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5175,5 +5189,10 @@ msgid ""
 msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
 msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""

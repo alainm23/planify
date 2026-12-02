@@ -154,6 +154,7 @@ msgstr "Inhalt"
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 #: src/Layouts/ItemRow.vala:2118 src/Dialogs/Section.vala:93
 #: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemRow.vala:2125
+#: src/Layouts/ItemRow.vala:2135
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -371,6 +372,7 @@ msgstr "Aufgabe erfolgreich exportiert"
 #: core/Objects/Item.vala:2235 core/Utils/Util.vala:891
 #: core/Objects/Item.vala:2254 core/Objects/Item.vala:2256
 #: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
+#: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #, c-format
 msgid "Moved to %s"
 msgstr "Verschoben nach: %s"
@@ -546,6 +548,7 @@ msgstr "Erinnerungen hinzufügen"
 #: src/Layouts/ItemRow.vala:2183 src/Layouts/ItemRow.vala:2195
 #: core/QuickAddCore.vala:953 src/Layouts/ItemRow.vala:2197
 #: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
+#: src/Layouts/ItemRow.vala:2212
 msgid "Add Attachments"
 msgstr "Anhang hinzufügen"
 
@@ -769,6 +772,7 @@ msgstr "Synchronisierung ist abgeschlossen"
 #: core/Services/GoogleTasks/GoogleTasks.vala:233
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
 #: core/Services/GoogleTasks/GoogleTasks.vala:544
+#: core/Services/GoogleTasks/GoogleTasks.vala:589
 msgid "Authentication Expired"
 msgstr "Authentifizierung abgelaufen"
 
@@ -1276,57 +1280,59 @@ msgstr "🏃‍♀️️Nochmal aufgreifen"
 #: src/Layouts/ItemBoard.vala:1304 src/Layouts/ItemRow.vala:1713
 #: src/Layouts/ItemRow.vala:1857 src/Widgets/MultiSelectToolbar.vala:493
 #: src/Layouts/ItemBoard.vala:1307 src/Layouts/ItemRow.vala:1715
-#: src/Layouts/ItemRow.vala:1859
+#: src/Layouts/ItemRow.vala:1859 src/Layouts/ItemBoard.vala:1317
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Aufgaben von oder zu Nextcloud Deck zu verschieben wird noch nicht "
 "unterstützt"
 
-#: core/Utils/Util.vala:971 core/Utils/Util.vala:982
+#: core/Utils/Util.vala:971 core/Utils/Util.vala:982 core/Utils/Util.vala:997
 msgid "Task duplicated"
 msgstr "Dupliziert"
 
 #: core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033
 msgid "Section duplicated"
 msgstr "Abschnitt dupliziert"
 
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
 #: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1085
 msgid "Project duplicated"
 msgstr "Projekt dupliziert"
 
 #: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
-#: core/Utils/Util.vala:1112
+#: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
 msgid "At due time"
 msgstr "Wenn fällig"
 
 #: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
-#: core/Utils/Util.vala:1115
+#: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
 msgid "10 minutes before"
 msgstr "10 Minuten davor"
 
 #: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
-#: core/Utils/Util.vala:1118
+#: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
 msgid "30 minutes before"
 msgstr "30 Minuten davor"
 
 #: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
-#: core/Utils/Util.vala:1121
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
 msgid "45 minutes before"
 msgstr "45 Minuten davor"
 
 #: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
-#: core/Utils/Util.vala:1124
+#: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
 msgid "1 hour before"
 msgstr "1 Stunde davor"
 
 #: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
-#: core/Utils/Util.vala:1127
+#: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
 msgid "2 hours before"
 msgstr "2 Stunden davor"
 
 #: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
-#: core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
 msgid "3 hours before"
 msgstr "3 Stunden davor"
 
@@ -1761,30 +1767,37 @@ msgstr "Nicht verwendete Labels ausblenden"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Keine Labels vorhanden"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr "Labelfarbe"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Alle ausgeblendet"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Durch deine Filtereinstellungen sind alle Labels ausgeblendet. Deaktiviere "
 "den Filter, um sie anzuzeigen."
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Drücke Enter, um das Label zu erstellen und zuzuweisen"
 
 #: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
+#: src/Layouts/ItemRow.vala:2145
 msgid "Task description"
 msgstr "Aufgabenbeschreibung"
 
@@ -3589,6 +3602,7 @@ msgstr "Aufgabe löschen"
 #: src/Layouts/ItemBoard.vala:1153 src/Layouts/ItemRow.vala:1952
 #: src/Layouts/ItemBoard.vala:1154 src/Layouts/ItemRow.vala:1964
 #: src/Layouts/ItemBoard.vala:1157 src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemBoard.vala:1164 src/Layouts/ItemRow.vala:1974
 msgid "Order changed to 'Custom sort order'"
 msgstr "Reihenfolge wurde in 'Benutzerdefinierte Sortierreihenfolge' geändert"
 
@@ -3596,6 +3610,7 @@ msgstr "Reihenfolge wurde in 'Benutzerdefinierte Sortierreihenfolge' geändert"
 #: src/Layouts/ItemBoard.vala:1280 src/Layouts/ItemRow.vala:1678
 #: src/Layouts/ItemBoard.vala:1281 src/Layouts/ItemRow.vala:1690
 #: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemBoard.vala:1294
 #, c-format
 msgid "%s was deleted"
 msgstr "%s wurde gelöscht"
@@ -3603,6 +3618,7 @@ msgstr "%s wurde gelöscht"
 #: src/Layouts/ItemBoard.vala:1281 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemBoard.vala:1282 src/Layouts/ItemRow.vala:1691
 #: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemBoard.vala:1295
 msgid "Undo"
 msgstr "Rückgängig machen"
 
@@ -4760,7 +4776,12 @@ msgstr ""
 "mit deinem Account synchronisiert"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
 msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
 #~ msgid "Snooze for 10 minutes"
