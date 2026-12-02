@@ -490,6 +490,8 @@ public class Dialogs.Project : Adw.Dialog {
 
         if (project.source_type == SourceType.TODOIST) {
             response = yield Services.Todoist.get_default ().update (project);
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            response = yield Services.GoogleTasks.get_default ().update_list (project);
         } else if (project.source_type == SourceType.CALDAV) {
             if (project.is_deck) {
                 response = yield Services.Deck.Core.get_default ().save_board (project);
@@ -524,6 +526,21 @@ public class Dialogs.Project : Adw.Dialog {
 
                 if (response.status) {
                     project.id = response.data;
+                    Services.Store.instance ().insert_project (project);
+                    go_project (project.id);
+                } else {
+                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                    close ();
+                }
+            });
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            project.parent_id = "";
+            project.backend_type = SourceType.GOOGLE_TASKS;
+
+            Services.GoogleTasks.get_default ().add_list.begin (project, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().add_list.end (res);
+
+                if (response.status) {
                     Services.Store.instance ().insert_project (project);
                     go_project (project.id);
                 } else {
