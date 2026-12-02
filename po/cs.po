@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"PO-Revision-Date: 2026-12-02 13:33+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -5162,20 +5162,23 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"Server nepřijal přesunutí úkolu do jiného seznamu. Pokud se připojujete přes "
+"reverzní proxy, zkontrolujte, zda předává hlavičky Host a X-Forwarded-* a "
+"zda povoluje MOVE."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Žádné připojení. Zkontrolujte síť a zkuste to znovu."
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Úkol s dílčími úkoly se v Úkolech Google nemůže stát dílčím úkolem"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google tento seznam nesmazal. Výchozí seznam nelze smazat."
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
