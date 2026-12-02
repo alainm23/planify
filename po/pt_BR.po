@@ -865,6 +865,7 @@ msgstr "Sincronização completa"
 #: core/Services/GoogleTasks/GoogleTasks.vala:544
 #: core/Services/GoogleTasks/GoogleTasks.vala:589
 #: core/Services/GoogleTasks/GoogleTasks.vala:647
+#: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Autenticação expirada"
 
@@ -5324,6 +5325,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
 msgstr ""
 
@@ -5332,6 +5334,7 @@ msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr ""
 

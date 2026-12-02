@@ -88,6 +88,8 @@ public class Services.GoogleTasks : GLib.Object {
             Services.Store.instance ().insert_source (source);
             yield download_avatar (source);
 
+            sync.begin (source);
+
             response.status = true;
             Services.LogService.get_default ().info ("GoogleTasks", "Account added");
         } catch (Error e) {
