@@ -500,6 +500,64 @@ public class Services.GoogleTasks : GLib.Object {
         return response;
     }
 
+    public async HttpResponse add_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        var body = new Json.Object ();
+        body.set_string_member ("title", project.name);
+
+        try {
+            var list = yield request (project.source, "POST", "%s/users/@me/lists".printf (Constants.GOOGLE_TASKS_API), body);
+            project.id = list.get_string_member ("id");
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "add task list", e);
+        }
+
+        return response;
+    }
+
+    public async HttpResponse update_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        var body = new Json.Object ();
+        body.set_string_member ("title", project.name);
+
+        string url = "%s/users/@me/lists/%s".printf (Constants.GOOGLE_TASKS_API, escape (project.id));
+
+        try {
+            yield request (project.source, "PATCH", url, body);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "update task list", e);
+        }
+
+        return response;
+    }
+
+    public async HttpResponse delete_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        string url = "%s/users/@me/lists/%s".printf (Constants.GOOGLE_TASKS_API, escape (project.id));
+
+        try {
+            yield request (project.source, "DELETE", url);
+            response.status = true;
+        } catch (Error e) {
+            if (e is GLib.IOError.NOT_FOUND) {
+                response.status = true;
+            } else {
+                set_error (response, "delete task list", e);
+
+                if (!(e is GLib.IOError.NOT_CONNECTED)) {
+                    response.error = _("Google didn't delete this list. The default list can't be deleted.");
+                }
+            }
+        }
+
+        return response;
+    }
+
     public async HttpResponse delete_task (Objects.Item item) {
         var response = new HttpResponse ();
 

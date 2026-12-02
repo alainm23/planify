@@ -135,7 +135,8 @@ msgstr "CalDAV"
 #: src/Views/Project/Project.vala:598 src/Views/Project/Project.vala:643
 #: src/Views/Scheduled/Scheduled.vala:237
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:848
-#: src/Views/Today.vala:877
+#: src/Views/Today.vala:877 src/Views/Project/Project.vala:600
+#: src/Views/Project/Project.vala:645
 msgid "Priority"
 msgstr "პრიორიტეტი"
 
@@ -208,7 +209,7 @@ msgstr "მიმაგრება"
 #: src/Services/ExportService.vala:73 src/Services/ExportService.vala:57
 #: core/Widgets/DeadlineButton.vala:158 src/Layouts/ItemSortFilter.vala:70
 #: src/Views/Project/Project.vala:595 src/Views/Scheduled/Scheduled.vala:234
-#: src/Views/Today.vala:845
+#: src/Views/Today.vala:845 src/Views/Project/Project.vala:597
 msgid "Deadline"
 msgstr "ვადა"
 
@@ -365,6 +366,7 @@ msgstr "დაგეგმილია"
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:610
 #: src/Views/Project/Project.vala:803 src/Layouts/ItemBoard.vala:831
 #: src/Layouts/ItemBoard.vala:834 src/Layouts/ItemRow.vala:1254
+#: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:805
 msgid "Today"
 msgstr "დღეს"
 
@@ -536,6 +538,7 @@ msgstr "ეს ქმედება შეუქცევადია"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:313
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:421
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
+#: core/Objects/Project.vala:981 src/Views/Project/Project.vala:558
 msgid "Cancel"
 msgstr "გაუქმება"
 
@@ -571,7 +574,7 @@ msgstr "გაუქმება"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:308
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
-#: core/QuickAddCore.vala:1045
+#: core/QuickAddCore.vala:1045 src/Views/Project/Project.vala:559
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -596,6 +599,7 @@ msgstr "წავშალო პროექტი %s?"
 #: core/Objects/Project.vala:981 core/Objects/Project.vala:986
 #: core/Objects/Project.vala:991 core/Objects/Section.vala:467
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:975
+#: core/Objects/Project.vala:977
 msgid "Archive?"
 msgstr "დავაარქივო?"
 
@@ -605,6 +609,7 @@ msgstr "დავაარქივო?"
 #: core/Objects/Project.vala:982 core/Objects/Project.vala:987
 #: core/Objects/Project.vala:992 core/Objects/Section.vala:468
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:976
+#: core/Objects/Project.vala:978
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "ეს დააარქივებს %s-ს და მის ყველა ამოცანას."
@@ -621,6 +626,7 @@ msgstr "ეს დააარქივებს %s-ს და მის ყვ�
 #: src/Views/Project/Project.vala:405 core/Objects/Project.vala:996
 #: core/Objects/Section.vala:472 src/Layouts/SectionRow.vala:722
 #: core/Objects/Project.vala:993 core/Objects/Project.vala:980
+#: core/Objects/Project.vala:982 src/Views/Project/Project.vala:407
 msgid "Archive"
 msgstr "არქივი"
 
@@ -929,6 +935,7 @@ msgstr "სინქრონიზაცია დასრულდა"
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
 #: core/Services/GoogleTasks/GoogleTasks.vala:544
 #: core/Services/GoogleTasks/GoogleTasks.vala:589
+#: core/Services/GoogleTasks/GoogleTasks.vala:647
 msgid "Authentication Expired"
 msgstr ""
 
@@ -1973,6 +1980,7 @@ msgstr[1] ""
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:78
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:594
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:844
+#: src/Views/Project/Project.vala:596
 msgid "Date"
 msgstr "თარიღი"
 
@@ -2271,6 +2279,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
+#: src/Views/Project/Project.vala:468
 msgid "Calendar Sync"
 msgstr ""
 
@@ -2367,11 +2376,13 @@ msgstr "დასრულებული ამოცანების გა�
 #: src/Views/Project/Project.vala:557 src/Views/Project/Project.vala:540
 #: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:546
 #: src/Views/Project/Project.vala:667 src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:548 src/Views/Project/Project.vala:670
 msgid "Delete All Completed Tasks"
 msgstr "ყველა დასრულებული ამოცანის წაშლა"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:560
 #: src/Views/Project/Project.vala:543 src/Views/Project/Project.vala:549
+#: src/Views/Project/Project.vala:551
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2387,6 +2398,7 @@ msgstr[1] "ეს წაშლის %d დასრულებულ ამო
 #: src/Views/Project/Project.vala:697 src/Views/Today.vala:911
 #: src/Layouts/ItemSortFilter.vala:131 src/Views/Project/Project.vala:704
 #: src/Views/Scheduled/Scheduled.vala:277 src/Views/Today.vala:912
+#: src/Views/Project/Project.vala:706
 msgid "Filter By"
 msgstr "ფილტრი"
 
@@ -2405,7 +2417,8 @@ msgstr "ფილტრი"
 #: src/Layouts/ItemSortFilter.vala:88 src/Layouts/ItemSortFilter.vala:280
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:813
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemBoard.vala:842
-#: src/Layouts/ItemRow.vala:1264
+#: src/Layouts/ItemRow.vala:1264 src/Views/Project/Project.vala:617
+#: src/Views/Project/Project.vala:815
 msgid "No Date"
 msgstr "თარიღის გარეშე"
 
@@ -2478,6 +2491,7 @@ msgstr "დაარქივებული პროექტები"
 #: src/Layouts/SectionRow.vala:702 src/Layouts/SectionBoard.vala:625
 #: src/Layouts/SectionRow.vala:712 src/Layouts/SectionRow.vala:719
 #: src/Views/Project/Project.vala:398 src/Layouts/SectionRow.vala:718
+#: src/Views/Project/Project.vala:400
 msgid "Manage Sections"
 msgstr "სექციების მართვა"
 
@@ -2489,6 +2503,7 @@ msgstr "თქვენი სექციების დალაგება 
 #: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:359
 #: src/Views/Project/Project.vala:390 src/Views/Project/Project.vala:365
 #: src/Views/Project/Project.vala:396 src/Dialogs/Section.vala:48
+#: src/Views/Project/Project.vala:367 src/Views/Project/Project.vala:398
 msgid "New Section"
 msgstr "ახალი განყოფილება"
 
@@ -3196,7 +3211,7 @@ msgstr "მორგებული დალაგების მიმდე�
 #: src/Views/Filter.vala:923 src/Views/Today.vala:842 src/Views/Filter.vala:930
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:604
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:593
-#: src/Views/Today.vala:843
+#: src/Views/Today.vala:843 src/Views/Project/Project.vala:595
 msgid "Alphabetically"
 msgstr "ანბანის მიხედვით"
 
@@ -3772,7 +3787,7 @@ msgstr "ახალი პროექტი"
 #: src/Dialogs/Project.vala:70 src/Layouts/ProjectRow.vala:700
 #: src/Views/Project/Project.vala:387 src/Layouts/ProjectRow.vala:709
 #: src/Layouts/ProjectRow.vala:703 src/Views/Project/Project.vala:393
-#: src/Dialogs/Project.vala:72
+#: src/Dialogs/Project.vala:72 src/Views/Project/Project.vala:395
 msgid "Edit Project"
 msgstr "პროექტის რედაქტირება"
 
@@ -3819,6 +3834,7 @@ msgstr ""
 
 #: src/Dialogs/Project.vala:576 src/Dialogs/Project.vala:581
 #: src/Dialogs/Project.vala:585 src/Dialogs/Project.vala:575
+#: src/Dialogs/Project.vala:592
 msgid "Project added successfully!"
 msgstr "პროექტი წარმატებით დაემატა!"
 
@@ -3930,7 +3946,7 @@ msgstr "ჩასწორება"
 #: src/Layouts/SectionRow.vala:720 src/Views/Project/Project.vala:394
 #: src/Layouts/ItemBoard.vala:848 src/Layouts/SectionRow.vala:719
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Layouts/ItemRow.vala:1418
+#: src/Layouts/ItemRow.vala:1418 src/Views/Project/Project.vala:396
 msgid "Duplicate"
 msgstr "დუბლირება"
 
@@ -4093,6 +4109,7 @@ msgstr "განახლება"
 #: src/Layouts/ProjectRow.vala:705 src/Views/Project/Project.vala:400
 #: src/Widgets/ProjectItemRow.vala:154 src/Layouts/ProjectRow.vala:714
 #: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:406
+#: src/Views/Project/Project.vala:408
 msgid "Delete Project"
 msgstr "პროექტის წაშლა"
 
@@ -4458,40 +4475,47 @@ msgid "New Task"
 msgstr "ახალი ამოცანა"
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
+#: src/Views/Project/Project.vala:365
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:421
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
+#: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 msgid "Project Deadline"
 msgstr ""
 
 #: src/Views/Project/Project.vala:394 src/Views/Project/Project.vala:400
+#: src/Views/Project/Project.vala:402
 msgid "Select"
 msgstr "არჩევა"
 
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:401
+#: src/Views/Project/Project.vala:403
 msgid "Paste"
 msgstr "ჩასმა"
 
 #: src/Views/Project/Project.vala:396 src/Views/Project/Project.vala:515
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:402
-#: src/Views/Project/Project.vala:521
+#: src/Views/Project/Project.vala:521 src/Views/Project/Project.vala:404
+#: src/Views/Project/Project.vala:523
 msgid "Expand All"
 msgstr "ყველას ამოკეცვა"
 
 #: src/Views/Project/Project.vala:519 src/Views/Project/Project.vala:536
-#: src/Views/Project/Project.vala:525
+#: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
 msgid "Collapse All"
 msgstr "ყველას ჩაკეცვა"
 
 #: src/Views/Project/Project.vala:535 src/Views/Project/Project.vala:582
 #: src/Views/Project/Project.vala:565 src/Views/Project/Project.vala:571
+#: src/Views/Project/Project.vala:573
 msgid "List"
 msgstr "ჩამონათვალი"
 
 #: src/Views/Project/Project.vala:541 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:577
+#: src/Views/Project/Project.vala:579
 msgid "Board"
 msgstr "ბორდი"
 
@@ -4500,12 +4524,13 @@ msgstr "ბორდი"
 #: src/Views/Filter.vala:918 src/Views/Today.vala:839 src/Views/Filter.vala:925
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:600
 #: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:589
-#: src/Views/Today.vala:840
+#: src/Views/Today.vala:840 src/Views/Project/Project.vala:591
 msgid "Sorting"
 msgstr "დალაგება"
 
 #: src/Views/Project/Project.vala:556 src/Views/Project/Project.vala:603
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:592
+#: src/Views/Project/Project.vala:594
 msgid "Custom sort order"
 msgstr "დალაგების მომხმარებლის მიმდევრობა"
 
@@ -4516,7 +4541,7 @@ msgstr "დალაგების მომხმარებლის მი�
 #: src/Views/Project/Project.vala:589 src/Views/Project/Project.vala:595
 #: src/Views/Today.vala:845 src/Layouts/ItemSortFilter.vala:71
 #: src/Views/Project/Project.vala:596 src/Views/Scheduled/Scheduled.vala:235
-#: src/Views/Today.vala:846
+#: src/Views/Today.vala:846 src/Views/Project/Project.vala:598
 msgid "Date Added"
 msgstr "დამატებულია"
 
@@ -4527,7 +4552,7 @@ msgstr "დამატებულია"
 #: src/Views/Project/Project.vala:590 src/Views/Project/Project.vala:596
 #: src/Views/Today.vala:846 src/Layouts/ItemSortFilter.vala:72
 #: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:236
-#: src/Views/Today.vala:847
+#: src/Views/Today.vala:847 src/Views/Project/Project.vala:599
 msgid "Date Modified"
 msgstr ""
 
@@ -4536,7 +4561,7 @@ msgstr ""
 #: src/Views/Filter.vala:936 src/Layouts/ItemSortFilter.vala:74
 #: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:593
 #: src/Views/Project/Project.vala:599 src/Layouts/ItemSortFilter.vala:75
-#: src/Views/Project/Project.vala:600
+#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:602
 msgid "Ascending Order"
 msgstr "აღმავალი მიმდევრობით"
 
@@ -4545,7 +4570,7 @@ msgstr "აღმავალი მიმდევრობით"
 #: src/Views/Filter.vala:940 src/Layouts/ItemSortFilter.vala:78
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:599
 #: src/Views/Project/Project.vala:605 src/Layouts/ItemSortFilter.vala:79
-#: src/Views/Project/Project.vala:606
+#: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:608
 msgid "Duedate"
 msgstr "შესრულების დრო"
 
@@ -4557,7 +4582,7 @@ msgstr "შესრულების დრო"
 #: src/Layouts/ItemSortFilter.vala:282 src/Views/Project/Project.vala:619
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:608
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:609
+#: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
 msgid "All (default)"
 msgstr "ყველა (ნაგულისხმევი)"
 
@@ -4572,6 +4597,7 @@ msgstr "ყველა (ნაგულისხმევი)"
 #: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:804
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
 #: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:805
+#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 msgid "This Week"
 msgstr "ამ კვირაში"
 
@@ -4586,6 +4612,7 @@ msgstr "ამ კვირაში"
 #: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:806
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:807
+#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 msgid "Next 7 Days"
 msgstr "შემდეგი 7 დღე"
 
@@ -4600,6 +4627,7 @@ msgstr "შემდეგი 7 დღე"
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:808
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:809
+#: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 msgid "This Month"
 msgstr "ამ თვეში"
 
@@ -4614,6 +4642,7 @@ msgstr "ამ თვეში"
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:810
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:811
+#: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 msgid "Next 30 Days"
 msgstr "შემდეგი 30 დღე"
 
@@ -4624,7 +4653,7 @@ msgstr "შემდეგი 30 დღე"
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:620
 #: src/Views/Today.vala:854 src/Layouts/ItemSortFilter.vala:93
 #: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:244
-#: src/Views/Today.vala:855
+#: src/Views/Today.vala:855 src/Views/Project/Project.vala:623
 msgid "P1"
 msgstr "P1"
 
@@ -4635,7 +4664,7 @@ msgstr "P1"
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:626
 #: src/Views/Today.vala:860 src/Layouts/ItemSortFilter.vala:98
 #: src/Views/Project/Project.vala:627 src/Views/Scheduled/Scheduled.vala:250
-#: src/Views/Today.vala:861
+#: src/Views/Today.vala:861 src/Views/Project/Project.vala:629
 msgid "P2"
 msgstr "P2"
 
@@ -4646,7 +4675,7 @@ msgstr "P2"
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:632
 #: src/Views/Today.vala:866 src/Layouts/ItemSortFilter.vala:103
 #: src/Views/Project/Project.vala:633 src/Views/Scheduled/Scheduled.vala:256
-#: src/Views/Today.vala:867
+#: src/Views/Today.vala:867 src/Views/Project/Project.vala:635
 msgid "P3"
 msgstr "P3"
 
@@ -4657,7 +4686,7 @@ msgstr "P3"
 #: src/Views/Project/Project.vala:632 src/Views/Project/Project.vala:638
 #: src/Views/Today.vala:872 src/Layouts/ItemSortFilter.vala:108
 #: src/Views/Project/Project.vala:639 src/Views/Scheduled/Scheduled.vala:262
-#: src/Views/Today.vala:873
+#: src/Views/Today.vala:873 src/Views/Project/Project.vala:641
 msgid "P4"
 msgstr "P4"
 
@@ -4668,7 +4697,7 @@ msgstr "P4"
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:645
 #: src/Views/Today.vala:879 src/Layouts/ItemSortFilter.vala:115
 #: src/Views/Project/Project.vala:646 src/Views/Scheduled/Scheduled.vala:269
-#: src/Views/Today.vala:880
+#: src/Views/Today.vala:880 src/Views/Project/Project.vala:648
 msgid "Filter by Labels"
 msgstr "ჭდეებით გაფილტვრა"
 
@@ -4676,7 +4705,7 @@ msgstr "ჭდეებით გაფილტვრა"
 #: src/Views/Today.vala:902 src/Views/Project/Project.vala:660
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:649
 #: src/Views/Today.vala:903 src/Views/Project/Project.vala:650
-#: src/Views/Today.vala:904
+#: src/Views/Today.vala:904 src/Views/Project/Project.vala:652
 msgid "Show Completed"
 msgstr ""
 
@@ -4684,13 +4713,13 @@ msgstr ""
 #: src/Views/Today.vala:903 src/Views/Project/Project.vala:661
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:650
 #: src/Views/Today.vala:904 src/Views/Project/Project.vala:651
-#: src/Views/Today.vala:905
+#: src/Views/Today.vala:905 src/Views/Project/Project.vala:653
 msgid "Display completed tasks in the list"
 msgstr ""
 
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:667
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:656
-#: src/Views/Project/Project.vala:657
+#: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
 msgid "Search completed tasks"
 msgstr "დასრულებული ამოცანების ძებნა"
 
@@ -4699,6 +4728,7 @@ msgstr "დასრულებული ამოცანების ძე�
 #: src/Views/Filter.vala:982 src/Layouts/ItemSortFilter.vala:120
 #: src/Views/Project/Project.vala:694 src/Views/Project/Project.vala:688
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
+#: src/Views/Project/Project.vala:697
 msgid "Sort By"
 msgstr "დახარისხება"
 
@@ -5471,6 +5501,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
 #: core/Services/GoogleTasks/GoogleTasks.vala:545
 #: core/Services/GoogleTasks/GoogleTasks.vala:590
+#: core/Services/GoogleTasks/GoogleTasks.vala:648
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5517,11 +5548,16 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
+#: core/Services/GoogleTasks/GoogleTasks.vala:617
 msgid "No connection. Check your network and try again."
 msgstr ""
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:553
+msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr ""
 
 #, fuzzy, c-format

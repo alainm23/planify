@@ -260,7 +260,9 @@ public class Views.Project : Adw.Bin {
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
         menu_box.append (add_task_item);
-        menu_box.append (add_section_item);
+        if (project.source_type != SourceType.GOOGLE_TASKS) {
+            menu_box.append (add_section_item);
+        }
 
         context_menu = new Gtk.Popover () {
             has_arrow = false,
@@ -873,6 +875,10 @@ public class Views.Project : Adw.Bin {
     }
 
     public void prepare_new_section () {
+        if (project.source_type == SourceType.GOOGLE_TASKS) {
+            return;
+        }
+
         var dialog = new Dialogs.Section.new (project);
         dialog.present (Planify._instance.main_window);
     }
