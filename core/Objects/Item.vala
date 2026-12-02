@@ -2271,14 +2271,12 @@ public class Objects.Item : Objects.BaseObject {
         return moved;
     }
 
-    // Google Tasks moves tasks between the lists of one account only, and has no sections.
     private async bool move_google (Objects.Project destination, string _section_id, bool notify = true) {
         if (destination.source_id != this.project.source_id) {
             yield Util.get_default ().move_backend_type_item (this, destination, "", notify);
             return true;
         }
 
-        // Same list: there is nothing to send to Google.
         if (destination.id == project_id) {
             return true;
         }
@@ -2298,8 +2296,7 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         _move (destination.id, "", notify);
-
-        // Reconcile with Google, for example the subtasks that moved along with the task.
+        
         Services.GoogleTasks.get_default ().sync.begin (destination.source);
         return true;
     }

@@ -282,7 +282,6 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         reset_new_label_color ();
         label.source_id = source.id;
 
-        // Google Tasks has no labels: they are kept only in this app.
         if (source.source_type == SourceType.LOCAL || source.source_type == SourceType.CALDAV ||
             source.source_type == SourceType.GOOGLE_TASKS) {
             label.id = Util.get_default ().generate_id (label);

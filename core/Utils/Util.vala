@@ -859,7 +859,6 @@ We hope you’ll enjoy using Planify!""");
                 yield add_final_duplicate_item (new_item, item, notify);
             }
         } else if (target_project.source_type == SourceType.GOOGLE_TASKS) {
-            // Google Tasks has one level of subtasks: nest under the top-level parent.
             var parent_item = Services.Store.instance ().get_item (new_item.parent_id);
             if (parent_item != null && parent_item.has_parent) {
                 new_item.parent_id = parent_item.parent_id;
