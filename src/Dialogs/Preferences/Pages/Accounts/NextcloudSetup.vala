@@ -45,9 +45,8 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
     }
 
     construct {
-        var icon = new Gtk.Image.from_icon_name ("cloud-outline-thick-symbolic") {
-            pixel_size = 48,
-            css_classes = { "dimmed" }
+        var icon = new Gtk.Image.from_icon_name ("nextcloud") {
+            pixel_size = 94
         };
 
         var title_label = new Gtk.Label (_("Connect to Nextcloud")) {
