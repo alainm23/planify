@@ -590,6 +590,8 @@ public class Services.Todoist : GLib.Object {
                     if (reminder != null) {
                         if (node_is_deleted (_node)) {
                             Services.Store.instance ().delete_reminder (reminder);
+                        } else if (reminder.update_time_from_json (_node)) {
+                            Services.Store.instance ().update_reminder (reminder);
                         }
                     } else {
                         reminder = new Objects.Reminder.from_json (_node);

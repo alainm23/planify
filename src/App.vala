@@ -238,17 +238,35 @@ public class Planify : Adw.Application {
 
         var complete = new SimpleAction ("complete", VariantType.STRING);
         complete.activate.connect ((parameter) => {
-            var item = Services.Store.instance ().get_item (parameter.get_string ());
-            if (item != null) {
-                if (item.due.is_recurring && !item.due.is_recurrency_end) {
-                    item.update_next_recurrency.begin ((obj, res) => {
-                        item.update_next_recurrency.end (res);
-                    });
-                } else {
-                    item.checked = true;
-                    item.completed_at = new GLib.DateTime.now_local ().to_string ();
-                    Services.Store.instance ().complete_item (item, false);
+            // "item_id|due date of the occurrence". Older notifications only have the id.
+            string[] parts = parameter.get_string ().split ("|", 2);
+            string occurrence = parts.length > 1 ? parts[1] : "";
+
+            var item = Services.Store.instance ().get_item (parts[0]);
+            if (item == null || item.checked) {
+                return;
+            }
+
+            if (item.due.is_recurring && !item.due.is_recurrency_end) {
+                if (occurrence != "" && item.due.date != occurrence) {
+                    return;
                 }
+
+                item.update_next_recurrency.begin ((obj, res) => {
+                    item.update_next_recurrency.end (res);
+                });
+            } else {
+                item.checked = true;
+                item.completed_at = new GLib.DateTime.now_local ().to_string ();
+
+                item.complete_item.begin (false, (obj, res) => {
+                    HttpResponse response = item.complete_item.end (res);
+                    if (!response.status) {
+                        item.checked = false;
+                        item.completed_at = "";
+                        Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                    }
+                });
             }
         });
 
