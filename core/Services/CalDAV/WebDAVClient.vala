@@ -154,6 +154,18 @@ public class Services.CalDAV.WebDAVClient : GLib.Object {
             }
         }
 
+        // Some servers (e.g. Vikunja) answer any unknown path with their web app as
+        // "200 OK" text/html. That isn't a WebDAV result, so don't count it as success.
+        if (ok && method != "GET" && msg.status_code == Soup.Status.OK) {
+            string? response_type = msg.response_headers.get_content_type (null);
+            if (response_type != null && response_type == "text/html") {
+                Services.LogService.get_default ().error ("WebDAV", "%s %s: the server answered with a web page, not a CalDAV response".printf (method, abs_url));
+                throw new GLib.IOError.FAILED (
+                    "%s %s failed: the server answered with a web page, not a CalDAV response".printf (method, abs_url)
+                );
+            }
+        }
+
         if (!ok) {
             var response_text = (string) response.get_data ();
             Services.LogService.get_default ().error ("WebDAV", "%s %s failed: HTTP %u %s".printf (method, abs_url, msg.status_code, msg.reason_phrase ?? ""));
