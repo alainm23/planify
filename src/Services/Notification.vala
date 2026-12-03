@@ -59,8 +59,6 @@ public class Services.Notification : GLib.Object {
             return false;
         }
 
-        // Todoist keeps the reminder on its server and sends it back on later syncs: deleting
-        // it here would bring it back as new and fire it again.
         if (item.project.source_type == SourceType.TODOIST) {
             return true;
         }
@@ -81,7 +79,6 @@ public class Services.Notification : GLib.Object {
         }
     }
 
-    // The notification id is the reminder id, so firing again replaces the one on screen.
     private void fire_reminder (Objects.Reminder reminder) {
         GLib.Notification notification = build_notification (reminder);
         Planify.instance.send_notification (reminder.id, notification);
@@ -198,7 +195,6 @@ public class Services.Notification : GLib.Object {
         notification.set_icon (new ThemedIcon ("io.github.alainm23.planify"));
         notification.set_priority (GLib.NotificationPriority.URGENT);
         notification.set_default_action_and_target_value ("show-item", new Variant.string (reminder.item_id));
-        // The occurrence goes with the item id, so a second click doesn't skip the next one.
         notification.add_button_with_target_value (
             _("Complete"), "app.complete",
             new Variant.string ("%s|%s".printf (reminder.item_id, reminder.item.due.date))

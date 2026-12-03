@@ -118,10 +118,6 @@ public class Objects.Reminder : Objects.BaseObject {
         update_time_from_json (node);
     }
 
-    /*
-     * Applies the time of a Todoist reminder. Returns true when it changed, so a reminder
-     * that already fired becomes pending again only when Todoist moved it.
-     */
     public bool update_time_from_json (Json.Node node) {
         var object = node.get_object ();
         string old_time = datetime_or_empty ();

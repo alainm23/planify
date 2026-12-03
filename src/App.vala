@@ -248,7 +248,6 @@ public class Planify : Adw.Application {
             }
 
             if (item.due.is_recurring && !item.due.is_recurrency_end) {
-                // Already moved past the occurrence this notification was about.
                 if (occurrence != "" && item.due.date != occurrence) {
                     return;
                 }
@@ -260,7 +259,6 @@ public class Planify : Adw.Application {
                 item.checked = true;
                 item.completed_at = new GLib.DateTime.now_local ().to_string ();
 
-                // Through the item, so the change is also sent to Todoist or CalDAV.
                 item.complete_item.begin (false, (obj, res) => {
                     HttpResponse response = item.complete_item.end (res);
                     if (!response.status) {

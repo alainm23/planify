@@ -591,7 +591,6 @@ public class Services.Todoist : GLib.Object {
                         if (node_is_deleted (_node)) {
                             Services.Store.instance ().delete_reminder (reminder);
                         } else if (reminder.update_time_from_json (_node)) {
-                            // Moved on Todoist (e.g. to the next occurrence): pending again.
                             Services.Store.instance ().update_reminder (reminder);
                         }
                     } else {
