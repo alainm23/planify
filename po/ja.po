@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-03 15:05+0000\n"
+"PO-Revision-Date: 2026-12-03 15:59+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -197,11 +197,11 @@ msgstr "日付なし"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
 msgid "Completed"
-msgstr "完了済み"
+msgstr "実行済み"
 
 #: core/Objects/Filters/Completed.vala:34
 msgid "completed"
-msgstr "完了済み"
+msgstr "実行済み"
 
 #: core/Objects/Filters/Completed.vala:34
 msgid "logbook"
