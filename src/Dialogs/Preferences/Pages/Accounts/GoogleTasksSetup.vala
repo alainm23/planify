@@ -20,8 +20,6 @@
 public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pages.BasePage {
     public Accounts accounts_page { get; construct; }
 
-    private const string PRIVACY_URL = "https://useplanify.com/privacy-policy#google-user-data";
-
     private Gtk.Label description_label;
     private Widgets.LoadingButton login_button;
     private Gtk.Button cancel_button;
@@ -77,7 +75,7 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
         };
         privacy_label.set_markup ("%s <a href=\"%s\">%s</a>".printf (
             GLib.Markup.escape_text (_("Your tasks are stored on this device and in your Google account.")),
-            PRIVACY_URL,
+            Constants.GOOGLE_PRIVACY_URL,
             GLib.Markup.escape_text (_("Privacy Policy"))
         ));
 
