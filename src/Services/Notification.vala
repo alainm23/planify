@@ -53,13 +53,17 @@ public class Services.Notification : GLib.Object {
     }
 
     // Recurring tasks keep their reminders so they also fire on the next occurrences.
-    // Todoist keeps reminders on its server, so it keeps the previous behavior.
     private bool keeps_after_firing (Objects.Reminder reminder) {
         var item = reminder.item;
-        return item != null && item.project != null &&
-               item.project.source_type != SourceType.TODOIST &&
-               item.due.is_recurring && !item.due.is_recurrency_end &&
-               !one_shot_reminders.contains (reminder.id);
+        if (item == null || item.project == null || one_shot_reminders.contains (reminder.id)) {
+            return false;
+        }
+
+        if (item.project.source_type == SourceType.TODOIST) {
+            return true;
+        }
+
+        return item.due.is_recurring && !item.due.is_recurrency_end;
     }
 
     // Mark the reminder as used: deleted, or remembered for recurring tasks.
@@ -75,9 +79,9 @@ public class Services.Notification : GLib.Object {
         }
     }
 
-    private void fire_reminder (Objects.Reminder reminder, string notification_id) {
+    private void fire_reminder (Objects.Reminder reminder) {
         GLib.Notification notification = build_notification (reminder);
-        Planify.instance.send_notification (notification_id, notification);
+        Planify.instance.send_notification (reminder.id, notification);
         consume_reminder (reminder);
     }
 
@@ -152,7 +156,7 @@ public class Services.Notification : GLib.Object {
         }
 
         if (is_past) {
-            fire_reminder (reminder, reminder.id);
+            fire_reminder (reminder);
         } else if (Utils.Datetime.is_same_day (reminder.datetime, new GLib.DateTime.now_local ())) {
             uint interval = (uint) time_until_now (reminder.datetime);
             string uid = "%u-%u".printf (interval, GLib.Random.next_int ());
@@ -182,7 +186,7 @@ public class Services.Notification : GLib.Object {
             return;
         }
 
-        fire_reminder (reminder, uid);
+        fire_reminder (reminder);
     }
 
     private GLib.Notification build_notification (Objects.Reminder reminder) {
@@ -191,7 +195,10 @@ public class Services.Notification : GLib.Object {
         notification.set_icon (new ThemedIcon ("io.github.alainm23.planify"));
         notification.set_priority (GLib.NotificationPriority.URGENT);
         notification.set_default_action_and_target_value ("show-item", new Variant.string (reminder.item_id));
-        notification.add_button_with_target_value (_("Complete"), "app.complete", new Variant.string (reminder.item_id));
+        notification.add_button_with_target_value (
+            _("Complete"), "app.complete",
+            new Variant.string ("%s|%s".printf (reminder.item_id, reminder.item.due.date))
+        );
         // TRANSLATORS: Short label for reminder notification button to snooze for 10 minutes. Please keep the number/duration at the beginning (e.g. "10m Snooze") to prevent button text truncation in compact notification dialogs.
         notification.add_button_with_target_value (_("10m Snooze"), "app.snooze-10", new Variant.string (reminder.item_id));
         // TRANSLATORS: Short label for reminder notification button to snooze for 30 minutes. Please keep the number/duration at the beginning (e.g. "30m Snooze") to prevent button text truncation in compact notification dialogs.

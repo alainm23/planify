@@ -20,6 +20,8 @@
 
     <!-- Icons -->
     <file alias="todoist.svg">resources/icons/todoist.svg</file>
+    <file alias="google-tasks.png">resources/icons/google-tasks.png</file>
+    <file alias="nextcloud.svg">resources/icons/nextcloud.svg</file>
     <file alias="cloud.svg">resources/icons/cloud.svg</file>
 
     <!-- Images -->
