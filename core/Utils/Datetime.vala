@@ -80,9 +80,9 @@ public class Utils.Datetime {
         if (is_today (datetime)) {
             return_value = show_today ? _("Today") : "";
         } else if (is_overdue (datetime)) {
-            return_value = _("%s %s ago".printf ((days * -1).to_string (), days > 1 ? _("days") : _("day")));
+            return_value = _("%s %s ago").printf ((days * -1).to_string (), days > 1 ? _("days") : _("day"));
         } else {
-            return_value = _("%s %s left".printf ((days + 1).to_string (), days > 1 ? _("days") : _("day")));
+            return_value = _("%s %s left").printf ((days + 1).to_string (), days > 1 ? _("days") : _("day"));
         }
 
         return return_value;

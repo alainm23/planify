@@ -774,6 +774,11 @@ msgstr "Todoist 已經更新其 API。請在〔偏好設定〕中重新連接您
 msgid "Yesterday"
 msgstr "昨日"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s 之前"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "日"
@@ -781,11 +786,6 @@ msgstr "日"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "日"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s 之前"
 
 #: core/Utils/Datetime.vala:85
 #, c-format

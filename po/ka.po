@@ -1122,6 +1122,11 @@ msgstr ""
 msgid "Yesterday"
 msgstr "გუშინ"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s-ის წინ"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "დღე"
@@ -1129,11 +1134,6 @@ msgstr "დღე"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "დღე"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s-ის წინ"
 
 #: core/Utils/Datetime.vala:85
 #, c-format

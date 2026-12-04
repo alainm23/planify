@@ -780,6 +780,11 @@ msgstr ""
 msgid "Yesterday"
 msgstr "אתמול"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr ""
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "ימים"
@@ -787,11 +792,6 @@ msgstr "ימים"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "יום"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr ""
 
 #: core/Utils/Datetime.vala:85
 #, c-format

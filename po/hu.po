@@ -794,6 +794,11 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Tegnap"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s ezelőtt"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "napok"
@@ -801,11 +806,6 @@ msgstr "napok"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "nap"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s ezelőtt"
 
 #: core/Utils/Datetime.vala:85
 #, c-format

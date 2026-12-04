@@ -910,6 +910,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Gestern"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "vor %s %s"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "Tage"
@@ -917,12 +923,6 @@ msgstr "Tage"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "Tag"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "vor %s %s"
 
 # # c-format
 #: core/Utils/Datetime.vala:85

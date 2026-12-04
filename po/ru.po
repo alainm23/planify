@@ -1161,6 +1161,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Вчера"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s назад"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "д."
@@ -1168,12 +1174,6 @@ msgstr "д."
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "день"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s назад"
 
 # # c-format
 #: core/Utils/Datetime.vala:85

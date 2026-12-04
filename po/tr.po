@@ -1110,6 +1110,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Dün"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s önce"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "günler"
@@ -1117,12 +1123,6 @@ msgstr "günler"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "gün"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s önce"
 
 # # c-format
 #: core/Utils/Datetime.vala:85

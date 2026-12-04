@@ -790,6 +790,11 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Кеше"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s бұрын"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "күн"
@@ -797,11 +802,6 @@ msgstr "күн"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "күн"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s бұрын"
 
 #: core/Utils/Datetime.vala:85
 #, c-format
