@@ -3605,19 +3605,19 @@ msgstr "複製備份至 %s 失敗"
 msgid "Delete Backup"
 msgstr "刪除備份"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "備份已經成功匯入"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify 將會重新啟動以套用變更"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "立即重新啟動"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Planify 備份檔案"
 

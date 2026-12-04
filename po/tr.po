@@ -3726,19 +3726,19 @@ msgstr "Yedekleme dosyası %s konumuna kopyalanamadı"
 msgid "Delete Backup"
 msgstr "Yedek Oluştur"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Yedek Başarıyla İçe Aktarıldı"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Değişiklikleri uygulamak için Planify yeniden başlatılacak"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Yeniden Başlat"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Planify Yedek Dosyaları"
 

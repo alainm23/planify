@@ -3739,19 +3739,19 @@ msgstr "Falha ao copiar o backup para %s"
 msgid "Delete Backup"
 msgstr "Excluir Backup"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Backup importado com sucesso"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify será reiniciado para aplicar as alterações"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Reiniciar agora"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Planeje Arquivos de Backup"
 

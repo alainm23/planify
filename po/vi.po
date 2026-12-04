@@ -3657,19 +3657,19 @@ msgstr ""
 msgid "Delete Backup"
 msgstr "Xóa Sao Lưu"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Nhập Sao Lưu Thành Công"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify sẽ khởi động lại để áp dụng các thay đổi"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Khởi Động Lại Ngay"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Tệp Sao Lưu Planify"
 

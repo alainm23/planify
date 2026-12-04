@@ -3686,19 +3686,19 @@ msgstr "Gagal menyalin cadangan ke %s"
 msgid "Delete Backup"
 msgstr "Hapus Cadangan"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Cadangan Berhasil Diimpor"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify akan dimulai ulang untuk menerapkan perubahan"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Mulai Ulang Sekarang"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Berkas Cadangan Planify"
 
