@@ -41,6 +41,7 @@ msgstr "Tugas"
 #: src/Layouts/ItemRow.vala:1266 src/Dialogs/Preferences/Pages/Backup.vala:697
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemBoard.vala:843
 #: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemRow.vala:1270
 msgid "Labels"
 msgstr "Label"
 
@@ -183,7 +184,7 @@ msgstr "Konten"
 #: src/Layouts/ItemRow.vala:2106 src/Dialogs/Project.vala:153
 #: src/Layouts/ItemRow.vala:2118 src/Dialogs/Section.vala:93
 #: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemRow.vala:2125
-#: src/Layouts/ItemRow.vala:2135
+#: src/Layouts/ItemRow.vala:2135 src/Layouts/ItemRow.vala:2152
 msgid "Description"
 msgstr "Deskripsi"
 
@@ -201,7 +202,8 @@ msgstr "Terjadwal"
 #: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemBoard.vala:824
 #: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemBoard.vala:827
 #: src/Layouts/ItemBoard.vala:840 src/Layouts/ItemRow.vala:1247
-#: src/Layouts/ItemRow.vala:1262
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemBoard.vala:829
+#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1264
 msgid "Pin"
 msgstr "Sematkan"
 
@@ -370,6 +372,7 @@ msgstr "akan datang"
 #: src/Views/Project/Project.vala:803 src/Layouts/ItemBoard.vala:831
 #: src/Layouts/ItemBoard.vala:834 src/Layouts/ItemRow.vala:1254
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:805
+#: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemRow.vala:1256
 msgid "Today"
 msgstr "Hari ini"
 
@@ -389,6 +392,7 @@ msgstr "hari ini"
 #: src/Layouts/ItemRow.vala:1255 src/Layouts/ItemBoard.vala:833
 #: core/Widgets/DeadlineButton.vala:223 src/Layouts/ItemBoard.vala:834
 #: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 msgid "Tomorrow"
 msgstr "Besok"
 
@@ -420,6 +424,7 @@ msgstr "tanpa label"
 #: core/Objects/Item.vala:1658 core/Objects/Item.vala:1738
 #: core/Objects/Item.vala:1751 core/Objects/Item.vala:1773
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
+#: core/Objects/Item.vala:1867
 msgid "Deadline:"
 msgstr "Tenggat:"
 
@@ -430,7 +435,7 @@ msgstr "Tenggat:"
 #: core/Objects/Item.vala:1675 core/Objects/Item.vala:1683
 #: core/Objects/Item.vala:1763 core/Objects/Item.vala:1776
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
-#: core/Objects/Item.vala:1891
+#: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 msgid "Task copied to clipboard"
 msgstr "Tugas disalin ke papan klip"
 
@@ -441,6 +446,7 @@ msgstr "Tugas disalin ke papan klip"
 #: core/Objects/Item.vala:1700 core/Objects/Item.vala:1780
 #: core/Objects/Item.vala:1793 core/Objects/Item.vala:1815
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
+#: core/Objects/Item.vala:1909
 msgid "iCalendar Files"
 msgstr "File iCalendar"
 
@@ -451,6 +457,7 @@ msgstr "File iCalendar"
 #: core/Objects/Item.vala:1716 core/Objects/Item.vala:1796
 #: core/Objects/Item.vala:1809 core/Objects/Item.vala:1831
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
+#: core/Objects/Item.vala:1925
 msgid "Task exported successfully"
 msgstr "Tugas berhasil diekspor"
 
@@ -466,6 +473,7 @@ msgstr "Tugas berhasil diekspor"
 #: core/Objects/Item.vala:2254 core/Objects/Item.vala:2256
 #: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
 #: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
+#: core/Objects/Item.vala:2386
 #, c-format
 msgid "Moved to %s"
 msgstr "Dipindahkan ke %s"
@@ -493,6 +501,8 @@ msgstr "Hapus label %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:305
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:234
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:311
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 msgid "This can not be undone"
 msgstr "Ini tidak dapat dibatalkan"
 
@@ -551,6 +561,9 @@ msgstr "Ini tidak dapat dibatalkan"
 #: core/Objects/Project.vala:981 src/Views/Project/Project.vala:558
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:117
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 msgid "Cancel"
 msgstr "Batal"
 
@@ -587,6 +600,8 @@ msgstr "Batal"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
 #: core/QuickAddCore.vala:1045 src/Views/Project/Project.vala:559
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 msgid "Delete"
 msgstr "Hapus"
 
@@ -1548,12 +1563,13 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Tindak Lanjut"
 
 #: core/Utils/Util.vala:936 core/Utils/Util.vala:949 core/Utils/Util.vala:971
-#: core/Utils/Util.vala:982 core/Utils/Util.vala:997
+#: core/Utils/Util.vala:982 core/Utils/Util.vala:997 core/Utils/Util.vala:1032
 msgid "Task duplicated"
 msgstr "Tugas diduplikasi"
 
 #: core/Utils/Util.vala:972 core/Utils/Util.vala:985 core/Utils/Util.vala:1007
 #: core/Utils/Util.vala:1018 core/Utils/Util.vala:1033
+#: core/Utils/Util.vala:1068
 msgid "Section duplicated"
 msgstr "Bagian diduplikasi"
 
@@ -1561,48 +1577,56 @@ msgstr "Bagian diduplikasi"
 #: core/Utils/Util.vala:1037 core/Utils/Util.vala:1033
 #: core/Utils/Util.vala:1059 core/Utils/Util.vala:1044
 #: core/Utils/Util.vala:1070 core/Utils/Util.vala:1085
+#: core/Utils/Util.vala:1094 core/Utils/Util.vala:1120
 msgid "Project duplicated"
 msgstr "Proyek diduplikasi"
 
 #: core/Utils/Util.vala:1066 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1079 core/Utils/Util.vala:1101
 #: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
+#: core/Utils/Util.vala:1162
 msgid "At due time"
 msgstr "Pada waktu jatuh tempo"
 
 #: core/Utils/Util.vala:1069 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1082 core/Utils/Util.vala:1104
 #: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1165
 msgid "10 minutes before"
 msgstr "10 menit sebelumnya"
 
 #: core/Utils/Util.vala:1072 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1085 core/Utils/Util.vala:1107
 #: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
+#: core/Utils/Util.vala:1168
 msgid "30 minutes before"
 msgstr "30 menit sebelumnya"
 
 #: core/Utils/Util.vala:1075 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1088 core/Utils/Util.vala:1110
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
+#: core/Utils/Util.vala:1171
 msgid "45 minutes before"
 msgstr "45 menit sebelumnya"
 
 #: core/Utils/Util.vala:1078 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1091 core/Utils/Util.vala:1113
 #: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
+#: core/Utils/Util.vala:1174
 msgid "1 hour before"
 msgstr "1 jam sebelumnya"
 
 #: core/Utils/Util.vala:1081 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1094 core/Utils/Util.vala:1116
 #: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
+#: core/Utils/Util.vala:1177
 msgid "2 hours before"
 msgstr "2 jam sebelumnya"
 
 #: core/Utils/Util.vala:1084 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1119
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
+#: core/Utils/Util.vala:1180
 msgid "3 hours before"
 msgstr "3 jam sebelumnya"
 
@@ -1772,7 +1796,8 @@ msgstr "Waktu"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: src/Layouts/ItemRow.vala:1194 src/Layouts/ItemBoard.vala:745
 #: src/Layouts/ItemBoard.vala:746 src/Layouts/ItemBoard.vala:749
-#: src/Layouts/ItemRow.vala:1196
+#: src/Layouts/ItemRow.vala:1196 src/Layouts/ItemBoard.vala:751
+#: src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "sampai"
 
@@ -1791,7 +1816,8 @@ msgstr "sampai"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: src/Layouts/ItemRow.vala:1197 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
-#: src/Layouts/ItemRow.vala:1199
+#: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
+#: src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "selama"
 
@@ -1810,7 +1836,8 @@ msgstr "selama"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: src/Layouts/ItemRow.vala:1197 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
-#: src/Layouts/ItemRow.vala:1199
+#: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
+#: src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "kali"
 
@@ -1829,7 +1856,8 @@ msgstr "kali"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: src/Layouts/ItemRow.vala:1197 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
-#: src/Layouts/ItemRow.vala:1199
+#: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
+#: src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "kali"
 
@@ -1998,6 +2026,7 @@ msgstr "Setelah"
 #: src/Layouts/ItemRow.vala:1350 src/Layouts/ItemBoard.vala:903
 #: src/Layouts/ItemBoard.vala:904 src/Layouts/ItemBoard.vala:907
 #: src/Layouts/ItemRow.vala:1352 core/Widgets/MarkdownEditor.vala:1442
+#: src/Layouts/ItemBoard.vala:909 src/Layouts/ItemRow.vala:1354
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -2201,7 +2230,7 @@ msgstr "Tekan Enter untuk membuat dan menetapkannya"
 #: src/Layouts/ItemRow.vala:2108 src/Layouts/ItemRow.vala:2116
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
-#: src/Layouts/ItemRow.vala:2145
+#: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 msgid "Task description"
 msgstr "Deskripsi tugas"
 
@@ -2356,7 +2385,8 @@ msgstr "Harus dikerjakan"
 #: src/Services/Notification.vala:140 src/Services/Notification.vala:194
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1271
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:199 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1273
 msgid "Complete"
 msgstr "Selesai"
 
@@ -2528,7 +2558,8 @@ msgstr "Minggu Depan"
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:813
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemRow.vala:1264 src/Views/Project/Project.vala:617
-#: src/Views/Project/Project.vala:815
+#: src/Views/Project/Project.vala:815 src/Layouts/ItemBoard.vala:844
+#: src/Layouts/ItemRow.vala:1266
 msgid "No Date"
 msgstr "Tanpa Tanggal"
 
@@ -2540,7 +2571,7 @@ msgstr "Selesai"
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1387
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1409
 #: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemRow.vala:1424
-#: src/Layouts/ItemRow.vala:1426
+#: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 msgid "Change History"
 msgstr "Riwayat Perubahan"
 
@@ -2709,6 +2740,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:645
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:422
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 msgid "Change Inbox"
 msgstr "Ubah Kotak Masuk"
 
@@ -2822,6 +2854,7 @@ msgstr "Contoh URL"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:269
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:275
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
 msgstr "Nextcloud Deck Terdeteksi"
 
@@ -2829,6 +2862,7 @@ msgstr "Nextcloud Deck Terdeteksi"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:270
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:277
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:285
 msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
@@ -2840,6 +2874,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:273
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:279
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
 msgstr "Nanti Saja"
 
@@ -2847,6 +2882,7 @@ msgstr "Nanti Saja"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:274
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:281
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
 msgstr "Aktifkan Deck"
 
@@ -2913,6 +2949,7 @@ msgstr "Nextcloud Deck tidak tersedia di server ini"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:244
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:250
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:259
 msgid "Delete Source"
 msgstr "Hapus Sumber"
 
@@ -2924,6 +2961,8 @@ msgstr "Hapus Sumber"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:304
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:233
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:310
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:242
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:328
 msgid "Delete Source?"
 msgstr "Hapus Sumber?"
 
@@ -2931,6 +2970,7 @@ msgstr "Hapus Sumber?"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:380
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:417
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
 msgstr "Tidak Dapat Menghapus Sumber Ini"
 
@@ -2938,6 +2978,7 @@ msgstr "Tidak Dapat Menghapus Sumber Ini"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:381
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:412
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:418
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:436
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
@@ -4023,7 +4064,8 @@ msgstr "Proyek berhasil ditambahkan!"
 #: src/Layouts/ItemRow.vala:1265 src/Layouts/ItemRow.vala:1417
 #: src/Layouts/ItemBoard.vala:841 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemRow.vala:1267
-#: src/Layouts/ItemRow.vala:1419
+#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemBoard.vala:847
+#: src/Layouts/ItemRow.vala:1269 src/Layouts/ItemRow.vala:1421
 msgid "Move"
 msgstr "Pindahkan"
 
@@ -4096,7 +4138,8 @@ msgstr "Buka/Tutup Bilah Samping"
 #: src/Layouts/ItemBoard.vala:824 src/Layouts/ItemBoard.vala:837
 #: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:827
 #: src/Layouts/ItemBoard.vala:840 src/Layouts/ItemRow.vala:1247
-#: src/Layouts/ItemRow.vala:1262
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemBoard.vala:829
+#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1264
 msgid "Unpin"
 msgstr "Lepas sematan"
 
@@ -4104,6 +4147,7 @@ msgstr "Lepas sematan"
 #: src/Layouts/ItemSidebarView.vala:682 src/Layouts/ItemRow.vala:1626
 #: src/Layouts/ItemSidebarView.vala:697 src/Layouts/ItemBoard.vala:663
 #: src/Layouts/ItemBoard.vala:664 src/Layouts/ItemBoard.vala:665
+#: src/Layouts/ItemBoard.vala:667
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Selesai. Kemunculan berikutnya: %s"
@@ -4112,7 +4156,8 @@ msgstr "Selesai. Kemunculan berikutnya: %s"
 #: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemRow.vala:1267
 #: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:844
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemBoard.vala:848
-#: src/Layouts/ItemRow.vala:1270
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:850
+#: src/Layouts/ItemRow.vala:1272
 msgid "Add Subtask"
 msgstr "Tambahkan subtugas"
 
@@ -4120,7 +4165,8 @@ msgstr "Tambahkan subtugas"
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1269
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemBoard.vala:850
-#: src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:852
+#: src/Layouts/ItemRow.vala:1274
 msgid "Edit"
 msgstr "Sunting"
 
@@ -4139,6 +4185,8 @@ msgstr "Sunting"
 #: src/Layouts/ItemBoard.vala:848 src/Layouts/SectionRow.vala:719
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
 #: src/Layouts/ItemRow.vala:1418 src/Views/Project/Project.vala:396
+#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1420
 msgid "Duplicate"
 msgstr "Duplikasi"
 
@@ -4149,7 +4197,8 @@ msgstr "Duplikasi"
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1421
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemRow.vala:1423
+#: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1425
 msgid "Delete Task"
 msgstr "Hapus Tugas"
 
@@ -4161,7 +4210,8 @@ msgstr "Hapus Tugas"
 #: src/Layouts/ItemBoard.vala:1153 src/Layouts/ItemBoard.vala:1154
 #: src/Layouts/ItemRow.vala:1964 src/Layouts/ItemBoard.vala:1157
 #: src/Layouts/ItemRow.vala:1966 src/Layouts/ItemBoard.vala:1164
-#: src/Layouts/ItemRow.vala:1974
+#: src/Layouts/ItemRow.vala:1974 src/Layouts/ItemBoard.vala:1166
+#: src/Layouts/ItemRow.vala:1976
 msgid "Order changed to 'Custom sort order'"
 msgstr "Urutan diubah menjadi 'Urutan pengurutan kustom'"
 
@@ -4173,7 +4223,8 @@ msgstr "Urutan diubah menjadi 'Urutan pengurutan kustom'"
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemBoard.vala:1280
 #: src/Layouts/ItemBoard.vala:1281 src/Layouts/ItemRow.vala:1690
 #: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
-#: src/Layouts/ItemBoard.vala:1294
+#: src/Layouts/ItemBoard.vala:1294 src/Layouts/ItemBoard.vala:1311
+#: src/Layouts/ItemRow.vala:1694
 #, c-format
 msgid "%s was deleted"
 msgstr "%s telah dihapus"
@@ -4186,7 +4237,8 @@ msgstr "%s telah dihapus"
 #: src/Layouts/ItemRow.vala:1679 src/Layouts/ItemBoard.vala:1281
 #: src/Layouts/ItemBoard.vala:1282 src/Layouts/ItemRow.vala:1691
 #: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
-#: src/Layouts/ItemBoard.vala:1295
+#: src/Layouts/ItemBoard.vala:1295 src/Layouts/ItemBoard.vala:1312
+#: src/Layouts/ItemRow.vala:1695
 msgid "Undo"
 msgstr "Batalkan"
 
@@ -4198,19 +4250,20 @@ msgstr "Tambahkan subtugas"
 
 #: src/Layouts/ItemRow.vala:1065 src/Layouts/ItemRow.vala:1070
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
-#: src/Layouts/ItemRow.vala:1076
+#: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 msgid "Hide Sub-tasks"
 msgstr "Sembunyikan subtugas"
 
 #: src/Layouts/ItemRow.vala:1065 src/Layouts/ItemRow.vala:1070
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
-#: src/Layouts/ItemRow.vala:1076
+#: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 msgid "Show Sub-tasks"
 msgstr "Tampilkan subtugas"
 
 #: src/Layouts/ItemRow.vala:1375 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1397 src/Layouts/ItemRow.vala:1400
 #: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemRow.vala:1414
+#: src/Layouts/ItemRow.vala:1416
 msgid "Use as a Note"
 msgstr "Gunakan sebagai Catatan"
 
@@ -4219,18 +4272,21 @@ msgstr "Gunakan sebagai Catatan"
 #: src/Layouts/ItemRow.vala:1403 src/Layouts/ItemRow.vala:1415
 #: src/Widgets/MultiSelectToolbar.vala:283
 #: src/Widgets/MultiSelectToolbar.vala:326 src/Layouts/ItemRow.vala:1417
+#: src/Layouts/ItemRow.vala:1419
 msgid "Copy to Clipboard"
 msgstr "Salin ke Papan Klip"
 
 #: src/Layouts/ItemRow.vala:1381 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemRow.vala:1403 src/Layouts/ItemRow.vala:1406
 #: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemRow.vala:1420
+#: src/Layouts/ItemRow.vala:1422
 msgid "Export as .ics"
 msgstr "Ekspor sebagai .ics"
 
 #: src/Layouts/ItemRow.vala:1389 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1411 src/Layouts/ItemRow.vala:1414
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemRow.vala:1430
 #, c-format
 msgid "Updated: %s"
 msgstr "Diperbarui: %s"
@@ -4238,6 +4294,7 @@ msgstr "Diperbarui: %s"
 #: src/Layouts/ItemRow.vala:1391 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1413 src/Layouts/ItemRow.vala:1416
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1432
 #, c-format
 msgid "Created: %s"
 msgstr "Dibuat: %s"
@@ -4251,7 +4308,7 @@ msgstr "Dibuat: %s"
 #: core/QuickAddCore.vala:962 src/Layouts/ItemRow.vala:2195
 #: core/QuickAddCore.vala:953 src/Layouts/ItemRow.vala:2197
 #: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
-#: src/Layouts/ItemRow.vala:2212
+#: src/Layouts/ItemRow.vala:2212 src/Layouts/ItemRow.vala:2229
 msgid "Add Attachments"
 msgstr "Tambahkan Lampiran"
 
@@ -5444,6 +5501,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1305
 #: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1306
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1308
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 msgid "Pick a Date"
 msgstr ""
 
@@ -5521,6 +5579,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1631 src/Layouts/ItemRow.vala:1634
 #: src/Layouts/ItemRow.vala:1646 src/Layouts/ItemRow.vala:1654
 #: src/Layouts/ItemRow.vala:1666 src/Layouts/ItemRow.vala:1668
+#: src/Layouts/ItemRow.vala:1670
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -5589,12 +5648,14 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1713 src/Layouts/ItemRow.vala:1857
 #: src/Layouts/ItemBoard.vala:1307 src/Layouts/ItemRow.vala:1715
 #: src/Layouts/ItemRow.vala:1859 src/Layouts/ItemBoard.vala:1317
+#: src/Layouts/ItemBoard.vala:1334 src/Layouts/ItemRow.vala:1717
+#: src/Layouts/ItemRow.vala:1861
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1817 src/Layouts/ItemRow.vala:1829
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
-#: src/Layouts/ItemRow.vala:1851
+#: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -5652,6 +5713,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:358
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:364
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
 msgstr ""
 
@@ -5667,6 +5729,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:354
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:387
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:393
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
 msgstr ""
@@ -5674,12 +5737,14 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
 msgstr ""
 

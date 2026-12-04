@@ -126,7 +126,8 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
             hexpand = true,
             margin_start = 12,
             margin_end = 12,
-            margin_top = 24
+            margin_top = 24,
+            margin_bottom = 24
         };
 
         content_box.append (header_box);
@@ -145,7 +146,15 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
             transition_type = Gtk.StackTransitionType.CROSSFADE,
         };
 
-        main_stack.add_named (content_box, "main-page");
+        var scrolled_window = new Gtk.ScrolledWindow () {
+            hexpand = true,
+            vexpand = true,
+            hscrollbar_policy = Gtk.PolicyType.NEVER,
+            vscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+            child = content_box
+        };
+
+        main_stack.add_named (scrolled_window, "main-page");
         main_stack.add_named (loading_page, "loading-page");
 
         var toolbar_view = new Adw.ToolbarView ();

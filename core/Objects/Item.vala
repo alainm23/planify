@@ -149,6 +149,7 @@ public class Objects.Item : Objects.BaseObject {
 
     public int child_order { get; set; default = 0; }
     public int day_order { get; set; default = 0; }
+    public bool just_duplicated = false;
     public bool checked { get; set; default = false; }
     public bool is_deleted { get; set; default = false; }
     public bool is_trash { get; set; default = false; }

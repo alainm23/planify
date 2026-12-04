@@ -910,11 +910,15 @@ We hope you’ll enjoy using Planify!""");
         item.delete_item ();
     }
 
-    public async void duplicate_item (Objects.Item item, string project_id, string section_id = "", string parent_id = "", bool notify = true) {
+    // keep_order: copies inside a duplicated section, project or parent keep the original order.
+    public async void duplicate_item (Objects.Item item, string project_id, string section_id = "", string parent_id = "",
+                                      bool notify = true, bool keep_order = false) {
         var new_item = item.duplicate ();
         new_item.project_id = project_id;
         new_item.section_id = section_id;
         new_item.parent_id = parent_id;
+        new_item.child_order = keep_order ? item.child_order : get_new_child_order (new_item);
+        new_item.just_duplicated = !keep_order;
 
         item.loading = true;
         item.sensitive = false;
@@ -961,6 +965,37 @@ We hope you’ll enjoy using Planify!""");
         }
     }
 
+    public int get_new_child_order (Objects.Item item) {
+        Objects.BaseObject? container = null;
+        if (item.parent_id != "") {
+            container = Services.Store.instance ().get_item (item.parent_id);
+        } else if (item.section_id != "") {
+            container = item.section;
+        } else {
+            container = item.project;
+        }
+
+        if (container == null) {
+            return 0;
+        }
+
+        var siblings = Services.Store.instance ().get_items_by_baseobject (container);
+        if (siblings.size == 0) {
+            return 1000;
+        }
+
+        int min_order = siblings[0].child_order;
+        int max_order = siblings[0].child_order;
+        foreach (Objects.Item sibling in siblings) {
+            min_order = int.min (min_order, sibling.child_order);
+            max_order = int.max (max_order, sibling.child_order);
+        }
+
+        return Services.Settings.get_default ().get_new_task_position () == NewTaskPosition.START
+            ? min_order - 1000
+            : max_order + 1000;
+    }
+
     private async void insert_duplicate_item (Objects.Item new_item, Objects.Item item, bool notify = true) {
         if (new_item.has_parent) {
 			new_item.parent.add_item_if_not_exists (new_item);
@@ -989,7 +1024,7 @@ We hope you’ll enjoy using Planify!""");
         }
 
         foreach (Objects.Item subitem in item.items) {
-            yield duplicate_item (subitem, new_item.project_id, new_item.section_id, new_item.id, notify);
+            yield duplicate_item (subitem, new_item.project_id, new_item.section_id, new_item.id, notify, true);
         }
 
         if (notify) {
@@ -1022,7 +1057,7 @@ We hope you’ll enjoy using Planify!""");
         new_section.project.add_section_if_not_exists (new_section);
 
         foreach (Objects.Item item in section.items) {
-            yield duplicate_item (item, new_section.project_id, new_section.id, item.parent_id, false);
+            yield duplicate_item (item, new_section.project_id, new_section.id, item.parent_id, false, true);
         }
 
         section.loading = false;
@@ -1046,7 +1081,7 @@ We hope you’ll enjoy using Planify!""");
             Services.Store.instance ().insert_project (new_project);
 
             foreach (Objects.Item item in project.items) {
-                yield duplicate_item (item, new_project.id, item.section_id, item.parent_id, false);
+                yield duplicate_item (item, new_project.id, item.section_id, item.parent_id, false, true);
             }
 
             foreach (Objects.Section section in project.sections) {
@@ -1076,7 +1111,7 @@ We hope you’ll enjoy using Planify!""");
                 Services.Store.instance ().insert_project (new_project);
             
                 foreach (Objects.Item item in project.items) {
-                    yield duplicate_item (item, new_project.id, "", item.parent_id, false);
+                    yield duplicate_item (item, new_project.id, "", item.parent_id, false, true);
                 }
     
                 project.loading = false;
