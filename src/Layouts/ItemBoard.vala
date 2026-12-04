@@ -512,6 +512,8 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             sensitive = item.sensitive;
         })] = item;
 
+        signals_map[map.connect (flash_if_duplicated)] = this;
+
         signals_map[Services.EventBus.get_default ().drag_items_end.connect ((project_id) => {
             if (item.project_id == project_id) {
                 motion_top_revealer.reveal_child = false;
@@ -1264,6 +1266,22 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
 
             return true;
         })] = drop_order_target;
+    }
+
+    // Highlights a copy the user just made and scrolls to it, since it can land out of view.
+    private void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        card_widget.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            card_widget.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
     }
 
     public void drag_begin () {

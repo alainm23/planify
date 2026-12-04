@@ -856,6 +856,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             sensitive = item.sensitive;
         })] = item;
 
+        signals_map[map.connect (flash_if_duplicated)] = this;
+
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
             item.update_local ();
@@ -2108,6 +2110,22 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         dnd_handlerses.clear ();
     }
 
+
+    // Highlights a copy the user just made and scrolls to it, since it can land out of view.
+    private void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        itemrow_box.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            itemrow_box.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
+    }
 
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
