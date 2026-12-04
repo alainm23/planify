@@ -20,6 +20,8 @@
 */
 
 public class Util : GLib.Object {
+    public delegate void DatabaseClearedFunc ();
+
     private static Util? _instance;
     public static Util get_default () {
         if (_instance == null) {
@@ -472,7 +474,8 @@ public class Util : GLib.Object {
         return returned;
     }
 
-    public void clear_database (string title, string message, Gtk.Window window) {
+    // on_cleared: restarts the window instead of asking the user to start Planify again.
+    public void clear_database (string title, string message, Gtk.Window window, owned DatabaseClearedFunc? on_cleared = null) {
         var dialog = new Adw.AlertDialog (title, message);
 
         dialog.body_use_markup = true;
@@ -482,11 +485,20 @@ public class Util : GLib.Object {
         dialog.present (window);
 
         dialog.response.connect ((response) => {
-            if (response == "delete") {
-                Services.Database.get_default ().clear_database ();
-                Services.Settings.get_default ().reset_settings ();
-                show_alert_destroy (window);
+            if (response != "delete") {
+                return;
             }
+
+            Services.Database.get_default ().clear_database ();
+            Services.Settings.get_default ().reset_settings ();
+
+            if (on_cleared == null) {
+                show_alert_destroy (window);
+                return;
+            }
+
+            Services.Store.instance ().clear ();
+            on_cleared ();
         });
     }
 
