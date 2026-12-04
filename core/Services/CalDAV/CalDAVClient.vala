@@ -1158,7 +1158,12 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         """.printf (project.name, project.color_hex);
 
         if (project.calendar_url == "") {
-            var calendar_url = GLib.Uri.resolve_relative (project.source.caldav_data.calendar_home_url, project.id, GLib.UriFlags.NONE);
+            string calendar_home = project.source.caldav_data.calendar_home_url;
+            if (!calendar_home.has_suffix ("/")) {
+                calendar_home += "/";
+            }
+
+            var calendar_url = GLib.Uri.resolve_relative (calendar_home, project.id, GLib.UriFlags.NONE);
             if (!calendar_url.has_suffix ("/")) {
                 calendar_url += "/";
             }
@@ -1178,9 +1183,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 return yield proppatch_project (project);
             }
 
-            if ("HTTP 403" in e.message) {
-                Services.LogService.get_default ().warn ("CalDAV", "Server does not allow creating calendars via CalDAV");
-                response.error_code = 403;
+            if ("HTTP 403" in e.message || "HTTP 404" in e.message || "not a CalDAV response" in e.message) {
+                Services.LogService.get_default ().warn ("CalDAV", "Server does not allow creating calendars via CalDAV: %s".printf (e.message));
+                project.calendar_url = "";
+                response.error_code = "HTTP 404" in e.message ? 404 : 403;
                 response.error = _("This server does not allow creating projects via CalDAV. Please create it directly from your calendar provider's website.");
             } else {
                 Services.LogService.get_default ().error ("CalDAV", "Failed to create project: %s".printf (e.message));
