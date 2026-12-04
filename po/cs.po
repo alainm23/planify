@@ -1280,36 +1280,43 @@ msgstr "Vyberte datum"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "Ne"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "Po"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "Út"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "Stř"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "Čt"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "Pá"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "So"
 
@@ -3000,26 +3007,6 @@ msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "M"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "T"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "W"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "F"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "S"
 msgstr ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57

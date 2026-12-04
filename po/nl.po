@@ -1313,36 +1313,43 @@ msgstr "Datum kiezen"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "Zo"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "Ma"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "Di"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "Wo"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "Do"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "Vr"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "Za"
 
@@ -3089,26 +3096,6 @@ msgstr "Alle data verwijderen?"
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Verwijdert permanent al je lijsten, taken, en herinneringen"
 
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "M"
-msgstr "M"
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "T"
-msgstr "D"
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "W"
-msgstr "W"
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "F"
-msgstr "V"
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "S"
-msgstr "Z"
-
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
 msgstr "Laatste 8 weken"
@@ -4431,6 +4418,21 @@ msgstr "Open het volgende project"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Open het vorige project"
+
+#~ msgid "M"
+#~ msgstr "M"
+
+#~ msgid "T"
+#~ msgstr "D"
+
+#~ msgid "W"
+#~ msgstr "W"
+
+#~ msgid "F"
+#~ msgstr "V"
+
+#~ msgid "S"
+#~ msgstr "Z"
 
 # Assumed error "Planner" -> "Planify"
 #~ msgid ""
