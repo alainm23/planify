@@ -31,7 +31,6 @@ public class Dialogs.ProductivityReport.HeatMap : Adw.Bin {
             row_spacing = CELL_SPACING
         };
 
-        // Same strings as the calendar: one-letter initials repeat (T, S) and couldn't be translated per day.
         string[] day_names = { _("Mo"), _("Tu"), _("We"), _("Th"), _("Fr"), _("Sa"), _("Su") };
         for (int i = 0; i < 7; i++) {
             var label = new Gtk.Label (day_names[i]) {
