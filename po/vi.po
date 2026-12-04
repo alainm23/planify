@@ -1565,36 +1565,43 @@ msgstr "Chọn ngày"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "CN"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "T2"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "T3"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "T4"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "T5"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "T6"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "T7"
 
@@ -3569,26 +3576,6 @@ msgstr "Xóa Tất Cả Dữ Liệu?"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Xóa vĩnh viễn tất cả danh sách, nhiệm vụ và lời nhắc của bạn"
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "M"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "T"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "W"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "F"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "S"
-msgstr ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"

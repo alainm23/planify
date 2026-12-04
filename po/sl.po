@@ -1574,36 +1574,43 @@ msgstr "Izberite datum"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "Ne"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "Po"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "To"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "Sr"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "Če"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "Pe"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "So"
 
