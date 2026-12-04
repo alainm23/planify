@@ -3721,19 +3721,19 @@ msgstr "Не удалось скопировать резервную копию
 msgid "Delete Backup"
 msgstr "Удалить резервную копию"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Резервная копия успешно импортирована"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify перезапустится, чтобы применить изменения"
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Перезапустить сейчас"
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Резервные копии Planify"
 
