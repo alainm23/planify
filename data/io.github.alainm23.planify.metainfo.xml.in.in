@@ -61,6 +61,20 @@
   <url type="donation">https://useplanify.com/donate</url>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <releases>
+    <release version="4.21.2" date="2026-12-03" urgency="medium">
+      <description translate="no">
+        <p>Planify 4.21.2 fixes reminders on recurring Todoist tasks and project creation on some CalDAV servers.</p>
+        <ul>
+          <li>Fixed reminders on Todoist tasks firing again after a sync, and "Complete" in a reminder notification skipping occurrences of a recurring task.</li>
+          <li>Fixed relative Todoist reminders (for example 30 minutes before) ignoring their offset.</li>
+          <li>"Complete" in a notification now also completes the task in Todoist or CalDAV.</li>
+          <li>Fixed creating a project on CalDAV servers whose address has no trailing slash, such as Vikunja. When the server doesn't allow creating projects, an error is shown and no tasks are lost.</li>
+          <li>Moving a task to another CalDAV list now shows a clear error when the server rejects it, instead of copying and deleting the task.</li>
+          <li>Fixed the loading animation getting stuck after some CalDAV syncs.</li>
+          <li>New Nextcloud logo in the account setup page.</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.21.1" date="2026-11-30" urgency="high">
       <description translate="no">
         <p>Planify 4.21.1 fixes a crash when closing the new task dialog.</p>
