@@ -605,7 +605,7 @@ msgstr "Úkoly pro %s načteny…"
 msgid "Syncing task %d of %d"
 msgstr "Synchronizace úkolu %d z %d"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1184
+#: core/Services/CalDAV/CalDAVClient.vala:1190
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -613,7 +613,7 @@ msgstr ""
 "Tento server nepovoluje tvorbu projektů přes CalDAV. Prosím, vytvořte ho "
 "přímo z webu poskytovatele kalendáře."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1256
+#: core/Services/CalDAV/CalDAVClient.vala:1262
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -621,7 +621,7 @@ msgstr ""
 "Tento server nepovoluje odstraňování projektů přes CalDAV. Prosím, odstraňte "
 "ho přímo z webu poskytovatele kalendáře."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1260
+#: core/Services/CalDAV/CalDAVClient.vala:1266
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -629,15 +629,15 @@ msgstr ""
 "Tento server nepodporuje odstraňování projektů přes CalDAV. Prosím, "
 "odstraňte ho přímo ze serveru."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1319
-#: core/Services/CalDAV/CalDAVClient.vala:1374
+#: core/Services/CalDAV/CalDAVClient.vala:1325
+#: core/Services/CalDAV/CalDAVClient.vala:1380
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 "Úkol byl upraven na jiném zařízení. Prosím, proveďte synchronizaci pro "
 "získání aktuální verze."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1425
+#: core/Services/CalDAV/CalDAVClient.vala:1431
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
