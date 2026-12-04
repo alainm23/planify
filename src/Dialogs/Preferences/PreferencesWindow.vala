@@ -333,7 +333,10 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         signal_map[delete_row.activated.connect (() => {
             Util.get_default ().clear_database (_("Delete All Data?"),
                                                 _("Deletes all your lists, tasks, and reminders irreversibly"),
-                                                Planify.instance.main_window);
+                                                Planify.instance.main_window, () => {
+                close ();
+                Planify.instance.recreate_main_window ();
+            });
         })] = delete_row;
 
         add (page);
