@@ -154,8 +154,6 @@ public class Services.CalDAV.WebDAVClient : GLib.Object {
             }
         }
 
-        // Some servers (e.g. Vikunja) answer any unknown path with their web app as
-        // "200 OK" text/html. That isn't a WebDAV result, so don't count it as success.
         if (ok && method != "GET" && msg.status_code == Soup.Status.OK) {
             string? response_type = msg.response_headers.get_content_type (null);
             if (response_type != null && response_type == "text/html") {

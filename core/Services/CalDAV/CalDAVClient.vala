@@ -1158,8 +1158,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         """.printf (project.name, project.color_hex);
 
         if (project.calendar_url == "") {
-            // Without a trailing slash, resolving replaces the last segment of the home
-            // (".../dav/projects" + id gives ".../dav/<id>").
             string calendar_home = project.source.caldav_data.calendar_home_url;
             if (!calendar_home.has_suffix ("/")) {
                 calendar_home += "/";
@@ -1185,7 +1183,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 return yield proppatch_project (project);
             }
 
-            // 404: some servers (e.g. Vikunja) don't support creating collections at all.
             if ("HTTP 403" in e.message || "HTTP 404" in e.message || "not a CalDAV response" in e.message) {
                 Services.LogService.get_default ().warn ("CalDAV", "Server does not allow creating calendars via CalDAV: %s".printf (e.message));
                 project.calendar_url = "";
