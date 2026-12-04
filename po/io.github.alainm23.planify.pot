@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:38+0000\n"
+"POT-Creation-Date: 2026-12-04 21:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3584,19 +3584,19 @@ msgstr ""
 msgid "Delete Backup"
 msgstr ""
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr ""
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr ""
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr ""
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr ""
 
