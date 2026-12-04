@@ -1691,7 +1691,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void delete_undo () {
         Services.Store.instance ().set_item_trash (item, true);
 
-        var toast = new Adw.Toast (_("%s was deleted".printf (Util.get_default ().get_short_name (item.content))));
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;

@@ -912,7 +912,7 @@ public class Objects.Project : Objects.BaseObject {
 
     public void delete_project (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
-            _("Delete Project %s?".printf (name)),
+            _("Delete Project %s?").printf (name),
             _("This can not be undone")
         );
 
@@ -975,7 +975,7 @@ public class Objects.Project : Objects.BaseObject {
     public void archive_project (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
             _("Archive?"),
-            _("This will archive %s and all its tasks.".printf (name))
+            _("This will archive %s and all its tasks.").printf (name)
         );
 
         dialog.add_response ("cancel", _("Cancel"));
