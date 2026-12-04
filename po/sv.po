@@ -786,6 +786,11 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Igår"
 
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s sedan"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "dagar"
@@ -793,11 +798,6 @@ msgstr "dagar"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "dag"
-
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s sedan"
 
 #: core/Utils/Datetime.vala:85
 #, c-format

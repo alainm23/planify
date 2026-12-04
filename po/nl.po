@@ -809,6 +809,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Gisteren"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s geleden"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "dagen"
@@ -816,12 +822,6 @@ msgstr "dagen"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "dag"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s geleden"
 
 # # c-format
 #: core/Utils/Datetime.vala:85

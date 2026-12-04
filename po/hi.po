@@ -796,6 +796,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "बिता कल"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s पहले"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "दिन"
@@ -803,12 +809,6 @@ msgstr "दिन"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "दिन"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s पहले"
 
 # # c-format
 #: core/Utils/Datetime.vala:85
