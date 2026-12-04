@@ -910,10 +910,7 @@ We hope you’ll enjoy using Planify!""");
         item.delete_item ();
     }
 
-    /*
-     * @keep_order: copies made while duplicating a task with subtasks, a section or a project keep
-     * the order of the originals. A task duplicated on its own follows the new task position setting.
-     */
+    // keep_order: copies inside a duplicated section, project or parent keep the original order.
     public async void duplicate_item (Objects.Item item, string project_id, string section_id = "", string parent_id = "",
                                       bool notify = true, bool keep_order = false) {
         var new_item = item.duplicate ();
@@ -968,7 +965,6 @@ We hope you’ll enjoy using Planify!""");
         }
     }
 
-    // Order for a task added at the start or end of its siblings, following the new task position setting.
     public int get_new_child_order (Objects.Item item) {
         Objects.BaseObject? container = null;
         if (item.parent_id != "") {

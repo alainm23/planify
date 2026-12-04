@@ -2111,7 +2111,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
 
-    // Highlights a copy the user just made and scrolls to it, since it can land out of view.
     private void flash_if_duplicated () {
         if (!item.just_duplicated) {
             return;
