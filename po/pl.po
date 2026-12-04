@@ -220,8 +220,8 @@ msgstr "zakończone"
 msgid "logbook"
 msgstr "dziennik"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:258
-#: core/Utils/Util.vala:615
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
+#: core/Utils/Util.vala:627
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -292,7 +292,7 @@ msgstr "nadchodzące"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:261 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
@@ -350,7 +350,7 @@ msgstr "Pliki iCalendar"
 msgid "Task exported successfully"
 msgstr "Zadanie wyeksportowane pomyślnie"
 
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:906
+#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
 #, c-format
 msgid "Moved to %s"
 msgstr "Zadanie przeniesione do %s"
@@ -370,7 +370,7 @@ msgstr "Tej czynności nie można cofnąć"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:479
+#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -905,128 +905,128 @@ msgstr "%a"
 msgid "%b"
 msgstr "%b"
 
-#: core/Utils/Util.vala:41
+#: core/Utils/Util.vala:43
 msgid "Berry Red"
 msgstr "Fuksja"
 
-#: core/Utils/Util.vala:42
+#: core/Utils/Util.vala:44
 msgid "Red"
 msgstr "Czerwony"
 
-#: core/Utils/Util.vala:43
+#: core/Utils/Util.vala:45
 msgid "Orange"
 msgstr "Pomarańczowy"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:46
 msgid "Yellow"
 msgstr "Żółty"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:47
 msgid "Olive Green"
 msgstr "Oliwkowy"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:48
 msgid "Lime Green"
 msgstr "Limonkowy"
 
-#: core/Utils/Util.vala:47
+#: core/Utils/Util.vala:49
 msgid "Green"
 msgstr "Zielony"
 
-#: core/Utils/Util.vala:48
+#: core/Utils/Util.vala:50
 msgid "Mint Green"
 msgstr "Miętowy"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:51
 msgid "Teal"
 msgstr "Turkusowy"
 
-#: core/Utils/Util.vala:50
+#: core/Utils/Util.vala:52
 msgid "Sky Blue"
 msgstr "Błękitny"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:53
 msgid "Light Blue"
 msgstr "Jasnoniebieski"
 
-#: core/Utils/Util.vala:52
+#: core/Utils/Util.vala:54
 msgid "Blue"
 msgstr "Niebieski"
 
-#: core/Utils/Util.vala:53
+#: core/Utils/Util.vala:55
 msgid "Grape"
 msgstr "Winogronowy"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:56
 msgid "Violet"
 msgstr "Fioletowy"
 
-#: core/Utils/Util.vala:55
+#: core/Utils/Util.vala:57
 msgid "Lavender"
 msgstr "Liliowy"
 
-#: core/Utils/Util.vala:56
+#: core/Utils/Util.vala:58
 msgid "Magenta"
 msgstr "Różowy"
 
-#: core/Utils/Util.vala:57
+#: core/Utils/Util.vala:59
 msgid "Salmon"
 msgstr "Łososiowy"
 
-#: core/Utils/Util.vala:58
+#: core/Utils/Util.vala:60
 msgid "Charcoal"
 msgstr "Grafitowy"
 
-#: core/Utils/Util.vala:59
+#: core/Utils/Util.vala:61
 msgid "Grey"
 msgstr "Szary"
 
-#: core/Utils/Util.vala:60
+#: core/Utils/Util.vala:62
 msgid "Taupe"
 msgstr "Beżowy"
 
-#: core/Utils/Util.vala:218
+#: core/Utils/Util.vala:220
 msgid "Light"
 msgstr "Jasny"
 
-#: core/Utils/Util.vala:221
+#: core/Utils/Util.vala:223
 msgid "Dark"
 msgstr "Ciemny"
 
-#: core/Utils/Util.vala:224
+#: core/Utils/Util.vala:226
 msgid "Dark Blue"
 msgstr "Granatowy"
 
-#: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:896 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "Żaden"
 
-#: core/Utils/Util.vala:264
+#: core/Utils/Util.vala:266
 msgid "Today + Inbox"
 msgstr "Dzisiaj + Skrzynka odbiorcza"
 
-#: core/Utils/Util.vala:480
+#: core/Utils/Util.vala:483
 msgid "Delete All"
 msgstr "Usuń wszystko"
 
-#: core/Utils/Util.vala:494
+#: core/Utils/Util.vala:506
 msgid "Process completed, you need to start Planify again."
 msgstr "Przetwarzanie zakończone, należy zrestartować Planify."
 
-#: core/Utils/Util.vala:496
+#: core/Utils/Util.vala:508
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:606
+#: core/Utils/Util.vala:618
 msgid "On This Computer"
 msgstr "Na tym komputerze"
 
-#: core/Utils/Util.vala:631
+#: core/Utils/Util.vala:643
 msgid "Meet Planify"
 msgstr "Poznaj Planify"
 
-#: core/Utils/Util.vala:634
+#: core/Utils/Util.vala:646
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1036,21 +1036,21 @@ msgstr ""
 "pracy. Zachęcamy do testowania jego funkcji – w każdej chwili możesz go "
 "przywrócić w Ustawieniach."
 
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:653
 msgid "Tap this task"
 msgstr "Zaznacz to zadanie"
 
-#: core/Utils/Util.vala:642
+#: core/Utils/Util.vala:654
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Spoglądasz na element listy zadań. Ukończ go, klikając checkbox po lewej. "
 
-#: core/Utils/Util.vala:647
+#: core/Utils/Util.vala:659
 msgid "Create a new task"
 msgstr "Utwórz nowe zadanie"
 
-#: core/Utils/Util.vala:648
+#: core/Utils/Util.vala:660
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1058,20 +1058,20 @@ msgstr ""
 "Twoja kolej! Użyj przycisku '+' na dole, wpisz opis zadania i zapisz je "
 "przyciskiem 'Dodaj zadanie'."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:665
 msgid "Plan this to-do for today or later"
 msgstr "Zaplanuj wykonanie na dziś lub inny termin"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:666
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "Użyj przycisku kalendarza na dole, by zaplanować termin wykonania."
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:671
 msgid "Reorder your to-dos"
 msgstr "Uporządkuj swoje zadania"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:672
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1079,11 +1079,11 @@ msgstr ""
 "Aby zmienić kolejność zadań na liście, przytrzymaj jedno z nich, a następnie "
 "przeciągnij je w wybrane miejsce."
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:677
 msgid "Create a project"
 msgstr "Utwórz projekt"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:678
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1091,11 +1091,11 @@ msgstr ""
 "Zorganizuj swoje zadania jeszcze lepiej! Przejdź do lewego panelu, kliknij "
 "przycisk '+' w sekcji 'Na tym komputerze' i dodaj własny projekt."
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:683
 msgid "You’re done!"
 msgstr "Gotowe!"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:684
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1109,15 +1109,15 @@ msgstr ""
 "opisane poniżej.\n"
 "Dobrej zabawy z Planify!"
 
-#: core/Utils/Util.vala:686
+#: core/Utils/Util.vala:698
 msgid "Tune your setup"
 msgstr "Dostosuj aplikację do siebie"
 
-#: core/Utils/Util.vala:694
+#: core/Utils/Util.vala:706
 msgid "Show your calendar events"
 msgstr "Wyświetlaj wydarzenia kalendarza"
 
-#: core/Utils/Util.vala:695
+#: core/Utils/Util.vala:707
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1126,11 +1126,11 @@ msgstr ""
 "Planify. Przejdź do sekcji 'Ustawienia' 🡒 Ogólne 🡒 Wydarzenia kalendarza, "
 "aby włączyć tę funkcję."
 
-#: core/Utils/Util.vala:701
+#: core/Utils/Util.vala:713
 msgid "Enable synchronization with third-party services"
 msgstr "Synchronizuj z zewnętrznymi kontami"
 
-#: core/Utils/Util.vala:702
+#: core/Utils/Util.vala:714
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1138,15 +1138,15 @@ msgstr ""
 "Planify nie tylko tworzy zadania lokalnie, ale może również synchronizować "
 "się z Twoim kontem Todoist. Przejdź do sekcji 'Ustawienia' 🡒 'Konta'."
 
-#: core/Utils/Util.vala:710
+#: core/Utils/Util.vala:722
 msgid "Boost your productivity"
 msgstr "Pracuj wydajniej"
 
-#: core/Utils/Util.vala:718
+#: core/Utils/Util.vala:730
 msgid "Drag the plus button!"
 msgstr "Chwyć i przesuń przycisk '+'!"
 
-#: core/Utils/Util.vala:719
+#: core/Utils/Util.vala:731
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1155,11 +1155,11 @@ msgstr ""
 "wydawać: stworzono go do przesuwania! Przeciągnij go w miejsce, w którym "
 "chcesz dodać nowe zadanie."
 
-#: core/Utils/Util.vala:725
+#: core/Utils/Util.vala:737
 msgid "Add labels to your tasks!"
 msgstr "Dodawaj etykiety do swoich zadań!"
 
-#: core/Utils/Util.vala:726
+#: core/Utils/Util.vala:738
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1167,11 +1167,11 @@ msgstr ""
 "Etykiety pomagają porządkować i kategoryzować zadania. Aby dodać etykietę, "
 "kliknij przycisk etykiety."
 
-#: core/Utils/Util.vala:732
+#: core/Utils/Util.vala:744
 msgid "Set timely reminders!"
 msgstr "Otrzymuj przypomnienia w odpowiednim momencie!"
 
-#: core/Utils/Util.vala:733
+#: core/Utils/Util.vala:745
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1179,69 +1179,69 @@ msgstr ""
 "Otrzymuj powiadomienia o ważnych zadaniach lub wydarzeniach. Dotknij ikony "
 "zegara poniżej, aby dodać przypomnienie."
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:756
 msgid "💼️Work"
 msgstr "💼Praca"
 
-#: core/Utils/Util.vala:750
+#: core/Utils/Util.vala:762
 msgid "🎒️School"
 msgstr "🎒Szkoła"
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:768
 msgid "👉️Delegated"
 msgstr "👉Zlecone"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:774
 msgid "🏡️Home"
 msgstr "🏡Dom"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:780
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️W toku"
 
-#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1032
+#: core/Utils/Util.vala:1044
 msgid "Task duplicated"
 msgstr "Zadanie zduplikowane"
 
-#: core/Utils/Util.vala:1068
+#: core/Utils/Util.vala:1080
 msgid "Section duplicated"
 msgstr "Sekcja zduplikowana"
 
-#: core/Utils/Util.vala:1094 core/Utils/Util.vala:1120
+#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
 msgid "Project duplicated"
 msgstr "Projekt zduplikowany"
 
-#: core/Utils/Util.vala:1162 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "W terminie"
 
-#: core/Utils/Util.vala:1165 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minut przed"
 
-#: core/Utils/Util.vala:1168 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minut przed"
 
-#: core/Utils/Util.vala:1171 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minut przed"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 godzinę przed"
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 godziny przed"
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 godziny przed"
 
