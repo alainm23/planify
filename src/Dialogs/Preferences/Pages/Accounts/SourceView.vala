@@ -219,11 +219,20 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
                 maximum_size = 600,
                 margin_start = 24,
                 margin_end = 24,
+                margin_bottom = 24,
                 child = main_content
             };
 
+            var scrolled_window = new Gtk.ScrolledWindow () {
+                hexpand = true,
+                vexpand = true,
+                hscrollbar_policy = Gtk.PolicyType.NEVER,
+                vscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+                child = content_clamp
+            };
+
             var toolbar_view = new Adw.ToolbarView () {
-                content = content_clamp
+                content = scrolled_window
             };
             toolbar_view.add_top_bar (new Adw.HeaderBar ());
             child = toolbar_view;
@@ -288,11 +297,20 @@ public class Dialogs.Preferences.Pages.SourceView : Dialogs.Preferences.Pages.Ba
                 maximum_size = 600,
                 margin_start = 24,
                 margin_end = 24,
+                margin_bottom = 24,
                 child = main_content
             };
 
+            var scrolled_window = new Gtk.ScrolledWindow () {
+                hexpand = true,
+                vexpand = true,
+                hscrollbar_policy = Gtk.PolicyType.NEVER,
+                vscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+                child = content_clamp
+            };
+
             var toolbar_view = new Adw.ToolbarView () {
-                content = content_clamp
+                content = scrolled_window
             };
             toolbar_view.add_top_bar (new Adw.HeaderBar ());
             child = toolbar_view;
