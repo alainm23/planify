@@ -285,50 +285,7 @@ public class Layouts.ItemSortFilter : GLib.Object {
     }
 
     private void show_labels_filter_dialog () {
-        Gee.ArrayList<Objects.Label> selected_labels = new Gee.ArrayList<Objects.Label> ();
-        foreach (Objects.Filters.FilterItem filter_item in target.filters.values) {
-            if (filter_item.filter_type == FilterItemType.LABEL) {
-                Objects.Label ? label = Services.Store.instance ().get_label (filter_item.value);
-                if (label != null) {
-                    selected_labels.add (label);
-                }
-            }
-        }
-
-        var dialog = new Dialogs.LabelPicker ();
-        dialog.add_labels_list (Services.Store.instance ().labels);
-        dialog.labels = selected_labels;
-
-        // Not in signal_map: handler ids are per instance and would collide with the view's.
-        ulong labels_handler = dialog.labels_changed.connect ((labels) => {
-            foreach (Objects.Label label in labels.values) {
-                var label_filter = new Objects.Filters.FilterItem ();
-                label_filter.filter_type = FilterItemType.LABEL;
-                label_filter.name = label.name;
-                label_filter.value = label.id;
-
-                target.add_filter (label_filter);
-            }
-
-            var to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-            foreach (Objects.Filters.FilterItem filter_item in target.filters.values) {
-                if (filter_item.filter_type == FilterItemType.LABEL && !labels.has_key (filter_item.value)) {
-                    to_remove.add (filter_item);
-                }
-            }
-
-            foreach (Objects.Filters.FilterItem filter_item in to_remove) {
-                target.remove_filter (filter_item);
-            }
-        });
-
-        dialog.closed.connect (() => {
-            if (GLib.SignalHandler.is_connected (dialog, labels_handler)) {
-                dialog.disconnect (labels_handler);
-            }
-        });
-
-        dialog.present (Planify._instance.main_window);
+        Dialogs.LabelPicker.present_filter (target);
     }
 
     // Entries are "filter-type:value"; names are looked up again, so renamed labels stay current.
@@ -358,6 +315,14 @@ public class Layouts.ItemSortFilter : GLib.Object {
                 }
 
                 filter_item.filter_type = FilterItemType.LABEL;
+                filter_item.name = label.name;
+            } else if (type == FilterItemType.LABEL_EXCLUDE.to_string ()) {
+                Objects.Label ? label = Services.Store.instance ().get_label (value);
+                if (label == null) {
+                    continue;
+                }
+
+                filter_item.filter_type = FilterItemType.LABEL_EXCLUDE;
                 filter_item.name = label.name;
             } else if (type == FilterItemType.DUE_DATE.to_string ()) {
                 filter_item.filter_type = FilterItemType.DUE_DATE;

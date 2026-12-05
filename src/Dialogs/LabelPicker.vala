@@ -31,6 +31,12 @@ public class Dialogs.LabelPicker : Adw.Dialog {
         }
     }
 
+    public Gee.ArrayList<Objects.Label> excluded_labels {
+        set {
+            labels_picker_core.excluded_labels = value;
+        }
+    }
+
     public string button_text {
         set {
             button.label = value;
@@ -38,6 +44,7 @@ public class Dialogs.LabelPicker : Adw.Dialog {
     }
 
     public signal void labels_changed (Gee.HashMap<string, Objects.Label> labels);
+    public signal void filters_changed (Gee.HashMap<string, Objects.Label> included, Gee.HashMap<string, Objects.Label> excluded);
     private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
 
     public LabelPicker (LabelPickerType picker_type = LabelPickerType.FILTER_ONLY) {
@@ -67,21 +74,34 @@ public class Dialogs.LabelPicker : Adw.Dialog {
             css_classes = { "suggested-action" }
         };
 
+        var bottom_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
+        if (picker_type == LabelPickerType.FILTER_ONLY) {
+            bottom_box.append (new Gtk.Label (_("Right-click a label to exclude it")) {
+                wrap = true,
+                justify = Gtk.Justification.CENTER,
+                margin_top = 6,
+                margin_start = 12,
+                margin_end = 12,
+                css_classes = { "dimmed", "caption" }
+            });
+        }
+        bottom_box.append (button);
+
         var toolbar_view = new Adw.ToolbarView ();
         toolbar_view.add_top_bar (headerbar);
-        toolbar_view.add_bottom_bar (button);
+        toolbar_view.add_bottom_bar (bottom_box);
         toolbar_view.content = labels_picker_core;
 
         child = toolbar_view;
         Services.EventBus.get_default ().disconnect_typing_accel ();
 
         signal_map[button.clicked.connect (() => {
-            labels_changed (labels_picker_core.picked);
+            emit_changes ();
             close ();
         })] = button;
 
         signal_map[labels_picker_core.close.connect (() => {
-            labels_changed (labels_picker_core.picked);
+            emit_changes ();
             close ();
         })] = labels_picker_core;
 
@@ -89,6 +109,73 @@ public class Dialogs.LabelPicker : Adw.Dialog {
             clean_up ();
             Services.EventBus.get_default ().connect_typing_accel ();
         });
+    }
+
+    private void emit_changes () {
+        labels_changed (labels_picker_core.picked);
+        filters_changed (labels_picker_core.picked, labels_picker_core.excluded);
+    }
+
+    // Shared "Filter by Labels" dialog: included labels match any, excluded labels hide the task.
+    public static void present_filter (Objects.BaseObject target, Objects.Source ? source = null) {
+        var included = new Gee.ArrayList<Objects.Label> ();
+        var excluded = new Gee.ArrayList<Objects.Label> ();
+
+        foreach (Objects.Filters.FilterItem filter in target.filters.values) {
+            if (filter.filter_type != FilterItemType.LABEL && filter.filter_type != FilterItemType.LABEL_EXCLUDE) {
+                continue;
+            }
+
+            Objects.Label ? label = Services.Store.instance ().get_label (filter.value);
+            if (label == null) {
+                continue;
+            }
+
+            if (filter.filter_type == FilterItemType.LABEL) {
+                included.add (label);
+            } else {
+                excluded.add (label);
+            }
+        }
+
+        var dialog = new Dialogs.LabelPicker ();
+        if (source != null) {
+            dialog.add_labels (source);
+        } else {
+            dialog.add_labels_list (Services.Store.instance ().labels);
+        }
+        dialog.labels = included;
+        dialog.excluded_labels = excluded;
+
+        dialog.filters_changed.connect ((included_map, excluded_map) => {
+            sync_label_filters (target, FilterItemType.LABEL, included_map);
+            sync_label_filters (target, FilterItemType.LABEL_EXCLUDE, excluded_map);
+        });
+
+        dialog.present (Planify._instance.main_window);
+    }
+
+    private static void sync_label_filters (Objects.BaseObject target, FilterItemType filter_type,
+                                            Gee.HashMap<string, Objects.Label> labels) {
+        var to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
+        foreach (Objects.Filters.FilterItem filter in target.filters.values) {
+            if (filter.filter_type == filter_type && !labels.has_key (filter.value)) {
+                to_remove.add (filter);
+            }
+        }
+
+        foreach (Objects.Filters.FilterItem filter in to_remove) {
+            target.remove_filter (filter);
+        }
+
+        foreach (Objects.Label label in labels.values) {
+            var filter = new Objects.Filters.FilterItem ();
+            filter.filter_type = filter_type;
+            filter.name = label.name;
+            filter.value = label.id;
+
+            target.add_filter (filter);
+        }
     }
 
     public void add_labels (Objects.Source source) {
