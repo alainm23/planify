@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-13 22:42+0000\n"
-"Last-Translator: Nicolas Auffray <nilvus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 12:49+0000\n"
+"Last-Translator: higio <andfsc@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/fr/>\n"
 "Language: fr\n"
@@ -31,7 +31,8 @@ msgstr "Tâches"
 
 #: core/Enum.vala:177 core/Enum.vala:548 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:46
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:846
+#: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270
 msgid "Labels"
 msgstr "Étiquettes"
@@ -103,10 +104,11 @@ msgstr "CalDAV"
 
 #: core/Enum.vala:345 core/Enum.vala:545 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
-#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
+#: src/Views/Project/Project.vala:598 src/Views/Project/Project.vala:643
 #: src/Views/Scheduled/Scheduled.vala:237
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:848
 #: src/Views/Today.vala:877 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
 msgid "Priority"
 msgstr "Priorité"
 
@@ -133,15 +135,17 @@ msgstr "Tâche dupliquée"
 
 #: core/Enum.vala:472
 msgid "Task Updated"
-msgstr "Tâche dupliquée"
+msgstr "Tâche mise à jour"
 
 #: core/Enum.vala:536
 msgid "Content"
 msgstr "Contenu"
 
 #: core/Enum.vala:539 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2152 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2120 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
+#: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemRow.vala:2135
+#: src/Layouts/ItemRow.vala:2152
 msgid "Description"
 msgstr "Description"
 
@@ -150,6 +154,8 @@ msgid "Scheduled"
 msgstr "Prévu"
 
 #: core/Enum.vala:551 core/Widgets/PinButton.vala:47
+#: src/Layouts/ItemBoard.vala:827 src/Layouts/ItemBoard.vala:840
+#: src/Layouts/ItemRow.vala:1247 src/Layouts/ItemRow.vala:1262
 #: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
 msgid "Pin"
@@ -157,14 +163,14 @@ msgstr "Épingler"
 
 #: core/Enum.vala:554 core/Widgets/DeadlineButton.vala:158
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:234
-#: src/Views/Today.vala:845
+#: src/Views/Project/Project.vala:595 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Today.vala:845 src/Views/Project/Project.vala:597
 msgid "Deadline"
 msgstr "Échéance"
 
 #: core/Enum.vala:557
 msgid "Parent task"
-msgstr "Tâche apparentée"
+msgstr "Tâche principale"
 
 #: core/Objects/Filters/AllItems.vala:33
 msgid "All Tasks"
@@ -213,13 +219,14 @@ msgstr "complété"
 msgid "logbook"
 msgstr "journal de bord"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:258
+#: core/Utils/Util.vala:615
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
 #: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
-#: src/Widgets/ProjectItemRow.vala:139
+#: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:260
+#: core/Utils/Util.vala:627
 msgid "Inbox"
 msgstr "Boîte de réception"
 
@@ -285,13 +292,16 @@ msgstr "à venir"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:261 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
-#: src/Layouts/ItemRow.vala:1256 src/Layouts/ItemSortFilter.vala:83
-#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
-#: src/Views/Project/Project.vala:805 src/Views/Today.vala:213
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:834
+#: src/Layouts/ItemRow.vala:1254 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:610
+#: src/Views/Project/Project.vala:803 src/Views/Today.vala:213
+#: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:805
+#: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemRow.vala:1256
+#: core/Utils/Util.vala:263
 msgid "Today"
 msgstr "Aujourd’hui"
 
@@ -303,6 +313,7 @@ msgstr "aujourd’hui"
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:223 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 msgid "Tomorrow"
 msgstr "Demain"
@@ -327,27 +338,31 @@ msgstr "pas d’étiquette"
 msgid "unlabeled"
 msgstr "sans étiquette"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1866 core/Objects/Item.vala:1867
 msgid "Deadline:"
 msgstr "Échéance :"
 
+#: core/Objects/Item.vala:1863 core/Objects/Item.vala:1891
 #: core/Objects/Item.vala:1892
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
+#: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
 #: core/Objects/Item.vala:1909
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
+#: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
 #: core/Objects/Item.vala:1925
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
 # # c-format
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
-#, fuzzy, c-format
+#: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#, c-format
 msgid "Moved to %s"
-msgstr "Tâche déplacée vers %s"
+msgstr "Déplacé vers %s"
 
 # # c-format
 #: core/Objects/Label.vala:220
@@ -357,44 +372,54 @@ msgstr "Supprimer l’étiquette %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
 #: core/Objects/Section.vala:427
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:234
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:311
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 msgid "This can not be undone"
 msgstr "Action irréversible"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Project.vala:979 core/Objects/Section.vala:430
+#: core/Objects/Section.vala:481 core/Utils/Util.vala:479
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:63
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:117
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:236
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:313
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:421
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
 #: src/Services/BackupManager.vala:288 src/Views/Filter.vala:815
-#: src/Views/Project/Project.vala:558
+#: src/Views/Project/Project.vala:556
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:396
+#: src/Widgets/MultiSelectToolbar.vala:396 core/Objects/Project.vala:981
+#: src/Views/Project/Project.vala:558
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
+#: core/Utils/Util.vala:482
 msgid "Cancel"
 msgstr "Annuler"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1029
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:237
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
-#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:559
+#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:557
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:328
-#: src/Widgets/MultiSelectToolbar.vala:397
+#: src/Widgets/MultiSelectToolbar.vala:397 core/QuickAddCore.vala:1045
+#: src/Views/Project/Project.vala:559
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -408,19 +433,22 @@ msgstr "Projet copié vers le presse-papiers."
 msgid "Delete Project %s?"
 msgstr "Supprimer le projet %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:975 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977
 msgid "Archive?"
 msgstr "Archiver  ?"
 
 # # c-format
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:976 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s et toutes ses tâches seront archivés."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:980 core/Objects/Section.vala:482
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
+#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:405
+#: core/Objects/Project.vala:982 src/Views/Project/Project.vala:407
 msgid "Archive"
 msgstr "Archiver"
 
@@ -490,7 +518,9 @@ msgstr "Définir la priorité"
 msgid "Add Reminders"
 msgstr "Ajouter des rappels"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:953
+#: src/Layouts/ItemRow.vala:2197 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2202 src/Layouts/ItemRow.vala:2212
 #: src/Layouts/ItemRow.vala:2229
 msgid "Add Attachments"
 msgstr "Ajouter des pièces-jointes"
@@ -502,7 +532,8 @@ msgstr "Ajouter des pièces-jointes"
 msgid "Add Task"
 msgstr "Ajouter la tâche"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1721
+#: core/QuickAddCore.vala:1743
 msgid "Keep adding"
 msgstr "Continuer d'ajouter"
 
@@ -518,76 +549,79 @@ msgstr ""
 "Désolé, l’Ajout rapide ne peut trouver aucun projet disponible, essayez de "
 "créer un projet depuis Planify."
 
-#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:940 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956
 msgid "Attachments"
 msgstr "Ajouter des pièces-jointes"
 
-#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:972 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988
 msgid "No attachments found. Add files here."
 msgstr "Aucune pièce-jointe trouvée. Ajoutez des fichiers ici."
 
-#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
-#: src/Widgets/Attachments.vala:144
+#: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
+#: src/Widgets/Attachments.vala:144 core/QuickAddCore.vala:1089
 msgid "Open"
 msgstr "Ouvrir"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1689 core/QuickAddCore.vala:1711
 msgid "Speed up task creation with these shortcuts"
 msgstr "Accélérer la création de tâches avec ces raccourcis"
 
 # # c-format
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
 msgid "Set priority"
 msgstr "Priorité"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = le plus haut, p4 = le plus bas"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
 msgid "Add labels"
 msgstr "Ajouter des étiquettes"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
 msgid "Opens label selector"
 msgstr "Ouvre le sélecteur d'étiquette"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
 msgid "Assign project"
 msgstr "Ajouter à un projet"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
 msgid "Opens project selector"
 msgstr "Ouvre le sélecteur de projet"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
 msgid "Set reminder"
 msgstr "Programmer un rappel"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
 msgstr "Ouvre les options de rappel"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
 msgstr "Activer pour rester ouvert après la création de la tâche"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
 msgid "Tip"
 msgstr "Astuce"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 "Combinez les raccourcis dans le champ du titre pour une création plus rapide"
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "Le serveur est injoignable. Vérifiez votre connexion et réessayez."
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -672,9 +706,9 @@ msgid "Sync completed"
 msgstr "Synchronisation terminée"
 
 #: core/Services/CalDAV/Core.vala:372
-#: core/Services/GoogleTasks/GoogleTasks.vala:649
+#: core/Services/GoogleTasks/GoogleTasks.vala:418
 msgid "Authentication Expired"
-msgstr ""
+msgstr "Authentification expirée"
 
 #: core/Services/CalDAV/Core.vala:373
 msgid ""
@@ -702,41 +736,37 @@ msgstr "Sur cet ordinateur"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Ce compte Google a déjà été ajouté"
 
-#: core/Services/GoogleTasks/GoogleTasks.vala:555
-msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
-
-#: core/Services/GoogleTasks/GoogleTasks.vala:619
-msgid "No connection. Check your network and try again."
-msgstr ""
-
-#: core/Services/GoogleTasks/GoogleTasks.vala:650
+#: core/Services/GoogleTasks/GoogleTasks.vala:419
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Votre session Google a expiré. Veuillez retirer puis ajouter à nouveau votre "
+"compte dans Préférences."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Le lien de connexion n'est plus valide. Veuillez réessayer depuis Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "L'accès a été refusé"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "La connexion a été annulée. Vous pouvez fermer cet onglet."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Quelque chose s'est mal passé. Veuillez réessayer depuis Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
 msgstr ""
+"Vous êtes connecté. Vous pouvez fermer cet onglet et revenir à Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
@@ -909,128 +939,129 @@ msgstr "%a"
 msgid "%b"
 msgstr "%b"
 
-#: core/Utils/Util.vala:43
+#: core/Utils/Util.vala:41 core/Utils/Util.vala:43
 msgid "Berry Red"
 msgstr "Rouge baie"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:42 core/Utils/Util.vala:44
 msgid "Red"
 msgstr "Rouge"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:43 core/Utils/Util.vala:45
 msgid "Orange"
 msgstr "Orange"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:44 core/Utils/Util.vala:46
 msgid "Yellow"
 msgstr "Jaune"
 
-#: core/Utils/Util.vala:47
+#: core/Utils/Util.vala:45 core/Utils/Util.vala:47
 msgid "Olive Green"
 msgstr "Vert olive"
 
-#: core/Utils/Util.vala:48
+#: core/Utils/Util.vala:46 core/Utils/Util.vala:48
 msgid "Lime Green"
 msgstr "Vert citron"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:47 core/Utils/Util.vala:49
 msgid "Green"
 msgstr "Vert"
 
-#: core/Utils/Util.vala:50
+#: core/Utils/Util.vala:48 core/Utils/Util.vala:50
 msgid "Mint Green"
 msgstr "Vert menthe"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:49 core/Utils/Util.vala:51
 msgid "Teal"
 msgstr "Bleu sarcelle"
 
-#: core/Utils/Util.vala:52
+#: core/Utils/Util.vala:50 core/Utils/Util.vala:52
 msgid "Sky Blue"
 msgstr "Bleu ciel"
 
-#: core/Utils/Util.vala:53
+#: core/Utils/Util.vala:51 core/Utils/Util.vala:53
 msgid "Light Blue"
 msgstr "Bleu clair"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:52 core/Utils/Util.vala:54
 msgid "Blue"
 msgstr "Bleu"
 
-#: core/Utils/Util.vala:55
+#: core/Utils/Util.vala:53 core/Utils/Util.vala:55
 msgid "Grape"
 msgstr "Raisin"
 
-#: core/Utils/Util.vala:56
+#: core/Utils/Util.vala:54 core/Utils/Util.vala:56
 msgid "Violet"
 msgstr "Violet"
 
-#: core/Utils/Util.vala:57
+#: core/Utils/Util.vala:55 core/Utils/Util.vala:57
 msgid "Lavender"
 msgstr "Lavande"
 
-#: core/Utils/Util.vala:58
+#: core/Utils/Util.vala:56 core/Utils/Util.vala:58
 msgid "Magenta"
 msgstr "Magenta"
 
-#: core/Utils/Util.vala:59
+#: core/Utils/Util.vala:57 core/Utils/Util.vala:59
 msgid "Salmon"
 msgstr "Saumon"
 
-#: core/Utils/Util.vala:60
+#: core/Utils/Util.vala:58 core/Utils/Util.vala:60
 msgid "Charcoal"
 msgstr "Anthracite"
 
-#: core/Utils/Util.vala:61
+#: core/Utils/Util.vala:59 core/Utils/Util.vala:61
 msgid "Grey"
 msgstr "Gris"
 
-#: core/Utils/Util.vala:62
+#: core/Utils/Util.vala:60 core/Utils/Util.vala:62
 msgid "Taupe"
 msgstr "Taupe"
 
-#: core/Utils/Util.vala:220
+#: core/Utils/Util.vala:218 core/Utils/Util.vala:220
 msgid "Light"
 msgstr "Clair"
 
-#: core/Utils/Util.vala:223
+#: core/Utils/Util.vala:221 core/Utils/Util.vala:223
 msgid "Dark"
 msgstr "Sombre"
 
-#: core/Utils/Util.vala:226
+#: core/Utils/Util.vala:224 core/Utils/Util.vala:226
 msgid "Dark Blue"
 msgstr "Bleu sombre"
 
-#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:896 src/Widgets/ItemChangeHistoryRow.vala:268
+#: core/Utils/Util.vala:257
 msgid "None"
 msgstr "Aucun"
 
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:264 core/Utils/Util.vala:266
 msgid "Today + Inbox"
 msgstr "Aujourd’hui + Boîte de réception"
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:480 core/Utils/Util.vala:483
 msgid "Delete All"
 msgstr "Tout supprimer"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:494 core/Utils/Util.vala:506
 msgid "Process completed, you need to start Planify again."
 msgstr "Processus achevé, vous devez redémarrer Planify."
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:496 core/Utils/Util.vala:508
 msgid "Ok"
 msgstr "OK"
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:606 core/Utils/Util.vala:618
 msgid "On This Computer"
 msgstr "Sur cet ordinateur"
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:631 core/Utils/Util.vala:643
 msgid "Meet Planify"
 msgstr "Découvrir Planify"
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:634 core/Utils/Util.vala:646
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1040,22 +1071,22 @@ msgstr ""
 "bien commencer. N’hésitez pas à vous amuser avec – vous pouvez toujours en "
 "créer un nouveau depuis les paramètres."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:641 core/Utils/Util.vala:653
 msgid "Tap this task"
 msgstr "Cliquez sur cette tâche"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:642 core/Utils/Util.vala:654
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Vous êtes en train de consulter une tâche ! Marquez-la comme accomplie en "
 "cliquant sur la case à cocher sur la gauche. "
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:647 core/Utils/Util.vala:659
 msgid "Create a new task"
 msgstr "Créer une nouvelle tâche"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:648 core/Utils/Util.vala:660
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1063,22 +1094,22 @@ msgstr ""
 "Maintenant c’est à vous : cliquez sur le bouton '+' en bas de votre projet, "
 "saisissez un contenu et cliquez sur le bouton bleu « Ajouter la tâche »."
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:653 core/Utils/Util.vala:665
 msgid "Plan this to-do for today or later"
 msgstr "Planifier cette tâche pour aujourd’hui ou plus tard"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:654 core/Utils/Util.vala:666
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Cliquez sur l’icône de calendrier en bas de votre tâche pour décider d’une "
 "date d’échéance."
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:659 core/Utils/Util.vala:671
 msgid "Reorder your to-dos"
 msgstr "Réorganiser vos tâches"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:660 core/Utils/Util.vala:672
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1086,11 +1117,11 @@ msgstr ""
 "Pour réorganiser votre liste, cliquez sur une tâche et maintenez, puis "
 "faites-la glisser où vous le souhaitez."
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:665 core/Utils/Util.vala:677
 msgid "Create a project"
 msgstr "Créer un projet"
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:666 core/Utils/Util.vala:678
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1099,11 +1130,11 @@ msgstr ""
 "sur le bouton '+' dans la section « Sur cet ordinateur » pour ajouter vos "
 "propres projets."
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:671 core/Utils/Util.vala:683
 msgid "You’re done!"
 msgstr "C’est terminé !"
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:672 core/Utils/Util.vala:684
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1117,15 +1148,15 @@ msgstr ""
 "fonctionnalités avancées ci-dessous.\n"
 "Nous espérons que vous apprécierez Planify !"
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:686 core/Utils/Util.vala:698
 msgid "Tune your setup"
 msgstr "Personnaliser votre installation"
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:694 core/Utils/Util.vala:706
 msgid "Show your calendar events"
 msgstr "Affichez vos événements de calendrier"
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:695 core/Utils/Util.vala:707
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1134,11 +1165,11 @@ msgstr ""
 "Planify. Allez dans « Préférences » → « Événements du calendrier » pour "
 "activer cette option."
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:701 core/Utils/Util.vala:713
 msgid "Enable synchronization with third-party services"
 msgstr "Activez la synchronisation avec des services tiers"
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:702 core/Utils/Util.vala:714
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1146,15 +1177,15 @@ msgstr ""
 "Planify ne crée pas seulement des tâches localement, il peut aussi "
 "synchroniser votre compte Todoist. Allez dans « Préférences » → « Comptes »."
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:710 core/Utils/Util.vala:722
 msgid "Boost your productivity"
 msgstr "Améliorez votre productivité"
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:718 core/Utils/Util.vala:730
 msgid "Drag the plus button!"
 msgstr "Faites glisser le bouton + !"
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:719 core/Utils/Util.vala:731
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1163,11 +1194,11 @@ msgstr ""
 "n’y paraît : il est fait pour bouger ! Faites-le glisser vers le haut pour "
 "créer une tâche là où vous le souhaitez."
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:725 core/Utils/Util.vala:737
 msgid "Add labels to your tasks!"
 msgstr "Ajoutez des étiquettes à vos tâches !"
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:726 core/Utils/Util.vala:738
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1175,11 +1206,11 @@ msgstr ""
 "Les étiquettes vous aident à organiser et catégoriser os tâches. Pour "
 "ajouter une étiquette, cliquez sur le bouton « Étiquette » en bas de la page."
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:732 core/Utils/Util.vala:744
 msgid "Set timely reminders!"
 msgstr "Programmez des rappels !"
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:733 core/Utils/Util.vala:745
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1187,71 +1218,95 @@ msgstr ""
 "Soyez notifié des tâches ou évènements importants. Cliquez sur le bouton "
 "horloge ci-dessous pour ajouter un rappel."
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:744 core/Utils/Util.vala:756
 msgid "💼️Work"
 msgstr "💼️ Travail"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:750 core/Utils/Util.vala:762
 msgid "🎒️School"
 msgstr "🎒️ École"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:756 core/Utils/Util.vala:768
 msgid "👉️Delegated"
 msgstr "👉️ Délégué"
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:762 core/Utils/Util.vala:774
 msgid "🏡️Home"
 msgstr "🏡️ Maison"
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:768 core/Utils/Util.vala:780
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ À suivre"
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
-#: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
+#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1307
+#: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1859
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
+#: src/Layouts/ItemBoard.vala:1317 src/Layouts/ItemBoard.vala:1334
+#: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
+#: core/Utils/Util.vala:838
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Transférer des tâches depuis ou vers un tableau Nextcloud Deck n'est pas "
 "encore pris en charge"
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:971 core/Utils/Util.vala:982 core/Utils/Util.vala:997
+#: core/Utils/Util.vala:1032 core/Utils/Util.vala:1044
 msgid "Task duplicated"
 msgstr "Tâche dupliquée"
 
+#: core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
+#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1068
 #: core/Utils/Util.vala:1080
 msgid "Section duplicated"
 msgstr "Section dupliquée"
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
+#: core/Utils/Util.vala:1085 core/Utils/Util.vala:1094
+#: core/Utils/Util.vala:1120 core/Utils/Util.vala:1106
+#: core/Utils/Util.vala:1132
 msgid "Project duplicated"
 msgstr "Projet dupliqué"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
+#: core/Utils/Util.vala:1162 core/Utils/Util.vala:1174
 msgid "At due time"
 msgstr "À l’échéance"
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1165 core/Utils/Util.vala:1177
 msgid "10 minutes before"
 msgstr "10 minutes avant"
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
+#: core/Utils/Util.vala:1168 core/Utils/Util.vala:1180
 msgid "30 minutes before"
 msgstr "30 minutes avant"
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
+#: core/Utils/Util.vala:1171 core/Utils/Util.vala:1183
 msgid "45 minutes before"
 msgstr "45 minutes avant"
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
+#: core/Utils/Util.vala:1174 core/Utils/Util.vala:1186
 msgid "1 hour before"
 msgstr "1 heure avant"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
+#: core/Utils/Util.vala:1177 core/Utils/Util.vala:1189
 msgid "2 hours before"
 msgstr "2 heures avant"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
+#: core/Utils/Util.vala:1180 core/Utils/Util.vala:1192
 msgid "3 hours before"
 msgstr "3 heures avant"
 
@@ -1393,6 +1448,7 @@ msgstr "Heure"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemRow.vala:1196
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "jusqu’à"
@@ -1401,6 +1457,7 @@ msgstr "jusqu’à"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: src/Layouts/ItemBoard.vala:752 src/Layouts/ItemRow.vala:1199
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "pour"
@@ -1409,6 +1466,7 @@ msgstr "pour"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: src/Layouts/ItemBoard.vala:752 src/Layouts/ItemRow.vala:1199
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "fois"
@@ -1417,6 +1475,7 @@ msgstr "fois"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: src/Layouts/ItemBoard.vala:752 src/Layouts/ItemRow.vala:1199
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "fois"
@@ -1532,7 +1591,8 @@ msgid "After"
 msgstr "Après"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:907
+#: src/Layouts/ItemRow.vala:1352 src/Layouts/ItemBoard.vala:909
 #: src/Layouts/ItemRow.vala:1354
 msgid "Apply"
 msgstr "Appliquer"
@@ -1585,8 +1645,9 @@ msgstr[1] "Année"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:69
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:78
-#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:594
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:844
+#: src/Views/Project/Project.vala:596
 msgid "Date"
 msgstr "Date"
 
@@ -1675,30 +1736,38 @@ msgstr "Chercher ou créer"
 msgid "Hide unused labels"
 msgstr "Cacher les étiquettes inutilisées"
 
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:355
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:626
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:356
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 msgid "No Labels"
 msgstr "Pas d'étiquette"
 
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 msgid "Label color"
 msgstr "Couleur de l'étiquette"
 
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 msgid "All Hidden"
 msgstr "Tous cachés"
 
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Toutes les étiquettes sont cachées par le filtre. Désactivez le filtre pour "
 "les voir."
 
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 msgid "Press Enter to create and assign it"
 msgstr "Appuyez sur Entrée pour la créer et l'assigner"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2130
+#: src/Layouts/ItemRow.vala:2135 src/Layouts/ItemRow.vala:2145
+#: src/Layouts/ItemRow.vala:2162
 msgid "Task description"
 msgstr "Description de la tâche"
 
@@ -1832,8 +1901,9 @@ msgid "To Do"
 msgstr "À faire"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
-#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1271
+#: src/Services/Notification.vala:199 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1273
 msgid "Complete"
 msgstr "Compléter"
 
@@ -1846,7 +1916,7 @@ msgstr ""
 "à s’exécuter à la fermeture de sa fenêtre pour envoyer des notifications."
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:466 src/Views/Project/Project.vala:468
 msgid "Calendar Sync"
 msgstr "synchronisation du calendrier"
 
@@ -1951,13 +2021,15 @@ msgid "No completed tasks yet."
 msgstr "Aucune tâche accomplie pour le moment."
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:548
+#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:546
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:548
 #: src/Views/Project/Project.vala:670
 msgid "Delete All Completed Tasks"
 msgstr "Supprimer les tâches accomplies"
 
 # # c-format
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:549
+#: src/Views/Project/Project.vala:551
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1969,15 +2041,17 @@ msgstr[1] ""
 "projet %s"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:277
-#: src/Views/Today.vala:912
+#: src/Views/Project/Project.vala:704 src/Views/Scheduled/Scheduled.vala:277
+#: src/Views/Today.vala:912 src/Views/Project/Project.vala:706
 msgid "Filter By"
 msgstr "Filtrer par"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
-#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
-#: src/Views/Project/Project.vala:815
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:842
+#: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:615
+#: src/Views/Project/Project.vala:813 src/Views/Project/Project.vala:617
+#: src/Views/Project/Project.vala:815 src/Layouts/ItemBoard.vala:844
+#: src/Layouts/ItemRow.vala:1266
 msgid "No Date"
 msgstr "Aucune date"
 
@@ -1989,8 +2063,8 @@ msgstr "Fait"
 msgid "Next Week"
 msgstr "Semaine suivante"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemSidebarView.vala:523
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1426
+#: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1428
 msgid "Change History"
 msgstr "Historique des modifications"
 
@@ -2042,7 +2116,8 @@ msgid "Archived Projects"
 msgstr "Projets archivés"
 
 #: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
-#: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
+#: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:398
+#: src/Views/Project/Project.vala:400
 msgid "Manage Sections"
 msgstr "Gérer les sections"
 
@@ -2051,7 +2126,8 @@ msgid "You can sort your sections by dragging and dropping"
 msgstr "Vous pouvez trier vos sections par glisser-déposer"
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
-#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
+#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:365
+#: src/Views/Project/Project.vala:396 src/Views/Project/Project.vala:367
 #: src/Views/Project/Project.vala:398
 msgid "New Section"
 msgstr "Nouvelle section"
@@ -2139,6 +2215,7 @@ msgstr ""
 "changer le compte lié."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:422
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 msgid "Change Inbox"
 msgstr "Changer la Boîte de réception"
@@ -2258,20 +2335,24 @@ msgstr ""
 msgid "URL examples"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:275
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:285
 msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:279
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
 msgstr ""
@@ -2312,36 +2393,45 @@ msgid "Nextcloud Deck is not available on this server"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:250
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:259
 msgid "Delete Source"
 msgstr "Supprimer la source"
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:233
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:310
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:242
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:328
 msgid "Delete Source?"
 msgstr "Supprimer la source ?"
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:364
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:393
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:417
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
 msgstr "Impossible de Supprimer Cette Source"
 
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:418
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:436
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
@@ -2681,8 +2771,9 @@ msgid "Custom Sort Order"
 msgstr "Ordre de tri personnalisé"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:593
 #: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:843
+#: src/Views/Project/Project.vala:595
 msgid "Alphabetically"
 msgstr "Alphabétiquement"
 
@@ -3239,7 +3330,7 @@ msgid "New Project"
 msgstr "Nouveau projet"
 
 #: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:703
-#: src/Views/Project/Project.vala:395
+#: src/Views/Project/Project.vala:393 src/Views/Project/Project.vala:395
 msgid "Edit Project"
 msgstr "Modifier le projet"
 
@@ -3283,13 +3374,15 @@ msgstr ""
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr ""
 
-#: src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:575 src/Dialogs/Project.vala:592
 msgid "Project added successfully!"
 msgstr "Projet ajouté avec succès !"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
+#: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:517
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
-#: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemRow.vala:1421
 msgid "Move"
 msgstr "Déplacer"
 
@@ -3336,49 +3429,64 @@ msgstr "Section ajoutée"
 msgid "Open/Close Sidebar"
 msgstr "Ouvrir/Fermer la barre latérale"
 
-#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:827
+#: src/Layouts/ItemBoard.vala:840 src/Layouts/ItemRow.vala:1247
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemBoard.vala:829
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
 #: src/Layouts/ItemRow.vala:1264
 msgid "Unpin"
 msgstr "Désépingler"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:665 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:667
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Terminé. Prochaine occurrence : %s"
 
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemRow.vala:1270
 #: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
 msgid "Add Subtask"
 msgstr "Ajouter une sous-tâche"
 
+#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
 #: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
 msgid "Edit"
 msgstr "Éditer"
 
-#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
-#: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:396
+#: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:394
+#: src/Views/Project/Project.vala:396 src/Layouts/ItemBoard.vala:853
+#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemRow.vala:1420
 msgid "Duplicate"
 msgstr "Dupliquer"
 
+#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:520
 #: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1277
-#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1425
 msgid "Delete Task"
 msgstr "Supprimer la tâche"
 
+#: src/Layouts/ItemBoard.vala:1157 src/Layouts/ItemRow.vala:1966
+#: src/Layouts/ItemBoard.vala:1164 src/Layouts/ItemRow.vala:1974
 #: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
 msgid "Order changed to 'Custom sort order'"
 msgstr "L’ordre a été modifié pour 'Ordre de tri personnalisé'"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
+#: src/Layouts/ItemBoard.vala:1284 src/Layouts/ItemRow.vala:1692
+#: src/Layouts/ItemBoard.vala:1294 src/Layouts/ItemBoard.vala:1311
+#: src/Layouts/ItemRow.vala:1694
 #, c-format
 msgid "%s was deleted"
 msgstr "%s a été supprimé"
 
-#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
+#: src/Layouts/ItemBoard.vala:1285 src/Layouts/ItemRow.vala:1693
+#: src/Layouts/ItemBoard.vala:1295 src/Layouts/ItemBoard.vala:1312
+#: src/Layouts/ItemRow.vala:1695
 msgid "Undo"
 msgstr "Annuler"
 
@@ -3386,47 +3494,52 @@ msgstr "Annuler"
 msgid "Add Subtasks"
 msgstr "Ajouter des sous-tâches"
 
-#: src/Layouts/ItemRow.vala:1078
+#: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 msgid "Hide Sub-tasks"
 msgstr "Cacher les sous-tâches"
 
-#: src/Layouts/ItemRow.vala:1078
+#: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 msgid "Show Sub-tasks"
 msgstr "Montrer les sous-tâches"
 
+#: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1308
 #: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1416
 msgid "Use as a Note"
 msgstr "Utiliser comme note"
 
-#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:326
+#: src/Layouts/ItemRow.vala:1417 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:326 src/Layouts/ItemRow.vala:1419
 msgid "Copy to Clipboard"
 msgstr "Copier vers le presse-papiers"
 
-#: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1422
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1430
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1432
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1670
+#: src/Layouts/ItemRow.vala:1668 src/Layouts/ItemRow.vala:1670
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1853
+#: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3450,8 +3563,9 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr "Êtes-vous sûr de vouloir supprimer ?"
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:589
 #: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:840
+#: src/Views/Project/Project.vala:591
 msgid "Sorting"
 msgstr "Tri"
 
@@ -3459,75 +3573,89 @@ msgstr "Tri"
 msgid "Project"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:596
 #: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:846
+#: src/Views/Project/Project.vala:598
 msgid "Date Added"
 msgstr "Date d’ajout"
 
-#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:597
 #: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:847
+#: src/Views/Project/Project.vala:599
 msgid "Date Modified"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:600
+#: src/Views/Project/Project.vala:602
 msgid "Ascending Order"
 msgstr "Ordre ascendant"
 
-#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:606
+#: src/Views/Project/Project.vala:608
 msgid "Duedate"
 msgstr "Échéance"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:611
+#: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
 msgid "All (default)"
 msgstr "Tout (par défaut)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:805
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 msgid "This Week"
 msgstr "Cette semaine"
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 msgid "Next 7 Days"
 msgstr "Les 7 prochains jours"
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 msgid "This Month"
 msgstr "Ce mois"
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 msgid "Next 30 Days"
 msgstr "Les 30 prochains jours"
 
-#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:621
 #: src/Views/Scheduled/Scheduled.vala:244 src/Views/Today.vala:855
+#: src/Views/Project/Project.vala:623
 msgid "P1"
 msgstr "P1"
 
-#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:627
 #: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:861
+#: src/Views/Project/Project.vala:629
 msgid "P2"
 msgstr "P2"
 
-#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:633
 #: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:867
+#: src/Views/Project/Project.vala:635
 msgid "P3"
 msgstr "P3"
 
-#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:639
 #: src/Views/Scheduled/Scheduled.vala:262 src/Views/Today.vala:873
+#: src/Views/Project/Project.vala:641
 msgid "P4"
 msgstr "P4"
 
-#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:646
 #: src/Views/Scheduled/Scheduled.vala:269 src/Views/Today.vala:880
+#: src/Views/Project/Project.vala:648
 msgid "Filter by Labels"
 msgstr "Filtrer par étiquettes"
 
-#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
+#: src/Views/Project/Project.vala:697
 msgid "Sort By"
 msgstr "Trier par"
 
@@ -3551,8 +3679,8 @@ msgstr "Ajouter aux favoris"
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:408
-#: src/Widgets/ProjectItemRow.vala:154
+#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:406
+#: src/Widgets/ProjectItemRow.vala:154 src/Views/Project/Project.vala:408
 msgid "Delete Project"
 msgstr "Supprimer le projet"
 
@@ -3756,10 +3884,6 @@ msgstr "Remettre à dans 30 minutes"
 msgid "1h Snooze"
 msgstr "Remettre à dans 1 heure"
 
-#: src/Utils/TaskUtils.vala:146
-msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
-
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"
 msgstr ""
@@ -3884,51 +4008,55 @@ msgstr "Actions du projet"
 msgid "New Task"
 msgstr "Nouvelle tâche"
 
-#: src/Views/Project/Project.vala:365
+#: src/Views/Project/Project.vala:363 src/Views/Project/Project.vala:365
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
+#: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 msgid "Project Deadline"
 msgstr "Échéance du projet"
 
-#: src/Views/Project/Project.vala:402
+#: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:402
 msgid "Select"
 msgstr "Sélectionner"
 
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:401 src/Views/Project/Project.vala:403
 msgid "Paste"
 msgstr "Coller"
 
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:521
 #: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
 msgid "Expand All"
 msgstr "Tout développer"
 
-#: src/Views/Project/Project.vala:527
+#: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
 msgid "Collapse All"
 msgstr "Tout réduire"
 
-#: src/Views/Project/Project.vala:573
+#: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:573
 msgid "List"
 msgstr "Liste"
 
-#: src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:579
 msgid "Board"
 msgstr "Tableau"
 
-#: src/Views/Project/Project.vala:594
+#: src/Views/Project/Project.vala:592 src/Views/Project/Project.vala:594
 msgid "Custom sort order"
 msgstr "Ordre de tri personnalisé"
 
-#: src/Views/Project/Project.vala:652 src/Views/Today.vala:904
+#: src/Views/Project/Project.vala:650 src/Views/Today.vala:904
+#: src/Views/Project/Project.vala:652
 msgid "Show Completed"
 msgstr "Montrer les tâches accomplies"
 
-#: src/Views/Project/Project.vala:653 src/Views/Today.vala:905
+#: src/Views/Project/Project.vala:651 src/Views/Today.vala:905
+#: src/Views/Project/Project.vala:653
 msgid "Display completed tasks in the list"
 msgstr "Afficher les tâches accomplies dans la liste"
 
-#: src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
 msgid "Search completed tasks"
 msgstr "Chercher parmi les tâches accomplies"
 
@@ -4217,10 +4345,10 @@ msgstr[1] "Êtes-vous sûr de vouloir supprimer ces %d tâches ?"
 
 # # c-format
 #: src/Widgets/MultiSelectToolbar.vala:501
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Tâche déplacée vers %s"
+msgstr[0] "%d tâche déplacée vers %s"
 msgstr[1] "%d tâches déplacées vers %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
@@ -4411,6 +4539,22 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Open Previous Project"
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:514
+#: core/Services/GoogleTasks/GoogleTasks.vala:559
+#: core/Services/GoogleTasks/GoogleTasks.vala:617
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:553
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
+msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr ""
 
 #~ msgid ""
