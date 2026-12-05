@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-03 15:59+0000\n"
+"PO-Revision-Date: 2026-12-05 06:50+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -1158,19 +1158,19 @@ msgstr ""
 
 #: core/Utils/Util.vala:1044
 msgid "Task duplicated"
-msgstr ""
+msgstr "タスクを複製しました"
 
 #: core/Utils/Util.vala:1080
 msgid "Section duplicated"
-msgstr ""
+msgstr "セクションを複製しました"
 
 #: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
 msgid "Project duplicated"
-msgstr ""
+msgstr "プロジェクトを複製しました"
 
 #: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
-msgstr ""
+msgstr "期限時刻"
 
 #: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
@@ -1725,11 +1725,11 @@ msgstr "提案"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
-msgstr ""
+msgstr "未来の時刻を選択してください"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr ""
+msgstr "すでにその時刻にリマインダーを設定しています"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
@@ -1834,7 +1834,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:292
 msgid "Sync Enabled!"
-msgstr ""
+msgstr "同期を有効にしました!"
 
 #: src/Dialogs/CalendarSync.vala:297
 msgid ""
@@ -1913,7 +1913,7 @@ msgstr "更新日時"
 #: src/Dialogs/ItemChangeHistory.vala:71
 msgid ""
 "Your change history will be displayed here once you start making changes."
-msgstr "何か変更を加えると、ここに変更履歴が表示されます。"
+msgstr "何か変更を加えると、ここに変更履歴が表示されるようになります。"
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -1990,17 +1990,17 @@ msgstr "受信ボックスに設定するページ"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "検出したアカウント"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr ""
+msgstr "GNOME オンラインアカウントで設定されたアカウント"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] ""
+msgstr[0] "GNOME オンラインアカウントからインポートした %d 件のアカウントが利用可能"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
@@ -2009,7 +2009,7 @@ msgstr "インポート"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
-msgstr ""
+msgstr "Planify はタスクを同期しています。これには少し時間がかかることがあります"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
@@ -2370,22 +2370,24 @@ msgid ""
 "Never worry about losing your data. You can create backups of your active "
 "projects, tasks and comments and import them later."
 msgstr ""
+"データ損失を危惧する必要はありません。アクティブなプロジェクト、タスク、"
+"コメントのバックアップを作成し、後でインポートできます。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
+msgstr "自動で毎日バックアップ"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "毎日深夜にバックアップを作成します"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:66
 msgid "Backups to Keep"
-msgstr ""
+msgstr "維持するバックアップの数"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
-msgstr ""
+msgstr "古いバックアップを自動的に削除します。0 にするとすべて維持します"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:75
 msgid "Create Backup"
@@ -2426,6 +2428,8 @@ msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
 msgstr ""
+"各バックアップの作成後に、バックアップのコピーがこれらのフォルダーにも保存さ"
+"れます。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:161
 msgid "Migrate"
@@ -2482,6 +2486,8 @@ msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
 msgstr ""
+"続行してもよろしいですか? この操作は現在のデータを削除したうえで、"
+"バックアップデータで置き換えます。"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
@@ -2613,7 +2619,7 @@ msgstr "Planify のウィンドウを閉じてもシステムトレイで実行�
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "GNOME Shell Search"
-msgstr "GNOME Shell 検索"
+msgstr "GNOME Shell の検索機能"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
 msgid ""
@@ -2717,7 +2723,7 @@ msgstr "サイドバーの幅"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:48
 msgid "List View for Filters"
-msgstr "フィルターのリストビュー"
+msgstr "フィルターをリストビュー化"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:49
 msgid "Show filters in a simple list instead of a grid"
@@ -2738,19 +2744,19 @@ msgstr "タスク設定"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
 msgid "Complete Instantly"
-msgstr ""
+msgstr "すぐに実行済みにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
 msgid "Complete with Undo"
-msgstr ""
+msgstr "元に戻せるようにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
 msgid "Task Completion"
-msgstr ""
+msgstr "タスクを実行済みにした際の挙動"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
 msgid "Choose how tasks behave when marked as complete"
-msgstr ""
+msgstr "タスクを実行済みにした際の挙動を選択してください"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
 msgid "Priority 1"
@@ -2770,7 +2776,7 @@ msgstr "デフォルトの優先度"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
 msgid "Cross Out Completed Tasks"
-msgstr ""
+msgstr "実行済みタスクに取り消し線を引く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
 msgid "Start"
@@ -2782,62 +2788,64 @@ msgstr "新しいタスクの位置"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
 msgid "Always Show Completed Sub-Tasks"
-msgstr ""
+msgstr "実行済みのサブタスクを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
 msgid "Keep all completed subtasks visible without collapsing them"
-msgstr ""
+msgstr "すべての実行済みサブタスクを折り畳まずに表示します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
 msgid "Task Complete Tone"
-msgstr ""
+msgstr "音を鳴らす"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
 msgid "Play a sound when tasks are completed"
-msgstr ""
+msgstr "タスクを実行済みにした際に音を再生します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
 msgid "Open Tasks in Sidebar View"
-msgstr ""
+msgstr "タスクをサイドバー表示で開く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
 msgid ""
 "Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
+msgstr "タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
 msgid "Single Task Focus Mode"
-msgstr ""
+msgstr "単一タスク集中モード"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
 msgid "Allow only one task to be expanded at a time in list view"
-msgstr ""
+msgstr "リストビューで同時に 1 つのタスクだけが展開できるようにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
 msgid "Enable Markdown Formatting"
-msgstr ""
+msgstr "Markdown での書式設定を有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
 msgid "Toggle Markdown support for tasks on or off"
-msgstr ""
+msgstr "タスクでの Markdown サポートをオン/オフにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
 msgid "Always Show Details Sidebar"
-msgstr ""
+msgstr "詳細サイドバーを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
 msgid ""
 "Keep the details sidebar always visible for faster task navigation, without "
 "repeatedly opening and closing it"
 msgstr ""
+"詳細サイドバーを何度も開いたり閉じたりせずに素早くタスクを閲覧できるよう、常"
+"に表示したままにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
 msgid "Enable Spell Checking"
-msgstr ""
+msgstr "スペルチェックを有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
 msgid "Check spelling in task descriptions and notes"
-msgstr ""
+msgstr "タスクの説明とメモでスペルをチェックします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
 #: src/Dialogs/Project.vala:237
@@ -2846,12 +2854,14 @@ msgstr "有効"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
 msgid "Automatic reminders"
-msgstr ""
+msgstr "自動リマインダー"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
 msgid ""
 "When enabled, a reminder before the task’s due time will be added by default."
 msgstr ""
+"有効にすると、デフォルトでタスクの期限時刻になる前にリマンダーが追加されるよ"
+"うになります。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
 msgid "Preferences"
@@ -2976,7 +2986,7 @@ msgstr ""
 #, c-format
 msgid "%d task"
 msgid_plural "%d tasks"
-msgstr[0] ""
+msgstr[0] "%d 件のタスク"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
@@ -3037,7 +3047,7 @@ msgstr ""
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:893
 msgid "See More"
-msgstr ""
+msgstr "もっと見る"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:117
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
@@ -3099,20 +3109,20 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:56
 msgid "Total"
-msgstr ""
+msgstr "合計"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:57
 msgid "Pending"
-msgstr ""
+msgstr "保留中"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
 msgid "Overdue"
-msgstr ""
+msgstr "期限切れ"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "進行中"
 
 #: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 msgid "New Project"
@@ -3590,7 +3600,7 @@ msgstr "バックアップを削除"
 
 #: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
-msgstr "バックアップのインポートに成功しました"
+msgstr "バックアップのインポートに成功"
 
 #: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
@@ -3606,15 +3616,15 @@ msgstr "Planify バックアップファイル"
 
 #: src/Services/Notification.vala:203
 msgid "10m Snooze"
-msgstr ""
+msgstr "10 分スヌーズ"
 
 #: src/Services/Notification.vala:205
 msgid "30m Snooze"
-msgstr ""
+msgstr "30 分スヌーズ"
 
 #: src/Services/Notification.vala:207
 msgid "1h Snooze"
-msgstr ""
+msgstr "1 時間スヌーズ"
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
@@ -3708,7 +3718,7 @@ msgstr ""
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 msgid "Note"
-msgstr ""
+msgstr "メモ"
 
 #: src/Views/Project/Board.vala:121
 msgid "No Sections Yet"
@@ -3972,7 +3982,7 @@ msgstr "タスクを次に移動しました"
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See more"
-msgstr "さらに表示"
+msgstr "もっと見る"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See less"
