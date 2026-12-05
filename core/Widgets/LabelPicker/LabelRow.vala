@@ -47,7 +47,7 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
         get { return _excluded; }
         set {
             _excluded = value;
-            excluded_image.visible = value;
+            excluded_label.visible = value;
             checked_button.inconsistent = value;
             if (value) {
                 name_label.add_css_class ("dimmed");
@@ -67,7 +67,7 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
     }
 
     private Gtk.CheckButton checked_button;
-    private Gtk.Image excluded_image;
+    private Gtk.Label excluded_label;
     private Gtk.GestureClick checked_button_gesture;
     private Gtk.GestureClick exclude_gesture;
     private Gtk.Grid color_grid;
@@ -96,13 +96,12 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
             css_classes = { "checkbutton-label" }
         };
 
-        excluded_image = new Gtk.Image.from_icon_name ("cross-large-circle-outline-symbolic") {
+        excluded_label = new Gtk.Label (_("Excluded")) {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.END,
-            margin_end = 3,
+            margin_end = 6,
             visible = false,
-            tooltip_text = _("Excluded"),
-            css_classes = { "error" }
+            css_classes = { "caption", "error" }
         };
 
         color_grid = new Gtk.Grid () {
@@ -133,7 +132,7 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
         content_box.append (color_grid);
         content_box.append (name_label);
         content_box.append (loading_revealer);
-        content_box.append (excluded_image);
+        content_box.append (excluded_label);
 
         child = content_box;
 
