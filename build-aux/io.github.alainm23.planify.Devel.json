@@ -146,7 +146,7 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/alainm23/chrono.git",
-                    "tag" : "1.0.0"
+                    "tag" : "1.0.1"
                 }
             ]
         },
