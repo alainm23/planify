@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-04 15:39+0000\n"
+"PO-Revision-Date: 2026-12-06 20:34+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -681,7 +681,7 @@ msgstr "Adicionar Tarefa"
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
 #: core/QuickAddCore.vala:1743
 msgid "Keep adding"
-msgstr "Continue adicionando"
+msgstr "Continuar adicionando"
 
 #: core/QuickAddCore.vala:349 core/QuickAddCore.vala:380
 msgid "Select a Project"
@@ -714,25 +714,25 @@ msgstr "Acelere a criação de tarefas com esses atalhos"
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725
 msgid "Set priority"
-msgstr "Definir Prioridade"
+msgstr "Definir prioridade"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725
 msgid "p1 = highest, p4 = lowest"
-msgstr "p1 = mais alto, p4 = mais baixo"
+msgstr "p1 = mais alta, p4 = mais baixa"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726
 msgid "Add labels"
-msgstr "Adicionar rótulo(s)"
+msgstr "Adicionar rótulos"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726
 msgid "Opens label selector"
-msgstr "Abrir Seletor de Rótulos"
+msgstr "Abrir seletor de rótulos"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
@@ -756,13 +756,13 @@ msgstr "Definir lembrete"
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
 #: core/QuickAddCore.vala:1728
 msgid "Opens reminder options"
-msgstr "Abrir opções de lembrete"
+msgstr "Abre as opções de lembrete"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
 #: core/QuickAddCore.vala:1743
 msgid "Toggle stay open after creating task"
-msgstr "Manter aberto após criar tarefa"
+msgstr "Alterna a opção de permanecer aberto após criar uma tarefa"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
@@ -774,7 +774,7 @@ msgstr "Dica"
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
 #: core/QuickAddCore.vala:1749
 msgid "Combine shortcuts in the title field for faster creation"
-msgstr "Combine atalhos no campo de título para uma criação rápida"
+msgstr "Combine atalhos no campo de título para agilizar a criação de tarefas"
 
 #: core/Services/CalDAV/CalDAVClient.vala:290
 #: core/Services/CalDAV/CalDAVClient.vala:488
@@ -923,8 +923,8 @@ msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
 msgstr ""
-"O servidor está limitando as requisições. Por favor espere alguns minutos e "
-"tente novamente."
+"O servidor está limitando a taxa de requisições. Por favor, aguarde alguns "
+"minutos e tente novamente."
 
 #: core/Services/CalendarEvents/Util.vala:244
 msgid "On this computer"
@@ -1540,7 +1540,6 @@ msgstr "3 horas antes"
 
 #: core/Widgets/Calendar/CalendarDay.vala:103
 #: core/Widgets/Calendar/CalendarScroll.vala:383
-#, fuzzy
 msgid "%A, %B %e, %Y"
 msgstr "%A, %e de %B de %Y"
 
@@ -2279,8 +2278,8 @@ msgid ""
 "Your tasks are currently synced with your calendar. Any task with a date "
 "automatically appears as a calendar event."
 msgstr ""
-"Suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com uma "
-"data aparecerá automaticamente como um evento de calendário."
+"Suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com data "
+"definida aparecerá automaticamente como um evento na agenda."
 
 #: src/Dialogs/CalendarSync.vala:247
 msgid "Disable Sync"
@@ -2487,7 +2486,6 @@ msgstr "Fontes de tarefas que você sincroniza. Arraste para reordenar."
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:97
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:99
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
-#, fuzzy
 msgid "Inbox Page"
 msgstr "Caixa de Entrada"
 
@@ -2525,7 +2523,7 @@ msgstr "Importar"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
-msgstr "Planify está sincronizando suas tarefas, pode levar um tempinho"
+msgstr "O Planify está sincronizando suas tarefas, pode levar um tempinho"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:484
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:490
@@ -2587,13 +2585,13 @@ msgstr "Sincronizando…"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:56
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr "Conectar ao CalDAV"
+msgstr "Conectar via CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:61
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
-"Conecte em qualquer servidor compatível com CalDAV para sincronizar suas "
+"Conecte-se a qualquer servidor compatível com CalDAV para sincronizar suas "
 "tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:77
@@ -2654,8 +2652,8 @@ msgid ""
 "tasks that you'll organize later"
 msgstr ""
 "Sua caixa de entrada é onde as novas tarefas chegam por padrão. Baseada na "
-"metodologia Getting Things Done de David Allen, ela serve como ponto de "
-"registro para ideias rápidas e tarefas que você organizará posteriormente"
+"metodologia \"Getting Things Done\" de David Allen, ela serve como ponto de "
+"registro para ideias rápidas e tarefas que você organizará depois"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
@@ -2898,7 +2896,7 @@ msgstr "Usar configurações do sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:69
 msgid "Use System Accent Color"
-msgstr "Use a cor de destaque do sistema"
+msgstr "Usar a cor de destaque do sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:79
 msgid "Select theme"
@@ -3285,9 +3283,8 @@ msgstr "Detectar automaticamente datas como \"amanhã\" ou \"semana que vem\""
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
-#, fuzzy
 msgid "Home View"
-msgstr "Pagina inicial"
+msgstr "Página inicial"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
@@ -4613,7 +4610,7 @@ msgstr "Todos os rótulos estão ocultos pelo filtro"
 
 #: src/Views/Label/Labels.vala:148
 msgid "Only Active Projects"
-msgstr "Somente projetos ativos"
+msgstr "Só projetos ativos"
 
 #: src/Views/Label/Labels.vala:149
 msgid "Only show labels used by tasks in active (non-archived) projects"
@@ -4721,9 +4718,8 @@ msgstr "Exibir tarefas concluídas na lista"
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:667
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
-#, fuzzy
 msgid "Search completed tasks"
-msgstr "Esconder tarefas concluídas"
+msgstr "Pesquisar tarefas concluídas"
 
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:167
 #: src/Views/Today.vala:168
@@ -4786,9 +4782,8 @@ msgid "Show more"
 msgstr "Mostrar mais"
 
 #: src/Widgets/EditableTextView.vala:150
-#, fuzzy
 msgid "Show less"
-msgstr "Mostrar Tarefas Concluídas"
+msgstr "Mostrar menos"
 
 #: src/Widgets/ErrorView.vala:111
 msgid "Copy error message"
@@ -4996,7 +4991,7 @@ msgstr[1] "Você tem certeza que quer excluir estas %d tarefas?"
 msgid "Task moved to %s"
 msgid_plural "%d tasks moved to %s"
 msgstr[0] "Tarefa movida para <b>%s</b>"
-msgstr[1] "Tarefas movidas para <b>%s</b>"
+msgstr[1] "%d tarefas movidas para <b>%s</b>"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
@@ -5189,17 +5184,17 @@ msgstr "Abrir projeto anterior"
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
 msgid "10m Snooze"
-msgstr "Adiada por 10 min"
+msgstr "10 min"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
 msgid "30m Snooze"
-msgstr "Adiada por 30 min"
+msgstr "30 min"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
 msgid "1h Snooze"
-msgstr "Adiada por 1 h"
+msgstr "1 h"
 
 # c-format
 #: src/Widgets/MultiSelectToolbar.vala:447
