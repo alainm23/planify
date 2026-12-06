@@ -20,6 +20,7 @@
 public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pages.BasePage {
     public Accounts accounts_page { get; construct; }
 
+    private Gtk.Label description_label;
     private Widgets.LoadingButton login_button;
     private Gtk.Button cancel_button;
     private GLib.Cancellable? cancellable = null;
@@ -37,9 +38,8 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
     }
 
     construct {
-        var icon = new Gtk.Image.from_icon_name ("web-browser-symbolic") {
-            pixel_size = 64,
-            margin_bottom = 6
+        var icon = new Gtk.Image.from_icon_name ("google-tasks") {
+            pixel_size = 64
         };
 
         var title_label = new Gtk.Label (_("Connect to Google Tasks")) {
@@ -47,7 +47,7 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
             margin_top = 24
         };
 
-        var description_label = new Gtk.Label (_("Sign in with your Google account in the browser to sync your tasks")) {
+        description_label = new Gtk.Label (_("Sign in with your Google account in the browser to sync your tasks")) {
             css_classes = { "dimmed", "caption" },
             wrap = true,
             justify = CENTER,
@@ -66,6 +66,19 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
             visible = false
         };
 
+        var privacy_label = new Gtk.Label (null) {
+            css_classes = { "dimmed", "caption" },
+            wrap = true,
+            justify = CENTER,
+            max_width_chars = 40,
+            margin_top = 12
+        };
+        privacy_label.set_markup ("%s <a href=\"%s\">%s</a>".printf (
+            GLib.Markup.escape_text (_("Your tasks are stored on this device and in your Google account.")),
+            Constants.GOOGLE_PRIVACY_URL,
+            GLib.Markup.escape_text (_("Privacy Policy"))
+        ));
+
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
             vexpand = true,
             hexpand = true,
@@ -79,6 +92,7 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
         content_box.append (description_label);
         content_box.append (login_button);
         content_box.append (cancel_button);
+        content_box.append (privacy_label);
 
         var toolbar_view = new Adw.ToolbarView ();
         toolbar_view.add_top_bar (new Adw.HeaderBar ());
@@ -111,6 +125,7 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
         login_button.sensitive = false;
         cancel_button.visible = true;
         title = _("Waiting for login…");
+        description_label.label = _("Finish signing in in your browser. You can close the tab when it's done.");
 
         Services.GoogleTasks.get_default ().login.begin (cancellable, (obj, res) => {
             HttpResponse response = Services.GoogleTasks.get_default ().login.end (res);
@@ -125,6 +140,7 @@ public class Dialogs.Preferences.Pages.GoogleTasksSetup : Dialogs.Preferences.Pa
             login_button.sensitive = true;
             cancel_button.visible = false;
             title = _("Google Tasks");
+            description_label.label = _("Sign in with your Google account in the browser to sync your tasks");
 
             // -1: cancelled by the user, nothing to show.
             if (response.error_code == -1) {

@@ -867,6 +867,22 @@ public class Layouts.QuickAddCore : Adw.Bin {
             return;
         }
 
+        if (item.project.source_type == SourceType.GOOGLE_TASKS) {
+            is_loading = true;
+            Services.GoogleTasks.get_default ().add_task.begin (item, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().add_task.end (res);
+                is_loading = false;
+
+                if (response.status) {
+                    _add_item (item);
+                } else {
+                    error (response);
+                }
+            });
+
+            return;
+        }
+
         if (item.project.source_type == SourceType.CALDAV) {
             is_loading = true;
             item.id = Util.get_default ().generate_id ();
@@ -1405,6 +1421,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
         item.project_id = _item.project_id;
         item.section_id = _item.section_id;
         item.parent_id = _item.id;
+
+        // Google Tasks has one level of subtasks: Google would move a subtask of a subtask up
+        // to the top-level parent, so do the same here to keep both sides in sync.
+        if (_item.project.source_type == SourceType.GOOGLE_TASKS && _item.has_parent) {
+            item.parent_id = _item.parent_id;
+        }
 
         project_picker_button.project = _item.project;
         label_button.source = _item.project.source;

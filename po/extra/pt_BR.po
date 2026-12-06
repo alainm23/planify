@@ -54,7 +54,7 @@ msgstr "Indicadores visuais de progresso para cada projeto"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:19
 msgid "Smart organization with sections and custom labels"
-msgstr "Organização inteligente com seções e rótulos personalizados"
+msgstr "Organização inteligente com seções e rótulos personalizados."
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:20
 msgid "Calendar integration to visualize your schedule"
@@ -121,5 +121,4 @@ msgstr "Planify"
 
 #: data/io.github.alainm23.planify.desktop.in.in:14
 msgid "development;task;tasks;project;todo;reminder;reminders;event;events;calendar;todoist;"
-msgstr ""
-"desenvolvimento;tarefa;tarefas;projeto;todo;lembrete;lembretes;evento;eventos;calendário;todoist;"
+msgstr "desenvolvimento;tarefa;tarefas;projeto;todo;lembrete;lembretes;evento;eventos;calendário;todoist;"

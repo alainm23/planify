@@ -82,8 +82,7 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
 
     private Gtk.Widget build_main_page () {
         var icon = new Gtk.Image.from_icon_name ("todoist") {
-            pixel_size = 64,
-            margin_bottom = 6
+            pixel_size = 64
         };
 
         var title_label = new Gtk.Label (_("Connect to Todoist")) {

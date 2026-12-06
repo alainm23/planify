@@ -20,7 +20,13 @@
  */
 
 public class Utils.TaskUtils {
-    public static void update_single_item_order (Gtk.ListBox listbox, Layouts.ItemBase moved_row, int new_index) {
+    /*
+     * The old_* values are only needed for Google Tasks, to tell if the task changed list,
+     * section or parent. A null value means it didn't change.
+     */
+    public static void update_single_item_order (Gtk.ListBox listbox, Layouts.ItemBase moved_row, int new_index,
+                                                 string? old_project_id = null, string? old_section_id = null,
+                                                 string? old_parent_id = null) {
         var rows = new Gee.ArrayList<Layouts.ItemBase> ();
         for (int i = 0; i < Util.get_default ().get_children (listbox).length (); i++) {
             var row = (Layouts.ItemBase) listbox.get_row_at_index (i);
@@ -49,6 +55,17 @@ public class Utils.TaskUtils {
             moved_row.item.child_order = 1000;
         }
 
+        // Google keeps the order on its server: one move request carries the new parent and position.
+        if (moved_row.item.project.source_type == SourceType.GOOGLE_TASKS) {
+            if (prev != null && next != null && moved_row.item.child_order == prev.item.child_order) {
+                normalize_orders (rows);
+            }
+
+            send_google_move.begin (moved_row.item, prev != null ? prev.item.id : "",
+                                    old_project_id, old_section_id, old_parent_id);
+            return;
+        }
+
         moved_row.item.update_async ();
 
         if (prev != null && next != null && moved_row.item.child_order == prev.item.child_order) {
@@ -63,8 +80,108 @@ public class Utils.TaskUtils {
         foreach (Layouts.ItemBase row in rows) {
             row.item.child_order = order;
             order += spacing;
-            row.item.update_async ();
+
+            if (row.item.project.source_type == SourceType.GOOGLE_TASKS) {
+                // The order lives on Google's server; this only keeps the local sort stable.
+                Services.Store.instance ().update_item (row.item);
+            } else {
+                row.item.update_async ();
+            }
         }
+    }
+
+    private static async void send_google_move (Objects.Item item, string previous_id, string? old_project_id,
+                                                string? old_section_id, string? old_parent_id) {
+        string from_list_id = old_project_id ?? item.project_id;
+        string to_list_id = from_list_id != item.project_id ? item.project_id : "";
+
+        item.loading = true;
+        var response = yield Services.GoogleTasks.get_default ().move_task (
+            item, from_list_id, item.parent_id, previous_id, to_list_id
+        );
+        item.loading = false;
+
+        if (!response.status) {
+            // Put back what the drop changed in memory; the row is back in place on the next sync.
+            item.project_id = from_list_id;
+            item.section_id = old_section_id ?? item.section_id;
+            item.parent_id = old_parent_id ?? item.parent_id;
+            Services.Store.instance ().update_item (item);
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return;
+        }
+
+        bool changed = from_list_id != item.project_id ||
+                       (old_section_id != null && old_section_id != item.section_id) ||
+                       (old_parent_id != null && old_parent_id != item.parent_id);
+
+        if (changed) {
+            Services.Store.instance ().move_item (
+                item, from_list_id, old_section_id ?? item.section_id, old_parent_id ?? item.parent_id
+            );
+        }
+
+        // Also saves the new child_order, which move_item doesn't.
+        Services.Store.instance ().update_item (item);
+
+        if (to_list_id != "") {
+            // Reconcile with Google, for example the subtasks that moved along with the task.
+            Services.GoogleTasks.get_default ().sync.begin (item.project.source);
+        }
+    }
+
+    /*
+     * Makes a task a subtask of another in Google Tasks, which has a single level: a task
+     * with subtasks can't become one, and a subtask target means its top-level parent.
+     * Returns false, with the task back as it was, when nothing changed.
+     */
+    public static async bool google_make_subtask (Objects.Item picked, Objects.Item target,
+                                                  string old_parent_id, string old_section_id) {
+        var store = Services.Store.instance ();
+
+        if (store.get_subitems (picked).size > 0) {
+            picked.parent_id = old_parent_id;
+            picked.section_id = old_section_id;
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (_("A task with subtasks can't become a subtask in Google Tasks"))
+            );
+            return false;
+        }
+
+        picked.parent_id = target.has_parent ? target.parent_id : target.id;
+
+        if (picked.parent_id == old_parent_id) {
+            return false;
+        }
+
+        // Last among the new siblings.
+        string previous_id = "";
+        int last_order = 0;
+        var new_parent = store.get_item (picked.parent_id);
+        if (new_parent != null) {
+            foreach (Objects.Item sibling in store.get_subitems (new_parent)) {
+                if (sibling.id != picked.id && !sibling.checked && sibling.child_order >= last_order) {
+                    last_order = sibling.child_order;
+                    previous_id = sibling.id;
+                }
+            }
+        }
+
+        picked.loading = true;
+        var response = yield Services.GoogleTasks.get_default ().move_task (
+            picked, picked.project_id, picked.parent_id, previous_id
+        );
+        picked.loading = false;
+
+        if (!response.status) {
+            picked.parent_id = old_parent_id;
+            picked.section_id = old_section_id;
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return false;
+        }
+
+        picked.child_order = last_order + 1000;
+        return true;
     }
 
     public static bool items_filter_func (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {

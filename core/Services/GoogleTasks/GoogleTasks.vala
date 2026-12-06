@@ -88,6 +88,8 @@ public class Services.GoogleTasks : GLib.Object {
             Services.Store.instance ().insert_source (source);
             yield download_avatar (source);
 
+            sync.begin (source);
+
             response.status = true;
             Services.LogService.get_default ().info ("GoogleTasks", "Account added");
         } catch (Error e) {
@@ -357,11 +359,31 @@ public class Services.GoogleTasks : GLib.Object {
         }
     }
 
-    private async Json.Object get_json (Objects.Source source, string url, bool retried = false) throws GLib.Error {
+    private async Json.Object get_json (Objects.Source source, string url) throws GLib.Error {
+        return yield request (source, "GET", url);
+    }
+
+    /*
+     * Authenticated request to the Google Tasks API. Retries once with a new token on 401.
+     * Throws IOError.NOT_FOUND on 404. Returns an empty object when there is no body.
+     */
+    private async Json.Object request (Objects.Source source, string method, string url,
+                                       Json.Object? body = null, bool retried = false) throws GLib.Error {
         string token = yield get_access_token (source);
 
-        var message = new Soup.Message ("GET", url);
+        var message = new Soup.Message (method, url);
         message.request_headers.append ("Authorization", "Bearer %s".printf (token));
+
+        if (body != null) {
+            var generator = new Json.Generator ();
+            var root = new Json.Node (Json.NodeType.OBJECT);
+            root.set_object (body);
+            generator.set_root (root);
+            message.set_request_body_from_bytes ("application/json", new GLib.Bytes (generator.to_data (null).data));
+        } else if (method == "POST") {
+            // Google rejects a POST without Content-Length (411), and tasks.move has no body.
+            message.set_request_body_from_bytes (null, new GLib.Bytes (new uint8[0]));
+        }
 
         GLib.Bytes bytes;
         try {
@@ -380,16 +402,225 @@ public class Services.GoogleTasks : GLib.Object {
 
         if (message.status_code == 401 && !retried) {
             source.google_tasks_data.expires_at = 0;
-            return yield get_json (source, url, true);
+            return yield request (source, method, url, body, true);
         }
 
-        if (message.status_code != 200) {
+        if (message.status_code == 404) {
+            throw new GLib.IOError.NOT_FOUND ("HTTP 404");
+        }
+
+        if (message.status_code < 200 || message.status_code >= 300) {
             throw new GLib.IOError.FAILED ("HTTP %u".printf (message.status_code));
+        }
+
+        if (bytes.get_size () == 0) {
+            return new Json.Object ();
         }
 
         var parser = new Json.Parser ();
         parser.load_from_data ((string) bytes.get_data (), (ssize_t) bytes.get_size ());
         return parser.get_root ().get_object ();
+    }
+
+    public async HttpResponse add_task (Objects.Item item) {
+        var response = new HttpResponse ();
+
+        string url = "%s/lists/%s/tasks".printf (Constants.GOOGLE_TASKS_API, escape (item.project_id));
+        if (item.parent_id != "") {
+            url += "?parent=%s".printf (escape (item.parent_id));
+        }
+
+        try {
+            var task = yield request (item.project.source, "POST", url, build_task_body (item, true));
+            item.id = task.get_string_member ("id");
+            apply_server_task (item, task);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "add task", e);
+        }
+
+        return response;
+    }
+
+    // PATCH with title, notes and status. The due date is only sent when it changed, so a
+    // time set in Google's apps (which the API doesn't expose) isn't dropped.
+    public async HttpResponse update_task (Objects.Item item) {
+        var response = new HttpResponse ();
+
+        string url = "%s/lists/%s/tasks/%s".printf (Constants.GOOGLE_TASKS_API, escape (item.project_id), escape (item.id));
+
+        try {
+            var task = yield request (item.project.source, "PATCH", url, build_task_body (item, false));
+            apply_server_task (item, task);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "update task", e);
+        }
+
+        return response;
+    }
+
+    /*
+     * Moves a task with tasks.move: under a new parent (empty for top level), after a sibling
+     * (empty for first), and optionally to another list of the same account.
+     */
+    public async HttpResponse move_task (Objects.Item item, string from_list_id, string parent_id,
+                                         string previous_id, string to_list_id = "") {
+        var response = new HttpResponse ();
+
+        var query = new Gee.ArrayList<string> ();
+        if (parent_id != "") {
+            query.add ("parent=%s".printf (escape (parent_id)));
+        }
+
+        if (previous_id != "") {
+            query.add ("previous=%s".printf (escape (previous_id)));
+        }
+
+        if (to_list_id != "") {
+            query.add ("destinationTasklist=%s".printf (escape (to_list_id)));
+        }
+
+        string url = "%s/lists/%s/tasks/%s/move".printf (Constants.GOOGLE_TASKS_API, escape (from_list_id), escape (item.id));
+        if (query.size > 0) {
+            url += "?" + string.joinv ("&", query.to_array ());
+        }
+
+        try {
+            var task = yield request (item.project.source, "POST", url);
+
+            if (task.has_member ("id") && task.get_string_member ("id") != item.id) {
+                Services.LogService.get_default ().warn ("GoogleTasks", "The task id changed after a move");
+            }
+
+            apply_server_task (item, task);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "move task", e);
+        }
+
+        return response;
+    }
+
+    public async HttpResponse add_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        var body = new Json.Object ();
+        body.set_string_member ("title", project.name);
+
+        try {
+            var list = yield request (project.source, "POST", "%s/users/@me/lists".printf (Constants.GOOGLE_TASKS_API), body);
+            project.id = list.get_string_member ("id");
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "add task list", e);
+        }
+
+        return response;
+    }
+
+    public async HttpResponse update_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        var body = new Json.Object ();
+        body.set_string_member ("title", project.name);
+
+        string url = "%s/users/@me/lists/%s".printf (Constants.GOOGLE_TASKS_API, escape (project.id));
+
+        try {
+            yield request (project.source, "PATCH", url, body);
+            response.status = true;
+        } catch (Error e) {
+            set_error (response, "update task list", e);
+        }
+
+        return response;
+    }
+
+    public async HttpResponse delete_list (Objects.Project project) {
+        var response = new HttpResponse ();
+
+        string url = "%s/users/@me/lists/%s".printf (Constants.GOOGLE_TASKS_API, escape (project.id));
+
+        try {
+            yield request (project.source, "DELETE", url);
+            response.status = true;
+        } catch (Error e) {
+            if (e is GLib.IOError.NOT_FOUND) {
+                response.status = true;
+            } else {
+                set_error (response, "delete task list", e);
+
+                if (!(e is GLib.IOError.NOT_CONNECTED)) {
+                    response.error = _("Google didn't delete this list. The default list can't be deleted.");
+                }
+            }
+        }
+
+        return response;
+    }
+
+    public async HttpResponse delete_task (Objects.Item item) {
+        var response = new HttpResponse ();
+
+        string url = "%s/lists/%s/tasks/%s".printf (Constants.GOOGLE_TASKS_API, escape (item.project_id), escape (item.id));
+
+        try {
+            yield request (item.project.source, "DELETE", url);
+            response.status = true;
+        } catch (Error e) {
+            if (e is GLib.IOError.NOT_FOUND) {
+                // Already gone on the server.
+                response.status = true;
+            } else {
+                set_error (response, "delete task", e);
+            }
+        }
+
+        return response;
+    }
+
+    private Json.Object build_task_body (Objects.Item item, bool is_new) {
+        var body = new Json.Object ();
+        body.set_string_member ("title", item.content);
+        body.set_string_member ("notes", item.description);
+
+        if (item.checked) {
+            body.set_string_member ("status", "completed");
+        } else {
+            body.set_string_member ("status", "needsAction");
+            body.set_null_member ("completed");
+        }
+
+        string due = item.has_due ? item.due.date.substring (0, 10) : "";
+        if (is_new || due != item.google_due) {
+            if (due != "") {
+                body.set_string_member ("due", "%sT00:00:00.000Z".printf (due));
+            } else {
+                body.set_null_member ("due");
+            }
+        }
+
+        return body;
+    }
+
+    // Keeps the server's id-independent fields (etag, position, due) without touching
+    // what the user edited locally.
+    private void apply_server_task (Objects.Item item, Json.Object task) {
+        var node = new Json.Node (Json.NodeType.OBJECT);
+        node.set_object (task);
+        item.update_google_extra_data (node);
+    }
+
+    private void set_error (HttpResponse response, string action, Error e) {
+        Services.LogService.get_default ().error ("GoogleTasks", "Failed to %s: %s".printf (action, e.message));
+        bool offline = e is GLib.IOError.NOT_CONNECTED;
+        response.error_code = offline ? 0 : 400;
+        response.error = offline ? _("No connection. Check your network and try again.") : e.message;
+    }
+
+    private static string escape (string value) {
+        return GLib.Uri.escape_string (value, null, false);
     }
 
     /*

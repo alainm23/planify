@@ -473,7 +473,7 @@ public class Objects.Project : Objects.BaseObject {
         update_timeout_id = Timeout.add (timeout, () => {
             update_timeout_id = 0;
 
-            if (backend_type == SourceType.LOCAL) {
+            if (backend_type == SourceType.LOCAL || source_type == SourceType.GOOGLE_TASKS) {
                 Services.Store.instance ().update_project (this);
             } else if (backend_type == SourceType.TODOIST) {
                 if (show_loading) {
@@ -912,7 +912,7 @@ public class Objects.Project : Objects.BaseObject {
 
     public void delete_project (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
-            _("Delete Project %s?".printf (name)),
+            _("Delete Project %s?").printf (name),
             _("This can not be undone")
         );
 
@@ -950,6 +950,8 @@ public class Objects.Project : Objects.BaseObject {
         HttpResponse response;
         if (source_type == SourceType.TODOIST) {
             response = yield Services.Todoist.get_default ().delete (this);
+        } else if (source_type == SourceType.GOOGLE_TASKS) {
+            response = yield Services.GoogleTasks.get_default ().delete_list (this);
         } else if (source_type == SourceType.CALDAV && is_deck) {
             response = yield Services.Deck.Core.get_default ().delete_board (this);
         } else if (source_type == SourceType.CALDAV) {
@@ -973,7 +975,7 @@ public class Objects.Project : Objects.BaseObject {
     public void archive_project (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
             _("Archive?"),
-            _("This will archive %s and all its tasks.".printf (name))
+            _("This will archive %s and all its tasks.").printf (name)
         );
 
         dialog.add_response ("cancel", _("Cancel"));

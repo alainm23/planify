@@ -129,7 +129,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 hide_loading_button.remove_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
-                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck;
+                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
 
                 // Due labels
                 due_box_revealer.reveal_child = false;
@@ -856,6 +856,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             sensitive = item.sensitive;
         })] = item;
 
+        signals_map[map.connect (flash_if_duplicated)] = this;
+
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
             item.update_local ();
@@ -1290,7 +1292,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_box.append (move_item);
         menu_box.append (labels_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        if (!item.project.is_deck) {
+        if (!item.project.is_deck && !is_google_subtask ()) {
             menu_box.append (add_item);
         }
         menu_box.append (duplicate_item);
@@ -1689,7 +1691,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void delete_undo () {
         Services.Store.instance ().set_item_trash (item, true);
 
-        var toast = new Adw.Toast (_("%s was deleted".printf (Util.get_default ().get_short_name (item.content))));
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;
@@ -1895,6 +1897,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
             });
+        } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
+            Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
+                if (Utils.TaskUtils.google_make_subtask.end (res)) {
+                    target_item.collapsed = true;
+                    Services.Store.instance ().update_item (picked_item);
+                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
+                }
+            });
         } else if (picked_item.project.source_type == SourceType.CALDAV) {
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
             caldav_client.add_item.begin (picked_item, true, (obj, res) => {
@@ -2036,7 +2046,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
             }
 
-            Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
+            Utils.TaskUtils.update_single_item_order (
+                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 
@@ -2099,6 +2111,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
 
+    private void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        itemrow_box.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            itemrow_box.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
+    }
+
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
         main_revealer.reveal_child = false;
@@ -2109,6 +2136,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.remove_css_class ("drop-begin");
         main_revealer.reveal_child = item.show_item;
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
+    }
+
+    // Google Tasks only has one level of subtasks.
+    private bool is_google_subtask () {
+        return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
     private void build_markdown_editor () {

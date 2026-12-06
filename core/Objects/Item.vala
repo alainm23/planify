@@ -149,6 +149,7 @@ public class Objects.Item : Objects.BaseObject {
 
     public int child_order { get; set; default = 0; }
     public int day_order { get; set; default = 0; }
+    public bool just_duplicated = false;
     public bool checked { get; set; default = false; }
     public bool is_deleted { get; set; default = false; }
     public bool is_trash { get; set; default = false; }
@@ -276,6 +277,13 @@ public class Objects.Item : Objects.BaseObject {
         get {
             _etag = get_extra_data_member ("etag");
             return _etag;
+        }
+    }
+
+    // Last due date the server returned (YYYY-MM-DD), to send "due" only when it changes.
+    public string google_due {
+        owned get {
+            return get_extra_data_member ("google_due");
         }
     }
 
@@ -553,12 +561,21 @@ public class Objects.Item : Objects.BaseObject {
             due.reset ();
         }
 
+        update_google_extra_data (node);
+    }
+
+    public void update_google_extra_data (Json.Node node) {
+        var object = node.get_object ();
+        string due_string = google_string (object, "due");
+
         var builder = new Json.Builder ();
         builder.begin_object ();
         builder.set_member_name ("google_position");
         builder.add_string_value (google_string (object, "position"));
         builder.set_member_name ("etag");
         builder.add_string_value (google_string (object, "etag"));
+        builder.set_member_name ("google_due");
+        builder.add_string_value (due_string.length >= 10 ? due_string.substring (0, 10) : "");
         builder.end_object ();
 
         var generator = new Json.Generator ();
@@ -1071,6 +1088,18 @@ public class Objects.Item : Objects.BaseObject {
             Services.Todoist.get_default ().update.begin (this, (obj, res) => {
                 Services.Todoist.get_default ().update.end (res);
                 Services.Store.instance ().update_item (this, update_id);
+                if (show_loading) loading = false;
+            });
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            Services.GoogleTasks.get_default ().update_task.begin (this, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().update_task.end (res);
+
+                if (response.status) {
+                    Services.Store.instance ().update_item (this, update_id);
+                } else {
+                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                }
+
                 if (show_loading) loading = false;
             });
         } else if (project.source_type == SourceType.CALDAV) {
@@ -1945,6 +1974,8 @@ public class Objects.Item : Objects.BaseObject {
 
         if (project.source_type == SourceType.TODOIST) {
             response = yield Services.Todoist.get_default ().delete (this);
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            response = yield Services.GoogleTasks.get_default ().delete_task (this);
         } else if (project.is_deck) {
             response = yield Services.Deck.Core.get_default ().delete_card (this);
         } else {
@@ -2203,9 +2234,13 @@ public class Objects.Item : Objects.BaseObject {
      * the move went through; on failure an error toast has already been shown.
      */
     public async bool move_to (Objects.Project project, string _section_id, bool notify = true) {
-        if (project.source_type == SourceType.LOCAL) {
+        if (project.source_type == SourceType.LOCAL && this.project.source_type != SourceType.GOOGLE_TASKS) {
             _move (project.id, _section_id, notify);
             return true;
+        }
+
+        if (project.source_type == SourceType.GOOGLE_TASKS || this.project.source_type == SourceType.GOOGLE_TASKS) {
+            return yield move_google (project, _section_id, notify);
         }
 
         loading = true;
@@ -2235,6 +2270,36 @@ public class Objects.Item : Objects.BaseObject {
         // A row that stays in view (All Tasks, or after an error) would otherwise stay greyed out.
         sensitive = true;
         return moved;
+    }
+
+    private async bool move_google (Objects.Project destination, string _section_id, bool notify = true) {
+        if (destination.source_id != this.project.source_id) {
+            yield Util.get_default ().move_backend_type_item (this, destination, "", notify);
+            return true;
+        }
+
+        if (destination.id == project_id) {
+            return true;
+        }
+
+        loading = true;
+        sensitive = false;
+
+        string old_project_id = project_id;
+        var response = yield Services.GoogleTasks.get_default ().move_task (this, old_project_id, "", "", destination.id);
+
+        loading = false;
+        sensitive = true;
+
+        if (!response.status) {
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return false;
+        }
+
+        _move (destination.id, "", notify);
+        
+        Services.GoogleTasks.get_default ().sync.begin (destination.source);
+        return true;
     }
 
     private async bool move_caldav_recursive (Objects.Project project, string _section_id, bool notify = true) {
@@ -2318,7 +2383,7 @@ public class Objects.Item : Objects.BaseObject {
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
-                Util.get_default ().create_toast (_("Moved to %s".printf (project.name)))
+                Util.get_default ().create_toast (_("Moved to %s").printf (project.name))
             );
         }
     }
@@ -2466,8 +2531,15 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         if (project.source_type == SourceType.GOOGLE_TASKS) {
-            Services.Store.instance ().complete_item (this, old_checked, false);
-            response.status = true;
+            loading = true;
+            response = yield Services.GoogleTasks.get_default ().update_task (this);
+            loading = false;
+
+            // Google completes the subtasks together with their parent, but reopening a
+            // parent leaves them as they are.
+            if (response.status) {
+                Services.Store.instance ().complete_item (this, old_checked, checked);
+            }
 
             return response;
         }

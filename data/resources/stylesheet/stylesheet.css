@@ -731,6 +731,11 @@ checkbutton.theme-selector radio:checked {
     animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
+.task-item.duplicated {
+    animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1),
+               duplicated-flash 1500ms ease-out;
+}
+
 .task-item.selected {
     margin-bottom: 12px;
     margin-top: 12px;

@@ -282,7 +282,8 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         reset_new_label_color ();
         label.source_id = source.id;
 
-        if (source.source_type == SourceType.LOCAL || source.source_type == SourceType.CALDAV) {
+        if (source.source_type == SourceType.LOCAL || source.source_type == SourceType.CALDAV ||
+            source.source_type == SourceType.GOOGLE_TASKS) {
             label.id = Util.get_default ().generate_id (label);
             Services.Store.instance ().insert_label (label);
             checked_toggled (label, true);

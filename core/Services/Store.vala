@@ -170,6 +170,18 @@ public class Services.Store : GLib.Object {
         return projects.size <= 0;
     }
 
+    public void clear () {
+        _sources = new Gee.ArrayList<Objects.Source> ();
+        _projects = new Gee.ArrayList<Objects.Project> ();
+        _sections = new Gee.ArrayList<Objects.Section> ();
+        _items = new Gee.ArrayList<Objects.Item> ();
+        _labels = new Gee.ArrayList<Objects.Label> ();
+        _reminders = new Gee.ArrayList<Objects.Reminder> ();
+        _attachments = new Gee.ArrayList<Objects.Attachment> ();
+        _items_by_project_cache.clear ();
+        _deleting_source_ids.clear ();
+    }
+
     public bool is_sources_empty () {
         return sources.size <= 0;
     }

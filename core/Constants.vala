@@ -38,6 +38,7 @@ namespace Constants {
     public const string GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
     public const string GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
     public const string GOOGLE_TASKS_API = "https://tasks.googleapis.com/tasks/v1";
+    public const string GOOGLE_PRIVACY_URL = "https://useplanify.com/privacy-policy#google-user-data";
     
     public const string BACKUP_VERSION = "2.0";
     public const int UPDATE_TIMEOUT = 1500;

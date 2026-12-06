@@ -395,6 +395,8 @@ public class Services.BackupManager : Object {
         // Clear Database
         Services.Database.get_default ().clear_database ();
         Services.Database.get_default ().init_database ();
+
+        Services.Store.instance ().clear ();
         Util.get_default ().create_local_source ();
 
         // Create Sources
@@ -407,16 +409,30 @@ public class Services.BackupManager : Object {
             Services.Store.instance ().insert_label (item);
         }
 
-        // Create Projects
-        foreach (Objects.Project item in backup.projects) {
-            if (item.parent_id != "") {
-                Objects.Project ? project = Services.Store.instance ().get_project (item.parent_id);
-                if (project != null) {
+        var pending_projects = new Gee.ArrayList<Objects.Project> ();
+        pending_projects.add_all (backup.projects);
+        bool added_project = true;
+        while (pending_projects.size > 0 && added_project) {
+            added_project = false;
+            foreach (Objects.Project item in pending_projects.to_array ()) {
+                if (item.parent_id == "") {
+                    Services.Store.instance ().insert_project (item);
+                } else {
+                    Objects.Project ? project = Services.Store.instance ().get_project (item.parent_id);
+                    if (project == null) {
+                        continue;
+                    }
+
                     project.add_subproject_if_not_exists (item);
                 }
-            } else {
-                Services.Store.instance ().insert_project (item);
+
+                pending_projects.remove (item);
+                added_project = true;
             }
+        }
+
+        if (pending_projects.size > 0) {
+            Services.LogService.get_default ().warn ("BackupManager", "%d projects without parent were not restored".printf (pending_projects.size));
         }
 
         // Create Sections
@@ -427,15 +443,20 @@ public class Services.BackupManager : Object {
             }
         }
 
-        // Create Items
-        foreach (Objects.Item item in backup.items) {
-            if (item.has_parent) {
-                Objects.Item ? _item = Services.Store.instance ().get_item (item.parent_id);
-                if (_item != null) {
+        var pending_items = new Gee.ArrayList<Objects.Item> ();
+        pending_items.add_all (backup.items);
+        bool added_item = true;
+        while (pending_items.size > 0 && added_item) {
+            added_item = false;
+            foreach (Objects.Item item in pending_items.to_array ()) {
+                if (item.has_parent) {
+                    Objects.Item ? _item = Services.Store.instance ().get_item (item.parent_id);
+                    if (_item == null) {
+                        continue;
+                    }
+
                     _item.add_item_if_not_exists (item);
-                }
-            } else {
-                if (item.section_id != "") {
+                } else if (item.section_id != "") {
                     Objects.Section ? section = Services.Store.instance ().get_section (item.section_id);
                     if (section != null) {
                         section.add_item_if_not_exists (item);
@@ -446,7 +467,14 @@ public class Services.BackupManager : Object {
                         project.add_item_if_not_exists (item);
                     }
                 }
+
+                pending_items.remove (item);
+                added_item = true;
             }
+        }
+
+        if (pending_items.size > 0) {
+            Services.LogService.get_default ().warn ("BackupManager", "%d subtasks without parent were not restored".printf (pending_items.size));
         }
 
         show_message ();

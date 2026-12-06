@@ -177,3 +177,9 @@
 .date-updated {
     animation: date-updated-flash 1200ms ease-out;
 }
+
+@keyframes duplicated-flash {
+    0%   { background-color: alpha(@accent_color, 0.25); }
+    40%  { background-color: alpha(@accent_color, 0.25); }
+    100% { background-color: transparent; }
+}
