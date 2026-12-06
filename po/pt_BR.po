@@ -4,7 +4,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
 "PO-Revision-Date: 2026-12-06 20:34+0000\n"
-"Last-Translator: Matheus Lima <killpop_01@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Sabrina Ferreira <81946935+sabrina-"
+"fs@users.noreply.github.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -2552,7 +2553,7 @@ msgstr "Reconectar"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:640
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:642
 msgid "Cannot Hide This Account"
-msgstr "Não é possível esconder esta conta"
+msgstr "Não é possível ocultar esta conta"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:635
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:641
@@ -2630,7 +2631,7 @@ msgstr "Mostrar opções avançadas"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:137
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr "Esconder opções avançadas"
+msgstr "Ocultar opções avançadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:141
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:108
