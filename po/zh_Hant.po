@@ -1774,7 +1774,7 @@ msgstr "待辦事項"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "完成"
 
@@ -3633,17 +3633,17 @@ msgstr "立即重新啟動"
 msgid "Planify Backup Files"
 msgstr "Planify 備份檔案"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 #, fuzzy
 msgid "10m Snooze"
 msgstr "小憩 10 分鐘"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 #, fuzzy
 msgid "30m Snooze"
 msgstr "小憩 30 分鐘"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 #, fuzzy
 msgid "1h Snooze"
 msgstr "小憩 1 小時"
@@ -4101,17 +4101,17 @@ msgstr[0] "%d 任務移至 %s"
 msgid "New version available!"
 msgstr "有新版本可用！"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
 msgstr "立即更新以享受最新的改進、錯誤修正和新進功能，促使 Planify 變得更好"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "立即更新"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "撤除"
 
