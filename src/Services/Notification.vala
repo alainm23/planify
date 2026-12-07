@@ -40,6 +40,17 @@ public class Services.Notification : GLib.Object {
     construct {
         regresh ();
 
+        // Connected once here: regresh () runs again on every day change.
+        Services.Store.instance ().reminder_added.connect ((reminder) => {
+            reminder_added (reminder);
+        });
+
+        Services.Store.instance ().reminder_deleted.connect ((reminder) => {
+            if (reminders.has_key (reminder.id)) {
+                reminders.unset (reminder.id);
+            }
+        });
+
         Services.Settings.get_default ().settings.changed["automatic-reminders-enabled"].connect (() => {
             automatic_reminders_changed ();
         });
@@ -98,16 +109,6 @@ public class Services.Notification : GLib.Object {
         foreach (var reminder in all_reminders) {
             reminder_added (reminder);
         }
-
-        Services.Store.instance ().reminder_added.connect ((reminder) => {
-            reminder_added (reminder);
-        });
-
-        Services.Store.instance ().reminder_deleted.connect ((reminder) => {
-            if (reminders.has_key (reminder.id)) {
-                reminders.unset (reminder.id);
-            }
-        });
     }
 
     private bool is_muted (Objects.Reminder reminder) {
