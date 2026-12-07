@@ -522,7 +522,7 @@ msgstr "找無附件。添加檔案於此。"
 msgid "Open"
 msgstr "開啟"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
@@ -1778,7 +1778,7 @@ msgstr "待辦事項"
 msgid "Complete"
 msgstr "完成"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1967,7 +1967,7 @@ msgstr "篩選"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
 msgid "Archived Projects"
 msgstr "已經封存的專案"
 
@@ -2878,7 +2878,7 @@ msgid ""
 "When enabled, a reminder before the task’s due time will be added by default."
 msgstr "當已經啟用，依照預設在任務到期時間之前會添加提醒。"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
 msgid "Preferences"
 msgstr "偏好設定"
 
@@ -3003,7 +3003,7 @@ msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:820
 msgid "Summary & Productivity"
 msgstr "摘要總結與生產力"
 
@@ -3058,7 +3058,7 @@ msgstr "生產力"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:919
 msgid "See More"
 msgstr "查看更多"
 
@@ -3545,43 +3545,43 @@ msgstr "尚無可用的專案。點按 '＋' 按鈕來進行建立"
 msgid "Account Migration Required"
 msgstr "帳戶遷移是必須的"
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "主要選單"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "開啟快速尋找"
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:374
 msgid "Task was modified on another device"
 msgstr "任務已在另一台裝置上有所修改"
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:376
 msgid "Sync Now"
 msgstr "立即進行同步"
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:841
 msgid "About Planify"
 msgstr "關於 Planify"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:916
 msgid "Oops! Something happened"
 msgstr "哎呀！有事發生了"
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "任務已經完成"
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:936
 msgid "View"
 msgstr "檢視"
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:974
 msgid "Database Integrity Check Failed"
 msgstr "資料庫整合檢查失敗"
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:975
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3600,7 +3600,7 @@ msgstr ""
 "\n"
 "重設之後，您將能夠恢復先前建立的任何備份。感謝您耐心等侯"
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:977
 msgid "Reset Database"
 msgstr "重設資料庫"
 

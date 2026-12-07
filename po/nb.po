@@ -530,7 +530,7 @@ msgstr "Ingen vedlegg funnet. Legg til filer her."
 msgid "Open"
 msgstr "Åpne"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "Tastatursnarveier"
 
@@ -1813,7 +1813,7 @@ msgstr "Gjøremål"
 msgid "Complete"
 msgstr "Fullført"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -2011,7 +2011,7 @@ msgstr "Filtrer"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
 msgid "Archived Projects"
 msgstr "Arkivert prosjekter"
 
@@ -2938,7 +2938,7 @@ msgstr ""
 "Når dette er aktivert, legges det som standard til en påminnelse før "
 "oppgavens forfallstid."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
 msgid "Preferences"
 msgstr "Innstillinger"
 
@@ -3064,7 +3064,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:820
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3119,7 +3119,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:919
 msgid "See More"
 msgstr "Se mer"
 
@@ -3607,43 +3607,43 @@ msgstr "Ingen prosjekter tilgjengelig. Opprett et ved å klikke på «+»-knappe
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "Hovedmeny"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "Åpne hurtigsøk"
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:374
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:376
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:841
 msgid "About Planify"
 msgstr "Om Planify"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:916
 msgid "Oops! Something happened"
 msgstr "Ups! Noe skjedde"
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Oppgave fullført"
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:936
 msgid "View"
 msgstr "Vis"
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:974
 msgid "Database Integrity Check Failed"
 msgstr "Integritetssjekk av databasen mislyktes"
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:975
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3666,7 +3666,7 @@ msgstr ""
 "Etter tilbakestillingen vil du kunne gjenopprette eventuelle "
 "sikkerhetskopier du har opprettet tidligere. Takk for tålmodigheten"
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:977
 msgid "Reset Database"
 msgstr "Tilbakestill database"
 
