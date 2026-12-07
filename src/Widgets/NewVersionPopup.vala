@@ -42,7 +42,8 @@ public class Widgets.NewVersionPopup : Adw.Bin {
         var title_label = new Gtk.Label (_("New version available!")) {
             halign = START,
             valign = END,
-            xalign = 0
+            xalign = 0,
+            wrap = true
         };
         title_label.add_css_class ("font-bold");
 
