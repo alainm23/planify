@@ -834,41 +834,7 @@ public class Views.Project : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels (project.source);
-            dialog.labels = _labels;
-            dialog.present (Planify._instance.main_window);
-
-            dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    project.add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    project.remove_filter (filter);
-                }
-            });
+            Dialogs.LabelPicker.present_filter (project, project.source);
         })] = labels_filter;
 
         return popover;

@@ -438,6 +438,10 @@ public class Views.Today : Adw.Bin {
                 return true;
             }
 
+            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+                return false;
+            }
+
             // Check assignment filters (AND logic - must pass if any are enabled)
             bool has_assignment_filter = false;
             bool passes_assignment_filter = false;
@@ -481,6 +485,10 @@ public class Views.Today : Adw.Bin {
 
             if (Objects.Filters.Today.get_default ().filters.size <= 0) {
                 return true;
+            }
+
+            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+                return false;
             }
 
             // Check assignment filters (AND logic - must pass if any are enabled)
@@ -947,42 +955,7 @@ public class Views.Today : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels_list (Services.Store.instance ().labels);
-            dialog.labels = _labels;
-
-            signal_map[dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    Objects.Filters.Today.get_default ().add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    Objects.Filters.Today.get_default ().remove_filter (filter);
-                }
-            })] = dialog;
-
-            dialog.present (Planify._instance.main_window);
+            Dialogs.LabelPicker.present_filter (Objects.Filters.Today.get_default ());
         })] = labels_filter;
 
         signal_map[assignment_filter.filter_change.connect ((filter, active) => {
