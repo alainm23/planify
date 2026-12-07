@@ -254,7 +254,7 @@ public class Objects.Source : Objects.BaseObject {
         ---------------------------------
         """.printf (
             id,
-            data.to_json (),
+            data != null ? data.to_json () : "",
             source_type.to_string (),
             sync_server.to_string (),
             display_name,

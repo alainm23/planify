@@ -154,9 +154,10 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
         if (filter_type is Objects.Filters.Inbox) {
             init_inbox_count ();
 
-            Services.Settings.get_default ().settings.changed["local-inbox-project-id"].connect (() => {
+            ulong inbox_project_id = Services.Settings.get_default ().settings.changed["local-inbox-project-id"].connect (() => {
                 init_inbox_count ();
             });
+            signals_map[inbox_project_id] = Services.Settings.get_default ().settings;
         } else if (filter_type is Objects.Filters.Today) {
             var today_filter = filter_type as Objects.Filters.Today;
             update_count_label (today_filter.item_count + today_filter.overdeue_count);
@@ -167,9 +168,9 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
                 })] = Objects.Filters.Today.get_default ();
         } else {
             update_count_label (filter_type.item_count);
-            filter_type.count_updated.connect (() => {
+            signals_map[filter_type.count_updated.connect (() => {
                 update_count_label (filter_type.item_count);
-            });
+            })] = filter_type;
         }
     }
 
@@ -178,9 +179,16 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
             current_inbox_project.disconnect (inbox_count_signal_id);
         }
 
+        inbox_count_signal_id = 0;
         current_inbox_project = Services.Store.instance ().get_project (
             Services.Settings.get_default ().settings.get_string ("local-inbox-project-id")
         );
+
+        // Missing while all data is being deleted; set again once the Inbox is recreated.
+        if (current_inbox_project == null) {
+            update_count_label (0);
+            return;
+        }
 
         update_count_label (current_inbox_project.item_count);
         inbox_count_signal_id = current_inbox_project.count_updated.connect (() => {
@@ -215,6 +223,11 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     }
 
     public void clean_up () {
+        if (current_inbox_project != null && inbox_count_signal_id > 0) {
+            current_inbox_project.disconnect (inbox_count_signal_id);
+            inbox_count_signal_id = 0;
+        }
+
         foreach (var entry in signals_map.entries) {
             entry.value.disconnect (entry.key);
         }
