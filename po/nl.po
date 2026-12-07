@@ -1847,7 +1847,7 @@ msgstr "Open"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Afgerond"
 
@@ -3763,15 +3763,15 @@ msgstr "Nu herstarten"
 msgid "Planify Backup Files"
 msgstr "Back-up-bestanden van Planify"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 msgid "10m Snooze"
 msgstr "10m uitstellen"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 msgid "30m Snooze"
 msgstr "30m uitstellen"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
 msgstr "1u uitstellen"
 
@@ -4247,7 +4247,7 @@ msgstr[1] "%d taken verplaatst naar %s"
 msgid "New version available!"
 msgstr "Nieuwe versie beschikbaar!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4255,11 +4255,11 @@ msgstr ""
 "Werk nu bij om de laatste verbeteringen, bugfixes en nieuwe functies te "
 "verkrijgen die Planify nog beter maken"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Nu bijwerken"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Negeren"
 

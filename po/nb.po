@@ -1809,7 +1809,7 @@ msgstr "Gjøremål"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Fullført"
 
@@ -3699,17 +3699,17 @@ msgstr "Omstart nå"
 msgid "Planify Backup Files"
 msgstr "Planify sikkerhetskopi-filer"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Slumre i 10 minutter"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Slumre i 30 minutter"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Slumre i 1 time"
@@ -4176,7 +4176,7 @@ msgstr[1] "%d oppgaver flyttet til %s"
 msgid "New version available!"
 msgstr "Ny versjon tilgjengelig!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4184,11 +4184,11 @@ msgstr ""
 "Oppdater nå for å få de nyeste forbedringene, feilrettingene og nye "
 "funksjonene som gjør Planify enda bedre"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Oppdater nå"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Avvis"
 
