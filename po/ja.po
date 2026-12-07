@@ -1766,7 +1766,7 @@ msgstr "To Do"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "完了"
 
@@ -3626,15 +3626,15 @@ msgstr "今すぐ再起動"
 msgid "Planify Backup Files"
 msgstr "Planify バックアップファイル"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 msgid "10m Snooze"
 msgstr "10 分スヌーズ"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 msgid "30m Snooze"
 msgstr "30 分スヌーズ"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
 msgstr "1 時間スヌーズ"
 
@@ -4087,7 +4087,7 @@ msgstr[0] "%d 件のタスクを %s に移動しました"
 msgid "New version available!"
 msgstr "新しいバージョンが利用可能です!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4095,11 +4095,11 @@ msgstr ""
 "よりよくなった Planify に今すぐアップデートして、最新の機能改善、バグ修正、新"
 "機能を利用しましょう"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "今すぐアップデート"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "後で"
 

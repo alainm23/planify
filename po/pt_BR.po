@@ -2220,7 +2220,7 @@ msgstr "Pendente"
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1271
 #: src/Services/Notification.vala:199 src/Layouts/ItemBoard.vala:851
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Completar"
 
@@ -5026,7 +5026,7 @@ msgstr[1] "%d tarefas movidas para <b>%s</b>"
 msgid "New version available!"
 msgstr "Nova versão disponível!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:66 src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -5034,11 +5034,11 @@ msgstr ""
 "Atualize agora para aproveitar as melhorias mais recentes, as correções de "
 "bugs e os novos recursos que deixam o Planify ainda melhor"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:73 src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Atualizar agora"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:98 src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Fechar"
 
@@ -5212,16 +5212,19 @@ msgstr "Abrir projeto anterior"
 
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 msgid "10m Snooze"
 msgstr "10 min"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 msgid "30m Snooze"
 msgstr "30 min"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
 msgstr "1 h"
 

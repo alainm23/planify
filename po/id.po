@@ -2415,7 +2415,7 @@ msgstr "Harus dikerjakan"
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1271
 #: src/Services/Notification.vala:199 src/Layouts/ItemBoard.vala:851
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Selesai"
 
@@ -5312,7 +5312,7 @@ msgstr[0] "%d tugas dipindahkan ke %s"
 msgid "New version available!"
 msgstr "Versi baru tersedia!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:66 src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -5320,11 +5320,11 @@ msgstr ""
 "Perbarui sekarang untuk menikmati peningkatan terbaru, perbaikan bug, dan "
 "fitur baru yang membuat Planify semakin baik"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:73 src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Perbarui Sekarang"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:98 src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Tutup"
 
@@ -5717,18 +5717,21 @@ msgstr ""
 
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Tunda selama 10 menit"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Tunda selama 30 menit"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Tunda selama 1 jam"
