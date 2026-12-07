@@ -189,9 +189,18 @@ public class Utils.TaskUtils {
             return true;
         }
 
+        if (has_excluded_label (item, filters)) {
+            return false;
+        }
+
+        bool has_include_filters = false;
         bool return_value = false;
 
         foreach (Objects.Filters.FilterItem filter in filters.values) {
+            if (filter.filter_type != FilterItemType.LABEL_EXCLUDE) {
+                has_include_filters = true;
+            }
+
             if (filter.filter_type == FilterItemType.PRIORITY) {
                 return_value = return_value || item.priority == int.parse (filter.value);
             } else if (filter.filter_type == FilterItemType.LABEL) {
@@ -213,6 +222,17 @@ public class Utils.TaskUtils {
             }
         }
 
-        return return_value;
+        return !has_include_filters || return_value;
+    }
+
+    // Excluded labels hide a task even when it matches the other filters.
+    public static bool has_excluded_label (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {
+        foreach (Objects.Filters.FilterItem filter in filters.values) {
+            if (filter.filter_type == FilterItemType.LABEL_EXCLUDE && item.has_label (filter.value)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
