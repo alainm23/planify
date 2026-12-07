@@ -754,7 +754,7 @@ msgstr ""
 #: core/QuickAddCore.vala:1687 src/MainWindow.vala:808 src/MainWindow.vala:809
 #: src/MainWindow.vala:791 core/QuickAddCore.vala:1692
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
-#: core/QuickAddCore.vala:1705
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "კლავიატურის მალსახმობები"
 
@@ -2354,7 +2354,7 @@ msgstr "გასაკეთებელი"
 msgid "Complete"
 msgstr "დასრულებულია"
 
-#: src/App.vala:185
+#: src/App.vala:185 src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -2568,6 +2568,7 @@ msgstr "ფილტრი"
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:783
 #: src/MainWindow.vala:797 src/MainWindow.vala:807 src/MainWindow.vala:813
 #: src/MainWindow.vala:814 src/MainWindow.vala:796 src/MainWindow.vala:817
+#: src/MainWindow.vala:843
 msgid "Archived Projects"
 msgstr "დაარქივებული პროექტები"
 
@@ -3607,6 +3608,7 @@ msgstr ""
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:757
 #: src/MainWindow.vala:771 src/MainWindow.vala:781 src/MainWindow.vala:787
 #: src/MainWindow.vala:788 src/MainWindow.vala:770 src/MainWindow.vala:791
+#: src/MainWindow.vala:817
 msgid "Preferences"
 msgstr "მორგება"
 
@@ -3739,7 +3741,7 @@ msgstr[1] ""
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
 #: src/MainWindow.vala:760 src/MainWindow.vala:774 src/MainWindow.vala:784
 #: src/MainWindow.vala:790 src/MainWindow.vala:791 src/MainWindow.vala:773
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:794 src/MainWindow.vala:820
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3796,7 +3798,7 @@ msgstr "პროდუქტიულობა"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:859 src/MainWindow.vala:873 src/MainWindow.vala:883
 #: src/MainWindow.vala:889 src/MainWindow.vala:890 src/MainWindow.vala:872
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:893 src/MainWindow.vala:919
 msgid "See More"
 msgstr "იხილეთ მეტი"
 
@@ -4344,57 +4346,58 @@ msgstr "პროექტები ხელმისაწვდომი ა�
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:82 src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "მთავარი მენიუ"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:87 src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "სწრაფი ძებნის გახსნა"
 
 #: src/MainWindow.vala:340 src/MainWindow.vala:342 src/MainWindow.vala:343
-#: src/MainWindow.vala:349 src/MainWindow.vala:370
+#: src/MainWindow.vala:349 src/MainWindow.vala:370 src/MainWindow.vala:374
 msgid "Task was modified on another device"
 msgstr ""
 
 #: src/MainWindow.vala:342 src/MainWindow.vala:344 src/MainWindow.vala:345
-#: src/MainWindow.vala:351 src/MainWindow.vala:372
+#: src/MainWindow.vala:351 src/MainWindow.vala:372 src/MainWindow.vala:376
 msgid "Sync Now"
 msgstr ""
 
 #: src/MainWindow.vala:781 src/MainWindow.vala:795 src/MainWindow.vala:805
 #: src/MainWindow.vala:811 src/MainWindow.vala:812 src/MainWindow.vala:794
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:815 src/MainWindow.vala:841
 msgid "About Planify"
 msgstr "Planify-ის შესახებ"
 
 #: src/MainWindow.vala:856 src/MainWindow.vala:870 src/MainWindow.vala:880
 #: src/MainWindow.vala:886 src/MainWindow.vala:887 src/MainWindow.vala:869
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:890 src/MainWindow.vala:916
 msgid "Oops! Something happened"
 msgstr "ვაი! რაღაც მოხდა"
 
 #: src/MainWindow.vala:875 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:889 src/MainWindow.vala:899 src/MainWindow.vala:905
 #: src/MainWindow.vala:906 src/MainWindow.vala:888 src/MainWindow.vala:909
+#: src/MainWindow.vala:935
 msgid "Task completed"
 msgstr "ამოცანა დასრულდა"
 
 #: src/MainWindow.vala:876 src/MainWindow.vala:890 src/MainWindow.vala:900
 #: src/MainWindow.vala:906 src/MainWindow.vala:907 src/MainWindow.vala:889
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:910 src/MainWindow.vala:936
 msgid "View"
 msgstr "ხედი"
 
 #: src/MainWindow.vala:914 src/MainWindow.vala:928 src/MainWindow.vala:938
 #: src/MainWindow.vala:944 src/MainWindow.vala:945 src/MainWindow.vala:927
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:948 src/MainWindow.vala:974
 msgid "Database Integrity Check Failed"
 msgstr "მონაცემთა ბაზის მთლიანობის შემოწმება ჩავარდა"
 
 #: src/MainWindow.vala:915 src/MainWindow.vala:929 src/MainWindow.vala:939
 #: src/MainWindow.vala:945 src/MainWindow.vala:946 src/MainWindow.vala:928
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:949 src/MainWindow.vala:975
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4409,7 +4412,7 @@ msgstr ""
 
 #: src/MainWindow.vala:917 src/MainWindow.vala:931 src/MainWindow.vala:941
 #: src/MainWindow.vala:947 src/MainWindow.vala:948 src/MainWindow.vala:930
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:951 src/MainWindow.vala:977
 msgid "Reset Database"
 msgstr "მონაცემთა ბაზის ჩამოყრა"
 

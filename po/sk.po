@@ -538,7 +538,7 @@ msgstr "Žiadne prílohy nenájdené. Pridajte súbory sem."
 msgid "Open"
 msgstr "Otvoriť"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové skratky"
 
@@ -1853,7 +1853,7 @@ msgstr "Na vykonanie"
 msgid "Complete"
 msgstr "Dokončené"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -2037,7 +2037,7 @@ msgstr "Filter"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
 msgid "Archived Projects"
 msgstr "Archivované projekty"
 
@@ -2965,7 +2965,7 @@ msgid ""
 msgstr ""
 "Keď je povolené, pred časom splnenia úlohy sa automaticky pridá pripomienka."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
 msgid "Preferences"
 msgstr "Predvoľby"
 
@@ -3092,7 +3092,7 @@ msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:820
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3147,7 +3147,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:919
 msgid "See More"
 msgstr "Zobraziť viac"
 
@@ -3646,43 +3646,43 @@ msgstr "Žiadny projekt k dispozícii. Vytvorte ho kliknutím na tlačidlo '+'"
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "Hlavné menu"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "Otvoriť rýchle vyhľadávanie"
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:374
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:376
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:841
 msgid "About Planify"
 msgstr "O Planify"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:916
 msgid "Oops! Something happened"
 msgstr "Ups! Niečo sa stalo"
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Úloha dokončená"
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:936
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:974
 msgid "Database Integrity Check Failed"
 msgstr "Kontrola integrity databázy zlyhala"
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:975
 #, fuzzy
 msgid ""
 "We've detected issues with the database structure that may prevent the "
@@ -3702,7 +3702,7 @@ msgstr ""
 "existujúce údaje budú odstránené. Po resetovaní budete môcť obnoviť "
 "akúkoľvek zálohu, ktorú ste vytvorili. Ďakujeme za vašu trpezlivosť"
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:977
 msgid "Reset Database"
 msgstr "Resetovať databázu"
 
