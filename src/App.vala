@@ -33,6 +33,15 @@ public class Planify : Adw.Application {
     }
 
     private static bool run_in_background = false;
+    private bool background_hold = false;
+
+    // Pairs the hold () taken by --background; without it there is nothing to release.
+    public void release_background_hold () {
+        if (background_hold) {
+            background_hold = false;
+            release ();
+        }
+    }
     private static bool n_version = false;
     private static bool clear_database = false;
     private static bool show_log_path = false;
@@ -149,7 +158,10 @@ public class Planify : Adw.Application {
         }
 
         if (run_in_background) {
+            // Only the first launch starts hidden; a recreated window must be shown.
+            run_in_background = false;
             hold ();
+            background_hold = true;
         } else {
             main_window.show ();
         }

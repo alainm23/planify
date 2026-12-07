@@ -36,6 +36,11 @@ public class Services.TimeMonitor : Object {
     private Utils.ClockJumpDetector clock_jump_detector;
 
     public void init_timeout () {
+        // Called again when the main window is recreated; timers and subscriptions are app-wide.
+        if (last_registered_date != null) {
+            return;
+        }
+
         last_registered_date = new DateTime.now_local ();
         Services.LogService.get_default ().info ("TimeMonitor", "Initialized, tracking date: %s".printf (last_registered_date.format ("%Y-%m-%d")));
 
