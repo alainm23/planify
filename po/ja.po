@@ -495,7 +495,7 @@ msgstr "添付ファイルを追加"
 msgid "Add Task"
 msgstr "タスクを追加"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "続けて追加"
 
@@ -522,55 +522,55 @@ msgstr "添付ファイルが見つかりません。ここにファイルを追
 msgid "Open"
 msgstr "開く"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "これらのショートカットを使用してタスク作成を高速化できます"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "優先度を設定"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高、p4 = 最低"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "ラベルを追加"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "ラベルの一覧を表示します"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "プロジェクトに割り当て"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "プロジェクトの一覧を表示します"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "リマインダーを設定"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "リマインダーオプションを開きます"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "タスク作成後に続けて追加するかどうかを切り替えます"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "ヒント"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 
@@ -1335,7 +1335,7 @@ msgstr "時刻"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "を次の日まで"
@@ -1343,7 +1343,7 @@ msgstr "を次の日まで"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "を"
@@ -1351,7 +1351,7 @@ msgstr "を"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "回"
@@ -1359,7 +1359,7 @@ msgstr "回"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "回"
@@ -1529,17 +1529,17 @@ msgstr "日付"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr ""
 

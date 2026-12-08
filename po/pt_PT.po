@@ -501,7 +501,7 @@ msgstr "Adicionar anexos"
 msgid "Add Task"
 msgstr "Nova tarefa"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "Continuar a adicionar"
 
@@ -530,55 +530,55 @@ msgstr "Não foram encontrados anexos. Adicione os ficheiros aqui."
 msgid "Open"
 msgstr "Abrir"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos do teclado"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "Acelerar a criação de tarefas com este atalhos"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "Definir prioridade"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = mais alta, p4 = mais baixa"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "Adicionar etiquetas"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "Abre o selecionador de etiquetas"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "Atribuir projeto"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "Abre o seletor de projetos"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "Definir lembrete"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "Abre as opções do lembrete"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "Ative para manter a tarefa criada aberta"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "Sugestão"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Combinar atalhos no campo do título para uma criação mais rápida"
 
@@ -1384,7 +1384,7 @@ msgstr "Hora"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "até"
@@ -1392,7 +1392,7 @@ msgstr "até"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "para"
@@ -1400,7 +1400,7 @@ msgstr "para"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "horas"
@@ -1408,7 +1408,7 @@ msgstr "horas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "hora"
@@ -1586,17 +1586,17 @@ msgstr "Data"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr "A data em que pretende trabalhar nesta tarefa"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "Remover data"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr "Quando é que pretende trabalhar nisto?"
 
