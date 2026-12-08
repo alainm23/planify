@@ -55,7 +55,33 @@ namespace Planify.Tests.Store {
         assert_cmpint (project.item_count, CompareOperator.EQ, 20);
     }
 
+    private void test_subitems_follow_the_store () {
+        var project = make_project ("live-subitems");
+        var parent = make_item (project, "sub-parent", 10);
+        var first = make_item (project, "sub-1", 1, parent.id);
+        make_item (project, "sub-2", 2, parent.id);
+        make_item (project, "sub-other", 20);
+        unowned Services.Store store = Services.Store.instance ();
+        assert_cmpuint (store.get_subitems (parent).size, CompareOperator.EQ, 2);
+
+        make_item (project, "sub-3", 3, parent.id);
+        assert_cmpuint (store.get_subitems (parent).size, CompareOperator.EQ, 3);
+        assert_cmpuint (store.get_subitems_uncomplete (parent).size, CompareOperator.EQ, 3);
+
+        first.checked = true;
+        first.completed_at = new GLib.DateTime.now_local ().to_string ();
+        store.complete_item (first, false);
+        assert_cmpuint (store.get_subitems (parent).size, CompareOperator.EQ, 3);
+        assert_cmpuint (store.get_subitems_uncomplete (parent).size, CompareOperator.EQ, 2);
+
+        store.get_subitems (parent).clear ();
+        assert_cmpuint (store.get_subitems (parent).size, CompareOperator.EQ, 3);
+        assert_cmpuint (store.get_subitems (store.get_item ("sub-other")).size, CompareOperator.EQ, 0);
+    }
+
     public void register_tests () {
         Test.add_func ("/core/store/counts_follow_a_burst_of_changes", test_counts_follow_a_burst_of_changes);
+        Test.add_func ("/core/store/store_adopts_items_from_the_database", test_store_adopts_items_from_the_database);
+        Test.add_func ("/core/store/subitems_follow_the_store", test_subitems_follow_the_store);
     }
 }

@@ -1090,23 +1090,19 @@ public class Services.Store : GLib.Object {
     }
 
     public Gee.ArrayList<Objects.Item> get_subitems (Objects.Item i) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
+        var return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
-            foreach (var item in items) {
-                if (item.parent_id == i.id) {
-                    return_value.add (item);
-                }
-            }
+            return_value.add_all (get_children_of (i.id));
         }
 
         return return_value;
     }
 
     public Gee.ArrayList<Objects.Item> get_subitems_uncomplete (Objects.Item i) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
+        var return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
-            foreach (var item in items) {
-                if (item.parent_id == i.id && !item.checked) {
+            foreach (var item in get_children_of (i.id)) {
+                if (!item.checked) {
                     return_value.add (item);
                 }
             }
