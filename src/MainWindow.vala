@@ -205,7 +205,12 @@ public class MainWindow : Adw.ApplicationWindow {
 
             check_archived ();
 
+            global_signals[Services.DBusServer.get_default ().item_updated.connect ((id) => {
+                reload_item_from_database (id);
+            })] = Services.DBusServer.get_default ();
+
             global_signals[Services.DBusServer.get_default ().item_added.connect ((id) => {
+                Services.Store.instance ().load_new_labels_from_database ();
                 Objects.Item item = Services.Database.get_default ().get_item_by_id (id);
                 Gee.ArrayList<Objects.Reminder> reminders = Services.Database.get_default ().get_reminders_by_item_id (id);
 
@@ -715,6 +720,44 @@ public class MainWindow : Adw.ApplicationWindow {
             }
         } else {
             Services.EventBus.get_default ().pane_selected (PaneType.FILTER, home_page_id);
+        }
+    }
+
+    // The CLI saved changes to this task in the database; show them without a restart.
+    private void reload_item_from_database (string id) {
+        Objects.Item? item = Services.Store.instance ().get_item (id);
+        if (item == null) {
+            return;
+        }
+
+        // Before reading the task, so labels the CLI created are found.
+        Services.Store.instance ().load_new_labels_from_database ();
+
+        Objects.Item saved = Services.Database.get_default ().get_item_by_id (id);
+        if (saved.id != id) {
+            return;
+        }
+
+        string old_project_id = item.project_id;
+        string old_section_id = item.section_id;
+        string old_parent_id = item.parent_id;
+        bool old_checked = item.checked;
+        bool old_pinned = item.pinned;
+
+        item.update_from_item (saved);
+        Services.Store.instance ().update_item (item);
+
+        if (old_project_id != item.project_id || old_section_id != item.section_id ||
+            old_parent_id != item.parent_id) {
+            Services.EventBus.get_default ().item_moved (item, old_project_id, old_section_id, old_parent_id);
+        }
+
+        if (old_checked != item.checked) {
+            Services.Store.instance ().complete_item (item, old_checked);
+        }
+
+        if (old_pinned != item.pinned) {
+            Services.Store.instance ().update_item_pin (item);
         }
     }
 

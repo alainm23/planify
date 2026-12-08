@@ -888,6 +888,34 @@ public class Objects.Item : Objects.BaseObject {
         return return_value;
     }
 
+    // Takes the fields another process (the CLI) may have saved for this task.
+    public void update_from_item (Objects.Item saved) {
+        content = saved.content;
+        description = saved.description;
+        priority = saved.priority;
+        due.update_from_json (Services.Database.get_default ().get_due_parameter (saved.due.to_string ()));
+        deadline_date = saved.deadline_date;
+        checked = saved.checked;
+        completed_at = saved.completed_at;
+        pinned = saved.pinned;
+        project_id = saved.project_id;
+        section_id = saved.section_id;
+        parent_id = saved.parent_id;
+        child_order = saved.child_order;
+        day_order = saved.day_order;
+        updated_at = saved.updated_at;
+        // Holds the server's etag after the CLI sent the change; a stale one gives conflicts.
+        extra_data = saved.extra_data;
+
+        var saved_labels = new Gee.HashMap<string, Objects.Label> ();
+        foreach (Objects.Label label in saved.labels) {
+            if (label != null) {
+                saved_labels[label.id] = label;
+            }
+        }
+        check_labels (saved_labels);
+    }
+
     public void check_labels (Gee.HashMap<string, Objects.Label> new_labels) {
         foreach (var entry in new_labels.entries) {
             if (get_label (entry.key) == null) {
