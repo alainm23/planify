@@ -178,6 +178,7 @@ public class Services.Store : GLib.Object {
         _labels = new Gee.ArrayList<Objects.Label> ();
         _reminders = new Gee.ArrayList<Objects.Reminder> ();
         _attachments = new Gee.ArrayList<Objects.Attachment> ();
+        invalidate_item_indexes ();
         _items_by_project_cache.clear ();
         _deleting_source_ids.clear ();
     }
@@ -441,8 +442,7 @@ public class Services.Store : GLib.Object {
             _items_by_project_cache.unset (item.project_id);
             item.deleted ();
             _items.remove (item);
-            _items_by_id = null;
-            _children_by_parent = null;
+            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
             item_deleted (item);
         }
@@ -854,8 +854,7 @@ public class Services.Store : GLib.Object {
 
             item.deleted ();
             _items.remove (item);
-            _items_by_id = null;
-            _children_by_parent = null;
+            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
             item_deleted (item);
 
@@ -978,6 +977,7 @@ public class Services.Store : GLib.Object {
                     break;
                 }
             }
+            invalidate_item_indexes ();
 
             if (Services.Database.get_default ().update_item_child_id (current_id, new_id)) {
                 foreach (var item in items) {
@@ -985,6 +985,7 @@ public class Services.Store : GLib.Object {
                         item.parent_id = new_id;
                     }
                 }
+                invalidate_item_indexes ();
             }
         }
     }
@@ -1008,6 +1009,11 @@ public class Services.Store : GLib.Object {
     private int _children_index_size = -1;
     private uint _children_index_revision = 0;
     private Gee.ArrayList<Objects.Item> _no_children = new Gee.ArrayList<Objects.Item> ();
+
+    private void invalidate_item_indexes () {
+        _items_by_id = null;
+        _children_by_parent = null;
+    }
 
     private Gee.ArrayList<Objects.Item> get_children_of (string parent_id) {
         if (_children_by_parent == null ||
