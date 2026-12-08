@@ -239,19 +239,19 @@ msgstr "labels"
 msgid "Pinboard"
 msgstr "Fastgjort"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Prioritet 1: høj"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Prioritet 2: medium"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Prioritet 3: lav"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Prioritet 4: ingen"
 
@@ -331,23 +331,23 @@ msgstr "ingen label"
 msgid "unlabeled"
 msgstr "uden label"
 
-#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Tidsfrist:"
 
-#: core/Objects/Item.vala:1954
+#: core/Objects/Item.vala:1960
 msgid "Task copied to clipboard"
 msgstr "Opgave kopieret til clipboard"
 
-#: core/Objects/Item.vala:1971
+#: core/Objects/Item.vala:1977
 msgid "iCalendar Files"
 msgstr "iCalendar filer"
 
-#: core/Objects/Item.vala:1987
+#: core/Objects/Item.vala:1993
 msgid "Task exported successfully"
 msgstr "Opgave eksporteret"
 
-#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Flyttet til %s"
@@ -358,7 +358,7 @@ msgid "Delete Label %s"
 msgstr "Slet label %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
@@ -366,8 +366,8 @@ msgid "This can not be undone"
 msgstr "Dette kan ikke fortrydes"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:480
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -388,7 +388,7 @@ msgid "Cancel"
 msgstr "Annuller"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -409,16 +409,16 @@ msgstr "Projektet er kopieret til dit clipboard."
 msgid "Delete Project %s?"
 msgstr "Slet projekt %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Arkiver?"
 
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dette arkiverer %s og tilhørende opgaver."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
@@ -429,7 +429,7 @@ msgstr "Arkiv"
 msgid "%s · Next occurrence"
 msgstr ""
 
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Slet sektion %s"
@@ -529,7 +529,7 @@ msgstr "Der findes ingen tilføjelser. Tilføj filer her."
 msgid "Open"
 msgstr "Åbn"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
 msgid "Keyboard Shortcuts"
 msgstr "Tastaturgenveje"
 
@@ -2020,7 +2020,7 @@ msgstr "Filtrer"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
 msgid "Archived Projects"
 msgstr "Arkiverede projekter"
 
@@ -2952,7 +2952,7 @@ msgstr ""
 "Når funktionen er slået til, tilføjes en påmindelse inden opgavens tidsfrist "
 "som default."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
 msgid "Preferences"
 msgstr "Indstillinger"
 
@@ -3080,7 +3080,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:820
+#: src/MainWindow.vala:822
 msgid "Summary & Productivity"
 msgstr "Overblik & Produktivitet"
 
@@ -3135,7 +3135,7 @@ msgstr "Produktivitet"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:919
+#: src/MainWindow.vala:921
 msgid "See More"
 msgstr "Se mere"
 
@@ -3641,27 +3641,27 @@ msgstr "Opgaven blev ændret på en anden enhed"
 msgid "Sync Now"
 msgstr "Synkroniser nu"
 
-#: src/MainWindow.vala:841
+#: src/MainWindow.vala:843
 msgid "About Planify"
 msgstr "Om Planify"
 
-#: src/MainWindow.vala:916
+#: src/MainWindow.vala:918
 msgid "Oops! Something happened"
 msgstr "Ups! Der skete en fejl"
 
-#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Opgave færdiggjort"
 
-#: src/MainWindow.vala:936
+#: src/MainWindow.vala:938
 msgid "View"
 msgstr "Vis"
 
-#: src/MainWindow.vala:974
+#: src/MainWindow.vala:976
 msgid "Database Integrity Check Failed"
 msgstr "Databasefejl pga. integritetscheck"
 
-#: src/MainWindow.vala:975
+#: src/MainWindow.vala:977
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3683,7 +3683,7 @@ msgstr ""
 "Efter nulstillingen vil du kunne gendanne databasen vha. en hvilken som "
 "helst backup, som du har lavet før. Tak for din tålmodighed"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:979
 msgid "Reset Database"
 msgstr "Nulstil database"
 

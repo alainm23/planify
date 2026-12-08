@@ -240,19 +240,19 @@ msgstr "rótulos"
 msgid "Pinboard"
 msgstr "Fixados"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Prioridade 1: alta"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Prioridade 2: média"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Prioridade 3: baixa"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Prioridade 4: nenhuma"
 
@@ -332,24 +332,24 @@ msgstr "sem rótulos"
 msgid "unlabeled"
 msgstr "sem rótulo"
 
-#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Prazo:"
 
-#: core/Objects/Item.vala:1954
+#: core/Objects/Item.vala:1960
 msgid "Task copied to clipboard"
 msgstr "Tarefa copiada para a área de transferência"
 
-#: core/Objects/Item.vala:1971
+#: core/Objects/Item.vala:1977
 msgid "iCalendar Files"
 msgstr "Arquivos do iCalendar"
 
-#: core/Objects/Item.vala:1987
+#: core/Objects/Item.vala:1993
 msgid "Task exported successfully"
 msgstr "Suas tarefas foram exportadas"
 
 # c-format
-#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Tarefas movidas para <b>%s</b>"
@@ -361,7 +361,7 @@ msgid "Delete Label %s"
 msgstr "Excluir rótulo %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
@@ -369,8 +369,8 @@ msgid "This can not be undone"
 msgstr "Isto não pode ser desfeito"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:480
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -391,7 +391,7 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -413,17 +413,17 @@ msgstr "Este projeto foi copiado para a Área de Transferência."
 msgid "Delete Project %s?"
 msgstr "Excluir Projeto %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Arquivar?"
 
 # # c-format
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Isto irá arquivar %s e todas suas tarefas."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
@@ -435,7 +435,7 @@ msgid "%s · Next occurrence"
 msgstr "%s · Próxima ocorrência"
 
 # c-format
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Excluir Seção %s"
@@ -536,7 +536,7 @@ msgstr "Nenhum anexo encontrado. Adicione os arquivos aqui."
 msgid "Open"
 msgstr "Abrir"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos do Teclado"
 
@@ -2055,7 +2055,7 @@ msgstr "Filtro"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
 msgid "Archived Projects"
 msgstr "Projetos Arquivados"
 
@@ -2997,7 +2997,7 @@ msgstr ""
 "Quando ativado, um lembrete antes do horário de vencimento da tarefa será "
 "adicionado por padrão."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
 msgid "Preferences"
 msgstr "Preferências"
 
@@ -3123,7 +3123,7 @@ msgstr[1] "%d tarefas"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:820
+#: src/MainWindow.vala:822
 msgid "Summary & Productivity"
 msgstr "Resumo e Produtividade"
 
@@ -3178,7 +3178,7 @@ msgstr "Produtividade"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:919
+#: src/MainWindow.vala:921
 msgid "See More"
 msgstr "Crie mais"
 
@@ -3691,27 +3691,27 @@ msgstr "A tarefa foi modificada em outro dispositivo"
 msgid "Sync Now"
 msgstr "Sincronizar agora"
 
-#: src/MainWindow.vala:841
+#: src/MainWindow.vala:843
 msgid "About Planify"
 msgstr "Sobre o Planify"
 
-#: src/MainWindow.vala:916
+#: src/MainWindow.vala:918
 msgid "Oops! Something happened"
 msgstr "Ops! Aconteceu alguma coisa"
 
-#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Tarefa concluída"
 
-#: src/MainWindow.vala:936
+#: src/MainWindow.vala:938
 msgid "View"
 msgstr "Exibir"
 
-#: src/MainWindow.vala:974
+#: src/MainWindow.vala:976
 msgid "Database Integrity Check Failed"
 msgstr "Falha na verificação de integridade do banco de dados"
 
-#: src/MainWindow.vala:975
+#: src/MainWindow.vala:977
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3734,7 +3734,7 @@ msgstr ""
 "Após a redefinição, você poderá restaurar qualquer backup criado "
 "anteriormente. Agradecemos a sua paciência"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:979
 msgid "Reset Database"
 msgstr "Redefinir banco de dados"
 
