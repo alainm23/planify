@@ -724,7 +724,7 @@ msgstr "Görev Ekle"
 #: core/QuickAddCore.vala:332 core/QuickAddCore.vala:1493
 #: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "Eklemeye devam et"
 
@@ -745,78 +745,79 @@ msgstr ""
 #: src/MainWindow.vala:791 core/QuickAddCore.vala:1692
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
 #: core/QuickAddCore.vala:1461 core/QuickAddCore.vala:1693
 #: core/QuickAddCore.vala:1698 core/QuickAddCore.vala:1689
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1711 core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "Bu kısayollarla görev oluşturmayı hızlandır"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "Önceliği ayarla"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = en yüksek, p4 = en düşük"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "Etiket ekle"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "Etiket seçiciyi açar"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "Proje ata"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "Proje seçiciyi açar"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "Hatırlatıcı ayarla"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "Hatırlatıcı ayarlarını açar"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "Görev oluşturulduktan sonra açık kalmayı değiştir"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "İpucu"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Daha hızlı oluşturma için başlık alanındaki kısayolları birleştirin"
 
@@ -1779,6 +1780,7 @@ msgstr "Zaman"
 #: src/Layouts/ItemBoard.vala:746 src/Layouts/ItemBoard.vala:749
 #: src/Layouts/ItemRow.vala:1196 src/Layouts/ItemBoard.vala:751
 #: src/Layouts/ItemRow.vala:1198
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 msgid "until"
 msgstr "şu zamana kadar"
 
@@ -1797,6 +1799,7 @@ msgstr "şu zamana kadar"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "for"
 msgstr "için"
 
@@ -1815,6 +1818,7 @@ msgstr "için"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "times"
 msgstr "kere"
 
@@ -1834,6 +1838,7 @@ msgstr "kere"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "time"
 msgstr "kere"
 
@@ -2067,15 +2072,20 @@ msgstr "Tarih"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:210
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr "Bu görev üzerinde çalışmak istediğiniz tarih"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "Tarihi kaldır"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:171
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr "Bunun üzerinde ne zaman çalışmayı düşünüyorsunuz?"
 

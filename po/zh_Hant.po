@@ -495,7 +495,7 @@ msgstr "添加附件"
 msgid "Add Task"
 msgstr "添加任務"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "保持添加"
 
@@ -522,55 +522,55 @@ msgstr "找無附件。添加檔案於此。"
 msgid "Open"
 msgstr "開啟"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "利用這些快速鍵來加快任務建立"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "設定優先等級"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高 、 p4 = 最低"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "添加標籤"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "開啟標籤選取"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "指派專案"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "開啟專案選擇"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "設定提醒"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "開啟提醒選項"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "切換成保持開啟狀態，在建立任務之後"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "技巧"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "在標題欄位中組合快速鍵操作，以利更快建立"
 
@@ -1345,7 +1345,7 @@ msgstr "時間"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "直到"
@@ -1353,7 +1353,7 @@ msgstr "直到"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "用於"
@@ -1361,7 +1361,7 @@ msgstr "用於"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "次"
@@ -1369,7 +1369,7 @@ msgstr "次"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "次"
@@ -1539,17 +1539,17 @@ msgstr "日期"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr "您所計劃的日期 進行此任務"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "移除日期"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr "您計劃何時進行此項目？"
 

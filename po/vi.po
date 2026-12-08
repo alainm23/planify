@@ -683,7 +683,7 @@ msgstr "Thêm Nhiệm Vụ"
 #: core/QuickAddCore.vala:332 core/QuickAddCore.vala:1493
 #: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "Tiếp tục thêm"
 
@@ -704,78 +704,79 @@ msgstr ""
 #: src/MainWindow.vala:791 core/QuickAddCore.vala:1692
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744
 msgid "Keyboard Shortcuts"
 msgstr "Phím Tắt"
 
 #: core/QuickAddCore.vala:1461 core/QuickAddCore.vala:1693
 #: core/QuickAddCore.vala:1698 core/QuickAddCore.vala:1689
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1711 core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "Tăng tốc tạo nhiệm vụ với các phím tắt này"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "Đặt ưu tiên"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = cao nhất, p4 = thấp nhất"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "Thêm nhãn"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "Mở bộ chọn nhãn"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "Giao dự án"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "Mở bộ chọn dự án"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "Đặt lời nhắc"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "Mở tùy chọn lời nhắc"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "Chuyển đổi giữ mở sau khi tạo nhiệm vụ"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "Mẹo"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Kết hợp phím tắt trong trường tiêu đề để tạo nhanh hơn"
 
@@ -1681,6 +1682,7 @@ msgstr "Thời gian"
 #: src/Layouts/ItemBoard.vala:746 src/Layouts/ItemBoard.vala:749
 #: src/Layouts/ItemRow.vala:1196 src/Layouts/ItemBoard.vala:751
 #: src/Layouts/ItemRow.vala:1198
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 msgid "until"
 msgstr "cho đến"
 
@@ -1696,6 +1698,7 @@ msgstr "cho đến"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "for"
 msgstr "trong"
 
@@ -1711,6 +1714,7 @@ msgstr "trong"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "times"
 msgstr "lần"
 
@@ -1726,6 +1730,7 @@ msgstr "lần"
 #: src/Layouts/ItemBoard.vala:749 src/Layouts/ItemBoard.vala:752
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 msgid "time"
 msgstr "lần"
 
@@ -1915,15 +1920,20 @@ msgstr "Ngày"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:210
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "Xóa ngày"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:171
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr ""
 
