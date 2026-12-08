@@ -40,6 +40,7 @@ int main (string[] args) {
     Planify.Tests.SectionCache.register_tests ();
     Planify.Tests.CalDAVRoundtrip.register_tests ();
     Planify.Tests.RecurringDeadline.register_tests ();
+    Planify.Tests.Store.register_tests ();
     Planify.Tests.ClockJump.register_tests ();
 
     return Test.run ();

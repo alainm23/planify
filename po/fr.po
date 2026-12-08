@@ -250,18 +250,22 @@ msgid "Pinboard"
 msgstr "Épinglé"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Priorité 1 : Élevée"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Priorité 2 : Moyenne"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Priorité 3 : Basse"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Priorité 4 : Aucune"
 
@@ -347,22 +351,25 @@ msgstr "sans étiquette"
 
 #: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1866 core/Objects/Item.vala:1867
-#: core/Objects/Item.vala:1929
+#: core/Objects/Item.vala:1929 core/Objects/Item.vala:1935
 msgid "Deadline:"
 msgstr "Échéance :"
 
 #: core/Objects/Item.vala:1863 core/Objects/Item.vala:1891
 #: core/Objects/Item.vala:1892 core/Objects/Item.vala:1954
+#: core/Objects/Item.vala:1960
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
 #: core/Objects/Item.vala:1909 core/Objects/Item.vala:1971
+#: core/Objects/Item.vala:1977
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
 #: core/Objects/Item.vala:1925 core/Objects/Item.vala:1987
+#: core/Objects/Item.vala:1993
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
@@ -385,6 +392,7 @@ msgstr "Supprimer l’étiquette %s"
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
+#: core/Objects/Section.vala:446
 msgid "This can not be undone"
 msgstr "Action irréversible"
 
@@ -412,6 +420,7 @@ msgstr "Action irréversible"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: core/Utils/Util.vala:482 core/Utils/Util.vala:480
+#: core/Objects/Section.vala:449 core/Objects/Section.vala:500
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -428,6 +437,7 @@ msgstr "Annuler"
 #: src/Views/Project/Project.vala:559
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
+#: core/Objects/Section.vala:450
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -442,13 +452,13 @@ msgid "Delete Project %s?"
 msgstr "Supprimer le projet %s?"
 
 #: core/Objects/Project.vala:975 core/Objects/Section.vala:477
-#: core/Objects/Project.vala:977
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Archiver  ?"
 
 # # c-format
 #: core/Objects/Project.vala:976 core/Objects/Section.vala:478
-#: core/Objects/Project.vala:978
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s et toutes ses tâches seront archivés."
@@ -457,6 +467,7 @@ msgstr "%s et toutes ses tâches seront archivés."
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:405
 #: core/Objects/Project.vala:982 src/Views/Project/Project.vala:407
+#: core/Objects/Section.vala:501
 msgid "Archive"
 msgstr "Archiver"
 
@@ -466,7 +477,7 @@ msgid "%s · Next occurrence"
 msgstr ""
 
 # # c-format
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:426 core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Supprimer la section %s"
@@ -574,7 +585,7 @@ msgstr "Ouvrir"
 
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
-#: core/QuickAddCore.vala:1744
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
@@ -2164,7 +2175,7 @@ msgid "Filter"
 msgstr "Filtrer"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
-#: src/MainWindow.vala:843
+#: src/MainWindow.vala:843 src/MainWindow.vala:845
 msgid "Archived Projects"
 msgstr "Projets archivés"
 
@@ -3118,7 +3129,7 @@ msgstr ""
 "tâche par défaut."
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
-#: src/MainWindow.vala:817
+#: src/MainWindow.vala:817 src/MainWindow.vala:819
 msgid "Preferences"
 msgstr "Préférences"
 
@@ -3245,7 +3256,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794 src/MainWindow.vala:820
+#: src/MainWindow.vala:794 src/MainWindow.vala:820 src/MainWindow.vala:822
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3300,7 +3311,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893 src/MainWindow.vala:919
+#: src/MainWindow.vala:893 src/MainWindow.vala:919 src/MainWindow.vala:921
 msgid "See More"
 msgstr "Créer plus"
 
@@ -3847,28 +3858,28 @@ msgstr ""
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:815 src/MainWindow.vala:841
+#: src/MainWindow.vala:815 src/MainWindow.vala:841 src/MainWindow.vala:843
 msgid "About Planify"
 msgstr "À propos de Planify"
 
-#: src/MainWindow.vala:890 src/MainWindow.vala:916
+#: src/MainWindow.vala:890 src/MainWindow.vala:916 src/MainWindow.vala:918
 msgid "Oops! Something happened"
 msgstr "Oups ! Il s’est passé quelque chose"
 
 #: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
-#: src/MainWindow.vala:935
+#: src/MainWindow.vala:935 src/MainWindow.vala:937
 msgid "Task completed"
 msgstr "Tache accomplie"
 
-#: src/MainWindow.vala:910 src/MainWindow.vala:936
+#: src/MainWindow.vala:910 src/MainWindow.vala:936 src/MainWindow.vala:938
 msgid "View"
 msgstr "Afficher"
 
-#: src/MainWindow.vala:948 src/MainWindow.vala:974
+#: src/MainWindow.vala:948 src/MainWindow.vala:974 src/MainWindow.vala:976
 msgid "Database Integrity Check Failed"
 msgstr "Échec de la vérification de l'intégrité de la base de données"
 
-#: src/MainWindow.vala:949 src/MainWindow.vala:975
+#: src/MainWindow.vala:949 src/MainWindow.vala:975 src/MainWindow.vala:977
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3891,7 +3902,7 @@ msgstr ""
 "Après la réinitialisation, vous pourrez restaurer toute sauvegarde que vous "
 "avez créée auparavant. Merci de votre compréhension."
 
-#: src/MainWindow.vala:951 src/MainWindow.vala:977
+#: src/MainWindow.vala:951 src/MainWindow.vala:977 src/MainWindow.vala:979
 msgid "Reset Database"
 msgstr "Réinitialisez la base de données"
 

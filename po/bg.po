@@ -241,19 +241,19 @@ msgstr "етикети"
 msgid "Pinboard"
 msgstr "Закачени"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Приоритет 1: високо"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Приоритет 2: средно"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Приоритет 3: ниско"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Priority 4: без"
 
@@ -333,25 +333,25 @@ msgstr "без етикет"
 msgid "unlabeled"
 msgstr "без етикет"
 
-#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1954
+#: core/Objects/Item.vala:1960
 msgid "Task copied to clipboard"
 msgstr "Задачата е копирана в буфера за обмен"
 
-#: core/Objects/Item.vala:1971
+#: core/Objects/Item.vala:1977
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:1987
+#: core/Objects/Item.vala:1993
 msgid "Task exported successfully"
 msgstr ""
 
 # c-format
 # c-format
-#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "Задачата е преместена в %s"
@@ -363,7 +363,7 @@ msgid "Delete Label %s"
 msgstr "Премахване на етикета %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
@@ -371,8 +371,8 @@ msgid "This can not be undone"
 msgstr "Това не може да бъде върнато"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:480
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -393,7 +393,7 @@ msgid "Cancel"
 msgstr "Отказване"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -415,17 +415,17 @@ msgstr "Проектът е копиран в буфера за обмен."
 msgid "Delete Project %s?"
 msgstr "Да се премахне ли проекта %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Архивиране?"
 
 # # c-format
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Това ще архивира %s и всички негови задачи."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
@@ -437,7 +437,7 @@ msgid "%s · Next occurrence"
 msgstr ""
 
 # # c-format
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Премахване на раздела %s"
@@ -539,7 +539,7 @@ msgstr "Няма намерени прикрепени файлове. Доба�
 msgid "Open"
 msgstr "Отваряне"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:838
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
 msgid "Keyboard Shortcuts"
 msgstr "Клавишни комбинации"
 
@@ -2041,7 +2041,7 @@ msgstr "Филтър"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:843
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
 msgid "Archived Projects"
 msgstr "Архивирани проекти"
 
@@ -2973,7 +2973,7 @@ msgstr ""
 "Когато е включено, по подразбиране ще бъде добавено напомняне преди крайния "
 "срок на задачата."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:817
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
 msgid "Preferences"
 msgstr "Настройки"
 
@@ -3099,7 +3099,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:820
+#: src/MainWindow.vala:822
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3154,7 +3154,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:919
+#: src/MainWindow.vala:921
 msgid "See More"
 msgstr "Създаване на повече"
 
@@ -3667,27 +3667,27 @@ msgstr ""
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:841
+#: src/MainWindow.vala:843
 msgid "About Planify"
 msgstr "Относно „Planify“"
 
-#: src/MainWindow.vala:916
+#: src/MainWindow.vala:918
 msgid "Oops! Something happened"
 msgstr "Опа! Нещо се случи"
 
-#: src/MainWindow.vala:935 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Задачата е завършена"
 
-#: src/MainWindow.vala:936
+#: src/MainWindow.vala:938
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:974
+#: src/MainWindow.vala:976
 msgid "Database Integrity Check Failed"
 msgstr "Целостта на базата от данни не може да бъде проверена"
 
-#: src/MainWindow.vala:975
+#: src/MainWindow.vala:977
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3707,7 +3707,7 @@ msgstr ""
 "След нулирането ще може да възстановите всички резервни копия, които сте "
 "създали по-рано. Благодарим Ви за търпението"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:979
 msgid "Reset Database"
 msgstr "Връщане на базата от данни"
 
