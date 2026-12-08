@@ -332,24 +332,24 @@ msgstr "sem rótulos"
 msgid "unlabeled"
 msgstr "sem rótulo"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Prazo:"
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1954
 msgid "Task copied to clipboard"
 msgstr "Tarefa copiada para a área de transferência"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:1971
 msgid "iCalendar Files"
 msgstr "Arquivos do iCalendar"
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:1987
 msgid "Task exported successfully"
 msgstr "Suas tarefas foram exportadas"
 
 # c-format
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Tarefas movidas para <b>%s</b>"
