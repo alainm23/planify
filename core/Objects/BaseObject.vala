@@ -304,7 +304,21 @@ public class Objects.BaseObject : GLib.Object {
         return 0.0;
     }
 
-    public virtual void count_update () { }
+    private uint count_update_id = 0;
+
+    public void count_update () {
+        if (count_update_id != 0) {
+            return;
+        }
+
+        count_update_id = GLib.Timeout.add_full (GLib.Priority.DEFAULT_IDLE, 80, () => {
+            count_update_id = 0;
+            recount ();
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    protected virtual void recount () { }
 
     public virtual string theme_color () {
         return color;
