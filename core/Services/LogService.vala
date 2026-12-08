@@ -52,7 +52,8 @@ public class Services.LogService : Object {
         var line = "[%s] [%s] [%s] %s\n".printf (timestamp, level.to_string (), context, message);
 
         if (Constants.IS_DEVELOPMENT || !Util.get_default ().is_flatpak ()) {
-            print ("%s", line);
+            // stderr, so the CLI's JSON on stdout stays parseable.
+            printerr ("%s", line);
         } else {
             GLib.debug ("%s", line.chomp ());
         }
