@@ -805,6 +805,23 @@ We hope you’ll enjoy using Planify!""");
         return result;
     }
 
+    public static int compare_versions (string a, string b) {
+        string[] parts_a = a.strip ().replace ("v", "").split (".");
+        string[] parts_b = b.strip ().replace ("v", "").split (".");
+        int length = int.max (parts_a.length, parts_b.length);
+
+        for (int i = 0; i < length; i++) {
+            int value_a = i < parts_a.length ? int.parse (parts_a[i]) : 0;
+            int value_b = i < parts_b.length ? int.parse (parts_b[i]) : 0;
+
+            if (value_a != value_b) {
+                return value_a > value_b ? 1 : -1;
+            }
+        }
+
+        return 0;
+    }
+
     public static string generate_extra_data (string ical_url, string etag, string data) {
         var builder = new Json.Builder ();
         builder.begin_object ();

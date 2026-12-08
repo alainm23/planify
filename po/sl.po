@@ -452,7 +452,7 @@ msgstr "Naloga je bila uspešno izvožena"
 #: core/Utils/Util.vala:906 core/Objects/Item.vala:2386
 #: core/Utils/Util.vala:918 core/Utils/Util.vala:916
 #: core/Objects/Item.vala:2448 core/Objects/Item.vala:2454
-#: core/Objects/Item.vala:2482
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "Premaknjeno v %s"
@@ -1483,19 +1483,20 @@ msgstr "🏃‍♀️️Nadaljnji koraki"
 #: src/Layouts/ItemRow.vala:1859 src/Layouts/ItemBoard.vala:1317
 #: src/Layouts/ItemBoard.vala:1334 src/Layouts/ItemRow.vala:1717
 #: src/Layouts/ItemRow.vala:1861 core/Utils/Util.vala:838
-#: core/Utils/Util.vala:836
+#: core/Utils/Util.vala:836 core/Utils/Util.vala:853
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
 #: core/Utils/Util.vala:971 core/Utils/Util.vala:982 core/Utils/Util.vala:997
 #: core/Utils/Util.vala:1032 core/Utils/Util.vala:1044
-#: core/Utils/Util.vala:1042
+#: core/Utils/Util.vala:1042 core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "Naloga je podvojena"
 
 #: core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1068
 #: core/Utils/Util.vala:1080 core/Utils/Util.vala:1078
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "Razdelek je podvojen"
 
@@ -1504,56 +1505,57 @@ msgstr "Razdelek je podvojen"
 #: core/Utils/Util.vala:1085 core/Utils/Util.vala:1094
 #: core/Utils/Util.vala:1120 core/Utils/Util.vala:1106
 #: core/Utils/Util.vala:1132 core/Utils/Util.vala:1104
-#: core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1130 core/Utils/Util.vala:1121
+#: core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "Projekt je podvojen"
 
 #: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
 #: core/Utils/Util.vala:1162 core/Utils/Util.vala:1174
-#: core/Utils/Util.vala:1172
+#: core/Utils/Util.vala:1172 core/Utils/Util.vala:1189
 msgid "At due time"
 msgstr "Ob času zapadlosti"
 
 #: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
 #: core/Utils/Util.vala:1165 core/Utils/Util.vala:1177
-#: core/Utils/Util.vala:1175
+#: core/Utils/Util.vala:1175 core/Utils/Util.vala:1192
 msgid "10 minutes before"
 msgstr "10 minut prej"
 
 #: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
 #: core/Utils/Util.vala:1168 core/Utils/Util.vala:1180
-#: core/Utils/Util.vala:1178
+#: core/Utils/Util.vala:1178 core/Utils/Util.vala:1195
 msgid "30 minutes before"
 msgstr "30 minut prej"
 
 #: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
 #: core/Utils/Util.vala:1171 core/Utils/Util.vala:1183
-#: core/Utils/Util.vala:1181
+#: core/Utils/Util.vala:1181 core/Utils/Util.vala:1198
 msgid "45 minutes before"
 msgstr "45 minut prej"
 
 #: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
 #: core/Utils/Util.vala:1174 core/Utils/Util.vala:1186
-#: core/Utils/Util.vala:1184
+#: core/Utils/Util.vala:1184 core/Utils/Util.vala:1201
 msgid "1 hour before"
 msgstr "1 uro prej"
 
 #: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
 #: core/Utils/Util.vala:1177 core/Utils/Util.vala:1189
-#: core/Utils/Util.vala:1187
+#: core/Utils/Util.vala:1187 core/Utils/Util.vala:1204
 msgid "2 hours before"
 msgstr "2 uri prej"
 
 #: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
 #: core/Utils/Util.vala:1180 core/Utils/Util.vala:1192
-#: core/Utils/Util.vala:1190
+#: core/Utils/Util.vala:1190 core/Utils/Util.vala:1207
 msgid "3 hours before"
 msgstr "3 ure prej"
 

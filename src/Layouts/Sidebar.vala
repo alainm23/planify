@@ -176,7 +176,7 @@ public class Layouts.Sidebar : Adw.Bin {
         try {
             Objects.Release? latest_release = yield Services.Api.get_default ().get_latest_release ();
             
-            if (latest_release != null && latest_release.version != Build.VERSION) {
+            if (latest_release != null && Util.compare_versions (latest_release.version, Build.VERSION) > 0) {
                 string dismissed_version = Services.Settings.get_default ().settings.get_string ("dismissed-update-version");
                 
                 if (dismissed_version != latest_release.version) {
