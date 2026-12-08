@@ -326,24 +326,24 @@ msgstr "라벨 없음"
 msgid "unlabeled"
 msgstr "라벨 없음"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1954
 msgid "Task copied to clipboard"
 msgstr "작업이 클립보드에 복사되었습니다"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:1971
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:1987
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "작업이 %s(으)로 이동되었습니다"

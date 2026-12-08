@@ -331,24 +331,24 @@ msgstr "немає міток"
 msgid "unlabeled"
 msgstr "без міток"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1929 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Кінцевий термін:"
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1954
 msgid "Task copied to clipboard"
 msgstr "Завдання скопійовано до буфера"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:1971
 msgid "iCalendar Files"
 msgstr "Файли iCalendar"
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:1987
 msgid "Task exported successfully"
 msgstr "Завдання експортовано"
 
 # c-format
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2448 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Переміщено до %s"
