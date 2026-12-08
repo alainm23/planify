@@ -212,7 +212,7 @@ msgid "logbook"
 msgstr "nhật ký"
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -341,7 +341,7 @@ msgstr "Tệp iCalendar"
 msgid "Task exported successfully"
 msgstr "Xuất nhiệm vụ thành công"
 
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Objects/Item.vala:2386 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
@@ -361,7 +361,7 @@ msgstr "Không thể hoàn tác"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Section.vala:481 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -990,27 +990,27 @@ msgstr "Không"
 msgid "Today + Inbox"
 msgstr "Hôm Nay + Hộp Thư Đến"
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr "Xóa Tất Cả"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr "Quá trình hoàn thành, bạn cần khởi động lại Planify."
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr "Trên Máy Tính Này"
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr "Gặp Planify"
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:644
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1019,21 +1019,21 @@ msgstr ""
 "Dự án này cho bạn thấy mọi thứ bạn cần biết để bắt đầu. Đừng ngần ngại thử "
 "nghiệm – bạn luôn có thể tạo lại từ Tùy Chỉnh."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:651
 msgid "Tap this task"
 msgstr "Nhấn nhiệm vụ này"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:652
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Bạn đang xem một nhiệm vụ! Hoàn thành bằng cách nhấn hộp kiểm bên trái. "
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:657
 msgid "Create a new task"
 msgstr "Tạo nhiệm vụ mới"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:658
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1041,31 +1041,31 @@ msgstr ""
 "Bây giờ đến lượt bạn! Nhấn nút '+' ở dưới dự án, nhập mô tả nhiệm vụ, và "
 "nhấn 'Thêm Nhiệm Vụ'."
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:663
 msgid "Plan this to-do for today or later"
 msgstr "Lập kế hoạch nhiệm vụ này cho hôm nay hoặc sau"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:664
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "Nhấn nút lịch ở dưới để quyết định khi nào hoàn thành nhiệm vụ này."
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:669
 msgid "Reorder your to-dos"
 msgstr "Sắp xếp lại nhiệm vụ"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr ""
 "Để sắp xếp lại danh sách, nhấn và giữ nhiệm vụ, sau đó kéo đến vị trí cần."
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr "Tạo dự án"
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1073,11 +1073,11 @@ msgstr ""
 "Tổ chức nhiệm vụ tốt hơn! Đi đến bảng bên trái và nhấn nút '+' trong phần "
 "'Trên Máy Tính Này' và thêm dự án của bạn."
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr "Bạn đã xong!"
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:682
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1090,15 +1090,15 @@ msgstr ""
 "Bạn có thể quay lại dự án này sau để học các tính năng nâng cao bên dưới.\n"
 "Chúng tôi hy vọng bạn thích sử dụng Planify!"
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr "Điều chỉnh thiết lập"
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr "Hiển thị sự kiện lịch"
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1106,11 +1106,11 @@ msgstr ""
 "Bạn có thể hiển thị sự kiện lịch hệ thống trong Planify. Đi đến 'Tùy Chỉnh' "
 "🡒 Tổng Quan 🡒 Sự Kiện Lịch để bật."
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:711
 msgid "Enable synchronization with third-party services"
 msgstr "Bật đồng bộ với dịch vụ bên thứ ba"
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:712
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1118,15 +1118,15 @@ msgstr ""
 "Planify không chỉ tạo nhiệm vụ cục bộ, mà còn có thể đồng bộ với tài khoản "
 "Todoist. Đi đến 'Tùy Chỉnh' 🡒 'Tài Khoản'."
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr "Tăng năng suất"
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr "Kéo nút cộng!"
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1134,22 +1134,22 @@ msgstr ""
 "Nút xanh ở dưới mỗi màn hình mạnh mẽ hơn vẻ ngoài: nó được thiết kế để di "
 "chuyển! Kéo lên để tạo nhiệm vụ bất cứ đâu."
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr "Thêm nhãn cho nhiệm vụ!"
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:736
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr ""
 "Nhãn giúp tổ chức và phân loại nhiệm vụ. Để thêm nhãn, nhấn nút nhãn ở dưới."
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr "Đặt lời nhắc kịp thời!"
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1157,69 +1157,69 @@ msgstr ""
 "Nhận thông báo về các nhiệm vụ hoặc sự kiện quan trọng. Nhấn vào nút đồng hồ "
 "bên dưới để thêm lời nhắc."
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr "💼️Công Việc"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr "🎒️Trường Học"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr "👉️Giao Phó"
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr "🏡️Nhà"
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Theo Dõi"
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:836 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1042
 msgid "Task duplicated"
 msgstr "Nhiệm vụ đã nhân bản"
 
-#: core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1078
 msgid "Section duplicated"
 msgstr "Phần đã nhân bản"
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
 msgid "Project duplicated"
 msgstr "Dự án đã nhân bản"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1172 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Vào thời gian đến hạn"
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1175 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 phút trước"
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1178 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 phút trước"
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1181 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 phút trước"
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1184 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 giờ trước"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1187 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 giờ trước"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1190 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 giờ trước"
 
