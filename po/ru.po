@@ -332,24 +332,24 @@ msgstr "без метки"
 msgid "unlabeled"
 msgstr "непомеченн"
 
-#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Срок:"
 
-#: core/Objects/Item.vala:1960
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Задача скопирована в буфер обмена"
 
-#: core/Objects/Item.vala:1977
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "Файлы iCalendar"
 
-#: core/Objects/Item.vala:1993
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "Задача успешно экспортирована"
 
 # c-format
-#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Перемещено в %s"
@@ -536,7 +536,7 @@ msgstr "Вложения не найдены. Добавьте файлы зде
 msgid "Open"
 msgstr "Открыть"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
@@ -2037,7 +2037,7 @@ msgstr "Фильтр"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "Архивированные проекты"
 
@@ -2979,7 +2979,7 @@ msgstr ""
 "Если эта функция включена, по умолчанию будет добавлено напоминание до "
 "наступления срока выполнения задачи."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Параметры"
 
@@ -3105,7 +3105,7 @@ msgstr[1] "%d задач (-и)"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:822
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr "Сводка и продуктивность"
 
@@ -3160,7 +3160,7 @@ msgstr "Продуктивность"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:921
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "Подробнее"
 
@@ -3665,35 +3665,35 @@ msgstr "Главное меню"
 msgid "Open Quick Find"
 msgstr "Открыть быстрый поиск"
 
-#: src/MainWindow.vala:374
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr "Задача была изменена на другом устройстве"
 
-#: src/MainWindow.vala:376
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr "Синхронизировать сейчас"
 
-#: src/MainWindow.vala:843
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "О Planify"
 
-#: src/MainWindow.vala:918
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "Произошла ошибка"
 
-#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Задача выполнена"
 
-#: src/MainWindow.vala:938
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr "Обзор"
 
-#: src/MainWindow.vala:976
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr "Проверка целостности базы данных не выполнена"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3716,7 +3716,7 @@ msgstr ""
 "После сброса вы сможете восстановить любую резервную копию, созданную ранее. "
 "Благодарим вас за терпение"
 
-#: src/MainWindow.vala:979
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr "Сбросить базу данных"
 
