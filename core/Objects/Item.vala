@@ -46,10 +46,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    public static uint parent_revision = 0;
+
     string _parent_id = "";
     public string parent_id {
         get { return _parent_id; }
         set {
+            if (_parent_id != value) {
+                parent_revision++;
+            }
+
             _parent_id = value;
             _parent.set (null);
         }

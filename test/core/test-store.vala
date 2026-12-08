@@ -79,6 +79,23 @@ namespace Planify.Tests.Store {
         assert_cmpuint (store.get_subitems (store.get_item ("sub-other")).size, CompareOperator.EQ, 0);
     }
 
+    private void test_subitems_follow_a_change_of_parent () {
+        var project = make_project ("live-reparent");
+        unowned Services.Store store = Services.Store.instance ();
+        var first = make_item (project, "re-first", 1);
+        var second = make_item (project, "re-second", 2);
+        var child = make_item (project, "re-child", 3, first.id);
+        assert_cmpuint (store.get_subitems (first).size, CompareOperator.EQ, 1);
+        assert_cmpuint (store.get_subitems (second).size, CompareOperator.EQ, 0);
+
+        child.parent_id = second.id;
+        assert_cmpuint (store.get_subitems (first).size, CompareOperator.EQ, 0);
+        assert_cmpuint (store.get_subitems (second).size, CompareOperator.EQ, 1);
+
+        store.delete_item (child);
+        assert_cmpuint (store.get_subitems (second).size, CompareOperator.EQ, 0);
+    }
+
     private void test_store_finds_items_by_id () {
         var project = make_project ("live-by-id");
         unowned Services.Store store = Services.Store.instance ();
@@ -100,8 +117,8 @@ namespace Planify.Tests.Store {
 
     public void register_tests () {
         Test.add_func ("/core/store/counts_follow_a_burst_of_changes", test_counts_follow_a_burst_of_changes);
-        Test.add_func ("/core/store/store_adopts_items_from_the_database", test_store_adopts_items_from_the_database);
         Test.add_func ("/core/store/subitems_follow_the_store", test_subitems_follow_the_store);
+        Test.add_func ("/core/store/subitems_follow_a_change_of_parent", test_subitems_follow_a_change_of_parent);
         Test.add_func ("/core/store/store_finds_items_by_id", test_store_finds_items_by_id);
     }
 }

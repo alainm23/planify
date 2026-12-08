@@ -442,6 +442,7 @@ public class Services.Store : GLib.Object {
             item.deleted ();
             _items.remove (item);
             _items_by_id = null;
+            _children_by_parent = null;
             clear_project_cache (item.project_id);
             item_deleted (item);
         }
@@ -854,6 +855,7 @@ public class Services.Store : GLib.Object {
             item.deleted ();
             _items.remove (item);
             _items_by_id = null;
+            _children_by_parent = null;
             clear_project_cache (item.project_id);
             item_deleted (item);
 
@@ -1002,6 +1004,37 @@ public class Services.Store : GLib.Object {
     }
 
     private Gee.HashMap<string, Objects.Item>? _items_by_id = null;
+    private Gee.HashMap<string, Gee.ArrayList<Objects.Item> >? _children_by_parent = null;
+    private int _children_index_size = -1;
+    private uint _children_index_revisionk = 0;
+    private Gee.ArrayList<Objects.Item> _no_children = new Gee.ArrayList<Objects.Item> ();
+
+    private Gee.ArrayList<Objects.Item> get_children_of (string parent_id) {
+        if (_children_by_parent == null ||
+            _children_index_size != items.size ||
+            _children_index_revision != Objects.Item.parent_revision) {
+            var index = new Gee.HashMap<string, Gee.ArrayList<Objects.Item> > ();
+            foreach (var item in items) {
+                if (item.parent_id == "") {
+                    continue;
+                }
+
+                var children = index[item.parent_id];
+                if (children == null) {
+                    children = new Gee.ArrayList<Objects.Item> ();
+                    index[item.parent_id] = children;
+                }
+
+                children.add (item);
+            }
+
+            _children_by_parent = index;
+            _children_index_size = items.size;
+            _children_index_revision = Objects.Item.parent_revision;
+        }
+
+        return _children_by_parent[parent_id] ?? _no_children;
+    }
 
     public Objects.Item get_item (string id) {
         lock (_items) {
