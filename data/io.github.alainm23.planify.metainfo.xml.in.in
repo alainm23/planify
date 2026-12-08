@@ -61,6 +61,29 @@
   <url type="donation">https://useplanify.com/donate</url>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <releases>
+    <release version="4.21.3" date="2026-12-08" urgency="high">
+      <description translate="no">
+        <p>Planify 4.21.3 fixes data loss when restoring a backup, a crash after deleting all data, and reminders that didn't show up after the computer woke up.</p>
+        <p>New Features:</p>
+        <ul>
+          <li>Labels can now be excluded in Filter by Labels: right-click a label to hide the tasks that have it.</li>
+          <li>Duplicated tasks are placed according to the "New task position" setting and briefly highlighted.</li>
+          <li>Planify restarts by itself after deleting all data.</li>
+          <li>Detected dates and priorities in the new task dialog now land on their button, and the date button reacts when a date arrives.</li>
+        </ul>
+        <p>Fixes:</p>
+        <ul>
+          <li>Fixed restoring a backup mixing the restored data with the existing data, which could lose or duplicate projects and tasks.</li>
+          <li>Fixed a crash when deleting all data, especially with "Run in background" turned on, and the window sometimes staying hidden afterwards.</li>
+          <li>Fixed reminders that came due while the computer was asleep only appearing after opening Planify.</li>
+          <li>Fixed dates like 10/01 being read in the wrong order for the system language.</li>
+          <li>Fixed p1–p4, # and ! in the new task dialog removing the same characters from other words in the task name.</li>
+          <li>Fixed several texts, such as "Delete Project %s?", showing untranslated.</li>
+          <li>Heatmap weekday labels are now translated.</li>
+          <li>Notes for translators are now shown in Weblate.</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.21.2" date="2026-12-03" urgency="medium">
       <description translate="no">
         <p>Planify 4.21.2 fixes reminders on recurring Todoist tasks and project creation on some CalDAV servers.</p>
