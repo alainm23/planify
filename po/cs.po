@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-04 15:40+0000\n"
+"PO-Revision-Date: 2026-12-08 17:30+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -41,7 +41,7 @@ msgstr "Úkoly"
 #: src/Layouts/ItemRow.vala:1270 core/Enum.vala:558
 #: src/Dialogs/LabelPicker.vala:53
 msgid "Labels"
-msgstr "Značky"
+msgstr "Štítky"
 
 #: core/Enum.vala:180 src/Dialogs/Preferences/Pages/HomeView.vala:35
 msgid "Filters"
@@ -394,11 +394,11 @@ msgstr "Bez štítku"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "no label"
-msgstr "bez štítku"
+msgstr "žádný štítek"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "unlabeled"
-msgstr "neoštítkované"
+msgstr "bez štítku"
 
 #: core/Objects/Item.vala:1650 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1658 core/Objects/Item.vala:1738
@@ -5328,15 +5328,15 @@ msgstr "Dokončete přihlašování v prohlížeči. Po dokončení můžete kar
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Bez štítku"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Vyloučeno"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Pravým tlačítkem myši štítek vyloučíte"
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
