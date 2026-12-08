@@ -170,7 +170,9 @@ public class Objects.Source : Objects.BaseObject {
             last_sync = node.get_object ().get_string_member ("last_sync");
         }
 
-        data = data_from_json (source_type, node.get_object ().get_string_member ("data"));
+        if (node.get_object ().has_member ("data")) {
+            data = data_from_json (source_type, node.get_object ().get_string_member ("data"));
+        }
     }
 
     public void run_server (bool skip_first_sync = false) {
