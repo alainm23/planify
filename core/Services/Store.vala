@@ -1427,6 +1427,16 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    // Labels created by another process (the CLI) are only in the database.
+    public void load_new_labels_from_database () {
+        foreach (Objects.Label label in Services.Database.get_default ().get_labels_collection ()) {
+            if (get_label (label.id) == null) {
+                labels.add (label);
+                label_added (label);
+            }
+        }
+    }
+
     public void delete_label (Objects.Label label) {
         if (Services.Database.get_default ().delete_label (label)) {
             label.deleted ();

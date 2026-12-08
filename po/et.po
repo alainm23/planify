@@ -382,25 +382,28 @@ msgstr "ilma sildita"
 #: core/Objects/Item.vala:1773 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
-#: core/Objects/Item.vala:1935
+#: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
 msgid "Deadline:"
 msgstr "Tähtaeg:"
 
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Ülesanne on kopeeritud lõikelauale"
 
 #: core/Objects/Item.vala:1815 core/Objects/Item.vala:1880
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "iCalendari failid"
 
 #: core/Objects/Item.vala:1831 core/Objects/Item.vala:1896
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "Ülesande eksportimine õnnestus"
 
@@ -410,7 +413,7 @@ msgstr "Ülesande eksportimine õnnestus"
 #: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
 #: core/Utils/Util.vala:916 core/Objects/Item.vala:2448
-#: core/Objects/Item.vala:2454
+#: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #, c-format
 msgid "Moved to %s"
 msgstr "Ümbertõstetud: %s"
@@ -666,7 +669,7 @@ msgstr "Ava"
 #: core/QuickAddCore.vala:1687 src/MainWindow.vala:809 src/MainWindow.vala:791
 #: core/QuickAddCore.vala:1692 core/QuickAddCore.vala:1683
 #: src/MainWindow.vala:812 core/QuickAddCore.vala:1705 src/MainWindow.vala:838
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Klaviatuuri kiirklahvid"
 
@@ -2291,7 +2294,7 @@ msgstr "Filter"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:814
 #: src/MainWindow.vala:796 src/MainWindow.vala:817 src/MainWindow.vala:843
-#: src/MainWindow.vala:845
+#: src/MainWindow.vala:845 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "Arhiveeritud ettevõtmised"
 
@@ -3301,7 +3304,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:788
 #: src/MainWindow.vala:770 src/MainWindow.vala:791 src/MainWindow.vala:817
-#: src/MainWindow.vala:819
+#: src/MainWindow.vala:819 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Eelistused"
 
@@ -3434,7 +3437,7 @@ msgstr[1] ""
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
 #: src/MainWindow.vala:791 src/MainWindow.vala:794 src/MainWindow.vala:820
-#: src/MainWindow.vala:822
+#: src/MainWindow.vala:822 src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr "Kokkuvõte ja sinu toimekus"
 
@@ -3490,7 +3493,7 @@ msgstr "Toimekus"
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:890 src/MainWindow.vala:872 src/MainWindow.vala:893
-#: src/MainWindow.vala:919 src/MainWindow.vala:921
+#: src/MainWindow.vala:919 src/MainWindow.vala:921 src/MainWindow.vala:964
 msgid "See More"
 msgstr "Vaata veel"
 
@@ -4120,43 +4123,43 @@ msgid "Open Quick Find"
 msgstr "Ava kiirotsing"
 
 #: src/MainWindow.vala:343 src/MainWindow.vala:349 src/MainWindow.vala:370
-#: src/MainWindow.vala:374
+#: src/MainWindow.vala:374 src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr ""
 
 #: src/MainWindow.vala:345 src/MainWindow.vala:351 src/MainWindow.vala:372
-#: src/MainWindow.vala:376
+#: src/MainWindow.vala:376 src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr ""
 
 #: src/MainWindow.vala:812 src/MainWindow.vala:794 src/MainWindow.vala:815
-#: src/MainWindow.vala:841 src/MainWindow.vala:843
+#: src/MainWindow.vala:841 src/MainWindow.vala:843 src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "Rakenduse teave: Planify"
 
 #: src/MainWindow.vala:887 src/MainWindow.vala:869 src/MainWindow.vala:890
-#: src/MainWindow.vala:916 src/MainWindow.vala:918
+#: src/MainWindow.vala:916 src/MainWindow.vala:918 src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "Vaat, kus lops! Nüüd küll juhtus midagi"
 
 #: src/MainWindow.vala:906 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:888 src/MainWindow.vala:909 src/MainWindow.vala:935
-#: src/MainWindow.vala:937
+#: src/MainWindow.vala:937 src/MainWindow.vala:980
 msgid "Task completed"
 msgstr "Ülesanne on lõpetatud"
 
 #: src/MainWindow.vala:907 src/MainWindow.vala:889 src/MainWindow.vala:910
-#: src/MainWindow.vala:936 src/MainWindow.vala:938
+#: src/MainWindow.vala:936 src/MainWindow.vala:938 src/MainWindow.vala:981
 msgid "View"
 msgstr "Vaata"
 
 #: src/MainWindow.vala:945 src/MainWindow.vala:927 src/MainWindow.vala:948
-#: src/MainWindow.vala:974 src/MainWindow.vala:976
+#: src/MainWindow.vala:974 src/MainWindow.vala:976 src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr ""
 
 #: src/MainWindow.vala:946 src/MainWindow.vala:928 src/MainWindow.vala:949
-#: src/MainWindow.vala:975 src/MainWindow.vala:977
+#: src/MainWindow.vala:975 src/MainWindow.vala:977 src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4170,7 +4173,7 @@ msgid ""
 msgstr ""
 
 #: src/MainWindow.vala:948 src/MainWindow.vala:930 src/MainWindow.vala:951
-#: src/MainWindow.vala:977 src/MainWindow.vala:979
+#: src/MainWindow.vala:977 src/MainWindow.vala:979 src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr ""
 

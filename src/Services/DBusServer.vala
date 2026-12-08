@@ -31,6 +31,7 @@ public class Services.DBusServer : Object {
     }
 
     public signal void item_added (string id);
+    public signal void item_updated (string id);
     public signal void item_deleted (string id);
     public signal void section_deleted (string id);
     public signal void project_deleted (string id);
@@ -48,6 +49,10 @@ public class Services.DBusServer : Object {
 
     public void add_item (string id) throws IOError, DBusError {
         item_added (id);
+    }
+
+    public void update_item (string id) throws IOError, DBusError {
+        item_updated (id);
     }
 
     public void delete_item (string id) throws IOError, DBusError {
