@@ -43,6 +43,7 @@ test_core_sources = [
     'core/test-delete-completed-tasks.vala',
     'core/test-delete-async.vala',
     'core/test-section-cache.vala',
+    'core/test-store.vala',
     'core/test-clock-jump.vala'
 ]
 

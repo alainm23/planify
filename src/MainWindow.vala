@@ -719,8 +719,10 @@ public class MainWindow : Adw.ApplicationWindow {
     }
 
     public void view_item (string id) {
-        var item = Services.Database.get_default ().get_item_by_id (id);
-        Services.EventBus.get_default ().pane_selected (PaneType.PROJECT, item.project_id);
+        Objects.Item? item = Services.Store.instance ().get_item (id);
+        if (item != null) {
+            Services.EventBus.get_default ().pane_selected (PaneType.PROJECT, item.project_id);
+        }
     }
 
     public void valid_view_removed (Objects.Project project) {
