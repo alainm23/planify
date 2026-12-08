@@ -1307,15 +1307,15 @@ public class Services.Store : GLib.Object {
     }
 
     public bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
-        return (item.checked == checked && Utils.Datetime.is_same_day (item.due.datetime, date));
+        return Utils.Datetime.is_same_day (item.due.datetime, date) && !item.was_archived ();
     }
 
     public bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
@@ -1323,16 +1323,16 @@ public class Services.Store : GLib.Object {
         var start = Utils.Datetime.get_date_only (start_date);
         var end = Utils.Datetime.get_date_only (end_date);
 
-        return (item.checked == checked && date.compare (start) >= 0 && date.compare (end) <= 0);
+        return date.compare (start) >= 0 && date.compare (end) <= 0 && !item.was_archived ();
     }
 
     public bool valid_item_by_month (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
-        return (item.checked == checked && item.due.datetime.get_month () == date.get_month () &&
-                item.due.datetime.get_year () == date.get_year ());
+        return item.due.datetime.get_month () == date.get_month () &&
+               item.due.datetime.get_year () == date.get_year () && !item.was_archived ();
     }
 
     public Gee.ArrayList<Objects.Item> get_items_by_overdue_view (bool checked = true) {
@@ -1355,14 +1355,13 @@ public class Services.Store : GLib.Object {
     }
 
     public bool valid_item_by_overdue (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
         var now = new GLib.DateTime.now_local ();
-        return (item.checked == checked &&
-                item.due.datetime.compare (now) < 0 &&
-                !Utils.Datetime.is_same_day (item.due.datetime, now));
+        return item.due.datetime.compare (now) < 0 &&
+               !Utils.Datetime.is_same_day (item.due.datetime, now) && !item.was_archived ();
     }
 
     /*
