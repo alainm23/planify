@@ -332,24 +332,24 @@ msgstr "कोई लेबल नहीं"
 msgid "unlabeled"
 msgstr "लेबल नहीं किया गया"
 
-#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1960
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "कार्य को क्लिपबोर्ड पर कॉपी किया गया"
 
-#: core/Objects/Item.vala:1977
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:1993
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "कार्य को %s पर भेजा गया"
@@ -538,7 +538,7 @@ msgstr ""
 msgid "Open"
 msgstr "खोलें"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
@@ -2027,7 +2027,7 @@ msgstr "फिल्टर"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "संग्रहीत परियोजनाएं"
 
@@ -2951,7 +2951,7 @@ msgid ""
 msgstr ""
 "सक्षम होने पर, कार्य के नियत समय से पहले एक रिमाइंडर तयशुदा रूप से जोड़ दिया जाएगा।"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "प्राथमिकताएं"
 
@@ -3077,7 +3077,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:822
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3132,7 +3132,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:921
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "और बनाएं"
 
@@ -3638,36 +3638,36 @@ msgstr "मुख्य मेनू"
 msgid "Open Quick Find"
 msgstr "शीघ्र खोज खोलें"
 
-#: src/MainWindow.vala:374
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:376
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:843
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "प्लॅानिफाई के बारे में"
 
-#: src/MainWindow.vala:918
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "उफ़! कुछ हुआ"
 
-#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 #, fuzzy
 msgid "Task completed"
 msgstr "पूर्ण"
 
-#: src/MainWindow.vala:938
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:976
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3680,7 +3680,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:979
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr ""
 

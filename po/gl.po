@@ -331,23 +331,23 @@ msgstr "sen etiquetas"
 msgid "unlabeled"
 msgstr "sen etiquetas"
 
-#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Data límite:"
 
-#: core/Objects/Item.vala:1960
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Tarefa copiada ao portapapeis"
 
-#: core/Objects/Item.vala:1977
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "Ficheiros iCalendar"
 
-#: core/Objects/Item.vala:1993
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "Tarefa exportada correctamente"
 
-#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Movida para %s"
@@ -530,7 +530,7 @@ msgstr "Non se atoparon anexos. Engada ficheiros aquí."
 msgid "Open"
 msgstr "Abrir"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Atallos do teclado"
 
@@ -2025,7 +2025,7 @@ msgstr "Filtro"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "Proxectos arquivados"
 
@@ -2964,7 +2964,7 @@ msgstr ""
 "De estar activado, engádeselle un recordatorio de maneira predeterminada "
 "antes de rematar o prazo da tarefa."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -3091,7 +3091,7 @@ msgstr[1] "%d tarefas"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:822
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr "Resumo e produtividade"
 
@@ -3146,7 +3146,7 @@ msgstr "Produtividade"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:921
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "Ver máis"
 
@@ -3646,35 +3646,35 @@ msgstr "Menú principal"
 msgid "Open Quick Find"
 msgstr "Abrir Busca rápida"
 
-#: src/MainWindow.vala:374
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr "A tarefa foi modificada noutro dispositivo"
 
-#: src/MainWindow.vala:376
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr "Sincronizar agora"
 
-#: src/MainWindow.vala:843
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "Sobre o Planify"
 
-#: src/MainWindow.vala:918
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "Vaites! Pasou algo"
 
-#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Tarefa concluída"
 
-#: src/MainWindow.vala:938
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr "Vista"
 
-#: src/MainWindow.vala:976
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr "Fallou a comprobación da integridade da base de datos"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3697,7 +3697,7 @@ msgstr ""
 "Rematada esta reconstrución, poderá restaurar calquera copia de seguranza "
 "creada anteriormente. Grazas pola súa paciencia"
 
-#: src/MainWindow.vala:979
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr "Restaurar base de datos"
 

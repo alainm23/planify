@@ -337,23 +337,23 @@ msgstr "nav birkas"
 msgid "unlabeled"
 msgstr "bez birkām"
 
-#: core/Objects/Item.vala:1935 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1960
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Uzdevums nokopēts starpliktuvē"
 
-#: core/Objects/Item.vala:1977
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:1993
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2454 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "Uzdevums pārvietots uz %s"
@@ -536,7 +536,7 @@ msgstr "Nav neviena pielikuma. Pievienojiet datnes šeit."
 msgid "Open"
 msgstr "Atvērts"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:840
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Tastatūras īsceļi"
 
@@ -2009,7 +2009,7 @@ msgstr "Atlasīt"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:845
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "Arhivētie projekti"
 
@@ -2933,7 +2933,7 @@ msgstr ""
 "Kad iespējots, tiks pievienots atgādinājums pirms uzdevuma termiņa pēc "
 "noklusējuma."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:819
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Iestatījumi"
 
@@ -3060,7 +3060,7 @@ msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:822
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3115,7 +3115,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:921
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "Skatīt vairāk"
 
@@ -3614,35 +3614,35 @@ msgstr "Galvenā izvēlne"
 msgid "Open Quick Find"
 msgstr "Atvērt ātro meklēšanu"
 
-#: src/MainWindow.vala:374
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:376
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:843
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "Par Planify"
 
-#: src/MainWindow.vala:918
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "Ak vai! Kaut kas negaidīts noticis"
 
-#: src/MainWindow.vala:937 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Uzdevums paveikts"
 
-#: src/MainWindow.vala:938
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr "Skatīt"
 
-#: src/MainWindow.vala:976
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr "Datubāzes veseluma pārbaude neizturēta"
 
-#: src/MainWindow.vala:977
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3664,7 +3664,7 @@ msgstr ""
 "Pēc atiestatīšanas, Jūs varēsiet atjaunot jebkuru dublējumkopiju, ko "
 "iepriekš esat veidojuši. Paldies par Jūsu pacietību"
 
-#: src/MainWindow.vala:979
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr "Atiestatīt datubāzi"
 
