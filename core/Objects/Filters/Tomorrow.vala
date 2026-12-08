@@ -80,7 +80,7 @@ public class Objects.Filters.Tomorrow : Objects.BaseObject {
         ).size;
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _item_count = update_count ();
                 
         count_updated ();

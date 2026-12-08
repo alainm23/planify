@@ -1021,7 +1021,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
             if (item.completed && Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
                 content_label.add_css_class ("line-through");
-            } else if (item.completed && !Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
+            } else {
                 content_label.remove_css_class ("line-through");
             }
         }

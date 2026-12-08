@@ -46,10 +46,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    public static uint parent_revision = 0;
+
     string _parent_id = "";
     public string parent_id {
         get { return _parent_id; }
         set {
+            if (_parent_id != value) {
+                parent_revision++;
+            }
+
             _parent_id = value;
             _parent.set (null);
         }
@@ -2451,22 +2457,23 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public bool was_archived () {
-        return was_archived_internal (new Gee.HashSet<string> ());
+        return was_archived_internal (null);
     }
 
-    private bool was_archived_internal (Gee.Set<string> visited) {
-        // Prevent infinite recursion with circular references
-        if (visited.contains (id)) {
-            warning ("Item/Task %s has a circular reference", id);
-            return false;
-        }
-
-        visited.add (id);
-
+    private bool was_archived_internal (Gee.Set<string>? visited) {
         if (has_parent && _parent_id != id) { // Check for direct self-reference
             var parent_item = parent;
             if (parent_item != null) {
-                return parent_item.was_archived_internal (visited);
+                // Prevent infinite recursion with circular references; only tasks with a
+                // parent need to keep track of where they have been.
+                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
+                if (seen.contains (id)) {
+                    warning ("Item/Task %s has a circular reference", id);
+                    return false;
+                }
+
+                seen.add (id);
+                return parent_item.was_archived_internal (seen);
             }
         }
 

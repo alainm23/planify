@@ -826,7 +826,7 @@ public class Objects.Project : Objects.BaseObject {
         );
     }
 
-    public override void count_update () {
+    protected override void recount () {
         if (freeze_update) {
             return;
         }
