@@ -225,7 +225,7 @@ msgid "logbook"
 msgstr ""
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -354,7 +354,7 @@ msgstr ""
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Objects/Item.vala:2386 core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr ""
@@ -374,7 +374,7 @@ msgstr ""
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Section.vala:481 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -997,86 +997,86 @@ msgstr ""
 msgid "Today + Inbox"
 msgstr ""
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr ""
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr ""
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr ""
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr ""
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr ""
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:644
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
 "from Preferences."
 msgstr ""
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:651
 msgid "Tap this task"
 msgstr ""
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:652
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:657
 msgid "Create a new task"
 msgstr ""
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:658
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
 msgstr ""
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:663
 msgid "Plan this to-do for today or later"
 msgstr ""
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:664
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:669
 msgid "Reorder your to-dos"
 msgstr ""
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr ""
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr ""
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
 msgstr ""
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr ""
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:682
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1085,127 +1085,127 @@ msgid ""
 "We hope you’ll enjoy using Planify!"
 msgstr ""
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr ""
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr ""
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
 msgstr ""
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:711
 msgid "Enable synchronization with third-party services"
 msgstr ""
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:712
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
 msgstr ""
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr ""
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr ""
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
 msgstr ""
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr ""
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:736
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr ""
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr ""
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr ""
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr ""
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr ""
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr ""
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr ""
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr ""
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:836 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1042
 msgid "Task duplicated"
 msgstr ""
 
-#: core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1078
 msgid "Section duplicated"
 msgstr ""
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
 msgid "Project duplicated"
 msgstr ""
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1172 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr ""
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1175 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1178 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1181 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1184 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr ""
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1187 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr ""
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1190 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr ""
 

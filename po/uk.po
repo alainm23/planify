@@ -279,7 +279,7 @@ msgstr "журнал"
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
 #: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
 #: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:615
-#: core/Utils/Util.vala:260 core/Utils/Util.vala:627
+#: core/Utils/Util.vala:260 core/Utils/Util.vala:627 core/Utils/Util.vala:625
 msgid "Inbox"
 msgstr "Вхідні"
 
@@ -461,6 +461,7 @@ msgstr "Завдання експортовано"
 #: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
 #: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Utils/Util.vala:916
 #, c-format
 msgid "Moved to %s"
 msgstr "Переміщено до %s"
@@ -550,7 +551,7 @@ msgstr "Це не можна скасувати"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
-#: core/Utils/Util.vala:482
+#: core/Utils/Util.vala:482 core/Utils/Util.vala:480
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -1346,26 +1347,32 @@ msgid "Today + Inbox"
 msgstr "Сьогодні + Вхідні"
 
 #: core/Utils/Util.vala:458 core/Utils/Util.vala:480 core/Utils/Util.vala:483
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr "Видалити все"
 
 #: core/Utils/Util.vala:472 core/Utils/Util.vala:494 core/Utils/Util.vala:506
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr "Процес завершено, вам потрібно знову запустити Planify."
 
 #: core/Utils/Util.vala:474 core/Utils/Util.vala:496 core/Utils/Util.vala:508
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr "Ок"
 
 #: core/Utils/Util.vala:584 core/Utils/Util.vala:606 core/Utils/Util.vala:618
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr "На цьому комп'ютері"
 
 #: core/Utils/Util.vala:609 core/Utils/Util.vala:631 core/Utils/Util.vala:643
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr "Знайомтесь, Planify"
 
 #: core/Utils/Util.vala:612 core/Utils/Util.vala:634 core/Utils/Util.vala:646
+#: core/Utils/Util.vala:644
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1376,10 +1383,12 @@ msgstr ""
 "налаштуваннях."
 
 #: core/Utils/Util.vala:619 core/Utils/Util.vala:641 core/Utils/Util.vala:653
+#: core/Utils/Util.vala:651
 msgid "Tap this task"
 msgstr "Натисніть на завдання"
 
 #: core/Utils/Util.vala:620 core/Utils/Util.vala:642 core/Utils/Util.vala:654
+#: core/Utils/Util.vala:652
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
@@ -1387,10 +1396,12 @@ msgstr ""
 "завдання зібрані внизу вашого проєкту. "
 
 #: core/Utils/Util.vala:625 core/Utils/Util.vala:647 core/Utils/Util.vala:659
+#: core/Utils/Util.vala:657
 msgid "Create a new task"
 msgstr "Створіть нове завдання"
 
 #: core/Utils/Util.vala:626 core/Utils/Util.vala:648 core/Utils/Util.vala:660
+#: core/Utils/Util.vala:658
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1399,19 +1410,23 @@ msgstr ""
 "завдання і натисніть синю кнопку «Зберегти»."
 
 #: core/Utils/Util.vala:631 core/Utils/Util.vala:653 core/Utils/Util.vala:665
+#: core/Utils/Util.vala:663
 msgid "Plan this to-do for today or later"
 msgstr "Заплануйте це завдання на сьогодні або пізніше"
 
 #: core/Utils/Util.vala:632 core/Utils/Util.vala:654 core/Utils/Util.vala:666
+#: core/Utils/Util.vala:664
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "Натисніть на календар внизу, щоб вибрати дату виконання."
 
 #: core/Utils/Util.vala:637 core/Utils/Util.vala:659 core/Utils/Util.vala:671
+#: core/Utils/Util.vala:669
 msgid "Reorder your to-dos"
 msgstr "Змініть порядок своїх завдань"
 
 #: core/Utils/Util.vala:638 core/Utils/Util.vala:660 core/Utils/Util.vala:672
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1420,10 +1435,12 @@ msgstr ""
 "його."
 
 #: core/Utils/Util.vala:643 core/Utils/Util.vala:665 core/Utils/Util.vala:677
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr "Створіть проєкт"
 
 #: core/Utils/Util.vala:644 core/Utils/Util.vala:666 core/Utils/Util.vala:678
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1432,10 +1449,12 @@ msgstr ""
 "«+» у розділі «На цьому комп’ютері» та додайте власний проєкт."
 
 #: core/Utils/Util.vala:649 core/Utils/Util.vala:671 core/Utils/Util.vala:683
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr "Готово!"
 
 #: core/Utils/Util.vala:650 core/Utils/Util.vala:672 core/Utils/Util.vala:684
+#: core/Utils/Util.vala:682
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1450,14 +1469,17 @@ msgstr ""
 "Сподіваємося, що вам сподобається користуватися Planify!"
 
 #: core/Utils/Util.vala:664 core/Utils/Util.vala:686 core/Utils/Util.vala:698
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr "Встановіть налаштування"
 
 #: core/Utils/Util.vala:672 core/Utils/Util.vala:694 core/Utils/Util.vala:706
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr "Відобразіть події календаря"
 
 #: core/Utils/Util.vala:673 core/Utils/Util.vala:695 core/Utils/Util.vala:707
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1466,10 +1488,12 @@ msgstr ""
 "Налаштування 🡒 Загальне 🡒 Події календаря."
 
 #: core/Utils/Util.vala:679 core/Utils/Util.vala:701 core/Utils/Util.vala:713
+#: core/Utils/Util.vala:711
 msgid "Enable synchronization with third-party services"
 msgstr "Синхронізація зі сторонніми сервісами"
 
 #: core/Utils/Util.vala:680 core/Utils/Util.vala:702 core/Utils/Util.vala:714
+#: core/Utils/Util.vala:712
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1478,14 +1502,17 @@ msgstr ""
 "Налаштування 🡒 Облікові записи."
 
 #: core/Utils/Util.vala:688 core/Utils/Util.vala:710 core/Utils/Util.vala:722
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr "Підвищте свою продуктивність"
 
 #: core/Utils/Util.vala:696 core/Utils/Util.vala:718 core/Utils/Util.vala:730
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr "Перетягніть кнопку з плюсом!"
 
 #: core/Utils/Util.vala:697 core/Utils/Util.vala:719 core/Utils/Util.vala:731
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1495,10 +1522,12 @@ msgstr ""
 "завгодно."
 
 #: core/Utils/Util.vala:703 core/Utils/Util.vala:725 core/Utils/Util.vala:737
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr "Додайте мітки до своїх завдань!"
 
 #: core/Utils/Util.vala:704 core/Utils/Util.vala:726 core/Utils/Util.vala:738
+#: core/Utils/Util.vala:736
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1507,10 +1536,12 @@ msgstr ""
 "додати мітку, натисніть кнопку мітки внизу."
 
 #: core/Utils/Util.vala:710 core/Utils/Util.vala:732 core/Utils/Util.vala:744
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr "Встановлюйте своєчасні нагадування!"
 
 #: core/Utils/Util.vala:711 core/Utils/Util.vala:733 core/Utils/Util.vala:745
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1519,34 +1550,40 @@ msgstr ""
 "нагадування."
 
 #: core/Utils/Util.vala:722 core/Utils/Util.vala:744 core/Utils/Util.vala:756
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr "💼️ Робота"
 
 #: core/Utils/Util.vala:728 core/Utils/Util.vala:750 core/Utils/Util.vala:762
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr "🎒️ Навчання"
 
 #: core/Utils/Util.vala:734 core/Utils/Util.vala:756 core/Utils/Util.vala:768
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr "👉️ Делеговано"
 
 #: core/Utils/Util.vala:740 core/Utils/Util.vala:762 core/Utils/Util.vala:774
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr "🏡️ Дім"
 
 #: core/Utils/Util.vala:746 core/Utils/Util.vala:768 core/Utils/Util.vala:780
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Відстежити"
 
 #: core/Utils/Util.vala:936 core/Utils/Util.vala:949 core/Utils/Util.vala:971
 #: core/Utils/Util.vala:982 core/Utils/Util.vala:997 core/Utils/Util.vala:1032
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1044 core/Utils/Util.vala:1042
 msgid "Task duplicated"
 msgstr "Завдання дублювано"
 
 #: core/Utils/Util.vala:972 core/Utils/Util.vala:985 core/Utils/Util.vala:1007
 #: core/Utils/Util.vala:1018 core/Utils/Util.vala:1033
 #: core/Utils/Util.vala:1068 core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1078
 msgid "Section duplicated"
 msgstr "Розділ дублювано"
 
@@ -1556,6 +1593,7 @@ msgstr "Розділ дублювано"
 #: core/Utils/Util.vala:1070 core/Utils/Util.vala:1085
 #: core/Utils/Util.vala:1094 core/Utils/Util.vala:1120
 #: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
 msgid "Project duplicated"
 msgstr "Проєкт дублювано"
 
@@ -1563,6 +1601,7 @@ msgstr "Проєкт дублювано"
 #: core/Utils/Util.vala:1079 core/Utils/Util.vala:1101
 #: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
 #: core/Utils/Util.vala:1162 core/Utils/Util.vala:1174
+#: core/Utils/Util.vala:1172
 msgid "At due time"
 msgstr "Вчасно"
 
@@ -1570,6 +1609,7 @@ msgstr "Вчасно"
 #: core/Utils/Util.vala:1082 core/Utils/Util.vala:1104
 #: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
 #: core/Utils/Util.vala:1165 core/Utils/Util.vala:1177
+#: core/Utils/Util.vala:1175
 msgid "10 minutes before"
 msgstr "За 10 хвилин до"
 
@@ -1577,6 +1617,7 @@ msgstr "За 10 хвилин до"
 #: core/Utils/Util.vala:1085 core/Utils/Util.vala:1107
 #: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
 #: core/Utils/Util.vala:1168 core/Utils/Util.vala:1180
+#: core/Utils/Util.vala:1178
 msgid "30 minutes before"
 msgstr "За 30 хвилин до"
 
@@ -1584,6 +1625,7 @@ msgstr "За 30 хвилин до"
 #: core/Utils/Util.vala:1088 core/Utils/Util.vala:1110
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
 #: core/Utils/Util.vala:1171 core/Utils/Util.vala:1183
+#: core/Utils/Util.vala:1181
 msgid "45 minutes before"
 msgstr "За 45 хвилин до"
 
@@ -1591,6 +1633,7 @@ msgstr "За 45 хвилин до"
 #: core/Utils/Util.vala:1091 core/Utils/Util.vala:1113
 #: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
 #: core/Utils/Util.vala:1174 core/Utils/Util.vala:1186
+#: core/Utils/Util.vala:1184
 msgid "1 hour before"
 msgstr "За 1 годину до"
 
@@ -1598,6 +1641,7 @@ msgstr "За 1 годину до"
 #: core/Utils/Util.vala:1094 core/Utils/Util.vala:1116
 #: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
 #: core/Utils/Util.vala:1177 core/Utils/Util.vala:1189
+#: core/Utils/Util.vala:1187
 msgid "2 hours before"
 msgstr "За 2 години до"
 
@@ -1605,6 +1649,7 @@ msgstr "За 2 години до"
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1119
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
 #: core/Utils/Util.vala:1180 core/Utils/Util.vala:1192
+#: core/Utils/Util.vala:1190
 msgid "3 hours before"
 msgstr "За 3 години до"
 
@@ -5510,6 +5555,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1859 src/Layouts/ItemBoard.vala:1317
 #: src/Layouts/ItemBoard.vala:1334 src/Layouts/ItemRow.vala:1717
 #: src/Layouts/ItemRow.vala:1861 core/Utils/Util.vala:838
+#: core/Utils/Util.vala:836
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
