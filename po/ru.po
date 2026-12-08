@@ -440,7 +440,7 @@ msgstr "непомеченн"
 #: core/Objects/Item.vala:1658 core/Objects/Item.vala:1738
 #: core/Objects/Item.vala:1751 core/Objects/Item.vala:1773
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
-#: core/Objects/Item.vala:1867
+#: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 msgid "Deadline:"
 msgstr "Срок:"
 
@@ -452,6 +452,7 @@ msgstr "Срок:"
 #: core/Objects/Item.vala:1763 core/Objects/Item.vala:1776
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1954
 msgid "Task copied to clipboard"
 msgstr "Задача скопирована в буфер обмена"
 
@@ -462,7 +463,7 @@ msgstr "Задача скопирована в буфер обмена"
 #: core/Objects/Item.vala:1700 core/Objects/Item.vala:1780
 #: core/Objects/Item.vala:1793 core/Objects/Item.vala:1815
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:1909 core/Objects/Item.vala:1971
 msgid "iCalendar Files"
 msgstr "Файлы iCalendar"
 
@@ -473,7 +474,7 @@ msgstr "Файлы iCalendar"
 #: core/Objects/Item.vala:1716 core/Objects/Item.vala:1796
 #: core/Objects/Item.vala:1809 core/Objects/Item.vala:1831
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:1925 core/Objects/Item.vala:1987
 msgid "Task exported successfully"
 msgstr "Задача успешно экспортирована"
 
@@ -491,7 +492,7 @@ msgstr "Задача успешно экспортирована"
 #: core/Objects/Item.vala:2321 core/Objects/Item.vala:2351
 #: core/Objects/Item.vala:2385 core/Utils/Util.vala:906
 #: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
-#: core/Utils/Util.vala:916
+#: core/Utils/Util.vala:916 core/Objects/Item.vala:2448
 #, c-format
 msgid "Moved to %s"
 msgstr "Перемещено в %s"

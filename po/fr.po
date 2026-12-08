@@ -347,21 +347,22 @@ msgstr "sans étiquette"
 
 #: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1866 core/Objects/Item.vala:1867
+#: core/Objects/Item.vala:1929
 msgid "Deadline:"
 msgstr "Échéance :"
 
 #: core/Objects/Item.vala:1863 core/Objects/Item.vala:1891
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1892 core/Objects/Item.vala:1954
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:1909 core/Objects/Item.vala:1971
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:1925 core/Objects/Item.vala:1987
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
