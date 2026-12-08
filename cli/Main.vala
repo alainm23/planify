@@ -75,15 +75,19 @@ namespace PlanifyCLI {
         }
 
         string? error_message;
+        // Completion is sent on its own by complete_item; the other changes go in one update.
+        bool fields_changed = false;
 
         // Update content if provided
         if (args.content != null && args.content.strip () != "") {
             item.content = args.content.strip ();
+            fields_changed = true;
         }
 
         // Update description if provided
         if (args.description != null) {
             item.description = args.description.strip ();
+            fields_changed = true;
         }
 
         // Update priority if provided
@@ -94,6 +98,7 @@ namespace PlanifyCLI {
             }
             // Convert user-friendly priority (1=high, 4=none) to internal format (4=high, 1=none)
             item.priority = 5 - args.priority;
+            fields_changed = true;
         }
 
         // Update due date if provided
@@ -105,6 +110,7 @@ namespace PlanifyCLI {
             }
             if (due_datetime != null) {
                 item.due.date = Utils.Datetime.get_todoist_datetime_format (due_datetime);
+                fields_changed = true;
             }
         }
 
@@ -151,6 +157,7 @@ namespace PlanifyCLI {
 
                 if (item.section_id != target_section.id) {
                     item.section_id = target_section.id;
+                    fields_changed = true;
                 }
             }
         }
@@ -162,6 +169,7 @@ namespace PlanifyCLI {
                 return 1;
             }
             item.parent_id = args.parent_id.strip ();
+            fields_changed = true;
         }
 
         // Update labels if provided
@@ -185,6 +193,7 @@ namespace PlanifyCLI {
                 }
             }
             item.check_labels (new_labels);
+            fields_changed = true;
         }
 
         // Handle completion status change if provided
@@ -216,12 +225,25 @@ namespace PlanifyCLI {
         // Update pinned if provided
         if (args.pinned != -1) {
             item.pinned = args.pinned == 1;
+            fields_changed = true;
         }
 
         // Save changes
         if (project_changed) {
             Services.Store.instance ().move_item (item, old_project_id, old_section_id, old_parent_id);
         } else {
+            if (fields_changed) {
+                var response = TaskCreator.push_item (item, true);
+                if (!response.status) {
+                    stderr.printf ("Error: Could not update the task on the server: %s\n", response.error);
+                    return 1;
+                }
+
+                if (response.offline) {
+                    stderr.printf ("Task updated locally, it will be sent to the server on the next sync\n");
+                }
+            }
+
             Services.Store.instance ().update_item (item);
         }
 
@@ -350,8 +372,10 @@ namespace PlanifyCLI {
             item.pinned = args.pinned == 1;
         }
 
-        // Save and notify
-        TaskCreator.save_and_notify (item);
+        if (!TaskCreator.save_and_notify (item, out error_message)) {
+            stderr.printf ("%s\n", error_message);
+            return 1;
+        }
 
         // Output result
         OutputFormatter.print_task_result (item, target_project);
