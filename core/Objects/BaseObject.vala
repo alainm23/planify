@@ -33,6 +33,22 @@ public class Objects.BaseObject : GLib.Object {
 
     public uint update_timeout_id { get; set; default = 0; }
 
+    construct {
+        deleted.connect (cancel_pending_timers);
+    }
+
+    protected virtual void cancel_pending_timers () {
+        if (update_timeout_id != 0) {
+            GLib.Source.remove (update_timeout_id);
+            update_timeout_id = 0;
+        }
+
+        if (count_update_id != 0) {
+            GLib.Source.remove (count_update_id);
+            count_update_id = 0;
+        }
+    }
+
     public Gee.HashMap<string, Objects.Filters.FilterItem> filters = new Gee.HashMap<string, Objects.Filters.FilterItem> ();
     public signal void filter_added (Objects.Filters.FilterItem filters);
     public signal void filter_removed (Objects.Filters.FilterItem filters);

@@ -159,6 +159,15 @@ public class Objects.Section : Objects.BaseObject {
 
     private uint count_id = 0;
 
+    protected override void cancel_pending_timers () {
+        base.cancel_pending_timers ();
+
+        if (count_id != 0) {
+            GLib.Source.remove (count_id);
+            count_id = 0;
+        }
+    }
+
     public new void update_count () {
         if (count_id != 0) {
             return;
