@@ -441,6 +441,7 @@ public class Services.Store : GLib.Object {
             _items_by_project_cache.unset (item.project_id);
             item.deleted ();
             _items.remove (item);
+            _items_by_id = null;
             clear_project_cache (item.project_id);
             item_deleted (item);
         }
@@ -852,6 +853,7 @@ public class Services.Store : GLib.Object {
 
             item.deleted ();
             _items.remove (item);
+            _items_by_id = null;
             clear_project_cache (item.project_id);
             item_deleted (item);
 
@@ -999,17 +1001,32 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    private Gee.HashMap<string, Objects.Item>? _items_by_id = null;
+
     public Objects.Item get_item (string id) {
-        Objects.Item ? return_value = null;
         lock (_items) {
-            foreach (var item in items) {
-                if (item.id == id) {
-                    return_value = item;
-                    break;
+            if (_items_by_id == null) {
+                _items_by_id = new Gee.HashMap<string, Objects.Item> ();
+                foreach (var item in items) {
+                    if (!_items_by_id.has_key (item.id)) {
+                        _items_by_id[item.id] = item;
+                    }
                 }
             }
 
-            return return_value;
+            Objects.Item? found = _items_by_id[id];
+            if (found != null && found.id == id) {
+                return found;
+            }
+
+            foreach (var item in items) {
+                if (item.id == id) {
+                    _items_by_id[id] = item;
+                    return item;
+                }
+            }
+
+            return null;
         }
     }
 
