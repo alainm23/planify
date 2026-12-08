@@ -1006,7 +1006,7 @@ public class Services.Store : GLib.Object {
     private Gee.HashMap<string, Objects.Item>? _items_by_id = null;
     private Gee.HashMap<string, Gee.ArrayList<Objects.Item> >? _children_by_parent = null;
     private int _children_index_size = -1;
-    private uint _children_index_revisionk = 0;
+    private uint _children_index_revision = 0;
     private Gee.ArrayList<Objects.Item> _no_children = new Gee.ArrayList<Objects.Item> ();
 
     private Gee.ArrayList<Objects.Item> get_children_of (string parent_id) {
