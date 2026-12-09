@@ -269,6 +269,16 @@
             <description>Show the sidebar as a narrow column with only icons and task counts</description>
         </key>
 
+        <key name="new-project-icon-style" type="s">
+            <choices>
+                <choice value="progress"/>
+                <choice value="emoji"/>
+            </choices>
+            <default>"progress"</default>
+            <summary>Icon style for new projects</summary>
+            <description>Icon style used last time a project was created ("progress" or "emoji"), so new projects start with the same choice</description>
+        </key>
+
         <key name="description-preview" type="b">
             <default>true</default>
             <summary>Show task description preview</summary>

@@ -51,22 +51,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
 
         listbox.set_filter_func ((row) => {
             var item = ((Layouts.ItemRow) row).item;
-            bool return_value = true;
-
-            if (Objects.Filters.Scheduled.get_default ().filters.size <= 0) {
-                return true;
-            }
-
-            return_value = false;
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Scheduled.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.PRIORITY) {
-                    return_value = return_value || item.priority == int.parse (filter.value);
-                } else if (filter.filter_type == FilterItemType.LABEL) {
-                    return_value = return_value || item.has_label (filter.value);
-                }
-            }
-
-            return return_value;
+            return Utils.TaskUtils.items_filter_func (item, Objects.Filters.Scheduled.get_default ().filters);
         });
 
         signal_map[Objects.Filters.Scheduled.get_default ().filter_added.connect (() => {

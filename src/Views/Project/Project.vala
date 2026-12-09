@@ -260,7 +260,9 @@ public class Views.Project : Adw.Bin {
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
         menu_box.append (add_task_item);
-        menu_box.append (add_section_item);
+        if (project.source_type != SourceType.GOOGLE_TASKS) {
+            menu_box.append (add_section_item);
+        }
 
         context_menu = new Gtk.Popover () {
             has_arrow = false,
@@ -306,7 +308,12 @@ public class Views.Project : Adw.Bin {
         indicator_revealer.reveal_child = !defaults;
     }
 
+    private uint update_view_timeout_id = 0;
+
     private void update_project_view () {
+        if (update_view_timeout_id != 0) {
+            GLib.Source.remove (update_view_timeout_id);
+        }
         project_stack.visible_child = loading_spinner;
         project_view_revealer.reveal_child = false;
 
@@ -314,7 +321,8 @@ public class Views.Project : Adw.Bin {
             clear_multi_select ();
         }
 
-        Timeout.add (project_view_revealer.transition_duration, () => {
+        update_view_timeout_id = Timeout.add (project_view_revealer.transition_duration, () => {
+            update_view_timeout_id = 0;
             destroy_current_view ();
 
             if (view_style == ProjectViewStyle.LIST) {
@@ -585,7 +593,8 @@ public class Views.Project : Adw.Bin {
         };
         sorted_by_item.add_item (_("Custom sort order"), SortedByType.MANUAL.to_string ());
         sorted_by_item.add_item (_("Alphabetically"), SortedByType.NAME.to_string ());
-        sorted_by_item.add_item (_("Due Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Deadline"), SortedByType.DEADLINE.to_string ());
         sorted_by_item.add_item (_("Date Added"), SortedByType.ADDED_DATE.to_string ());
         sorted_by_item.add_item (_("Date Modified"), SortedByType.UPDATED_DATE.to_string ());
         sorted_by_item.add_item (_("Priority"), SortedByType.PRIORITY.to_string ());
@@ -825,47 +834,17 @@ public class Views.Project : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels (project.source);
-            dialog.labels = _labels;
-            dialog.present (Planify._instance.main_window);
-
-            dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    project.add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    project.remove_filter (filter);
-                }
-            });
+            Dialogs.LabelPicker.present_filter (project, project.source);
         })] = labels_filter;
 
         return popover;
     }
 
     public void prepare_new_section () {
+        if (project.source_type == SourceType.GOOGLE_TASKS) {
+            return;
+        }
+
         var dialog = new Dialogs.Section.new (project);
         dialog.present (Planify._instance.main_window);
     }
@@ -877,12 +856,18 @@ public class Views.Project : Adw.Bin {
     }
 
     public void clean_up () {
+        if (update_view_timeout_id != 0) {
+            GLib.Source.remove (update_view_timeout_id);
+            update_view_timeout_id = 0;
+        }
+
         foreach (var entry in signal_map.entries) {
             entry.value.disconnect (entry.key);
         }
 
         signal_map.clear ();
 
+        multiselect_toolbar.clean_up ();
         destroy_current_view ();
     }
 

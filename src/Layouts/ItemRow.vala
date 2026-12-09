@@ -129,7 +129,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 hide_loading_button.remove_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
-                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck;
+                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
 
                 // Due labels
                 due_box_revealer.reveal_child = false;
@@ -218,6 +218,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public uint destroy_timeout { get; set; default = 0; }
     public uint complete_timeout { get; set; default = 0; }
     private bool _recurrency_reset = false;
+    private bool _syncing_checked = false;
     public bool drag_enabled { get; set; default = true; }
     // Off in views that span projects: they can reparent by dropping onto a row, but a manual
     // order across projects means nothing.
@@ -770,8 +771,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = checked_button_gesture;
 
         signals_map[checked_button.toggled.connect (() => {
-            // Only handle keyboard activation (Enter) — click is handled by GestureClick
-            if (!checked_button_gesture.is_active () && !_recurrency_reset) {
+            if (!checked_button_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
                 checked_toggled (checked_button.active);
             }
         })] = checked_button;
@@ -855,6 +855,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         signals_map[item.sensitive_change.connect (() => {
             sensitive = item.sensitive;
         })] = item;
+
+        signals_map[map.connect (flash_if_duplicated)] = this;
 
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
@@ -1013,11 +1015,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (complete_timeout <= 0) {
             Util.get_default ().set_widget_priority (item.priority, checked_button);
+            _syncing_checked = true;
             checked_button.active = item.completed;
+            _syncing_checked = false;
 
             if (item.completed && Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
                 content_label.add_css_class ("line-through");
-            } else if (item.completed && !Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
+            } else {
                 content_label.remove_css_class ("line-through");
             }
         }
@@ -1288,7 +1292,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_box.append (move_item);
         menu_box.append (labels_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        if (!item.project.is_deck) {
+        if (!item.project.is_deck && !is_google_subtask ()) {
             menu_box.append (add_item);
         }
         menu_box.append (duplicate_item);
@@ -1640,6 +1644,18 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             reminder_button.set_reminders (item.reminders);
         }
 
+        check_deadline ();
+
+        if (deadline_button != null) {
+            deadline_button.datetime = item.deadline_datetime;
+            deadline_button.reveal_content = !item.has_deadline;
+        }
+
+        if (deadline_button_detail != null) {
+            deadline_button_detail.datetime = item.deadline_datetime;
+            deadline_button_detail.reveal_content = item.has_deadline;
+        }
+
         // Re-trigger the flash even if the class is still present from a rapid previous completion.
         due_label.remove_css_class ("date-updated");
         Timeout.add (10, () => {
@@ -1675,7 +1691,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void delete_undo () {
         Services.Store.instance ().set_item_trash (item, true);
 
-        var toast = new Adw.Toast (_("%s was deleted".printf (Util.get_default ().get_short_name (item.content))));
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;
@@ -1881,6 +1897,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
             });
+        } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
+            Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
+                if (Utils.TaskUtils.google_make_subtask.end (res)) {
+                    target_item.collapsed = true;
+                    Services.Store.instance ().update_item (picked_item);
+                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
+                }
+            });
         } else if (picked_item.project.source_type == SourceType.CALDAV) {
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
             caldav_client.add_item.begin (picked_item, true, (obj, res) => {
@@ -2022,7 +2046,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
             }
 
-            Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
+            Utils.TaskUtils.update_single_item_order (
+                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 
@@ -2085,6 +2111,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
 
+    private void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        itemrow_box.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            itemrow_box.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
+    }
+
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
         main_revealer.reveal_child = false;
@@ -2095,6 +2136,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.remove_css_class ("drop-begin");
         main_revealer.reveal_child = item.show_item;
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
+    }
+
+    // Google Tasks only has one level of subtasks.
+    private bool is_google_subtask () {
+        return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
     private void build_markdown_editor () {

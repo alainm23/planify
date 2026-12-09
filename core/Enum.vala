@@ -315,7 +315,8 @@ public enum FilterItemType {
     LABEL = 1,
     DUE_DATE = 2,
     SECTION = 3,
-    ASSIGNMENT = 4;
+    ASSIGNMENT = 4,
+    LABEL_EXCLUDE = 5;
 
     public string to_string () {
         switch (this) {
@@ -324,6 +325,9 @@ public enum FilterItemType {
 
             case LABEL:
                 return "label";
+
+            case LABEL_EXCLUDE:
+                return "label-exclude";
 
             case DUE_DATE:
                 return "due-date";
@@ -347,6 +351,9 @@ public enum FilterItemType {
             case LABEL:
                 return _("Label");
 
+            case LABEL_EXCLUDE:
+                return _("Without Label");
+
             case DUE_DATE:
                 return _("Due Date");
 
@@ -368,6 +375,9 @@ public enum FilterItemType {
 
             case LABEL:
                 return "tag-outline-symbolic";
+
+            case LABEL_EXCLUDE:
+                return "tag-outline-remove-symbolic";
 
             case DUE_DATE:
                 return "month-symbolic";
@@ -649,7 +659,8 @@ public enum SortedByType {
     DUE_DATE,
     ADDED_DATE,
     UPDATED_DATE,
-    PRIORITY;
+    PRIORITY,
+    DEADLINE;
 
     public string to_string () {
         switch (this) {
@@ -670,6 +681,9 @@ public enum SortedByType {
 
             case PRIORITY:
                 return "priority";
+
+            case DEADLINE:
+                return "deadline";
 
             default:
                 return "manual";
@@ -695,6 +709,9 @@ public enum SortedByType {
 
             case "priority":
                 return SortedByType.PRIORITY;
+
+            case "deadline":
+                return SortedByType.DEADLINE;
 
             default:
                 return SortedByType.MANUAL;

@@ -807,7 +807,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
                     return;
                 }
                 
-                hide_destroy ();
+                // Closing removes this widget's event controllers, which GTK is still
+                // running for this key event, so close once the event is handled.
+                Idle.add (() => {
+                    hide_destroy ();
+                    return GLib.Source.REMOVE;
+                });
             }
         })] = destroy_controller;
     }
@@ -862,11 +867,26 @@ public class Layouts.QuickAddCore : Adw.Bin {
             return;
         }
 
+        if (item.project.source_type == SourceType.GOOGLE_TASKS) {
+            is_loading = true;
+            Services.GoogleTasks.get_default ().add_task.begin (item, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().add_task.end (res);
+                is_loading = false;
+
+                if (response.status) {
+                    _add_item (item);
+                } else {
+                    error (response);
+                }
+            });
+
+            return;
+        }
+
         if (item.project.source_type == SourceType.CALDAV) {
             is_loading = true;
             item.id = Util.get_default ().generate_id ();
             if (item.project.is_deck) {
-                var deck_client = Services.Deck.Core.get_default ().get_client (item.project.source);
                 int board_id = (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
                 int stack_id = 0;
                 if (item.section_id != "") {
@@ -878,24 +898,16 @@ public class Layouts.QuickAddCore : Adw.Bin {
                         item.section_id = sections[0].id;
                     }
                 }
-                string? duedate = null;
-                if (item.has_due) {
-                    if (item.has_time) {
-                        duedate = item.due.datetime.to_utc ().format ("%FT%T");
-                    } else {
-                        duedate = item.due.datetime.format ("%FT12:00:00");
-                    }
-                }
-                deck_client.create_card.begin (board_id, stack_id, item.content, item.description, duedate, item.child_order, (obj, res) => {
+
+                item.extra_data = Services.Deck.Core.build_card_extra_data (0, stack_id, board_id, "");
+                Services.Deck.Core.get_default ().save_card.begin (item, (obj, res) => {
                     is_loading = false;
-                    try {
-                        var card = deck_client.create_card.end (res);
-                        int card_id = (int) card.get_int_member ("id");
-                        string card_etag = card.get_string_member ("ETag");
-                        item.extra_data = Services.Deck.Core.build_card_extra_data (card_id, stack_id, board_id, card_etag);
+                    HttpResponse response = Services.Deck.Core.get_default ().save_card.end (res);
+
+                    if (response.status) {
                         _add_item (item);
-                    } catch (Error e) {
-                        error (new HttpResponse () { error = e.message });
+                    } else {
+                        error (response);
                     }
                 });
             } else {
@@ -1410,6 +1422,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
         item.section_id = _item.section_id;
         item.parent_id = _item.id;
 
+        // Google Tasks has one level of subtasks: Google would move a subtask of a subtask up
+        // to the top-level parent, so do the same here to keep both sides in sync.
+        if (_item.project.source_type == SourceType.GOOGLE_TASKS && _item.has_parent) {
+            item.parent_id = _item.parent_id;
+        }
+
         project_picker_button.project = _item.project;
         label_button.source = _item.project.source;
         labels_quick_picker.source = _item.project.source;
@@ -1430,12 +1448,26 @@ public class Layouts.QuickAddCore : Adw.Bin {
         if (shortcuts_regex_map["priority"].match (text, 0, out match)) {
             string result = match.fetch (1);
 
+            int start, end;
+            match.fetch_pos (1, out start, out end);
+
             animate_priority_to_button_single (result);
 
-            string new_text = text.replace (result, "");
-            content_entry.text = new_text;
+            // Only the matched shortcut: replace () would also cut "p1" out of words like "top1".
+            content_entry.text = remove_shortcut_at (text, start, end);
             entry_focus ();
         }
+    }
+
+    // start and end are byte offsets; one of the surrounding spaces goes too, so no double space is left.
+    private string remove_shortcut_at (string text, int start, int end) {
+        if (start > 0 && text[start - 1] == ' ' && (end >= text.length || text[end] == ' ')) {
+            start--;
+        } else if (start == 0 && end < text.length && text[end] == ' ') {
+            end++;
+        }
+
+        return text.splice (start, end);
     }
 
     private void handle_text_trigger (string key, string text) {
@@ -1450,10 +1482,10 @@ public class Layouts.QuickAddCore : Adw.Bin {
         }
 
         if (shortcuts_regex_map[key].match (text, 0, out match)) {
-            string result = match.fetch (1);
+            int start, end;
+            match.fetch_pos (1, out start, out end);
 
-            string new_text = text.replace (result, "");
-            content_entry.text = new_text;
+            content_entry.text = remove_shortcut_at (text, start, end);
 
             if (key == SHORTCUTS_KEY_PROJECTS) {
                 project_picker_activate_shortcut = true;
@@ -1494,6 +1526,14 @@ public class Layouts.QuickAddCore : Adw.Bin {
             css_classes = { "priority-flying-label" }
         };
 
+        // Gtk.Fixed positions the top-left corner; shift so the label's center travels instead.
+        double half_width, half_height;
+        get_half_size (flying_label, out half_width, out half_height);
+        start_x -= half_width;
+        start_y -= half_height;
+        end_x -= half_width;
+        end_y -= half_height;
+
         var priority = ItemPriority.parse (priority_text);
 
         animation_container.put (flying_label, (int) start_x, (int) start_y);
@@ -1522,13 +1562,30 @@ public class Layouts.QuickAddCore : Adw.Bin {
         animation.easing = Adw.Easing.EASE_OUT_CUBIC;
 
         animation.done.connect (() => {
-            flying_label.add_css_class ("priority-label-impact");
-            animation_container.remove (flying_label);
             priority_button.animation ();
             set_priority (priority);
+
+            // Removed after the CSS transition, or the impact never shows.
+            flying_label.add_css_class ("priority-label-impact");
+            Timeout.add (150, () => {
+                if (flying_label.get_parent () == animation_container) {
+                    animation_container.remove (flying_label);
+                }
+
+                return GLib.Source.REMOVE;
+            });
         });
 
         animation.play ();
+    }
+
+    private void get_half_size (Gtk.Widget widget, out double half_width, out double half_height) {
+        int minimum, natural_width, natural_height, minimum_baseline, natural_baseline;
+        widget.measure (Gtk.Orientation.HORIZONTAL, -1, out minimum, out natural_width, out minimum_baseline, out natural_baseline);
+        widget.measure (Gtk.Orientation.VERTICAL, natural_width, out minimum, out natural_height, out minimum_baseline, out natural_baseline);
+
+        half_width = natural_width / 2.0;
+        half_height = natural_height / 2.0;
     }
 
     private double get_cursor_position_in_entry () {
@@ -1903,8 +1960,10 @@ public class Layouts.QuickAddCore : Adw.Bin {
         entry_x = entry_point.x;
         entry_y = entry_point.y;
 
+        var date_button = schedule_button.date_button;
+
         Graphene.Point button_point;
-        if (!schedule_button.compute_point (animation_overlay, Graphene.Point (), out button_point)) {
+        if (!date_button.compute_point (animation_overlay, Graphene.Point (), out button_point)) {
             return;
         }
         button_x = button_point.x;
@@ -1914,12 +1973,19 @@ public class Layouts.QuickAddCore : Adw.Bin {
 
         var start_x = entry_x + cursor_x_offset;
         var start_y = entry_y + content_entry.get_height () / 2;
-        var end_x = button_x + schedule_button.get_width () / 2;
-        var end_y = button_y + schedule_button.get_height () / 2;
+        var end_x = button_x + date_button.get_width () / 2.0;
+        var end_y = button_y + date_button.get_height () / 2.0;
 
         var flying_label = new Gtk.Label (date_text) {
             css_classes = { "date-flying-label" }
         };
+
+        double half_width, half_height;
+        get_half_size (flying_label, out half_width, out half_height);
+        start_x -= half_width;
+        start_y -= half_height;
+        end_x -= half_width;
+        end_y -= half_height;
 
         animation_container.put (flying_label, (int) start_x, (int) start_y);
 
@@ -1943,13 +2009,21 @@ public class Layouts.QuickAddCore : Adw.Bin {
         animation.easing = Adw.Easing.EASE_IN_OUT_CUBIC;
 
         animation.done.connect (() => {
-            animation_container.remove (flying_label);
-            
             var duedate = new Objects.DueDate ();
             duedate.date = Utils.Datetime.get_todoist_datetime_format (date);
             set_duedate (duedate);
+            schedule_button.animation ();
             
             date_auto_detection_enabled = false;
+
+            flying_label.add_css_class ("priority-label-impact");
+            Timeout.add (150, () => {
+                if (flying_label.get_parent () == animation_container) {
+                    animation_container.remove (flying_label);
+                }
+
+                return GLib.Source.REMOVE;
+            });
         });
 
         animation.play ();

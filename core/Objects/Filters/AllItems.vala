@@ -87,7 +87,7 @@ public class Objects.Filters.AllItems : Objects.BaseObject {
         return Services.Store.instance ().get_items_no_parent (false).size;
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _item_count = update_count ();
                 
         count_updated ();

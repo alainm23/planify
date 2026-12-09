@@ -81,6 +81,24 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
 
     public Gee.HashMap<string, Widgets.LabelPicker.LabelRow> labels_widgets_map = new Gee.HashMap<string, Widgets.LabelPicker.LabelRow> ();
     public Gee.HashMap<string, Objects.Label> picked = new Gee.HashMap<string, Objects.Label> ();
+    public Gee.HashMap<string, Objects.Label> excluded = new Gee.HashMap<string, Objects.Label> ();
+
+    public Gee.ArrayList<Objects.Label> excluded_labels {
+        set {
+            excluded.clear ();
+
+            foreach (var entry in labels_widgets_map.entries) {
+                entry.value.excluded = false;
+            }
+
+            foreach (Objects.Label label in value) {
+                if (labels_widgets_map.has_key (label.id)) {
+                    labels_widgets_map[label.id].excluded = true;
+                }
+                excluded[label.id] = label;
+            }
+        }
+    }
 
     private string PLACEHOLDER_MESSAGE = _("Your list of filters will show up here. Create one by entering the name and pressing the Enter key."); // vala-lint=naming-convention
     private string PLACEHOLDER_CREATE_MESSAGE = _("Create '%s'"); // vala-lint=naming-convention
@@ -88,6 +106,9 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     public signal void close ();
 
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
+
+    private Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> label_rows = new Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> ();
+    private Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> excluded_rows = new Gee.HashMap<Widgets.LabelPicker.LabelRow, ulong> ();
 
     public LabelsPickerCore (LabelPickerType picker_type) {
         Object (
@@ -280,7 +301,8 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         reset_new_label_color ();
         label.source_id = source.id;
 
-        if (source.source_type == SourceType.LOCAL || source.source_type == SourceType.CALDAV) {
+        if (source.source_type == SourceType.LOCAL || source.source_type == SourceType.CALDAV ||
+            source.source_type == SourceType.GOOGLE_TASKS) {
             label.id = Util.get_default ().generate_id (label);
             Services.Store.instance ().insert_label (label);
             checked_toggled (label, true);
@@ -306,7 +328,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     private void add_labels (Objects.Source source) {
-        labels_widgets_map.clear ();
+        remove_label_rows ();
 
         foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
             listbox.remove (child);
@@ -318,9 +340,32 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     private void add_label (Objects.Label label) {
-        labels_widgets_map[label.id] = new Widgets.LabelPicker.LabelRow (label);
-        signals_map[labels_widgets_map[label.id].checked_toggled.connect (checked_toggled)] = labels_widgets_map[label.id];
-        listbox.append (labels_widgets_map[label.id]);
+        var row = new Widgets.LabelPicker.LabelRow (label) {
+            excludable = picker_type == LabelPickerType.FILTER_ONLY
+        };
+        labels_widgets_map[label.id] = row;
+        label_rows[row] = row.checked_toggled.connect (checked_toggled);
+        excluded_rows[row] = row.excluded_toggled.connect (excluded_toggled);
+        listbox.append (row);
+    }
+
+    private void disconnect_label_rows () {
+        foreach (var entry in label_rows.entries) {
+            entry.key.disconnect (entry.value);
+            entry.key.clean_up ();
+        }
+
+        foreach (var entry in excluded_rows.entries) {
+            entry.key.disconnect (entry.value);
+        }
+
+        label_rows.clear ();
+        excluded_rows.clear ();
+    }
+
+    private void remove_label_rows () {
+        disconnect_label_rows ();
+        labels_widgets_map.clear ();
     }
 
     private Gtk.Widget get_placeholder () {
@@ -572,6 +617,14 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         }
     }
 
+    private void excluded_toggled (Objects.Label label, bool active) {
+        if (active) {
+            excluded[label.id] = label;
+        } else if (excluded.has_key (label.id)) {
+            excluded.unset (label.id);
+        }
+    }
+
     private void invalidate_filter () {
         string search_text = search_entry.text.down ();
         int size = 0;
@@ -623,7 +676,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
     }
 
     public void add_labels_list (Gee.ArrayList<Objects.Label> labels_list) {
-        labels_widgets_map.clear ();
+        remove_label_rows ();
 
         foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
             listbox.remove (child);
@@ -638,9 +691,7 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         listbox.set_sort_func (null);
         listbox.set_filter_func (null);
 
-        foreach (var entry in labels_widgets_map.entries) {
-            labels_widgets_map[entry.key].clean_up ();
-        }
+        disconnect_label_rows ();
 
         foreach (var entry in signals_map.entries) {
             entry.value.disconnect (entry.key);

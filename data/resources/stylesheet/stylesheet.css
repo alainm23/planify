@@ -445,6 +445,15 @@ entry.flat:focus-within {
     animation: priority-pulse 0.6s ease-out;
 }
 
+.date-pulse-animation {
+    border-radius: 24px;
+    animation: priority-pulse 0.6s ease-out;
+}
+
+.date-pulse-animation image {
+    animation: fancy-turn 0.6s ease-in-out;
+}
+
 .pb-6 {
     padding-bottom: 6px;
 }
@@ -677,6 +686,12 @@ checkbutton.theme-selector radio:checked {
     transition: all 150ms ease-out;
 }
 
+.date-flying-label {
+    font-weight: bold;
+    color: @accent_color;
+    transition: all 150ms ease-out;
+}
+
 .shortcut-widget {
     background: @upcoming_bg_color;
     color: @colorAccent;
@@ -729,6 +744,11 @@ checkbutton.theme-selector radio:checked {
 .task-item.complete {
     background-color: @selected_color;
     animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.task-item.duplicated {
+    animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1),
+               duplicated-flash 1500ms ease-out;
 }
 
 .task-item.selected {

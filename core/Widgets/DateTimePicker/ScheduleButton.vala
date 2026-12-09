@@ -105,6 +105,13 @@ public class Widgets.ScheduleButton : Gtk.Grid {
         })] = datetime_picker;
     }
 
+    // The visible date button, without the clear button next to it (it keeps its space while hidden).
+    public Gtk.Widget date_button {
+        get {
+            return button;
+        }
+    }
+
     private void build_ui () {
         due_image = new Gtk.Image ();
         due_image.icon_name = "month-symbolic";
@@ -266,6 +273,19 @@ public class Widgets.ScheduleButton : Gtk.Grid {
             due_label.label += ", <small>%s</small>".printf (repeat_text);
             due_label.tooltip_text = repeat_text;
         }
+    }
+
+    public void animation () {
+        button.remove_css_class ("date-pulse-animation");
+
+        Idle.add (() => {
+            button.add_css_class ("date-pulse-animation");
+            Timeout.add (700, () => {
+                button.remove_css_class ("date-pulse-animation");
+                return GLib.Source.REMOVE;
+            });
+            return GLib.Source.REMOVE;
+        });
     }
 
     public void reset () {

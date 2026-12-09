@@ -46,15 +46,43 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    public static uint parent_revision = 0;
+
     string _parent_id = "";
     public string parent_id {
         get { return _parent_id; }
         set {
+            if (_parent_id != value) {
+                parent_revision++;
+            }
+
             _parent_id = value;
             _parent.set (null);
         }
     }
-    public string extra_data { get; set; default = ""; }
+    private string? _extra_data = "";
+    public string extra_data {
+        get {
+            if (_extra_data == null) {
+                _extra_data = Services.Database.get_default ().get_item_extra_data (id);
+            }
+            return _extra_data;
+        }
+        set {
+            _extra_data = value;
+            _extra_data_object = null;
+            extra_data_parsed = false;
+        }
+    }
+
+    // Store loads the searchable task fields up front, but CalDAV payloads are only
+    // needed when a task is opened, edited or synced.
+    public void defer_extra_data () {
+        _extra_data = null;
+        extra_data_parsed = false;
+        _extra_data_object = null;
+    }
+
     public ItemType item_type { get; set; default = ItemType.TASK; }
     public string responsible_uid { get; set; default = ""; }
 
@@ -127,6 +155,7 @@ public class Objects.Item : Objects.BaseObject {
 
     public int child_order { get; set; default = 0; }
     public int day_order { get; set; default = 0; }
+    public bool just_duplicated = false;
     public bool checked { get; set; default = false; }
     public bool is_deleted { get; set; default = false; }
     public bool is_trash { get; set; default = false; }
@@ -204,13 +233,13 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    string ? _extra_data_key = null;
+    bool extra_data_parsed = false;
     Json.Object ? _extra_data_object = null;
 
     private Json.Object ? get_extra_data_object () {
-        if (_extra_data_key != extra_data) {
+        if (!extra_data_parsed) {
             _extra_data_object = Utils.JsonUtils.get_object (extra_data);
-            _extra_data_key = extra_data;
+            extra_data_parsed = true;
         }
 
         return _extra_data_object;
@@ -254,6 +283,19 @@ public class Objects.Item : Objects.BaseObject {
         get {
             _etag = get_extra_data_member ("etag");
             return _etag;
+        }
+    }
+
+    // Last due date the server returned (YYYY-MM-DD), to send "due" only when it changes.
+    public string google_due {
+        owned get {
+            return get_extra_data_member ("google_due");
+        }
+    }
+
+    public string google_position {
+        owned get {
+            return get_extra_data_member ("google_position");
         }
     }
 
@@ -496,6 +538,74 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    public Item.from_google_task_json (Json.Node node, string _project_id) {
+        id = node.get_object ().get_string_member ("id");
+        update_from_google_task_json (node, _project_id);
+    }
+
+    public void update_from_google_task_json (Json.Node node, string _project_id) {
+        var object = node.get_object ();
+
+        project_id = _project_id;
+        section_id = "";
+        content = google_string (object, "title");
+        description = google_string (object, "notes");
+        parent_id = google_string (object, "parent");
+        checked = google_string (object, "status") == "completed";
+
+        if (checked) {
+            var completed = parse_google_datetime (google_string (object, "completed"));
+            completed_at = (completed ?? new GLib.DateTime.now_local ()).to_string ();
+        } else {
+            completed_at = "";
+        }
+
+        string due_string = google_string (object, "due");
+        if (due_string.length >= 10) {
+            due.date = due_string.substring (0, 10);
+        } else {
+            due.reset ();
+        }
+
+        update_google_extra_data (node);
+    }
+
+    public void update_google_extra_data (Json.Node node) {
+        var object = node.get_object ();
+        string due_string = google_string (object, "due");
+
+        var builder = new Json.Builder ();
+        builder.begin_object ();
+        builder.set_member_name ("google_position");
+        builder.add_string_value (google_string (object, "position"));
+        builder.set_member_name ("etag");
+        builder.add_string_value (google_string (object, "etag"));
+        builder.set_member_name ("google_due");
+        builder.add_string_value (due_string.length >= 10 ? due_string.substring (0, 10) : "");
+        builder.end_object ();
+
+        var generator = new Json.Generator ();
+        generator.set_root (builder.get_root ());
+        extra_data = generator.to_data (null);
+    }
+
+    private static string google_string (Json.Object object, string member) {
+        if (object.has_member (member) && !object.get_null_member (member)) {
+            return object.get_string_member (member);
+        }
+
+        return "";
+    }
+
+    private static GLib.DateTime? parse_google_datetime (string value) {
+        if (value == "") {
+            return null;
+        }
+
+        var datetime = new GLib.DateTime.from_iso8601 (value, null);
+        return datetime != null ? datetime.to_local () : null;
+    }
+
     public Item.from_import_json (Json.Node node, Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ()) {
         id = node.get_object ().get_string_member ("id");
         content = node.get_object ().get_string_member ("content");
@@ -572,11 +682,34 @@ public class Objects.Item : Objects.BaseObject {
             priority = Constants.PRIORITY_4;
         }
 
-        var due_time = get_caldav_due_time (ical, ical_vtodo);
-        if (due_time != null && !due_time.is_null_time ()) {
-            due.date = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        // DTSTART + DUE: date and deadline. DUE alone: the date, or the deadline when Planify marked it so.
+        // Without DTSTART, a DUE written by other apps stays the date, as before.
+        var start_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DTSTART_PROPERTY);
+        var due_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DUE_PROPERTY);
+        bool has_start_time = start_time != null && !start_time.is_null_time ();
+        bool has_due_time = due_time != null && !due_time.is_null_time ();
+        bool due_is_deadline = has_due_time &&
+            (has_start_time || find_x_property (ical_vtodo, DUE_IS_DEADLINE_PROPERTY) != null);
+
+        string date_value = "";
+        if (has_start_time) {
+            date_value = Utils.Datetime.ical_to_date_time_local (start_time).to_string ();
+        } else if (has_due_time && !due_is_deadline) {
+            date_value = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        }
+
+        if (date_value != "") {
+            due.date = date_value;
         } else if (is_update) {
             due.reset ();
+        }
+
+        if (due_is_deadline) {
+            deadline_date = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        } else if (is_update && calendar_has_deadline (calendar_data)) {
+            // Only cleared when the server copy had one: deadlines set before they were synced
+            // are still local, and are sent the next time the task is saved.
+            deadline_date = "";
         }
 
         ICal.Property ? rrule_property = ical_vtodo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY);
@@ -753,6 +886,34 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         return return_value;
+    }
+
+    // Takes the fields another process (the CLI) may have saved for this task.
+    public void update_from_item (Objects.Item saved) {
+        content = saved.content;
+        description = saved.description;
+        priority = saved.priority;
+        due.update_from_json (Services.Database.get_default ().get_due_parameter (saved.due.to_string ()));
+        deadline_date = saved.deadline_date;
+        checked = saved.checked;
+        completed_at = saved.completed_at;
+        pinned = saved.pinned;
+        project_id = saved.project_id;
+        section_id = saved.section_id;
+        parent_id = saved.parent_id;
+        child_order = saved.child_order;
+        day_order = saved.day_order;
+        updated_at = saved.updated_at;
+        // Holds the server's etag after the CLI sent the change; a stale one gives conflicts.
+        extra_data = saved.extra_data;
+
+        var saved_labels = new Gee.HashMap<string, Objects.Label> ();
+        foreach (Objects.Label label in saved.labels) {
+            if (label != null) {
+                saved_labels[label.id] = label;
+            }
+        }
+        check_labels (saved_labels);
     }
 
     public void check_labels (Gee.HashMap<string, Objects.Label> new_labels) {
@@ -984,6 +1145,18 @@ public class Objects.Item : Objects.BaseObject {
             Services.Todoist.get_default ().update.begin (this, (obj, res) => {
                 Services.Todoist.get_default ().update.end (res);
                 Services.Store.instance ().update_item (this, update_id);
+                if (show_loading) loading = false;
+            });
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            Services.GoogleTasks.get_default ().update_task.begin (this, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().update_task.end (res);
+
+                if (response.status) {
+                    Services.Store.instance ().update_item (this, update_id);
+                } else {
+                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                }
+
                 if (show_loading) loading = false;
             });
         } else if (project.source_type == SourceType.CALDAV) {
@@ -1421,13 +1594,6 @@ public class Objects.Item : Objects.BaseObject {
         ICal.Component ? original = original_calendar != null ?
             original_calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT) : null;
 
-        if (original != null) {
-            var start = original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY);
-            if (start != null) {
-                ical.add_property (start.clone ());
-            }
-        }
-
         ical.set_uid (id);
         ical.set_dtstamp (new ICal.Time.current_with_zone (ICal.Timezone.get_utc_timezone ()));
 
@@ -1450,9 +1616,27 @@ public class Objects.Item : Objects.BaseObject {
             ical.add_property (pinned_property);
         }
 
+        // With a deadline, the date is the start (DTSTART) and the deadline is DUE, as Nextcloud Tasks shows them.
+        bool writes_deadline = has_deadline && deadline_datetime != null;
         if (has_due) {
-            ical.add_property (build_caldav_due_property (original_calendar, original));
+            var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
+            ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
+        }
 
+        if (writes_deadline) {
+            ical.add_property (build_caldav_time_property (
+                ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original
+            ));
+
+            if (!has_due) {
+                var marker = new ICal.Property (ICal.PropertyKind.X_PROPERTY);
+                marker.set_x_name (DUE_IS_DEADLINE_PROPERTY);
+                marker.set_x ("TRUE");
+                ical.add_property (marker);
+            }
+        }
+
+        if (has_due) {
             if (due.is_recurring) {
                 var rrule = new ICal.Recurrence ();
 
@@ -1621,13 +1805,32 @@ public class Objects.Item : Objects.BaseObject {
         return result;
     }
 
-    private static ICal.Time ? get_caldav_due_time (ICal.Component calendar, ICal.Component vtodo) {
-        var property = vtodo.get_first_property (ICal.PropertyKind.DUE_PROPERTY);
+    // Marks a DUE that holds a deadline without a date, so it isn't read back as the date.
+    private const string DUE_IS_DEADLINE_PROPERTY = "X-PLANIFY-DUE-IS-DEADLINE";
+
+    private static bool calendar_has_deadline (string data) {
+        if (data == "") {
+            return false;
+        }
+
+        ICal.Component ? calendar = ICal.Parser.parse_string (data);
+        ICal.Component ? vtodo = calendar != null ?
+            calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT) : null;
+        if (vtodo == null || vtodo.get_first_property (ICal.PropertyKind.DUE_PROPERTY) == null) {
+            return false;
+        }
+
+        return vtodo.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) != null ||
+               find_x_property (vtodo, DUE_IS_DEADLINE_PROPERTY) != null;
+    }
+
+    private static ICal.Time ? get_caldav_time (ICal.Component calendar, ICal.Component vtodo, ICal.PropertyKind kind) {
+        var property = vtodo.get_first_property (kind);
         if (property == null) {
             return null;
         }
 
-        var time = property.get_due ();
+        var time = kind == ICal.PropertyKind.DTSTART_PROPERTY ? property.get_dtstart () : property.get_due ();
         var tzid = property.get_first_parameter (ICal.ParameterKind.TZID_PARAMETER);
         if (tzid != null && !time.is_date ()) {
             var zone = calendar.get_timezone (tzid.get_tzid ()) ??
@@ -1639,14 +1842,23 @@ public class Objects.Item : Objects.BaseObject {
         return time;
     }
 
-    private ICal.Property build_caldav_due_property (ICal.Component ? calendar, ICal.Component ? original) {
-        var date = due.datetime;
+    private static ICal.Property new_caldav_time_property (ICal.PropertyKind kind, ICal.Time time) {
+        if (kind == ICal.PropertyKind.DTSTART_PROPERTY) {
+            return new ICal.Property.dtstart (time);
+        }
+
+        return new ICal.Property.due (time);
+    }
+
+    // Keeps the server's property, or at least its time zone, when the value didn't change.
+    private ICal.Property build_caldav_time_property (ICal.PropertyKind kind, GLib.DateTime date,
+                                                      ICal.Component ? calendar, ICal.Component ? original) {
         bool has_time = Utils.Datetime.has_time (date);
         var time = Utils.Datetime.datetimes_to_icaltime (date, has_time ? date : null, null);
         if (original != null) {
-            var original_time = get_caldav_due_time (calendar, original);
+            var original_time = get_caldav_time (calendar, original, kind);
             if (original_time != null && !original_time.is_null_time ()) {
-                var property = original.get_first_property (ICal.PropertyKind.DUE_PROPERTY);
+                var property = original.get_first_property (kind);
                 if (Utils.Datetime.ical_to_date_time_local (original_time).compare (date) == 0) {
                     return property.clone ();
                 }
@@ -1663,7 +1875,7 @@ public class Objects.Item : Objects.BaseObject {
                         // TZID values contain local wall time, without a UTC suffix.
                         time.set_timezone (null);
                     }
-                    var result = new ICal.Property.due (time);
+                    var result = new_caldav_time_property (kind, time);
                     if (tzid != null) {
                         result.add_parameter (tzid.clone ());
                     }
@@ -1671,7 +1883,7 @@ public class Objects.Item : Objects.BaseObject {
                 }
             }
         }
-        return new ICal.Property.due (time);
+        return new_caldav_time_property (kind, time);
     }
 
     private string build_valarm_strings (ICal.Component ? original) {
@@ -1839,48 +2051,52 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void delete_item () {
-        if (project.source_type == SourceType.LOCAL) {
-            Services.Store.instance ().delete_item (this);
-        } else if (project.source_type == SourceType.TODOIST) {
-            loading = true;
-            Services.Todoist.get_default ().delete.begin (this, (obj, res) => {
-                HttpResponse response = Services.Todoist.get_default ().delete.end (res);
-                loading = false;
-
-                if (response.status) {
-                    Services.Store.instance ().delete_item (this);
-                } else {
-                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
-                }
-            });
-        } else if (project.source_type == SourceType.CALDAV) {
-            if (project.is_deck) {
-                _delete_deck.begin ();
-            } else {
-                delete_caldav.begin ();
+        delete_item_async.begin ((obj, res) => {
+            HttpResponse response = delete_item_async.end (res);
+            if (!response.status) {
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
             }
-        }
+        });
     }
 
-    private async void delete_caldav () {
+    public async HttpResponse delete_item_async () {
+        if (project.source_type == SourceType.LOCAL) {
+            Services.Store.instance ().delete_item (this);
+            return new HttpResponse () { status = true };
+        }
+
+        HttpResponse response;
         loading = true;
+
+        if (project.source_type == SourceType.TODOIST) {
+            response = yield Services.Todoist.get_default ().delete (this);
+        } else if (project.source_type == SourceType.GOOGLE_TASKS) {
+            response = yield Services.GoogleTasks.get_default ().delete_task (this);
+        } else if (project.is_deck) {
+            response = yield Services.Deck.Core.get_default ().delete_card (this);
+        } else {
+            response = yield delete_caldav ();
+        }
+
+        loading = false;
+
+        if (response.status) {
+            Services.Store.instance ().delete_item (this);
+        }
+
+        return response;
+    }
+
+    private async HttpResponse delete_caldav () {
         var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
 
         try {
             yield delete_subitems_caldav (this, caldav_client);
-
-            var response = yield caldav_client.delete_item (this);
-
-            if (!response.status) {
-                throw new IOError.FAILED (response.error);
-            }
-
-            Services.Store.instance ().delete_item (this);
         } catch (Error e) {
-            Services.EventBus.get_default ().send_error_toast (0, e.message);
+            return new HttpResponse () { error = e.message };
         }
 
-        loading = false;
+        return yield caldav_client.delete_item (this);
     }
 
     private async void delete_subitems_caldav (Objects.Item item, Services.CalDAV.CalDAVClient caldav_client) throws Error {
@@ -1993,6 +2209,7 @@ public class Objects.Item : Objects.BaseObject {
 
         // Before saving, so CalDAV sends the reminders with their new time.
         shift_absolute_reminders (previous_due, due.datetime);
+        shift_deadline (previous_due, due.datetime);
 
         if (due.end_type == RecurrencyEndType.AFTER) {
             due.recurrency_count = due.recurrency_count - 1;
@@ -2061,6 +2278,24 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    /*
+     * Moves the deadline with the task to its next occurrence, by the same number
+     * of days as the date, so it keeps the same distance from it. Counted in days
+     * so a daylight saving change doesn't move it to another day.
+     */
+    private void shift_deadline (GLib.DateTime previous_due, GLib.DateTime next_due) {
+        if (!has_deadline || deadline_datetime == null) {
+            return;
+        }
+
+        var diff = Utils.Datetime.get_date_only (next_due).difference (Utils.Datetime.get_date_only (previous_due));
+        int days = (int) ((diff >= 0 ? diff + TimeSpan.DAY / 2 : diff - TimeSpan.DAY / 2) / TimeSpan.DAY);
+
+        if (days != 0) {
+            deadline_date = deadline_datetime.add_days (days).to_string ();
+        }
+    }
+
     public void move (Objects.Project project, string _section_id, bool notify = true) {
         if (project.source_type == SourceType.CALDAV && project.is_deck) {
             loading = true;
@@ -2095,9 +2330,13 @@ public class Objects.Item : Objects.BaseObject {
      * the move went through; on failure an error toast has already been shown.
      */
     public async bool move_to (Objects.Project project, string _section_id, bool notify = true) {
-        if (project.source_type == SourceType.LOCAL) {
+        if (project.source_type == SourceType.LOCAL && this.project.source_type != SourceType.GOOGLE_TASKS) {
             _move (project.id, _section_id, notify);
             return true;
+        }
+
+        if (project.source_type == SourceType.GOOGLE_TASKS || this.project.source_type == SourceType.GOOGLE_TASKS) {
+            return yield move_google (project, _section_id, notify);
         }
 
         loading = true;
@@ -2127,6 +2366,36 @@ public class Objects.Item : Objects.BaseObject {
         // A row that stays in view (All Tasks, or after an error) would otherwise stay greyed out.
         sensitive = true;
         return moved;
+    }
+
+    private async bool move_google (Objects.Project destination, string _section_id, bool notify = true) {
+        if (destination.source_id != this.project.source_id) {
+            yield Util.get_default ().move_backend_type_item (this, destination, "", notify);
+            return true;
+        }
+
+        if (destination.id == project_id) {
+            return true;
+        }
+
+        loading = true;
+        sensitive = false;
+
+        string old_project_id = project_id;
+        var response = yield Services.GoogleTasks.get_default ().move_task (this, old_project_id, "", "", destination.id);
+
+        loading = false;
+        sensitive = true;
+
+        if (!response.status) {
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return false;
+        }
+
+        _move (destination.id, "", notify);
+        
+        Services.GoogleTasks.get_default ().sync.begin (destination.source);
+        return true;
     }
 
     private async bool move_caldav_recursive (Objects.Project project, string _section_id, bool notify = true) {
@@ -2210,28 +2479,29 @@ public class Objects.Item : Objects.BaseObject {
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
-                Util.get_default ().create_toast (_("Moved to %s".printf (project.name)))
+                Util.get_default ().create_toast (_("Moved to %s").printf (project.name))
             );
         }
     }
 
     public bool was_archived () {
-        return was_archived_internal (new Gee.HashSet<string> ());
+        return was_archived_internal (null);
     }
 
-    private bool was_archived_internal (Gee.Set<string> visited) {
-        // Prevent infinite recursion with circular references
-        if (visited.contains (id)) {
-            warning ("Item/Task %s has a circular reference", id);
-            return false;
-        }
-
-        visited.add (id);
-
+    private bool was_archived_internal (Gee.Set<string>? visited) {
         if (has_parent && _parent_id != id) { // Check for direct self-reference
             var parent_item = parent;
             if (parent_item != null) {
-                return parent_item.was_archived_internal (visited);
+                // Prevent infinite recursion with circular references; only tasks with a
+                // parent need to keep track of where they have been.
+                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
+                if (seen.contains (id)) {
+                    warning ("Item/Task %s has a circular reference", id);
+                    return false;
+                }
+
+                seen.add (id);
+                return parent_item.was_archived_internal (seen);
             }
         }
 
@@ -2357,6 +2627,20 @@ public class Objects.Item : Objects.BaseObject {
             return response;
         }
 
+        if (project.source_type == SourceType.GOOGLE_TASKS) {
+            loading = true;
+            response = yield Services.GoogleTasks.get_default ().update_task (this);
+            loading = false;
+
+            // Google completes the subtasks together with their parent, but reopening a
+            // parent leaves them as they are.
+            if (response.status) {
+                Services.Store.instance ().complete_item (this, old_checked, checked);
+            }
+
+            return response;
+        }
+
         loading = true;
 
         if (project.source_type == SourceType.TODOIST) {
@@ -2437,195 +2721,42 @@ public class Objects.Item : Objects.BaseObject {
         print ("---------------------------------\n");
     }
 
-    private int get_deck_card_id () {
-        return (int) Utils.JsonUtils.get_int (extra_data, "deck_card_id");
-    }
-
-    private int get_deck_stack_id () {
-        return (int) Utils.JsonUtils.get_int (extra_data, "deck_stack_id");
-    }
-
-    private int get_deck_board_id () {
-        return (int) Utils.JsonUtils.get_int (extra_data, "deck_board_id");
-    }
-
-    private string? get_deck_duedate () {
-        if (!has_due) return null;
-        if (has_time) {
-            return due.datetime.to_utc ().format ("%FT%T");
-        }
-        return due.datetime.format ("%FT12:00:00");
-    }
-
     private async void _update_deck (string update_id = "") {
-        var deck_client = Services.Deck.Core.get_default ().get_client (project.source);
-        string? duedate = get_deck_duedate ();
-        try {
-            yield deck_client.update_card (get_deck_board_id (), get_deck_stack_id (), get_deck_card_id (),
-                content, description, duedate, checked, child_order);
-            yield _sync_deck_labels (deck_client);
+        var response = yield Services.Deck.Core.get_default ().save_card (this);
+        if (response.status) {
             Services.Store.instance ().update_item (this, update_id);
-        } catch (Error e) {
-            Services.LogService.get_default ().error ("Deck", "Failed to update card: %s".printf (e.message));
         }
+
         loading = false;
     }
 
-    private async void _sync_deck_labels (Services.Deck.DeckClient deck_client) throws Error {
-        int board_id = get_deck_board_id ();
-        int stack_id = get_deck_stack_id ();
-        int card_id = get_deck_card_id ();
-
-        // Get current labels on the card from server
-        var board_labels = yield deck_client.get_board_labels (board_id);
-
-        // Build map of board labels by title -> deck_label_id
-        var board_label_map = new Gee.HashMap<string, int> ();
-        board_labels.foreach_element ((a, i, node) => {
-            var obj = node.get_object ();
-            board_label_map[obj.get_string_member ("title")] = (int) obj.get_int_member ("id");
-        });
-
-        // Get current card labels from server
-        var stacks = yield deck_client.get_stacks (board_id, null);
-        var current_card_label_ids = new Gee.HashSet<int> ();
-        stacks.foreach_element ((a, i, stack_node) => {
-            var stack_obj = stack_node.get_object ();
-            if ((int) stack_obj.get_int_member ("id") != stack_id) return;
-            if (!stack_obj.has_member ("cards") || stack_obj.get_null_member ("cards")) return;
-            stack_obj.get_array_member ("cards").foreach_element ((b, j, card_node) => {
-                var card_obj = card_node.get_object ();
-                if ((int) card_obj.get_int_member ("id") != card_id) return;
-                if (card_obj.has_member ("labels") && !card_obj.get_null_member ("labels")) {
-                    card_obj.get_array_member ("labels").foreach_element ((c, k, lbl_node) => {
-                        current_card_label_ids.add ((int) lbl_node.get_object ().get_int_member ("id"));
-                    });
-                }
-            });
-        });
-
-        // Desired labels from Planify item
-        var desired_label_ids = new Gee.HashSet<int> ();
-        foreach (var label in labels) {
-            int deck_label_id = 0;
-            if (board_label_map.has_key (label.name)) {
-                deck_label_id = board_label_map[label.name];
-            } else {
-                // Create label on board
-                string hex_color = Util.get_default ().get_color (label.color);
-                var created = yield deck_client.create_label (board_id, label.name, hex_color);
-                deck_label_id = (int) created.get_int_member ("id");
-            }
-            desired_label_ids.add (deck_label_id);
-        }
-
-        // Assign missing labels
-        foreach (var lid in desired_label_ids) {
-            if (!current_card_label_ids.contains (lid)) {
-                yield deck_client.assign_label_to_card (board_id, stack_id, card_id, lid);
-            }
-        }
-
-        // Remove extra labels
-        foreach (var lid in current_card_label_ids) {
-            if (!desired_label_ids.contains (lid)) {
-                yield deck_client.remove_label_from_card (board_id, stack_id, card_id, lid);
-            }
-        }
-    }
-
-    private async void _delete_deck () {
-        loading = true;
-        var deck_client = Services.Deck.Core.get_default ().get_client (project.source);
-        try {
-            yield deck_client.delete_card (get_deck_board_id (), get_deck_stack_id (), get_deck_card_id ());
-            Services.Store.instance ().delete_item (this);
-        } catch (Error e) {
-            Services.EventBus.get_default ().send_error_toast (0, e.message);
-        }
-        loading = false;
-    }
 
     private async HttpResponse _complete_deck_item () {
-        HttpResponse response = new HttpResponse ();
-        var deck_client = Services.Deck.Core.get_default ().get_client (project.source);
-        string? duedate = get_deck_duedate ();
-        try {
-            yield deck_client.update_card (get_deck_board_id (), get_deck_stack_id (), get_deck_card_id (),
-                content, description, duedate, checked, child_order);
-            response.status = true;
-        } catch (Error e) {
-            response.error = e.message;
-        }
-        return response;
+        return yield Services.Deck.Core.get_default ().save_card (this);
     }
 
+    // Moves the card to the stack of its current section. The caller sets section_id first.
     public async void move_deck (string old_section_id) {
-        var deck_client = Services.Deck.Core.get_default ().get_client (project.source);
-        int board_id = get_deck_board_id ();
-        int card_id = get_deck_card_id ();
-        int old_stack_id = get_deck_stack_id ();
-
-        var target_section = Services.Store.instance ().get_section (section_id);
-        int target_stack_id = (int) Utils.JsonUtils.get_int (target_section.extra_data, "deck_stack_id");
-
-        try {
-            yield deck_client.move_card (board_id, old_stack_id, card_id, target_stack_id, child_order);
-            extra_data = Utils.JsonUtils.set_int (extra_data, "deck_stack_id", target_stack_id);
+        var response = yield Services.Deck.Core.get_default ().move_card (this);
+        if (response.status) {
             Services.Store.instance ().move_item (this, project_id, old_section_id, "");
             Services.EventBus.get_default ().item_moved (this, project_id, old_section_id, "");
-        } catch (Error e) {
-            Services.LogService.get_default ().error ("Deck", "Failed to move card: %s".printf (e.message));
         }
     }
 
+    // Deck.Core creates the card on the target board and deletes the old one (or keeps
+    // both steps for the next sync when offline), and moves the task locally.
     private async void move_deck_cross_board (Objects.Project target_project, string _section_id, bool notify) {
-        var deck_client = Services.Deck.Core.get_default ().get_client (project.source);
-        int old_board_id = get_deck_board_id ();
-        int old_stack_id = get_deck_stack_id ();
-        int old_card_id = get_deck_card_id ();
+        string old_project_id = project_id;
+        string old_section_id = section_id;
 
-        int new_board_id = (int) Utils.JsonUtils.get_int (target_project.extra_data, "deck_board_id");
-        int new_stack_id = 0;
-        if (_section_id != "") {
-            var target_section = Services.Store.instance ().get_section (_section_id);
-            new_stack_id = (int) Utils.JsonUtils.get_int (target_section.extra_data, "deck_stack_id");
-        } else {
-            // Use first stack of target board
-            var sections = Services.Store.instance ().get_sections_by_project (target_project);
-            if (sections.size > 0) {
-                new_stack_id = (int) Utils.JsonUtils.get_int (sections[0].extra_data, "deck_stack_id");
-                _section_id = sections[0].id;
-            }
-        }
+        var response = yield Services.Deck.Core.get_default ().move_card_to_board (this, target_project, _section_id);
 
-        try {
-            string? duedate = get_deck_duedate ();
-
-            var card = yield deck_client.create_card (new_board_id, new_stack_id, content, description, duedate, child_order);
-            int new_card_id = (int) card.get_int_member ("id");
-
-            // Delete old card
-            yield deck_client.delete_card (old_board_id, old_stack_id, old_card_id);
-
-            // Update extra_data with new IDs
-            string old_project_id = project_id;
-            string old_section_id = section_id;
-            extra_data = Utils.JsonUtils.set_int (extra_data, "deck_board_id", new_board_id);
-            extra_data = Utils.JsonUtils.set_int (extra_data, "deck_stack_id", new_stack_id);
-            extra_data = Utils.JsonUtils.set_int (extra_data, "deck_card_id", new_card_id);
-
-            // Migrate labels to new board
-            if (labels.size > 0) {
-                yield _sync_deck_labels (deck_client);
-            }
-
-            project_id = target_project.id;
-            section_id = _section_id;
+        if (response.status) {
             Services.Store.instance ().move_item (this, old_project_id, old_section_id, "");
             Services.EventBus.get_default ().item_moved (this, old_project_id, old_section_id, "");
-        } catch (Error e) {
-            Services.LogService.get_default ().error ("Deck", "Failed to move card cross-board: %s".printf (e.message));
+        } else {
+            Services.EventBus.get_default ().send_error_toast (0, response.error);
         }
     }
 }

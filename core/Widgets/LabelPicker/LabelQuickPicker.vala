@@ -211,7 +211,8 @@ public class Widgets.LabelPicker.LabelQuickPicker : Gtk.Popover {
         label.name = label_name;
         label.source_id = _source.id;
         
-        if (_source.source_type == SourceType.LOCAL || _source.source_type == SourceType.CALDAV) {
+        if (_source.source_type == SourceType.LOCAL || _source.source_type == SourceType.CALDAV ||
+            _source.source_type == SourceType.GOOGLE_TASKS) {
             label.id = Util.get_default ().generate_id (label);
             Services.Store.instance ().insert_label (label);
             label_selected (label);

@@ -115,11 +115,31 @@ public class Objects.Reminder : Objects.BaseObject {
         id = node.get_object ().get_string_member ("id");
         item_id = node.get_object ().get_string_member ("item_id");
         reminder_type = node.get_object ().get_string_member ("type") == "absolute" ? ReminderType.ABSOLUTE : ReminderType.RELATIVE;
-        mm_offset = (int32) node.get_object ().get_int_member ("item_id");
+        update_time_from_json (node);
+    }
 
-        if (reminder_type == ReminderType.ABSOLUTE) {
-            due.update_from_todoist_json (node.get_object ().get_object_member ("due"));
+    public bool update_time_from_json (Json.Node node) {
+        var object = node.get_object ();
+        string old_time = datetime_or_empty ();
+
+        if (object.has_member ("minute_offset") && !object.get_null_member ("minute_offset")) {
+            mm_offset = (int32) object.get_int_member ("minute_offset");
         }
+
+        if (reminder_type == ReminderType.ABSOLUTE && object.has_member ("due") && !object.get_null_member ("due")) {
+            due.update_from_todoist_json (object.get_object_member ("due"));
+        }
+
+        return datetime_or_empty () != old_time;
+    }
+
+    private string datetime_or_empty () {
+        if (reminder_type == ReminderType.RELATIVE && (item == null || !item.has_due)) {
+            return "";
+        }
+
+        var dt = datetime;
+        return dt != null ? dt.to_string () : "";
     }
 
     construct {

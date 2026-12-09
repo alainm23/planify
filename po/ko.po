@@ -29,10 +29,10 @@ msgstr "섹션"
 msgid "Tasks"
 msgstr "할 일"
 
-#: core/Enum.vala:177 core/Enum.vala:548 core/Objects/Filters/Labels.vala:33
-#: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:46
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:825
-#: src/Layouts/ItemRow.vala:1266
+#: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
+#: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
+#: src/Layouts/ItemRow.vala:1270
 msgid "Labels"
 msgstr "라벨"
 
@@ -89,74 +89,78 @@ msgstr[0] "매년"
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:111
+#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:477
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:46
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:43
 msgid "CalDAV"
 msgstr ""
 
-#: core/Enum.vala:345 core/Enum.vala:545 core/Widgets/PriorityButton.vala:90
-#: src/Layouts/ItemSortFilter.vala:72 src/Layouts/ItemSortFilter.vala:111
-#: src/Views/Project/Project.vala:591 src/Views/Project/Project.vala:636
-#: src/Views/Scheduled/Scheduled.vala:236
-#: src/Views/Scheduled/Scheduled.vala:265 src/Views/Today.vala:846
-#: src/Views/Today.vala:875 src/Widgets/ItemDetailCompleted.vala:82
+#: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
+#: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
+#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
+#: src/Views/Scheduled/Scheduled.vala:237
+#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:856
+#: src/Views/Today.vala:885 src/Widgets/ItemDetailCompleted.vala:82
 msgid "Priority"
 msgstr "우선순위"
 
-#: core/Enum.vala:348
+#: core/Enum.vala:352
 msgid "Label"
 msgstr "라벨"
 
-#: core/Enum.vala:351 src/Layouts/ItemSortFilter.vala:69
-#: src/Views/Project/Project.vala:588 src/Views/Scheduled/Scheduled.vala:233
-#: src/Views/Today.vala:843
+#: core/Enum.vala:355
+msgid "Without Label"
+msgstr ""
+
+#: core/Enum.vala:358
 msgid "Due Date"
 msgstr "기한"
 
-#: core/Enum.vala:354 core/Widgets/SectionPicker/SectionButton.vala:35
+#: core/Enum.vala:361 core/Widgets/SectionPicker/SectionButton.vala:35
 #: src/Dialogs/CompletedTasks.vala:315 src/Widgets/ItemDetailCompleted.vala:80
 msgid "Section"
 msgstr "섹션"
 
-#: core/Enum.vala:357 src/Views/Today.vala:899
+#: core/Enum.vala:364 src/Views/Today.vala:909
 msgid "Assignment"
 msgstr ""
 
-#: core/Enum.vala:469
+#: core/Enum.vala:479
 msgid "Task Created"
 msgstr "작업이 복제되었습니다"
 
-#: core/Enum.vala:472
+#: core/Enum.vala:482
 msgid "Task Updated"
 msgstr "작업이 복제되었습니다"
 
-#: core/Enum.vala:536
+#: core/Enum.vala:546
 msgid "Content"
 msgstr ""
 
-#: core/Enum.vala:539 src/Dialogs/Project.vala:151 src/Dialogs/Section.vala:91
-#: src/Layouts/ItemRow.vala:2106 src/Layouts/ItemSidebarView.vala:184
+#: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
+#: src/Layouts/ItemRow.vala:2152 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "설명"
 
-#: core/Enum.vala:542 core/Objects/Filters/Scheduled.vala:48
+#: core/Enum.vala:552 core/Objects/Filters/Scheduled.vala:48
 msgid "Scheduled"
 msgstr "일정"
 
-#: core/Enum.vala:551 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:806 src/Layouts/ItemBoard.vala:819
-#: src/Layouts/ItemRow.vala:1245 src/Layouts/ItemRow.vala:1260
+#: core/Enum.vala:561 core/Widgets/PinButton.vala:47
+#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
+#: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
 msgid "Pin"
 msgstr "고정"
 
-#: core/Enum.vala:554 core/Widgets/DeadlineButton.vala:152
-#: src/Services/ExportService.vala:57
+#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:158
+#: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
+#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Today.vala:853
 msgid "Deadline"
 msgstr ""
 
-#: core/Enum.vala:557
+#: core/Enum.vala:567
 msgid "Parent task"
 msgstr ""
 
@@ -195,7 +199,7 @@ msgstr "날짜 없음"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Views/Today.vala:259
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
 msgid "Completed"
 msgstr "완료됨"
 
@@ -207,8 +211,8 @@ msgstr "완료됨"
 msgid "logbook"
 msgstr "기록"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:258
-#: core/Utils/Util.vala:615
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -230,19 +234,19 @@ msgstr "라벨"
 msgid "Pinboard"
 msgstr "게시판"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:117
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "우선순위 1: 높음"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:119
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "우선순위 2: 보통"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:121
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "우선순위 3: 낮음"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:123
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "우선순위 4: 없음"
 
@@ -280,13 +284,13 @@ msgstr "예정된"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:261 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:813
-#: src/Layouts/ItemRow.vala:1252 src/Layouts/ItemSortFilter.vala:82
-#: src/Layouts/ItemSortFilter.vala:264 src/Views/Project/Project.vala:603
-#: src/Views/Project/Project.vala:796 src/Views/Today.vala:212
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemRow.vala:1256 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
+#: src/Views/Project/Project.vala:805 src/Views/Today.vala:213
 msgid "Today"
 msgstr "오늘"
 
@@ -297,8 +301,8 @@ msgstr "오늘"
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
-#: core/Widgets/DeadlineButton.vala:217 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:816 src/Layouts/ItemRow.vala:1255
+#: core/Widgets/DeadlineButton.vala:223 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 msgid "Tomorrow"
 msgstr "내일"
 
@@ -322,24 +326,24 @@ msgstr "라벨 없음"
 msgid "unlabeled"
 msgstr "라벨 없음"
 
-#: core/Objects/Item.vala:1751 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1776
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "작업이 클립보드에 복사되었습니다"
 
-#: core/Objects/Item.vala:1793
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:1809
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2213 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "작업이 %s(으)로 이동되었습니다"
@@ -350,71 +354,72 @@ msgstr "작업이 %s(으)로 이동되었습니다"
 msgid "Delete Label %s"
 msgstr "라벨 %s 삭제"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:907
-#: core/Objects/Section.vala:432
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:206
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:283
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:916
+#: core/Objects/Section.vala:446
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 msgid "This can not be undone"
 msgstr "이 작업은 취소할 수 없습니다"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:910
-#: core/Objects/Project.vala:990 core/Objects/Section.vala:435
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:479
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:919
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:638
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:118
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:208
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:285
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:384
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:107
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:63
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:117
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
 #: src/Services/BackupManager.vala:288 src/Views/Filter.vala:815
-#: src/Views/Project/Project.vala:550
+#: src/Views/Project/Project.vala:558
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:344
+#: src/Widgets/MultiSelectToolbar.vala:396
 msgid "Cancel"
 msgstr "취소"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:911
-#: core/Objects/Section.vala:436 core/QuickAddCore.vala:1033
-#: core/Widgets/DeadlineButton.vala:242 src/Dialogs/CompletedTasks.vala:173
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:209
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:286
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:920
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
+#: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
-#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:551
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:276
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:559
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:328
+#: src/Widgets/MultiSelectToolbar.vala:397
 msgid "Delete"
 msgstr "삭제"
 
-#: core/Objects/Project.vala:870
+#: core/Objects/Project.vala:879
 msgid "The project was copied to the Clipboard."
 msgstr "프로젝트가 클립보드에 복사되었습니다."
 
 # # c-format
-#: core/Objects/Project.vala:906
+#: core/Objects/Project.vala:915
 #, c-format
 msgid "Delete Project %s?"
 msgstr "프로젝트 %s을(를) 삭제하시겠습니까?"
 
-#: core/Objects/Project.vala:986 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "보관하시겠습니까?"
 
 # # c-format
-#: core/Objects/Project.vala:987 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s 및 모든 작업이 보관됩니다."
 
-#: core/Objects/Project.vala:991 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:716 src/Views/Project/Project.vala:399
+#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
 msgstr "보관"
 
@@ -424,26 +429,33 @@ msgid "%s · Next occurrence"
 msgstr ""
 
 # # c-format
-#: core/Objects/Section.vala:431
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "섹션 %s 삭제"
 
-#: core/Objects/Source.vala:60
+#: core/Objects/Source.vala:85
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:44
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:38
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:263
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:271
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:288
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:262
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:270
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:287
 msgid "Todoist"
 msgstr "Todoist"
+
+#: core/Objects/Source.vala:94
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:47
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
+msgid "Google Tasks"
+msgstr ""
 
 #: core/QuickAddCore.vala:154
 #, fuzzy
 msgid "Task added successfully!"
 msgstr "프로젝트가 성공적으로 추가되었습니다!"
 
-#: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:405
+#: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "할 일 이름"
@@ -452,7 +464,7 @@ msgstr "할 일 이름"
 msgid "This field is required"
 msgstr ""
 
-#: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:139
+#: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
 msgid "Add a description…"
 msgstr "설명"
 
@@ -478,19 +490,19 @@ msgstr "우선순위를 설정하세요"
 msgid "Add Reminders"
 msgstr "리마인더 추가"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:957
-#: src/Layouts/ItemRow.vala:2183
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2229
 msgid "Add Attachments"
 msgstr "첨부 팡리 추가"
 
 #: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:622
-#: src/Layouts/SectionRow.vala:709 src/Views/Scheduled/ScheduledDay.vala:148
+#: src/Layouts/SectionRow.vala:715 src/Views/Scheduled/ScheduledDay.vala:148
 #: src/Views/Scheduled/ScheduledMonth.vala:137
 #: src/Views/Scheduled/ScheduledRange.vala:147 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
 msgstr "작업 추가"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr ""
 
@@ -507,160 +519,172 @@ msgstr ""
 "죄송합니다, 빠른 추가 기능으로 가능한 프로젝트를 찾을 수 없습니다. Planify의 "
 "기본 프로젝트를 생성해 보세요."
 
-#: core/QuickAddCore.vala:944 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "첨부 팡리 추가"
 
-#: core/QuickAddCore.vala:976 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr ""
 
-#: core/QuickAddCore.vala:1077 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr ""
 
-#: core/QuickAddCore.vala:1687 src/MainWindow.vala:809
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "키보드 단축키"
 
-#: core/QuickAddCore.vala:1693
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr ""
 
-#: core/QuickAddCore.vala:1707
+#: core/QuickAddCore.vala:1764
 #, fuzzy
 msgid "Set priority"
 msgstr "우선순위를 설정하세요"
 
-#: core/QuickAddCore.vala:1707
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr ""
 
-#: core/QuickAddCore.vala:1708
+#: core/QuickAddCore.vala:1765
 #, fuzzy
 msgid "Add labels"
 msgstr "라벨 추가"
 
-#: core/QuickAddCore.vala:1708
+#: core/QuickAddCore.vala:1765
 #, fuzzy
 msgid "Opens label selector"
 msgstr "라벨 열기"
 
-#: core/QuickAddCore.vala:1709
+#: core/QuickAddCore.vala:1766
 #, fuzzy
 msgid "Assign project"
 msgstr "프로젝트 추가"
 
-#: core/QuickAddCore.vala:1709
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr ""
 
-#: core/QuickAddCore.vala:1710
+#: core/QuickAddCore.vala:1767
 #, fuzzy
 msgid "Set reminder"
 msgstr "시기적절한 리마인더를 설정하세요!"
 
-#: core/QuickAddCore.vala:1710
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr ""
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr ""
 
-#: core/QuickAddCore.vala:1731
+#: core/QuickAddCore.vala:1788
 #, fuzzy
 msgid "Tip"
 msgstr "상단"
 
-#: core/QuickAddCore.vala:1731
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:290
+#: core/Services/CalDAV/CalDAVClient.vala:130
+msgid "Couldn't reach the server. Check your connection and try again."
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:665
 #, fuzzy, c-format
 msgid "Loading tasks for %s…"
 msgstr "로딩 중…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:301
-#: core/Services/CalDAV/CalDAVClient.vala:327
+#: core/Services/CalDAV/CalDAVClient.vala:676
+#: core/Services/CalDAV/CalDAVClient.vala:702
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:320
+#: core/Services/CalDAV/CalDAVClient.vala:695
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:695
+#: core/Services/CalDAV/CalDAVClient.vala:1190
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:750
+#: core/Services/CalDAV/CalDAVClient.vala:1262
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:754
+#: core/Services/CalDAV/CalDAVClient.vala:1266
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:788
-#: core/Services/CalDAV/CalDAVClient.vala:834
+#: core/Services/CalDAV/CalDAVClient.vala:1325
+#: core/Services/CalDAV/CalDAVClient.vala:1380
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:185
+#: core/Services/CalDAV/CalDAVClient.vala:1431
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
+#: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:195
-#: core/Services/CalDAV/Providers/Nextcloud.vala:67
+#: core/Services/CalDAV/Core.vala:201
+#: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:206 core/Services/CalDAV/Core.vala:257
+#: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:266
+#: core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:281
+#: core/Services/CalDAV/Core.vala:291
 #, fuzzy, c-format
 msgid "Syncing %s…"
 msgstr "동기화 중..."
 
-#: core/Services/CalDAV/Core.vala:302
+#: core/Services/CalDAV/Core.vala:312
 #, fuzzy
 msgid "Sync completed"
 msgstr "완료됨"
 
-#: core/Services/CalDAV/Core.vala:359
+#: core/Services/CalDAV/Core.vala:372
+#: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:360
+#: core/Services/CalDAV/Core.vala:373
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:367
+#: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
 msgstr ""
 
-#: core/Services/CalDAV/Core.vala:368
+#: core/Services/CalDAV/Core.vala:381
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
@@ -670,36 +694,87 @@ msgstr ""
 msgid "On this computer"
 msgstr "이 컴퓨터에서"
 
-#: core/Services/Todoist/Todoist.vala:606 src/Widgets/ErrorView.vala:187
+#: core/Services/GoogleTasks/GoogleTasks.vala:77
+msgid "This Google account is already added"
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
+msgid "Google didn't delete this list. The default list can't be deleted."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
+msgid ""
+"Your Google session has expired. Please remove and re-add your account in "
+"Preferences."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
+msgid "This sign-in link isn't valid anymore. Please try again from Planify."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
+msgid "Access was denied"
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
+msgid "Sign-in was cancelled. You can close this tab."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
+msgid "Something went wrong. Please try again from Planify."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
+msgid "You're signed in. You can close this tab and go back to Planify."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
+msgid "Sign-in took too long"
+msgstr ""
+
+#: core/Services/Todoist/Todoist.vala:159
+#, c-format
+msgid ""
+"Todoist is limiting how often Planify can sync.\n"
+"Syncing will resume automatically at %s.\n"
+"Changes you make in the meantime are saved\n"
+"and will be synced then."
+msgstr ""
+
+#: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
 msgstr "요청이 잘못되었습니다."
 
-#: core/Services/Todoist/Todoist.vala:607 src/Widgets/ErrorView.vala:188
+#: core/Services/Todoist/Todoist.vala:1057 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "인증이 필요하지만 실패했거나 아직 제공되지 않았습니다."
 
-#: core/Services/Todoist/Todoist.vala:608 src/Widgets/ErrorView.vala:189
+#: core/Services/Todoist/Todoist.vala:1058 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
 msgstr "요청은 유효하지만 금지된 항목에 대한 것입니다."
 
-#: core/Services/Todoist/Todoist.vala:609 src/Widgets/ErrorView.vala:190
+#: core/Services/Todoist/Todoist.vala:1059 src/Widgets/ErrorView.vala:190
 msgid "The requested resource could not be found."
 msgstr "요청한 리소스를 찾을 수 없습니다."
 
-#: core/Services/Todoist/Todoist.vala:610 src/Widgets/ErrorView.vala:192
+#: core/Services/Todoist/Todoist.vala:1060 src/Widgets/ErrorView.vala:192
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "사용자가 일정 시간 내에 너무 많은 요청을 보냈습니다."
 
-#: core/Services/Todoist/Todoist.vala:611 src/Widgets/ErrorView.vala:193
+#: core/Services/Todoist/Todoist.vala:1061 src/Widgets/ErrorView.vala:193
 msgid "The request failed due to a server error."
 msgstr "서버 오류로 인해 요청이 실패했습니다."
 
-#: core/Services/Todoist/Todoist.vala:612 src/Widgets/ErrorView.vala:194
+#: core/Services/Todoist/Todoist.vala:1062 src/Widgets/ErrorView.vala:194
 msgid "The server is currently unable to handle the request."
 msgstr "서버가 현재 요청을 처리할 수 없습니다."
 
-#: core/Services/Todoist/Todoist.vala:613 src/Widgets/ErrorView.vala:197
+#: core/Services/Todoist/Todoist.vala:1063 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
 msgstr "알 수 없는 오류"
 
@@ -709,7 +784,7 @@ msgstr ""
 
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
-#: src/Layouts/SidebarSourceRow.vala:83
+#: src/Layouts/SidebarSourceRow.vala:86
 msgid ""
 "Todoist has updated their API. Please reconnect your account in Preferences "
 "to continue syncing."
@@ -719,6 +794,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "어제"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s 전"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "일"
@@ -726,12 +807,6 @@ msgstr "일"
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "day"
 msgstr "일"
-
-# # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s 전"
 
 # # c-format
 #: core/Utils/Datetime.vala:85
@@ -823,128 +898,128 @@ msgstr ""
 msgid "%b"
 msgstr ""
 
-#: core/Utils/Util.vala:41
+#: core/Utils/Util.vala:43
 msgid "Berry Red"
 msgstr "딸기색"
 
-#: core/Utils/Util.vala:42
+#: core/Utils/Util.vala:44
 msgid "Red"
 msgstr "빨간색"
 
-#: core/Utils/Util.vala:43
+#: core/Utils/Util.vala:45
 msgid "Orange"
 msgstr "주황색"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:46
 msgid "Yellow"
 msgstr "노란색"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:47
 msgid "Olive Green"
 msgstr "올리브색"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:48
 msgid "Lime Green"
 msgstr "라임색"
 
-#: core/Utils/Util.vala:47
+#: core/Utils/Util.vala:49
 msgid "Green"
 msgstr "초록색"
 
-#: core/Utils/Util.vala:48
+#: core/Utils/Util.vala:50
 msgid "Mint Green"
 msgstr "민트색"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:51
 msgid "Teal"
 msgstr "청록색"
 
-#: core/Utils/Util.vala:50
+#: core/Utils/Util.vala:52
 msgid "Sky Blue"
 msgstr "하늘색"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:53
 msgid "Light Blue"
 msgstr "연하늘색"
 
-#: core/Utils/Util.vala:52
+#: core/Utils/Util.vala:54
 msgid "Blue"
 msgstr "파란색"
 
-#: core/Utils/Util.vala:53
+#: core/Utils/Util.vala:55
 msgid "Grape"
 msgstr "포도색"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:56
 msgid "Violet"
 msgstr "보라색"
 
-#: core/Utils/Util.vala:55
+#: core/Utils/Util.vala:57
 msgid "Lavender"
 msgstr "라벤더색"
 
-#: core/Utils/Util.vala:56
+#: core/Utils/Util.vala:58
 msgid "Magenta"
 msgstr "자홍색"
 
-#: core/Utils/Util.vala:57
+#: core/Utils/Util.vala:59
 msgid "Salmon"
 msgstr "살몬색"
 
-#: core/Utils/Util.vala:58
+#: core/Utils/Util.vala:60
 msgid "Charcoal"
 msgstr "차콜색"
 
-#: core/Utils/Util.vala:59
+#: core/Utils/Util.vala:61
 msgid "Grey"
 msgstr "회색"
 
-#: core/Utils/Util.vala:60
+#: core/Utils/Util.vala:62
 msgid "Taupe"
 msgstr "회갈색"
 
-#: core/Utils/Util.vala:218
+#: core/Utils/Util.vala:220
 msgid "Light"
 msgstr "밝은색"
 
-#: core/Utils/Util.vala:221
+#: core/Utils/Util.vala:223
 msgid "Dark"
 msgstr "어두운색"
 
-#: core/Utils/Util.vala:224
+#: core/Utils/Util.vala:226
 msgid "Dark Blue"
 msgstr "남색"
 
-#: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
-#: src/Views/Today.vala:894 src/Widgets/ItemChangeHistoryRow.vala:268
+#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: src/Views/Today.vala:904 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "없음"
 
-#: core/Utils/Util.vala:264
+#: core/Utils/Util.vala:266
 msgid "Today + Inbox"
 msgstr "오늘 + 수신함"
 
-#: core/Utils/Util.vala:480
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr "전부 삭제"
 
-#: core/Utils/Util.vala:494
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr "처리 완료, Planify를 재시작해야 합니다."
 
-#: core/Utils/Util.vala:496
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr "확인"
 
-#: core/Utils/Util.vala:606
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr "이 컴퓨터에서"
 
-#: core/Utils/Util.vala:631
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr "Planify를 만나보세요"
 
-#: core/Utils/Util.vala:634
+#: core/Utils/Util.vala:644
 #, fuzzy
 msgid ""
 "This project shows you everything you need to know to hit the ground "
@@ -954,12 +1029,12 @@ msgstr ""
 "이 프로젝트는 시작하는 데 필요한 모든 것을 보여줍니다. 자유롭게 탐색해 보세"
 "요 - 설정에서 언제든지 프로젝트를 만들 수 있습니다."
 
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:651
 #, fuzzy
 msgid "Tap this task"
 msgstr "이 할 일을 탭하세요"
 
-#: core/Utils/Util.vala:642
+#: core/Utils/Util.vala:652
 #, fuzzy
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
@@ -967,12 +1042,12 @@ msgstr ""
 "지금 할 일을 보고 있어요! 왼쪽의 체크박스를 탭하여 완료하세요. 완료된 할 일"
 "은 프로젝트 하단에 모입니다."
 
-#: core/Utils/Util.vala:647
+#: core/Utils/Util.vala:657
 #, fuzzy
 msgid "Create a new task"
 msgstr "새 작업 생성"
 
-#: core/Utils/Util.vala:648
+#: core/Utils/Util.vala:658
 #, fuzzy
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
@@ -981,23 +1056,23 @@ msgstr ""
 "이제 당신 차례입니다. 프로젝트 하단의 '+' 버튼을 탭하고, 대기 중인 작업을 입"
 "력한 후 파란색 '저장' 버튼을 탭하세요."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:663
 #, fuzzy
 msgid "Plan this to-do for today or later"
 msgstr "이 할 일을 나중에 계획하세요"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:664
 #, fuzzy
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "이 할 일을 언제 할지 결정하려면 하단의 캘린더 버튼을 탭하세요."
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:669
 #, fuzzy
 msgid "Reorder your to-dos"
 msgstr "할 일의 순서를 변경하세요"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1005,11 +1080,11 @@ msgstr ""
 "리스트를 재정렬하려면, 할 일을 탭하고 길게 누른 후 원하는 위치로 드래그하세"
 "요."
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr "새 프로젝트를 생성하세요"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1017,11 +1092,11 @@ msgstr ""
 "할 일을 더 잘 정리하세요! 왼쪽 패널로 이동하여 '이 컴퓨터' 섹션에서 '+' 버튼"
 "을 클릭하고, 직접 프로젝트를 추가하세요."
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr "모든 과정이 완료되었습니다. 잘 하셨어요!"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:682
 #, fuzzy
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
@@ -1035,26 +1110,26 @@ msgstr ""
 "나중에 이 프로젝트로 돌아와 아래의 고급 기능을 배울 수 있습니다.\n"
 "Planify를 즐겁게 사용하시길 바랍니다!"
 
-#: core/Utils/Util.vala:686
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr "설정을 조정하세요"
 
-#: core/Utils/Util.vala:694
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr "캘린더 이벤트를 표시하세요"
 
-#: core/Utils/Util.vala:695
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
 msgstr "Planify에서 시스템의 캘린더 이벤트를 표시할 수 있습니다."
 
-#: core/Utils/Util.vala:701
+#: core/Utils/Util.vala:711
 #, fuzzy
 msgid "Enable synchronization with third-party services"
 msgstr "서드파티 서비스와의 동기화를 활성화하세요."
 
-#: core/Utils/Util.vala:702
+#: core/Utils/Util.vala:712
 #, fuzzy
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
@@ -1063,15 +1138,15 @@ msgstr ""
 "Planify는 로컬에서만 작업을 생성할 수 있을 뿐만 아니라, Todoist 계정과도 동기"
 "화할 수 있습니다. '설정' 🡒 '계정'으로 이동하세요."
 
-#: core/Utils/Util.vala:710
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr "생산성을 향상하세요"
 
-#: core/Utils/Util.vala:718
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr "플러스 버튼을 드래그하세요!"
 
-#: core/Utils/Util.vala:719
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1079,11 +1154,11 @@ msgstr ""
 "각 화면 하단에 있는 파란 버튼은 보기보다 강력합니다: 이동할 수 있도록 설계되"
 "었습니다! 위로 드래그하여 원하는 곳에 작업을 생성하세요."
 
-#: core/Utils/Util.vala:725
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr ""
 
-#: core/Utils/Util.vala:726
+#: core/Utils/Util.vala:736
 #, fuzzy
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
@@ -1092,79 +1167,79 @@ msgstr ""
 "태그를 사용하면 Planify에서 워크플로우를 개선할 수 있습니다. 태그를 추가하려"
 "면 하단의 태그 버튼을 클릭하세요."
 
-#: core/Utils/Util.vala:732
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr "시기적절한 리마인더를 설정하세요!"
 
-#: core/Utils/Util.vala:733
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr ""
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr "💼️업무"
 
-#: core/Utils/Util.vala:750
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr "🎒️학교"
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr "👉️할당됨"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr "🏡️집"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍️️확인 필요"
 
-#: core/Utils/Util.vala:826 src/Layouts/ItemBoard.vala:1286
-#: src/Layouts/ItemRow.vala:1701 src/Layouts/ItemRow.vala:1845
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:439
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
+#: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:971
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "작업이 복제되었습니다"
 
-#: core/Utils/Util.vala:1007
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "섹션이 복제되었습니다"
 
-#: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "프로젝트가 복제되었습니다"
 
-#: core/Utils/Util.vala:1101 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr ""
 
-#: core/Utils/Util.vala:1104 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1107 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1110 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1113 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr ""
 
-#: core/Utils/Util.vala:1116 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr ""
 
-#: core/Utils/Util.vala:1119 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr ""
 
@@ -1220,36 +1295,43 @@ msgstr "날짜 선택"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "일"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "월"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "화"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "수"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "목"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "금"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "토"
 
@@ -1291,39 +1373,39 @@ msgstr "토요일"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:131
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "시간"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
-#: src/Layouts/ItemBoard.vala:728 src/Layouts/ItemRow.vala:1194
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
+#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "까지"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1197
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "동안"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1197
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "횟수"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1197
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "시간"
 
@@ -1339,7 +1421,7 @@ msgid "Type a date…"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:403
-#: core/Widgets/DeadlineButton.vala:219
+#: core/Widgets/DeadlineButton.vala:225
 msgid "Next week"
 msgstr "다음 주"
 
@@ -1441,8 +1523,8 @@ msgid "After"
 msgstr "후에"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:886
-#: src/Layouts/ItemRow.vala:1350
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
+#: src/Layouts/ItemRow.vala:1354
 msgid "Apply"
 msgstr ""
 
@@ -1488,48 +1570,50 @@ msgstr[0] ""
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:69
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:78
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
+#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:852
 msgid "Date"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:135
+#: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:141
 msgid "Set Deadline"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:90
-#: core/Widgets/DeadlineButton.vala:97 core/Widgets/DeadlineButton.vala:104
-#: core/Widgets/DeadlineButton.vala:139
+#: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:96
+#: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
+#: core/Widgets/DeadlineButton.vala:145
 msgid "The latest date to complete this task"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:157
+#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:163
 msgid "What is the latest date to complete this?"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:218
+#: core/Widgets/DeadlineButton.vala:224
 msgid "In 3 days"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:220
+#: core/Widgets/DeadlineButton.vala:226
 msgid "In 2 weeks"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:221
+#: core/Widgets/DeadlineButton.vala:227
 msgid "In a month"
 msgstr ""
 
@@ -1543,7 +1627,11 @@ msgstr "라벨 선택"
 msgid "Label not found: Create '%s'"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:85
+#: core/Widgets/LabelPicker/LabelRow.vala:99
+msgid "Excluded"
+msgstr ""
+
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
 "Your list of filters will show up here. Create one by entering the name and "
 "pressing the Enter key."
@@ -1551,56 +1639,56 @@ msgstr "여기에 알림 목록이 표시됩니다. '+' 버튼을 클릭하여 �
 
 # c-format
 # c-format
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:86
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:64
 #, fuzzy, c-format
 msgid "Create '%s'"
 msgstr "추가 생성"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:125
 msgid "Your list of filters will show up here."
 msgstr "여기에 알림 목록이 표시됩니다. '+' 버튼을 클릭하여 알림을 추가하세요."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:129
 #: core/Widgets/SectionPicker/SectionPicker.vala:39
 #: src/Dialogs/CompletedTasks.vala:63
 msgid "Search"
 msgstr "검색"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:129
 msgid "Search or Create"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:119
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:140
 msgid "Hide unused labels"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:338
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:383
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:662
 msgid "No Labels"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
 msgid "Label color"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:652
 msgid "All Hidden"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:653
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:660
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2116
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr ""
 
@@ -1648,61 +1736,61 @@ msgid "Type a search"
 msgstr "검색 입력"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:97
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:125
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:98
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:126
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 msgid "Reminders"
 msgstr "리마인더"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:99
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:100
 msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr "여기에 알림 목록이 표시됩니다. '+' 버튼을 클릭하여 알림을 추가하세요."
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:145
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:191
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:192
 msgid "Add Reminder"
 msgstr "리마인더 추가"
 
 # # c-format
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:195
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 #, fuzzy
 msgid "In 5 minutes"
 msgstr "%d분마다"
 
 # # c-format
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 #, fuzzy
 msgid "In 15 minutes"
 msgstr "%d분마다"
 
 # # c-format
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 #, fuzzy
 msgid "In 30 minutes"
 msgstr "%d분마다"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 1 hour"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 3 hours"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:201
 msgid "In 6 hours"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:241
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:257
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
 msgstr ""
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:268
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
 msgstr ""
 
@@ -1733,12 +1821,12 @@ msgid "To Do"
 msgstr "할 일"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
-#: src/Layouts/ItemBoard.vala:828 src/Layouts/ItemRow.vala:1269
-#: src/Services/Notification.vala:194
+#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "완료"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1747,7 +1835,7 @@ msgstr ""
 "을 보낼 수 있도록 실행됩니다."
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:468
 msgid "Calendar Sync"
 msgstr ""
 
@@ -1840,33 +1928,33 @@ msgid "No completed tasks yet."
 msgstr "완료된 작업 표시"
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:540
-#: src/Views/Project/Project.vala:661
+#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:548
+#: src/Views/Project/Project.vala:670
 msgid "Delete All Completed Tasks"
 msgstr "모든 완료된 작업 삭제"
 
 # # c-format
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:543
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
 #, fuzzy, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
 msgstr[0] "%d개의 완료된 작업 및 하위 작업을 프로젝트 %s에서 삭제합니다"
 
-#: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:130
-#: src/Views/Project/Project.vala:697 src/Views/Scheduled/Scheduled.vala:276
-#: src/Views/Today.vala:910
+#: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
+#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:277
+#: src/Views/Today.vala:920
 msgid "Filter By"
 msgstr "필터 기준"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:821
-#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemSortFilter.vala:87
-#: src/Layouts/ItemSortFilter.vala:279 src/Views/Project/Project.vala:608
-#: src/Views/Project/Project.vala:806
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
+#: src/Views/Project/Project.vala:815
 msgid "No Date"
 msgstr "날짜 없음"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:90
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:95
 msgid "Done"
 msgstr "완료"
 
@@ -1874,7 +1962,7 @@ msgstr "완료"
 msgid "Next Week"
 msgstr "다음 주"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1424
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr ""
@@ -1916,16 +2004,20 @@ msgstr "라벨 추가"
 msgid "Update Label"
 msgstr "라벨 업데이트"
 
-#: src/Dialogs/LabelPicker.vala:62
+#: src/Dialogs/LabelPicker.vala:69
 msgid "Filter"
 msgstr "필터"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:814
+#: src/Dialogs/LabelPicker.vala:79
+msgid "Right-click a label to exclude it"
+msgstr ""
+
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "보관된 프로젝트"
 
 #: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
-#: src/Layouts/SectionRow.vala:712 src/Views/Project/Project.vala:392
+#: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
 msgid "Manage Sections"
 msgstr "섹션 관리"
 
@@ -1934,9 +2026,9 @@ msgstr "섹션 관리"
 msgid "You can sort your sections by dragging and dropping"
 msgstr "끌어다 놓기로 보기를 정렬할 수 있습니다"
 
-#: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:46
-#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:359
-#: src/Views/Project/Project.vala:390
+#: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
+#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
+#: src/Views/Project/Project.vala:398
 msgid "New Section"
 msgstr "새 섹션"
 
@@ -1953,80 +2045,80 @@ msgid "Archived"
 msgstr "보관됨"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:35
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:69
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:73
 #: src/Dialogs/Preferences/PreferencesWindow.vala:49
 msgid "Accounts"
 msgstr "계정"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:65
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:69
 msgid "Add Source"
 msgstr "소스"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:73
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:97
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 #, fuzzy
 msgid "Inbox Page"
 msgstr "수신함"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:227
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:234
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:282
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
 msgstr[0] ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:411
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:778
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:484
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:494
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:512
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:516
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:524
 msgid "Reconnect"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:634
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:642
 msgid "Cannot Hide This Account"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:635
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:643
 msgid ""
 "This account contains your current Inbox project. Please change your Inbox "
 "project first."
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:639
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:385
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 #, fuzzy
 msgid "Change Inbox"
 msgstr "수신함 열기"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:748
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:756
 #, fuzzy
 msgid "Syncing…"
 msgstr "동기화 중..."
@@ -2040,7 +2132,7 @@ msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:74
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:73
 msgid "Server URL"
 msgstr "서버 URL"
 
@@ -2072,9 +2164,42 @@ msgid "Hide advanced options"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:111
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
 msgid "Log In"
 msgstr "로그인"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
+msgid "Connect to Google Tasks"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
+msgid "Sign in with your Google account in the browser to sync your tasks"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
+msgid "Sign in with Browser"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
+msgid "Your tasks are stored on this device and in your Google account."
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:302
+msgid "Privacy Policy"
+msgstr "개인정보 보호정책"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:127
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:254
+msgid "Waiting for login…"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
+msgid ""
+"Finish signing in in your browser. You can close the tab when it's done."
+msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 #, fuzzy
@@ -2088,181 +2213,162 @@ msgid ""
 "tasks that you'll organize later"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:58
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:79
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:78
 msgid "https://cloud.example.com"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:84
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:83
 msgid "https://example.com/nextcloud"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:101
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:100
 msgid "URL examples"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:277
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:285
 msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:281
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:29
-#: src/Dialogs/Project.vala:181
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:31
+#: src/Dialogs/Project.vala:183
 msgid "Source"
 msgstr "소스"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:74
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:82
 msgid "Display Name"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:80
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:88
 msgid "Sync Server"
 msgstr "동기화 서버"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:83
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"이 설정을 활성화하여 Planify가 15분마다 Todoist 계정과 자동으로 동기화되도록 "
-"하세요"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:96
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
 msgstr "마지막 동기화"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:121
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:122
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:141
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:157
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:222
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:259
 #, fuzzy
 msgid "Delete Source"
 msgstr "섹션 삭제"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:205
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:282
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:242
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:328
 msgid "Delete Source?"
 msgstr "섹션 삭제"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:338
-msgid "Client Certificate (mTLS)"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:339
-msgid ""
-"Use a client certificate to authenticate with servers that require mutual TLS"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:354
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:380
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:381
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:436
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:93
 msgid "Sign in with your Todoist account to sync your tasks"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
-msgid "Sign in with Browser"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:112
 msgid "Use API Token instead"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:155
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:154
 msgid "API Token"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:160
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:159
 msgid "Connect using your personal Todoist API token"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:176
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:175
 msgid "Paste your API token"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:181
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:180
 msgid "Connect"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:188
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:187
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:193
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:192
 msgid "2. Copy your API token"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:198
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:197
 msgid "3. Paste it in the field above"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:216
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:215
 msgid "How to get your token"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:255
-msgid "Waiting for login…"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:292
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:291
 msgid "Synchronizing…"
 msgstr "동기화 중..."
 
@@ -2434,7 +2540,7 @@ msgstr "다운로드"
 msgid "Restore Backup"
 msgstr "백업 복원"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:450
+#: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
 msgid "Sources"
 msgstr "소스"
 
@@ -2541,8 +2647,8 @@ msgid "Custom Sort Order"
 msgstr "사용자 정의 순서"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:587
-#: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:842
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
+#: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:851
 msgid "Alphabetically"
 msgstr "알파벳 순"
 
@@ -2647,7 +2753,7 @@ msgstr ""
 "시스템 설정 → 키보드 → 단축키 → 사용자 정의로 이동한 다음, 다음과 같이 새 단"
 "축키를 추가하세요:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
 msgid "Settings"
 msgstr "설정"
 
@@ -2814,7 +2920,7 @@ msgid "Check spelling in task descriptions and notes"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
-#: src/Dialogs/Project.vala:235
+#: src/Dialogs/Project.vala:237
 msgid "Enabled"
 msgstr ""
 
@@ -2827,7 +2933,7 @@ msgid ""
 "When enabled, a reminder before the task’s due time will be added by default."
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:788
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "설정"
 
@@ -2920,10 +3026,6 @@ msgstr ""
 msgid "Privacy"
 msgstr "개인정보 보호"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:302
-msgid "Privacy Policy"
-msgstr "개인정보 보호정책"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
 msgid "We have nothing on you"
 msgstr "우리는 당신에 대해 아무것도 모릅니다"
@@ -2944,26 +3046,6 @@ msgstr "모든 데이터를 삭제하시겠습니까?"
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "모든 목록, 작업 및 알림을 되돌릴 수 없게 삭제합니다"
 
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "M"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "T"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "W"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "F"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "S"
-msgstr ""
-
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
 msgstr ""
@@ -2976,7 +3058,7 @@ msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:791
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3031,7 +3113,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "추가 생성"
 
@@ -3102,7 +3184,7 @@ msgid "Pending"
 msgstr ""
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:159
+#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
 msgid "Overdue"
 msgstr "기한 초과"
 
@@ -3110,62 +3192,62 @@ msgstr "기한 초과"
 msgid "Progress"
 msgstr ""
 
-#: src/Dialogs/Project.vala:62 src/Layouts/Sidebar.vala:123
+#: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 msgid "New Project"
 msgstr "새 프로젝트"
 
-#: src/Dialogs/Project.vala:70 src/Layouts/ProjectRow.vala:703
-#: src/Views/Project/Project.vala:387
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:703
+#: src/Views/Project/Project.vala:395
 msgid "Edit Project"
 msgstr "프로젝트 편집"
 
-#: src/Dialogs/Project.vala:115
+#: src/Dialogs/Project.vala:117
 msgid "Give your project a name"
 msgstr "프로젝트 이름 지정"
 
-#: src/Dialogs/Project.vala:126
+#: src/Dialogs/Project.vala:128
 msgid "Use Emoji"
 msgstr "이모지 사용"
 
-#: src/Dialogs/Project.vala:220 src/Views/Label/LabelSourceRow.vala:56
+#: src/Dialogs/Project.vala:222 src/Views/Label/LabelSourceRow.vala:56
 msgid "Add Project"
 msgstr "프로젝트 추가"
 
-#: src/Dialogs/Project.vala:220
+#: src/Dialogs/Project.vala:222
 msgid "Update Project"
 msgstr "프로젝트 업데이트"
 
-#: src/Dialogs/Project.vala:234
+#: src/Dialogs/Project.vala:236
 msgid "Global Default"
 msgstr ""
 
-#: src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:238
 msgid "Disabled"
 msgstr ""
 
-#: src/Dialogs/Project.vala:239
+#: src/Dialogs/Project.vala:241
 msgid "Markdown Formatting"
 msgstr ""
 
-#: src/Dialogs/Project.vala:240
+#: src/Dialogs/Project.vala:242
 msgid "Override the global markdown setting for this project"
 msgstr ""
 
-#: src/Dialogs/Project.vala:264
+#: src/Dialogs/Project.vala:266
 msgid "Create as Deck Board"
 msgstr ""
 
-#: src/Dialogs/Project.vala:265
+#: src/Dialogs/Project.vala:267
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr ""
 
-#: src/Dialogs/Project.vala:576
+#: src/Dialogs/Project.vala:592
 msgid "Project added successfully!"
 msgstr "프로젝트가 성공적으로 추가되었습니다!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:824 src/Layouts/ItemRow.vala:1265
-#: src/Layouts/ItemRow.vala:1417 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
+#: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "이동"
 
@@ -3183,25 +3265,25 @@ msgstr[0] ""
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr "빠르게 프로젝트와 보기를 전환하고, 작업을 찾고, 라벨로 검색하세요"
 
-#: src/Dialogs/Section.vala:53 src/Layouts/SectionBoard.vala:623
-#: src/Layouts/SectionRow.vala:710
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:623
+#: src/Layouts/SectionRow.vala:716
 msgid "Edit Section"
 msgstr "섹션 편집"
 
-#: src/Dialogs/Section.vala:67
+#: src/Dialogs/Section.vala:69
 msgid "Section Name"
 msgstr "섹션 이름"
 
-#: src/Dialogs/Section.vala:102 src/Widgets/SectionsOrderPopover.vala:39
+#: src/Dialogs/Section.vala:104 src/Widgets/SectionsOrderPopover.vala:39
 msgid "Add Section"
 msgstr "섹션 추가"
 
-#: src/Dialogs/Section.vala:102
+#: src/Dialogs/Section.vala:104
 msgid "Update Section"
 msgstr "섹션 업데이트"
 
-#: src/Dialogs/Section.vala:244 src/Dialogs/Section.vala:258
-#: src/Dialogs/Section.vala:282 src/Dialogs/Section.vala:296
+#: src/Dialogs/Section.vala:252 src/Dialogs/Section.vala:266
+#: src/Dialogs/Section.vala:288 src/Dialogs/Section.vala:302
 #, fuzzy
 msgid "Section added"
 msgstr "섹션 이름"
@@ -3210,99 +3292,99 @@ msgstr "섹션 이름"
 msgid "Open/Close Sidebar"
 msgstr "사이드바 열기/닫기"
 
-#: src/Layouts/ItemBoard.vala:155 src/Layouts/ItemBoard.vala:806
-#: src/Layouts/ItemBoard.vala:819 src/Layouts/ItemRow.vala:1245
-#: src/Layouts/ItemRow.vala:1260
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
+#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
+#: src/Layouts/ItemRow.vala:1264
 msgid "Unpin"
 msgstr ""
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:646 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "완료되었습니다. 다음 발생: %s"
 
-#: src/Layouts/ItemBoard.vala:827 src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
 msgid "Add Subtask"
 msgstr "하위 작업 추가"
 
-#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemRow.vala:1270
+#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
 msgid "Edit"
 msgstr "편집"
 
-#: src/Layouts/ItemBoard.vala:830 src/Layouts/ItemRow.vala:1271
-#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
-#: src/Layouts/SectionRow.vala:713 src/Views/Project/Project.vala:388
+#: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:396
 msgid "Duplicate"
 msgstr "복제"
 
-#: src/Layouts/ItemBoard.vala:832 src/Layouts/ItemRow.vala:1273
-#: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1277
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "작업 삭제"
 
-#: src/Layouts/ItemBoard.vala:1136 src/Layouts/ItemRow.vala:1952
+#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
 msgid "Order changed to 'Custom sort order'"
 msgstr "정렬이 '사용자 정의 순서'로 변경되었습니다"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:1263 src/Layouts/ItemRow.vala:1678
+#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
 #, c-format
 msgid "%s was deleted"
 msgstr "%s이(가) 삭제되었습니다"
 
-#: src/Layouts/ItemBoard.vala:1264 src/Layouts/ItemRow.vala:1679
+#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
 msgid "Undo"
 msgstr "되돌리기"
 
-#: src/Layouts/ItemRow.vala:566
+#: src/Layouts/ItemRow.vala:567
 msgid "Add Subtasks"
 msgstr "하위 작업 추가"
 
-#: src/Layouts/ItemRow.vala:1074
+#: src/Layouts/ItemRow.vala:1078
 #, fuzzy
 msgid "Hide Sub-tasks"
 msgstr "하위 작업"
 
-#: src/Layouts/ItemRow.vala:1074
+#: src/Layouts/ItemRow.vala:1078
 #, fuzzy
 msgid "Show Sub-tasks"
 msgstr "하위 작업"
 
-#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1306
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "날짜 선택"
 
-#: src/Layouts/ItemRow.vala:1415 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:274
+#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:326
 msgid "Copy to Clipboard"
 msgstr "클립보드에 복사"
 
-#: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1654
+#: src/Layouts/ItemRow.vala:1670
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1837
+#: src/Layouts/ItemRow.vala:1853
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3326,8 +3408,8 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr "삭제하시겠습니까?"
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:583
-#: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:839
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
+#: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:848
 msgid "Sorting"
 msgstr "정렬"
 
@@ -3335,76 +3417,76 @@ msgstr "정렬"
 msgid "Project"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:70 src/Views/Project/Project.vala:589
-#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:844
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
+#: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:854
 msgid "Date Added"
 msgstr "추가된 날짜"
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:590
-#: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:845
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
+#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:855
 msgid "Date Modified"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:74 src/Views/Project/Project.vala:593
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
 #, fuzzy
 msgid "Ascending Order"
 msgstr "오름차순"
 
-#: src/Layouts/ItemSortFilter.vala:78 src/Views/Project/Project.vala:599
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
 msgid "Duedate"
 msgstr "기한"
 
-#: src/Layouts/ItemSortFilter.vala:81 src/Layouts/ItemSortFilter.vala:282
-#: src/Views/Project/Project.vala:602
+#: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
+#: src/Views/Project/Project.vala:611
 msgid "All (default)"
 msgstr "전체 (기본)"
 
-#: src/Layouts/ItemSortFilter.vala:83 src/Layouts/ItemSortFilter.vala:267
-#: src/Views/Project/Project.vala:604 src/Views/Project/Project.vala:798
+#: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 msgid "This Week"
 msgstr "이번 주"
 
-#: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:270
-#: src/Views/Project/Project.vala:605 src/Views/Project/Project.vala:800
+#: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 msgid "Next 7 Days"
 msgstr "다음 7일"
 
-#: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:273
-#: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:802
+#: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 msgid "This Month"
 msgstr "이번 달"
 
-#: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:276
-#: src/Views/Project/Project.vala:607 src/Views/Project/Project.vala:804
+#: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 msgid "Next 30 Days"
 msgstr "다음 30일"
 
-#: src/Layouts/ItemSortFilter.vala:92 src/Views/Project/Project.vala:614
-#: src/Views/Scheduled/Scheduled.vala:243 src/Views/Today.vala:853
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
+#: src/Views/Scheduled/Scheduled.vala:244 src/Views/Today.vala:863
 msgid "P1"
 msgstr "P1"
 
-#: src/Layouts/ItemSortFilter.vala:97 src/Views/Project/Project.vala:620
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:859
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
+#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:869
 msgid "P2"
 msgstr "P2"
 
-#: src/Layouts/ItemSortFilter.vala:102 src/Views/Project/Project.vala:626
-#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:865
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
+#: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:875
 msgid "P3"
 msgstr "P3"
 
-#: src/Layouts/ItemSortFilter.vala:107 src/Views/Project/Project.vala:632
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:871
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
+#: src/Views/Scheduled/Scheduled.vala:262 src/Views/Today.vala:881
 msgid "P4"
 msgstr "P4"
 
-#: src/Layouts/ItemSortFilter.vala:114 src/Views/Project/Project.vala:639
-#: src/Views/Scheduled/Scheduled.vala:268 src/Views/Today.vala:878
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
+#: src/Views/Scheduled/Scheduled.vala:269 src/Views/Today.vala:888
 msgid "Filter by Labels"
 msgstr "라벨로 필터링"
 
-#: src/Layouts/ItemSortFilter.vala:120 src/Views/Project/Project.vala:688
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
 msgid "Sort By"
 msgstr "정렬 기준"
 
@@ -3412,7 +3494,7 @@ msgstr "정렬 기준"
 msgid "Delete Label"
 msgstr "라벨 삭제"
 
-#: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:243
+#: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:246
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "프로젝트 정렬이 '사용자 정의 순서'로 변경되었습니다"
 
@@ -3428,7 +3510,7 @@ msgstr "즐겨찾기에 추가"
 msgid "Refresh"
 msgstr "새로고침"
 
-#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:400
+#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:408
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "프로젝트 삭제"
@@ -3449,40 +3531,40 @@ msgstr ""
 msgid "Project exported as PDF"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:89
+#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
 msgid "(No Section)"
 msgstr "(섹션 없음)"
 
-#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:250
+#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
 #, fuzzy
 msgid "Add tasks"
 msgstr "하위 작업 추가"
 
-#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:217
+#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
 #: src/Views/Filter.vala:185
 msgid "Load more"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:604 src/Layouts/SectionRow.vala:666
+#: src/Layouts/SectionBoard.vala:604 src/Layouts/SectionRow.vala:672
 #: src/Widgets/SubItems.vala:422
 #, fuzzy
 msgid "completed tasks"
 msgstr "작업 완료"
 
-#: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:711
+#: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:717
 msgid "Move Section"
 msgstr "섹션 이동"
 
-#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:714
+#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:720
 msgid "Show Completed Tasks"
 msgstr "완료된 작업 표시"
 
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:717
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:723
 #: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr "섹션 삭제"
 
-#: src/Layouts/SectionRow.vala:669 src/Views/Filter.vala:542
+#: src/Layouts/SectionRow.vala:675 src/Views/Filter.vala:542
 msgid "No more tasks"
 msgstr ""
 
@@ -3525,48 +3607,48 @@ msgid "No project available. Create one by clicking on the '+' button"
 msgstr ""
 "사용 가능한 프로젝트가 없습니다. '+' 버튼을 클릭하여 하나 만들어 보세요"
 
-#: src/Layouts/SidebarSourceRow.vala:82
+#: src/Layouts/SidebarSourceRow.vala:85
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "메인 메뉴"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "빠른 검색 열기"
 
-#: src/MainWindow.vala:343
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:345
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:812
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "Planify 정보"
 
-#: src/MainWindow.vala:887
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr ""
 
-#: src/MainWindow.vala:906 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 #, fuzzy
 msgid "Task completed"
 msgstr "완료됨"
 
-#: src/MainWindow.vala:907
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:945
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:946
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3579,7 +3661,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr ""
 
@@ -3596,34 +3678,38 @@ msgstr ""
 msgid "Delete Backup"
 msgstr "백업 삭제"
 
-#: src/Services/BackupManager.vala:457
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "백업이 성공적으로 가져와졌습니다"
 
-#: src/Services/BackupManager.vala:458
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr ""
 
-#: src/Services/BackupManager.vala:461
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr ""
 
-#: src/Services/BackupManager.vala:475
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Planify 백업 파일"
 
-#: src/Services/Notification.vala:196
+#: src/Services/Notification.vala:204
 #, fuzzy
 msgid "10m Snooze"
 msgstr "%d분마다"
 
-#: src/Services/Notification.vala:198
+#: src/Services/Notification.vala:206
 #, fuzzy
 msgid "30m Snooze"
 msgstr "%d분마다"
 
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
+msgstr ""
+
+#: src/Utils/TaskUtils.vala:146
+msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
@@ -3632,21 +3718,21 @@ msgstr ""
 
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
-#: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:92
+#: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
 msgid "View Option Menu"
 msgstr "옵션 메뉴 보기"
 
 #: src/Views/Filter.vala:206 src/Views/Filter.vala:763
 #: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:270
 #: src/Views/Project/Board.vala:121 src/Views/Project/List.vala:117
-#: src/Views/Today.vala:309
+#: src/Views/Today.vala:310
 msgid "Add Some Tasks"
 msgstr "작업 추가"
 
 #: src/Views/Filter.vala:207 src/Views/Filter.vala:764
 #: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:271
 #: src/Views/Project/Board.vala:122 src/Views/Project/List.vala:118
-#: src/Views/Today.vala:310
+#: src/Views/Today.vala:311
 #, fuzzy
 msgid "Press 'a' to create a new task"
 msgstr "새 작업을 생성하려면 a를 누르세요"
@@ -3749,60 +3835,60 @@ msgstr "프로젝트 작업"
 msgid "New Task"
 msgstr "새 작업 위치"
 
-#: src/Views/Project/Project.vala:357
+#: src/Views/Project/Project.vala:365
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
-#: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:421
+#: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 msgid "Project Deadline"
 msgstr ""
 
-#: src/Views/Project/Project.vala:394
+#: src/Views/Project/Project.vala:402
 msgid "Select"
 msgstr "선택"
 
-#: src/Views/Project/Project.vala:395
+#: src/Views/Project/Project.vala:403
 msgid "Paste"
 msgstr "붙여넣기"
 
-#: src/Views/Project/Project.vala:396 src/Views/Project/Project.vala:515
+#: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
 msgid "Expand All"
 msgstr "모두 확장"
 
-#: src/Views/Project/Project.vala:519
+#: src/Views/Project/Project.vala:527
 msgid "Collapse All"
 msgstr "모두 축소"
 
-#: src/Views/Project/Project.vala:565
+#: src/Views/Project/Project.vala:573
 msgid "List"
 msgstr "리스트"
 
-#: src/Views/Project/Project.vala:571
+#: src/Views/Project/Project.vala:579
 msgid "Board"
 msgstr "보드"
 
-#: src/Views/Project/Project.vala:586
+#: src/Views/Project/Project.vala:594
 msgid "Custom sort order"
 msgstr "사용자 정의 순서"
 
-#: src/Views/Project/Project.vala:643 src/Views/Today.vala:902
+#: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
 msgid "Show Completed"
 msgstr ""
 
-#: src/Views/Project/Project.vala:644 src/Views/Today.vala:903
+#: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
 msgid "Display completed tasks in the list"
 msgstr ""
 
-#: src/Views/Project/Project.vala:650
+#: src/Views/Project/Project.vala:659
 #, fuzzy
 msgid "Search completed tasks"
 msgstr "완료된 작업 표시"
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:167
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
 msgid "Reschedule"
 msgstr "일정 변경"
 
-#: src/Views/Today.vala:887
+#: src/Views/Today.vala:897
 msgid "Me"
 msgstr ""
 
@@ -4041,43 +4127,43 @@ msgstr ""
 msgid "Completed At"
 msgstr "완료됨"
 
-#: src/Widgets/MultiSelectToolbar.vala:67
+#: src/Widgets/MultiSelectToolbar.vala:72
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:272
+#: src/Widgets/MultiSelectToolbar.vala:324
 msgid "Mark as Completed"
 msgstr "완료로 표시"
 
-#: src/Widgets/MultiSelectToolbar.vala:314
+#: src/Widgets/MultiSelectToolbar.vala:366
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:325
+#: src/Widgets/MultiSelectToolbar.vala:377
 msgid "Delete To-Do"
 msgstr "할 일 삭제"
 
-#: src/Widgets/MultiSelectToolbar.vala:326
+#: src/Widgets/MultiSelectToolbar.vala:378
 msgid "Are you sure you want to delete this to-do?"
 msgstr "이 할 일을 삭제하시겠습니까?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:329
+#: src/Widgets/MultiSelectToolbar.vala:381
 #, fuzzy, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d개의 할 일을 삭제하시겠습니까"
 
-#: src/Widgets/MultiSelectToolbar.vala:335
+#: src/Widgets/MultiSelectToolbar.vala:387
 #, fuzzy, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "이 할 일을 삭제하시겠습니까?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:501
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4088,18 +4174,18 @@ msgstr[0] "작업이 %s(으)로 이동되었습니다"
 msgid "New version available!"
 msgstr "사용할 수 없음"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
 msgstr ""
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 #, fuzzy
 msgid "Update Now"
 msgstr "업데이트된 시간"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr ""
 
@@ -4270,6 +4356,13 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "이 설정을 활성화하여 Planify가 15분마다 Todoist 계정과 자동으로 동기화되도"
+#~ "록 하세요"
 
 # # c-format
 #, fuzzy

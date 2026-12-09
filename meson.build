@@ -1,7 +1,7 @@
 project(
   'io.github.alainm23.planify',
   'vala', 'c',
-  version: '4.20.0'
+  version: '4.21.3'
 )
 
 ###########
@@ -102,6 +102,10 @@ if get_option('goa')
     if not goa_dep.found()
         error('goa-1.0 requested but not found')
     endif
+endif
+
+if get_option('google-tasks')
+    add_project_arguments('-D', 'WITH_GOOGLE_TASKS', language: 'vala')
 endif
 
 ############

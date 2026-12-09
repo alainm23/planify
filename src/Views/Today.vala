@@ -21,6 +21,7 @@
 
 public class Views.Today : Adw.Bin {
     private Layouts.HeaderBar headerbar;
+    private Widgets.ScheduleButton reschedule_button;
     private Gtk.Label title_label;
     private Gtk.Label date_label;
     #if WITH_EVOLUTION
@@ -164,7 +165,7 @@ public class Views.Today : Adw.Bin {
 
         overdue_label.add_css_class ("font-bold");
 
-        var reschedule_button = new Widgets.ScheduleButton (_("Reschedule")) {
+        reschedule_button = new Widgets.ScheduleButton (_("Reschedule")) {
             visible_clear_button = false,
             visible_no_date = true
         };
@@ -437,6 +438,10 @@ public class Views.Today : Adw.Bin {
                 return true;
             }
 
+            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+                return false;
+            }
+
             // Check assignment filters (AND logic - must pass if any are enabled)
             bool has_assignment_filter = false;
             bool passes_assignment_filter = false;
@@ -480,6 +485,10 @@ public class Views.Today : Adw.Bin {
 
             if (Objects.Filters.Today.get_default ().filters.size <= 0) {
                 return true;
+            }
+
+            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+                return false;
             }
 
             // Check assignment filters (AND logic - must pass if any are enabled)
@@ -840,7 +849,8 @@ public class Views.Today : Adw.Bin {
             selected = Services.Settings.get_default ().settings.get_string ("today-sort-order")
         };
         sorted_by_item.add_item (_("Alphabetically"), SortedByType.NAME.to_string ());
-        sorted_by_item.add_item (_("Due Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Deadline"), SortedByType.DEADLINE.to_string ());
         sorted_by_item.add_item (_("Date Added"), SortedByType.ADDED_DATE.to_string ());
         sorted_by_item.add_item (_("Date Modified"), SortedByType.UPDATED_DATE.to_string ());
         sorted_by_item.add_item (_("Priority"), SortedByType.PRIORITY.to_string ());
@@ -945,42 +955,7 @@ public class Views.Today : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels_list (Services.Store.instance ().labels);
-            dialog.labels = _labels;
-
-            signal_map[dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    Objects.Filters.Today.get_default ().add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    Objects.Filters.Today.get_default ().remove_filter (filter);
-                }
-            })] = dialog;
-
-            dialog.present (Planify._instance.main_window);
+            Dialogs.LabelPicker.present_filter (Objects.Filters.Today.get_default ());
         })] = labels_filter;
 
         signal_map[assignment_filter.filter_change.connect ((filter, active) => {
@@ -1009,6 +984,7 @@ public class Views.Today : Adw.Bin {
     }
 
     public void clean_up () {
+        reschedule_button.clean_up ();
         listbox.set_filter_func (null);
         listbox.set_sort_func (null);
 

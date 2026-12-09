@@ -75,15 +75,19 @@ namespace PlanifyCLI {
         }
 
         string? error_message;
+        // Completion is sent on its own by complete_item; the other changes go in one update.
+        bool fields_changed = false;
 
         // Update content if provided
         if (args.content != null && args.content.strip () != "") {
             item.content = args.content.strip ();
+            fields_changed = true;
         }
 
         // Update description if provided
         if (args.description != null) {
             item.description = args.description.strip ();
+            fields_changed = true;
         }
 
         // Update priority if provided
@@ -94,6 +98,7 @@ namespace PlanifyCLI {
             }
             // Convert user-friendly priority (1=high, 4=none) to internal format (4=high, 1=none)
             item.priority = 5 - args.priority;
+            fields_changed = true;
         }
 
         // Update due date if provided
@@ -105,6 +110,7 @@ namespace PlanifyCLI {
             }
             if (due_datetime != null) {
                 item.due.date = Utils.Datetime.get_todoist_datetime_format (due_datetime);
+                fields_changed = true;
             }
         }
 
@@ -151,6 +157,7 @@ namespace PlanifyCLI {
 
                 if (item.section_id != target_section.id) {
                     item.section_id = target_section.id;
+                    fields_changed = true;
                 }
             }
         }
@@ -162,6 +169,7 @@ namespace PlanifyCLI {
                 return 1;
             }
             item.parent_id = args.parent_id.strip ();
+            fields_changed = true;
         }
 
         // Update labels if provided
@@ -185,6 +193,7 @@ namespace PlanifyCLI {
                 }
             }
             item.check_labels (new_labels);
+            fields_changed = true;
         }
 
         // Handle completion status change if provided
@@ -216,12 +225,25 @@ namespace PlanifyCLI {
         // Update pinned if provided
         if (args.pinned != -1) {
             item.pinned = args.pinned == 1;
+            fields_changed = true;
         }
 
         // Save changes
         if (project_changed) {
             Services.Store.instance ().move_item (item, old_project_id, old_section_id, old_parent_id);
         } else {
+            if (fields_changed) {
+                var response = TaskCreator.push_item (item, true);
+                if (!response.status) {
+                    stderr.printf ("Error: Could not update the task on the server: %s\n", response.error);
+                    return 1;
+                }
+
+                if (response.offline) {
+                    stderr.printf ("Task updated locally, it will be sent to the server on the next sync\n");
+                }
+            }
+
             Services.Store.instance ().update_item (item);
         }
 
@@ -350,13 +372,135 @@ namespace PlanifyCLI {
             item.pinned = args.pinned == 1;
         }
 
-        // Save and notify
-        TaskCreator.save_and_notify (item);
+        if (!TaskCreator.save_and_notify (item, out error_message)) {
+            stderr.printf ("%s\n", error_message);
+            return 1;
+        }
 
         // Output result
         OutputFormatter.print_task_result (item, target_project);
 
         return 0;
+    }
+
+    private enum DeleteTarget {
+        TASK,
+        SECTION,
+        PROJECT
+    }
+
+    /*
+     * Deletes a task, section or project. Remote deletes (Todoist, CalDAV, Deck) are
+     * async, so the command waits for them before reporting and exiting. Offline, the
+     * delete is applied locally and kept for the app's next sync.
+     */
+    private static int delete_item (DeleteArguments args) {
+        Services.Database.get_default ().init_database ();
+
+        string id;
+        string kind;
+        string name;
+        DeleteTarget target;
+        HttpResponse? response = null;
+        var loop = new MainLoop ();
+
+        if (args.task_id != null) {
+            id = args.task_id.strip ();
+            Objects.Item? item = Services.Store.instance ().get_item (id);
+            if (item == null) {
+                stderr.printf ("Error: Task ID '%s' not found\n", id);
+                return 1;
+            }
+
+            kind = "Task";
+            name = item.content;
+            target = DeleteTarget.TASK;
+            item.delete_item_async.begin ((obj, res) => {
+                response = item.delete_item_async.end (res);
+                loop.quit ();
+            });
+        } else if (args.section_id != null) {
+            id = args.section_id.strip ();
+            Objects.Section? section = Services.Store.instance ().get_section (id);
+            if (section == null) {
+                stderr.printf ("Error: Section ID '%s' not found\n", id);
+                return 1;
+            }
+
+            kind = "Section";
+            name = section.name;
+            target = DeleteTarget.SECTION;
+            section.delete_section_async.begin ((obj, res) => {
+                response = section.delete_section_async.end (res);
+                loop.quit ();
+            });
+        } else {
+            id = args.project_id.strip ();
+            Objects.Project? project = Services.Store.instance ().get_project (id);
+            if (project == null) {
+                stderr.printf ("Error: Project ID '%s' not found\n", id);
+                return 1;
+            }
+
+            if (project.is_inbox_project) {
+                stderr.printf ("Error: The Inbox project can't be deleted\n");
+                return 1;
+            }
+
+            kind = "Project";
+            name = project.name;
+            target = DeleteTarget.PROJECT;
+            project.delete_project_async.begin ((obj, res) => {
+                response = project.delete_project_async.end (res);
+                loop.quit ();
+            });
+        }
+
+        // Local deletes finish right away; don't run the loop if it already quit.
+        if (response == null) {
+            loop.run ();
+        }
+
+        if (!response.status) {
+            stderr.printf ("Error: Could not delete %s '%s': %s\n", kind.down (), name, response.error);
+            return 1;
+        }
+
+        notify_deleted (target, id);
+
+        if (response.offline) {
+            stdout.printf ("%s '%s' deleted locally, it will be removed from the server on the next sync\n", kind, name);
+        } else {
+            stdout.printf ("%s '%s' deleted\n", kind, name);
+        }
+
+        return 0;
+    }
+
+    // Tells a running Planify to drop the object, so it doesn't stay on screen.
+    private static void notify_deleted (DeleteTarget target, string id) {
+        try {
+            switch (target) {
+                case DeleteTarget.TASK:
+                    DBusClient.get_default ().interface.delete_item (id);
+                    break;
+                case DeleteTarget.SECTION:
+                    DBusClient.get_default ().interface.delete_section (id);
+                    break;
+                case DeleteTarget.PROJECT:
+                    DBusClient.get_default ().interface.delete_project (id);
+                    break;
+            }
+        } catch (Error e) {
+            // Not critical: the app may not be running.
+            debug ("DBus notification failed: %s", e.message);
+            return;
+        }
+
+        var main_context = MainContext.default ();
+        while (main_context.pending ()) {
+            main_context.iteration (false);
+        }
     }
 
     private static int backup (BackupArguments args) {
@@ -418,6 +562,8 @@ namespace PlanifyCLI {
                 return add_task (parsed.task_args);
             case CommandType.BACKUP:
                 return backup (parsed.backup_args);
+            case CommandType.DELETE:
+                return delete_item (parsed.delete_args);
             default:
                 stderr.printf ("Error: Unknown command\n");
                 return 1;

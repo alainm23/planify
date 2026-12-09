@@ -20,6 +20,8 @@
 */
 
 public class Util : GLib.Object {
+    public delegate void DatabaseClearedFunc ();
+
     private static Util? _instance;
     public static Util get_default () {
         if (_instance == null) {
@@ -394,28 +396,26 @@ public class Util : GLib.Object {
         Services.EventBus.get_default ().theme_changed ();
     }
 
+    private Gtk.CssProvider? font_scale_provider = null;
+
     public void update_font_scale () {
+        // Only the window: popovers inherit its size, so scaling them too would apply the scale twice.
         string _css = """
-            popover,
             window {
-                font-size: %s%;
+                font-size: %s%%;
             }
         """;
 
-        var provider = new Gtk.CssProvider ();
-
-        try {
-            string scale = (100 * Services.Settings.get_default ().get_double ("font-scale")).to_string ();
-            var css = _css.printf (scale);
-
-            provider.load_from_string (css);
-            Gtk.StyleContext.add_provider_for_display (
-                Gdk.Display.get_default (), provider,
+        if (font_scale_provider == null) {
+            font_scale_provider = new Gtk.CssProvider ();
+            Gtk.StyleContext.add_provider_for_display ( // vala-lint=deprecated
+                Gdk.Display.get_default (), font_scale_provider,
                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             );
-        } catch (GLib.Error e) {
-            debug (e.message);
         }
+
+        string scale = (100 * Services.Settings.get_default ().get_double ("font-scale")).to_string ();
+        font_scale_provider.load_from_string (_css.printf (scale));
     }
 
     /**
@@ -472,7 +472,8 @@ public class Util : GLib.Object {
         return returned;
     }
 
-    public void clear_database (string title, string message, Gtk.Window window) {
+    // on_cleared: restarts the window instead of asking the user to start Planify again.
+    public void clear_database (string title, string message, Gtk.Window window, owned DatabaseClearedFunc? on_cleared = null) {
         var dialog = new Adw.AlertDialog (title, message);
 
         dialog.body_use_markup = true;
@@ -482,11 +483,20 @@ public class Util : GLib.Object {
         dialog.present (window);
 
         dialog.response.connect ((response) => {
-            if (response == "delete") {
-                Services.Database.get_default ().clear_database ();
-                Services.Settings.get_default ().reset_settings ();
-                show_alert_destroy (window);
+            if (response != "delete") {
+                return;
             }
+
+            Services.Database.get_default ().clear_database ();
+            Services.Settings.get_default ().reset_settings ();
+
+            if (on_cleared == null) {
+                show_alert_destroy (window);
+                return;
+            }
+
+            Services.Store.instance ().clear ();
+            on_cleared ();
         });
     }
 
@@ -795,6 +805,23 @@ We hope you’ll enjoy using Planify!""");
         return result;
     }
 
+    public static int compare_versions (string a, string b) {
+        string[] parts_a = a.strip ().replace ("v", "").split (".");
+        string[] parts_b = b.strip ().replace ("v", "").split (".");
+        int length = int.max (parts_a.length, parts_b.length);
+
+        for (int i = 0; i < length; i++) {
+            int value_a = i < parts_a.length ? int.parse (parts_a[i]) : 0;
+            int value_b = i < parts_b.length ? int.parse (parts_b[i]) : 0;
+
+            if (value_a != value_b) {
+                return value_a > value_b ? 1 : -1;
+            }
+        }
+
+        return 0;
+    }
+
     public static string generate_extra_data (string ical_url, string etag, string data) {
         var builder = new Json.Builder ();
         builder.begin_object ();
@@ -858,6 +885,21 @@ We hope you’ll enjoy using Planify!""");
             if (response.status) {
                 yield add_final_duplicate_item (new_item, item, notify);
             }
+        } else if (target_project.source_type == SourceType.GOOGLE_TASKS) {
+            var parent_item = Services.Store.instance ().get_item (new_item.parent_id);
+            if (parent_item != null && parent_item.has_parent) {
+                new_item.parent_id = parent_item.parent_id;
+            }
+
+            HttpResponse response = yield Services.GoogleTasks.get_default ().add_task (new_item);
+            item.loading = false;
+            item.sensitive = true;
+
+            if (response.status) {
+                yield add_final_duplicate_item (new_item, item, notify);
+            } else {
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            }
         }
     }
 
@@ -888,18 +930,22 @@ We hope you’ll enjoy using Planify!""");
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
-                create_toast (_("Moved to %s".printf (new_item.project.name)))
+                create_toast (_("Moved to %s").printf (new_item.project.name))
             );
         }
 
         item.delete_item ();
     }
 
-    public async void duplicate_item (Objects.Item item, string project_id, string section_id = "", string parent_id = "", bool notify = true) {
+    // keep_order: copies inside a duplicated section, project or parent keep the original order.
+    public async void duplicate_item (Objects.Item item, string project_id, string section_id = "", string parent_id = "",
+                                      bool notify = true, bool keep_order = false) {
         var new_item = item.duplicate ();
         new_item.project_id = project_id;
         new_item.section_id = section_id;
         new_item.parent_id = parent_id;
+        new_item.child_order = keep_order ? item.child_order : get_new_child_order (new_item);
+        new_item.just_duplicated = !keep_order;
 
         item.loading = true;
         item.sensitive = false;
@@ -921,6 +967,17 @@ We hope you’ll enjoy using Planify!""");
                 new_item.id = response.data;
                 yield insert_duplicate_item (new_item, item, notify);
             }
+        } else if (new_item.project.source_type == SourceType.GOOGLE_TASKS) {
+            HttpResponse response = yield Services.GoogleTasks.get_default ().add_task (new_item);
+
+            item.loading = false;
+            item.sensitive = true;
+
+            if (response.status) {
+                yield insert_duplicate_item (new_item, item, notify);
+            } else {
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            }
         } else if (new_item.project.source_type == SourceType.CALDAV) {
             new_item.id = Util.get_default ().generate_id (new_item);
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (new_item.project.source);
@@ -933,6 +990,37 @@ We hope you’ll enjoy using Planify!""");
                 yield insert_duplicate_item (new_item, item, notify);
             }
         }
+    }
+
+    public int get_new_child_order (Objects.Item item) {
+        Objects.BaseObject? container = null;
+        if (item.parent_id != "") {
+            container = Services.Store.instance ().get_item (item.parent_id);
+        } else if (item.section_id != "") {
+            container = item.section;
+        } else {
+            container = item.project;
+        }
+
+        if (container == null) {
+            return 0;
+        }
+
+        var siblings = Services.Store.instance ().get_items_by_baseobject (container);
+        if (siblings.size == 0) {
+            return 1000;
+        }
+
+        int min_order = siblings[0].child_order;
+        int max_order = siblings[0].child_order;
+        foreach (Objects.Item sibling in siblings) {
+            min_order = int.min (min_order, sibling.child_order);
+            max_order = int.max (max_order, sibling.child_order);
+        }
+
+        return Services.Settings.get_default ().get_new_task_position () == NewTaskPosition.START
+            ? min_order - 1000
+            : max_order + 1000;
     }
 
     private async void insert_duplicate_item (Objects.Item new_item, Objects.Item item, bool notify = true) {
@@ -963,7 +1051,7 @@ We hope you’ll enjoy using Planify!""");
         }
 
         foreach (Objects.Item subitem in item.items) {
-            yield duplicate_item (subitem, new_item.project_id, new_item.section_id, new_item.id, notify);
+            yield duplicate_item (subitem, new_item.project_id, new_item.section_id, new_item.id, notify, true);
         }
 
         if (notify) {
@@ -996,7 +1084,7 @@ We hope you’ll enjoy using Planify!""");
         new_section.project.add_section_if_not_exists (new_section);
 
         foreach (Objects.Item item in section.items) {
-            yield duplicate_item (item, new_section.project_id, new_section.id, item.parent_id, false);
+            yield duplicate_item (item, new_section.project_id, new_section.id, item.parent_id, false, true);
         }
 
         section.loading = false;
@@ -1020,7 +1108,7 @@ We hope you’ll enjoy using Planify!""");
             Services.Store.instance ().insert_project (new_project);
 
             foreach (Objects.Item item in project.items) {
-                yield duplicate_item (item, new_project.id, item.section_id, item.parent_id, false);
+                yield duplicate_item (item, new_project.id, item.section_id, item.parent_id, false, true);
             }
 
             foreach (Objects.Section section in project.sections) {
@@ -1050,7 +1138,7 @@ We hope you’ll enjoy using Planify!""");
                 Services.Store.instance ().insert_project (new_project);
             
                 foreach (Objects.Item item in project.items) {
-                    yield duplicate_item (item, new_project.id, "", item.parent_id, false);
+                    yield duplicate_item (item, new_project.id, "", item.parent_id, false, true);
                 }
     
                 project.loading = false;
@@ -1225,6 +1313,18 @@ We hope you’ll enjoy using Planify!""");
             } else if (!item1.has_due && item2.has_due) {
                 result = 1;
             } else if (item1.has_due && !item2.has_due) {
+                result = -1;
+            }
+        } else if (sorted_by == SortedByType.DEADLINE) {
+            // Like the date: earliest deadline first, tasks without one at the end.
+            if (item1.has_deadline && item2.has_deadline) {
+                result = item1.deadline_datetime.compare (item2.deadline_datetime);
+                if (result == 0) {
+                    result = item2.priority - item1.priority;
+                }
+            } else if (!item1.has_deadline && item2.has_deadline) {
+                result = 1;
+            } else if (item1.has_deadline && !item2.has_deadline) {
                 result = -1;
             }
         } else if (sorted_by == SortedByType.ADDED_DATE) {
