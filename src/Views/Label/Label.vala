@@ -246,6 +246,10 @@ public class Views.Label : Adw.Bin {
         })] = magic_button;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             filters_flowbox.sensitive = !active;
         })] = Services.EventBus.get_default ();

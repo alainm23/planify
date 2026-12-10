@@ -673,7 +673,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         
         signals_map[handle_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = handle_gesture_click.get_current_event_state ();
-            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0) {
+            // Multi-select lives in the main window's project view.
+            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 && !(get_root () is ViewWindow)) {
                 Idle.add (() => {
                     if (item.project == null) {
                         return GLib.Source.REMOVE;
@@ -915,6 +916,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = Services.EventBus.get_default ();
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (!edit) {
                 if (active) {
                     if (item.id != focused_item_id) {
@@ -932,6 +937,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (active) {
                 show_subtasks_button.add_css_class ("dimmed");
             } else {
@@ -954,16 +963,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
     
     private void show_details () {
-        if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
+        if (!(get_root () is ViewWindow) &&
+            Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
             Services.EventBus.get_default ().open_item (item);
-        } else {
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-                edit = true;
-                Services.EventBus.get_default ().item_edit_active = true;
-                Services.EventBus.get_default ().dim_content (true, item.id);
-            } else {
-                edit = true;
-            }
+            return;
+        }
+
+        edit = true;
+
+        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
+            Services.EventBus.get_default ().focus_item (this, item.id);
         }
     }
 
@@ -1311,7 +1320,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             if (item.has_due) {
                 dialog.datetime = item.due.datetime;
             }
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             signals_map[dialog.date_changed.connect (() => {
                 if (dialog.datetime != null) {
                     update_date (Utils.Datetime.get_date_only (dialog.datetime));
@@ -1346,7 +1355,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = move_item;
 
         signals_map[labels_item.activate_item.connect (() => {
@@ -1361,7 +1370,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 item.update_labels (labels);
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = labels_item;
 
         signals_map[complete_item.activate_item.connect (() => {
@@ -1376,7 +1385,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         signals_map[add_item.activate_item.connect (() => {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = add_item;
 
         signals_map[duplicate_item.clicked.connect (() => {
@@ -1463,7 +1472,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             })] = duplicate_item;
 
             signals_map[export_ics_item.clicked.connect (() => {
-                item.export_ics (Planify._instance.main_window);
+                item.export_ics ((Gtk.Window) get_root ());
             })] = export_ics_item;
 
             signals_map[move_item.clicked.connect (() => {
@@ -1478,7 +1487,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 })] = dialog;
 
                 dialog.project = item.project;
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = move_item;
         }
 
@@ -1494,7 +1503,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[more_information_item.activate_item.connect (() => {
             var dialog = new Dialogs.ItemChangeHistory (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = more_information_item;
 
         return popover;
@@ -1696,16 +1705,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         toast.priority = HIGH;
         toast.timeout = 3;
 
-        Services.EventBus.get_default ().send_toast (toast);
+        bool undone = false;
 
         signals_map[toast.dismissed.connect (() => {
-            item.delete_item ();
+            if (!undone) {
+                item.delete_item ();
+            }
         })] = toast;
 
         signals_map[toast.button_clicked.connect (() => {
+            undone = true;
             Services.Store.instance ().set_item_trash (item, false);
             main_revealer.reveal_child = true;
         })] = toast;
+
+        Services.EventBus.get_default ().send_toast (toast);
     }
 
     public void move (Objects.Project project, string section_id) {
@@ -1924,7 +1938,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         dnd_handlerses[drop_magic_button_target.drop.connect ((value, x, y) => {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             return true;
         })] = drop_magic_button_target;
@@ -1949,7 +1963,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             signals_map[dialog.closed.connect (() => {
                 motion_top_revealer.reveal_child = false;
             })] = dialog;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             return true;
         })] = drop_order_magic_button_target;
     }

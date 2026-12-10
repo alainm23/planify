@@ -307,6 +307,10 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         })] = section;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             sectionrow_box.sensitive = !active;
             add_button.sensitive = !active;
         })] = Services.EventBus.get_default ();

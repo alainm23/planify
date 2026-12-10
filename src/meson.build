@@ -33,6 +33,7 @@ endif
 sources = files(
   'App.vala',
   'MainWindow.vala',
+  'ViewWindow.vala',
 
   'Objects/Backup.vala',
   'Services/ActionManager.vala',

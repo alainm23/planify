@@ -42,6 +42,50 @@ public class Planify : Adw.Application {
             release ();
         }
     }
+
+    // Views opened in their own window, by view id; each view has at most one.
+    private Gee.HashMap<string, ViewWindow> view_windows = new Gee.HashMap<string, ViewWindow> ();
+
+    public void open_view_window (string view_id) {
+        if (view_windows.has_key (view_id)) {
+            view_windows[view_id].present ();
+            return;
+        }
+
+        ViewWindow? window = ViewWindow.for_view (this, view_id);
+        if (window == null) {
+            return;
+        }
+
+        view_windows[view_id] = window;
+        window.close_request.connect (() => {
+            view_windows.unset (view_id);
+            window.clean_up ();
+            return false;
+        });
+
+        window.present ();
+    }
+
+    public ViewWindow? get_active_view_window () {
+        foreach (var window in view_windows.values) {
+            if (window.is_active) {
+                return window;
+            }
+        }
+
+        return null;
+    }
+
+    public void close_view_windows () {
+        // Copied: closing a window removes it from the map.
+        var windows = new Gee.ArrayList<ViewWindow> ();
+        windows.add_all (view_windows.values);
+
+        foreach (var window in windows) {
+            window.close ();
+        }
+    }
     private static bool n_version = false;
     private static bool clear_database = false;
     private static bool show_log_path = false;
@@ -220,6 +264,8 @@ public class Planify : Adw.Application {
     }
 
     public void recreate_main_window () {
+        close_view_windows ();
+
         if (main_window != null) {
             main_window.destroy ();
             main_window = null;
