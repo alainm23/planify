@@ -104,8 +104,8 @@ msgstr "CalDAV"
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
 #: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
-#: src/Views/Scheduled/Scheduled.vala:241
-#: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
+#: src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
 #: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
 msgid "Priority"
 msgstr "Olulisus"
@@ -161,7 +161,7 @@ msgstr "Tõsta esile"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:238
+#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Today.vala:858
 msgid "Deadline"
 msgstr "Tähtaeg"
@@ -1564,7 +1564,7 @@ msgstr[1] "Aastat"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
-#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 msgid "Date"
 msgstr "Kuupäev"
 
@@ -1921,7 +1921,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:281
+#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Today.vala:925
 msgid "Filter By"
 msgstr ""
@@ -2617,7 +2617,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
-#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:856
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
 msgid "Alphabetically"
 msgstr ""
 
@@ -3371,7 +3371,7 @@ msgid "Are you sure you want to delete?"
 msgstr "Kas oled kindel, et soovid kustutada?"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
-#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
 msgid "Sorting"
 msgstr ""
 
@@ -3380,12 +3380,12 @@ msgid "Project"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
-#: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
 msgid "Date Added"
 msgstr "Lisamise kuupäev"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
-#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
 msgid "Date Modified"
 msgstr ""
 
@@ -3423,27 +3423,27 @@ msgid "Next 30 Days"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
-#: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
 msgid "P1"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
-#: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
 msgid "P2"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
-#: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
 msgid "P3"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
-#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
 msgid "P4"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
-#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
 msgid "Filter by Labels"
 msgstr ""
 
