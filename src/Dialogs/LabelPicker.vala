@@ -117,7 +117,9 @@ public class Dialogs.LabelPicker : Adw.Dialog {
     }
 
     // Shared "Filter by Labels" dialog: included labels match any, excluded labels hide the task.
-    public static void present_filter (Objects.BaseObject target, Objects.Source ? source = null) {
+    // parent: a widget in the window to show it over; defaults to the main window.
+    public static void present_filter (Objects.BaseObject target, Objects.Source ? source = null,
+                                       Gtk.Widget ? parent = null) {
         var included = new Gee.ArrayList<Objects.Label> ();
         var excluded = new Gee.ArrayList<Objects.Label> ();
 
@@ -152,7 +154,7 @@ public class Dialogs.LabelPicker : Adw.Dialog {
             sync_label_filters (target, FilterItemType.LABEL_EXCLUDE, excluded_map);
         });
 
-        dialog.present (Planify._instance.main_window);
+        dialog.present (parent ?? Planify._instance.main_window);
     }
 
     private static void sync_label_filters (Objects.BaseObject target, FilterItemType filter_type,

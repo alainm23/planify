@@ -28,6 +28,36 @@ public class Layouts.HeaderBar : Adw.Bin {
     private Gtk.Revealer back_button_revealer;
     private Gtk.Button back_button;
     private Gtk.Button sidebar_button;
+    private Gtk.Button? open_window_button = null;
+
+    // Shows a button that opens this view in its own window. Set it after packing the
+    // view's own buttons, so it sits to their left.
+    private string _open_window_view_id = "";
+    public string open_window_view_id {
+        set {
+            _open_window_view_id = value;
+
+            if (open_window_button == null) {
+                open_window_button = new Gtk.Button.from_icon_name ("tabs-stack-symbolic") {
+                    valign = Gtk.Align.CENTER,
+                    css_classes = { "flat" },
+                    tooltip_text = _("Open in New Window")
+                };
+
+                signal_map[open_window_button.clicked.connect (() => {
+                    Planify.instance.open_view_window (_open_window_view_id);
+                })] = open_window_button;
+
+                headerbar.pack_end (open_window_button);
+            }
+
+            update_window_buttons ();
+        }
+
+        get {
+            return _open_window_view_id;
+        }
+    }
 
     private string _title;
     public string title {
@@ -145,6 +175,19 @@ public class Layouts.HeaderBar : Adw.Bin {
         signal_map[Services.Settings.get_default ().settings.changed["slim-mode"].connect (() => {
             update_sidebar_icon ();
         })] = Services.Settings.get_default ().settings;
+
+        // Only known once the view is in a window.
+        signal_map[this.map.connect (update_window_buttons)] = this;
+    }
+
+    // In a view's own window there is no sidebar, and the view is already in its window.
+    private void update_window_buttons () {
+        bool in_view_window = get_root () is ViewWindow;
+        sidebar_button.visible = !in_view_window;
+
+        if (open_window_button != null) {
+            open_window_button.visible = !in_view_window && _open_window_view_id != "";
+        }
     }
 
     private void update_sidebar_icon () {
