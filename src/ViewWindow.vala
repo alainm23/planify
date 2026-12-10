@@ -19,16 +19,17 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-// A view (for now, Today) opened in its own window.
+// A view (Today or Scheduled) opened in its own window.
 public class ViewWindow : Adw.ApplicationWindow {
     public string view_id { get; construct; }
 
-    private Views.Today today_view;
+    private Gtk.Widget view;
     private Adw.ToastOverlay toast_overlay;
     private ulong theme_handler_id = 0;
 
     public static bool supports_view (string view_id) {
-        return view_id == Objects.Filters.Today.get_default ().view_id;
+        return view_id == Objects.Filters.Today.get_default ().view_id ||
+               view_id == Objects.Filters.Scheduled.get_default ().view_id;
     }
 
     public static ViewWindow? for_view (Gtk.Application application, string view_id) {
@@ -44,12 +45,44 @@ public class ViewWindow : Adw.ApplicationWindow {
             application: application,
             icon_name: Build.APPLICATION_ID,
             view_id: view_id,
-            title: Objects.Filters.Today.get_default ().name,
+            title: view_title (view_id),
             default_width: 480,
             default_height: 720,
             width_request: 360,
             height_request: 360
         );
+    }
+
+    private static string view_title (string view_id) {
+        if (view_id == Objects.Filters.Scheduled.get_default ().view_id) {
+            return Objects.Filters.Scheduled.get_default ().name;
+        }
+
+        return Objects.Filters.Today.get_default ().name;
+    }
+
+    private Gtk.Widget build_view () {
+        if (view_id == Objects.Filters.Scheduled.get_default ().view_id) {
+            return new Views.Scheduled.Scheduled ();
+        }
+
+        return new Views.Today ();
+    }
+
+    private void prepare_new_item (string content = "") {
+        if (view is Views.Today) {
+            ((Views.Today) view).prepare_new_item (content);
+        } else if (view is Views.Scheduled.Scheduled) {
+            ((Views.Scheduled.Scheduled) view).prepare_new_item (content);
+        }
+    }
+
+    private void clean_up_view () {
+        if (view is Views.Today) {
+            ((Views.Today) view).clean_up ();
+        } else if (view is Views.Scheduled.Scheduled) {
+            ((Views.Scheduled.Scheduled) view).clean_up ();
+        }
     }
 
     ~ViewWindow () {
@@ -61,10 +94,10 @@ public class ViewWindow : Adw.ApplicationWindow {
             add_css_class ("devel");
         }
 
-        today_view = new Views.Today ();
+        view = build_view ();
 
         toast_overlay = new Adw.ToastOverlay () {
-            child = today_view
+            child = view
         };
 
         content = toast_overlay;
@@ -74,7 +107,7 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         var add_task = new SimpleAction (Services.ActionManager.ACTION_ADD_TASK, null);
         add_task.activate.connect (() => {
-            today_view.prepare_new_item ();
+            prepare_new_item ();
         });
         actions.add_action (add_task);
 
@@ -83,7 +116,7 @@ public class ViewWindow : Adw.ApplicationWindow {
             Gdk.Clipboard clipboard = get_clipboard ();
             clipboard.read_text_async.begin (null, (obj, res) => {
                 try {
-                    today_view.prepare_new_item (clipboard.read_text_async.end (res) ?? "");
+                    prepare_new_item (clipboard.read_text_async.end (res) ?? "");
                 } catch (GLib.Error e) {
                     debug (e.message);
                 }
@@ -143,6 +176,6 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         insert_action_group ("win", null);
 
-        today_view.clean_up ();
+        clean_up_view ();
     }
 }

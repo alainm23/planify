@@ -98,8 +98,8 @@ msgstr "CalDAV 行事曆協議"
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
 #: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
-#: src/Views/Scheduled/Scheduled.vala:241
-#: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
+#: src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
 #: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
 msgid "Priority"
 msgstr "優先等級"
@@ -155,7 +155,7 @@ msgstr "釘貼"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:238
+#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Today.vala:858
 msgid "Deadline"
 msgstr "截止日期"
@@ -1533,7 +1533,7 @@ msgstr[0] "年"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
-#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 msgid "Date"
 msgstr "日期"
 
@@ -1897,7 +1897,7 @@ msgid_plural ""
 msgstr[0] "這將刪除 %d 個已經完成的任務及其子任務，來自專案 %s"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:281
+#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Today.vala:925
 msgid "Filter By"
 msgstr "篩選依照"
@@ -2600,7 +2600,7 @@ msgstr "自訂排序順序"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
-#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:856
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
 msgid "Alphabetically"
 msgstr "按照字母順序"
 
@@ -3353,7 +3353,7 @@ msgid "Are you sure you want to delete?"
 msgstr "您確定要刪除嗎？"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
-#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
 msgid "Sorting"
 msgstr "正在排序"
 
@@ -3362,12 +3362,12 @@ msgid "Project"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
-#: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
 msgid "Date Added"
 msgstr "資料已經添加"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
-#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
 msgid "Date Modified"
 msgstr "日期已經更改"
 
@@ -3405,27 +3405,27 @@ msgid "Next 30 Days"
 msgstr "接下來 30 日"
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
-#: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
 msgid "P1"
 msgstr "P1"
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
-#: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
 msgid "P2"
 msgstr "P2"
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
-#: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
 msgid "P3"
 msgstr "P3"
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
-#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
 msgid "P4"
 msgstr "P4"
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
-#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
 msgid "Filter by Labels"
 msgstr "篩選 依照標籤"
 

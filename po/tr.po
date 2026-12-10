@@ -140,7 +140,8 @@ msgstr "CalDAV"
 #: src/Views/Today.vala:856 src/Views/Today.vala:885
 #: src/Views/Scheduled/Scheduled.vala:241
 #: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
-#: src/Views/Today.vala:890
+#: src/Views/Today.vala:890 src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271
 msgid "Priority"
 msgstr "Öncelik"
 
@@ -222,7 +223,7 @@ msgstr "Sabitle"
 #: src/Views/Today.vala:845 src/Views/Project/Project.vala:597
 #: core/Enum.vala:564 src/Views/Today.vala:853
 #: core/Widgets/DeadlineButton.vala:160 src/Views/Scheduled/Scheduled.vala:238
-#: src/Views/Today.vala:858
+#: src/Views/Today.vala:858 src/Views/Scheduled/Scheduled.vala:239
 msgid "Deadline"
 msgstr "Son teslim tarihi"
 
@@ -2158,6 +2159,7 @@ msgstr[1] "Yıllar"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
+#: src/Views/Scheduled/Scheduled.vala:238
 msgid "Date"
 msgstr "Tarih"
 
@@ -2636,6 +2638,7 @@ msgstr[1] ""
 #: src/Views/Scheduled/Scheduled.vala:277 src/Views/Today.vala:912
 #: src/Views/Project/Project.vala:706 src/Views/Today.vala:920
 #: src/Views/Scheduled/Scheduled.vala:281 src/Views/Today.vala:925
+#: src/Views/Scheduled/Scheduled.vala:282
 msgid "Filter By"
 msgstr "Filtrele"
 
@@ -3511,7 +3514,7 @@ msgstr "Özel Sıralama Düzeni"
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:593
 #: src/Views/Today.vala:843 src/Views/Project/Project.vala:595
 #: src/Views/Today.vala:851 src/Views/Scheduled/Scheduled.vala:236
-#: src/Views/Today.vala:856
+#: src/Views/Today.vala:856 src/Views/Scheduled/Scheduled.vala:237
 msgid "Alphabetically"
 msgstr "Alfabetik"
 
@@ -4834,7 +4837,7 @@ msgstr[1] "Tamamlanmış %d görev ve alt görevleri silinecek"
 #: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:589
 #: src/Views/Today.vala:840 src/Views/Project/Project.vala:591
 #: src/Views/Today.vala:848 src/Views/Scheduled/Scheduled.vala:233
-#: src/Views/Today.vala:853
+#: src/Views/Today.vala:853 src/Views/Scheduled/Scheduled.vala:234
 msgid "Sorting"
 msgstr "Sıralama"
 
@@ -4852,7 +4855,7 @@ msgstr "Proje"
 #: src/Views/Project/Project.vala:596 src/Views/Scheduled/Scheduled.vala:235
 #: src/Views/Today.vala:846 src/Views/Project/Project.vala:598
 #: src/Views/Today.vala:854 src/Views/Scheduled/Scheduled.vala:239
-#: src/Views/Today.vala:859
+#: src/Views/Today.vala:859 src/Views/Scheduled/Scheduled.vala:240
 msgid "Date Added"
 msgstr "Eklenme tarihi"
 
@@ -4865,7 +4868,7 @@ msgstr "Eklenme tarihi"
 #: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:236
 #: src/Views/Today.vala:847 src/Views/Project/Project.vala:599
 #: src/Views/Today.vala:855 src/Views/Scheduled/Scheduled.vala:240
-#: src/Views/Today.vala:860
+#: src/Views/Today.vala:860 src/Views/Scheduled/Scheduled.vala:241
 msgid "Date Modified"
 msgstr "Gün Düzenlendi"
 
@@ -4956,7 +4959,7 @@ msgstr "Önümüzdeki 30 Gün"
 #: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:244
 #: src/Views/Today.vala:855 src/Views/Project/Project.vala:623
 #: src/Views/Today.vala:863 src/Views/Scheduled/Scheduled.vala:248
-#: src/Views/Today.vala:868
+#: src/Views/Today.vala:868 src/Views/Scheduled/Scheduled.vala:249
 msgid "P1"
 msgstr "Ö1"
 
@@ -4969,7 +4972,7 @@ msgstr "Ö1"
 #: src/Views/Project/Project.vala:627 src/Views/Scheduled/Scheduled.vala:250
 #: src/Views/Today.vala:861 src/Views/Project/Project.vala:629
 #: src/Views/Today.vala:869 src/Views/Scheduled/Scheduled.vala:254
-#: src/Views/Today.vala:874
+#: src/Views/Today.vala:874 src/Views/Scheduled/Scheduled.vala:255
 msgid "P2"
 msgstr "Ö2"
 
@@ -4982,7 +4985,7 @@ msgstr "Ö2"
 #: src/Views/Project/Project.vala:633 src/Views/Scheduled/Scheduled.vala:256
 #: src/Views/Today.vala:867 src/Views/Project/Project.vala:635
 #: src/Views/Today.vala:875 src/Views/Scheduled/Scheduled.vala:260
-#: src/Views/Today.vala:880
+#: src/Views/Today.vala:880 src/Views/Scheduled/Scheduled.vala:261
 msgid "P3"
 msgstr "Ö3"
 
@@ -4995,7 +4998,7 @@ msgstr "Ö3"
 #: src/Views/Project/Project.vala:639 src/Views/Scheduled/Scheduled.vala:262
 #: src/Views/Today.vala:873 src/Views/Project/Project.vala:641
 #: src/Views/Today.vala:881 src/Views/Scheduled/Scheduled.vala:266
-#: src/Views/Today.vala:886
+#: src/Views/Today.vala:886 src/Views/Scheduled/Scheduled.vala:267
 msgid "P4"
 msgstr "Ö4"
 
@@ -5008,7 +5011,7 @@ msgstr "Ö4"
 #: src/Views/Project/Project.vala:646 src/Views/Scheduled/Scheduled.vala:269
 #: src/Views/Today.vala:880 src/Views/Project/Project.vala:648
 #: src/Views/Today.vala:888 src/Views/Scheduled/Scheduled.vala:273
-#: src/Views/Today.vala:893
+#: src/Views/Today.vala:893 src/Views/Scheduled/Scheduled.vala:274
 msgid "Filter by Labels"
 msgstr "Etiketlere Göre Filtrele"
 

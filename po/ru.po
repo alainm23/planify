@@ -232,7 +232,7 @@ msgstr "Закрепить"
 #: src/Views/Today.vala:845 src/Views/Project/Project.vala:597
 #: core/Enum.vala:564 src/Views/Today.vala:853
 #: core/Widgets/DeadlineButton.vala:160 src/Views/Scheduled/Scheduled.vala:238
-#: src/Views/Today.vala:858
+#: src/Views/Today.vala:858 src/Views/Scheduled/Scheduled.vala:239
 msgid "Deadline"
 msgstr "Крайний срок"
 
@@ -2237,6 +2237,7 @@ msgstr[1] "Лет"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
+#: src/Views/Scheduled/Scheduled.vala:238
 msgid "Date"
 msgstr "Дата"
 
@@ -3595,7 +3596,7 @@ msgstr "Ручной порядок сортировки"
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:593
 #: src/Views/Today.vala:843 src/Views/Project/Project.vala:595
 #: src/Views/Today.vala:851 src/Views/Scheduled/Scheduled.vala:236
-#: src/Views/Today.vala:856
+#: src/Views/Today.vala:856 src/Views/Scheduled/Scheduled.vala:237
 msgid "Alphabetically"
 msgstr "По алфавиту"
 
@@ -5042,7 +5043,7 @@ msgstr "Доска"
 #: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:589
 #: src/Views/Today.vala:840 src/Views/Project/Project.vala:591
 #: src/Views/Today.vala:848 src/Views/Scheduled/Scheduled.vala:233
-#: src/Views/Today.vala:853
+#: src/Views/Today.vala:853 src/Views/Scheduled/Scheduled.vala:234
 msgid "Sorting"
 msgstr "Сортировка"
 

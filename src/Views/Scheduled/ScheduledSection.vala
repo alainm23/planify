@@ -135,7 +135,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
     protected void open_quick_add (GLib.DateTime date) {
         var dialog = new Dialogs.QuickAdd ();
         dialog.set_due (Utils.Datetime.get_date_only (date));
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     protected virtual Gtk.Popover build_header_context_menu () {
