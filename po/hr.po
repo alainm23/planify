@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-05-12 14:11+0000\n"
-"Last-Translator: Milo Ivir <mail@milotype.de>\n"
+"PO-Revision-Date: 2026-12-05 18:03+0000\n"
+"Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/hr/>\n"
 "Language: hr\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.5-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -175,7 +175,7 @@ msgstr "Rok"
 
 #: core/Enum.vala:567
 msgid "Parent task"
-msgstr ""
+msgstr "Nadređeni zadatak"
 
 #: core/Objects/Filters/AllItems.vala:33
 msgid "All Tasks"
@@ -434,7 +434,7 @@ msgstr "Arhiva"
 #: core/Objects/Reminder.vala:93
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · Sljedeća pojava"
 
 #: core/Objects/Section.vala:445
 #, c-format
@@ -455,7 +455,7 @@ msgstr "Todoist"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google Tasks"
 
 #: core/QuickAddCore.vala:154
 msgid "Task added successfully!"
@@ -591,7 +591,7 @@ msgstr "Kombiniraj prečace u polju naslova za bržu izradu"
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "Server nije dostupan. Provjeri internetsku vezu i pokušaj ponovo."
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -656,7 +656,7 @@ msgstr "Izvor već postoji"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "Neuspjelo učitavanje klijentskog certifikata: %s"
 
 #: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
@@ -703,7 +703,7 @@ msgstr "Na ovom računalu"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Ovaj je Google račun već dodan"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
@@ -725,23 +725,23 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Pristup je odbijen"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Prijava je prekinuta. Možeš zatvoriti ovu karticu."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Dogodila se greška. Pokušaj ponovo iz Planifyja."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Prijavljen/a si. Ovu karticu možeš zatvoriti i vratiti se na Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Prijava je trajala predugo"
 
 #: core/Services/Todoist/Todoist.vala:159
 #, c-format
@@ -1498,7 +1498,7 @@ msgstr "Godine"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:284
 msgid "Last day of month"
-msgstr ""
+msgstr "Zadnji dan mjeseca"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
@@ -1540,45 +1540,45 @@ msgstr "Kraj"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:541
 msgid "Minute"
 msgid_plural "Minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Minuta"
+msgstr[1] "Minute"
+msgstr[2] "Minuta"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:542
 msgid "Hour"
 msgid_plural "Hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Sat"
+msgstr[1] "Sata"
+msgstr[2] "Sati"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:543
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:547
 msgid "Day"
 msgid_plural "Days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Dan"
+msgstr[1] "Dana"
+msgstr[2] "Dana"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:544
 msgid "Week"
 msgid_plural "Weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Tjedan"
+msgstr[1] "Tjedna"
+msgstr[2] "Tjedana"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:545
 msgid "Month"
 msgid_plural "Months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Mjesec"
+msgstr[1] "Mjeseca"
+msgstr[2] "Mjeseci"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:546
 msgid "Year"
 msgid_plural "Years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Godina"
+msgstr[1] "Godine"
+msgstr[2] "Godina"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:69
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:78
@@ -1829,7 +1829,7 @@ msgstr "Zadatak"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:199 src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Završi"
 
@@ -3732,20 +3732,17 @@ msgstr "Ponovo pokreni sada"
 msgid "Planify Backup Files"
 msgstr "Datoteke sigurnosnih kopija aplikacije Planify"
 
-#: src/Services/Notification.vala:204
-#, fuzzy
+#: src/Services/Notification.vala:203
 msgid "10m Snooze"
-msgstr "Ponovi alarm za 10 minuta"
+msgstr "Odgoda alarma za 10 min"
 
-#: src/Services/Notification.vala:206
-#, fuzzy
+#: src/Services/Notification.vala:205
 msgid "30m Snooze"
-msgstr "Ponovi alarm za 30 minuta"
+msgstr "Odgoda alarma za 30 min"
 
-#: src/Services/Notification.vala:208
-#, fuzzy
+#: src/Services/Notification.vala:207
 msgid "1h Snooze"
-msgstr "Ponovi alarm za 1 sat"
+msgstr "Odgoda alarma za 1 sat"
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
@@ -3753,7 +3750,7 @@ msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"
-msgstr ""
+msgstr "Svi projekti"
 
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
@@ -3781,11 +3778,11 @@ msgstr "zadaci"
 
 #: src/Views/Filter.vala:754
 msgid "No completed tasks"
-msgstr ""
+msgstr "Nema završenih zadataka"
 
 #: src/Views/Filter.vala:755
 msgid "No tasks found for the selected projects"
-msgstr ""
+msgstr "Nije pronađen nijedan zadatak za odabrane projekte"
 
 #: src/Views/Filter.vala:757
 msgid "All tasks completed!"
@@ -3797,19 +3794,19 @@ msgstr "Odličan posao, nema ničega za obaviti 🎉"
 
 #: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
 msgid "No tasks found"
-msgstr ""
+msgstr "Nije pronađen nijedan zadatak"
 
 #: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
 msgid "No tasks match the selected filters"
-msgstr ""
+msgstr "Nijedan zadatak ne odgovara odabranim filtrima"
 
 #: src/Views/Filter.vala:774
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d projekt"
+msgstr[1] "%d projekta"
+msgstr[2] "%d projekata"
 
 #: src/Views/Filter.vala:803
 msgid "Delete Completed Task"
@@ -4211,18 +4208,18 @@ msgstr[1] "Stvarno želiš izbrisati ova %d zadatka?"
 msgstr[2] "Stvarno želiš izbrisati ovih %d zadataka?"
 
 #: src/Widgets/MultiSelectToolbar.vala:501
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "%d zadatka premješteno u %s"
-msgstr[1] "%d zadatka premješteno u %s"
-msgstr[2] "%d zadatka premješteno u %s"
+msgstr[0] "%d zadatak je premješten u %s"
+msgstr[1] "%d zadatka su premještena u %s"
+msgstr[2] "%d zadataka je premješteno u %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
 msgstr "Dostupna je nova verzija!"
 
-#: src/Widgets/NewVersionPopup.vala:67
+#: src/Widgets/NewVersionPopup.vala:66 src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4230,11 +4227,11 @@ msgstr ""
 "Aktualiziraj sada i uživaj u najnovijim poboljšanjima, ispravcima "
 "programskih grešaka i novim funkcijama koje Planify čine još boljim"
 
-#: src/Widgets/NewVersionPopup.vala:74
+#: src/Widgets/NewVersionPopup.vala:73 src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Aktualiziraj sada"
 
-#: src/Widgets/NewVersionPopup.vala:99
+#: src/Widgets/NewVersionPopup.vala:98 src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Odbaci"
 

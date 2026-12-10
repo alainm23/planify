@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-29 14:59+0000\n"
+"PO-Revision-Date: 2026-12-05 06:50+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -178,11 +178,11 @@ msgstr "すべて"
 
 #: core/Objects/Filters/Anytime.vala:33
 msgid "Anytime"
-msgstr "いつでも"
+msgstr "日時設定なし"
 
 #: core/Objects/Filters/Anytime.vala:34
 msgid "anytime"
-msgstr "いつでも"
+msgstr "日時設定なし"
 
 #: core/Objects/Filters/Anytime.vala:34 core/Objects/Filters/Completed.vala:34
 #: core/Objects/Filters/Inbox.vala:34 core/Objects/Filters/Labels.vala:34
@@ -201,11 +201,11 @@ msgstr "日付なし"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
 msgid "Completed"
-msgstr "完了済み"
+msgstr "実行済み"
 
 #: core/Objects/Filters/Completed.vala:34
 msgid "completed"
-msgstr "完了済み"
+msgstr "実行済み"
 
 #: core/Objects/Filters/Completed.vala:34
 msgid "logbook"
@@ -508,6 +508,8 @@ msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
 msgstr ""
+"申し訳ありません。クイック追加で利用可能なプロジェクトが見つかりません。"
+"Planify からプロジェクトを作成してみてください。"
 
 #: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
 msgid "Attachments"
@@ -572,7 +574,7 @@ msgstr "ヒント"
 
 #: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
-msgstr ""
+msgstr "素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
@@ -634,11 +636,11 @@ msgstr ""
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "クライアント証明書の読み込みに失敗しました: %s"
 
 #: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
-msgstr ""
+msgstr "主要 URL の解決に失敗しました"
 
 #: core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
@@ -691,7 +693,7 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "接続されていません。ネットワークを確認して再度お試しください。"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
@@ -741,7 +743,7 @@ msgstr "リクエストが正しくありませんでした。"
 #: core/Services/Todoist/Todoist.vala:1057 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
-msgstr ""
+msgstr "認証が必要ですが、失敗したか未実施です。"
 
 #: core/Services/Todoist/Todoist.vala:1058 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
@@ -769,7 +771,7 @@ msgstr "不明なエラー"
 
 #: core/Services/Todoist/TodoistAuth.vala:96
 msgid "Invalid API token"
-msgstr ""
+msgstr "無効な API トークン"
 
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
@@ -1160,43 +1162,43 @@ msgstr ""
 
 #: core/Utils/Util.vala:1059
 msgid "Task duplicated"
-msgstr ""
+msgstr "タスクを複製しました"
 
 #: core/Utils/Util.vala:1095
 msgid "Section duplicated"
-msgstr ""
+msgstr "セクションを複製しました"
 
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
-msgstr ""
+msgstr "プロジェクトを複製しました"
 
 #: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
-msgstr ""
+msgstr "期限時刻"
 
 #: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
-msgstr ""
+msgstr "10 分前"
 
 #: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
-msgstr ""
+msgstr "30 分前"
 
 #: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
-msgstr ""
+msgstr "45 分前"
 
 #: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
-msgstr ""
+msgstr "1 時間前"
 
 #: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
-msgstr ""
+msgstr "2 時間前"
 
 #: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
-msgstr ""
+msgstr "3 時間前"
 
 #: core/Widgets/Calendar/CalendarDay.vala:103
 #: core/Widgets/Calendar/CalendarScroll.vala:383
@@ -1532,30 +1534,30 @@ msgstr "日付"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:217
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
-msgstr ""
+msgstr "このタスクを実行予定の日付"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
-msgstr ""
+msgstr "日付を削除"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:178
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
-msgstr ""
+msgstr "このタスクはいつ実行予定ですか?"
 
 #: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:141
 msgid "Set Deadline"
-msgstr ""
+msgstr "期日を設定"
 
 #: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:96
 #: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
 #: core/Widgets/DeadlineButton.vala:145
 msgid "The latest date to complete this task"
-msgstr ""
+msgstr "このタスクを完了すべき最終期限"
 
 #: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:163
 msgid "What is the latest date to complete this?"
-msgstr ""
+msgstr "このタスクはいつまでに完了すべきですか?"
 
 #: core/Widgets/DeadlineButton.vala:224
 msgid "In 3 days"
@@ -1636,11 +1638,11 @@ msgstr ""
 
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
 msgid "Task description"
-msgstr ""
+msgstr "タスクの説明"
 
 #: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
-msgstr ""
+msgstr "リンクを削除"
 
 #: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
 #: core/Widgets/PriorityButton.vala:200
@@ -1678,7 +1680,7 @@ msgstr ""
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 msgid "No Section"
-msgstr ""
+msgstr "セクションなし"
 
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
 msgid "Type a search"
@@ -1731,11 +1733,11 @@ msgstr "提案"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
-msgstr ""
+msgstr "未来の時刻を選択してください"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr ""
+msgstr "すでにその時刻にリマインダーを設定しています"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
@@ -1743,30 +1745,30 @@ msgstr ""
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
-msgstr ""
+msgstr "セクションを設定"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:40
 msgid "Select Section"
-msgstr ""
+msgstr "セクションを選択"
 
 #: core/Widgets/StatusButton.vala:32
 msgid "Set The Status"
-msgstr ""
+msgstr "ステータスを設定"
 
 #: core/Widgets/StatusButton.vala:39
 msgid "Status"
-msgstr ""
+msgstr "ステータス"
 
 #: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
 #: core/Widgets/StatusButton.vala:114
 msgid "To Do"
-msgstr ""
+msgstr "To Do"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
 #: src/Services/Notification.vala:200
 msgid "Complete"
-msgstr ""
+msgstr "完了"
 
 #: src/App.vala:197
 msgid ""
@@ -1777,7 +1779,7 @@ msgstr ""
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:468
 msgid "Calendar Sync"
-msgstr ""
+msgstr "カレンダー同期"
 
 #: src/Dialogs/CalendarSync.vala:45
 msgid ""
@@ -1805,15 +1807,15 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:83
 msgid "Choose Calendar"
-msgstr ""
+msgstr "カレンダーを選択"
 
 #: src/Dialogs/CalendarSync.vala:88
 msgid "Select a calendar from the list"
-msgstr ""
+msgstr "リストからカレンダーを選択してください"
 
 #: src/Dialogs/CalendarSync.vala:113
 msgid "Enable Sync"
-msgstr ""
+msgstr "同期を有効にする"
 
 #: src/Dialogs/CalendarSync.vala:184
 msgid "Calendar sync disabled successfully"
@@ -1821,7 +1823,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
 msgid "Calendar Sync Active"
-msgstr ""
+msgstr "カレンダー同期が有効"
 
 #: src/Dialogs/CalendarSync.vala:228
 msgid ""
@@ -1831,7 +1833,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:247
 msgid "Disable Sync"
-msgstr ""
+msgstr "同期を無効にする"
 
 #: src/Dialogs/CalendarSync.vala:279
 #, c-format
@@ -1840,7 +1842,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:292
 msgid "Sync Enabled!"
-msgstr ""
+msgstr "同期を有効にしました!"
 
 #: src/Dialogs/CalendarSync.vala:297
 msgid ""
@@ -1919,7 +1921,7 @@ msgstr "更新日時"
 #: src/Dialogs/ItemChangeHistory.vala:71
 msgid ""
 "Your change history will be displayed here once you start making changes."
-msgstr "何か変更を加えると、ここに変更履歴が表示されます。"
+msgstr "何か変更を加えると、ここに変更履歴が表示されるようになります。"
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -1951,12 +1953,12 @@ msgstr ""
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
-msgstr ""
+msgstr "アーカイブ済みのプロジェクト"
 
 #: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
 #: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
 msgid "Manage Sections"
-msgstr ""
+msgstr "セクションを管理"
 
 #: src/Dialogs/ManageSectionOrder.vala:55
 msgid "You can sort your sections by dragging and dropping"
@@ -1966,19 +1968,19 @@ msgstr ""
 #: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
 #: src/Views/Project/Project.vala:398
 msgid "New Section"
-msgstr ""
+msgstr "新しいセクション"
 
 #: src/Dialogs/ManageSectionOrder.vala:88
 msgid "No Sections"
-msgstr ""
+msgstr "セクションなし"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
 msgid "Add a section to organize your tasks"
-msgstr ""
+msgstr "セクションを追加することでタスクを整理しましょう"
 
 #: src/Dialogs/ManageSectionOrder.vala:100
 msgid "Archived"
-msgstr ""
+msgstr "アーカイブ済み"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:35
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:73
@@ -2000,17 +2002,17 @@ msgstr "受信ボックスに設定するページ"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "検出したアカウント"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr ""
+msgstr "GNOME オンラインアカウントで設定されたアカウント"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] ""
+msgstr[0] "GNOME オンラインアカウントからインポートした %d 件のアカウントが利用可能"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
@@ -2019,7 +2021,7 @@ msgstr "インポート"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
-msgstr ""
+msgstr "Planify はタスクを同期しています。これには少し時間がかかることがあります"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
@@ -2199,8 +2201,9 @@ msgstr "サーバーと同期"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account every 15 minutes"
+"account account every 15 minutes"
 msgstr ""
+"この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -2379,84 +2382,90 @@ msgid ""
 "Never worry about losing your data. You can create backups of your active "
 "projects, tasks and comments and import them later."
 msgstr ""
+"データ損失を危惧する必要はありません。アクティブなプロジェクト、タスク、"
+"コメントのバックアップを作成し、後でインポートできます。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
+msgstr "自動で毎日バックアップ"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "毎日深夜にバックアップを作成します"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:66
 msgid "Backups to Keep"
-msgstr ""
+msgstr "維持するバックアップの数"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
-msgstr ""
+msgstr "古いバックアップを自動的に削除します。0 にするとすべて維持します"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:75
 msgid "Create Backup"
-msgstr ""
+msgstr "バックアップを作成"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:79
 msgid "Import Backup"
-msgstr ""
+msgstr "バックアップをインポート"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:81
 msgid "Backup Files"
-msgstr ""
+msgstr "バックアップファイル"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:84
 msgid "No backups found, create one clicking the button above."
 msgstr ""
+"バックアップが見つかりませんでした。バックアップを作成するには、上のボタンを"
+"クリックしてください。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
 msgid "Open backup folder"
-msgstr ""
+msgstr "バックアップフォルダーを開く"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:98
 msgid "Backup Location"
-msgstr ""
+msgstr "バックアップの場所"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:137
 msgid "Extra Backup Locations"
-msgstr ""
+msgstr "追加のバックアップの場所"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:140
 msgid "No extra locations added yet."
-msgstr ""
+msgstr "まだ追加の場所は追加されていません。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:152
 msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
 msgstr ""
+"各バックアップの作成後に、バックアップのコピーがこれらのフォルダーにも保存さ"
+"れます。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:161
 msgid "Migrate"
-msgstr ""
+msgstr "移行"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:163
 msgid "Migrate From Planner"
-msgstr ""
+msgstr "Planner から移行"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:217
 msgid "The Backup was created successfully."
-msgstr ""
+msgstr "バックアップの作成に成功しました。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:234
 msgid "Tasks Migrate Successfully"
-msgstr ""
+msgstr "タスクの移行に成功しました"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:238
 msgid "The database file does not exist."
-msgstr ""
+msgstr "データベースファイルが存在しません。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:419
 msgid "Selected file is invalid"
-msgstr ""
+msgstr "選択されたファイルは無効です"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:524
 msgid "Download"
@@ -2466,7 +2475,7 @@ msgstr "ダウンロード"
 #: src/Dialogs/Preferences/Pages/Backup.vala:710
 #: src/Dialogs/Preferences/Pages/Backup.vala:769
 msgid "Restore Backup"
-msgstr ""
+msgstr "バックアップを復元"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
 msgid "Sources"
@@ -2474,21 +2483,23 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:693
 msgid "To-Dos"
-msgstr ""
+msgstr "To Do"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:754
 msgid "This will replace all your current data"
-msgstr ""
+msgstr "この操作は現在のすべてのデータを置き換えます"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:763
 msgid "Restore backup"
-msgstr ""
+msgstr "バックアップを復元"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:764
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
 msgstr ""
+"続行してもよろしいですか? この操作は現在のデータを削除したうえで、"
+"バックアップデータで置き換えます。"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
@@ -2620,7 +2631,7 @@ msgstr "Planify のウィンドウを閉じてもシステムトレイで実行�
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "GNOME Shell Search"
-msgstr "GNOME Shell 検索"
+msgstr "GNOME Shell の検索機能"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
 msgid ""
@@ -2716,27 +2727,27 @@ msgstr "サイドバー"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:38
 msgid "Show Task Count"
-msgstr ""
+msgstr "タスクの数を表示"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:43
 msgid "Sidebar Width"
-msgstr ""
+msgstr "サイドバーの幅"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:48
 msgid "List View for Filters"
-msgstr ""
+msgstr "フィルターをリストビュー化"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:49
 msgid "Show filters in a simple list instead of a grid"
-msgstr ""
+msgstr "フィルターをグリッドではなくシンプルなリストで表示します"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:62
 msgid "Show in Sidebar"
-msgstr ""
+msgstr "サイドバーに表示"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:110
 msgid "You can sort your views by dragging and dropping"
-msgstr ""
+msgstr "ドラッグ & ドロップでビューを並べ替えできます"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:90
@@ -2745,19 +2756,19 @@ msgstr "タスク設定"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
 msgid "Complete Instantly"
-msgstr ""
+msgstr "すぐに実行済みにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
 msgid "Complete with Undo"
-msgstr ""
+msgstr "元に戻せるようにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
 msgid "Task Completion"
-msgstr ""
+msgstr "タスクを実行済みにした際の挙動"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
 msgid "Choose how tasks behave when marked as complete"
-msgstr ""
+msgstr "タスクを実行済みにした際の挙動を選択してください"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
 msgid "Priority 1"
@@ -2777,7 +2788,7 @@ msgstr "デフォルトの優先度"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
 msgid "Cross Out Completed Tasks"
-msgstr ""
+msgstr "実行済みタスクに取り消し線を引く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
 msgid "Start"
@@ -2789,62 +2800,64 @@ msgstr "新しいタスクの位置"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
 msgid "Always Show Completed Sub-Tasks"
-msgstr ""
+msgstr "実行済みのサブタスクを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
 msgid "Keep all completed subtasks visible without collapsing them"
-msgstr ""
+msgstr "すべての実行済みサブタスクを折り畳まずに表示します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
 msgid "Task Complete Tone"
-msgstr ""
+msgstr "音を鳴らす"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
 msgid "Play a sound when tasks are completed"
-msgstr ""
+msgstr "タスクを実行済みにした際に音を再生します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
 msgid "Open Tasks in Sidebar View"
-msgstr ""
+msgstr "タスクをサイドバー表示で開く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
 msgid ""
 "Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
+msgstr "タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
 msgid "Single Task Focus Mode"
-msgstr ""
+msgstr "単一タスク集中モード"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
 msgid "Allow only one task to be expanded at a time in list view"
-msgstr ""
+msgstr "リストビューで同時に 1 つのタスクだけが展開できるようにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
 msgid "Enable Markdown Formatting"
-msgstr ""
+msgstr "Markdown での書式設定を有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
 msgid "Toggle Markdown support for tasks on or off"
-msgstr ""
+msgstr "タスクでの Markdown サポートをオン/オフにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
 msgid "Always Show Details Sidebar"
-msgstr ""
+msgstr "詳細サイドバーを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
 msgid ""
 "Keep the details sidebar always visible for faster task navigation, without "
 "repeatedly opening and closing it"
 msgstr ""
+"詳細サイドバーを何度も開いたり閉じたりせずに素早くタスクを閲覧できるよう、常"
+"に表示したままにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
 msgid "Enable Spell Checking"
-msgstr ""
+msgstr "スペルチェックを有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
 msgid "Check spelling in task descriptions and notes"
-msgstr ""
+msgstr "タスクの説明とメモでスペルをチェックします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
 #: src/Dialogs/Project.vala:237
@@ -2853,12 +2866,14 @@ msgstr "有効"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
 msgid "Automatic reminders"
-msgstr ""
+msgstr "自動リマインダー"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
 msgid ""
 "When enabled, a reminder before the task’s due time will be added by default."
 msgstr ""
+"有効にすると、デフォルトでタスクの期限時刻になる前にリマンダーが追加されるよ"
+"うになります。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
@@ -2983,7 +2998,7 @@ msgstr ""
 #, c-format
 msgid "%d task"
 msgid_plural "%d tasks"
-msgstr[0] ""
+msgstr[0] "%d 件のタスク"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
@@ -3044,7 +3059,7 @@ msgstr ""
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:964
 msgid "See More"
-msgstr ""
+msgstr "もっと見る"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:117
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
@@ -3106,20 +3121,20 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:56
 msgid "Total"
-msgstr ""
+msgstr "合計"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:57
 msgid "Pending"
-msgstr ""
+msgstr "保留中"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
 msgid "Overdue"
-msgstr ""
+msgstr "期限切れ"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "進行中"
 
 #: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 msgid "New Project"
@@ -3172,7 +3187,7 @@ msgstr ""
 
 #: src/Dialogs/Project.vala:592
 msgid "Project added successfully!"
-msgstr ""
+msgstr "プロジェクトの追加に成功しました!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
@@ -3197,24 +3212,24 @@ msgstr ""
 #: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:623
 #: src/Layouts/SectionRow.vala:716
 msgid "Edit Section"
-msgstr ""
+msgstr "セクションを編集"
 
 #: src/Dialogs/Section.vala:69
 msgid "Section Name"
-msgstr ""
+msgstr "セクション名"
 
 #: src/Dialogs/Section.vala:104 src/Widgets/SectionsOrderPopover.vala:39
 msgid "Add Section"
-msgstr ""
+msgstr "セクションを追加"
 
 #: src/Dialogs/Section.vala:104
 msgid "Update Section"
-msgstr ""
+msgstr "セクションを更新"
 
 #: src/Dialogs/Section.vala:252 src/Dialogs/Section.vala:266
 #: src/Dialogs/Section.vala:288 src/Dialogs/Section.vala:302
 msgid "Section added"
-msgstr ""
+msgstr "セクションを追加しました"
 
 #: src/Layouts/HeaderBar.vala:79
 msgid "Open/Close Sidebar"
@@ -3224,7 +3239,7 @@ msgstr "サイドバーを開く/閉じる"
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
 #: src/Layouts/ItemRow.vala:1264
 msgid "Unpin"
-msgstr ""
+msgstr "ピン止めを解除"
 
 #: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
 #, c-format
@@ -3487,7 +3502,7 @@ msgstr "セクションを削除"
 
 #: src/Layouts/SectionRow.vala:675 src/Views/Filter.vala:542
 msgid "No more tasks"
-msgstr ""
+msgstr "追加のタスクなし"
 
 #: src/Layouts/Sidebar.vala:42
 msgid "Favorites"
@@ -3527,7 +3542,7 @@ msgstr ""
 
 #: src/Layouts/SidebarSourceRow.vala:85
 msgid "Account Migration Required"
-msgstr ""
+msgstr "アカウントの移行が必要です"
 
 #: src/MainWindow.vala:84
 msgid "Main Menu"
@@ -3555,7 +3570,7 @@ msgstr "おっと! 問題が発生しました"
 
 #: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
-msgstr ""
+msgstr "タスクを完了しました"
 
 #: src/MainWindow.vala:981
 msgid "View"
@@ -3597,7 +3612,7 @@ msgstr "バックアップを削除"
 
 #: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
-msgstr "バックアップのインポートに成功しました"
+msgstr "バックアップのインポートに成功"
 
 #: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
@@ -3609,19 +3624,19 @@ msgstr "今すぐ再起動"
 
 #: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
-msgstr ""
+msgstr "Planify バックアップファイル"
 
 #: src/Services/Notification.vala:204
 msgid "10m Snooze"
-msgstr ""
+msgstr "10 分スヌーズ"
 
 #: src/Services/Notification.vala:206
 msgid "30m Snooze"
-msgstr ""
+msgstr "30 分スヌーズ"
 
 #: src/Services/Notification.vala:208
 msgid "1h Snooze"
-msgstr ""
+msgstr "1 時間スヌーズ"
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
@@ -3629,7 +3644,7 @@ msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"
-msgstr ""
+msgstr "すべてのプロジェクト"
 
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
@@ -3661,40 +3676,40 @@ msgstr "実行済みのタスクなし"
 
 #: src/Views/Filter.vala:755
 msgid "No tasks found for the selected projects"
-msgstr ""
+msgstr "選択されたプロジェクトにタスクが見つかりませんでした"
 
 #: src/Views/Filter.vala:757
 msgid "All tasks completed!"
-msgstr ""
+msgstr "すべてのタスクを完了しました!"
 
 #: src/Views/Filter.vala:758
 msgid "Great job, nothing left to do 🎉"
-msgstr ""
+msgstr "おめでとうございます、残タスクはありません 🎉"
 
 #: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
 msgid "No tasks found"
-msgstr ""
+msgstr "タスクが見つかりませんでした"
 
 #: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
 msgid "No tasks match the selected filters"
-msgstr ""
+msgstr "選択されたフィルターに一致するタスクがありません"
 
 #: src/Views/Filter.vala:774
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
-msgstr[0] ""
+msgstr[0] "%d 個のプロジェクト"
 
 #: src/Views/Filter.vala:803
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
-msgstr[0] ""
+msgstr[0] "実行済みタスクを削除"
 
 #: src/Views/Filter.vala:808
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
-msgstr[0] ""
+msgstr[0] "この操作は %d 項目の実行済みタスクおよびそのサブタスクを削除します"
 
 #: src/Views/Label/LabelSourceRow.vala:49
 #: src/Views/Label/LabelSourceRow.vala:125
@@ -3715,11 +3730,11 @@ msgstr ""
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 msgid "Note"
-msgstr ""
+msgstr "メモ"
 
 #: src/Views/Project/Board.vala:121
 msgid "No Sections Yet"
-msgstr ""
+msgstr "まだセクションはありません"
 
 #: src/Views/Project/Board.vala:122
 msgid "Create a section to start adding tasks to this board"
@@ -3727,11 +3742,11 @@ msgstr ""
 
 #: src/Views/Project/Board.vala:327
 msgid "Schedule"
-msgstr ""
+msgstr "スケジュール"
 
 #: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
 msgid "When?"
-msgstr ""
+msgstr "いつ?"
 
 #: src/Views/Project/List.vala:122
 msgid "Add Some Tasks. Press 'a' to create a new task"
@@ -3751,7 +3766,7 @@ msgstr ""
 
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 msgid "Project Deadline"
-msgstr ""
+msgstr "プロジェクトの期日"
 
 #: src/Views/Project/Project.vala:402
 msgid "Select"
@@ -3814,7 +3829,7 @@ msgstr ""
 #: src/Widgets/BypassResolveSwitchRow.vala:45
 #: src/Widgets/IgnoreSSLSwitchRow.vala:45
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #: src/Widgets/BypassResolveSwitchRow.vala:46
 msgid ""
@@ -3825,7 +3840,7 @@ msgstr ""
 #: src/Widgets/BypassResolveSwitchRow.vala:49
 #: src/Widgets/IgnoreSSLSwitchRow.vala:49
 msgid "Continue Anyway"
-msgstr ""
+msgstr "強制的に続行"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
@@ -3842,11 +3857,11 @@ msgstr ""
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "ファイルが選択されていません"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "選択…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
@@ -3870,24 +3885,24 @@ msgstr ""
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "ファイルを読み出せません"
 
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:130 src/Widgets/SubItems.vala:94
 msgid "Sub-tasks"
-msgstr ""
+msgstr "サブタスク"
 
 #: src/Widgets/EditableTextView.vala:79 src/Widgets/EditableTextView.vala:146
 msgid "Show more"
-msgstr ""
+msgstr "さらに表示"
 
 #: src/Widgets/EditableTextView.vala:150
 msgid "Show less"
-msgstr ""
+msgstr "少なく表示"
 
 #: src/Widgets/ErrorView.vala:111
 msgid "Copy error message"
-msgstr ""
+msgstr "エラーメッセージをコピー"
 
 #: src/Widgets/ErrorView.vala:129
 #, c-format
@@ -3896,23 +3911,23 @@ msgstr ""
 
 #: src/Widgets/ErrorView.vala:148
 msgid "Report Issue"
-msgstr ""
+msgstr "不具合を報告"
 
 #: src/Widgets/ErrorView.vala:191
 msgid "Account migration required."
-msgstr ""
+msgstr "アカウントの移行が必要です。"
 
 #: src/Widgets/EventRow.vala:245
 #, c-format
 msgid "In %d minute"
 msgid_plural "In %d minutes"
-msgstr[0] ""
+msgstr[0] "%d 分以内"
 
 #: src/Widgets/EventRow.vala:247
 #, c-format
 msgid "In %d hour"
 msgid_plural "In %d hours"
-msgstr[0] ""
+msgstr[0] "%d 時間以内"
 
 #: src/Widgets/EventRow.vala:252
 msgid "Happening now"
@@ -3920,7 +3935,7 @@ msgstr ""
 
 #: src/Widgets/EventRow.vala:287
 msgid "Location"
-msgstr ""
+msgstr "場所"
 
 #: src/Widgets/EventRow.vala:300
 msgid "Organizer"
@@ -3928,15 +3943,15 @@ msgstr ""
 
 #: src/Widgets/EventRow.vala:314
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: src/Widgets/EventRow.vala:324
 msgid "Calendar"
-msgstr ""
+msgstr "カレンダー"
 
 #: src/Widgets/EventRow.vala:419
 msgid "Join"
-msgstr ""
+msgstr "参加"
 
 #: src/Widgets/IgnoreSSLSwitchRow.vala:31
 msgid "Disable SSL certificate validation"
@@ -3958,48 +3973,48 @@ msgstr ""
 
 #: src/Widgets/ItemChangeHistoryRow.vala:52
 msgid "Task moved to project"
-msgstr ""
+msgstr "タスクをプロジェクトに移動しました"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:53
 msgid "Unknown project"
-msgstr ""
+msgstr "不明なプロジェクト"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:56
 msgid "Unknown"
-msgstr ""
+msgstr "不明"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:59
 msgid "Unknown section"
-msgstr ""
+msgstr "不明なセクション"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:63
 msgid "Task moved to"
-msgstr ""
+msgstr "タスクを次に移動しました"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See more"
-msgstr ""
+msgstr "もっと見る"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See less"
-msgstr ""
+msgstr "少なく表示"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:276
 msgid "Empty"
-msgstr ""
+msgstr "空"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No priority"
-msgstr ""
+msgstr "優先度なし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:298
 msgid "No labels"
-msgstr ""
+msgstr "ラベルなし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
-msgstr ""
+msgstr "ピン止めされていません"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:304
 #: src/Widgets/ItemChangeHistoryRow.vala:305
@@ -4013,16 +4028,16 @@ msgstr ""
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
 msgid "No deadline"
-msgstr ""
+msgstr "期日なし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:319
 msgid "No parent"
-msgstr ""
+msgstr "親タスクなし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:322
 #: src/Widgets/ItemChangeHistoryRow.vala:326
 msgid "Unknown task"
-msgstr ""
+msgstr "不明なタスク"
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
@@ -4030,17 +4045,17 @@ msgstr ""
 
 #: src/Widgets/MultiSelectToolbar.vala:72
 msgid "Move to Project"
-msgstr ""
+msgstr "プロジェクトに移動"
 
 #: src/Widgets/MultiSelectToolbar.vala:324
 msgid "Mark as Completed"
-msgstr ""
+msgstr "実行済みとしてマーク"
 
 #: src/Widgets/MultiSelectToolbar.vala:366
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
-msgstr[0] ""
+msgstr[0] "%d 項目のタスクをクリップボードにコピーしました"
 
 #: src/Widgets/MultiSelectToolbar.vala:377
 msgid "Delete To-Do"
@@ -4256,9 +4271,8 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "前のプロジェクトを開く"
 
-#~ msgid ""
-#~ "Activate this setting so that Planify automatically synchronizes with "
-#~ "your account account every 15 minutes"
-#~ msgstr ""
-#~ "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期しま"
-#~ "す"
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
+msgid ""
+"Activate this setting so that Planify automatically synchronizes with your "
+"account every 15 minutes"
+msgstr "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"

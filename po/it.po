@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-16 16:28+0000\n"
+"PO-Revision-Date: 2026-11-30 22:33+0000\n"
 "Last-Translator: Stephnie Klim <klidd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/it/>\n"
@@ -2692,7 +2692,7 @@ msgstr "Esegui all'avvio"
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
 msgid "Launch Planify automatically when you start your computer"
-msgstr "Avvia Planify in automatico quando accendi il tuo computer"
+msgstr "Avvia Planify quando accendi il computer"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
 msgid "Run in Background"
