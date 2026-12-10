@@ -101,6 +101,7 @@ public class Views.Today : Adw.Bin {
             title = Objects.Filters.Today.get_default ().name
         };
         headerbar.pack_end (view_setting_overlay);
+        headerbar.open_window_view_id = Objects.Filters.Today.get_default ().view_id;
 
         var today_icon = new Gtk.Image.from_icon_name (Objects.Filters.Today.get_default ().icon_name) {
             pixel_size = 16,
@@ -562,6 +563,10 @@ public class Views.Today : Adw.Bin {
         })] = scrolled_window.vadjustment;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             today_header_box.sensitive = !active;
             overdue_header_box.sensitive = !active;
@@ -795,7 +800,7 @@ public class Views.Today : Adw.Bin {
         var dialog = new Dialogs.QuickAdd ();
         dialog.update_content (content);
         dialog.set_due (Utils.Datetime.get_date_only (date));
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private void update_headers () {
@@ -955,7 +960,7 @@ public class Views.Today : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Dialogs.LabelPicker.present_filter (Objects.Filters.Today.get_default ());
+            Dialogs.LabelPicker.present_filter (Objects.Filters.Today.get_default (), null, this);
         })] = labels_filter;
 
         signal_map[assignment_filter.filter_change.connect ((filter, active) => {

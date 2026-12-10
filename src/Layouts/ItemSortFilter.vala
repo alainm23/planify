@@ -396,6 +396,10 @@ public class Layouts.ItemSortFilter : GLib.Object {
 
         if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
             ulong handler_id = Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+                if (active && !Services.EventBus.get_default ().is_dim_target (header_box)) {
+                    return;
+                }
+
                 header_box.sensitive = !active;
             });
 

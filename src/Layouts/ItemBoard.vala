@@ -1313,16 +1313,21 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         toast.priority = Adw.ToastPriority.HIGH;
         toast.timeout = 3;
 
-        Services.EventBus.get_default ().send_toast (toast);
+        bool undone = false;
 
         toast.dismissed.connect (() => {
-            item.delete_item ();
+            if (!undone) {
+                item.delete_item ();
+            }
         });
 
         toast.button_clicked.connect (() => {
+            undone = true;
             Services.Store.instance ().set_item_trash (item, false);
             main_revealer.reveal_child = true;
         });
+
+        Services.EventBus.get_default ().send_toast (toast);
     }
 
     public void move (Objects.Project project, string section_id) {
