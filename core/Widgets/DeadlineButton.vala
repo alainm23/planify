@@ -138,12 +138,16 @@ public class Widgets.DeadlineButton : Adw.Bin {
         if (button_type == DeadlineButtonType.BUTTON) {
             button_child = deadline_icon;
         } else if (button_type == DeadlineButtonType.BUTTON_DETAIL) {
+            // Ellipsized, so the button can shrink in narrow dialogs. Hidden in a SLIDE_DOWN
+            // revealer it still asks for its full width.
             deadline_date_label = new Gtk.Label (_("Set Deadline")) {
-                halign = START
+                halign = START,
+                ellipsize = Pango.EllipsizeMode.END
             };
 
             deadline_relative_label = new Gtk.Label (_("The latest date to complete this task")) {
-                halign = START
+                halign = START,
+                ellipsize = Pango.EllipsizeMode.END
             };
             deadline_relative_label.add_css_class ("dimmed");
             
@@ -157,6 +161,7 @@ public class Widgets.DeadlineButton : Adw.Bin {
         } else {
             var title_label = new Gtk.Label (_("Deadline")) {
                 halign = START,
+                ellipsize = Pango.EllipsizeMode.END,
                 css_classes = { "title-4", "caption", "font-bold" }
             };
 
