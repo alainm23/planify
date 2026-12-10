@@ -173,6 +173,7 @@ src/Services/Notification.vala
 src/Services/ProductivityService.vala
 src/Services/TimeMonitor.vala
 src/Utils/TaskUtils.vala
+src/ViewWindow.vala
 src/Views/Filter.vala
 src/Views/Label/Label.vala
 src/Views/Label/LabelSourceRow.vala
