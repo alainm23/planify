@@ -574,7 +574,8 @@ msgstr "ヒント"
 
 #: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
-msgstr "素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
+msgstr ""
+"素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
@@ -2012,7 +2013,8 @@ msgstr "GNOME オンラインアカウントで設定されたアカウント"
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] "GNOME オンラインアカウントからインポートした %d 件のアカウントが利用可能"
+msgstr[0] ""
+"GNOME オンラインアカウントからインポートした %d 件のアカウントが利用可能"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
@@ -2021,7 +2023,8 @@ msgstr "インポート"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
-msgstr "Planify はタスクを同期しています。これには少し時間がかかることがあります"
+msgstr ""
+"Planify はタスクを同期しています。これには少し時間がかかることがあります"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
@@ -2382,8 +2385,8 @@ msgid ""
 "Never worry about losing your data. You can create backups of your active "
 "projects, tasks and comments and import them later."
 msgstr ""
-"データ損失を危惧する必要はありません。アクティブなプロジェクト、タスク、"
-"コメントのバックアップを作成し、後でインポートできます。"
+"データ損失を危惧する必要はありません。アクティブなプロジェクト、タスク、コメ"
+"ントのバックアップを作成し、後でインポートできます。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
@@ -2498,8 +2501,8 @@ msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
 msgstr ""
-"続行してもよろしいですか? この操作は現在のデータを削除したうえで、"
-"バックアップデータで置き換えます。"
+"続行してもよろしいですか? この操作は現在のデータを削除したうえで、バックアッ"
+"プデータで置き換えます。"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
@@ -2821,7 +2824,8 @@ msgstr "タスクをサイドバー表示で開く"
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
 msgid ""
 "Always display task details in the sidebar instead of expanding in list view."
-msgstr "タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
+msgstr ""
+"タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
 msgid "Single Task Focus Mode"
@@ -4275,4 +4279,5 @@ msgstr "前のプロジェクトを開く"
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
-msgstr "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
+msgstr ""
+"この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"

@@ -4961,6 +4961,7 @@ msgstr "Dieser Google-Account wurde bereits hinzugefügt"
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5001,6 +5002,7 @@ msgid "Connect to Google Tasks"
 msgstr "Mit Google Tasks verbinden"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
 "Melde dich mit deinem Google-Account im Browser an, um deine Tasks zu "

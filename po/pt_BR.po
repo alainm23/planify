@@ -5430,6 +5430,7 @@ msgstr "Esta conta do Google já foi adicionada"
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -5466,6 +5467,7 @@ msgid "Connect to Google Tasks"
 msgstr "Conecte-se ao Google Tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
 "Inicie sessão com a sua conta Google no navegador para sincronizar as suas "
@@ -5480,6 +5482,7 @@ msgstr ""
 "sua conta a cada 15 minutos"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
+#: core/Services/CalDAV/CalDAVClient.vala:1431
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "

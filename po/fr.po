@@ -376,6 +376,7 @@ msgstr "Tâche exportée avec succès"
 
 # # c-format
 #: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "Déplacé vers %s"
@@ -740,6 +741,7 @@ msgstr "Synchronisation terminée"
 
 #: core/Services/CalDAV/Core.vala:372
 #: core/Services/GoogleTasks/GoogleTasks.vala:418
+#: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Authentification expirée"
 
@@ -772,6 +774,7 @@ msgid "This Google account is already added"
 msgstr "Ce compte Google a déjà été ajouté"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:419
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."

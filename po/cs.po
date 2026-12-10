@@ -5331,6 +5331,7 @@ msgstr ""
 "Přihlaste se v prohlížeči pomocí svého účtu Google a synchronizujte své úkoly"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
+#: core/Services/CalDAV/CalDAVClient.vala:1431
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
@@ -5343,6 +5344,7 @@ msgstr ""
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
 msgstr "Žádné připojení. Zkontrolujte síť a zkuste to znovu."
 
@@ -5351,6 +5353,7 @@ msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr "Úkol s dílčími úkoly se v Úkolech Google nemůže stát dílčím úkolem"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr "Google tento seznam nesmazal. Výchozí seznam nelze smazat."
 
