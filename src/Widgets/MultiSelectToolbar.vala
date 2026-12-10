@@ -115,9 +115,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         content_box.append (deadline_button);
         content_box.append (menu_button);
         content_box.append (done_button);
-
-        // The bottom bar is measured even while hidden: without scrolling, its ~420 px
-        // become the minimum width of every project view.
+        
         child = new Gtk.ScrolledWindow () {
             hscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
             vscrollbar_policy = Gtk.PolicyType.NEVER,

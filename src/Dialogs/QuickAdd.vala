@@ -47,8 +47,6 @@ public class Dialogs.QuickAdd : Adw.Dialog {
     }
 
     construct {
-        // In AUTO mode a window narrower than content_width turns the dialog into a bottom
-        // sheet that covers the window. Floating, it shrinks to fit; mobile keeps the sheet.
         if (!Services.EventBus.get_default ().mobile_mode) {
             presentation_mode = Adw.DialogPresentationMode.FLOATING;
         }

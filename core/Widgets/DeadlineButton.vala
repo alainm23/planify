@@ -138,8 +138,6 @@ public class Widgets.DeadlineButton : Adw.Bin {
         if (button_type == DeadlineButtonType.BUTTON) {
             button_child = deadline_icon;
         } else if (button_type == DeadlineButtonType.BUTTON_DETAIL) {
-            // Ellipsized, so the button can shrink in narrow dialogs. Hidden in a SLIDE_DOWN
-            // revealer it still asks for its full width.
             deadline_date_label = new Gtk.Label (_("Set Deadline")) {
                 halign = START,
                 ellipsize = Pango.EllipsizeMode.END
