@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-13 22:42+0000\n"
-"Last-Translator: Nicolas Auffray <nilvus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 12:49+0000\n"
+"Last-Translator: higio <andfsc@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/fr/>\n"
 "Language: fr\n"
@@ -137,7 +137,7 @@ msgstr "Tâche dupliquée"
 
 #: core/Enum.vala:482
 msgid "Task Updated"
-msgstr "Tâche dupliquée"
+msgstr "Tâche mise à jour"
 
 #: core/Enum.vala:546
 msgid "Content"
@@ -168,7 +168,7 @@ msgstr "Échéance"
 
 #: core/Enum.vala:567
 msgid "Parent task"
-msgstr "Tâche apparentée"
+msgstr "Tâche principale"
 
 #: core/Objects/Filters/AllItems.vala:33
 msgid "All Tasks"
@@ -348,10 +348,10 @@ msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
 # # c-format
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
-#, fuzzy, c-format
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#, c-format
 msgid "Moved to %s"
-msgstr "Tâche déplacée vers %s"
+msgstr "Déplacé vers %s"
 
 # # c-format
 #: core/Objects/Label.vala:220
@@ -591,7 +591,7 @@ msgstr ""
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "Le serveur est injoignable. Vérifiez votre connexion et réessayez."
 
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
@@ -678,7 +678,7 @@ msgstr "Synchronisation terminée"
 #: core/Services/CalDAV/Core.vala:372
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
-msgstr ""
+msgstr "Authentification expirée"
 
 #: core/Services/CalDAV/Core.vala:373
 msgid ""
@@ -706,7 +706,7 @@ msgstr "Sur cet ordinateur"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Ce compte Google a déjà été ajouté"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
@@ -721,26 +721,30 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Votre session Google a expiré. Veuillez retirer puis ajouter à nouveau votre "
+"compte dans Préférences."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Le lien de connexion n'est plus valide. Veuillez réessayer depuis Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "L'accès a été refusé"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "La connexion a été annulée. Vous pouvez fermer cet onglet."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Quelque chose s'est mal passé. Veuillez réessayer depuis Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
 msgstr ""
+"Vous êtes connecté. Vous pouvez fermer cet onglet et revenir à Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
@@ -1211,7 +1215,7 @@ msgstr "🏡️ Maison"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ À suivre"
 
-#: core/Utils/Util.vala:836 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1219,43 +1223,43 @@ msgstr ""
 "Transférer des tâches depuis ou vers un tableau Nextcloud Deck n'est pas "
 "encore pris en charge"
 
-#: core/Utils/Util.vala:1042
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "Tâche dupliquée"
 
-#: core/Utils/Util.vala:1078
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "Section dupliquée"
 
-#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "Projet dupliqué"
 
-#: core/Utils/Util.vala:1172 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "À l’échéance"
 
-#: core/Utils/Util.vala:1175 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minutes avant"
 
-#: core/Utils/Util.vala:1178 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minutes avant"
 
-#: core/Utils/Util.vala:1181 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minutes avant"
 
-#: core/Utils/Util.vala:1184 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 heure avant"
 
-#: core/Utils/Util.vala:1187 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 heures avant"
 
-#: core/Utils/Util.vala:1190 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 heures avant"
 
@@ -4229,10 +4233,10 @@ msgstr[1] "Êtes-vous sûr de vouloir supprimer ces %d tâches ?"
 
 # # c-format
 #: src/Widgets/MultiSelectToolbar.vala:501
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Tâche déplacée vers %s"
+msgstr[0] "%d tâche déplacée vers %s"
 msgstr[1] "%d tâches déplacées vers %s"
 
 #: src/Widgets/NewVersionPopup.vala:42

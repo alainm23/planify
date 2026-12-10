@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"PO-Revision-Date: 2026-12-08 17:30+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -34,7 +34,7 @@ msgstr "Úkoly"
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270
 msgid "Labels"
-msgstr "Značky"
+msgstr "Štítky"
 
 #: core/Enum.vala:180 src/Dialogs/Preferences/Pages/HomeView.vala:35
 msgid "Filters"
@@ -122,7 +122,7 @@ msgstr "Štítek"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Bez štítku"
 
 #: core/Enum.vala:358
 msgid "Due Date"
@@ -331,11 +331,11 @@ msgstr "Bez štítku"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "no label"
-msgstr "bez štítku"
+msgstr "žádný štítek"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "unlabeled"
-msgstr "neoštítkované"
+msgstr "bez štítku"
 
 #: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
@@ -353,7 +353,7 @@ msgstr "Soubory iCalendar"
 msgid "Task exported successfully"
 msgstr "Úkol byl úspěšně exportován"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "Přesunuto do %s"
@@ -647,6 +647,9 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"Server nepřijal přesunutí úkolu do jiného seznamu. Pokud se připojujete přes "
+"reverzní proxy, zkontrolujte, zda předává hlavičky Host a X-Forwarded-* a "
+"zda povoluje MOVE."
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -708,11 +711,11 @@ msgstr "Tento účet Google již je přidán"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google tento seznam nesmazal. Výchozí seznam nelze smazat."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Žádné připojení. Zkontrolujte síť a zkuste to znovu."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
@@ -1185,50 +1188,50 @@ msgstr "🏡️Domov"
 msgid "🏃‍♀️️Follow Up"
 msgstr ""
 
-#: core/Utils/Util.vala:836 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Přesouvání úkolů na nástěnku Nextcloud Deck nebo z ní zatím není podporováno"
 
-#: core/Utils/Util.vala:1042
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "Úkol zduplikován"
 
-#: core/Utils/Util.vala:1078
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "Sekce zduplikovaná"
 
-#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "Projekt zduplikovaný"
 
-#: core/Utils/Util.vala:1172 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr ""
 
-#: core/Utils/Util.vala:1175 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1178 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1181 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1184 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr ""
 
-#: core/Utils/Util.vala:1187 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr ""
 
-#: core/Utils/Util.vala:1190 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr ""
 
@@ -1627,7 +1630,7 @@ msgstr "Štítek nenalezen: Vytvořit '%s'"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Vyloučeno"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
@@ -1996,7 +1999,7 @@ msgstr ""
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Pravým tlačítkem myši štítek vyloučíte"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
@@ -2167,7 +2170,7 @@ msgstr "Přihlásit se v prohlížeči"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "Vaše úkoly jsou uloženy na tomto zařízení a ve vašem účtu Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
@@ -2182,7 +2185,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "Dokončete přihlašování v prohlížeči. Po dokončení můžete kartu zavřít."
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
@@ -3675,7 +3678,7 @@ msgstr "1h odložení"
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Úkol s dílčími úkoly se v Úkolech Google nemůže stát dílčím úkolem"
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"

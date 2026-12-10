@@ -341,7 +341,7 @@ msgstr "iCalendar 文件"
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:916
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "任务已移动到%s"
@@ -1161,49 +1161,49 @@ msgstr "🏡️家庭"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟进"
 
-#: core/Utils/Util.vala:836 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "暂不支持从 Nextcloud Deck board 移入或移出任务"
 
-#: core/Utils/Util.vala:1042
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "任务已复制"
 
-#: core/Utils/Util.vala:1078
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "分区已复制"
 
-#: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "项目已复制"
 
-#: core/Utils/Util.vala:1172 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "到期时"
 
-#: core/Utils/Util.vala:1175 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "提前 10 分钟"
 
-#: core/Utils/Util.vala:1178 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "提前 30 分钟"
 
-#: core/Utils/Util.vala:1181 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "提前 45 分钟"
 
-#: core/Utils/Util.vala:1184 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "提前 1 小时"
 
-#: core/Utils/Util.vala:1187 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "提前 2 小时"
 
-#: core/Utils/Util.vala:1190 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "提前 3 小时"
 
@@ -4272,6 +4272,11 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
 
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr "激活此设置，使 Planify 每 15 分钟自动与您的账户同步"
+
 #~ msgid "M"
 #~ msgstr "M"
 
@@ -4286,11 +4291,6 @@ msgstr "打开上一个项目"
 
 #~ msgid "S"
 #~ msgstr "S"
-
-#~ msgid ""
-#~ "Activate this setting so that Planify automatically synchronizes with "
-#~ "your account account every 15 minutes"
-#~ msgstr "激活此设置，使 Planify 每 15 分钟自动与您的账户同步"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "暂停 10 分钟"

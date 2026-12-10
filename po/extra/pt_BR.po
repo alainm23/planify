@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-08 17:08-0500\n"
-"PO-Revision-Date: 2026-11-27 16:51+0000\n"
+"PO-Revision-Date: 2026-12-07 16:30+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:7
 #: data/io.github.alainm23.planify.desktop.in.in:4
@@ -31,21 +31,22 @@ msgid ""
 "life organized. With a clean and intuitive interface, cloud synchronization, "
 "and advanced features, you'll never forget what matters again."
 msgstr ""
-"Planify é um gerenciador de tarefas moderno e poderoso que te ajuda a manter "
-"sua vida organizada. Com uma interface limpa e intuitiva, sincronização em "
-"nuvem e recursos avançados, você nunca mais vai esquecer seus compromissos."
+"Planify é o seu gerenciador de tarefas moderno e poderoso que ajuda você a "
+"manter sua vida organizada. Com uma interface limpa e intuitiva, "
+"sincronização na nuvem e recursos avançados, você nunca mais vai esquecer o "
+"que é importante."
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:14
 msgid "✨ Core Features:"
-msgstr "✨ Principais Recursos:"
+msgstr "✨ Principais Funcionalidades:"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:16
 msgid "Modern and clean interface designed with GTK4 and libadwaita"
-msgstr "Interface limpa e moderna, desenvolvida em GTK4 e libadwaita"
+msgstr "Interface moderna e limpa, projetada com GTK4 e libadwaita"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:17
 msgid "Drag and drop to organize tasks and projects effortlessly"
-msgstr "Arraste e solte tarefas e projetos facilmente"
+msgstr "Arraste e solte para organizar tarefas e projetos sem esforço"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:18
 msgid "Visual progress indicators for each project"
@@ -53,7 +54,7 @@ msgstr "Indicadores visuais de progresso para cada projeto"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:19
 msgid "Smart organization with sections and custom labels"
-msgstr "Organização inteligente com seções e rótulos personalizados."
+msgstr "Organização inteligente com seções e rótulos personalizados"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:20
 msgid "Calendar integration to visualize your schedule"
@@ -99,7 +100,9 @@ msgstr ""
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:31
 msgid "Offline mode: work without internet and sync when you're back online"
-msgstr "Modo offline: trabalhe sem internet e sincronize quando estiver online"
+msgstr ""
+"Modo offline: trabalhe sem internet e sincronize quando estiver online "
+"novamente"
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:32
 msgid "Cross-platform synchronization to access from any device"
@@ -108,7 +111,9 @@ msgstr ""
 
 #: data/io.github.alainm23.planify.appdata.xml.in.in:34
 msgid "* Planify is not created by, affiliated with, or supported by Doist"
-msgstr "*Planify não é criado por, afilhado, ou mantido pelo Doist"
+msgstr ""
+"* O Planify não foi criado pela Doist, não é afiliado a ela nem tem o apoio "
+"dela"
 
 #: data/io.github.alainm23.planify.desktop.in.in:3
 msgid "Planify"
@@ -116,5 +121,4 @@ msgstr "Planify"
 
 #: data/io.github.alainm23.planify.desktop.in.in:14
 msgid "development;task;tasks;project;todo;reminder;reminders;event;events;calendar;todoist;"
-msgstr ""
-"desenvolvimento;tarefa;tarefas;projeto;todo;lembrete;lembretes;evento;eventos;calendário;todoist;"
+msgstr "desenvolvimento;tarefa;tarefas;projeto;todo;lembrete;lembretes;evento;eventos;calendário;todoist;"
