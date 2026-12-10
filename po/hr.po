@@ -1829,7 +1829,7 @@ msgstr "Zadatak"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199 src/Services/Notification.vala:200
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Završi"
 
@@ -3732,15 +3732,15 @@ msgstr "Ponovo pokreni sada"
 msgid "Planify Backup Files"
 msgstr "Datoteke sigurnosnih kopija aplikacije Planify"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 msgid "10m Snooze"
 msgstr "Odgoda alarma za 10 min"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 msgid "30m Snooze"
 msgstr "Odgoda alarma za 30 min"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
 msgstr "Odgoda alarma za 1 sat"
 
@@ -4219,7 +4219,7 @@ msgstr[2] "%d zadataka je premješteno u %s"
 msgid "New version available!"
 msgstr "Dostupna je nova verzija!"
 
-#: src/Widgets/NewVersionPopup.vala:66 src/Widgets/NewVersionPopup.vala:67
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4227,11 +4227,11 @@ msgstr ""
 "Aktualiziraj sada i uživaj u najnovijim poboljšanjima, ispravcima "
 "programskih grešaka i novim funkcijama koje Planify čine još boljim"
 
-#: src/Widgets/NewVersionPopup.vala:73 src/Widgets/NewVersionPopup.vala:74
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Aktualiziraj sada"
 
-#: src/Widgets/NewVersionPopup.vala:98 src/Widgets/NewVersionPopup.vala:99
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Odbaci"
 
