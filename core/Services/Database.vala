@@ -870,7 +870,7 @@ public class Services.Database : GLib.Object {
         set_parameter_int (stmt, "$child_order", source.child_order);
         set_parameter_bool (stmt, "$sync_server", source.sync_server);
         set_parameter_str (stmt, "$last_sync", source.last_sync);
-        set_parameter_str (stmt, "$data", source.data.to_json ());
+        set_parameter_str (stmt, "$data", source.data != null ? source.data.to_json () : "");
 
         int result = stmt.step ();
         if (result != Sqlite.DONE) {
@@ -924,7 +924,7 @@ public class Services.Database : GLib.Object {
         set_parameter_int (stmt, "$child_order", source.child_order);
         set_parameter_bool (stmt, "$sync_server", source.sync_server);
         set_parameter_str (stmt, "$last_sync", source.last_sync);
-        set_parameter_str (stmt, "$data", source.data.to_json ());
+        set_parameter_str (stmt, "$data", source.data != null ? source.data.to_json () : "");
         set_parameter_str (stmt, "$id", source.id);
 
         int result = stmt.step ();

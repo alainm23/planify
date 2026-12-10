@@ -212,7 +212,7 @@ msgid "logbook"
 msgstr "記錄載冊"
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -233,19 +233,19 @@ msgstr "標籤"
 msgid "Pinboard"
 msgstr "釘貼看板"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "優先等級 1：高"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "優先等級 2：中"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "優先等級 3：低"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "優先等級 4：無"
 
@@ -325,23 +325,23 @@ msgstr "無標籤"
 msgid "unlabeled"
 msgstr "尚無標籤"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "任務已經複製至剪貼簿"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "iCalendar 檔案"
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "任務匯出成功"
 
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "已經移至 %s"
@@ -352,7 +352,7 @@ msgid "Delete Label %s"
 msgstr "刪除標籤 %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
@@ -360,8 +360,8 @@ msgid "This can not be undone"
 msgstr "此項無法取消動作"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -382,7 +382,7 @@ msgid "Cancel"
 msgstr "取消"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -403,16 +403,16 @@ msgstr "專案已經複製至剪貼簿。"
 msgid "Delete Project %s?"
 msgstr "刪除專案 %s ？"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "封存？"
 
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "此將封存 %s 及其全部任務。"
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
@@ -423,7 +423,7 @@ msgstr "封存檔庫"
 msgid "%s · Next occurrence"
 msgstr ""
 
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "刪除階段 %s"
@@ -495,7 +495,7 @@ msgstr "添加附件"
 msgid "Add Task"
 msgstr "添加任務"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "保持添加"
 
@@ -522,55 +522,55 @@ msgstr "找無附件。添加檔案於此。"
 msgid "Open"
 msgstr "開啟"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "利用這些快速鍵來加快任務建立"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "設定優先等級"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高 、 p4 = 最低"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "添加標籤"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "開啟標籤選取"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "指派專案"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "開啟專案選擇"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "設定提醒"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "開啟提醒選項"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "切換成保持開啟狀態，在建立任務之後"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "技巧"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "在標題欄位中組合快速鍵操作，以利更快建立"
 
@@ -981,27 +981,27 @@ msgstr "無"
 msgid "Today + Inbox"
 msgstr "今日 + 收件箱"
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr "刪除全部"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr "處理已經完成，必須再次啟動 Planify。"
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr "好"
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr "在此台電腦"
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr "認識 Planify"
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:644
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1010,20 +1010,20 @@ msgstr ""
 "此項專案展示了入門操作所需瞭解的一切。請不必猶豫盡情玩用 - 隨時都可以從〔偏好"
 "設定〕中重新建立。"
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:651
 msgid "Tap this task"
 msgstr "點按此任務"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:652
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr "您正在查看待辦事項！點按左側勾選框用來完成它。 "
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:657
 msgid "Create a new task"
 msgstr "建立新的任務"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:658
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1031,30 +1031,30 @@ msgstr ""
 "現在輪到您啦！在您的專案底部點按 '＋' 按鈕、輸入任務描述，並點按 〔添加任"
 "務〕 。"
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:663
 msgid "Plan this to-do for today or later"
 msgstr "計畫待辦事項用於今日或稍後"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:664
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "點按底部的行事曆按鈕，來決定何時要完成此待辦事項。"
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:669
 msgid "Reorder your to-dos"
 msgstr "重新排列您的待辦事項"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr "要重新排序您的清單，請點按住待辦事項，然後將其拖放到其應該去之處。"
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr "建立專案"
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1062,11 +1062,11 @@ msgstr ""
 "組織待辦事項更加好用！前往左側面板，點按〔在此台電腦〕階段中的 '＋' 按鈕，然"
 "後添加您自己的專案計畫。"
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr "您完成了！"
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:682
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1078,15 +1078,15 @@ msgstr ""
 "您可以稍後再返回到這個專案內容，來學習以下的進階功能。\n"
 "我們希望您會樂於運用 Planify！"
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr "調整自己的設定"
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr "顯示您的行事曆事件"
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1094,11 +1094,11 @@ msgstr ""
 "您可以在 Planify 中顯示系統的行事曆事件。前往 〔偏好設定 🡒 通則 🡒 行事曆事"
 "件〕 將其開用。"
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:711
 msgid "Enable synchronization with third-party services"
 msgstr "啟用同步，使用第三方服務"
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:712
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1106,15 +1106,15 @@ msgstr ""
 "Planify 不僅可以在本地建立任務，還可以與您的 Todoist 帳戶同步。前往〔偏好設"
 "定 🡒 帳戶〕。"
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr "躍昇您的生產力"
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr "拖放加號按鈕！"
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1122,89 +1122,89 @@ msgstr ""
 "在每個螢幕底部，您所見到的藍色按鈕，比看起來更加厲害：它是用來移動的！ 將它拖"
 "放向上，即可在任何想要的位置上建立出任務。"
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr "添加標籤至您的任務！"
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:736
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr "標籤可以幫助您對任務加以組織和分類。要添加標籤，請點按底部的標籤按鈕。"
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr "設定及時提醒！"
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr "取得有關重要任務或事件的通知，點按下方的時鐘按鈕來增添提醒。"
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr "💼️工作"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr "🎒️學校"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr "👉指派"
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr "🏡️家務"
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟進"
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "任務已經製作複本"
 
-#: core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "階段已經製作複本"
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "專案已經製作複本"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "處於到期"
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 分鐘之前"
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 分鐘之前"
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 分鐘之前"
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 小時之前"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 小時之前"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 小時之前"
 
@@ -1345,7 +1345,7 @@ msgstr "時間"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "直到"
@@ -1353,7 +1353,7 @@ msgstr "直到"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "用於"
@@ -1361,7 +1361,7 @@ msgstr "用於"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "次"
@@ -1369,7 +1369,7 @@ msgstr "次"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "次"
@@ -1539,17 +1539,17 @@ msgstr "日期"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr "您所計劃的日期 進行此任務"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "移除日期"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr "您計劃何時進行此項目？"
 
@@ -1774,11 +1774,11 @@ msgstr "待辦事項"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "完成"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1967,7 +1967,7 @@ msgstr "篩選"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "已經封存的專案"
 
@@ -2878,7 +2878,7 @@ msgid ""
 "When enabled, a reminder before the task’s due time will be added by default."
 msgstr "當已經啟用，依照預設在任務到期時間之前會添加提醒。"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "偏好設定"
 
@@ -3003,7 +3003,7 @@ msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr "摘要總結與生產力"
 
@@ -3058,7 +3058,7 @@ msgstr "生產力"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "查看更多"
 
@@ -3545,43 +3545,43 @@ msgstr "尚無可用的專案。點按 '＋' 按鈕來進行建立"
 msgid "Account Migration Required"
 msgstr "帳戶遷移是必須的"
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "主要選單"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "開啟快速尋找"
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr "任務已在另一台裝置上有所修改"
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr "立即進行同步"
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "關於 Planify"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "哎呀！有事發生了"
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "任務已經完成"
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr "檢視"
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr "資料庫整合檢查失敗"
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3600,7 +3600,7 @@ msgstr ""
 "\n"
 "重設之後，您將能夠恢復先前建立的任何備份。感謝您耐心等侯"
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr "重設資料庫"
 
@@ -3633,17 +3633,17 @@ msgstr "立即重新啟動"
 msgid "Planify Backup Files"
 msgstr "Planify 備份檔案"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 #, fuzzy
 msgid "10m Snooze"
 msgstr "小憩 10 分鐘"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 #, fuzzy
 msgid "30m Snooze"
 msgstr "小憩 30 分鐘"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 #, fuzzy
 msgid "1h Snooze"
 msgstr "小憩 1 小時"
@@ -4101,17 +4101,17 @@ msgstr[0] "%d 任務移至 %s"
 msgid "New version available!"
 msgstr "有新版本可用！"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
 msgstr "立即更新以享受最新的改進、錯誤修正和新進功能，促使 Planify 變得更好"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "立即更新"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "撤除"
 

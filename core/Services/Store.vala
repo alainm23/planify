@@ -178,6 +178,7 @@ public class Services.Store : GLib.Object {
         _labels = new Gee.ArrayList<Objects.Label> ();
         _reminders = new Gee.ArrayList<Objects.Reminder> ();
         _attachments = new Gee.ArrayList<Objects.Attachment> ();
+        invalidate_item_indexes ();
         _items_by_project_cache.clear ();
         _deleting_source_ids.clear ();
     }
@@ -441,6 +442,7 @@ public class Services.Store : GLib.Object {
             _items_by_project_cache.unset (item.project_id);
             item.deleted ();
             _items.remove (item);
+            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
             item_deleted (item);
         }
@@ -852,6 +854,7 @@ public class Services.Store : GLib.Object {
 
             item.deleted ();
             _items.remove (item);
+            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
             item_deleted (item);
 
@@ -974,6 +977,7 @@ public class Services.Store : GLib.Object {
                     break;
                 }
             }
+            invalidate_item_indexes ();
 
             if (Services.Database.get_default ().update_item_child_id (current_id, new_id)) {
                 foreach (var item in items) {
@@ -981,6 +985,7 @@ public class Services.Store : GLib.Object {
                         item.parent_id = new_id;
                     }
                 }
+                invalidate_item_indexes ();
             }
         }
     }
@@ -999,17 +1004,68 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public Objects.Item get_item (string id) {
-        Objects.Item ? return_value = null;
-        lock (_items) {
+    private Gee.HashMap<string, Objects.Item>? _items_by_id = null;
+    private Gee.HashMap<string, Gee.ArrayList<Objects.Item> >? _children_by_parent = null;
+    private int _children_index_size = -1;
+    private uint _children_index_revision = 0;
+    private Gee.ArrayList<Objects.Item> _no_children = new Gee.ArrayList<Objects.Item> ();
+
+    private void invalidate_item_indexes () {
+        _items_by_id = null;
+        _children_by_parent = null;
+    }
+
+    private Gee.ArrayList<Objects.Item> get_children_of (string parent_id) {
+        if (_children_by_parent == null ||
+            _children_index_size != items.size ||
+            _children_index_revision != Objects.Item.parent_revision) {
+            var index = new Gee.HashMap<string, Gee.ArrayList<Objects.Item> > ();
             foreach (var item in items) {
-                if (item.id == id) {
-                    return_value = item;
-                    break;
+                if (item.parent_id == "") {
+                    continue;
+                }
+
+                var children = index[item.parent_id];
+                if (children == null) {
+                    children = new Gee.ArrayList<Objects.Item> ();
+                    index[item.parent_id] = children;
+                }
+
+                children.add (item);
+            }
+
+            _children_by_parent = index;
+            _children_index_size = items.size;
+            _children_index_revision = Objects.Item.parent_revision;
+        }
+
+        return _children_by_parent[parent_id] ?? _no_children;
+    }
+
+    public Objects.Item get_item (string id) {
+        lock (_items) {
+            if (_items_by_id == null) {
+                _items_by_id = new Gee.HashMap<string, Objects.Item> ();
+                foreach (var item in items) {
+                    if (!_items_by_id.has_key (item.id)) {
+                        _items_by_id[item.id] = item;
+                    }
                 }
             }
 
-            return return_value;
+            Objects.Item? found = _items_by_id[id];
+            if (found != null && found.id == id) {
+                return found;
+            }
+
+            foreach (var item in items) {
+                if (item.id == id) {
+                    _items_by_id[id] = item;
+                    return item;
+                }
+            }
+
+            return null;
         }
     }
 
@@ -1090,23 +1146,19 @@ public class Services.Store : GLib.Object {
     }
 
     public Gee.ArrayList<Objects.Item> get_subitems (Objects.Item i) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
+        var return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
-            foreach (var item in items) {
-                if (item.parent_id == i.id) {
-                    return_value.add (item);
-                }
-            }
+            return_value.add_all (get_children_of (i.id));
         }
 
         return return_value;
     }
 
     public Gee.ArrayList<Objects.Item> get_subitems_uncomplete (Objects.Item i) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
+        var return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
-            foreach (var item in items) {
-                if (item.parent_id == i.id && !item.checked) {
+            foreach (var item in get_children_of (i.id)) {
+                if (!item.checked) {
                     return_value.add (item);
                 }
             }
@@ -1307,15 +1359,15 @@ public class Services.Store : GLib.Object {
     }
 
     public bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
-        return (item.checked == checked && Utils.Datetime.is_same_day (item.due.datetime, date));
+        return Utils.Datetime.is_same_day (item.due.datetime, date) && !item.was_archived ();
     }
 
     public bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
@@ -1323,16 +1375,16 @@ public class Services.Store : GLib.Object {
         var start = Utils.Datetime.get_date_only (start_date);
         var end = Utils.Datetime.get_date_only (end_date);
 
-        return (item.checked == checked && date.compare (start) >= 0 && date.compare (end) <= 0);
+        return date.compare (start) >= 0 && date.compare (end) <= 0 && !item.was_archived ();
     }
 
     public bool valid_item_by_month (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
-        return (item.checked == checked && item.due.datetime.get_month () == date.get_month () &&
-                item.due.datetime.get_year () == date.get_year ());
+        return item.due.datetime.get_month () == date.get_month () &&
+               item.due.datetime.get_year () == date.get_year () && !item.was_archived ();
     }
 
     public Gee.ArrayList<Objects.Item> get_items_by_overdue_view (bool checked = true) {
@@ -1355,14 +1407,13 @@ public class Services.Store : GLib.Object {
     }
 
     public bool valid_item_by_overdue (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || !item.has_due || item.was_archived ()) {
+        if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
         var now = new GLib.DateTime.now_local ();
-        return (item.checked == checked &&
-                item.due.datetime.compare (now) < 0 &&
-                !Utils.Datetime.is_same_day (item.due.datetime, now));
+        return item.due.datetime.compare (now) < 0 &&
+               !Utils.Datetime.is_same_day (item.due.datetime, now) && !item.was_archived ();
     }
 
     /*
@@ -1373,6 +1424,16 @@ public class Services.Store : GLib.Object {
         if (Services.Database.get_default ().insert_label (label)) {
             labels.add (label);
             label_added (label);
+        }
+    }
+
+    // Labels created by another process (the CLI) are only in the database.
+    public void load_new_labels_from_database () {
+        foreach (Objects.Label label in Services.Database.get_default ().get_labels_collection ()) {
+            if (get_label (label.id) == null) {
+                labels.add (label);
+                label_added (label);
+            }
         }
     }
 

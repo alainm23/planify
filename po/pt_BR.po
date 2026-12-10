@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-30 17:01+0000\n"
-"Last-Translator: Sabrina Ferreira <81946935+sabrina-"
-"fs@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-07 18:42+0000\n"
+"Last-Translator: Davi B C Silva "
+"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -117,7 +117,7 @@ msgstr "Rótulo"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Sem rótulo"
 
 #: core/Enum.vala:358
 msgid "Due Date"
@@ -219,7 +219,7 @@ msgid "logbook"
 msgstr "registro de eventos"
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
@@ -240,19 +240,19 @@ msgstr "rótulos"
 msgid "Pinboard"
 msgstr "Fixados"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Prioridade 1: alta"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Prioridade 2: média"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Prioridade 3: baixa"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Prioridade 4: nenhuma"
 
@@ -332,24 +332,24 @@ msgstr "sem rótulos"
 msgid "unlabeled"
 msgstr "sem rótulo"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Prazo:"
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Tarefa copiada para a área de transferência"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "Arquivos do iCalendar"
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "Suas tarefas foram exportadas"
 
 # c-format
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #, c-format
 msgid "Moved to %s"
 msgstr "Tarefas movidas para <b>%s</b>"
@@ -361,7 +361,7 @@ msgid "Delete Label %s"
 msgstr "Excluir rótulo %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
@@ -369,8 +369,8 @@ msgid "This can not be undone"
 msgstr "Isto não pode ser desfeito"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -391,7 +391,7 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
 #: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -401,7 +401,7 @@ msgstr "Cancelar"
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:328
 #: src/Widgets/MultiSelectToolbar.vala:397
 msgid "Delete"
-msgstr "Deletar"
+msgstr "Excluir"
 
 #: core/Objects/Project.vala:879
 msgid "The project was copied to the Clipboard."
@@ -413,17 +413,17 @@ msgstr "Este projeto foi copiado para a Área de Transferência."
 msgid "Delete Project %s?"
 msgstr "Excluir Projeto %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Arquivar?"
 
 # # c-format
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Isto irá arquivar %s e todas suas tarefas."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
 msgid "Archive"
@@ -435,7 +435,7 @@ msgid "%s · Next occurrence"
 msgstr "%s · Próxima ocorrência"
 
 # c-format
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Excluir Seção %s"
@@ -454,7 +454,7 @@ msgstr "Todoist"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr "Google Tasks"
+msgstr "Google Tarefas"
 
 #: core/QuickAddCore.vala:154
 msgid "Task added successfully!"
@@ -507,9 +507,9 @@ msgstr "Adicionar anexos"
 msgid "Add Task"
 msgstr "Adicionar Tarefa"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
-msgstr "Continue adicionando"
+msgstr "Continuar adicionando"
 
 #: core/QuickAddCore.vala:380
 msgid "Select a Project"
@@ -536,58 +536,58 @@ msgstr "Nenhum anexo encontrado. Adicione os arquivos aqui."
 msgid "Open"
 msgstr "Abrir"
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos do Teclado"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "Acelere a criação de tarefas com esses atalhos"
 
 # # c-format
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
-msgstr "Definir Prioridade"
+msgstr "Definir prioridade"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
-msgstr "p1 = mais alto, p4 = mais baixo"
+msgstr "p1 = mais alta, p4 = mais baixa"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
-msgstr "Adicionar rótulo(s)"
+msgstr "Adicionar rótulos"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
-msgstr "Abrir Seletor de Rótulos"
+msgstr "Abrir seletor de rótulos"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "Atribuir projeto"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "Abre o seletor de projeto"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "Definir lembrete"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
-msgstr "Abrir opções de lembrete"
+msgstr "Abre as opções de lembrete"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
-msgstr "Manter aberto após criar tarefa"
+msgstr "Alterna a opção de permanecer aberto após criar uma tarefa"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "Dica"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
-msgstr "Combine atalhos no campo de título para uma criação rápida"
+msgstr "Combine atalhos no campo de título para agilizar a criação de tarefas"
 
 #: core/Services/CalDAV/CalDAVClient.vala:130
 msgid "Couldn't reach the server. Check your connection and try again."
@@ -598,7 +598,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
 msgid "Loading tasks for %s…"
-msgstr "Carregando em %s…"
+msgstr "Carregando tarefas para %s…"
 
 #: core/Services/CalDAV/CalDAVClient.vala:676
 #: core/Services/CalDAV/CalDAVClient.vala:702
@@ -649,6 +649,9 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"O servidor não aceitou mover a tarefa para outra lista. Se você estiver se "
+"conectando por meio de um proxy reverso, verifique se ele está repassando os "
+"cabeçalhos Host e X-Forwarded-* e permitindo a operação MOVE."
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -699,8 +702,8 @@ msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
 msgstr ""
-"O servidor está limitando as requisições. Por favor espere alguns minutos e "
-"tente novamente."
+"O servidor está limitando a taxa de requisições. Por favor, aguarde alguns "
+"minutos e tente novamente."
 
 #: core/Services/CalendarEvents/Util.vala:244
 msgid "On this computer"
@@ -708,45 +711,48 @@ msgstr "Neste computador"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Esta conta do Google já foi adicionada"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
 msgstr ""
+"O Google não excluiu esta lista. Não é possível excluir a lista padrão."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Sem conexão. Verifique sua rede e tente novamente."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Sua sessão do Google expirou. Remova e adicione sua conta novamente em "
+"Preferências."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr ""
+msgstr "Este link de acesso não é mais válido. Tente novamente pelo Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "O acesso foi negado"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "O login foi cancelado. Você pode fechar esta aba."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Algo deu errado. Tente novamente pelo Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Você está conectado(a). Pode fechar esta aba e voltar ao Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "O login demorou muito"
 
 #: core/Services/Todoist/Todoist.vala:159
 #, c-format
@@ -835,19 +841,19 @@ msgstr "%s %s restantes"
 
 #: core/Utils/Datetime.vala:95
 msgid "%-l:%M:%S %p"
-msgstr ""
+msgstr "%-l:%M:%S %p"
 
 #: core/Utils/Datetime.vala:98
 msgid "%-l:%M %p"
-msgstr ""
+msgstr "%-l:%M %p"
 
 #: core/Utils/Datetime.vala:103
 msgid "%H:%M:%S"
-msgstr ""
+msgstr "%H:%M:%S"
 
 #: core/Utils/Datetime.vala:106
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: core/Utils/Datetime.vala:467
 msgid "Every last day of month"
@@ -1020,27 +1026,27 @@ msgstr "Nenhum"
 msgid "Today + Inbox"
 msgstr "Hoje + Caixa de Entrada"
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:481
 msgid "Delete All"
 msgstr "Excluir todos"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:504
 msgid "Process completed, you need to start Planify again."
 msgstr "Processo concluído, você precisa iniciar o Planify novamente."
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:506
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:616
 msgid "On This Computer"
 msgstr "Neste Computador"
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:641
 msgid "Meet Planify"
 msgstr "Conheça o Planify"
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:644
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1050,11 +1056,11 @@ msgstr ""
 "Não hesite em brincar com ele – você sempre pode criar um novo nas "
 "Preferências."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:651
 msgid "Tap this task"
 msgstr "Clique nesta tarefa"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:652
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
@@ -1062,11 +1068,11 @@ msgstr ""
 "esquerda. As tarefas concluídas são coletadas na parte inferior do seu "
 "projeto. "
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:657
 msgid "Create a new task"
 msgstr "Criar uma nova tarefa"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:658
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1074,22 +1080,22 @@ msgstr ""
 "Agora é a sua vez, toque no botão ‘+’ na parte inferior do seu projeto, "
 "insira alguma pendência e toque no botão azul ‘Adicionar tarefa’."
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:663
 msgid "Plan this to-do for today or later"
 msgstr "Planeje esta tarefa hoje ou mais tarde"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:664
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Toque no botão de Agendar na parte inferior para decidir quando fazer esta "
 "tarefa."
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:669
 msgid "Reorder your to-dos"
 msgstr "Reordene suas tarefas"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:670
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1097,11 +1103,11 @@ msgstr ""
 "Para reordenar sua lista, toque e segure uma tarefa e arraste-a para onde "
 "ela deveria ir."
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:675
 msgid "Create a project"
 msgstr "Crie um projeto"
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:676
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1109,11 +1115,11 @@ msgstr ""
 "Organize melhor suas tarefas! Vá para o painel esquerdo e clique no botão "
 "'+' na seção ‘Neste computador’ e adicione seu próprio projeto."
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:681
 msgid "You’re done!"
 msgstr "Você terminou!"
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:682
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1129,15 +1135,15 @@ msgstr ""
 "\n"
 "Esperamos que você goste de usar o Planify!"
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:696
 msgid "Tune your setup"
 msgstr "Ajuste sua configuração"
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:704
 msgid "Show your calendar events"
 msgstr "Mostre os eventos da sua agenda"
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:705
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1145,11 +1151,11 @@ msgstr ""
 "Você pode exibir os eventos da agenda do seu sistema no Planify. Vá para "
 "'Preferências' 🡒 Eventos da agenda para ativá-lo."
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:711
 msgid "Enable synchronization with third-party services"
 msgstr "Habilite a sincronização com serviço de terceiros"
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:712
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1157,15 +1163,15 @@ msgstr ""
 "O Planify não apenas cria tarefas localmente, mas também pode sincronizar "
 "sua conta Todoist. Vá para 'Preferências' 🡒 'Contas'."
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:720
 msgid "Boost your productivity"
 msgstr "Aumente sua produtividade"
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:728
 msgid "Drag the plus button!"
 msgstr "Arraste o botão de adição!"
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:729
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1174,11 +1180,11 @@ msgstr ""
 "do que parece: foi feito para se mover! Arraste-o para criar uma tarefa onde "
 "quiser."
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:735
 msgid "Add labels to your tasks!"
 msgstr "Adicione rótulos(s) às suas tarefas!"
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:736
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1186,11 +1192,11 @@ msgstr ""
 "Os rótulos permitem que você melhore seu fluxo de trabalho no Planify. Para "
 "adicionar um rótulo, clique no botão \"rótulo\" na parte inferior."
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:742
 msgid "Set timely reminders!"
 msgstr "Defina lembretes oportunos!"
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:743
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1198,27 +1204,27 @@ msgstr ""
 "Seja notificado sobre tarefas ou eventos importantes. Clique no botão do "
 "relógio abaixo para adicionar um lembrete."
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:754
 msgid "💼️Work"
 msgstr "💼️Trabalho"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:760
 msgid "🎒️School"
 msgstr "🎒️Escola"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:766
 msgid "👉️Delegated"
 msgstr "👉️Delegado"
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:772
 msgid "🏡️Home"
 msgstr "🏡️Casa"
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:778
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Acompanhamento"
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1226,50 +1232,50 @@ msgstr ""
 "A transferência de tarefas entre quadros do Nextcloud Deck ainda não é "
 "suportada"
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1059
 msgid "Task duplicated"
 msgstr "Tarefa duplicada"
 
-#: core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1095
 msgid "Section duplicated"
 msgstr "Seção duplicada"
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 msgid "Project duplicated"
 msgstr "Projeto duplicado"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "No devido tempo"
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minutos antes"
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minutos antes"
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minutos antes"
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 hora antes"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 horas antes"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 horas antes"
 
 #: core/Widgets/Calendar/CalendarDay.vala:103
 #: core/Widgets/Calendar/CalendarScroll.vala:383
 msgid "%A, %B %e, %Y"
-msgstr ""
+msgstr "%A, %e de %B de %Y"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:35
 #: core/Widgets/Calendar/CalendarHeader.vala:54
@@ -1403,7 +1409,7 @@ msgstr "Hora"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "até"
@@ -1411,7 +1417,7 @@ msgstr "até"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "por"
@@ -1419,7 +1425,7 @@ msgstr "por"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "vezes"
@@ -1427,7 +1433,7 @@ msgstr "vezes"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "vez"
@@ -1605,17 +1611,17 @@ msgstr "Data"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:73
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
 msgid "The date you plan to work on this task"
 msgstr "A data em que você planeja trabalhar nesta tarefa"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
 msgid "Remove date"
 msgstr "Remover data"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 msgid "When do you plan to work on this?"
 msgstr "Quando você pretende trabalhar nisto?"
 
@@ -1657,7 +1663,7 @@ msgstr "Rótulo não encontrado: Criar '%s'"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Excluído"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
@@ -1845,15 +1851,15 @@ msgstr "Status"
 #: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
 #: core/Widgets/StatusButton.vala:114
 msgid "To Do"
-msgstr "Pendência"
+msgstr "Pendente"
 
 #: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Completar"
 
-#: src/App.vala:185
+#: src/App.vala:197
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1889,8 +1895,8 @@ msgid ""
 "Get mobile notifications for your tasks through Google Calendar, Outlook, or "
 "any calendar app"
 msgstr ""
-"Receba no celular notificações sobre suas tarefas pelo Google Calendar, "
-"Outlook ou qualquer aplicativo de agenda"
+"Receba no celular notificações sobre suas tarefas pelo Google Agenda, "
+"Outlook ou qualquer outro aplicativo de agenda"
 
 #: src/Dialogs/CalendarSync.vala:63
 msgid ""
@@ -1925,8 +1931,8 @@ msgid ""
 "Your tasks are currently synced with your calendar. Any task with a date "
 "automatically appears as a calendar event."
 msgstr ""
-"Suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com uma "
-"data aparecerá automaticamente como um evento de calendário."
+"Suas tarefas estão sincronizadas com sua agenda. Qualquer tarefa com data "
+"definida aparecerá automaticamente como um evento na agenda."
 
 #: src/Dialogs/CalendarSync.vala:247
 msgid "Disable Sync"
@@ -2053,9 +2059,9 @@ msgstr "Filtro"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Clique com o botão direito em um rótulo para excluí-lo do filtro"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr "Projetos Arquivados"
 
@@ -2101,7 +2107,6 @@ msgid "Task sources you sync with. Drag to reorder."
 msgstr "Fontes de tarefas que você sincroniza. Arraste para reordenar."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
-#, fuzzy
 msgid "Inbox Page"
 msgstr "Caixa de Entrada"
 
@@ -2127,7 +2132,7 @@ msgstr "Importar"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
-msgstr "Planify está sincronizando suas tarefas, pode levar um tempinho"
+msgstr "O Planify está sincronizando suas tarefas, pode levar um tempinho"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
@@ -2147,7 +2152,7 @@ msgstr "Reconectar"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:642
 msgid "Cannot Hide This Account"
-msgstr "Não é possível esconder esta conta"
+msgstr "Não é possível ocultar esta conta"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:643
 msgid ""
@@ -2168,12 +2173,12 @@ msgstr "Sincronizando…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr "Conectar ao CalDAV"
+msgstr "Conectar via CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
-"Conecte em qualquer servidor compatível com CalDAV para sincronizar suas "
+"Conecte-se a qualquer servidor compatível com CalDAV para sincronizar suas "
 "tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
@@ -2204,7 +2209,7 @@ msgstr "Mostrar opções avançadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr "Esconder opções avançadas"
+msgstr "Ocultar opções avançadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
@@ -2213,12 +2218,14 @@ msgstr "Login"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Conecte-se ao Google Tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Inicie sessão com a sua conta Google no navegador para sincronizar as suas "
+"tarefas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
@@ -2228,6 +2235,7 @@ msgstr "Acessar conta pelo navegador"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
+"Suas tarefas ficam armazenadas neste dispositivo e na sua Conta do Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
@@ -2242,7 +2250,7 @@ msgstr "Aguardando o login…"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "Conclua o login no navegador. Você pode fechar a aba quando terminar."
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
@@ -2255,8 +2263,8 @@ msgid ""
 "tasks that you'll organize later"
 msgstr ""
 "Sua caixa de entrada é onde as novas tarefas chegam por padrão. Baseada na "
-"metodologia Getting Things Done de David Allen, ela serve como ponto de "
-"registro para ideias rápidas e tarefas que você organizará posteriormente"
+"metodologia \"Getting Things Done\" de David Allen, ela serve como ponto de "
+"registro para ideias rápidas e tarefas que você organizará depois"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
@@ -2316,6 +2324,8 @@ msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Ative esta configuração para que o Planify sincronize automaticamente com "
+"sua conta a cada 15 minutos"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -2431,7 +2441,7 @@ msgstr "Usar configurações do sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:69
 msgid "Use System Accent Color"
-msgstr "Use a cor de destaque do sistema"
+msgstr "Usar a cor de destaque do sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:79
 msgid "Select theme"
@@ -2785,9 +2795,8 @@ msgstr "Detectar automaticamente datas como \"amanhã\" ou \"semana que vem\""
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
-#, fuzzy
 msgid "Home View"
-msgstr "Pagina inicial"
+msgstr "Página inicial"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
@@ -2905,19 +2914,19 @@ msgstr "Prioridade Padrão"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
 msgid "Cross Out Completed Tasks"
-msgstr "Mostrar Tarefas Concluídas"
+msgstr "Mostrar tarefas concluídas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
 msgid "Start"
-msgstr "Começar"
+msgstr "Início"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
 msgid "New Task Position"
-msgstr "Nova Posição de Tarefa"
+msgstr "Posição de nova tarefa"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
 msgid "Always Show Completed Sub-Tasks"
-msgstr "Sempre Mostrar Subtarefas Concluídas"
+msgstr "Sempre mostrar subtarefas concluídas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
 msgid "Keep all completed subtasks visible without collapsing them"
@@ -2925,7 +2934,7 @@ msgstr "Mantenha todas as subtarefas concluídas visíveis sem colapsá-las"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
 msgid "Task Complete Tone"
-msgstr "Concluir Tarefa"
+msgstr "Som ao concluir tarefa"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
 msgid "Play a sound when tasks are completed"
@@ -2997,7 +3006,7 @@ msgstr ""
 "Quando ativado, um lembrete antes do horário de vencimento da tarefa será "
 "adicionado por padrão."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Preferências"
 
@@ -3123,7 +3132,7 @@ msgstr[1] "%d tarefas"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr "Resumo e Produtividade"
 
@@ -3178,7 +3187,7 @@ msgstr "Produtividade"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr "Crie mais"
 
@@ -3375,7 +3384,7 @@ msgstr "Concluído. Próxima ocorrência: %s"
 
 #: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
 msgid "Add Subtask"
-msgstr "Adicionar Subtarefa"
+msgstr "Adicionar subtarefa"
 
 #: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
 msgid "Edit"
@@ -3409,7 +3418,7 @@ msgstr "Desfazer"
 
 #: src/Layouts/ItemRow.vala:567
 msgid "Add Subtasks"
-msgstr "Adicionar Subtarefa"
+msgstr "Adicionar subtarefa"
 
 #: src/Layouts/ItemRow.vala:1078
 msgid "Hide Sub-tasks"
@@ -3425,7 +3434,7 @@ msgstr "Selecione uma data"
 
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
-msgstr "Escolha uma data"
+msgstr "Usar como nota"
 
 #: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:326
@@ -3474,7 +3483,7 @@ msgstr "Expandir descrição"
 
 #: src/Layouts/ItemSidebarView.vala:618
 msgid "Are you sure you want to delete?"
-msgstr "Tem certeza de que deseja excluir %s?"
+msgstr "Tem certeza de que deseja excluir?"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
 #: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:848
@@ -3488,7 +3497,7 @@ msgstr "Projeto"
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
 #: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:854
 msgid "Date Added"
-msgstr "Dados adicionados"
+msgstr "Data de adição"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
 #: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:855
@@ -3506,7 +3515,7 @@ msgstr "Data de vencimento"
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:611
 msgid "All (default)"
-msgstr "Todas (padão)"
+msgstr "Todas (padrão)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
@@ -3675,43 +3684,43 @@ msgstr "Nenhum projeto disponível. Crie um clicando no botão '+'"
 msgid "Account Migration Required"
 msgstr "Migração de conta necessária"
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "Menu principal"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "Abra a Busca Rápida"
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr "A tarefa foi modificada em outro dispositivo"
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr "Sincronizar agora"
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr "Sobre o Planify"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr "Ops! Aconteceu alguma coisa"
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Tarefa concluída"
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:981
 msgid "View"
 msgstr "Exibir"
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:1019
 msgid "Database Integrity Check Failed"
 msgstr "Falha na verificação de integridade do banco de dados"
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:1020
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3734,7 +3743,7 @@ msgstr ""
 "Após a redefinição, você poderá restaurar qualquer backup criado "
 "anteriormente. Agradecemos a sua paciência"
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:1022
 msgid "Reset Database"
 msgstr "Redefinir banco de dados"
 
@@ -3757,7 +3766,7 @@ msgstr "Backup importado com sucesso"
 
 #: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
-msgstr "Planify será reiniciado para aplicar as alterações"
+msgstr "O Planify será reiniciado para aplicar as alterações"
 
 #: src/Services/BackupManager.vala:489
 msgid "Restart Now"
@@ -3765,23 +3774,25 @@ msgstr "Reiniciar agora"
 
 #: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
-msgstr "Planeje Arquivos de Backup"
+msgstr "Arquivos de backup do Planify"
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:204
 msgid "10m Snooze"
-msgstr "Adiada por 10 min"
+msgstr "10 min"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:206
 msgid "30m Snooze"
-msgstr "Adiada por 30 min"
+msgstr "30 min"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:208
 msgid "1h Snooze"
-msgstr "Adiada por 1 h"
+msgstr "1 h"
 
 #: src/Utils/TaskUtils.vala:146
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
+"Uma tarefa com subtarefas não pode ser transformada em subtarefa no Google "
+"Tarefas"
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 msgid "All Projects"
@@ -3859,15 +3870,15 @@ msgstr[1] "Isto irá excluir %d tarefas completadas e suas subtarefas"
 #: src/Views/Label/LabelSourceRow.vala:49
 #: src/Views/Label/LabelSourceRow.vala:125
 msgid "No labels available. Create one by clicking on the '+' button"
-msgstr "Nenhum favorito disponível. Crie um clicando no botão '+'"
+msgstr "Nenhum rótulo disponível. Crie um clicando no botão '+'"
 
 #: src/Views/Label/LabelSourceRow.vala:122
 msgid "All labels are hidden by the filter"
-msgstr "Todas as etiquetas estão ocultas pelo filtro"
+msgstr "Todos os rótulos estão ocultos pelo filtro"
 
 #: src/Views/Label/Labels.vala:148
 msgid "Only Active Projects"
-msgstr "Somente projetos ativos"
+msgstr "Só projetos ativos"
 
 #: src/Views/Label/Labels.vala:149
 msgid "Only show labels used by tasks in active (non-archived) projects"
@@ -3897,7 +3908,7 @@ msgstr "Quando?"
 
 #: src/Views/Project/List.vala:122
 msgid "Add Some Tasks. Press 'a' to create a new task"
-msgstr "Adicionar tarefas. Pressione 'a' para criar uma nova tarefa"
+msgstr "Adicione algumas tarefas. Pressione 'a' para criar uma nova tarefa"
 
 #: src/Views/Project/Project.vala:94
 msgid "Project Actions"
@@ -3952,9 +3963,8 @@ msgid "Display completed tasks in the list"
 msgstr "Exibir tarefas concluídas na lista"
 
 #: src/Views/Project/Project.vala:659
-#, fuzzy
 msgid "Search completed tasks"
-msgstr "Esconder tarefas concluídas"
+msgstr "Pesquisar tarefas concluídas"
 
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
 msgid "Reschedule"
@@ -4021,11 +4031,11 @@ msgstr "Senha do certificado (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr "PKCS#12 certificado armazenado"
+msgstr "Certificado PKCS#12 armazenado"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr "PEM certificado armazenado"
+msgstr "Certificado PEM armazenado"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
@@ -4049,9 +4059,8 @@ msgid "Show more"
 msgstr "Mostrar mais"
 
 #: src/Widgets/EditableTextView.vala:150
-#, fuzzy
 msgid "Show less"
-msgstr "Mostrar Tarefas Concluídas"
+msgstr "Mostrar menos"
 
 #: src/Widgets/ErrorView.vala:111
 msgid "Copy error message"
@@ -4169,7 +4178,7 @@ msgstr "Sem prioridade"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:298
 msgid "No labels"
-msgstr "Sem etiquetas"
+msgstr "Sem rótulos"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
@@ -4219,7 +4228,7 @@ msgstr[1] "%d Tarefas copiadas para a área de transferência"
 
 #: src/Widgets/MultiSelectToolbar.vala:377
 msgid "Delete To-Do"
-msgstr "Excluir Tarefa"
+msgstr "Excluir tarefa"
 
 #: src/Widgets/MultiSelectToolbar.vala:378
 msgid "Are you sure you want to delete this to-do?"
@@ -4252,19 +4261,19 @@ msgstr[1] "%d tarefas movidas para <b>%s</b>"
 msgid "New version available!"
 msgstr "Nova versão disponível!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
 msgstr ""
-"Atualize agora para aproveitar as últimas melhorias, correção de bugs, e "
-"novas funções que fazem o Planify ainda melhor"
+"Atualize agora para aproveitar as melhorias mais recentes, as correções de "
+"bugs e os novos recursos que deixam o Planify ainda melhor"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Atualizar agora"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Fechar"
 
@@ -4459,7 +4468,7 @@ msgstr "Abrir projeto anterior"
 #~ msgid "Task moved to %s"
 #~ msgid_plural "%d tasks moved to %s"
 #~ msgstr[0] "Tarefa movida para <b>%s</b>"
-#~ msgstr[1] "Tarefas movidas para <b>%s</b>"
+#~ msgstr[1] "%d tarefas movidas para <b>%s</b>"
 
 #~ msgid "Client Certificate (mTLS)"
 #~ msgstr "Certificado do cliente (mTLS)"

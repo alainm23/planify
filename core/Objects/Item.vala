@@ -46,10 +46,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    public static uint parent_revision = 0;
+
     string _parent_id = "";
     public string parent_id {
         get { return _parent_id; }
         set {
+            if (_parent_id != value) {
+                parent_revision++;
+            }
+
             _parent_id = value;
             _parent.set (null);
         }
@@ -676,11 +682,34 @@ public class Objects.Item : Objects.BaseObject {
             priority = Constants.PRIORITY_4;
         }
 
-        var due_time = get_caldav_due_time (ical, ical_vtodo);
-        if (due_time != null && !due_time.is_null_time ()) {
-            due.date = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        // DTSTART + DUE: date and deadline. DUE alone: the date, or the deadline when Planify marked it so.
+        // Without DTSTART, a DUE written by other apps stays the date, as before.
+        var start_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DTSTART_PROPERTY);
+        var due_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DUE_PROPERTY);
+        bool has_start_time = start_time != null && !start_time.is_null_time ();
+        bool has_due_time = due_time != null && !due_time.is_null_time ();
+        bool due_is_deadline = has_due_time &&
+            (has_start_time || find_x_property (ical_vtodo, DUE_IS_DEADLINE_PROPERTY) != null);
+
+        string date_value = "";
+        if (has_start_time) {
+            date_value = Utils.Datetime.ical_to_date_time_local (start_time).to_string ();
+        } else if (has_due_time && !due_is_deadline) {
+            date_value = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        }
+
+        if (date_value != "") {
+            due.date = date_value;
         } else if (is_update) {
             due.reset ();
+        }
+
+        if (due_is_deadline) {
+            deadline_date = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
+        } else if (is_update && calendar_has_deadline (calendar_data)) {
+            // Only cleared when the server copy had one: deadlines set before they were synced
+            // are still local, and are sent the next time the task is saved.
+            deadline_date = "";
         }
 
         ICal.Property ? rrule_property = ical_vtodo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY);
@@ -857,6 +886,34 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         return return_value;
+    }
+
+    // Takes the fields another process (the CLI) may have saved for this task.
+    public void update_from_item (Objects.Item saved) {
+        content = saved.content;
+        description = saved.description;
+        priority = saved.priority;
+        due.update_from_json (Services.Database.get_default ().get_due_parameter (saved.due.to_string ()));
+        deadline_date = saved.deadline_date;
+        checked = saved.checked;
+        completed_at = saved.completed_at;
+        pinned = saved.pinned;
+        project_id = saved.project_id;
+        section_id = saved.section_id;
+        parent_id = saved.parent_id;
+        child_order = saved.child_order;
+        day_order = saved.day_order;
+        updated_at = saved.updated_at;
+        // Holds the server's etag after the CLI sent the change; a stale one gives conflicts.
+        extra_data = saved.extra_data;
+
+        var saved_labels = new Gee.HashMap<string, Objects.Label> ();
+        foreach (Objects.Label label in saved.labels) {
+            if (label != null) {
+                saved_labels[label.id] = label;
+            }
+        }
+        check_labels (saved_labels);
     }
 
     public void check_labels (Gee.HashMap<string, Objects.Label> new_labels) {
@@ -1537,13 +1594,6 @@ public class Objects.Item : Objects.BaseObject {
         ICal.Component ? original = original_calendar != null ?
             original_calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT) : null;
 
-        if (original != null) {
-            var start = original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY);
-            if (start != null) {
-                ical.add_property (start.clone ());
-            }
-        }
-
         ical.set_uid (id);
         ical.set_dtstamp (new ICal.Time.current_with_zone (ICal.Timezone.get_utc_timezone ()));
 
@@ -1566,9 +1616,27 @@ public class Objects.Item : Objects.BaseObject {
             ical.add_property (pinned_property);
         }
 
+        // With a deadline, the date is the start (DTSTART) and the deadline is DUE, as Nextcloud Tasks shows them.
+        bool writes_deadline = has_deadline && deadline_datetime != null;
         if (has_due) {
-            ical.add_property (build_caldav_due_property (original_calendar, original));
+            var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
+            ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
+        }
 
+        if (writes_deadline) {
+            ical.add_property (build_caldav_time_property (
+                ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original
+            ));
+
+            if (!has_due) {
+                var marker = new ICal.Property (ICal.PropertyKind.X_PROPERTY);
+                marker.set_x_name (DUE_IS_DEADLINE_PROPERTY);
+                marker.set_x ("TRUE");
+                ical.add_property (marker);
+            }
+        }
+
+        if (has_due) {
             if (due.is_recurring) {
                 var rrule = new ICal.Recurrence ();
 
@@ -1737,13 +1805,32 @@ public class Objects.Item : Objects.BaseObject {
         return result;
     }
 
-    private static ICal.Time ? get_caldav_due_time (ICal.Component calendar, ICal.Component vtodo) {
-        var property = vtodo.get_first_property (ICal.PropertyKind.DUE_PROPERTY);
+    // Marks a DUE that holds a deadline without a date, so it isn't read back as the date.
+    private const string DUE_IS_DEADLINE_PROPERTY = "X-PLANIFY-DUE-IS-DEADLINE";
+
+    private static bool calendar_has_deadline (string data) {
+        if (data == "") {
+            return false;
+        }
+
+        ICal.Component ? calendar = ICal.Parser.parse_string (data);
+        ICal.Component ? vtodo = calendar != null ?
+            calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT) : null;
+        if (vtodo == null || vtodo.get_first_property (ICal.PropertyKind.DUE_PROPERTY) == null) {
+            return false;
+        }
+
+        return vtodo.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) != null ||
+               find_x_property (vtodo, DUE_IS_DEADLINE_PROPERTY) != null;
+    }
+
+    private static ICal.Time ? get_caldav_time (ICal.Component calendar, ICal.Component vtodo, ICal.PropertyKind kind) {
+        var property = vtodo.get_first_property (kind);
         if (property == null) {
             return null;
         }
 
-        var time = property.get_due ();
+        var time = kind == ICal.PropertyKind.DTSTART_PROPERTY ? property.get_dtstart () : property.get_due ();
         var tzid = property.get_first_parameter (ICal.ParameterKind.TZID_PARAMETER);
         if (tzid != null && !time.is_date ()) {
             var zone = calendar.get_timezone (tzid.get_tzid ()) ??
@@ -1755,14 +1842,23 @@ public class Objects.Item : Objects.BaseObject {
         return time;
     }
 
-    private ICal.Property build_caldav_due_property (ICal.Component ? calendar, ICal.Component ? original) {
-        var date = due.datetime;
+    private static ICal.Property new_caldav_time_property (ICal.PropertyKind kind, ICal.Time time) {
+        if (kind == ICal.PropertyKind.DTSTART_PROPERTY) {
+            return new ICal.Property.dtstart (time);
+        }
+
+        return new ICal.Property.due (time);
+    }
+
+    // Keeps the server's property, or at least its time zone, when the value didn't change.
+    private ICal.Property build_caldav_time_property (ICal.PropertyKind kind, GLib.DateTime date,
+                                                      ICal.Component ? calendar, ICal.Component ? original) {
         bool has_time = Utils.Datetime.has_time (date);
         var time = Utils.Datetime.datetimes_to_icaltime (date, has_time ? date : null, null);
         if (original != null) {
-            var original_time = get_caldav_due_time (calendar, original);
+            var original_time = get_caldav_time (calendar, original, kind);
             if (original_time != null && !original_time.is_null_time ()) {
-                var property = original.get_first_property (ICal.PropertyKind.DUE_PROPERTY);
+                var property = original.get_first_property (kind);
                 if (Utils.Datetime.ical_to_date_time_local (original_time).compare (date) == 0) {
                     return property.clone ();
                 }
@@ -1779,7 +1875,7 @@ public class Objects.Item : Objects.BaseObject {
                         // TZID values contain local wall time, without a UTC suffix.
                         time.set_timezone (null);
                     }
-                    var result = new ICal.Property.due (time);
+                    var result = new_caldav_time_property (kind, time);
                     if (tzid != null) {
                         result.add_parameter (tzid.clone ());
                     }
@@ -1787,7 +1883,7 @@ public class Objects.Item : Objects.BaseObject {
                 }
             }
         }
-        return new ICal.Property.due (time);
+        return new_caldav_time_property (kind, time);
     }
 
     private string build_valarm_strings (ICal.Component ? original) {
@@ -2389,22 +2485,23 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public bool was_archived () {
-        return was_archived_internal (new Gee.HashSet<string> ());
+        return was_archived_internal (null);
     }
 
-    private bool was_archived_internal (Gee.Set<string> visited) {
-        // Prevent infinite recursion with circular references
-        if (visited.contains (id)) {
-            warning ("Item/Task %s has a circular reference", id);
-            return false;
-        }
-
-        visited.add (id);
-
+    private bool was_archived_internal (Gee.Set<string>? visited) {
         if (has_parent && _parent_id != id) { // Check for direct self-reference
             var parent_item = parent;
             if (parent_item != null) {
-                return parent_item.was_archived_internal (visited);
+                // Prevent infinite recursion with circular references; only tasks with a
+                // parent need to keep track of where they have been.
+                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
+                if (seen.contains (id)) {
+                    warning ("Item/Task %s has a circular reference", id);
+                    return false;
+                }
+
+                seen.add (id);
+                return parent_item.was_archived_internal (seen);
             }
         }
 

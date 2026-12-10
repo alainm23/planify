@@ -189,7 +189,7 @@ public class Objects.Filters.Priority : Objects.BaseObject {
         }
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _count = Services.Store.instance ().get_items_by_priority (priority, false).size;
 
         count_updated ();
