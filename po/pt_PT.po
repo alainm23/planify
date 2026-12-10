@@ -159,7 +159,7 @@ msgstr "Agendadas"
 msgid "Pin"
 msgstr "Afixar"
 
-#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:158
+#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:234
 #: src/Views/Today.vala:853
@@ -306,7 +306,7 @@ msgstr "hoje"
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
-#: core/Widgets/DeadlineButton.vala:223 src/Dialogs/DatePicker.vala:210
+#: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 msgid "Tomorrow"
 msgstr "Amanhã"
@@ -383,20 +383,20 @@ msgstr "Isto não pode ser revertido"
 #: src/Views/Project/Project.vala:558
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:396
+#: src/Widgets/MultiSelectToolbar.vala:404
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
-#: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
+#: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
 #: src/Views/Filter.vala:816 src/Views/Project/Project.vala:559
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:328
-#: src/Widgets/MultiSelectToolbar.vala:397
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:334
+#: src/Widgets/MultiSelectToolbar.vala:405
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -484,8 +484,8 @@ msgstr "Definir a prioridade"
 #: core/QuickAddCore.vala:287
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
-#: core/Widgets/ReminderPicker/ReminderButton.vala:67
-#: core/Widgets/ReminderPicker/ReminderButton.vala:168
+#: core/Widgets/ReminderPicker/ReminderButton.vala:68
+#: core/Widgets/ReminderPicker/ReminderButton.vala:169
 msgid "Add Reminders"
 msgstr "Adicionar lembretes"
 
@@ -1202,7 +1202,7 @@ msgstr "🏃‍♀️Dar seguimento"
 
 #: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:505
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Ainda não é possível mover tarefas de ou para um quadro do Nextcloud Deck"
@@ -1384,7 +1384,7 @@ msgstr "Hora"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:257
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
 msgid "until"
 msgstr "até"
@@ -1392,7 +1392,7 @@ msgstr "até"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "for"
 msgstr "para"
@@ -1400,7 +1400,7 @@ msgstr "para"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "times"
 msgstr "horas"
@@ -1408,7 +1408,7 @@ msgstr "horas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
 msgid "time"
 msgstr "hora"
@@ -1425,7 +1425,7 @@ msgid "Type a date…"
 msgstr "Escreva uma data…"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:403
-#: core/Widgets/DeadlineButton.vala:225
+#: core/Widgets/DeadlineButton.vala:228
 msgid "Next week"
 msgstr "Próxima semana"
 
@@ -1577,26 +1577,26 @@ msgid_plural "Years"
 msgstr[0] "Ano"
 msgstr[1] "Anos"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:69
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:78
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:76
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:852
 msgid "Date"
 msgstr "Data"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:73
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:217
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:221
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:80
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:88
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:225
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:229
 msgid "The date you plan to work on this task"
 msgstr "A data em que pretende trabalhar nesta tarefa"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:137
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:144
 msgid "Remove date"
 msgstr "Remover data"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:178
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:216
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:186
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:224
 msgid "When do you plan to work on this?"
 msgstr "Quando é que pretende trabalhar nisto?"
 
@@ -1606,28 +1606,28 @@ msgstr "Definir data limite"
 
 #: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:96
 #: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
-#: core/Widgets/DeadlineButton.vala:145
+#: core/Widgets/DeadlineButton.vala:146
 msgid "The latest date to complete this task"
 msgstr "A data final para terminar esta tarefa"
 
-#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:163
+#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:166
 msgid "What is the latest date to complete this?"
 msgstr "Qual é a data final para terminar isto?"
 
-#: core/Widgets/DeadlineButton.vala:224
+#: core/Widgets/DeadlineButton.vala:227
 msgid "In 3 days"
 msgstr "Dentro de 3 dias"
 
-#: core/Widgets/DeadlineButton.vala:226
+#: core/Widgets/DeadlineButton.vala:229
 msgid "In 2 weeks"
 msgstr "Dentro de 2 semanas"
 
-#: core/Widgets/DeadlineButton.vala:227
+#: core/Widgets/DeadlineButton.vala:230
 msgid "In a month"
 msgstr "Dentro de um mês"
 
-#: core/Widgets/LabelPicker/LabelButton.vala:81
-#: core/Widgets/LabelPicker/LabelButton.vala:135
+#: core/Widgets/LabelPicker/LabelButton.vala:82
+#: core/Widgets/LabelPicker/LabelButton.vala:136
 msgid "Select Labels"
 msgstr "Selecionar etiquetas"
 
@@ -1703,28 +1703,28 @@ msgstr "Descrição da tarefa"
 msgid "Remove link"
 msgstr "Remover ligação"
 
-#: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
-#: core/Widgets/PriorityButton.vala:200
+#: core/Widgets/PriorityButton.vala:96 core/Widgets/PriorityButton.vala:137
+#: core/Widgets/PriorityButton.vala:202
 msgid "Priority 4: None"
 msgstr "Prioridade 4: Nenhuma"
 
-#: core/Widgets/PriorityButton.vala:126 core/Widgets/PriorityButton.vala:182
+#: core/Widgets/PriorityButton.vala:128 core/Widgets/PriorityButton.vala:184
 msgid "Priority 1: High"
 msgstr "Prioridade 1: Alta"
 
-#: core/Widgets/PriorityButton.vala:129
+#: core/Widgets/PriorityButton.vala:131
 msgid "Priority 2: Medium"
 msgstr "Prioridade 2: Média"
 
-#: core/Widgets/PriorityButton.vala:132
+#: core/Widgets/PriorityButton.vala:134
 msgid "Priority 3: Low"
 msgstr "Prioridade 3: Baixa"
 
-#: core/Widgets/PriorityButton.vala:188
+#: core/Widgets/PriorityButton.vala:190
 msgid "Priority 1: Medium"
 msgstr "Prioridade 1: Média"
 
-#: core/Widgets/PriorityButton.vala:194
+#: core/Widgets/PriorityButton.vala:196
 msgid "Priority 1: Low"
 msgstr "Prioridade 1: Baixa"
 
@@ -1734,7 +1734,7 @@ msgstr "A sua lista de secções vai ser exibida aqui."
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:88
+#: core/Widgets/SectionPicker/SectionButton.vala:89
 #: core/Widgets/SectionPicker/SectionPicker.vala:96
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
@@ -1808,7 +1808,7 @@ msgstr ""
 msgid "Set Section"
 msgstr "Definir secção"
 
-#: core/Widgets/SectionPicker/SectionButton.vala:40
+#: core/Widgets/SectionPicker/SectionButton.vala:41
 msgid "Select Section"
 msgstr "Selecionar secção"
 
@@ -1820,12 +1820,12 @@ msgstr "Definir o estado"
 msgid "Status"
 msgstr "Estado"
 
-#: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
-#: core/Widgets/StatusButton.vala:114
+#: core/Widgets/StatusButton.vala:45 core/Widgets/StatusButton.vala:78
+#: core/Widgets/StatusButton.vala:116
 msgid "To Do"
 msgstr "Tarefa"
 
-#: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
+#: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
 #: src/Services/Notification.vala:200
 msgid "Complete"
@@ -1975,7 +1975,7 @@ msgstr "Filtrar por"
 msgid "No Date"
 msgstr "Sem data"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:95
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:100
 msgid "Done"
 msgstr "Feito"
 
@@ -3421,7 +3421,7 @@ msgid "Use as a Note"
 msgstr "Usar como nota"
 
 #: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:326
+#: src/Widgets/MultiSelectToolbar.vala:330
 msgid "Copy to Clipboard"
 msgstr "Copiar para a área de trabalho"
 
@@ -4187,44 +4187,44 @@ msgstr "Tarefa desconhecida"
 msgid "Completed At"
 msgstr "Terminado em"
 
-#: src/Widgets/MultiSelectToolbar.vala:72
+#: src/Widgets/MultiSelectToolbar.vala:74
 msgid "Move to Project"
 msgstr "Mover para projeto"
 
-#: src/Widgets/MultiSelectToolbar.vala:324
+#: src/Widgets/MultiSelectToolbar.vala:328
 msgid "Mark as Completed"
 msgstr "Marcar como terminado"
 
-#: src/Widgets/MultiSelectToolbar.vala:366
+#: src/Widgets/MultiSelectToolbar.vala:374
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d tarefa copiada para a área de transferência"
 msgstr[1] "%d tarefas copiadas para a área de transferência"
 
-#: src/Widgets/MultiSelectToolbar.vala:377
+#: src/Widgets/MultiSelectToolbar.vala:385
 msgid "Delete To-Do"
 msgstr "Eliminar tarefa"
 
-#: src/Widgets/MultiSelectToolbar.vala:378
+#: src/Widgets/MultiSelectToolbar.vala:386
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Tem a certeza de que pretende eliminar esta tarefa?"
 
-#: src/Widgets/MultiSelectToolbar.vala:381
+#: src/Widgets/MultiSelectToolbar.vala:389
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "Eliminar %d tarefa"
 msgstr[1] "Eliminar %d tarefas"
 
-#: src/Widgets/MultiSelectToolbar.vala:387
+#: src/Widgets/MultiSelectToolbar.vala:395
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "Tem a certeza de que pretende eliminar esta %d tarefa?"
 msgstr[1] "Tem a certeza de que pretende eliminar estas %d tarefas?"
 
-#: src/Widgets/MultiSelectToolbar.vala:501
+#: src/Widgets/MultiSelectToolbar.vala:513
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
