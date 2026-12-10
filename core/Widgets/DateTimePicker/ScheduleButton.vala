@@ -55,6 +55,13 @@ public class Widgets.ScheduleButton : Gtk.Grid {
         }
     }
 
+    // Only the calendar icon; the date stays in the tooltip.
+    public bool show_label {
+        set {
+            due_label.visible = value;
+        }
+    }
+
     public bool visible_clear_button {
         set {
             clear_revealer.visible = value;
