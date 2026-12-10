@@ -842,6 +842,7 @@ msgstr "Sincronizando tarea %d de %d"
 #: core/Services/CalDAV/CalDAVClient.vala:1056
 #: core/Services/CalDAV/CalDAVClient.vala:1184
 #: core/Services/CalDAV/CalDAVClient.vala:1190
+#: core/Services/CalDAV/CalDAVClient.vala:1198
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -854,6 +855,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1109
 #: core/Services/CalDAV/CalDAVClient.vala:1256
 #: core/Services/CalDAV/CalDAVClient.vala:1262
+#: core/Services/CalDAV/CalDAVClient.vala:1270
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -866,6 +868,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1113
 #: core/Services/CalDAV/CalDAVClient.vala:1260
 #: core/Services/CalDAV/CalDAVClient.vala:1266
+#: core/Services/CalDAV/CalDAVClient.vala:1274
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -883,6 +886,8 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1374
 #: core/Services/CalDAV/CalDAVClient.vala:1325
 #: core/Services/CalDAV/CalDAVClient.vala:1380
+#: core/Services/CalDAV/CalDAVClient.vala:1333
+#: core/Services/CalDAV/CalDAVClient.vala:1388
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
@@ -5598,6 +5603,7 @@ msgstr ""
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
 #: core/Services/CalDAV/CalDAVClient.vala:1431
+#: core/Services/CalDAV/CalDAVClient.vala:1439
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "

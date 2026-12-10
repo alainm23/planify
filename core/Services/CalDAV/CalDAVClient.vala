@@ -848,7 +848,13 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     *
     */
     private void upsert_vtodo_content (Objects.Project project, string url, string etag, string vtodo_content, Gee.ArrayList<Objects.Item>? batched_items = null) {
-        ICal.Component vcalendar = new ICal.Component.from_string (vtodo_content);
+        ICal.Component? vcalendar = new ICal.Component.from_string (vtodo_content);
+
+        if (vcalendar == null) {
+            Services.LogService.get_default ().warn ("CalDAV", "Skipping an entry with invalid calendar data: %s".printf (url));
+            return;
+        }
+
         ICal.Component vtodo_comp = vcalendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
         while (vtodo_comp != null) {
             string uid = vtodo_comp.get_uid ();
@@ -973,7 +979,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     }
 
     private void upsert_section_from_vtodo (Objects.Project project, string url, string etag, string vtodo_content) {
-        ICal.Component vcalendar = new ICal.Component.from_string (vtodo_content);
+        ICal.Component? vcalendar = new ICal.Component.from_string (vtodo_content);
+        if (vcalendar == null) return;
+
         ICal.Component vtodo_comp = vcalendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
         if (vtodo_comp == null) return;
 
