@@ -128,7 +128,7 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         })] = label;
 
         signal_map[loading_button.clicked.connect (() => {
-            Services.EventBus.get_default ().pane_selected (PaneType.LABEL, label.id);
+            ViewWindow.open_label (this, label.id);
         })] = loading_button;
 
         signal_map[main_revealer.notify["child-revealed"].connect (() => {
@@ -177,11 +177,11 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
 
         signal_map[edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Label (label);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = edit_item;
 
         signal_map[delete_item.clicked.connect (() => {
-            label.delete_label.begin (Planify._instance.main_window);
+            label.delete_label.begin ((Gtk.Window) get_root ());
         })] = delete_item;
 
         return menu_popover;

@@ -79,11 +79,11 @@ public class Views.LabelSourceRow : Gtk.ListBoxRow {
 
         signal_map[add_button.clicked.connect (() => {
             var dialog = new Dialogs.Label.new (source);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = add_button;
 
         signal_map[group.row_activated.connect ((row) => {
-            Services.EventBus.get_default ().pane_selected (PaneType.LABEL, ((Layouts.LabelRow) row).label.id);
+            ViewWindow.open_label (this, ((Layouts.LabelRow) row).label.id);
         })] = group;
 
         signal_map[Services.Store.instance ().label_added.connect ((label) => {
