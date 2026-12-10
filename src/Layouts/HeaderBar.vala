@@ -28,29 +28,14 @@ public class Layouts.HeaderBar : Adw.Bin {
     private Gtk.Revealer back_button_revealer;
     private Gtk.Button back_button;
     private Gtk.Button sidebar_button;
-    private Gtk.Button? open_window_button = null;
+    private Gtk.Button open_window_button;
+    private Gtk.Box end_box;
 
-    // Shows a button that opens this view in its own window. Set it after packing the
-    // view's own buttons, so it sits to their left.
+    // Shows the button that opens this view in its own window.
     private string _open_window_view_id = "";
     public string open_window_view_id {
         set {
             _open_window_view_id = value;
-
-            if (open_window_button == null) {
-                open_window_button = new Gtk.Button.from_icon_name ("tabs-stack-symbolic") {
-                    valign = Gtk.Align.CENTER,
-                    css_classes = { "flat" },
-                    tooltip_text = _("Open in New Window")
-                };
-
-                signal_map[open_window_button.clicked.connect (() => {
-                    Planify.instance.open_view_window (_open_window_view_id);
-                })] = open_window_button;
-
-                headerbar.pack_end (open_window_button);
-            }
-
             update_window_buttons ();
         }
 
@@ -158,8 +143,26 @@ public class Layouts.HeaderBar : Adw.Bin {
             title_widget = title_box_revealer,
         };
 
+        open_window_button = new Gtk.Button.from_icon_name ("tabs-stack-symbolic") {
+            valign = Gtk.Align.CENTER,
+            css_classes = { "flat" },
+            tooltip_text = _("Open in New Window"),
+            visible = false
+        };
+        
+        end_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
+            valign = Gtk.Align.CENTER
+        };
+
+        var right_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
+            valign = Gtk.Align.CENTER
+        };
+        right_box.append (end_box);
+        right_box.append (open_window_button);
+
         headerbar.pack_start (sidebar_button);
         headerbar.pack_start (back_button_revealer);
+        headerbar.pack_end (right_box);
 
         child = headerbar;
 
@@ -171,6 +174,10 @@ public class Layouts.HeaderBar : Adw.Bin {
         signal_map[back_button.clicked.connect (() => {
             back_activated ();
         })] = back_button;
+
+        signal_map[open_window_button.clicked.connect (() => {
+            Planify.instance.open_view_window (_open_window_view_id);
+        })] = open_window_button;
 
         signal_map[Services.Settings.get_default ().settings.changed["slim-mode"].connect (() => {
             update_sidebar_icon ();
@@ -185,9 +192,7 @@ public class Layouts.HeaderBar : Adw.Bin {
         bool in_view_window = get_root () is ViewWindow;
         sidebar_button.visible = !in_view_window;
 
-        if (open_window_button != null) {
-            open_window_button.visible = !in_view_window && _open_window_view_id != "";
-        }
+        open_window_button.visible = !in_view_window && _open_window_view_id != "";
     }
 
     private void update_sidebar_icon () {
@@ -199,7 +204,7 @@ public class Layouts.HeaderBar : Adw.Bin {
     }
 
     public void pack_end (Gtk.Widget widget) {
-        headerbar.pack_end (widget);
+        end_box.prepend (widget);
     }
 
     public void revealer_title_box (bool reveal) {

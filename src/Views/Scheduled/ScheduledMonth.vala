@@ -107,6 +107,10 @@ public class Views.Scheduled.ScheduledMonth : Views.Scheduled.ScheduledSection {
         })] = Services.EventBus.get_default ();
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             header_content.sensitive = !active;
         })] = Services.EventBus.get_default ();
     }

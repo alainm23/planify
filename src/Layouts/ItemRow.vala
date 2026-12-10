@@ -916,6 +916,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = Services.EventBus.get_default ();
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (!edit) {
                 if (active) {
                     if (item.id != focused_item_id) {
@@ -933,6 +937,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (active) {
                 show_subtasks_button.add_css_class ("dimmed");
             } else {
@@ -955,22 +963,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
     
     private void show_details () {
-        // The details sidebar and focus dimming belong to the main window: edit inline instead.
-        if (get_root () is ViewWindow) {
-            edit = true;
+        if (!(get_root () is ViewWindow) &&
+            Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
+            Services.EventBus.get_default ().open_item (item);
             return;
         }
 
-        if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
-            Services.EventBus.get_default ().open_item (item);
-        } else {
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-                edit = true;
-                Services.EventBus.get_default ().item_edit_active = true;
-                Services.EventBus.get_default ().dim_content (true, item.id);
-            } else {
-                edit = true;
-            }
+        edit = true;
+
+        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
+            Services.EventBus.get_default ().focus_item (this, item.id);
         }
     }
 
@@ -1703,16 +1705,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         toast.priority = HIGH;
         toast.timeout = 3;
 
-        Services.EventBus.get_default ().send_toast (toast);
+        bool undone = false;
 
         signals_map[toast.dismissed.connect (() => {
-            item.delete_item ();
+            if (!undone) {
+                item.delete_item ();
+            }
         })] = toast;
 
         signals_map[toast.button_clicked.connect (() => {
+            undone = true;
             Services.Store.instance ().set_item_trash (item, false);
             main_revealer.reveal_child = true;
         })] = toast;
+
+        Services.EventBus.get_default ().send_toast (toast);
     }
 
     public void move (Objects.Project project, string section_id) {

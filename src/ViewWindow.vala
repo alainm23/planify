@@ -69,6 +69,58 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         content = toast_overlay;
 
+        // The app's shortcuts ("a", Ctrl+V) run "win." actions, which only the main window had.
+        var actions = new SimpleActionGroup ();
+
+        var add_task = new SimpleAction (Services.ActionManager.ACTION_ADD_TASK, null);
+        add_task.activate.connect (() => {
+            today_view.prepare_new_item ();
+        });
+        actions.add_action (add_task);
+
+        var add_task_paste = new SimpleAction (Services.ActionManager.ACTION_ADD_TASK_PASTE, null);
+        add_task_paste.activate.connect (() => {
+            Gdk.Clipboard clipboard = get_clipboard ();
+            clipboard.read_text_async.begin (null, (obj, res) => {
+                try {
+                    today_view.prepare_new_item (clipboard.read_text_async.end (res) ?? "");
+                } catch (GLib.Error e) {
+                    debug (e.message);
+                }
+            });
+        });
+        actions.add_action (add_task_paste);
+
+        insert_action_group ("win", actions);
+
+        // Same as the main window: Escape or a click outside the task ends "attention at one".
+        var key_controller = new Gtk.EventControllerKey ();
+        ((Gtk.Widget) this).add_controller (key_controller);
+        key_controller.key_pressed.connect ((keyval, keycode, state) => {
+            if (keyval == Gdk.Key.Escape && Services.EventBus.get_default ().item_edit_active) {
+                Services.EventBus.get_default ().unfocus_item ();
+                return true;
+            }
+
+            return false;
+        });
+
+        var click_gesture = new Gtk.GestureClick ();
+        toast_overlay.add_controller (click_gesture);
+        click_gesture.pressed.connect ((n_press, x, y) => {
+            if (!Services.EventBus.get_default ().item_edit_active) {
+                return;
+            }
+
+            for (var widget = toast_overlay.pick (x, y, Gtk.PickFlags.DEFAULT); widget != null; widget = widget.get_parent ()) {
+                if (widget.has_css_class ("task-editing")) {
+                    return;
+                }
+            }
+
+            Services.EventBus.get_default ().unfocus_item ();
+        });
+
         MainWindow.apply_theme_classes (this);
         theme_handler_id = Services.EventBus.get_default ().theme_changed.connect (() => {
             MainWindow.apply_theme_classes (this);
@@ -80,10 +132,16 @@ public class ViewWindow : Adw.ApplicationWindow {
     }
 
     public void clean_up () {
+        if (Services.EventBus.get_default ().item_edit_active && Services.EventBus.get_default ().dim_window == this) {
+            Services.EventBus.get_default ().unfocus_item ();
+        }
+
         if (theme_handler_id != 0) {
             Services.EventBus.get_default ().disconnect (theme_handler_id);
             theme_handler_id = 0;
         }
+
+        insert_action_group ("win", null);
 
         today_view.clean_up ();
     }

@@ -111,6 +111,21 @@ public class Services.EventBus : Object {
     public signal void dim_content (bool active, string focused_item_id = "");    
     public bool item_edit_active = false;
 
+    // The window of the task being edited; only that window dims, so a view opened in its
+    // own window doesn't grey out the main window (and the other way round).
+    public weak Gtk.Window? dim_window = null;
+
+    public bool is_dim_target (Gtk.Widget widget) {
+        Gtk.Window? root = widget.get_root () as Gtk.Window;
+        return dim_window == null || root == dim_window;
+    }
+
+    public void focus_item (Gtk.Widget row, string item_id) {
+        dim_window = row.get_root () as Gtk.Window;
+        item_edit_active = true;
+        dim_content (true, item_id);
+    }
+
     public void unfocus_item () {
         item_edit_active = false;
         dim_content (false, "");

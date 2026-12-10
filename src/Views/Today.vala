@@ -563,6 +563,10 @@ public class Views.Today : Adw.Bin {
         })] = scrolled_window.vadjustment;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             today_header_box.sensitive = !active;
             overdue_header_box.sensitive = !active;
