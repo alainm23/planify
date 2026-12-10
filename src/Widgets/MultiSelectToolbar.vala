@@ -31,6 +31,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gtk.MenuButton menu_button;
     private Widgets.LoadingButton done_button;
     private Widgets.ContextMenu.MenuItem complete_item;
+    private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
     public Gee.HashMap<string, Layouts.ItemBase> items_selected = new Gee.HashMap<string, Layouts.ItemBase> ();
@@ -60,7 +61,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         schedule_button = new Widgets.ScheduleButton () {
             sensitive = false,
             visible_clear_button = false,
-            visible_no_date = true
+            visible_no_date = true,
+            show_label = false
         };
 
         deadline_button = new Widgets.DeadlineButton () {
@@ -92,19 +94,21 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             popover = build_menu_popover ()
         };
 
-        done_button = new Widgets.LoadingButton.with_label (_ ("Done")) {
+        done_button = new Widgets.LoadingButton.with_icon ("window-close-symbolic") {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
-            margin_start = 12,
-            width_request = 100,
-            css_classes = { "suggested-action" }
+            tooltip_text = _ ("Done"),
+            css_classes = { "circular" }
         };
 
+        // Icons only: the bar is measured even while hidden, so it has to fit the narrowest window.
         var content_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
             margin_top = 9,
-            margin_bottom = 9
+            margin_bottom = 9,
+            margin_start = 6,
+            margin_end = 6
         };
 
         content_box.append (size_label);
@@ -115,7 +119,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         content_box.append (deadline_button);
         content_box.append (menu_button);
         content_box.append (done_button);
-
+        
         child = content_box;
 
         Services.EventBus.get_default ().select_item.connect ((_row) => {
@@ -323,9 +327,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gtk.Popover build_menu_popover () {
         complete_item = new Widgets.ContextMenu.MenuItem (_ ("Mark as Completed"), "check-round-outline-symbolic");
 
-        var copy_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "edit-copy-symbolic");
+        copy_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "edit-copy-symbolic") {
+            sensitive = false
+        };
 
-        delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete"), "user-trash-symbolic");
+        delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete"), "user-trash-symbolic") {
+            sensitive = false
+        };
         delete_item.add_css_class ("menu-item-danger");
 
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
@@ -419,7 +427,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         items_selected.clear ();
         labels.clear ();
-        size_label.label = "0";
+        check_select_bar ();
         closed ();
     }
 
@@ -440,6 +448,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         priority_button.sensitive = active;
         label_button.sensitive = active;
         complete_item.sensitive = active;
+
+        // Completed tasks can still be copied and deleted.
+        copy_item.sensitive = items_selected.size > 0;
+        delete_item.sensitive = items_selected.size > 0;
     }
 
     private void check_labels (Objects.Item item, bool active) {

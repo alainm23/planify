@@ -47,6 +47,10 @@ public class Dialogs.QuickAdd : Adw.Dialog {
     }
 
     construct {
+        if (!Services.EventBus.get_default ().mobile_mode) {
+            presentation_mode = Adw.DialogPresentationMode.FLOATING;
+        }
+
         Services.EventBus.get_default ().disconnect_all_accels ();
 
         quick_add_widget = new Layouts.QuickAddCore ();

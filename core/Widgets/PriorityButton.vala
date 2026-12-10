@@ -89,6 +89,7 @@ public class Widgets.PriorityButton : Adw.Bin {
 
         var title_label = new Gtk.Label (_("Priority")) {
             halign = START,
+            ellipsize = Pango.EllipsizeMode.END,
             css_classes = { "title-4", "caption", "font-bold" }
         };
 
@@ -96,6 +97,7 @@ public class Widgets.PriorityButton : Adw.Bin {
             xalign = 0,
             use_markup = true,
             halign = START,
+            ellipsize = Pango.EllipsizeMode.END,
             css_classes = { "caption" }
         };
 

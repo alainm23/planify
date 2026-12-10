@@ -216,7 +216,7 @@ msgstr "Закріпити"
 #: src/Layouts/ItemSortFilter.vala:70 src/Views/Project/Project.vala:595
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:845
 #: src/Views/Project/Project.vala:597 core/Enum.vala:564
-#: src/Views/Today.vala:853
+#: src/Views/Today.vala:853 core/Widgets/DeadlineButton.vala:160
 msgid "Deadline"
 msgstr "Кінцевий термін"
 
@@ -394,6 +394,7 @@ msgstr "сьогодні"
 #: core/Widgets/DeadlineButton.vala:223 src/Layouts/ItemBoard.vala:834
 #: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
+#: core/Widgets/DeadlineButton.vala:226
 msgid "Tomorrow"
 msgstr "Завтра"
 
@@ -563,6 +564,7 @@ msgstr "Це не можна скасувати"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: core/Utils/Util.vala:482 core/Utils/Util.vala:480
 #: core/Objects/Section.vala:449 core/Objects/Section.vala:500
+#: src/Widgets/MultiSelectToolbar.vala:404
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -601,7 +603,9 @@ msgstr "Скасувати"
 #: core/QuickAddCore.vala:1045 src/Views/Project/Project.vala:559
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
-#: core/Objects/Section.vala:450
+#: core/Objects/Section.vala:450 core/Widgets/DeadlineButton.vala:251
+#: src/Widgets/MultiSelectToolbar.vala:334
+#: src/Widgets/MultiSelectToolbar.vala:405
 msgid "Delete"
 msgstr "Видалити"
 
@@ -720,6 +724,8 @@ msgstr "Встановити пріоритет"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:67
 #: core/Widgets/ReminderPicker/ReminderButton.vala:168
 #: core/QuickAddCore.vala:287
+#: core/Widgets/ReminderPicker/ReminderButton.vala:68
+#: core/Widgets/ReminderPicker/ReminderButton.vala:169
 msgid "Add Reminders"
 msgstr "Додати нагадування"
 
@@ -1836,6 +1842,7 @@ msgstr "Час"
 #: src/Layouts/ItemRow.vala:1196 src/Layouts/ItemBoard.vala:751
 #: src/Layouts/ItemRow.vala:1198
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:257
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 msgid "until"
 msgstr "до"
 
@@ -1854,6 +1861,7 @@ msgstr "до"
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 msgid "for"
 msgstr "до"
 
@@ -1872,6 +1880,7 @@ msgstr "до"
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 msgid "times"
 msgstr "раз(ів)"
 
@@ -1890,6 +1899,7 @@ msgstr "раз(ів)"
 #: src/Layouts/ItemRow.vala:1199 src/Layouts/ItemBoard.vala:754
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 msgid "time"
 msgstr "раз"
 
@@ -1914,7 +1924,7 @@ msgstr "Дата…"
 #: core/Widgets/DeadlineButton.vala:219
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:401
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:403
-#: core/Widgets/DeadlineButton.vala:225
+#: core/Widgets/DeadlineButton.vala:225 core/Widgets/DeadlineButton.vala:228
 msgid "Next week"
 msgstr "Наступний тиждень"
 
@@ -2099,6 +2109,8 @@ msgstr[1] "Років"
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:594
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:844
 #: src/Views/Project/Project.vala:596 src/Views/Today.vala:852
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:76
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 msgid "Date"
 msgstr "Дата"
 
@@ -2108,11 +2120,16 @@ msgstr "Дата"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:214
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:217
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:221
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:80
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:88
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:225
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:229
 msgid "The date you plan to work on this task"
 msgstr "Дата, коли ви плануєте працювати над цим завданням"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:130
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:137
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:144
 msgid "Remove date"
 msgstr "Видалити дату"
 
@@ -2120,6 +2137,8 @@ msgstr "Видалити дату"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:209
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:178
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:216
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:186
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:224
 msgid "When do you plan to work on this?"
 msgstr "Коли ви готові взятись за це?"
 
@@ -2132,29 +2151,34 @@ msgstr "Встановити термін"
 #: core/Widgets/DeadlineButton.vala:97 core/Widgets/DeadlineButton.vala:104
 #: core/Widgets/DeadlineButton.vala:139 core/Widgets/DeadlineButton.vala:96
 #: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
-#: core/Widgets/DeadlineButton.vala:145
+#: core/Widgets/DeadlineButton.vala:145 core/Widgets/DeadlineButton.vala:146
 msgid "The latest date to complete this task"
 msgstr "Останній термін виконання завдання"
 
 #: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:157
-#: core/Widgets/DeadlineButton.vala:163
+#: core/Widgets/DeadlineButton.vala:163 core/Widgets/DeadlineButton.vala:166
 msgid "What is the latest date to complete this?"
 msgstr "Який останній термін виконання цього завдання?"
 
 #: core/Widgets/DeadlineButton.vala:218 core/Widgets/DeadlineButton.vala:224
+#: core/Widgets/DeadlineButton.vala:227
 msgid "In 3 days"
 msgstr "Через 3 дні"
 
 #: core/Widgets/DeadlineButton.vala:220 core/Widgets/DeadlineButton.vala:226
+#: core/Widgets/DeadlineButton.vala:229
 msgid "In 2 weeks"
 msgstr "Через 2 тижні"
 
 #: core/Widgets/DeadlineButton.vala:221 core/Widgets/DeadlineButton.vala:227
+#: core/Widgets/DeadlineButton.vala:230
 msgid "In a month"
 msgstr "Через місяць"
 
 #: core/Widgets/LabelPicker/LabelButton.vala:81
 #: core/Widgets/LabelPicker/LabelButton.vala:135
+#: core/Widgets/LabelPicker/LabelButton.vala:82
+#: core/Widgets/LabelPicker/LabelButton.vala:136
 msgid "Select Labels"
 msgstr "Вибрати мітки"
 
@@ -2260,27 +2284,29 @@ msgid "Remove link"
 msgstr "Видалити посилання"
 
 #: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
-#: core/Widgets/PriorityButton.vala:200
+#: core/Widgets/PriorityButton.vala:200 core/Widgets/PriorityButton.vala:96
+#: core/Widgets/PriorityButton.vala:137 core/Widgets/PriorityButton.vala:202
 msgid "Priority 4: None"
 msgstr "Пріоритет 4: Немає"
 
 #: core/Widgets/PriorityButton.vala:126 core/Widgets/PriorityButton.vala:182
+#: core/Widgets/PriorityButton.vala:128 core/Widgets/PriorityButton.vala:184
 msgid "Priority 1: High"
 msgstr "Пріоритет 1: Високий"
 
-#: core/Widgets/PriorityButton.vala:129
+#: core/Widgets/PriorityButton.vala:129 core/Widgets/PriorityButton.vala:131
 msgid "Priority 2: Medium"
 msgstr "Пріоритет 2: Середній"
 
-#: core/Widgets/PriorityButton.vala:132
+#: core/Widgets/PriorityButton.vala:132 core/Widgets/PriorityButton.vala:134
 msgid "Priority 3: Low"
 msgstr "Пріоритет 3: Низький"
 
-#: core/Widgets/PriorityButton.vala:188
+#: core/Widgets/PriorityButton.vala:188 core/Widgets/PriorityButton.vala:190
 msgid "Priority 1: Medium"
 msgstr "Пріоритет 2: Середній"
 
-#: core/Widgets/PriorityButton.vala:194
+#: core/Widgets/PriorityButton.vala:194 core/Widgets/PriorityButton.vala:196
 msgid "Priority 1: Low"
 msgstr "Пріоритет 1: Низький"
 
@@ -2294,6 +2320,7 @@ msgstr "Ваш список розділів відображатиметься 
 #: core/Widgets/SectionPicker/SectionPicker.vala:96
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
+#: core/Widgets/SectionPicker/SectionButton.vala:89
 msgid "No Section"
 msgstr "Без розділу"
 
@@ -2383,6 +2410,7 @@ msgid "Set Section"
 msgstr "Встановити розділ"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:40
+#: core/Widgets/SectionPicker/SectionButton.vala:41
 msgid "Select Section"
 msgstr "Вибрати розділ"
 
@@ -2395,7 +2423,8 @@ msgid "Status"
 msgstr "Статус"
 
 #: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
-#: core/Widgets/StatusButton.vala:114
+#: core/Widgets/StatusButton.vala:114 core/Widgets/StatusButton.vala:45
+#: core/Widgets/StatusButton.vala:78 core/Widgets/StatusButton.vala:116
 msgid "To Do"
 msgstr "Завдання"
 
@@ -2407,7 +2436,8 @@ msgstr "Завдання"
 #: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1271 src/Services/Notification.vala:199
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:200 core/Widgets/StatusButton.vala:79
+#: core/Widgets/StatusButton.vala:113
 msgid "Complete"
 msgstr "Завершити"
 
@@ -2583,6 +2613,7 @@ msgstr "Без дати"
 
 #: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:90
 #: src/Widgets/MultiSelectToolbar.vala:95
+#: src/Widgets/MultiSelectToolbar.vala:100
 msgid "Done"
 msgstr "Готово"
 
@@ -4291,7 +4322,7 @@ msgstr "Використати як нотатку"
 #: src/Widgets/MultiSelectToolbar.vala:274 src/Layouts/ItemRow.vala:1403
 #: src/Layouts/ItemRow.vala:1415 src/Widgets/MultiSelectToolbar.vala:283
 #: src/Widgets/MultiSelectToolbar.vala:326 src/Layouts/ItemRow.vala:1417
-#: src/Layouts/ItemRow.vala:1419
+#: src/Layouts/ItemRow.vala:1419 src/Widgets/MultiSelectToolbar.vala:330
 msgid "Copy to Clipboard"
 msgstr "Копіювати в буфер обміну"
 
@@ -5288,18 +5319,21 @@ msgstr "Завершено"
 
 #: src/Widgets/MultiSelectToolbar.vala:67
 #: src/Widgets/MultiSelectToolbar.vala:72
+#: src/Widgets/MultiSelectToolbar.vala:74
 msgid "Move to Project"
 msgstr "Перемістити до проєкту"
 
 #: src/Widgets/MultiSelectToolbar.vala:272
 #: src/Widgets/MultiSelectToolbar.vala:281
 #: src/Widgets/MultiSelectToolbar.vala:324
+#: src/Widgets/MultiSelectToolbar.vala:328
 msgid "Mark as Completed"
 msgstr "Позначити як завершене"
 
 #: src/Widgets/MultiSelectToolbar.vala:314
 #: src/Widgets/MultiSelectToolbar.vala:323
 #: src/Widgets/MultiSelectToolbar.vala:366
+#: src/Widgets/MultiSelectToolbar.vala:374
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -5309,12 +5343,14 @@ msgstr[1] "%d завдань скопійовано"
 #: src/Widgets/MultiSelectToolbar.vala:325
 #: src/Widgets/MultiSelectToolbar.vala:334
 #: src/Widgets/MultiSelectToolbar.vala:377
+#: src/Widgets/MultiSelectToolbar.vala:385
 msgid "Delete To-Do"
 msgstr "Видалити завдання"
 
 #: src/Widgets/MultiSelectToolbar.vala:326
 #: src/Widgets/MultiSelectToolbar.vala:335
 #: src/Widgets/MultiSelectToolbar.vala:378
+#: src/Widgets/MultiSelectToolbar.vala:386
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ви впевнені, що хочете видалити це завдання?"
 
@@ -5322,6 +5358,7 @@ msgstr "Ви впевнені, що хочете видалити це завд�
 #: src/Widgets/MultiSelectToolbar.vala:329
 #: src/Widgets/MultiSelectToolbar.vala:338
 #: src/Widgets/MultiSelectToolbar.vala:381
+#: src/Widgets/MultiSelectToolbar.vala:389
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -5331,6 +5368,7 @@ msgstr[1] "Видалити %d завдань"
 #: src/Widgets/MultiSelectToolbar.vala:335
 #: src/Widgets/MultiSelectToolbar.vala:344
 #: src/Widgets/MultiSelectToolbar.vala:387
+#: src/Widgets/MultiSelectToolbar.vala:395
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -5587,6 +5625,7 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:1334 src/Layouts/ItemRow.vala:1717
 #: src/Layouts/ItemRow.vala:1861 core/Utils/Util.vala:838
 #: core/Utils/Util.vala:836 core/Utils/Util.vala:853
+#: src/Widgets/MultiSelectToolbar.vala:505
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -5638,6 +5677,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:447
 #: src/Widgets/MultiSelectToolbar.vala:456
 #: src/Widgets/MultiSelectToolbar.vala:501
+#: src/Widgets/MultiSelectToolbar.vala:513
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
