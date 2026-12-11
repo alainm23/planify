@@ -236,6 +236,10 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
         group.drop_target_end.add_controller (drop_order_target);
 
         drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ProjectRow) value;
             var picked_project = picked_widget.project;
 

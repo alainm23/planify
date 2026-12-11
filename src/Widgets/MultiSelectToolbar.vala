@@ -124,6 +124,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         Services.EventBus.get_default ().select_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
+            if (row.get_root () != get_root ()) {
+                return;
+            }
+
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -139,6 +143,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         Services.EventBus.get_default ().unselect_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
+            if (row.get_root () != get_root ()) {
+                return;
+            }
+
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -174,7 +182,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 move (Services.Store.instance ().get_project (id));
             });
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         label_button.picker_opened.connect ((active) => {
@@ -404,7 +412,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             dialog.add_response ("cancel", _ ("Cancel"));
             dialog.add_response ("delete", _ ("Delete"));
             dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.response.connect ((response) => {
                 if (response == "delete") {

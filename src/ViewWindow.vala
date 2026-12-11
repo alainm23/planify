@@ -19,7 +19,7 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-// A view (Today, Scheduled, Labels, one label or a filter) opened in its own window.
+// A view (Today, Scheduled, Labels, one label, a filter or a project) opened in its own window.
 public class ViewWindow : Adw.ApplicationWindow {
     public string view_id { get; construct; }
 
@@ -38,12 +38,35 @@ public class ViewWindow : Adw.ApplicationWindow {
     private Views.Label? label_view = null;
     private ulong label_deleted_handler_id = 0;
 
+    private Views.Project? project_view = null;
+    private Gee.HashMap<ulong, weak GLib.Object> project_handler_ids = new Gee.HashMap<ulong, weak GLib.Object> ();
+
+    private static string project_title (Objects.Project project) {
+        return project.is_inbox_project ? _("Inbox") : project.name;
+    }
+
     public static bool supports_view (string view_id) {
         return view_id == Objects.Filters.Today.get_default ().view_id ||
                view_id == Objects.Filters.Scheduled.get_default ().view_id ||
                view_id == Objects.Filters.Labels.get_default ().view_id ||
                label_for_view (view_id) != null ||
+               project_for_view (view_id) != null ||
                filter_for_view (view_id) != null;
+    }
+
+    // Projects (Inbox included) use their own view id, "project-<id>".
+    private static Objects.Project? project_for_view (string view_id) {
+        if (!view_id.has_prefix ("project-")) {
+            return null;
+        }
+
+        foreach (Objects.Project project in Services.Store.instance ().projects) {
+            if (project.view_id == view_id && !project.is_archived) {
+                return project;
+            }
+        }
+
+        return null;
     }
 
     private const string LABEL_VIEW_PREFIX = "label-";
@@ -59,6 +82,52 @@ public class ViewWindow : Adw.ApplicationWindow {
         }
 
         return Services.Store.instance ().get_label (view_id.substring (LABEL_VIEW_PREFIX.length));
+    }
+
+    /*
+     * Dragging tasks, sections or projects between windows isn't supported: the drop handlers
+     * act on the view the widget was dragged from. Drop handlers call this first and ignore
+     * the drop when the dragged widget is in another window.
+     */
+    public static bool same_window (Gtk.Widget target, GLib.Value value) {
+        if (!value.holds (typeof (Gtk.Widget))) {
+            return true;
+        }
+
+        var source = (Gtk.Widget) value.get_object ();
+        return source == null || source.get_root () == target.get_root ();
+    }
+
+    /*
+     * Default Gtk.DropTarget accept check plus same_window (), so a drag from another window
+     * isn't highlighted as a drop. Connect it with accept_same_window () or call it first in
+     * an existing accept handler.
+     */
+    public static bool accepts_drop (Gtk.DropTarget drop_target, Gdk.Drop drop) {
+        if ((drop.actions & drop_target.actions) == 0) {
+            return false;
+        }
+
+        if (drop_target.formats != null && !drop_target.formats.match (drop.formats)) {
+            return false;
+        }
+
+        if (drop.drag == null) {
+            return true;
+        }
+
+        GLib.Value value = Value (typeof (Gtk.Widget));
+        try {
+            drop.drag.content.get_value (ref value);
+        } catch (Error e) {
+            return true;
+        }
+
+        return same_window (drop_target.widget, value);
+    }
+
+    public static void accept_same_window (Gtk.DropTarget drop_target) {
+        drop_target.accept.connect (accepts_drop);
     }
 
     // Opening a label from the Labels window shows it there; elsewhere, in the main window.
@@ -157,6 +226,11 @@ public class ViewWindow : Adw.ApplicationWindow {
             return label.name;
         }
 
+        Objects.Project? project = project_for_view (view_id);
+        if (project != null) {
+            return project_title (project);
+        }
+
         Objects.BaseObject? filter = filter_for_view (view_id);
         if (filter is Objects.Filters.Priority) {
             // Priority filters don't set a name.
@@ -189,6 +263,30 @@ public class ViewWindow : Adw.ApplicationWindow {
             });
 
             return labels_stack;
+        }
+
+        Objects.Project? window_project = project_for_view (view_id);
+        if (window_project != null) {
+            project_view = new Views.Project (window_project);
+
+            // Same name as in the view, and nothing left to show once it's gone.
+            project_handler_ids[window_project.updated.connect (() => {
+                title = project_title (window_project);
+            })] = window_project;
+
+            project_handler_ids[Services.Store.instance ().project_deleted.connect ((project) => {
+                if (project == window_project) {
+                    close ();
+                }
+            })] = Services.Store.instance ();
+
+            project_handler_ids[Services.Store.instance ().project_archived.connect ((project) => {
+                if (project == window_project) {
+                    close ();
+                }
+            })] = Services.Store.instance ();
+
+            return project_view;
         }
 
         Objects.Label? single_label = label_for_view (view_id);
@@ -225,6 +323,8 @@ public class ViewWindow : Adw.ApplicationWindow {
             }
         } else if (label_view != null) {
             label_view.prepare_new_item (content);
+        } else if (project_view != null) {
+            project_view.prepare_new_item (content);
         } else if (view is Views.Today) {
             ((Views.Today) view).prepare_new_item (content);
         } else if (view is Views.Scheduled.Scheduled) {
@@ -247,6 +347,15 @@ public class ViewWindow : Adw.ApplicationWindow {
             }
         } else if (label_view != null) {
             label_view.clean_up ();
+        } else if (project_view != null) {
+            foreach (var entry in project_handler_ids.entries) {
+                if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                    entry.value.disconnect (entry.key);
+                }
+            }
+            project_handler_ids.clear ();
+
+            project_view.clean_up ();
         } else if (view is Views.Today) {
             ((Views.Today) view).clean_up ();
         } else if (view is Views.Scheduled.Scheduled) {
@@ -328,6 +437,14 @@ public class ViewWindow : Adw.ApplicationWindow {
         });
         actions.add_action (add_task_paste);
 
+        if (project_view != null) {
+            var new_section = new SimpleAction (Services.ActionManager.ACTION_NEW_SECTION, null);
+            new_section.activate.connect (() => {
+                project_view.prepare_new_section ();
+            });
+            actions.add_action (new_section);
+        }
+
         insert_action_group ("win", actions);
 
         // Same as the main window: Escape or a click outside the task ends "attention at one".
@@ -336,6 +453,13 @@ public class ViewWindow : Adw.ApplicationWindow {
         key_controller.key_pressed.connect ((keyval, keycode, state) => {
             if (keyval == Gdk.Key.Escape && Services.EventBus.get_default ().item_edit_active) {
                 Services.EventBus.get_default ().unfocus_item ();
+                return true;
+            }
+
+            if (keyval == Gdk.Key.Escape && Services.EventBus.get_default ().multi_select_active_in (this)) {
+                Services.EventBus.get_default ().multi_select_enabled = false;
+                Services.EventBus.get_default ().show_multi_select (false);
+                Services.EventBus.get_default ().unselect_all ();
                 return true;
             }
 
@@ -376,6 +500,12 @@ public class ViewWindow : Adw.ApplicationWindow {
     public void clean_up () {
         if (Services.EventBus.get_default ().item_edit_active && Services.EventBus.get_default ().dim_window == this) {
             Services.EventBus.get_default ().unfocus_item ();
+        }
+
+        if (Services.EventBus.get_default ().multi_select_enabled && Services.EventBus.get_default ().multi_select_window == this) {
+            Services.EventBus.get_default ().multi_select_enabled = false;
+            Services.EventBus.get_default ().show_multi_select (false);
+            Services.EventBus.get_default ().unselect_all ();
         }
 
         if (theme_handler_id != 0) {

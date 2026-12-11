@@ -41,7 +41,8 @@ msgstr "Naloge"
 #: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270 core/Enum.vala:558
 #: src/Dialogs/LabelPicker.vala:53 src/Layouts/ItemRow.vala:1279
-#: src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1284
 msgid "Labels"
 msgstr "Oznake"
 
@@ -147,7 +148,8 @@ msgstr "CalDAV"
 #: src/Views/Scheduled/Scheduled.vala:241
 #: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
 #: src/Views/Today.vala:890 src/Views/Scheduled/Scheduled.vala:242
-#: src/Views/Scheduled/Scheduled.vala:271
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Project/Project.vala:610
+#: src/Views/Project/Project.vala:655
 msgid "Priority"
 msgstr "Prednost"
 
@@ -196,6 +198,7 @@ msgstr "Vsebina"
 #: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2152 core/Enum.vala:549
 #: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
+#: src/Layouts/ItemRow.vala:2194
 msgid "Description"
 msgstr "Opis"
 
@@ -215,7 +218,8 @@ msgstr "Načrtovano"
 #: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
 #: core/Enum.vala:561 src/Layouts/ItemRow.vala:1258
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
-#: src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
+#: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 msgid "Pin"
 msgstr "Pripni"
 
@@ -226,7 +230,7 @@ msgstr "Pripni"
 #: src/Views/Project/Project.vala:597 core/Enum.vala:564
 #: src/Views/Today.vala:853 core/Widgets/DeadlineButton.vala:160
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:858
-#: src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Scheduled/Scheduled.vala:239 src/Views/Project/Project.vala:607
 msgid "Deadline"
 msgstr "Skrajni rok"
 
@@ -290,7 +294,8 @@ msgstr "dnevnik"
 #: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
 #: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:260
 #: core/Utils/Util.vala:627 core/Utils/Util.vala:625
-#: src/Views/Project/List.vala:329
+#: src/Views/Project/List.vala:329 src/ViewWindow.vala:45
+#: src/Views/Project/Project.vala:195
 msgid "Inbox"
 msgstr "Prejeto"
 
@@ -380,6 +385,8 @@ msgstr "prihajajoči"
 #: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemRow.vala:1256
 #: core/Utils/Util.vala:263 src/Layouts/ItemRow.vala:1265
 #: src/Views/Today.vala:214 src/Layouts/ItemRow.vala:1264
+#: src/Layouts/ItemBoard.vala:843 src/Layouts/ItemRow.vala:1270
+#: src/Views/Project/Project.vala:622 src/Views/Project/Project.vala:815
 msgid "Today"
 msgstr "Danes"
 
@@ -398,7 +405,8 @@ msgstr "danes"
 #: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 #: core/Widgets/DeadlineButton.vala:226 src/Layouts/ItemRow.vala:1268
-#: src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:846
+#: src/Layouts/ItemRow.vala:1273
 msgid "Tomorrow"
 msgstr "Jutri"
 
@@ -554,7 +562,8 @@ msgstr "Tega ni mogoče razveljaviti"
 #: core/Utils/Util.vala:482 core/Utils/Util.vala:480
 #: core/Objects/Section.vala:449 core/Objects/Section.vala:500
 #: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
-#: src/Views/Filter.vala:820
+#: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
+#: src/Widgets/MultiSelectToolbar.vala:412
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -591,7 +600,9 @@ msgstr "Prekliči"
 #: core/Objects/Section.vala:450 core/Widgets/DeadlineButton.vala:251
 #: src/Widgets/MultiSelectToolbar.vala:334
 #: src/Widgets/MultiSelectToolbar.vala:405 src/Views/Filter.vala:820
-#: src/Views/Filter.vala:821
+#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
+#: src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:413
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -636,6 +647,8 @@ msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
 #: core/Objects/Project.vala:993 core/Objects/Project.vala:980
 #: core/Objects/Project.vala:982 src/Views/Project/Project.vala:407
 #: core/Objects/Section.vala:501 src/Layouts/SectionRow.vala:726
+#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 msgid "Archive"
 msgstr "Arhiviraj"
 
@@ -712,6 +725,10 @@ msgstr "Dodaj opomnike"
 #: src/Views/Scheduled/ScheduledDay.vala:152
 #: src/Views/Scheduled/ScheduledMonth.vala:141
 #: src/Views/Scheduled/ScheduledRange.vala:151
+#: src/Layouts/SectionBoard.vala:628 src/Layouts/SectionRow.vala:729
+#: src/Views/Scheduled/ScheduledDay.vala:157
+#: src/Views/Scheduled/ScheduledMonth.vala:146
+#: src/Views/Scheduled/ScheduledRange.vala:156
 msgid "Add Task"
 msgstr "Dodaj nalogo"
 
@@ -1518,6 +1535,8 @@ msgstr "🏃‍♀️️Nadaljnji koraki"
 #: src/Widgets/MultiSelectToolbar.vala:505 src/Layouts/ItemBoard.vala:1339
 #: src/Layouts/ItemRow.vala:1731 src/Layouts/ItemRow.vala:1875
 #: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
+#: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
+#: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
@@ -1748,6 +1767,7 @@ msgstr "Čas"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
+#: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 msgid "until"
 msgstr "do"
 
@@ -1765,6 +1785,7 @@ msgstr "do"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "for"
 msgstr "za"
 
@@ -1782,6 +1803,7 @@ msgstr "za"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "times"
 msgstr "krat"
 
@@ -1799,6 +1821,7 @@ msgstr "krat"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "time"
 msgstr "krat"
 
@@ -1935,7 +1958,8 @@ msgstr "Po"
 #: src/Layouts/ItemBoard.vala:907 src/Layouts/ItemRow.vala:1352
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
 #: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1363
-#: src/Layouts/ItemRow.vala:1362
+#: src/Layouts/ItemRow.vala:1362 src/Layouts/ItemBoard.vala:916
+#: src/Layouts/ItemRow.vala:1368
 msgid "Apply"
 msgstr "Uveljavi"
 
@@ -2005,7 +2029,7 @@ msgstr[3] "Let"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
-#: src/Views/Scheduled/Scheduled.vala:238
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 msgid "Date"
 msgstr "Datum"
 
@@ -2169,6 +2193,7 @@ msgstr "Pritisnite Enter, da jo ustvarite in dodelite"
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
+#: src/Layouts/ItemRow.vala:2204
 msgid "Task description"
 msgstr "Opis naloge"
 
@@ -2322,6 +2347,7 @@ msgstr "Za opraviti"
 #: src/Layouts/ItemRow.vala:1273 src/Services/Notification.vala:200
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
 msgid "Complete"
 msgstr "Dokončaj"
 
@@ -2335,7 +2361,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
-#: src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
 msgid "Calendar Sync"
 msgstr "Sinhronizacija s koledarjem"
 
@@ -2442,11 +2468,13 @@ msgstr "Ni še dokončanih nalog."
 #: src/Views/Project/Project.vala:667 src/Views/Project/Project.vala:668
 #: src/Views/Project/Project.vala:548 src/Views/Project/Project.vala:670
 #: src/Views/Filter.vala:788 src/Views/Filter.vala:789
+#: src/Views/Project/Project.vala:558 src/Views/Project/Project.vala:680
 msgid "Delete All Completed Tasks"
 msgstr "Izbriši vse dokončane naloge"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:543
 #: src/Views/Project/Project.vala:549 src/Views/Project/Project.vala:551
+#: src/Views/Project/Project.vala:561
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2468,7 +2496,7 @@ msgstr[3] ""
 #: src/Views/Scheduled/Scheduled.vala:277 src/Views/Today.vala:912
 #: src/Views/Project/Project.vala:706 src/Views/Today.vala:920
 #: src/Views/Scheduled/Scheduled.vala:281 src/Views/Today.vala:925
-#: src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Scheduled/Scheduled.vala:282 src/Views/Project/Project.vala:716
 msgid "Filter By"
 msgstr "Filtriraj po"
 
@@ -2485,6 +2513,8 @@ msgstr "Filtriraj po"
 #: src/Views/Project/Project.vala:617 src/Views/Project/Project.vala:815
 #: src/Layouts/ItemBoard.vala:844 src/Layouts/ItemRow.vala:1266
 #: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemRow.vala:1274
+#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1280
+#: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:825
 msgid "No Date"
 msgstr "Brez datuma"
 
@@ -2502,6 +2532,7 @@ msgstr "Naslednji teden"
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemRow.vala:1442
 msgid "Change History"
 msgstr "Zgodovina sprememb"
 
@@ -2558,7 +2589,8 @@ msgstr "Arhivirani projekti"
 #: src/Layouts/SectionBoard.vala:625 src/Layouts/SectionRow.vala:712
 #: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:398
 #: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
-#: src/Layouts/SectionRow.vala:722
+#: src/Layouts/SectionRow.vala:722 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 msgid "Manage Sections"
 msgstr "Upravljaj razdelke"
 
@@ -2571,6 +2603,8 @@ msgstr "Razdelke lahko razvrstite z vlečenjem in spuščanjem"
 #: src/Views/Project/Project.vala:390 src/Views/Project/Project.vala:365
 #: src/Views/Project/Project.vala:396 src/Dialogs/Section.vala:48
 #: src/Views/Project/Project.vala:367 src/Views/Project/Project.vala:398
+#: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
+#: src/Views/Project/Project.vala:403
 msgid "New Section"
 msgstr "Nov razdelek"
 
@@ -3331,6 +3365,7 @@ msgstr "Vrstni red po meri"
 #: src/Views/Today.vala:843 src/Views/Project/Project.vala:595
 #: src/Views/Today.vala:851 src/Views/Scheduled/Scheduled.vala:236
 #: src/Views/Today.vala:856 src/Views/Scheduled/Scheduled.vala:237
+#: src/Views/Project/Project.vala:605
 msgid "Alphabetically"
 msgstr "Po abecedi"
 
@@ -3927,7 +3962,8 @@ msgstr "Nov projekt"
 #: src/Dialogs/Project.vala:70 src/Layouts/ProjectRow.vala:709
 #: src/Views/Project/Project.vala:387 src/Layouts/ProjectRow.vala:703
 #: src/Views/Project/Project.vala:393 src/Dialogs/Project.vala:72
-#: src/Views/Project/Project.vala:395
+#: src/Views/Project/Project.vala:395 src/Layouts/ProjectRow.vala:736
+#: src/Views/Project/Project.vala:400
 msgid "Edit Project"
 msgstr "Uredi projekt"
 
@@ -3988,6 +4024,8 @@ msgstr "Projekt je bil uspešno dodan!"
 #: src/Layouts/ItemRow.vala:1269 src/Layouts/ItemRow.vala:1421
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
+#: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1435
 msgid "Move"
 msgstr "Premakni"
 
@@ -4014,7 +4052,8 @@ msgstr ""
 #: src/Layouts/SectionRow.vala:700 src/Layouts/SectionBoard.vala:623
 #: src/Layouts/SectionRow.vala:710 src/Layouts/SectionRow.vala:717
 #: src/Dialogs/Section.vala:55 src/Layouts/SectionRow.vala:716
-#: src/Layouts/SectionRow.vala:720
+#: src/Layouts/SectionRow.vala:720 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "Uredi razdelek"
 
@@ -4056,13 +4095,15 @@ msgstr "Odpri/zapri stransko vrstico"
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
 #: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemRow.vala:1258
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
-#: src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
+#: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 msgid "Unpin"
 msgstr "Odpni"
 
 #: src/Layouts/ItemBoard.vala:646 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:663 src/Layouts/ItemBoard.vala:664
 #: src/Layouts/ItemBoard.vala:665 src/Layouts/ItemBoard.vala:667
+#: src/Layouts/ItemBoard.vala:674
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Dokončano. Naslednja ponovitev: %s"
@@ -4072,7 +4113,8 @@ msgstr "Dokončano. Naslednja ponovitev: %s"
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1281
-#: src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemBoard.vala:857
+#: src/Layouts/ItemRow.vala:1286
 msgid "Add Subtask"
 msgstr "Dodaj podnalogo"
 
@@ -4081,7 +4123,8 @@ msgstr "Dodaj podnalogo"
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:852
 #: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemBoard.vala:859
+#: src/Layouts/ItemRow.vala:1288
 msgid "Edit"
 msgstr "Uredi"
 
@@ -4100,6 +4143,10 @@ msgstr "Uredi"
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemRow.vala:1284
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/SectionRow.vala:723
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ProjectRow.vala:737
+#: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
+#: src/Views/Project/Project.vala:401
 msgid "Duplicate"
 msgstr "Podvoji"
 
@@ -4112,6 +4159,8 @@ msgstr "Podvoji"
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1425
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1434
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
+#: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1439
 msgid "Delete Task"
 msgstr "Izbriši nalogo"
 
@@ -4122,7 +4171,8 @@ msgstr "Izbriši nalogo"
 #: src/Layouts/ItemRow.vala:1966 src/Layouts/ItemBoard.vala:1164
 #: src/Layouts/ItemRow.vala:1974 src/Layouts/ItemBoard.vala:1166
 #: src/Layouts/ItemRow.vala:1976 src/Layouts/ItemRow.vala:1990
-#: src/Layouts/ItemRow.vala:1989
+#: src/Layouts/ItemRow.vala:1989 src/Layouts/ItemBoard.vala:1200
+#: src/Layouts/ItemRow.vala:2018
 msgid "Order changed to 'Custom sort order'"
 msgstr "Vrstni red je spremenjen v »Vrstni red po meri«"
 
@@ -4133,6 +4183,7 @@ msgstr "Vrstni red je spremenjen v »Vrstni red po meri«"
 #: src/Layouts/ItemRow.vala:1692 src/Layouts/ItemBoard.vala:1294
 #: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
 #: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
+#: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #, c-format
 msgid "%s was deleted"
 msgstr "Izbrisano: %s"
@@ -4144,6 +4195,7 @@ msgstr "Izbrisano: %s"
 #: src/Layouts/ItemRow.vala:1693 src/Layouts/ItemBoard.vala:1295
 #: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
 #: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
+#: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -4155,12 +4207,14 @@ msgstr "Dodaj podnaloge"
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 #: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
+#: src/Layouts/ItemRow.vala:1092
 msgid "Hide Sub-tasks"
 msgstr "Skrij podnaloge"
 
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 #: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
+#: src/Layouts/ItemRow.vala:1092
 msgid "Show Sub-tasks"
 msgstr "Prikaži podnaloge"
 
@@ -4170,13 +4224,14 @@ msgstr "Prikaži podnaloge"
 #: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 #: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 msgid "Pick a Date"
 msgstr "Izberi datum"
 
 #: src/Layouts/ItemRow.vala:1400 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemRow.vala:1414
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1425
-#: src/Layouts/ItemRow.vala:1424
+#: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemRow.vala:1430
 msgid "Use as a Note"
 msgstr "Uporabi kot zapisek"
 
@@ -4186,20 +4241,21 @@ msgstr "Uporabi kot zapisek"
 #: src/Widgets/MultiSelectToolbar.vala:326 src/Layouts/ItemRow.vala:1417
 #: src/Layouts/ItemRow.vala:1419 src/Widgets/MultiSelectToolbar.vala:330
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1427
+#: src/Layouts/ItemRow.vala:1433 src/Widgets/MultiSelectToolbar.vala:338
 msgid "Copy to Clipboard"
 msgstr "Kopiraj v odložišče"
 
 #: src/Layouts/ItemRow.vala:1406 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemRow.vala:1420
 #: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemRow.vala:1431
-#: src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1436
 msgid "Export as .ics"
 msgstr "Izvozi kot .ics"
 
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1439
-#: src/Layouts/ItemRow.vala:1438
+#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemRow.vala:1444
 #, c-format
 msgid "Updated: %s"
 msgstr "Posodobljeno: %s"
@@ -4207,7 +4263,7 @@ msgstr "Posodobljeno: %s"
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemRow.vala:1441
-#: src/Layouts/ItemRow.vala:1440
+#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemRow.vala:1446
 #, c-format
 msgid "Created: %s"
 msgstr "Ustvarjeno: %s"
@@ -4216,6 +4272,7 @@ msgstr "Ustvarjeno: %s"
 #: src/Layouts/ItemRow.vala:1654 src/Layouts/ItemRow.vala:1666
 #: src/Layouts/ItemRow.vala:1668 src/Layouts/ItemRow.vala:1670
 #: src/Layouts/ItemRow.vala:1679 src/Layouts/ItemRow.vala:1678
+#: src/Layouts/ItemRow.vala:1684
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Naloga je dokončana · Naslednja ponovitev: %s"
@@ -4224,6 +4281,7 @@ msgstr "Naloga je dokončana · Naslednja ponovitev: %s"
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
+#: src/Layouts/ItemRow.vala:1880
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Naloga lahko postane podnaloga samo naloge v istem računu"
 
@@ -4235,6 +4293,7 @@ msgstr "Naloga lahko postane podnaloga samo naloge v istem računu"
 #: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
 #: src/Layouts/ItemRow.vala:2212 src/Layouts/ItemRow.vala:2229
 #: src/Layouts/ItemRow.vala:2243 src/Layouts/ItemRow.vala:2242
+#: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "Dodaj priponke"
 
@@ -4264,6 +4323,7 @@ msgstr "Ali ste prepričani, da želite izbrisati?"
 #: src/Views/Today.vala:840 src/Views/Project/Project.vala:591
 #: src/Views/Today.vala:848 src/Views/Scheduled/Scheduled.vala:233
 #: src/Views/Today.vala:853 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Project/Project.vala:601
 msgid "Sorting"
 msgstr "Razvrščanje"
 
@@ -4279,6 +4339,7 @@ msgstr "Projekt"
 #: src/Views/Today.vala:846 src/Views/Project/Project.vala:598
 #: src/Views/Today.vala:854 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Today.vala:859 src/Views/Scheduled/Scheduled.vala:240
+#: src/Views/Project/Project.vala:608
 msgid "Date Added"
 msgstr "Datum dodajanja"
 
@@ -4290,20 +4351,21 @@ msgstr "Datum dodajanja"
 #: src/Views/Today.vala:847 src/Views/Project/Project.vala:599
 #: src/Views/Today.vala:855 src/Views/Scheduled/Scheduled.vala:240
 #: src/Views/Today.vala:860 src/Views/Scheduled/Scheduled.vala:241
+#: src/Views/Project/Project.vala:609
 msgid "Date Modified"
 msgstr "Datum spremembe"
 
 #: src/Layouts/ItemSortFilter.vala:74 src/Views/Project/Project.vala:563
 #: src/Views/Project/Project.vala:593 src/Views/Project/Project.vala:599
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:600
-#: src/Views/Project/Project.vala:602
+#: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:612
 msgid "Ascending Order"
 msgstr "Naraščajoči vrstni red"
 
 #: src/Layouts/ItemSortFilter.vala:78 src/Views/Project/Project.vala:569
 #: src/Views/Project/Project.vala:599 src/Views/Project/Project.vala:605
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:606
-#: src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:618
 msgid "Duedate"
 msgstr "Datum zapadlosti"
 
@@ -4311,7 +4373,7 @@ msgstr "Datum zapadlosti"
 #: src/Views/Project/Project.vala:572 src/Views/Project/Project.vala:602
 #: src/Views/Project/Project.vala:608 src/Layouts/ItemSortFilter.vala:82
 #: src/Layouts/ItemSortFilter.vala:283 src/Views/Project/Project.vala:609
-#: src/Views/Project/Project.vala:611
+#: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:621
 msgid "All (default)"
 msgstr "Vse (privzeto)"
 
@@ -4322,6 +4384,7 @@ msgstr "Vse (privzeto)"
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
 #: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:805
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
+#: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 msgid "This Week"
 msgstr "Ta teden"
 
@@ -4332,6 +4395,7 @@ msgstr "Ta teden"
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 msgid "Next 7 Days"
 msgstr "Naslednjih 7 dni"
 
@@ -4342,6 +4406,7 @@ msgstr "Naslednjih 7 dni"
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 msgid "This Month"
 msgstr "Ta mesec"
 
@@ -4352,6 +4417,7 @@ msgstr "Ta mesec"
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 msgid "Next 30 Days"
 msgstr "Naslednjih 30 dni"
 
@@ -4363,6 +4429,7 @@ msgstr "Naslednjih 30 dni"
 #: src/Views/Today.vala:855 src/Views/Project/Project.vala:623
 #: src/Views/Today.vala:863 src/Views/Scheduled/Scheduled.vala:248
 #: src/Views/Today.vala:868 src/Views/Scheduled/Scheduled.vala:249
+#: src/Views/Project/Project.vala:633
 msgid "P1"
 msgstr "P1"
 
@@ -4374,6 +4441,7 @@ msgstr "P1"
 #: src/Views/Today.vala:861 src/Views/Project/Project.vala:629
 #: src/Views/Today.vala:869 src/Views/Scheduled/Scheduled.vala:254
 #: src/Views/Today.vala:874 src/Views/Scheduled/Scheduled.vala:255
+#: src/Views/Project/Project.vala:639
 msgid "P2"
 msgstr "P2"
 
@@ -4385,6 +4453,7 @@ msgstr "P2"
 #: src/Views/Today.vala:867 src/Views/Project/Project.vala:635
 #: src/Views/Today.vala:875 src/Views/Scheduled/Scheduled.vala:260
 #: src/Views/Today.vala:880 src/Views/Scheduled/Scheduled.vala:261
+#: src/Views/Project/Project.vala:645
 msgid "P3"
 msgstr "P3"
 
@@ -4396,6 +4465,7 @@ msgstr "P3"
 #: src/Views/Today.vala:873 src/Views/Project/Project.vala:641
 #: src/Views/Today.vala:881 src/Views/Scheduled/Scheduled.vala:266
 #: src/Views/Today.vala:886 src/Views/Scheduled/Scheduled.vala:267
+#: src/Views/Project/Project.vala:651
 msgid "P4"
 msgstr "P4"
 
@@ -4407,13 +4477,14 @@ msgstr "P4"
 #: src/Views/Today.vala:880 src/Views/Project/Project.vala:648
 #: src/Views/Today.vala:888 src/Views/Scheduled/Scheduled.vala:273
 #: src/Views/Today.vala:893 src/Views/Scheduled/Scheduled.vala:274
+#: src/Views/Project/Project.vala:658
 msgid "Filter by Labels"
 msgstr "Filtriraj po oznakah"
 
 #: src/Layouts/ItemSortFilter.vala:120 src/Views/Project/Project.vala:647
 #: src/Views/Project/Project.vala:688 src/Views/Project/Project.vala:694
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
-#: src/Views/Project/Project.vala:697
+#: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:707
 msgid "Sort By"
 msgstr "Razvrsti po"
 
@@ -4423,43 +4494,52 @@ msgstr "Izbriši oznako"
 
 #: src/Layouts/ProjectRow.vala:440 src/Layouts/SidebarSourceRow.vala:240
 #: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:243
-#: src/Layouts/SidebarSourceRow.vala:246
+#: src/Layouts/SidebarSourceRow.vala:246 src/Layouts/ProjectRow.vala:447
+#: src/Layouts/SidebarSourceRow.vala:250
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Vrstni red projektov je spremenjen v »Vrstni red po meri«"
 
 #: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
-#: src/Layouts/ProjectRow.vala:696
+#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
+#: src/Layouts/ProjectRow.vala:735
 msgid "Remove From Favorites"
 msgstr "Odstrani iz priljubljenih"
 
 #: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
-#: src/Layouts/ProjectRow.vala:696
+#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
+#: src/Layouts/ProjectRow.vala:735
 msgid "Add to Favorites"
 msgstr "Dodaj med priljubljene"
 
 #: src/Layouts/ProjectRow.vala:711 src/Layouts/ProjectRow.vala:705
+#: src/Layouts/ProjectRow.vala:738
 msgid "Refresh"
 msgstr "Osveži"
 
 #: src/Layouts/ProjectRow.vala:714 src/Views/Project/Project.vala:400
 #: src/Widgets/ProjectItemRow.vala:154 src/Layouts/ProjectRow.vala:708
 #: src/Views/Project/Project.vala:406 src/Views/Project/Project.vala:408
+#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 msgid "Delete Project"
 msgstr "Izbriši projekt"
 
 #: src/Layouts/ProjectRow.vala:717 src/Layouts/ProjectRow.vala:711
+#: src/Layouts/ProjectRow.vala:744
 msgid "Share"
 msgstr "Deli"
 
 #: src/Layouts/ProjectRow.vala:718 src/Layouts/ProjectRow.vala:712
+#: src/Layouts/ProjectRow.vala:745
 msgid "Send by E-Mail"
 msgstr "Pošlji po e-pošti"
 
 #: src/Layouts/ProjectRow.vala:719 src/Layouts/ProjectRow.vala:713
+#: src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
 msgstr "Izvozi kot PDF"
 
 #: src/Layouts/ProjectRow.vala:794 src/Layouts/ProjectRow.vala:788
+#: src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
 msgstr "Projekt je izvožen v PDF"
 
@@ -4467,6 +4547,7 @@ msgstr "Projekt je izvožen v PDF"
 #: core/QuickAddCore.vala:1077 src/Widgets/Attachments.vala:144
 #: src/Layouts/ProjectRow.vala:790 core/QuickAddCore.vala:1082
 #: core/QuickAddCore.vala:1073 core/QuickAddCore.vala:1089
+#: src/Layouts/ProjectRow.vala:823
 msgid "Open"
 msgstr "Odpri"
 
@@ -4490,20 +4571,24 @@ msgstr "Naloži več"
 #: src/Widgets/SubItems.vala:422 src/Layouts/SectionBoard.vala:604
 #: src/Layouts/SectionRow.vala:666 src/Layouts/SectionRow.vala:673
 #: src/Layouts/SectionRow.vala:672 src/Layouts/SectionRow.vala:676
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "dokončane naloge"
 
 #: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:701
 #: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:711
 #: src/Layouts/SectionRow.vala:718 src/Layouts/SectionRow.vala:717
-#: src/Layouts/SectionRow.vala:721
+#: src/Layouts/SectionRow.vala:721 src/Layouts/SectionBoard.vala:630
+#: src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr "Premakni razdelek"
 
 #: src/Layouts/SectionBoard.vala:612 src/Layouts/SectionRow.vala:704
 #: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:714
 #: src/Layouts/SectionRow.vala:721 src/Layouts/SectionRow.vala:720
-#: src/Layouts/SectionRow.vala:724
+#: src/Layouts/SectionRow.vala:724 src/Layouts/SectionBoard.vala:633
+#: src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr "Prikaži dokončane naloge"
 
@@ -4511,6 +4596,7 @@ msgstr "Prikaži dokončane naloge"
 #: src/Widgets/SectionItemRow.vala:186 src/Layouts/SectionBoard.vala:630
 #: src/Layouts/SectionRow.vala:717 src/Layouts/SectionRow.vala:724
 #: src/Layouts/SectionRow.vala:723 src/Layouts/SectionRow.vala:727
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
 msgid "Delete Section"
 msgstr "Izbriši razdelek"
 
@@ -4518,6 +4604,7 @@ msgstr "Izbriši razdelek"
 #: src/Layouts/SectionRow.vala:669 src/Layouts/SectionRow.vala:676
 #: src/Layouts/SectionRow.vala:675 src/Layouts/SectionRow.vala:679
 #: src/Views/Filter.vala:546 src/Views/Filter.vala:547
+#: src/Layouts/SectionRow.vala:689
 msgid "No more tasks"
 msgstr "Ni več nalog"
 
@@ -4855,54 +4942,59 @@ msgstr "Dodajte nekaj nalog. Pritisnite »a«, da ustvarite novo nalogo"
 msgid "Project Actions"
 msgstr "Dejanja projekta"
 
-#: src/Views/Project/Project.vala:257
+#: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
 msgid "New Task"
 msgstr "Nova naloga"
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
-#: src/Views/Project/Project.vala:365
+#: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
 msgid "Add a section first to create tasks in this board"
 msgstr "Za ustvarjanje nalog na tej tabli najprej dodajte razdelek"
 
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:421
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 msgid "Project Deadline"
 msgstr "Skrajni rok projekta"
 
 #: src/Views/Project/Project.vala:394 src/Views/Project/Project.vala:400
-#: src/Views/Project/Project.vala:402
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
 msgid "Select"
 msgstr "Izberi"
 
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:401
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
 msgid "Paste"
 msgstr "Prilepi"
 
 #: src/Views/Project/Project.vala:396 src/Views/Project/Project.vala:515
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:521
 #: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
+#: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
 msgid "Expand All"
 msgstr "Razširi vse"
 
 #: src/Views/Project/Project.vala:519 src/Views/Project/Project.vala:525
-#: src/Views/Project/Project.vala:527
+#: src/Views/Project/Project.vala:527 src/Views/Project/Project.vala:532
 msgid "Collapse All"
 msgstr "Strni vse"
 
 #: src/Views/Project/Project.vala:535 src/Views/Project/Project.vala:565
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:573
+#: src/Views/Project/Project.vala:583
 msgid "List"
 msgstr "Seznam"
 
 #: src/Views/Project/Project.vala:541 src/Views/Project/Project.vala:571
 #: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:589
 msgid "Board"
 msgstr "Tabla"
 
 #: src/Views/Project/Project.vala:556 src/Views/Project/Project.vala:586
 #: src/Views/Project/Project.vala:592 src/Views/Project/Project.vala:594
+#: src/Views/Project/Project.vala:604
 msgid "Custom sort order"
 msgstr "Vrstni red po meri"
 
@@ -4911,6 +5003,7 @@ msgstr "Vrstni red po meri"
 #: src/Views/Today.vala:903 src/Views/Project/Project.vala:650
 #: src/Views/Today.vala:904 src/Views/Project/Project.vala:652
 #: src/Views/Today.vala:912 src/Views/Today.vala:917
+#: src/Views/Project/Project.vala:662
 msgid "Show Completed"
 msgstr "Prikaži dokončano"
 
@@ -4919,12 +5012,13 @@ msgstr "Prikaži dokončano"
 #: src/Views/Today.vala:904 src/Views/Project/Project.vala:651
 #: src/Views/Today.vala:905 src/Views/Project/Project.vala:653
 #: src/Views/Today.vala:913 src/Views/Today.vala:918
+#: src/Views/Project/Project.vala:663
 msgid "Display completed tasks in the list"
 msgstr "Prikaži dokončane naloge na seznamu"
 
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:650
 #: src/Views/Project/Project.vala:656 src/Views/Project/Project.vala:657
-#: src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:659 src/Views/Project/Project.vala:669
 msgid "Search completed tasks"
 msgstr "Išči dokončane naloge"
 
@@ -5154,6 +5248,7 @@ msgstr "Premakni v projekt"
 #: src/Widgets/MultiSelectToolbar.vala:281
 #: src/Widgets/MultiSelectToolbar.vala:324
 #: src/Widgets/MultiSelectToolbar.vala:328
+#: src/Widgets/MultiSelectToolbar.vala:336
 msgid "Mark as Completed"
 msgstr "Označi kot dokončano"
 
@@ -5161,6 +5256,7 @@ msgstr "Označi kot dokončano"
 #: src/Widgets/MultiSelectToolbar.vala:323
 #: src/Widgets/MultiSelectToolbar.vala:366
 #: src/Widgets/MultiSelectToolbar.vala:374
+#: src/Widgets/MultiSelectToolbar.vala:382
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -5173,6 +5269,7 @@ msgstr[3] "%d nalog je kopiranih v odložišče"
 #: src/Widgets/MultiSelectToolbar.vala:334
 #: src/Widgets/MultiSelectToolbar.vala:377
 #: src/Widgets/MultiSelectToolbar.vala:385
+#: src/Widgets/MultiSelectToolbar.vala:393
 msgid "Delete To-Do"
 msgstr "Izbriši opravilo"
 
@@ -5180,6 +5277,7 @@ msgstr "Izbriši opravilo"
 #: src/Widgets/MultiSelectToolbar.vala:335
 #: src/Widgets/MultiSelectToolbar.vala:378
 #: src/Widgets/MultiSelectToolbar.vala:386
+#: src/Widgets/MultiSelectToolbar.vala:394
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ali ste prepričani, da želite izbrisati to opravilo?"
 
@@ -5187,6 +5285,7 @@ msgstr "Ali ste prepričani, da želite izbrisati to opravilo?"
 #: src/Widgets/MultiSelectToolbar.vala:338
 #: src/Widgets/MultiSelectToolbar.vala:381
 #: src/Widgets/MultiSelectToolbar.vala:389
+#: src/Widgets/MultiSelectToolbar.vala:397
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -5199,6 +5298,7 @@ msgstr[3] "Izbriši %d opravil"
 #: src/Widgets/MultiSelectToolbar.vala:344
 #: src/Widgets/MultiSelectToolbar.vala:387
 #: src/Widgets/MultiSelectToolbar.vala:395
+#: src/Widgets/MultiSelectToolbar.vala:403
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -5211,6 +5311,7 @@ msgstr[3] "Ali ste prepričani, da želite izbrisati teh %d opravil?"
 #: src/Widgets/MultiSelectToolbar.vala:456
 #: src/Widgets/MultiSelectToolbar.vala:501
 #: src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:521
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -5247,7 +5348,7 @@ msgstr "Ni načrtovanih nalog"
 msgid "Unarchive"
 msgstr "Odstrani iz arhiva"
 
-#: src/Widgets/SubItems.vala:556
+#: src/Widgets/SubItems.vala:556 src/Widgets/SubItems.vala:562
 msgid "No subtasks added yet. Get started!"
 msgstr "Ni še podnalog. Dodajte prvo!"
 
@@ -5608,7 +5709,7 @@ msgstr ""
 msgid "No connection. Check your network and try again."
 msgstr ""
 
-#: src/Utils/TaskUtils.vala:146
+#: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 

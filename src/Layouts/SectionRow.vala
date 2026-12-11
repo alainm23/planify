@@ -330,7 +330,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         signal_map[edit_gesture.released.connect ((n_press, x, y) => {
             if (n_press == 2) {
                 var dialog = new Dialogs.Section (section);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             }
         })] = edit_gesture;
 
@@ -467,11 +467,21 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             }
         })] = Services.EventBus.get_default ();
 
+        signal_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
+            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
+                update_sort ();
+            }
+        })] = Services.EventBus.get_default ();
+
         signal_map[section.section_count_updated.connect (() => {
             update_count_label (section.section_count);
         })] = section;
 
         signal_map[Services.EventBus.get_default ().drag_n_drop_active.connect ((project_id, active) => {
+            if (active && !Services.EventBus.get_default ().is_drag_target (this)) {
+                return;
+            }
+
             if (section.project_id == project_id) {
                 drop_inbox_revealer.reveal_child = active;
                 if (active) {
@@ -703,7 +713,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         dialog.for_base_object (section);
         dialog.update_content (content);
         dialog.set_new_task_position (new_task_position);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public void hide_destroy () {
@@ -766,13 +776,13 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Section (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         move_item.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (section.source);
             dialog.project = section.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -783,21 +793,21 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         manage_item.clicked.connect (() => {
             var dialog = new Dialogs.ManageSectionOrder (section.project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         delete_item.clicked.connect (() => {
-            section.delete_section ((Gtk.Window) Planify.instance.main_window);
+            section.delete_section ((Gtk.Window) get_root ());
         });
 
         show_completed_item.clicked.connect (() => {
             var dialog = new Dialogs.CompletedTasks (section.project);
             dialog.add_update_filter (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         archive_item.clicked.connect (() => {
-            section.archive_section ((Gtk.Window) Planify.instance.main_window);
+            section.archive_section ((Gtk.Window) get_root ());
         });
 
         duplicate_item.clicked.connect (() => {
@@ -810,7 +820,12 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
     private void build_drag_and_drop () {
         var drop_inbox_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
         drop_inbox_widget.add_controller (drop_inbox_target);
+        ViewWindow.accept_same_window (drop_inbox_target);
         signal_map[drop_inbox_target.drop.connect ((target, value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             picked_widget.drag_end ();
 
