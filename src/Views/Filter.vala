@@ -174,6 +174,7 @@ public class Views.Filter : Adw.Bin {
 
         headerbar = new Layouts.HeaderBar ();
         headerbar.pack_end (view_setting_revealer);
+        headerbar.open_window_view_id = filter.view_id;
 
         listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
@@ -384,7 +385,7 @@ public class Views.Filter : Adw.Bin {
             dialog.set_pinned (true);
         }
 
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private void update_request () {
@@ -819,7 +820,7 @@ public class Views.Filter : Adw.Bin {
             dialog.add_response ("cancel", _("Cancel"));
             dialog.add_response ("delete", _("Delete"));
             dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.response.connect ((response) => {
                 if (response == "delete") {

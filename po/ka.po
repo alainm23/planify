@@ -585,6 +585,7 @@ msgstr "ეს ქმედება შეუქცევადია"
 #: core/Utils/Util.vala:482 core/Utils/Util.vala:480
 #: core/Objects/Section.vala:449 core/Objects/Section.vala:500
 #: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
+#: src/Views/Filter.vala:820
 msgid "Cancel"
 msgstr "გაუქმება"
 
@@ -626,6 +627,7 @@ msgstr "გაუქმება"
 #: core/Objects/Section.vala:450 core/Widgets/DeadlineButton.vala:251
 #: src/Widgets/MultiSelectToolbar.vala:334
 #: src/Widgets/MultiSelectToolbar.vala:405 src/Views/Filter.vala:820
+#: src/Views/Filter.vala:821
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -2598,7 +2600,7 @@ msgstr "დასრულებული ამოცანების გა�
 #: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:546
 #: src/Views/Project/Project.vala:667 src/Views/Project/Project.vala:668
 #: src/Views/Project/Project.vala:548 src/Views/Project/Project.vala:670
-#: src/Views/Filter.vala:788
+#: src/Views/Filter.vala:788 src/Views/Filter.vala:789
 msgid "Delete All Completed Tasks"
 msgstr "ყველა დასრულებული ამოცანის წაშლა"
 
@@ -4422,7 +4424,7 @@ msgstr "ამოცანების დამატება"
 #: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:217
 #: src/Views/Filter.vala:104 src/Views/Filter.vala:147
 #: src/Views/Filter.vala:197 src/Views/Filter.vala:185
-#: src/Layouts/SectionRow.vala:219
+#: src/Layouts/SectionRow.vala:219 src/Views/Filter.vala:186
 msgid "Load more"
 msgstr ""
 
@@ -4461,7 +4463,7 @@ msgstr "განყოფილების წაშლა"
 #: src/Layouts/SectionRow.vala:659 src/Views/Filter.vala:542
 #: src/Layouts/SectionRow.vala:669 src/Layouts/SectionRow.vala:676
 #: src/Layouts/SectionRow.vala:675 src/Layouts/SectionRow.vala:679
-#: src/Views/Filter.vala:546
+#: src/Views/Filter.vala:546 src/Views/Filter.vala:547
 msgid "No more tasks"
 msgstr ""
 
@@ -4665,7 +4667,8 @@ msgstr "მორგების მენიუს ნახვა"
 #: src/Views/Filter.vala:763 src/Views/Label/Label.vala:152
 #: src/Views/Label/Label.vala:270 src/Views/Today.vala:310
 #: src/Views/Filter.vala:767 src/Views/Label/Label.vala:274
-#: src/Views/Today.vala:311
+#: src/Views/Today.vala:311 src/Views/Filter.vala:207 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:280
 msgid "Add Some Tasks"
 msgstr "რამდენიმე ამოცანის დამატება"
 
@@ -4678,7 +4681,8 @@ msgstr "რამდენიმე ამოცანის დამატე�
 #: src/Views/Filter.vala:764 src/Views/Label/Label.vala:153
 #: src/Views/Label/Label.vala:271 src/Views/Today.vala:311
 #: src/Views/Filter.vala:768 src/Views/Label/Label.vala:275
-#: src/Views/Today.vala:312
+#: src/Views/Today.vala:312 src/Views/Filter.vala:208 src/Views/Filter.vala:769
+#: src/Views/Label/Label.vala:281
 msgid "Press 'a' to create a new task"
 msgstr "ახალი ამოცანის შესაქმნელად დააჭირეთ ღილაკს 'a'"
 
@@ -4686,6 +4690,7 @@ msgstr "ახალი ამოცანის შესაქმნელა�
 #: src/Views/Filter.vala:792 src/Views/Filter.vala:809
 #: src/Views/Filter.vala:814 src/Views/Filter.vala:821
 #: src/Views/Filter.vala:757 src/Views/Filter.vala:761
+#: src/Views/Filter.vala:762
 msgid "All tasks completed!"
 msgstr "ყველა ამოცანა დასრულდა!"
 
@@ -4693,12 +4698,13 @@ msgstr "ყველა ამოცანა დასრულდა!"
 #: src/Views/Filter.vala:793 src/Views/Filter.vala:810
 #: src/Views/Filter.vala:815 src/Views/Filter.vala:822
 #: src/Views/Filter.vala:758 src/Views/Filter.vala:762
+#: src/Views/Filter.vala:763
 msgid "Great job, nothing left to do 🎉"
 msgstr ""
 
 #: src/Views/Filter.vala:359 src/Views/Filter.vala:405
 #: src/Views/Filter.vala:580 src/Views/Filter.vala:539
-#: src/Views/Filter.vala:543
+#: src/Views/Filter.vala:543 src/Views/Filter.vala:544
 msgid "tasks"
 msgstr ""
 
@@ -4706,6 +4712,7 @@ msgstr ""
 #: src/Views/Filter.vala:866 src/Views/Filter.vala:883
 #: src/Views/Filter.vala:888 src/Views/Filter.vala:895
 #: src/Views/Filter.vala:803 src/Views/Filter.vala:807
+#: src/Views/Filter.vala:808
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "ყველა დასრულებული ამოცანის წაშლა"
@@ -4715,6 +4722,7 @@ msgstr[1] "ყველა დასრულებული ამოცან�
 #: src/Views/Filter.vala:871 src/Views/Filter.vala:888
 #: src/Views/Filter.vala:893 src/Views/Filter.vala:900
 #: src/Views/Filter.vala:808 src/Views/Filter.vala:812
+#: src/Views/Filter.vala:813
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -4730,11 +4738,11 @@ msgstr "ჭდეები ხელმისაწვდომი არაა.
 msgid "All labels are hidden by the filter"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:148
+#: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
 msgid "Only Active Projects"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:149
+#: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 
@@ -5499,27 +5507,28 @@ msgstr "დაფის გახსნა"
 #: src/Views/Filter.vala:852 src/Views/Filter.vala:857
 #: src/Views/Filter.vala:864 src/Views/Filter.vala:120
 #: src/Views/Filter.vala:772 src/Views/Filter.vala:776
+#: src/Views/Filter.vala:777
 msgid "All Projects"
 msgstr ""
 
 #: src/Views/Filter.vala:613 src/Views/Filter.vala:789
 #: src/Views/Filter.vala:806 src/Views/Filter.vala:811
 #: src/Views/Filter.vala:818 src/Views/Filter.vala:754
-#: src/Views/Filter.vala:758
+#: src/Views/Filter.vala:758 src/Views/Filter.vala:759
 msgid "No completed tasks"
 msgstr ""
 
 #: src/Views/Filter.vala:614 src/Views/Filter.vala:790
 #: src/Views/Filter.vala:807 src/Views/Filter.vala:812
 #: src/Views/Filter.vala:819 src/Views/Filter.vala:755
-#: src/Views/Filter.vala:759
+#: src/Views/Filter.vala:759 src/Views/Filter.vala:760
 msgid "No tasks found for the selected projects"
 msgstr ""
 
 #: src/Views/Filter.vala:658 src/Views/Filter.vala:837
 #: src/Views/Filter.vala:854 src/Views/Filter.vala:859
 #: src/Views/Filter.vala:866 src/Views/Filter.vala:774
-#: src/Views/Filter.vala:778
+#: src/Views/Filter.vala:778 src/Views/Filter.vala:779
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
@@ -5530,6 +5539,7 @@ msgstr[1] ""
 #: src/Views/Filter.vala:817 src/Views/Filter.vala:824
 #: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
 #: src/Views/Filter.vala:764 src/Views/Label/Label.vala:271
+#: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 msgid "No tasks found"
 msgstr ""
 
@@ -5537,6 +5547,7 @@ msgstr ""
 #: src/Views/Filter.vala:818 src/Views/Filter.vala:825
 #: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:272
+#: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 msgid "No tasks match the selected filters"
 msgstr ""
 
