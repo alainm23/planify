@@ -27,6 +27,11 @@ public class ViewWindow : Adw.ApplicationWindow {
     private Adw.ToastOverlay toast_overlay;
     private ulong theme_handler_id = 0;
 
+    private Adw.OverlaySplitView split_view;
+    private Layouts.ItemSidebarView item_sidebar_view;
+    private ulong open_item_handler_id = 0;
+    private ulong close_item_handler_id = 0;
+
     // Labels: the list of labels, and one label opened from it in the same window.
     private Gtk.Stack? labels_stack = null;
     private Views.Labels? labels_view = null;
@@ -262,8 +267,41 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         view = build_view ();
 
+        item_sidebar_view = new Layouts.ItemSidebarView ();
+
+        split_view = new Adw.OverlaySplitView () {
+            sidebar_position = Gtk.PackType.END,
+            collapsed = true,
+            max_sidebar_width = 360,
+            min_sidebar_width = 360,
+            content = view,
+            sidebar = item_sidebar_view,
+            show_sidebar = false
+        };
+
+        split_view.notify["show-sidebar"].connect (() => {
+            if (!split_view.show_sidebar) {
+                item_sidebar_view.clean_up ();
+            }
+        });
+
+        open_item_handler_id = Services.EventBus.get_default ().open_item.connect ((item) => {
+            if (!Services.EventBus.get_default ().is_item_window (this)) {
+                return;
+            }
+
+            split_view.show_sidebar = true;
+            item_sidebar_view.present_item (item);
+        });
+
+        close_item_handler_id = Services.EventBus.get_default ().close_item.connect (() => {
+            if (Services.EventBus.get_default ().is_item_window (this)) {
+                split_view.show_sidebar = false;
+            }
+        });
+
         toast_overlay = new Adw.ToastOverlay () {
-            child = view
+            child = split_view
         };
 
         content = toast_overlay;
@@ -298,6 +336,11 @@ public class ViewWindow : Adw.ApplicationWindow {
         key_controller.key_pressed.connect ((keyval, keycode, state) => {
             if (keyval == Gdk.Key.Escape && Services.EventBus.get_default ().item_edit_active) {
                 Services.EventBus.get_default ().unfocus_item ();
+                return true;
+            }
+
+            if (keyval == Gdk.Key.Escape && split_view.show_sidebar) {
+                split_view.show_sidebar = false;
                 return true;
             }
 
@@ -342,6 +385,21 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         insert_action_group ("win", null);
 
+        if (open_item_handler_id != 0) {
+            Services.EventBus.get_default ().disconnect (open_item_handler_id);
+            open_item_handler_id = 0;
+        }
+
+        if (close_item_handler_id != 0) {
+            Services.EventBus.get_default ().disconnect (close_item_handler_id);
+            close_item_handler_id = 0;
+        }
+
+        if (Services.EventBus.get_default ().item_window == this) {
+            Services.EventBus.get_default ().item_window = null;
+        }
+
+        item_sidebar_view.clean_up ();
         clean_up_view ();
     }
 }

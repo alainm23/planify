@@ -389,7 +389,7 @@ public class Dialogs.QuickFind.QuickFind : Adw.Dialog {
             );
 
             Timeout.add (275, () => {
-                Services.EventBus.get_default ().open_item ((Objects.Item) base_object);
+                Services.EventBus.get_default ().open_item_from (Planify._instance.main_window, (Objects.Item) base_object);
                 return GLib.Source.REMOVE;
             });
         } else if (base_object.object_type == ObjectType.LABEL) {

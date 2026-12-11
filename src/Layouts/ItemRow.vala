@@ -963,9 +963,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
     
     private void show_details () {
-        if (!(get_root () is ViewWindow) &&
-            Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
-            Services.EventBus.get_default ().open_item (item);
+        if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
+            Services.EventBus.get_default ().open_item_from (this, item);
             return;
         }
 
@@ -1379,7 +1378,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = complete_item;
 
         signals_map[edit_item.activate_item.connect (() => {
-            Services.EventBus.get_default ().open_item (item);
+            Services.EventBus.get_default ().open_item_from (this, item);
         })] = edit_item;
 
         signals_map[add_item.activate_item.connect (() => {

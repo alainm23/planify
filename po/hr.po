@@ -34,6 +34,7 @@ msgstr "Zadaci"
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1279
+#: src/Layouts/ItemRow.vala:1278
 msgid "Labels"
 msgstr "Etikete"
 
@@ -157,7 +158,7 @@ msgstr "Sadržaj"
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
 #: src/Layouts/ItemRow.vala:2152 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
-#: src/Layouts/ItemRow.vala:2166
+#: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
 msgid "Description"
 msgstr "Opis"
 
@@ -169,6 +170,7 @@ msgstr "Zakazano"
 #: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
 #: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1272
 msgid "Pin"
 msgstr "Prikvači"
 
@@ -312,6 +314,7 @@ msgstr "predstojeći"
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
 #: src/Views/Project/Project.vala:805 src/Views/Today.vala:213
 #: src/Layouts/ItemRow.vala:1265 src/Views/Today.vala:214
+#: src/Layouts/ItemRow.vala:1264
 msgid "Today"
 msgstr "Danas"
 
@@ -324,7 +327,7 @@ msgstr "danas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
-#: src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemRow.vala:1267
 msgid "Tomorrow"
 msgstr "Sutra"
 
@@ -511,6 +514,7 @@ msgstr "Dodaj podsjetnike"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
 #: src/Layouts/ItemRow.vala:2229 src/Layouts/ItemRow.vala:2243
+#: src/Layouts/ItemRow.vala:2242
 msgid "Add Attachments"
 msgstr "Dodaj priloge"
 
@@ -554,6 +558,7 @@ msgid "Open"
 msgstr "Otvori"
 
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:883 src/MainWindow.vala:869
+#: src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovni prečaci"
 
@@ -1221,7 +1226,8 @@ msgstr "🏃‍♀️️Daljnje postupanje"
 #: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:505
 #: src/Layouts/ItemBoard.vala:1339 src/Layouts/ItemRow.vala:1731
-#: src/Layouts/ItemRow.vala:1875
+#: src/Layouts/ItemRow.vala:1875 src/Layouts/ItemRow.vala:1730
+#: src/Layouts/ItemRow.vala:1874
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1404,7 +1410,7 @@ msgstr "Vrijeme"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
-#: src/Layouts/ItemRow.vala:1207
+#: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 msgid "until"
 msgstr "do"
 
@@ -1413,7 +1419,7 @@ msgstr "do"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "for"
 msgstr "za"
 
@@ -1422,7 +1428,7 @@ msgstr "za"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "times"
 msgstr "puta"
 
@@ -1431,7 +1437,7 @@ msgstr "puta"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "time"
 msgstr "puta"
 
@@ -1548,6 +1554,7 @@ msgstr "Nakon"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
 #: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1363
+#: src/Layouts/ItemRow.vala:1362
 msgid "Apply"
 msgstr "Primijeni"
 
@@ -1723,7 +1730,7 @@ msgid "Press Enter to create and assign it"
 msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
-#: src/Layouts/ItemRow.vala:2176
+#: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 msgid "Task description"
 msgstr ""
 
@@ -1856,7 +1863,7 @@ msgstr "Zadatak"
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
 #: src/Services/Notification.vala:199 src/Services/Notification.vala:200
-#: src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 msgid "Complete"
 msgstr "Završi"
 
@@ -2001,6 +2008,7 @@ msgstr "Filtriraj po"
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
 #: src/Views/Project/Project.vala:815 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1274
 msgid "No Date"
 msgstr "Bez datuma"
 
@@ -2014,6 +2022,7 @@ msgstr "Sljedeći tjedan"
 
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1436
 msgid "Change History"
 msgstr "Povijest promjena"
 
@@ -2064,7 +2073,7 @@ msgid "Right-click a label to exclude it"
 msgstr ""
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
-#: src/MainWindow.vala:874
+#: src/MainWindow.vala:874 src/MainWindow.vala:882
 msgid "Archived Projects"
 msgstr "Arhivirani projekti"
 
@@ -3001,7 +3010,7 @@ msgstr ""
 "Kada je uključeno, standardno će se dodati podsjetnik prije roka zadatka."
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
-#: src/MainWindow.vala:848
+#: src/MainWindow.vala:848 src/MainWindow.vala:856
 msgid "Preferences"
 msgstr "Osobitosti"
 
@@ -3128,7 +3137,7 @@ msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865 src/MainWindow.vala:851
+#: src/MainWindow.vala:865 src/MainWindow.vala:851 src/MainWindow.vala:859
 msgid "Summary & Productivity"
 msgstr "Sažetak i produktivnost"
 
@@ -3183,7 +3192,7 @@ msgstr "Produktivnost"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964 src/MainWindow.vala:950
+#: src/MainWindow.vala:964 src/MainWindow.vala:950 src/MainWindow.vala:958
 msgid "See More"
 msgstr "Pogledaj više"
 
@@ -3320,6 +3329,7 @@ msgstr "Projekt je uspješno dodan!"
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
 #: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:517
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
 msgid "Move"
 msgstr "Premjesti"
 
@@ -3369,7 +3379,8 @@ msgstr "Otvori/zatvori bočnu traku"
 #: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
 #: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemRow.vala:1258
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemRow.vala:1272
 msgid "Unpin"
 msgstr "Otkvači"
 
@@ -3379,12 +3390,12 @@ msgid "Completed. Next occurrence: %s"
 msgstr "Završeno. Sljedeće pojavljivanje: %s"
 
 #: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
-#: src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemRow.vala:1280
 msgid "Add Subtask"
 msgstr "Dodaj podzadatak"
 
 #: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
-#: src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1282
 msgid "Edit"
 msgstr "Uredi"
 
@@ -3393,29 +3404,31 @@ msgstr "Uredi"
 #: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
 #: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:396
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1429
-#: src/Layouts/SectionRow.vala:723
+#: src/Layouts/SectionRow.vala:723 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1428
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
 #: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1277
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:520
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1434
+#: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
 msgid "Delete Task"
 msgstr "Izbriši zadatak"
 
 #: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
-#: src/Layouts/ItemRow.vala:1990
+#: src/Layouts/ItemRow.vala:1990 src/Layouts/ItemRow.vala:1989
 msgid "Order changed to 'Custom sort order'"
 msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
 #: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
-#: src/Layouts/ItemRow.vala:1703
+#: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #, c-format
 msgid "%s was deleted"
 msgstr "%s je izbrisan"
 
 #: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
-#: src/Layouts/ItemRow.vala:1704
+#: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 msgid "Undo"
 msgstr "Poništi"
 
@@ -3424,51 +3437,57 @@ msgid "Add Subtasks"
 msgstr "Dodaj podzadatke"
 
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086
 msgid "Hide Sub-tasks"
 msgstr "Sakrij podzadatke"
 
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086
 msgid "Show Sub-tasks"
 msgstr "Prikaži podzadatke"
 
 #: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 #: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 msgid "Pick a Date"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
-#: src/Layouts/ItemRow.vala:1425
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
 msgid "Use as a Note"
 msgstr "Koristi kao bilješku"
 
 #: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:330 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemRow.vala:1427
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u međuspremnik"
 
 #: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemSidebarView.vala:518
-#: src/Layouts/ItemRow.vala:1431
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 msgid "Export as .ics"
 msgstr "Izvezi kao .ics"
 
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:470
-#: src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:472
-#: src/Layouts/ItemRow.vala:1441
+#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
+#: src/Layouts/ItemRow.vala:1678
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1853 src/Layouts/ItemRow.vala:1867
+#: src/Layouts/ItemRow.vala:1866
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3726,28 +3745,28 @@ msgstr "Zadatak je promijenjen na jednom drugom uređaju"
 msgid "Sync Now"
 msgstr "Sinkroniziraj sada"
 
-#: src/MainWindow.vala:886 src/MainWindow.vala:872
+#: src/MainWindow.vala:886 src/MainWindow.vala:872 src/MainWindow.vala:880
 msgid "About Planify"
 msgstr "O aplikaciji Planify"
 
-#: src/MainWindow.vala:961 src/MainWindow.vala:947
+#: src/MainWindow.vala:961 src/MainWindow.vala:947 src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Ups! Nešto se dogodilo"
 
 #: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
-#: src/MainWindow.vala:1002
+#: src/MainWindow.vala:1002 src/MainWindow.vala:1010
 msgid "Task completed"
 msgstr "Zadatak završen"
 
-#: src/MainWindow.vala:981 src/MainWindow.vala:1003
+#: src/MainWindow.vala:981 src/MainWindow.vala:1003 src/MainWindow.vala:1011
 msgid "View"
 msgstr "Prikaz"
 
-#: src/MainWindow.vala:1019 src/MainWindow.vala:1041
+#: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
 msgid "Database Integrity Check Failed"
 msgstr "Provjera integriteta baze podataka nije uspjela"
 
-#: src/MainWindow.vala:1020 src/MainWindow.vala:1042
+#: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3770,7 +3789,7 @@ msgstr ""
 "Nakon resetiranja možeš obnoviti bazu podataka pomoću prethodno izrađene "
 "sigurnosne kopije. Hvala na strpljenju"
 
-#: src/MainWindow.vala:1022 src/MainWindow.vala:1044
+#: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
 msgid "Reset Database"
 msgstr "Resetiraj bazu podataka"
 

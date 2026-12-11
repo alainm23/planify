@@ -40,6 +40,7 @@ msgstr "任务"
 #: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270 core/Enum.vala:558
 #: src/Dialogs/LabelPicker.vala:53 src/Layouts/ItemRow.vala:1279
+#: src/Layouts/ItemRow.vala:1278
 msgid "Labels"
 msgstr "标签"
 
@@ -177,7 +178,7 @@ msgstr "目录"
 #: src/Dialogs/Section.vala:93 src/Layouts/ItemRow.vala:2120
 #: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2152 core/Enum.vala:549
-#: src/Layouts/ItemRow.vala:2166
+#: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
 msgid "Description"
 msgstr "描述"
 
@@ -196,7 +197,8 @@ msgstr "日程"
 #: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
 #: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
 #: core/Enum.vala:561 src/Layouts/ItemRow.vala:1258
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemRow.vala:1272
 msgid "Pin"
 msgstr "置顶"
 
@@ -361,7 +363,7 @@ msgstr "近期"
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:805
 #: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemRow.vala:1256
 #: core/Utils/Util.vala:263 src/Layouts/ItemRow.vala:1265
-#: src/Views/Today.vala:214
+#: src/Views/Today.vala:214 src/Layouts/ItemRow.vala:1264
 msgid "Today"
 msgstr "今天"
 
@@ -380,6 +382,7 @@ msgstr "今天"
 #: src/Layouts/ItemBoard.vala:837 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 #: core/Widgets/DeadlineButton.vala:226 src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemRow.vala:1267
 msgid "Tomorrow"
 msgstr "明天"
 
@@ -697,6 +700,7 @@ msgstr "添加提醒"
 #: src/Layouts/ItemRow.vala:2197 core/QuickAddCore.vala:969
 #: src/Layouts/ItemRow.vala:2202 src/Layouts/ItemRow.vala:2212
 #: src/Layouts/ItemRow.vala:2229 src/Layouts/ItemRow.vala:2243
+#: src/Layouts/ItemRow.vala:2242
 msgid "Add Attachments"
 msgstr "添加附件"
 
@@ -753,7 +757,7 @@ msgstr "打开"
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
-#: src/MainWindow.vala:869
+#: src/MainWindow.vala:869 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "快捷键"
 
@@ -1498,6 +1502,7 @@ msgstr "🏃‍♀️️跟进"
 #: core/Utils/Util.vala:836 core/Utils/Util.vala:853
 #: src/Widgets/MultiSelectToolbar.vala:505 src/Layouts/ItemBoard.vala:1339
 #: src/Layouts/ItemRow.vala:1731 src/Layouts/ItemRow.vala:1875
+#: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "暂不支持从 Nextcloud Deck board 移入或移出任务"
 
@@ -1727,7 +1732,7 @@ msgstr "时间"
 #: src/Layouts/ItemRow.vala:1198
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:257
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemRow.vala:1207
+#: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 msgid "until"
 msgstr "直到"
 
@@ -1744,7 +1749,7 @@ msgstr "直到"
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "for"
 msgstr "持续"
 
@@ -1761,7 +1766,7 @@ msgstr "持续"
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "times"
 msgstr "次"
 
@@ -1778,7 +1783,7 @@ msgstr "次"
 #: src/Layouts/ItemRow.vala:1201
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:260
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 msgid "time"
 msgstr "次"
 
@@ -1913,6 +1918,7 @@ msgstr "之后"
 #: src/Layouts/ItemBoard.vala:907 src/Layouts/ItemRow.vala:1352
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
 #: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1363
+#: src/Layouts/ItemRow.vala:1362
 msgid "Apply"
 msgstr "应用"
 
@@ -2125,7 +2131,7 @@ msgstr "按回车键创建并分配"
 #: src/Layouts/ItemRow.vala:2128 src/Layouts/ItemRow.vala:2130
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
-#: src/Layouts/ItemRow.vala:2176
+#: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 msgid "Task description"
 msgstr "任务描述"
 
@@ -2277,7 +2283,7 @@ msgstr "待办"
 #: src/Services/Notification.vala:199 src/Layouts/ItemBoard.vala:851
 #: src/Layouts/ItemRow.vala:1273 src/Services/Notification.vala:200
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 msgid "Complete"
 msgstr "完成"
 
@@ -2428,7 +2434,7 @@ msgstr "筛选方式"
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1264
 #: src/Views/Project/Project.vala:617 src/Views/Project/Project.vala:815
 #: src/Layouts/ItemBoard.vala:844 src/Layouts/ItemRow.vala:1266
-#: src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemRow.vala:1274
 msgid "No Date"
 msgstr "无日期"
 
@@ -2445,7 +2451,7 @@ msgstr "下周"
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1412
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1436
 msgid "Change History"
 msgstr "变更历史"
 
@@ -2493,7 +2499,7 @@ msgstr "筛选"
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:813
 #: src/MainWindow.vala:814 src/MainWindow.vala:796 src/MainWindow.vala:817
 #: src/MainWindow.vala:843 src/MainWindow.vala:845 src/MainWindow.vala:888
-#: src/MainWindow.vala:874
+#: src/MainWindow.vala:874 src/MainWindow.vala:882
 msgid "Archived Projects"
 msgstr "已归档项目"
 
@@ -3534,7 +3540,7 @@ msgstr "启用后，将默认在任务到期前添加提醒。"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:787
 #: src/MainWindow.vala:788 src/MainWindow.vala:770 src/MainWindow.vala:791
 #: src/MainWindow.vala:817 src/MainWindow.vala:819 src/MainWindow.vala:862
-#: src/MainWindow.vala:848
+#: src/MainWindow.vala:848 src/MainWindow.vala:856
 msgid "Preferences"
 msgstr "偏好设置"
 
@@ -3686,7 +3692,7 @@ msgstr[0] "%d个任务"
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
 #: src/MainWindow.vala:790 src/MainWindow.vala:791 src/MainWindow.vala:773
 #: src/MainWindow.vala:794 src/MainWindow.vala:820 src/MainWindow.vala:822
-#: src/MainWindow.vala:865 src/MainWindow.vala:851
+#: src/MainWindow.vala:865 src/MainWindow.vala:851 src/MainWindow.vala:859
 msgid "Summary & Productivity"
 msgstr "摘要与效率"
 
@@ -3743,7 +3749,7 @@ msgstr "效率"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:889 src/MainWindow.vala:890 src/MainWindow.vala:872
 #: src/MainWindow.vala:893 src/MainWindow.vala:919 src/MainWindow.vala:921
-#: src/MainWindow.vala:964 src/MainWindow.vala:950
+#: src/MainWindow.vala:964 src/MainWindow.vala:950 src/MainWindow.vala:958
 msgid "See More"
 msgstr "查看更多"
 
@@ -3891,6 +3897,7 @@ msgstr "项目添加成功！"
 #: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemBoard.vala:847
 #: src/Layouts/ItemRow.vala:1269 src/Layouts/ItemRow.vala:1421
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
 msgid "Move"
 msgstr "移动"
 
@@ -3953,7 +3960,8 @@ msgstr "打开/关闭侧边栏"
 #: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemBoard.vala:829
 #: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
 #: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemRow.vala:1258
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemRow.vala:1272
 msgid "Unpin"
 msgstr "取消置顶"
 
@@ -3969,6 +3977,7 @@ msgstr "已完成。下次出现：%s"
 #: src/Layouts/ItemBoard.vala:845 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemRow.vala:1280
 msgid "Add Subtask"
 msgstr "添加子任务"
 
@@ -3977,6 +3986,7 @@ msgstr "添加子任务"
 #: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:852
 #: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1282
 msgid "Edit"
 msgstr "编辑"
 
@@ -3994,6 +4004,7 @@ msgstr "编辑"
 #: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemRow.vala:1284
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/SectionRow.vala:723
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1428
 msgid "Duplicate"
 msgstr "复制"
 
@@ -4005,6 +4016,7 @@ msgstr "复制"
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemBoard.vala:855
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1425
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1434
+#: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
 msgid "Delete Task"
 msgstr "删除任务"
 
@@ -4015,6 +4027,7 @@ msgstr "删除任务"
 #: src/Layouts/ItemRow.vala:1966 src/Layouts/ItemBoard.vala:1164
 #: src/Layouts/ItemRow.vala:1974 src/Layouts/ItemBoard.vala:1166
 #: src/Layouts/ItemRow.vala:1976 src/Layouts/ItemRow.vala:1990
+#: src/Layouts/ItemRow.vala:1989
 msgid "Order changed to 'Custom sort order'"
 msgstr "排序方式已更改为'自定义排序'"
 
@@ -4024,7 +4037,7 @@ msgstr "排序方式已更改为'自定义排序'"
 #: src/Layouts/ItemRow.vala:1690 src/Layouts/ItemBoard.vala:1284
 #: src/Layouts/ItemRow.vala:1692 src/Layouts/ItemBoard.vala:1294
 #: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
-#: src/Layouts/ItemRow.vala:1703
+#: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #, c-format
 msgid "%s was deleted"
 msgstr "%s 已删除"
@@ -4035,7 +4048,7 @@ msgstr "%s 已删除"
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemBoard.vala:1285
 #: src/Layouts/ItemRow.vala:1693 src/Layouts/ItemBoard.vala:1295
 #: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
-#: src/Layouts/ItemRow.vala:1704
+#: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 msgid "Undo"
 msgstr "撤销"
 
@@ -4046,13 +4059,13 @@ msgstr "添加子任务"
 
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
-#: src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
 msgid "Hide Sub-tasks"
 msgstr "隐藏子任务"
 
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
-#: src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
 msgid "Show Sub-tasks"
 msgstr "显示子任务"
 
@@ -4061,12 +4074,14 @@ msgstr "显示子任务"
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1308
 #: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
 #: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 msgid "Pick a Date"
 msgstr "选择日期"
 
 #: src/Layouts/ItemRow.vala:1400 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemRow.vala:1414
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1425
+#: src/Layouts/ItemRow.vala:1424
 msgid "Use as a Note"
 msgstr "用作备注"
 
@@ -4075,19 +4090,21 @@ msgstr "用作备注"
 #: src/Widgets/MultiSelectToolbar.vala:283
 #: src/Widgets/MultiSelectToolbar.vala:326 src/Layouts/ItemRow.vala:1417
 #: src/Layouts/ItemRow.vala:1419 src/Widgets/MultiSelectToolbar.vala:330
-#: src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1427
 msgid "Copy to Clipboard"
 msgstr "复制到剪贴板"
 
 #: src/Layouts/ItemRow.vala:1406 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemRow.vala:1420
 #: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemRow.vala:1431
+#: src/Layouts/ItemRow.vala:1430
 msgid "Export as .ics"
 msgstr "导出为 .ics"
 
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1438
 #, c-format
 msgid "Updated: %s"
 msgstr "更新于：%s"
@@ -4095,6 +4112,7 @@ msgstr "更新于：%s"
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemRow.vala:1441
+#: src/Layouts/ItemRow.vala:1440
 #, c-format
 msgid "Created: %s"
 msgstr "创建于：%s"
@@ -4102,7 +4120,7 @@ msgstr "创建于：%s"
 #: src/Layouts/ItemRow.vala:1634 src/Layouts/ItemRow.vala:1646
 #: src/Layouts/ItemRow.vala:1654 src/Layouts/ItemRow.vala:1666
 #: src/Layouts/ItemRow.vala:1668 src/Layouts/ItemRow.vala:1670
-#: src/Layouts/ItemRow.vala:1679
+#: src/Layouts/ItemRow.vala:1679 src/Layouts/ItemRow.vala:1678
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "任务已完成 · 下一个：%s"
@@ -4110,7 +4128,7 @@ msgstr "任务已完成 · 下一个：%s"
 #: src/Layouts/ItemRow.vala:1817 src/Layouts/ItemRow.vala:1829
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
-#: src/Layouts/ItemRow.vala:1867
+#: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "在同一账户中，一个任务只能有一个父任务"
 
@@ -4297,38 +4315,38 @@ msgstr "立即同步"
 
 #: src/MainWindow.vala:811 src/MainWindow.vala:812 src/MainWindow.vala:794
 #: src/MainWindow.vala:815 src/MainWindow.vala:841 src/MainWindow.vala:843
-#: src/MainWindow.vala:886 src/MainWindow.vala:872
+#: src/MainWindow.vala:886 src/MainWindow.vala:872 src/MainWindow.vala:880
 msgid "About Planify"
 msgstr "关于 Planify"
 
 #: src/MainWindow.vala:886 src/MainWindow.vala:887 src/MainWindow.vala:869
 #: src/MainWindow.vala:890 src/MainWindow.vala:916 src/MainWindow.vala:918
-#: src/MainWindow.vala:961 src/MainWindow.vala:947
+#: src/MainWindow.vala:961 src/MainWindow.vala:947 src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "糟糕！出了点问题"
 
 #: src/MainWindow.vala:905 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:906 src/MainWindow.vala:888 src/MainWindow.vala:909
 #: src/MainWindow.vala:935 src/MainWindow.vala:937 src/MainWindow.vala:980
-#: src/MainWindow.vala:1002
+#: src/MainWindow.vala:1002 src/MainWindow.vala:1010
 msgid "Task completed"
 msgstr "任务已完成"
 
 #: src/MainWindow.vala:906 src/MainWindow.vala:907 src/MainWindow.vala:889
 #: src/MainWindow.vala:910 src/MainWindow.vala:936 src/MainWindow.vala:938
-#: src/MainWindow.vala:981 src/MainWindow.vala:1003
+#: src/MainWindow.vala:981 src/MainWindow.vala:1003 src/MainWindow.vala:1011
 msgid "View"
 msgstr "查看"
 
 #: src/MainWindow.vala:944 src/MainWindow.vala:945 src/MainWindow.vala:927
 #: src/MainWindow.vala:948 src/MainWindow.vala:974 src/MainWindow.vala:976
-#: src/MainWindow.vala:1019 src/MainWindow.vala:1041
+#: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
 msgid "Database Integrity Check Failed"
 msgstr "数据库完整性检查失败"
 
 #: src/MainWindow.vala:945 src/MainWindow.vala:946 src/MainWindow.vala:928
 #: src/MainWindow.vala:949 src/MainWindow.vala:975 src/MainWindow.vala:977
-#: src/MainWindow.vala:1020 src/MainWindow.vala:1042
+#: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4349,7 +4367,7 @@ msgstr ""
 
 #: src/MainWindow.vala:947 src/MainWindow.vala:948 src/MainWindow.vala:930
 #: src/MainWindow.vala:951 src/MainWindow.vala:977 src/MainWindow.vala:979
-#: src/MainWindow.vala:1022 src/MainWindow.vala:1044
+#: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
 msgid "Reset Database"
 msgstr "重置数据库"
 

@@ -126,6 +126,24 @@ public class Services.EventBus : Object {
         dim_content (true, item_id);
     }
 
+    // The window whose details sidebar open_item () and close_item () act on. Every window
+    // has its own sidebar; null means the main window.
+    public weak Gtk.Window? item_window = null;
+
+    public void open_item_from (Gtk.Widget widget, Objects.Item item) {
+        item_window = widget.get_root () as Gtk.Window;
+        open_item (item);
+    }
+
+    public void close_item_from (Gtk.Widget widget) {
+        item_window = widget.get_root () as Gtk.Window;
+        close_item ();
+    }
+
+    public bool is_item_window (Gtk.Window window, bool is_main_window = false) {
+        return item_window == null ? is_main_window : item_window == window;
+    }
+
     public void unfocus_item () {
         item_edit_active = false;
         dim_content (false, "");
