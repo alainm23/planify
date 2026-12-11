@@ -784,6 +784,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             string? href = response.href;
             var url = get_absolute_url (href);
 
+            if (is_collection_url (project, url)) {
+                continue;
+            }
+
             if (response.status == Soup.Status.NOT_FOUND) {
                 Objects.Item ? item = Services.Store.instance ().get_item_by_ical_url (url);
                 if (item != null) {
@@ -1036,7 +1040,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         var server_map = new Gee.HashMap<string, string> ();
         foreach (var response in multi_status.responses ()) {
             if (response.href == null || response.status != Soup.Status.NONE) continue;
-            server_map[get_absolute_url (response.href)] = response.get_prop ("getetag")?.get_text () ?? "";
+            var url = get_absolute_url (response.href);
+            if (is_collection_url (project, url)) continue;
+            server_map[url] = response.get_prop ("getetag")?.get_text () ?? "";
         }
 
         Services.LogService.get_default ().debug ("CalDAV", "Project has %d items".printf (server_map.size));
@@ -1091,6 +1097,26 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             project.count_update ();
             Services.Store.instance ().update_project (project);
         }
+    }
+
+    // iCloud lists the calendar collection itself among the REPORT results; it isn't a task.
+    private bool is_collection_url (Objects.Project project, string url) {
+        return project.calendar_url != "" && url_path (url) == url_path (project.calendar_url);
+    }
+
+    // Compares paths only: iCloud answers from a different host (p401-caldav.icloud.com).
+    private static string url_path (string url) {
+        string path = url;
+        try {
+            path = GLib.Uri.parse (url, GLib.UriFlags.NONE).get_path ();
+        } catch (Error e) {}
+
+        path = GLib.Uri.unescape_string (path) ?? path;
+        while (path.has_suffix ("/")) {
+            path = path.substring (0, path.length - 1);
+        }
+
+        return path;
     }
 
     private async HttpResponse get_vtodo_by_url (string url, GLib.Cancellable cancellable) throws GLib.Error {
