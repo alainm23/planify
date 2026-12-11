@@ -31,8 +31,8 @@ msgstr "कार्य"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
-#: src/Layouts/ItemRow.vala:1278
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1284
 msgid "Labels"
 msgstr "लेबल"
 
@@ -103,7 +103,7 @@ msgstr "CalDAV"
 
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
-#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
+#: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:655
 #: src/Views/Scheduled/Scheduled.vala:242
 #: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
 #: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
@@ -144,7 +144,7 @@ msgid "Content"
 msgstr "सामग्री"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2165 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "विवरण"
@@ -154,14 +154,14 @@ msgid "Scheduled"
 msgstr "अनुसूचित"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
-#: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemBoard.vala:849
+#: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 msgid "Pin"
 msgstr "पिन"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Project/Project.vala:607 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Today.vala:858
 msgid "Deadline"
 msgstr ""
@@ -220,9 +220,9 @@ msgstr "कार्यपंजी"
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
 #: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
-#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
+#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:195
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "इनबॉक्स"
@@ -293,10 +293,10 @@ msgstr "आगामी"
 #: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
-#: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemSortFilter.vala:83
-#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
-#: src/Views/Project/Project.vala:805 src/Views/Today.vala:214
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:815 src/Views/Today.vala:214
 msgid "Today"
 msgstr "आज"
 
@@ -308,7 +308,7 @@ msgstr "आज"
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
 msgid "Tomorrow"
 msgstr "कल"
 
@@ -383,10 +383,10 @@ msgstr "इसे पूर्ववत नहीं किया जा सक�
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
 #: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
-#: src/Views/Project/Project.vala:558
+#: src/Views/Project/Project.vala:568
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:404
+#: src/Widgets/MultiSelectToolbar.vala:412
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -397,9 +397,9 @@ msgstr "रद्द करें"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
-#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:559
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:334
-#: src/Widgets/MultiSelectToolbar.vala:405
+#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:413
 msgid "Delete"
 msgstr "मिटाएं"
 
@@ -424,8 +424,8 @@ msgid "This will archive %s and all its tasks."
 msgstr "यह %s और उसके सभी कार्यों को संग्रहीत करेगा।"
 
 #: core/Objects/Project.vala:982 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:726 src/Views/Project/Project.vala:407
+#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 msgid "Archive"
 msgstr "संग्रहीत करें"
 
@@ -497,14 +497,14 @@ msgid "Add Reminders"
 msgstr "रिमाइंडर जोड़ें"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2242
+#: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "अनुलग्नक जोड़ें"
 
-#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:622
-#: src/Layouts/SectionRow.vala:719 src/Views/Scheduled/ScheduledDay.vala:152
-#: src/Views/Scheduled/ScheduledMonth.vala:141
-#: src/Views/Scheduled/ScheduledRange.vala:151 src/Widgets/MagicButton.vala:50
+#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
+#: src/Views/Scheduled/ScheduledMonth.vala:146
+#: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
 msgstr "कार्य जोड़ें"
 
@@ -533,7 +533,7 @@ msgstr "अनुलग्नक"
 msgid "No attachments found. Add files here."
 msgstr ""
 
-#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "खोलें"
@@ -1204,9 +1204,9 @@ msgstr "🏡️घर"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️अनुसरण"
 
-#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1339
-#: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:505
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1373
+#: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1388,7 +1388,7 @@ msgstr "समय"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1206
+#: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 msgid "until"
 msgstr "यहां तक"
 
@@ -1396,7 +1396,7 @@ msgstr "यहां तक"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "for"
 msgstr "में"
 
@@ -1404,7 +1404,7 @@ msgstr "में"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "times"
 msgstr "बार"
 
@@ -1412,7 +1412,7 @@ msgstr "बार"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "time"
 msgstr "बार"
 
@@ -1530,8 +1530,8 @@ msgid "After"
 msgstr "बाद"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
-#: src/Layouts/ItemRow.vala:1362
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:916
+#: src/Layouts/ItemRow.vala:1368
 msgid "Apply"
 msgstr ""
 
@@ -1583,7 +1583,7 @@ msgstr[1] ""
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
-#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:606
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 msgid "Date"
 msgstr ""
@@ -1696,7 +1696,7 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2175
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2204
 msgid "Task description"
 msgstr ""
 
@@ -1833,7 +1833,7 @@ msgid "To Do"
 msgstr "लंबित"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
 #: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "पूर्ण"
@@ -1847,7 +1847,7 @@ msgstr ""
 "पर भी चलेगा ताकि यह कार्य संबंधी अधिसूचनाएं भेज सके।"
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:473
 msgid "Calendar Sync"
 msgstr ""
 
@@ -1940,13 +1940,13 @@ msgid "No completed tasks yet."
 msgstr "पूर्ण कार्य दिखाएं"
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:789 src/Views/Project/Project.vala:548
-#: src/Views/Project/Project.vala:670
+#: src/Views/Filter.vala:789 src/Views/Project/Project.vala:558
+#: src/Views/Project/Project.vala:680
 msgid "Delete All Completed Tasks"
 msgstr "सभी पूर्ण कार्य मिटाएं"
 
 # # c-format
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:561
 #, fuzzy, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1957,15 +1957,15 @@ msgstr[1] ""
 "यह परियोजना %2$s से %1$d पूर्ण किए गए कार्यों और उनके उप-कार्यों को मिटा देगा"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Project/Project.vala:716 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Today.vala:925
 msgid "Filter By"
 msgstr "ऐसे फिल्टर करें"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
-#: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
-#: src/Views/Project/Project.vala:815
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:627
+#: src/Views/Project/Project.vala:825
 msgid "No Date"
 msgstr "कोई तारीख नहीं"
 
@@ -1977,7 +1977,7 @@ msgstr "संपन्न"
 msgid "Next Week"
 msgstr "अगले हफ्ते"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1436
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "इतिहास बदलें"
@@ -2031,8 +2031,8 @@ msgstr ""
 msgid "Archived Projects"
 msgstr "संग्रहीत परियोजनाएं"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
-#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:400
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 msgid "Manage Sections"
 msgstr "अनुभाग प्रबंधित करें"
 
@@ -2042,8 +2042,8 @@ msgid "You can sort your sections by dragging and dropping"
 msgstr "आप अपने विचारों को खींचकर और छोड़ कर छांट सकते हैं"
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
-#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
-#: src/Views/Project/Project.vala:398
+#: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
+#: src/Views/Project/Project.vala:403
 msgid "New Section"
 msgstr "नया अनुभाग"
 
@@ -2664,7 +2664,7 @@ msgid "Custom Sort Order"
 msgstr "तदनुकूल छंटाई क्रम"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
 msgid "Alphabetically"
 msgstr "वर्णानुक्रम"
@@ -3215,8 +3215,8 @@ msgstr ""
 msgid "New Project"
 msgstr "नई परियोजना"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:703
-#: src/Views/Project/Project.vala:395
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Views/Project/Project.vala:400
 msgid "Edit Project"
 msgstr "परियोजना संपादन"
 
@@ -3265,8 +3265,8 @@ msgid "Project added successfully!"
 msgstr "परियोजना सफलतापूर्वक जोड़ी गई!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1277
-#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "स्थानांतरण"
 
@@ -3285,8 +3285,8 @@ msgstr[1] ""
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr "परियोजनाओं और दृश्यों को शीघ्र रूप से बदलें, कार्य खोजें, लेबल द्वारा खोजें"
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:623
-#: src/Layouts/SectionRow.vala:720
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "अनुभाग संपादन"
 
@@ -3316,49 +3316,49 @@ msgstr "पार्श्वपट्टी खोलें/बंद करे
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
-#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1257
-#: src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1263
+#: src/Layouts/ItemRow.vala:1278
 msgid "Unpin"
 msgstr ""
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemSidebarView.vala:697
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "पूर्ण। अगली बार: %s"
 
-#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 msgid "Add Subtask"
 msgstr "उपकार्य जोड़ें"
 
-#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 msgid "Edit"
 msgstr "संपादन"
 
-#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
-#: src/Layouts/SectionRow.vala:723 src/Views/Project/Project.vala:396
+#: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:401
 msgid "Duplicate"
 msgstr "प्रतिरूप"
 
-#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1285
-#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "कार्य मिटाएं"
 
-#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1989
+#: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 msgid "Order changed to 'Custom sort order'"
 msgstr "क्रम को 'तदनुकूल छंटाई क्रम' में बदल दिया गया"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1702
+#: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #, c-format
 msgid "%s was deleted"
 msgstr "%s मिटा दिया गया"
 
-#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1703
+#: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
@@ -3366,49 +3366,49 @@ msgstr "पूर्ववत करें"
 msgid "Add Subtasks"
 msgstr "उपकार्य जोड़ें"
 
-#: src/Layouts/ItemRow.vala:1086
+#: src/Layouts/ItemRow.vala:1092
 #, fuzzy
 msgid "Hide Sub-tasks"
 msgstr "उप-कार्य"
 
-#: src/Layouts/ItemRow.vala:1086
+#: src/Layouts/ItemRow.vala:1092
 #, fuzzy
 msgid "Show Sub-tasks"
 msgstr "उप-कार्य"
 
-#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "नोट के रूप में उपयोग करें"
 
-#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:330
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:338
 msgid "Copy to Clipboard"
 msgstr "क्लिपबोर्ड पर कॉपी करें"
 
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1678
+#: src/Layouts/ItemRow.vala:1684
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1866
+#: src/Layouts/ItemRow.vala:1880
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3432,7 +3432,7 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr "क्या आप वाकई मिटाना चाहते हैं?"
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:601
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
 msgid "Sorting"
 msgstr "छंटाई"
@@ -3441,76 +3441,76 @@ msgstr "छंटाई"
 msgid "Project"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:608
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
 msgid "Date Added"
 msgstr "तारीख जोड़ा गया"
 
-#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:609
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
 msgid "Date Modified"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:612
 #, fuzzy
 msgid "Ascending Order"
 msgstr "आरोही"
 
-#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:618
 msgid "Duedate"
 msgstr "देयतारीख"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:611
+#: src/Views/Project/Project.vala:621
 msgid "All (default)"
 msgstr "सभी (तयशुदा)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
-#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
+#: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 msgid "This Week"
 msgstr "इस सप्ताह"
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
-#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 msgid "Next 7 Days"
 msgstr "अगले 7 दिन"
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
-#: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 msgid "This Month"
 msgstr "इस महीने"
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
-#: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 msgid "Next 30 Days"
 msgstr "अगले 30 दिन"
 
-#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:633
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
 msgid "P1"
 msgstr "P1"
 
-#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:639
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
 msgid "P2"
 msgstr "P2"
 
-#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:645
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
 msgid "P3"
 msgstr "P3"
 
-#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:651
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
 msgid "P4"
 msgstr "P4"
 
-#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:658
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
 msgid "Filter by Labels"
 msgstr "लेबल द्वारा फिल्टर करें"
 
-#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:707
 msgid "Sort By"
 msgstr "ऐसे छांटें"
 
@@ -3518,40 +3518,40 @@ msgstr "ऐसे छांटें"
 msgid "Delete Label"
 msgstr "लेबल मिटाएं"
 
-#: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:246
+#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "परियोजना छंटाई को 'तदनुकूल छंटाई क्रम' में बदल दिया गया"
 
-#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Remove From Favorites"
 msgstr "पसंदीदा से हटाएं"
 
-#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Add to Favorites"
 msgstr "पसंदीदा में जोड़े"
 
-#: src/Layouts/ProjectRow.vala:705
+#: src/Layouts/ProjectRow.vala:738
 msgid "Refresh"
 msgstr "ताज़ा करें"
 
-#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:408
+#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "परियोजना मिटाएं"
 
-#: src/Layouts/ProjectRow.vala:711
+#: src/Layouts/ProjectRow.vala:744
 msgid "Share"
 msgstr "साझा करें"
 
-#: src/Layouts/ProjectRow.vala:712
+#: src/Layouts/ProjectRow.vala:745
 msgid "Send by E-Mail"
 msgstr "ई-मेल द्वारा भेजें"
 
-#: src/Layouts/ProjectRow.vala:713
+#: src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:788
+#: src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
 msgstr ""
 
@@ -3569,26 +3569,26 @@ msgstr "उपकार्य जोड़ें"
 msgid "Load more"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:604 src/Layouts/SectionRow.vala:676
-#: src/Widgets/SubItems.vala:422
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Widgets/SubItems.vala:428
 #, fuzzy
 msgid "completed tasks"
 msgstr "कार्य पूर्ण करें"
 
-#: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:721
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr "अनुभाग स्थानांतरण"
 
-#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:724
+#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr "पूर्ण कार्य दिखाएं"
 
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:727
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
 #: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr "अनुभाग मिटाएं"
 
-#: src/Layouts/SectionRow.vala:679 src/Views/Filter.vala:547
+#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:547
 msgid "No more tasks"
 msgstr ""
 
@@ -3731,7 +3731,7 @@ msgstr "30 मिनट पहले"
 msgid "1h Snooze"
 msgstr ""
 
-#: src/Utils/TaskUtils.vala:146
+#: src/Utils/TaskUtils.vala:149
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
@@ -3856,56 +3856,56 @@ msgstr ""
 msgid "Project Actions"
 msgstr "परियोजना कार्रवाई"
 
-#: src/Views/Project/Project.vala:257
+#: src/Views/Project/Project.vala:262
 #, fuzzy
 msgid "New Task"
 msgstr "नई कार्य स्थिति"
 
-#: src/Views/Project/Project.vala:365
+#: src/Views/Project/Project.vala:370
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
-#: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 msgid "Project Deadline"
 msgstr ""
 
-#: src/Views/Project/Project.vala:402
+#: src/Views/Project/Project.vala:407
 msgid "Select"
 msgstr "चुनें"
 
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:408
 msgid "Paste"
 msgstr "पेस्ट"
 
-#: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
+#: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
 msgid "Expand All"
 msgstr "सभी विस्तृत करें"
 
-#: src/Views/Project/Project.vala:527
+#: src/Views/Project/Project.vala:532
 msgid "Collapse All"
 msgstr "सभी संक्षिप्त करें"
 
-#: src/Views/Project/Project.vala:573
+#: src/Views/Project/Project.vala:583
 msgid "List"
 msgstr "सूची"
 
-#: src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:589
 msgid "Board"
 msgstr "बोर्ड"
 
-#: src/Views/Project/Project.vala:594
+#: src/Views/Project/Project.vala:604
 msgid "Custom sort order"
 msgstr "तदनुकूल छंटाई क्रम"
 
-#: src/Views/Project/Project.vala:652 src/Views/Today.vala:917
+#: src/Views/Project/Project.vala:662 src/Views/Today.vala:917
 msgid "Show Completed"
 msgstr ""
 
-#: src/Views/Project/Project.vala:653 src/Views/Today.vala:918
+#: src/Views/Project/Project.vala:663 src/Views/Today.vala:918
 msgid "Display completed tasks in the list"
 msgstr ""
 
-#: src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:669
 #, fuzzy
 msgid "Search completed tasks"
 msgstr "पूर्ण कार्य दिखाएं"
@@ -4159,34 +4159,34 @@ msgstr "पूर्ण"
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:328
+#: src/Widgets/MultiSelectToolbar.vala:336
 msgid "Mark as Completed"
 msgstr "पूर्ण चिह्नित करें"
 
-#: src/Widgets/MultiSelectToolbar.vala:374
+#: src/Widgets/MultiSelectToolbar.vala:382
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:385
+#: src/Widgets/MultiSelectToolbar.vala:393
 msgid "Delete To-Do"
 msgstr "कार्य मिटाएं"
 
-#: src/Widgets/MultiSelectToolbar.vala:386
+#: src/Widgets/MultiSelectToolbar.vala:394
 msgid "Are you sure you want to delete this to-do?"
 msgstr "क्या आप वाकई इस कार्य को मिटाना चाहते हैं?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:389
+#: src/Widgets/MultiSelectToolbar.vala:397
 #, fuzzy, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d कार्य मिटाएं"
 msgstr[1] "%d कार्य मिटाएं"
 
-#: src/Widgets/MultiSelectToolbar.vala:395
+#: src/Widgets/MultiSelectToolbar.vala:403
 #, fuzzy, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4194,7 +4194,7 @@ msgstr[0] "क्या आप वाकई इस कार्य को मि
 msgstr[1] "क्या आप वाकई इस कार्य को मिटाना चाहते हैं?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:521
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4229,7 +4229,7 @@ msgstr ""
 msgid "Unarchive"
 msgstr "असंग्रहित करें"
 
-#: src/Widgets/SubItems.vala:556
+#: src/Widgets/SubItems.vala:562
 msgid "No subtasks added yet. Get started!"
 msgstr ""
 
