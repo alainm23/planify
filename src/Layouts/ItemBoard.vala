@@ -411,13 +411,16 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.add_controller (detail_gesture_click);
         signals_map[detail_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = detail_gesture_click.get_current_event_state ();
-            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0) {
+            
+            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 &&
+                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
                 Idle.add (() => {
                     if (item.project == null) {
                         return GLib.Source.REMOVE;
                     }
 
                     if (!Services.EventBus.get_default ().multi_select_enabled) {
+                        Services.EventBus.get_default ().begin_multi_select_from (this);
                         item.project.show_multi_select = true;
                     }
 
@@ -430,7 +433,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 return;
             }
 
-            if (Services.EventBus.get_default ().multi_select_enabled) {
+            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
                 select_checkbutton.active = !select_checkbutton.active;
                 selected_toggled (select_checkbutton.active);
             } else {
@@ -490,6 +493,10 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         })] = Services.EventBus.get_default ();
 
         signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
+            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
+                return;
+            }
+
             if (active) {
                 select_revealer.reveal_child = true;
                 checked_button.sensitive = false;
@@ -893,7 +900,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             }
 
             dialog.project = item.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -916,7 +923,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 item.update_labels (labels);
             });
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         today_item.activate_item.connect (() => {
@@ -951,7 +958,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         add_item.activate_item.connect (() => {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         duplicate_item.clicked.connect (() => {
@@ -986,6 +993,10 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
 
             try {
                 drop.drag.content.get_value (ref value);
+
+                if (!ViewWindow.same_window (this, value)) {
+                    return;
+                }
 
                 if (value.dup_object () is Layouts.ItemBoard) {
                     var picked_widget = (Layouts.ItemBoard) value;
@@ -1052,6 +1063,10 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 debug (e.message);
             }
 
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             if (value.dup_object () is Layouts.ItemBoard) {
                 var picked_widget = (Layouts.ItemBoard) value;
                 if (picked_widget.item.id != item.parent_id) {
@@ -1063,6 +1078,10 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         })] = drop_target;
 
         signals_map[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBase) value;
             var target_widget = this;
 
@@ -1116,18 +1135,28 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private void build_drop_magic_button_target () {
         var drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         card_widget.add_controller (drop_magic_button_target);
+        ViewWindow.accept_same_window (drop_magic_button_target);
 
         signals_map[drop_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             return true;
         })] = drop_magic_button_target;
 
         var drop_order_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_magic_button_target);
+        ViewWindow.accept_same_window (drop_order_magic_button_target);
         signals_map[drop_order_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd () {
                 position = get_index ()
             };
@@ -1138,7 +1167,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 dialog.for_base_object (item.project);
             }
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             return true;
         })] = drop_order_magic_button_target;
@@ -1147,7 +1176,12 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private void build_drop_order_target () {
         var drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_target);
+        ViewWindow.accept_same_window (drop_order_target);
         signals_map[drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             var target_widget = this;
 

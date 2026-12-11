@@ -314,6 +314,12 @@ public class Widgets.SubItems : Adw.Bin {
             update_sort ();
         })] = item_parent.project;
 
+        signal_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
+            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
+                update_sort ();
+            }
+        })] = Services.EventBus.get_default ();
+
         signal_map[Services.Settings.get_default ().settings.changed["always-show-completed-subtasks"].connect (() => {
             checked_revealer.reveal_child = show_completed;
             if (show_completed) {

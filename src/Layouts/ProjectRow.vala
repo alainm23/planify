@@ -389,7 +389,12 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         // Magic Button
         var drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         handle_grid.add_controller (drop_magic_button_target);
+        ViewWindow.accept_same_window (drop_magic_button_target);
         signals_map[drop_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.Project.new (project.source_id, false, project.id);
             dialog.present (Planify._instance.main_window);
             return true;
@@ -403,12 +408,20 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         var drop_order_target = new Gtk.DropTarget (typeof (Layouts.ProjectRow), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_target);
         signals_map[drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             return on_order_drop (value, x, y, false);
         })] = drop_order_target;
 
         var drop_order_end_target = new Gtk.DropTarget (typeof (Layouts.ProjectRow), Gdk.DragAction.MOVE);
         drop_target_end.add_controller (drop_order_end_target);
         signals_map[drop_order_end_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             return on_order_drop (value, x, y, true);
         })] = drop_order_end_target;
     }
@@ -538,6 +551,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_target;
 
         signals_map[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ProjectRow) value;
             var target_widget = this;
 
@@ -584,6 +601,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
                 debug (e.message);
             }
 
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             if (value.dup_object () is Layouts.ItemRow) {
                 var picked_widget = (Layouts.ItemRow) value;
 
@@ -605,6 +626,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_row_target;
 
         signals_map[drop_row_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             var target_widget = this;
 
@@ -632,6 +657,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
                 debug (e.message);
             }
 
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             if (value.dup_object () is Layouts.ItemBoard) {
                 var picked_widget = (Layouts.ItemBoard) value;
 
@@ -648,6 +677,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_board_target;
 
         signals_map[drop_board_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             var target_widget = this;
 

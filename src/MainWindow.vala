@@ -318,7 +318,7 @@ public class MainWindow : Adw.ApplicationWindow {
         Services.Settings.get_default ().settings.changed["font-scale"].connect (Util.get_default ().update_font_scale);
 
         global_signals[Services.EventBus.get_default ().pane_selected.connect ((pane_type, id) => {  
-            if (Services.EventBus.get_default ().multi_select_enabled) {
+            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
                 clear_multi_select ();
             }
 
@@ -464,7 +464,7 @@ public class MainWindow : Adw.ApplicationWindow {
                     return true;
                 }
                 
-                if (Services.EventBus.get_default ().multi_select_enabled) {
+                if (Services.EventBus.get_default ().multi_select_active_in (this)) {
                     clear_multi_select ();
                     return true;
                 }
