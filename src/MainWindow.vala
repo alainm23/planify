@@ -397,6 +397,10 @@ public class MainWindow : Adw.ApplicationWindow {
         });
 
         global_signals[Services.EventBus.get_default ().open_item.connect ((item) => {
+            if (!Services.EventBus.get_default ().is_item_window (this, true)) {
+                return;
+            }
+
             if (Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar")) {
                 views_split_view.show_sidebar = true;
                 item_sidebar_view.present_item (item);
@@ -416,6 +420,10 @@ public class MainWindow : Adw.ApplicationWindow {
         })] = Services.EventBus.get_default ();
 
         global_signals[Services.EventBus.get_default ().close_item.connect (() => {
+            if (!Services.EventBus.get_default ().is_item_window (this, true)) {
+                return;
+            }
+
             views_split_view.show_sidebar = false;
         })] = Services.EventBus.get_default ();
 

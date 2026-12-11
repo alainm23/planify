@@ -154,7 +154,7 @@ public class Planify : Adw.Application {
             if (item != null) {
                 Services.EventBus.get_default ().pane_selected (PaneType.PROJECT, item.project_id);
                 Timeout.add (275, () => {
-                    Services.EventBus.get_default ().open_item (item);
+                    Services.EventBus.get_default ().open_item_from (main_window, item);
                     return GLib.Source.REMOVE;
                 });
             }
