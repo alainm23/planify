@@ -32,7 +32,7 @@ msgstr "Nhiệm Vụ"
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
-#: src/Layouts/ItemRow.vala:1279
+#: src/Layouts/ItemRow.vala:1278
 msgid "Labels"
 msgstr "Nhãn"
 
@@ -138,7 +138,7 @@ msgid "Content"
 msgstr "Nội Dung"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2165 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Mô Tả"
@@ -149,7 +149,7 @@ msgstr "Đã Lên Lịch"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
 #: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
-#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1272
 msgid "Pin"
 msgstr "Ghim"
 
@@ -287,7 +287,7 @@ msgstr "sắp tới"
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
-#: src/Layouts/ItemRow.vala:1265 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
 #: src/Views/Project/Project.vala:805 src/Views/Today.vala:214
 msgid "Today"
@@ -301,7 +301,7 @@ msgstr "hôm nay"
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1267
 msgid "Tomorrow"
 msgstr "Ngày Mai"
 
@@ -484,7 +484,7 @@ msgid "Add Reminders"
 msgstr "Thêm Lời Nhắc"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2243
+#: src/Layouts/ItemRow.vala:2242
 msgid "Add Attachments"
 msgstr "Thêm Tệp Đính Kèm"
 
@@ -524,7 +524,7 @@ msgstr "Không tìm thấy tệp đính kèm nào. Thêm tệp vào đây."
 msgid "Open"
 msgstr "Mở"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:869
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Phím Tắt"
 
@@ -1178,7 +1178,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Theo Dõi"
 
 #: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1339
-#: src/Layouts/ItemRow.vala:1731 src/Layouts/ItemRow.vala:1875
+#: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:505
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -1361,7 +1361,7 @@ msgstr "Thời gian"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1207
+#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1206
 msgid "until"
 msgstr "cho đến"
 
@@ -1369,7 +1369,7 @@ msgstr "cho đến"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
 msgid "for"
 msgstr "trong"
 
@@ -1377,7 +1377,7 @@ msgstr "trong"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
 msgid "times"
 msgstr "lần"
 
@@ -1385,7 +1385,7 @@ msgstr "lần"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1210
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1209
 msgid "time"
 msgstr "lần"
 
@@ -1501,7 +1501,7 @@ msgstr "Sau"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
-#: src/Layouts/ItemRow.vala:1363
+#: src/Layouts/ItemRow.vala:1362
 msgid "Apply"
 msgstr "Áp dụng"
 
@@ -1661,7 +1661,7 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2176
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2175
 msgid "Task description"
 msgstr ""
 
@@ -1792,7 +1792,7 @@ msgid "To Do"
 msgstr "Cần làm"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1281
 #: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Hoàn thành"
@@ -1930,7 +1930,7 @@ msgid "Filter By"
 msgstr "Lọc Theo"
 
 #: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
-#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
 #: src/Views/Project/Project.vala:815
 msgid "No Date"
@@ -1944,7 +1944,7 @@ msgstr "Xong"
 msgid "Next Week"
 msgstr "Tuần Tới"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1437
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1436
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Lịch Sử Thay Đổi"
@@ -1996,7 +1996,7 @@ msgstr "Bộ lọc"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:874
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
 msgid "Archived Projects"
 msgstr "Dự Án Đã Lưu Trữ"
 
@@ -2926,7 +2926,7 @@ msgstr ""
 "Khi được bật, lời nhắc trước thời gian đến hạn của nhiệm vụ sẽ được thêm mặc "
 "định."
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:848
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
 msgid "Preferences"
 msgstr "Tùy Chọn"
 
@@ -3051,7 +3051,7 @@ msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:851
+#: src/MainWindow.vala:859
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3106,7 +3106,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:950
+#: src/MainWindow.vala:958
 msgid "See More"
 msgstr "Xem Thêm"
 
@@ -3239,8 +3239,8 @@ msgid "Project added successfully!"
 msgstr "Dự án đã được thêm thành công!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1278
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1277
+#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "Di Chuyển"
 
@@ -3290,8 +3290,8 @@ msgid "Open in New Window"
 msgstr ""
 
 #: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
-#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1258
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemRow.vala:1272
 msgid "Unpin"
 msgstr "Bỏ Ghim"
 
@@ -3300,36 +3300,36 @@ msgstr "Bỏ Ghim"
 msgid "Completed. Next occurrence: %s"
 msgstr "Đã hoàn thành. Lần lặp lại tiếp theo: %s"
 
-#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1280
 msgid "Add Subtask"
 msgstr "Thêm Nhiệm Vụ Phụ"
 
-#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1282
 msgid "Edit"
 msgstr "Chỉnh Sửa"
 
-#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1284
-#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
 #: src/Layouts/SectionRow.vala:723 src/Views/Project/Project.vala:396
 msgid "Duplicate"
 msgstr "Tạo Bản Sao"
 
-#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "Xóa Nhiệm Vụ"
 
-#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1990
+#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1989
 msgid "Order changed to 'Custom sort order'"
 msgstr "Thứ tự đã thay đổi thành 'Thứ tự sắp xếp tùy chỉnh'"
 
-#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1703
+#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1702
 #, c-format
 msgid "%s was deleted"
 msgstr "%s đã bị xóa"
 
-#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1704
+#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1703
 msgid "Undo"
 msgstr "Hoàn Tác"
 
@@ -3337,47 +3337,47 @@ msgstr "Hoàn Tác"
 msgid "Add Subtasks"
 msgstr "Thêm Nhiệm Vụ Phụ"
 
-#: src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086
 msgid "Hide Sub-tasks"
 msgstr "Ẩn Nhiệm Vụ Phụ"
 
-#: src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086
 msgid "Show Sub-tasks"
 msgstr "Hiển Thị Nhiệm Vụ Phụ"
 
-#: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "Sử Dụng như Ghi Chú"
 
-#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:330
 msgid "Copy to Clipboard"
 msgstr "Sao Chép vào Bộ Nhớ Tạm"
 
-#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1679
+#: src/Layouts/ItemRow.vala:1678
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1867
+#: src/Layouts/ItemRow.vala:1866
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3614,27 +3614,27 @@ msgstr ""
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:872
+#: src/MainWindow.vala:880
 msgid "About Planify"
 msgstr "Về Planify"
 
-#: src/MainWindow.vala:947
+#: src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Ối! Đã xảy ra lỗi"
 
-#: src/MainWindow.vala:1002 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Nhiệm vụ đã hoàn thành"
 
-#: src/MainWindow.vala:1003
+#: src/MainWindow.vala:1011
 msgid "View"
 msgstr "Xem"
 
-#: src/MainWindow.vala:1041
+#: src/MainWindow.vala:1049
 msgid "Database Integrity Check Failed"
 msgstr "Kiểm Tra Tính Toàn Vẹn Cơ Sở Dữ Liệu Thất Bại"
 
-#: src/MainWindow.vala:1042
+#: src/MainWindow.vala:1050
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3656,7 +3656,7 @@ msgstr ""
 "Sau khi đặt lại, bạn sẽ có thể khôi phục bất kỳ bản sao lưu nào bạn đã tạo "
 "trước đó. Cảm ơn sự kiên nhẫn của bạn"
 
-#: src/MainWindow.vala:1044
+#: src/MainWindow.vala:1052
 msgid "Reset Database"
 msgstr "Đặt Lại Cơ Sở Dữ Liệu"
 
