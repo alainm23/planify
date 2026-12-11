@@ -555,7 +555,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     }
 
     private void open_detail () {
-        Services.EventBus.get_default ().open_item (item);
+        Services.EventBus.get_default ().open_item_from (this, item);
     }
 
     public override void checked_toggled (bool active, uint ? time = null) {
