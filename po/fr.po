@@ -609,7 +609,7 @@ msgstr "Chargement des tâches pour %s…"
 msgid "Syncing task %d of %d"
 msgstr "Synchronisation des tâches %d de %d"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1198
+#: core/Services/CalDAV/CalDAVClient.vala:1224
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -617,7 +617,7 @@ msgstr ""
 "Ce serveur ne permet pas de créer de projet via CalDAV. Vous devez le créer "
 "directement depuis le site web de votre fournisseur de calendrier."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1270
+#: core/Services/CalDAV/CalDAVClient.vala:1296
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -625,7 +625,7 @@ msgstr ""
 "Ce serveur n'autorise pas la suppression de projets avec CalDAV. Essayez de "
 "le supprimer directement depuis le site web de votre service de calendrier."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1274
+#: core/Services/CalDAV/CalDAVClient.vala:1300
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -633,15 +633,15 @@ msgstr ""
 "Ce serveur n'autorise pas la suppression de projets avec CalDAV. Essayez de "
 "le supprimer directement depuis le serveur."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1333
-#: core/Services/CalDAV/CalDAVClient.vala:1388
+#: core/Services/CalDAV/CalDAVClient.vala:1359
+#: core/Services/CalDAV/CalDAVClient.vala:1414
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 "Cette tâche a été modifiée depuis un autre appareil. Synchronisez pour "
 "actualiser les tâches."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1439
+#: core/Services/CalDAV/CalDAVClient.vala:1465
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
