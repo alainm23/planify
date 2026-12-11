@@ -673,14 +673,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         
         signals_map[handle_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = handle_gesture_click.get_current_event_state ();
-            // Multi-select lives in the main window's project view.
-            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 && !(get_root () is ViewWindow)) {
+
+            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 &&
+                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
                 Idle.add (() => {
                     if (item.project == null) {
                         return GLib.Source.REMOVE;
                     }
                     
                     if (!Services.EventBus.get_default ().multi_select_enabled) {
+                        Services.EventBus.get_default ().begin_multi_select_from (this);
                         item.project.show_multi_select = true;
                     }
                     
@@ -693,7 +695,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 return;
             }
             
-            if (Services.EventBus.get_default ().multi_select_enabled) {
+            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
                 select_checkbutton.active = !select_checkbutton.active;
                 selected_toggled (select_checkbutton.active);
                 return;
@@ -819,6 +821,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = multiselect_gesture;
 
         signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
+            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
+                return;
+            }
+
             if (active) {
                 select_revealer.reveal_child = true;
                 checked_button.sensitive = false;
@@ -1780,6 +1786,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             try {
                 drop.drag.content.get_value (ref value);
 
+                if (!ViewWindow.same_window (this, value)) {
+                    return;
+                }
+
                 if (value.dup_object () is Layouts.ItemRow) {
                     var picked_widget = (Layouts.ItemRow) value;
 
@@ -1833,10 +1843,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.add_controller (drop_target);
 
         dnd_handlerses[drop_target.accept.connect ((drop) => {
-            return !item.project.is_deck;
+            return !item.project.is_deck && ViewWindow.accepts_drop (drop_target, drop);
         })] = drop_target;
 
         dnd_handlerses[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             var target_widget = this;
 
@@ -1933,8 +1947,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void build_drop_magic_button_target () {
         drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         itemrow_box.add_controller (drop_magic_button_target);
+        ViewWindow.accept_same_window (drop_magic_button_target);
 
         dnd_handlerses[drop_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
             dialog.present (this);
@@ -1944,7 +1963,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         drop_order_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_magic_button_target);
+        ViewWindow.accept_same_window (drop_order_magic_button_target);
         dnd_handlerses[drop_order_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd () {
                 position = get_index ()
             };
@@ -1970,7 +1994,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void build_drop_order_target () {
         drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_target);
+        ViewWindow.accept_same_window (drop_order_target);
         dnd_handlerses[drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             var target_widget = this;
 
@@ -2142,7 +2171,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
         main_revealer.reveal_child = false;
-        Services.EventBus.get_default ().drag_n_drop_active (item.project_id, true);
+        Services.EventBus.get_default ().drag_started_from (this, item.project_id);
     }
 
     public void drag_end () {

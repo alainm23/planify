@@ -118,6 +118,7 @@ public class Views.Scheduled.ScheduledMonth : Views.Scheduled.ScheduledSection {
     private void build_drag_and_drop () {
         var drop_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         header_content_wraper.add_controller (drop_target);
+        ViewWindow.accept_same_window (drop_target);
 
         drop_target.enter.connect ((x, y) => {
             header_content_wraper.add_css_class ("drop-target");
@@ -129,6 +130,10 @@ public class Views.Scheduled.ScheduledMonth : Views.Scheduled.ScheduledSection {
         });
 
         drop_target.drop.connect ((val, x, y) => {
+            if (!ViewWindow.same_window (this, val)) {
+                return false;
+            }
+
             header_content_wraper.remove_css_class ("drop-target");
             var dialog = new Dialogs.QuickAdd ();
             dialog.set_due (Utils.Datetime.get_date_only (date));
