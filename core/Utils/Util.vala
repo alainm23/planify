@@ -211,23 +211,26 @@ public class Util : GLib.Object {
         return text.replace ("&", "%26").replace ("#", "%23");
     }
 
+    // "Style · Colors", e.g. "System · Planify".
     public string get_theme_name () {
-        string returned = "";
-        int appearance_mode = Services.Settings.get_default ().settings.get_enum ("appearance");
-        
-        switch (appearance_mode) {
-            case 0:
-                returned = _("Light");
-                break;
-            case 1:
-                returned = _("Dark");
-                break;
-            case 2:
-                returned = _("Dark Blue");
-                break;
+        var settings = Services.Settings.get_default ().settings;
+
+        string style = _("Light");
+        if (settings.get_boolean ("system-appearance")) {
+            style = _("System");
+        } else if (settings.get_boolean ("dark-mode")) {
+            style = _("Dark");
         }
 
-        return returned;
+        string colors = "Planify";
+        if (settings.get_boolean ("use-adwaita-colors")) {
+            colors = _("Adwaita");
+        } else if (settings.get_enum ("appearance") == 2 && is_dark_mode_active ()) {
+            // The blue theme is only used in the dark style.
+            colors = _("Planify Blue");
+        }
+
+        return "%s · %s".printf (style, colors);
     }
 
     public static string get_user_language () {
@@ -318,7 +321,8 @@ public class Util : GLib.Object {
             upcoming_fg_color = "@window_fg_color";
             selected_color = "alpha(@window_fg_color, 0.1)";
         } else if (dark_mode) {
-            if (appearance_mode == Appearance.DARK) {
+            // "appearance" only picks the dark palette; an old "Light" value means the regular one.
+            if (appearance_mode != Appearance.DARK_BLUE) {
                 window_bg_color = "#181818";
                 popover_bg_color = "#202020";
                 sidebar_bg_color = "#1f1f1f";

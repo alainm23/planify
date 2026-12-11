@@ -19,47 +19,108 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
+/*
+ * Style (System, Light or Dark), colors (Planify or Adwaita) and, for Planify's colors in
+ * the dark style, the dark theme (Gray or Blue). They're stored in the existing keys:
+ *   System → system-appearance; Light / Dark → dark-mode
+ *   Planify / Adwaita → use-adwaita-colors; Gray / Blue → appearance (Dark / Dark Blue)
+ */
 public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.BasePage {
-    private Gtk.Switch system_appearance_switch;
-    private Gtk.Switch system_accent_switch;
-    private Gtk.Switch adwaita_colors_switch;
-    private Adw.ActionRow light_row;
-    private Adw.ActionRow dark_row;
-    private Adw.ActionRow blue_row;
-    private Gtk.CheckButton light_radio;
-    private Gtk.CheckButton dark_radio;
+    private Adw.ToggleGroup style_group;
+    private Gtk.CheckButton planify_radio;
+    private Gtk.CheckButton adwaita_radio;
+    private Adw.PreferencesRow dark_themes_row;
+    private Gtk.CheckButton gray_radio;
     private Gtk.CheckButton blue_radio;
-    private Adw.PreferencesGroup theme_group;
-    private Adw.PreferencesGroup accent_group;
-    private Gtk.Revealer placeholder_revealer;
-    
+    private Adw.Bin planify_dark_swatch;
+    private Gtk.Switch system_accent_switch;
+
+    // Set while the controls are updated from the settings, so they don't write them back.
+    private bool syncing = false;
+
     public Appearance (Adw.PreferencesDialog preferences_dialog) {
         Object (
             preferences_dialog: preferences_dialog,
             title: _("Appearance")
         );
     }
-    
+
     ~Appearance () {
         debug ("Destroying - Dialogs.Preferences.Pages.Appearance\n");
     }
 
     construct {
-        system_appearance_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
-            active = Services.Settings.get_default ().settings.get_boolean ("system-appearance")
+        // Style
+        style_group = new Adw.ToggleGroup () {
+            hexpand = true
         };
-
-        var system_appearance_row = new Adw.ActionRow () {
-            title = _("Use System Settings")
-        };
-
-        system_appearance_row.add_prefix (new Gtk.Image.from_icon_name ("computer-symbolic") {
-            pixel_size = 16
+        style_group.add (new Adw.Toggle () {
+            name = "system",
+            label = _("System")
         });
-        system_appearance_row.set_activatable_widget (system_appearance_switch);
-        system_appearance_row.add_suffix (system_appearance_switch);
+        style_group.add (new Adw.Toggle () {
+            name = "light",
+            label = _("Light")
+        });
+        style_group.add (new Adw.Toggle () {
+            name = "dark",
+            label = _("Dark")
+        });
 
+        var style_preferences_group = new Adw.PreferencesGroup () {
+            title = _("Style")
+        };
+        style_preferences_group.add (style_group);
+
+        // Colors
+        planify_radio = new Gtk.CheckButton () {
+            valign = CENTER
+        };
+
+        adwaita_radio = new Gtk.CheckButton () {
+            group = planify_radio,
+            valign = CENTER
+        };
+
+        // Its dark swatch follows the dark theme picked in the Dark Theme row.
+        planify_dark_swatch = new Adw.Bin () {
+            css_classes = { "palette-swatch", "palette-planify-dark" }
+        };
+
+        var colors_group = new Adw.PreferencesGroup () {
+            title = _("Colors")
+        };
+        // A Planify option, so it sits under Planify; shown only with Planify in the dark style.
+        gray_radio = build_dark_theme_radio (_("Dark Gray"), "dark-mode.svg", null);
+        blue_radio = build_dark_theme_radio (_("Dark Blue"), "blue-mode.svg", gray_radio);
+
+        var dark_themes_box = new Gtk.Box (HORIZONTAL, 24) {
+            halign = CENTER,
+            margin_top = 9,
+            margin_bottom = 9
+        };
+        dark_themes_box.append (gray_radio);
+        dark_themes_box.append (blue_radio);
+
+        dark_themes_row = new Adw.PreferencesRow () {
+            activatable = false,
+            child = dark_themes_box
+        };
+
+        colors_group.add (build_colors_row (
+            "Planify", _("Planify's light and dark colors"),
+            new Adw.Bin () { css_classes = { "palette-swatch", "palette-planify-light" } },
+            planify_dark_swatch, planify_radio
+        ));
+        colors_group.add (dark_themes_row);
+        colors_group.add (build_colors_row (
+            _("Adwaita"), _("Standard GNOME colors"),
+            new Adw.Bin () { css_classes = { "palette-swatch", "palette-adwaita-light" } },
+            new Adw.Bin () { css_classes = { "palette-swatch", "palette-adwaita-dark" } },
+            adwaita_radio
+        ));
+
+        // Accent color
         system_accent_switch = new Gtk.Switch () {
             valign = Gtk.Align.CENTER,
             active = Services.Settings.get_default ().settings.get_boolean ("use-system-accent")
@@ -68,106 +129,19 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
         var system_accent_row = new Adw.ActionRow () {
             title = _("Use System Accent Color")
         };
-
         system_accent_row.add_prefix (new Gtk.Image.from_icon_name ("color-symbolic") {
             pixel_size = 16
         });
         system_accent_row.set_activatable_widget (system_accent_switch);
         system_accent_row.add_suffix (system_accent_switch);
 
-        var system_appearance_group = new Adw.PreferencesGroup () {
-            title = _("Select theme")
-        };
-        system_appearance_group.add (system_appearance_row);
-
-        adwaita_colors_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
-            active = Services.Settings.get_default ().settings.get_boolean ("use-adwaita-colors")
-        };
-
-        var adwaita_colors_row = new Adw.ActionRow () {
-            title = _("Use Adwaita Colors"),
-            subtitle = _("Use the standard GNOME colors in light and dark mode")
-        };
-
-        adwaita_colors_row.add_prefix (new Gtk.Image.from_icon_name ("color-symbolic") {
-            pixel_size = 16
-        });
-        adwaita_colors_row.set_activatable_widget (adwaita_colors_switch);
-        adwaita_colors_row.add_suffix (adwaita_colors_switch);
-        system_appearance_group.add (adwaita_colors_row);
-
-
-        light_radio = new Gtk.CheckButton () {
-            valign = CENTER
-        };
-
-        light_row = new Adw.ActionRow () {
-            title = _("Light Style"),
-            subtitle = _("Clean light theme"),
-            activatable_widget = light_radio
-        };
-
-        light_row.add_prefix (new Adw.Avatar (32, null, true) {
-            custom_image = new Gtk.Image.from_resource ("/io/github/alainm23/planify/light-mode.svg").get_paintable (),
-            css_classes = { "theme-mode-image" }
-        });
-        light_row.add_suffix (light_radio);
-
-        dark_radio = new Gtk.CheckButton () {
-            group = light_radio,
-            valign = CENTER
-        };
-
-        dark_row = new Adw.ActionRow () {
-            title = _("Dark Style"),
-            subtitle = _("Elegant dark theme"),
-            activatable_widget = dark_radio
-        };
-
-        dark_row.add_prefix (new Adw.Avatar (32, null, true) {
-            custom_image = new Gtk.Image.from_resource ("/io/github/alainm23/planify/dark-mode.svg").get_paintable (),
-            css_classes = { "theme-mode-image" }
-        });
-        dark_row.add_suffix (dark_radio);
-
-        blue_radio = new Gtk.CheckButton () {
-            group = light_radio,
-            valign = CENTER
-        };
-
-        blue_row = new Adw.ActionRow () {
-            title = _("Dark Blue Style"),
-            subtitle = _("Professional blue theme"),
-            activatable_widget = blue_radio
-        };
-
-        blue_row.add_prefix (new Adw.Avatar (32, null, true) {
-            custom_image = new Gtk.Image.from_resource ("/io/github/alainm23/planify/blue-mode.svg").get_paintable (),
-            css_classes = { "theme-mode-image" }
-        });
-        blue_row.add_suffix (blue_radio);
-
-        theme_group = new Adw.PreferencesGroup ();
-        theme_group.add (light_row);
-        theme_group.add (dark_row);
-        theme_group.add (blue_row);
-
-        accent_group = new Adw.PreferencesGroup () {
-            title = _("Accent Color")
+        var accent_group = new Adw.PreferencesGroup () {
+            title = _("Accent Color"),
+            visible = Adw.StyleManager.get_default ().get_system_supports_accent_colors ()
         };
         accent_group.add (system_accent_row);
-        accent_group.visible = Adw.StyleManager.get_default ().get_system_supports_accent_colors ();
 
-        placeholder_revealer = new Gtk.Revealer () {
-            child = new Gtk.Label (_("Custom themes are not available when using the system light theme")) {
-                wrap = true,
-                halign = CENTER,
-                justify = CENTER,
-                margin_top = 12
-            }
-        };
-
+        // Font size
         var font_size_scale = new Gtk.Scale.with_range (HORIZONTAL, 0.5, 2, 0.1) {
             hexpand = true,
             draw_value = true,
@@ -208,56 +182,42 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
             margin_bottom = 12,
             margin_top = 6
         };
-        content_box.append (system_appearance_group);
-        content_box.append (theme_group);
-        content_box.append (placeholder_revealer);
+        content_box.append (style_preferences_group);
+        content_box.append (colors_group);
         content_box.append (accent_group);
         content_box.append (font_size_group);
+
         var toolbar_view = new Adw.ToolbarView () {
             content = content_box
         };
         toolbar_view.add_top_bar (new Adw.HeaderBar ());
 
         child = toolbar_view;
-        verify_theme ();
+        sync_from_settings ();
 
-        signal_map[system_appearance_switch.notify["active"].connect (() => {
-            Services.Settings.get_default ().settings.set_boolean ("system-appearance",
-                                                                    system_appearance_switch.active);
-        })] = system_appearance_switch;
+        signal_map[style_group.notify["active-name"].connect (on_style_selected)] = style_group;
+
+        signal_map[planify_radio.notify["active"].connect (() => {
+            on_colors_selected (planify_radio, false);
+        })] = planify_radio;
+
+        signal_map[adwaita_radio.notify["active"].connect (() => {
+            on_colors_selected (adwaita_radio, true);
+        })] = adwaita_radio;
+
+        signal_map[gray_radio.notify["active"].connect (() => {
+            on_dark_theme_selected (gray_radio, 1);
+        })] = gray_radio;
+
+        signal_map[blue_radio.notify["active"].connect (() => {
+            on_dark_theme_selected (blue_radio, 2);
+        })] = blue_radio;
 
         signal_map[system_accent_switch.notify["active"].connect (() => {
             Services.Settings.get_default ().settings.set_boolean ("use-system-accent",
                                                                     system_accent_switch.active);
         })] = system_accent_switch;
 
-        signal_map[adwaita_colors_switch.notify["active"].connect (() => {
-            Services.Settings.get_default ().settings.set_boolean ("use-adwaita-colors",
-                                                                    adwaita_colors_switch.active);
-        })] = adwaita_colors_switch;
-
-        // Set "appearance" first: the "dark-mode" change reads it to pick the radio.
-        signal_map[light_radio.notify["active"].connect (() => {
-            if (light_radio.active) {
-                Services.Settings.get_default ().settings.set_enum ("appearance", 0);
-                Services.Settings.get_default ().settings.set_boolean ("dark-mode", false);
-            }
-        })] = light_radio;
-
-        signal_map[dark_radio.notify["active"].connect (() => {
-            if (dark_radio.active) {
-                Services.Settings.get_default ().settings.set_enum ("appearance", 1);
-                Services.Settings.get_default ().settings.set_boolean ("dark-mode", true);
-            }
-        })] = dark_radio;
-
-        signal_map[blue_radio.notify["active"].connect (() => {
-            if (blue_radio.active) {
-                Services.Settings.get_default ().settings.set_enum ("appearance", 2);
-                Services.Settings.get_default ().settings.set_boolean ("dark-mode", true);
-            }
-        })] = blue_radio;
-        
         uint update_timeout_id = 0;
         signal_map[font_size_scale.value_changed.connect (() => {
             if (update_timeout_id != 0) {
@@ -271,72 +231,127 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
             });
         })] = font_size_scale;
 
-        signal_map[Services.Settings.get_default ().settings.changed["system-appearance"].connect (verify_theme)] = Services.Settings.get_default ();
-        signal_map[Services.Settings.get_default ().settings.changed["dark-mode"].connect (verify_theme)] = Services.Settings.get_default ();
-        signal_map[Services.Settings.get_default ().settings.changed["use-adwaita-colors"].connect (verify_theme)] = Services.Settings.get_default ();
-        signal_map[Services.Settings.get_default ().settings.changed["use-system-accent"].connect (() => {
+        var settings = Services.Settings.get_default ().settings;
+        signal_map[settings.changed["system-appearance"].connect (sync_from_settings)] = settings;
+        signal_map[settings.changed["dark-mode"].connect (sync_from_settings)] = settings;
+        signal_map[settings.changed["appearance"].connect (sync_from_settings)] = settings;
+        signal_map[settings.changed["use-adwaita-colors"].connect (sync_from_settings)] = settings;
+
+        var color_scheme_settings = ColorSchemeSettings.Settings.get_default ();
+        signal_map[color_scheme_settings.notify["prefers-color-scheme"].connect (sync_from_settings)] = color_scheme_settings;
+        signal_map[settings.changed["use-system-accent"].connect (() => {
             Util.get_default ().update_theme ();
-        })] = Services.Settings.get_default ();
+        })] = settings;
 
         destroy.connect (() => {
             clean_up ();
         });
     }
 
-    private void verify_theme () {
-        system_appearance_switch.active =
-            Services.Settings.get_default ().settings.get_boolean ("system-appearance");
-        light_row.visible = is_light_visible ();
-        theme_group.visible = is_dark_modes_visible ();
-        placeholder_revealer.reveal_child = !is_dark_modes_visible ();
+    // @light_swatch and @dark_swatch preview the colors in light and in dark mode.
+    private Adw.ActionRow build_colors_row (string title, string subtitle, Gtk.Widget light_swatch,
+                                            Gtk.Widget dark_swatch, Gtk.CheckButton radio) {
+        var preview = new Gtk.Box (HORIZONTAL, 0) {
+            valign = CENTER,
+            overflow = Gtk.Overflow.HIDDEN,
+            css_classes = { "palette-preview" }
+        };
+        preview.append (light_swatch);
+        preview.append (dark_swatch);
 
-        // Adwaita colors replace Dark Blue; the saved choice returns when they're turned off.
-        bool adwaita_colors = Services.Settings.get_default ().settings.get_boolean ("use-adwaita-colors");
-        adwaita_colors_switch.active = adwaita_colors;
-        blue_row.sensitive = !adwaita_colors;
-        blue_row.subtitle = adwaita_colors ? _("Not available with Adwaita colors") : _("Professional blue theme");
+        var row = new Adw.ActionRow () {
+            title = title,
+            subtitle = subtitle,
+            activatable_widget = radio
+        };
+        row.add_prefix (preview);
+        row.add_suffix (radio);
 
-        if (!Services.Settings.get_default ().settings.get_boolean ("dark-mode")) {
-            light_radio.active = true;
+        return row;
+    }
+
+    // A radio with the theme's image beside it; the name is in the tooltip.
+    private Gtk.CheckButton build_dark_theme_radio (string name, string image, Gtk.CheckButton? radio_group) {
+        var radio = new Gtk.CheckButton () {
+            group = radio_group,
+            tooltip_text = name,
+            child = new Adw.Avatar (48, null, true) {
+                custom_image = new Gtk.Image.from_resource ("/io/github/alainm23/planify/" + image).get_paintable (),
+                css_classes = { "theme-mode-image" },
+                margin_start = 6
+            }
+        };
+        radio.update_property (Gtk.AccessibleProperty.LABEL, name, -1);
+        return radio;
+    }
+
+    // @appearance is the "appearance" value: 1 is Dark (gray), 2 is Dark Blue.
+    private void on_dark_theme_selected (Gtk.CheckButton radio, int appearance) {
+        if (syncing || !radio.active) {
             return;
         }
 
-        int appearance = Services.Settings.get_default ().settings.get_enum ("appearance");
-        if (appearance == 1) {
-            dark_radio.active = true;
-        } else if (appearance == 2) {
+        Services.Settings.get_default ().settings.set_enum ("appearance", appearance);
+    }
+
+    private void on_style_selected () {
+        if (syncing) {
+            return;
+        }
+
+        var settings = Services.Settings.get_default ().settings;
+        string style = style_group.active_name;
+
+        if (style == "system") {
+            settings.set_boolean ("system-appearance", true);
+            return;
+        }
+
+        // Turning system-appearance off resets dark-mode to the system's, so dark-mode goes last.
+        settings.set_boolean ("system-appearance", false);
+        settings.set_boolean ("dark-mode", style == "dark");
+    }
+
+    private void on_colors_selected (Gtk.CheckButton radio, bool adwaita_colors) {
+        if (syncing || !radio.active) {
+            return;
+        }
+
+        Services.Settings.get_default ().settings.set_boolean ("use-adwaita-colors", adwaita_colors);
+    }
+
+    private void sync_from_settings () {
+        var settings = Services.Settings.get_default ().settings;
+        syncing = true;
+
+        if (settings.get_boolean ("system-appearance")) {
+            style_group.active_name = "system";
+        } else {
+            style_group.active_name = settings.get_boolean ("dark-mode") ? "dark" : "light";
+        }
+
+        bool adwaita_colors = settings.get_boolean ("use-adwaita-colors");
+        if (adwaita_colors) {
+            adwaita_radio.active = true;
+        } else {
+            planify_radio.active = true;
+        }
+
+        // An old "Light" value means the gray dark theme.
+        bool blue = settings.get_enum ("appearance") == 2;
+        if (blue) {
             blue_radio.active = true;
+        } else {
+            gray_radio.active = true;
         }
-    }
+        // Shown only while the dark style is in use, chosen or from the system.
+        bool show_dark_themes = !adwaita_colors && Util.get_default ().is_dark_mode_active ();
+        dark_themes_row.visible = show_dark_themes;
 
-    public bool is_dark_theme () {
-        var dark_mode = Services.Settings.get_default ().settings.get_boolean ("dark-mode");
+        planify_dark_swatch.remove_css_class (blue ? "palette-planify-dark" : "palette-blue-dark");
+        planify_dark_swatch.add_css_class (blue ? "palette-blue-dark" : "palette-planify-dark");
 
-        if (Services.Settings.get_default ().settings.get_boolean ("system-appearance")) {
-            dark_mode = ColorSchemeSettings.Settings.get_default ().prefers_color_scheme == ColorSchemeSettings.Settings.ColorScheme.DARK;
-        }
-
-        return dark_mode;
-    }
-
-    public bool is_light_visible () {
-        bool system_appearance = Services.Settings.get_default ().settings.get_boolean ("system-appearance");
-
-        if (system_appearance) {
-            return !is_dark_theme ();
-        }
-
-        return true;
-    }
-
-    public bool is_dark_modes_visible () {
-        bool system_appearance = Services.Settings.get_default ().settings.get_boolean ("system-appearance");
-
-        if (system_appearance) {
-            return is_dark_theme ();
-        }
-
-        return true;
+        syncing = false;
     }
 
     public override void clean_up () {
