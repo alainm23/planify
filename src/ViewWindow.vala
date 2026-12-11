@@ -19,7 +19,7 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-// A view (Today or Scheduled) opened in its own window.
+// A view (Today, Scheduled, Labels, one label or a filter) opened in its own window.
 public class ViewWindow : Adw.ApplicationWindow {
     public string view_id { get; construct; }
 
@@ -27,9 +27,94 @@ public class ViewWindow : Adw.ApplicationWindow {
     private Adw.ToastOverlay toast_overlay;
     private ulong theme_handler_id = 0;
 
+    // Labels: the list of labels, and one label opened from it in the same window.
+    private Gtk.Stack? labels_stack = null;
+    private Views.Labels? labels_view = null;
+    private Views.Label? label_view = null;
+    private ulong label_deleted_handler_id = 0;
+
     public static bool supports_view (string view_id) {
         return view_id == Objects.Filters.Today.get_default ().view_id ||
-               view_id == Objects.Filters.Scheduled.get_default ().view_id;
+               view_id == Objects.Filters.Scheduled.get_default ().view_id ||
+               view_id == Objects.Filters.Labels.get_default ().view_id ||
+               label_for_view (view_id) != null ||
+               filter_for_view (view_id) != null;
+    }
+
+    private const string LABEL_VIEW_PREFIX = "label-";
+
+    // One label in its own window.
+    public static string label_view_id (Objects.Label label) {
+        return LABEL_VIEW_PREFIX + label.id;
+    }
+
+    private static Objects.Label? label_for_view (string view_id) {
+        if (!view_id.has_prefix (LABEL_VIEW_PREFIX)) {
+            return null;
+        }
+
+        return Services.Store.instance ().get_label (view_id.substring (LABEL_VIEW_PREFIX.length));
+    }
+
+    // Opening a label from the Labels window shows it there; elsewhere, in the main window.
+    public static void open_label (Gtk.Widget from, string label_id) {
+        var window = from.get_root () as ViewWindow;
+        if (window != null && window.labels_stack != null) {
+            window.show_label (label_id);
+            return;
+        }
+
+        Services.EventBus.get_default ().pane_selected (PaneType.LABEL, label_id);
+    }
+
+    public void show_label (string label_id) {
+        Objects.Label? label = Services.Store.instance ().get_label (label_id);
+        if (label == null || labels_stack == null) {
+            return;
+        }
+
+        if (label_view == null) {
+            label_view = new Views.Label ();
+            labels_stack.add_named (label_view, "label");
+        }
+
+        label_view.label = label;
+        labels_stack.visible_child_name = "label";
+        title = label.name;
+    }
+
+    public void show_labels () {
+        if (labels_stack == null) {
+            return;
+        }
+
+        labels_stack.visible_child_name = "labels";
+        title = Objects.Filters.Labels.get_default ().name;
+    }
+
+    // The filters shown with Views.Filter, by their view id.
+    private static Objects.BaseObject? filter_for_view (string view_id) {
+        Objects.BaseObject[] filters = {
+            Objects.Filters.Pinboard.get_default (),
+            Objects.Filters.Completed.get_default (),
+            Objects.Filters.Tomorrow.get_default (),
+            Objects.Filters.Anytime.get_default (),
+            Objects.Filters.Repeating.get_default (),
+            Objects.Filters.Unlabeled.get_default (),
+            Objects.Filters.AllItems.get_default ()
+        };
+
+        foreach (var filter in filters) {
+            if (filter.view_id == view_id) {
+                return filter;
+            }
+        }
+
+        if (view_id.has_prefix ("priority-")) {
+            return Objects.Filters.Priority.get_default (int.parse (view_id.substring ("priority-".length)));
+        }
+
+        return null;
     }
 
     public static ViewWindow? for_view (Gtk.Application application, string view_id) {
@@ -58,6 +143,23 @@ public class ViewWindow : Adw.ApplicationWindow {
             return Objects.Filters.Scheduled.get_default ().name;
         }
 
+        if (view_id == Objects.Filters.Labels.get_default ().view_id) {
+            return Objects.Filters.Labels.get_default ().name;
+        }
+
+        Objects.Label? label = label_for_view (view_id);
+        if (label != null) {
+            return label.name;
+        }
+
+        Objects.BaseObject? filter = filter_for_view (view_id);
+        if (filter is Objects.Filters.Priority) {
+            // Priority filters don't set a name.
+            return ((Objects.Filters.Priority) filter).title;
+        } else if (filter != null) {
+            return filter.name;
+        }
+
         return Objects.Filters.Today.get_default ().name;
     }
 
@@ -66,22 +168,86 @@ public class ViewWindow : Adw.ApplicationWindow {
             return new Views.Scheduled.Scheduled ();
         }
 
+        if (view_id == Objects.Filters.Labels.get_default ().view_id) {
+            labels_view = new Views.Labels ();
+            labels_stack = new Gtk.Stack () {
+                transition_type = Gtk.StackTransitionType.SLIDE_LEFT_RIGHT,
+                hhomogeneous = false
+            };
+            labels_stack.add_named (labels_view, "labels");
+
+            // The open label was deleted: back to the list instead of an empty view.
+            label_deleted_handler_id = Services.Store.instance ().label_deleted.connect ((label) => {
+                if (labels_stack.visible_child == label_view && label_view.label == label) {
+                    show_labels ();
+                }
+            });
+
+            return labels_stack;
+        }
+
+        Objects.Label? single_label = label_for_view (view_id);
+        if (single_label != null) {
+            label_view = new Views.Label () {
+                show_back = false
+            };
+            label_view.label = single_label;
+
+            // The label was deleted: nothing left to show.
+            label_deleted_handler_id = Services.Store.instance ().label_deleted.connect ((label) => {
+                if (label == label_view.label) {
+                    close ();
+                }
+            });
+
+            return label_view;
+        }
+
+        Objects.BaseObject? filter = filter_for_view (view_id);
+        if (filter != null) {
+            return new Views.Filter (filter);
+        }
+
         return new Views.Today ();
     }
 
     private void prepare_new_item (string content = "") {
-        if (view is Views.Today) {
+        if (labels_stack != null) {
+            if (labels_stack.visible_child == label_view) {
+                label_view.prepare_new_item (content);
+            } else {
+                labels_view.prepare_new_item (content);
+            }
+        } else if (label_view != null) {
+            label_view.prepare_new_item (content);
+        } else if (view is Views.Today) {
             ((Views.Today) view).prepare_new_item (content);
         } else if (view is Views.Scheduled.Scheduled) {
             ((Views.Scheduled.Scheduled) view).prepare_new_item (content);
+        } else if (view is Views.Filter) {
+            ((Views.Filter) view).prepare_new_item (content);
         }
     }
 
     private void clean_up_view () {
-        if (view is Views.Today) {
+        if (label_deleted_handler_id != 0) {
+            Services.Store.instance ().disconnect (label_deleted_handler_id);
+            label_deleted_handler_id = 0;
+        }
+
+        if (labels_stack != null) {
+            labels_view.clean_up ();
+            if (label_view != null) {
+                label_view.clean_up ();
+            }
+        } else if (label_view != null) {
+            label_view.clean_up ();
+        } else if (view is Views.Today) {
             ((Views.Today) view).clean_up ();
         } else if (view is Views.Scheduled.Scheduled) {
             ((Views.Scheduled.Scheduled) view).clean_up ();
+        } else if (view is Views.Filter) {
+            ((Views.Filter) view).clean_up ();
         }
     }
 

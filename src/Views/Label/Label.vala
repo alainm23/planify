@@ -234,7 +234,13 @@ public class Views.Label : Adw.Bin {
         })] = Services.EventBus.get_default ();
 
         signal_map[headerbar.back_activated.connect (() => {
-            Services.EventBus.get_default ().pane_selected (PaneType.FILTER, Objects.Filters.Labels.get_default ().view_id);
+            // In the Labels window, going back stays in that window.
+            var window = get_root () as ViewWindow;
+            if (window != null) {
+                window.show_labels ();
+            } else {
+                Services.EventBus.get_default ().pane_selected (PaneType.FILTER, Objects.Filters.Labels.get_default ().view_id);
+            }
         })] = headerbar;
         
         signal_map[scrolled_window.vadjustment.value_changed.connect (() => {
@@ -349,7 +355,15 @@ public class Views.Label : Adw.Bin {
     public void update_request () {
         title_label.label = label.name;
         headerbar.title = label.name;
+        headerbar.open_window_view_id = ViewWindow.label_view_id (label);
         Util.get_default ().set_widget_color (Util.get_default ().get_color (label.color), title_icon);
+    }
+
+    // False in a label's own window, where there is no list to go back to.
+    public bool show_back {
+        set {
+            headerbar.back_revealer = value;
+        }
     }
 
     public void prepare_new_item (string content = "") {
@@ -360,7 +374,7 @@ public class Views.Label : Adw.Bin {
         labels_map.set (label.id, label);
         dialog.set_labels (labels_map);
 
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public void clean_up () {

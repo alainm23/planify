@@ -46,6 +46,7 @@ public class Views.Labels : Adw.Bin {
         };
 
         headerbar.pack_end (view_setting_button);
+        headerbar.open_window_view_id = Objects.Filters.Labels.get_default ().view_id;
 
         var title_icon = new Gtk.Image.from_icon_name (Objects.Filters.Labels.get_default ().icon_name) {
             pixel_size = 16,
@@ -173,7 +174,7 @@ public class Views.Labels : Adw.Bin {
     public void prepare_new_item (string content = "") {
         var dialog = new Dialogs.QuickAdd ();
         dialog.update_content (content);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public void clean_up () {
