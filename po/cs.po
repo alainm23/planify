@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-08 17:30+0000\n"
+"PO-Revision-Date: 2026-12-11 16:23+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -5542,7 +5542,7 @@ msgstr "Pravým tlačítkem myši štítek vyloučíte"
 
 #: src/Layouts/HeaderBar.vala:149
 msgid "Open in New Window"
-msgstr ""
+msgstr "Otevřít v novém okně"
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
