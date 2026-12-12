@@ -211,8 +211,8 @@ msgstr "已經完成"
 msgid "logbook"
 msgstr "記錄載冊"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:625
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
@@ -283,7 +283,7 @@ msgstr "即將來到"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
@@ -341,7 +341,7 @@ msgstr "iCalendar 檔案"
 msgid "Task exported successfully"
 msgstr "任務匯出成功"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "已經移至 %s"
@@ -361,7 +361,7 @@ msgstr "此項無法取消動作"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -884,15 +884,15 @@ msgstr "%b"
 msgid "Berry Red"
 msgstr "果紅"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:44 src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "紅"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:45 src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "橘"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:46 src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "黃"
 
@@ -904,7 +904,7 @@ msgstr "橄欖綠"
 msgid "Lime Green"
 msgstr "檸檬綠"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:49 src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "綠"
 
@@ -912,7 +912,7 @@ msgstr "綠"
 msgid "Mint Green"
 msgstr "薄荷錄"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:51 src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr "青"
 
@@ -924,7 +924,7 @@ msgstr "天空藍"
 msgid "Light Blue"
 msgstr "淡藍"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:54 src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "藍"
 
@@ -960,48 +960,56 @@ msgstr "灰"
 msgid "Taupe"
 msgstr "灰褐"
 
-#: core/Utils/Util.vala:220
+#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "亮"
 
-#: core/Utils/Util.vala:223
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+msgid "System"
+msgstr ""
+
+#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "暗"
 
-#: core/Utils/Util.vala:226
-msgid "Dark Blue"
-msgstr "暗藍"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
 
-#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "無"
 
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "今日 + 收件箱"
 
-#: core/Utils/Util.vala:481
+#: core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "刪除全部"
 
-#: core/Utils/Util.vala:504
+#: core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "處理已經完成，必須再次啟動 Planify。"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "好"
 
-#: core/Utils/Util.vala:616
+#: core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "在此台電腦"
 
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "認識 Planify"
 
-#: core/Utils/Util.vala:644
+#: core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1010,20 +1018,20 @@ msgstr ""
 "此項專案展示了入門操作所需瞭解的一切。請不必猶豫盡情玩用 - 隨時都可以從〔偏好"
 "設定〕中重新建立。"
 
-#: core/Utils/Util.vala:651
+#: core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "點按此任務"
 
-#: core/Utils/Util.vala:652
+#: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr "您正在查看待辦事項！點按左側勾選框用來完成它。 "
 
-#: core/Utils/Util.vala:657
+#: core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "建立新的任務"
 
-#: core/Utils/Util.vala:658
+#: core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1031,30 +1039,30 @@ msgstr ""
 "現在輪到您啦！在您的專案底部點按 '＋' 按鈕、輸入任務描述，並點按 〔添加任"
 "務〕 。"
 
-#: core/Utils/Util.vala:663
+#: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "計畫待辦事項用於今日或稍後"
 
-#: core/Utils/Util.vala:664
+#: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "點按底部的行事曆按鈕，來決定何時要完成此待辦事項。"
 
-#: core/Utils/Util.vala:669
+#: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "重新排列您的待辦事項"
 
-#: core/Utils/Util.vala:670
+#: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr "要重新排序您的清單，請點按住待辦事項，然後將其拖放到其應該去之處。"
 
-#: core/Utils/Util.vala:675
+#: core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "建立專案"
 
-#: core/Utils/Util.vala:676
+#: core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1062,11 +1070,11 @@ msgstr ""
 "組織待辦事項更加好用！前往左側面板，點按〔在此台電腦〕階段中的 '＋' 按鈕，然"
 "後添加您自己的專案計畫。"
 
-#: core/Utils/Util.vala:681
+#: core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "您完成了！"
 
-#: core/Utils/Util.vala:682
+#: core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1078,15 +1086,15 @@ msgstr ""
 "您可以稍後再返回到這個專案內容，來學習以下的進階功能。\n"
 "我們希望您會樂於運用 Planify！"
 
-#: core/Utils/Util.vala:696
+#: core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "調整自己的設定"
 
-#: core/Utils/Util.vala:704
+#: core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "顯示您的行事曆事件"
 
-#: core/Utils/Util.vala:705
+#: core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1094,11 +1102,11 @@ msgstr ""
 "您可以在 Planify 中顯示系統的行事曆事件。前往 〔偏好設定 🡒 通則 🡒 行事曆事"
 "件〕 將其開用。"
 
-#: core/Utils/Util.vala:711
+#: core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "啟用同步，使用第三方服務"
 
-#: core/Utils/Util.vala:712
+#: core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1106,15 +1114,15 @@ msgstr ""
 "Planify 不僅可以在本地建立任務，還可以與您的 Todoist 帳戶同步。前往〔偏好設"
 "定 🡒 帳戶〕。"
 
-#: core/Utils/Util.vala:720
+#: core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "躍昇您的生產力"
 
-#: core/Utils/Util.vala:728
+#: core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "拖放加號按鈕！"
 
-#: core/Utils/Util.vala:729
+#: core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1122,89 +1130,89 @@ msgstr ""
 "在每個螢幕底部，您所見到的藍色按鈕，比看起來更加厲害：它是用來移動的！ 將它拖"
 "放向上，即可在任何想要的位置上建立出任務。"
 
-#: core/Utils/Util.vala:735
+#: core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "添加標籤至您的任務！"
 
-#: core/Utils/Util.vala:736
+#: core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr "標籤可以幫助您對任務加以組織和分類。要添加標籤，請點按底部的標籤按鈕。"
 
-#: core/Utils/Util.vala:742
+#: core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "設定及時提醒！"
 
-#: core/Utils/Util.vala:743
+#: core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr "取得有關重要任務或事件的通知，點按下方的時鐘按鈕來增添提醒。"
 
-#: core/Utils/Util.vala:754
+#: core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️工作"
 
-#: core/Utils/Util.vala:760
+#: core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️學校"
 
-#: core/Utils/Util.vala:766
+#: core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉指派"
 
-#: core/Utils/Util.vala:772
+#: core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️家務"
 
-#: core/Utils/Util.vala:778
+#: core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟進"
 
-#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1373
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
 #: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "任務已經製作複本"
 
-#: core/Utils/Util.vala:1095
+#: core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "階段已經製作複本"
 
-#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
+#: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "專案已經製作複本"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "處於到期"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 分鐘之前"
 
-#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 分鐘之前"
 
-#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 分鐘之前"
 
-#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 小時之前"
 
-#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 小時之前"
 
-#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 小時之前"
 
@@ -2324,70 +2332,65 @@ msgstr "如何取得您的 token"
 msgid "Synchronizing…"
 msgstr "正在同步中…"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 msgid "Appearance"
 msgstr "外觀"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:54
-msgid "Use System Settings"
-msgstr "使用系統設定"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:69
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "暗藍"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr "使用系統強調色"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:79
-msgid "Select theme"
-msgstr "選擇主題"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:89
-msgid "Use Adwaita Colors"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:90
-msgid "Use the standard GNOME colors in light and dark mode"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:106
-msgid "Light Style"
-msgstr "亮色樣式"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:107
-msgid "Clean light theme"
-msgstr "清除亮色主題"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:123
-msgid "Dark Style"
-msgstr "暗色樣式"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:124
-msgid "Elegant dark theme"
-msgstr "優雅暗色主題"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:140
-msgid "Dark Blue Style"
-msgstr "暗藍樣式"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:141
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Professional blue theme"
-msgstr "專業藍色主題"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:157
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "強調色"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:163
-msgid "Custom themes are not available when using the system light theme"
-msgstr "當使用系統亮色主題時，自訂主題無法可用"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:201
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "字型大小"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Not available with Adwaita colors"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
@@ -3573,19 +3576,19 @@ msgstr "關於 Planify"
 msgid "Oops! Something happened"
 msgstr "哎呀！有事發生了"
 
-#: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "任務已經完成"
 
-#: src/MainWindow.vala:1011
+#: src/MainWindow.vala:1009
 msgid "View"
 msgstr "檢視"
 
-#: src/MainWindow.vala:1049
+#: src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "資料庫整合檢查失敗"
 
-#: src/MainWindow.vala:1050
+#: src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3604,7 +3607,7 @@ msgstr ""
 "\n"
 "重設之後，您將能夠恢復先前建立的任何備份。感謝您耐心等侯"
 
-#: src/MainWindow.vala:1052
+#: src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "重設資料庫"
 
@@ -4286,6 +4289,33 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Use System Settings"
+#~ msgstr "使用系統設定"
+
+#~ msgid "Select theme"
+#~ msgstr "選擇主題"
+
+#~ msgid "Light Style"
+#~ msgstr "亮色樣式"
+
+#~ msgid "Clean light theme"
+#~ msgstr "清除亮色主題"
+
+#~ msgid "Dark Style"
+#~ msgstr "暗色樣式"
+
+#~ msgid "Elegant dark theme"
+#~ msgstr "優雅暗色主題"
+
+#~ msgid "Dark Blue Style"
+#~ msgstr "暗藍樣式"
+
+#~ msgid "Professional blue theme"
+#~ msgstr "專業藍色主題"
+
+#~ msgid "Custom themes are not available when using the system light theme"
+#~ msgstr "當使用系統亮色主題時，自訂主題無法可用"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
