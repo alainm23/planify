@@ -18,6 +18,7 @@ msgstr ""
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
+#: src/Dialogs/Preferences/Pages/General.vala:55
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "Projekti"
@@ -33,7 +34,9 @@ msgstr "Zadaci"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:855
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1279
+#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemBoard.vala:855
 #: src/Layouts/ItemRow.vala:1284
 msgid "Labels"
 msgstr "Etikete"
@@ -111,10 +114,15 @@ msgstr "CalDAV"
 
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
-#: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:655
-#: src/Views/Scheduled/Scheduled.vala:242
-#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
-#: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
+#: src/Views/Scheduled/Scheduled.vala:237
+#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:856
+#: src/Views/Today.vala:885 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Scheduled/Scheduled.vala:241
+#: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
+#: src/Views/Today.vala:890 src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Project/Project.vala:610
+#: src/Views/Project/Project.vala:655
 msgid "Priority"
 msgstr "Prioritet"
 
@@ -135,7 +143,7 @@ msgstr "Datum roka"
 msgid "Section"
 msgstr "Odjeljak"
 
-#: core/Enum.vala:364 src/Views/Today.vala:914
+#: core/Enum.vala:364 src/Views/Today.vala:909 src/Views/Today.vala:914
 msgid "Assignment"
 msgstr "Zadatak"
 
@@ -152,8 +160,10 @@ msgid "Content"
 msgstr "Sadržaj"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2152 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
+#: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
+#: src/Layouts/ItemRow.vala:2194
 msgid "Description"
 msgstr "Opis"
 
@@ -162,6 +172,10 @@ msgid "Scheduled"
 msgstr "Zakazano"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
+#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
+#: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
+#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1272
 #: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 msgid "Pin"
@@ -169,8 +183,10 @@ msgstr "Prikvači"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:607 src/Views/Scheduled/Scheduled.vala:239
-#: src/Views/Today.vala:858
+#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Today.vala:853 src/Views/Scheduled/Scheduled.vala:238
+#: src/Views/Today.vala:858 src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Project/Project.vala:607
 msgid "Deadline"
 msgstr "Rok"
 
@@ -213,7 +229,8 @@ msgstr "bez datuma"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
+#: src/Views/Today.vala:261
 msgid "Completed"
 msgstr "Završeno"
 
@@ -225,13 +242,15 @@ msgstr "završeno"
 msgid "logbook"
 msgstr "knjiga zapisa"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
-#: core/Utils/Util.vala:629
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
-#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
-#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:195
-#: src/Widgets/ProjectItemRow.vala:139
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
+#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
+#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
+#: src/Widgets/ProjectItemRow.vala:139 src/Views/Project/List.vala:329
+#: src/ViewWindow.vala:45 src/Views/Project/Project.vala:195
+#: core/Utils/Util.vala:263 core/Utils/Util.vala:629
 msgid "Inbox"
 msgstr "Ulazni sandučić"
 
@@ -297,13 +316,17 @@ msgstr "predstojeći"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
-#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemSortFilter.vala:83
-#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:622
-#: src/Views/Project/Project.vala:815 src/Views/Today.vala:214
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemRow.vala:1256 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
+#: src/Views/Project/Project.vala:805 src/Views/Today.vala:213
+#: src/Layouts/ItemRow.vala:1265 src/Views/Today.vala:214
+#: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemBoard.vala:843
+#: src/Layouts/ItemRow.vala:1270 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:815 core/Utils/Util.vala:266
 msgid "Today"
 msgstr "Danas"
 
@@ -315,6 +338,8 @@ msgstr "danas"
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
+#: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemRow.vala:1267
 #: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
 msgid "Tomorrow"
 msgstr "Sutra"
@@ -355,7 +380,8 @@ msgstr "iCalendar datoteke"
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#: core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
@@ -375,7 +401,7 @@ msgstr "Ovo se ne može poništiti"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -387,11 +413,13 @@ msgstr "Ovo se ne može poništiti"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
-#: src/Views/Project/Project.vala:568
+#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:815
+#: src/Views/Project/Project.vala:558
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:412
+#: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
+#: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
+#: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -402,8 +430,11 @@ msgstr "Odustani"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:559
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:334
+#: src/Widgets/MultiSelectToolbar.vala:405 src/Views/Filter.vala:820
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:413
 msgid "Delete"
 msgstr "Izbriži"
@@ -427,8 +458,11 @@ msgid "This will archive %s and all its tasks."
 msgstr "Ovo će arhivirati %s i sve njegove zadatke."
 
 #: core/Objects/Project.vala:982 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
-#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
+#: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
+#: src/Layouts/SectionRow.vala:726 src/Layouts/ProjectRow.vala:740
+#: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
+#: src/Views/Project/Project.vala:412
 msgid "Archive"
 msgstr "Arhiva"
 
@@ -498,14 +532,22 @@ msgid "Add Reminders"
 msgstr "Dodaj podsjetnike"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2271
+#: src/Layouts/ItemRow.vala:2229 src/Layouts/ItemRow.vala:2243
+#: src/Layouts/ItemRow.vala:2242 src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "Dodaj priloge"
 
-#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:628
-#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
+#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:622
+#: src/Layouts/SectionRow.vala:715 src/Views/Scheduled/ScheduledDay.vala:148
+#: src/Views/Scheduled/ScheduledMonth.vala:137
+#: src/Views/Scheduled/ScheduledRange.vala:147 src/Widgets/MagicButton.vala:50
+#: src/Layouts/SectionRow.vala:719 src/Views/Scheduled/ScheduledDay.vala:152
+#: src/Views/Scheduled/ScheduledMonth.vala:141
+#: src/Views/Scheduled/ScheduledRange.vala:151
+#: src/Layouts/SectionBoard.vala:628 src/Layouts/SectionRow.vala:729
+#: src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
-#: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
+#: src/Views/Scheduled/ScheduledRange.vala:156
 msgid "Add Task"
 msgstr "Dodaj zadatak"
 
@@ -533,12 +575,13 @@ msgstr "Prilozi"
 msgid "No attachments found. Add files here."
 msgstr "Nije pronađen nijedan prilog. Ovdje dodaj datoteke."
 
-#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
-#: src/Widgets/Attachments.vala:144
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
+#: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:823
 msgid "Open"
 msgstr "Otvori"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:883 src/MainWindow.vala:869
+#: src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovni prečaci"
 
@@ -990,57 +1033,52 @@ msgstr "Siva"
 msgid "Taupe"
 msgstr "Sivkasto smeđa"
 
-#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
+#: core/Utils/Util.vala:220 core/Utils/Util.vala:218
+#: src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "Svijetla"
 
-#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
-#: src/Dialogs/Preferences/Pages/General.vala:163
-msgid "System"
-msgstr ""
-
-#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
+#: core/Utils/Util.vala:223 core/Utils/Util.vala:222
+#: src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "Tamna"
 
-#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
-msgid "Adwaita"
-msgstr ""
+#: core/Utils/Util.vala:226 src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "Tamnoplava"
 
-#: core/Utils/Util.vala:230
-msgid "Planify Blue"
-msgstr ""
-
-#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
+#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: src/Views/Today.vala:904 src/Widgets/ItemChangeHistoryRow.vala:268
+#: src/Views/Today.vala:909 core/Utils/Util.vala:260
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "None"
 msgstr "Ništa"
 
-#: core/Utils/Util.vala:269
+#: core/Utils/Util.vala:266 core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Danas i ulazni sandučić"
 
-#: core/Utils/Util.vala:485
+#: core/Utils/Util.vala:481 core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Izbriši sve"
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:504 core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "Proces je završen, moraš ponovo pokrenuti Planify."
 
-#: core/Utils/Util.vala:510
+#: core/Utils/Util.vala:506 core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "U redu"
 
-#: core/Utils/Util.vala:620
+#: core/Utils/Util.vala:616 core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "Na ovom računalu"
 
-#: core/Utils/Util.vala:645
+#: core/Utils/Util.vala:641 core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Upoznaj Planify"
 
-#: core/Utils/Util.vala:648
+#: core/Utils/Util.vala:644 core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1050,20 +1088,20 @@ msgstr ""
 "ustručavaj se eksperimentirati s projektom – uvijek ga možeš ponovo stvoriti "
 "iz postavki."
 
-#: core/Utils/Util.vala:655
+#: core/Utils/Util.vala:651 core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Dodirni ovaj zadatak"
 
-#: core/Utils/Util.vala:656
+#: core/Utils/Util.vala:652 core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr "Gledaš zadatak! Završi ga dodirom kvadratića na lijevoj strani. "
 
-#: core/Utils/Util.vala:661
+#: core/Utils/Util.vala:657 core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Stvori novi zadatak"
 
-#: core/Utils/Util.vala:662
+#: core/Utils/Util.vala:658 core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1071,21 +1109,21 @@ msgstr ""
 "Sada si ti na redu! Dodirni gumb „+” pri dnu projekta, unesi opis zadatka i "
 "dodirni gumb „Dodaj zadatak”."
 
-#: core/Utils/Util.vala:667
+#: core/Utils/Util.vala:663 core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Planiraj ovaj zadatak za danas ili kasnije"
 
-#: core/Utils/Util.vala:668
+#: core/Utils/Util.vala:664 core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Dodirni gumb kalendara pri dnu i odluči kada želiš završiti ovaj zadatak."
 
-#: core/Utils/Util.vala:673
+#: core/Utils/Util.vala:669 core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Promijeni redoslijed tvojih zadataka"
 
-#: core/Utils/Util.vala:674
+#: core/Utils/Util.vala:670 core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1093,11 +1131,11 @@ msgstr ""
 "Za mijenjanje redoslijeda popisa, dodirni i drži zadatak, zatim ga povuci na "
 "željeno mjesto."
 
-#: core/Utils/Util.vala:679
+#: core/Utils/Util.vala:675 core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Stvori projekt"
 
-#: core/Utils/Util.vala:680
+#: core/Utils/Util.vala:676 core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1105,11 +1143,11 @@ msgstr ""
 "Organiziraj svoje zadatke bolje! Idi na lijevu ploču i klikni na gumb '+' u "
 "odjeljku „Na ovom računalu“ te dodaj vlastiti projekt."
 
-#: core/Utils/Util.vala:685
+#: core/Utils/Util.vala:681 core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "To je sve!"
 
-#: core/Utils/Util.vala:686
+#: core/Utils/Util.vala:682 core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1122,15 +1160,15 @@ msgstr ""
 "Ovom projektu se možeš vratiti kasnije za upoznavanje naprednih funkcija.\n"
 "Nadamo se da ćeš uživati koristiti Planify!"
 
-#: core/Utils/Util.vala:700
+#: core/Utils/Util.vala:696 core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "Podesi tvoje postavljanje"
 
-#: core/Utils/Util.vala:708
+#: core/Utils/Util.vala:704 core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "Prikaži tvoje kalendarske događaje"
 
-#: core/Utils/Util.vala:709
+#: core/Utils/Util.vala:705 core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1138,11 +1176,11 @@ msgstr ""
 "Kalendarske događaje tvojeg sustava možeš prikazati u aplikaciji Planify. "
 "Idi na „Postavke“ 🡒 Opće 🡒 Kalendarski događaji za uključivanje."
 
-#: core/Utils/Util.vala:715
+#: core/Utils/Util.vala:711 core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "Aktiviraj sinkronizaciju s uslugama trećih strana"
 
-#: core/Utils/Util.vala:716
+#: core/Utils/Util.vala:712 core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1150,15 +1188,15 @@ msgstr ""
 "Planify ne stvara zadatke samo lokalno, već se može i sinkronizirati s "
 "tvojim Todoist računom. Idi na „Postavke” 🡒 „Računi”."
 
-#: core/Utils/Util.vala:724
+#: core/Utils/Util.vala:720 core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "Povećaj svoju produktivnost"
 
-#: core/Utils/Util.vala:732
+#: core/Utils/Util.vala:728 core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "Povuci gumb plus!"
 
-#: core/Utils/Util.vala:733
+#: core/Utils/Util.vala:729 core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1166,11 +1204,11 @@ msgstr ""
 "Onaj plavi gumb na dnu svakog ekrana moćniji je nego što izgleda: može se "
 "pomicati! Povuci ga prema gore i stvori zadatak gdje god želiš."
 
-#: core/Utils/Util.vala:739
+#: core/Utils/Util.vala:735 core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "Dodaj etikete svojim zadacima!"
 
-#: core/Utils/Util.vala:740
+#: core/Utils/Util.vala:736 core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1178,11 +1216,11 @@ msgstr ""
 "Etikete pomažu organizirati i kategorizirati zadatke. Za dodavanje etikete, "
 "klikni gumb etiketa dolje."
 
-#: core/Utils/Util.vala:746
+#: core/Utils/Util.vala:742 core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "Postavite pravovremene podsjetnike!"
 
-#: core/Utils/Util.vala:747
+#: core/Utils/Util.vala:743 core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1190,68 +1228,81 @@ msgstr ""
 "Primaj obavijesti o važnim zadacima ili događajima. Dodirni gumb sata za "
 "dodavanje podsjetnika."
 
-#: core/Utils/Util.vala:758
+#: core/Utils/Util.vala:754 core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️Posao"
 
-#: core/Utils/Util.vala:764
+#: core/Utils/Util.vala:760 core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️Škola"
 
-#: core/Utils/Util.vala:770
+#: core/Utils/Util.vala:766 core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️Delegirano"
 
-#: core/Utils/Util.vala:776
+#: core/Utils/Util.vala:772 core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️Doma"
 
-#: core/Utils/Util.vala:782
+#: core/Utils/Util.vala:778 core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Daljnje postupanje"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1334
+#: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:505
+#: src/Layouts/ItemBoard.vala:1339 src/Layouts/ItemRow.vala:1731
+#: src/Layouts/ItemRow.vala:1875 src/Layouts/ItemRow.vala:1730
+#: src/Layouts/ItemRow.vala:1874 src/Layouts/ItemBoard.vala:1373
 #: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:513 core/Utils/Util.vala:857
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1063
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Zadatak je dupliciran"
 
-#: core/Utils/Util.vala:1099
+#: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Odjeljak je dupliciran"
 
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 #: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Projekt je dupliciran"
 
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "U vrijeme događaja"
 
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 minuta prije"
 
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 minuta prije"
 
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 minuta prije"
 
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 sat prije"
 
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 sata prije"
 
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 sata prije"
@@ -1269,7 +1320,7 @@ msgstr "%OB"
 #: core/Widgets/Calendar/CalendarHeader.vala:64
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:730
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:765
-#: src/Layouts/HeaderBar.vala:103
+#: src/Layouts/HeaderBar.vala:88 src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "Natrag"
 
@@ -1349,36 +1400,43 @@ msgid "Sa"
 msgstr "Su"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:111
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "Nedjelja"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:112
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "Ponedjeljak"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:113
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "Utorak"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:114
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "Srijeda"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:115
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "Četvrtak"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:116
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "Petak"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:117
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "Subota"
@@ -1394,6 +1452,8 @@ msgstr "Vrijeme"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
+#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
+#: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 msgid "until"
 msgstr "do"
@@ -1402,6 +1462,8 @@ msgstr "do"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "for"
 msgstr "za"
@@ -1410,6 +1472,8 @@ msgstr "za"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "times"
 msgstr "puta"
@@ -1418,6 +1482,8 @@ msgstr "puta"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "time"
 msgstr "puta"
@@ -1533,7 +1599,9 @@ msgid "After"
 msgstr "Nakon"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:916
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
+#: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1363
+#: src/Layouts/ItemRow.vala:1362 src/Layouts/ItemBoard.vala:916
 #: src/Layouts/ItemRow.vala:1368
 msgid "Apply"
 msgstr "Primijeni"
@@ -1543,6 +1611,7 @@ msgid "Repeat every"
 msgstr "Ponovi svakih"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
 #: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "Kraj"
@@ -1592,8 +1661,10 @@ msgstr[2] "Godina"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
-#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:606
-#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
+#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:852
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 msgid "Date"
 msgstr "Datum"
 
@@ -1707,7 +1778,9 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2204
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
+#: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
+#: src/Layouts/ItemRow.vala:2204
 msgid "Task description"
 msgstr ""
 
@@ -1760,6 +1833,7 @@ msgstr "Utipkaj pojam za pretragu"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 #: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "Podsjetnici"
@@ -1838,12 +1912,14 @@ msgid "To Do"
 msgstr "Zadatak"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
+#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
+#: src/Services/Notification.vala:199 src/Services/Notification.vala:200
+#: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Završi"
 
-#: src/App.vala:241
+#: src/App.vala:197 src/App.vala:241
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1853,7 +1929,7 @@ msgstr ""
 "zadacima."
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:473
+#: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
 msgid "Calendar Sync"
 msgstr "Sinkronizacija kalendara"
 
@@ -1955,12 +2031,15 @@ msgid "No completed tasks yet."
 msgstr "Još nema završenih zadataka."
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
+#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:548
+#: src/Views/Project/Project.vala:670 src/Views/Filter.vala:788
 #: src/Views/Filter.vala:789 src/Views/Project/Project.vala:558
 #: src/Views/Project/Project.vala:680
 msgid "Delete All Completed Tasks"
 msgstr "Izbriši sve završene zadatke"
 
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:561
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
+#: src/Views/Project/Project.vala:561
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1973,14 +2052,19 @@ msgstr[2] ""
 "Ovo će izbrisati %d završenih zadataka i njihove podzadatke iz projekta %s"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:716 src/Views/Scheduled/Scheduled.vala:282
-#: src/Views/Today.vala:925
+#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:277
+#: src/Views/Today.vala:920 src/Views/Scheduled/Scheduled.vala:281
+#: src/Views/Today.vala:925 src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Project/Project.vala:716
 msgid "Filter By"
 msgstr "Filtriraj po"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:851
-#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:627
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
+#: src/Views/Project/Project.vala:815 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1280 src/Views/Project/Project.vala:627
 #: src/Views/Project/Project.vala:825
 msgid "No Date"
 msgstr "Bez datuma"
@@ -1993,8 +2077,9 @@ msgstr "Gotovo"
 msgid "Next Week"
 msgstr "Sljedeći tjedan"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1442
-#: src/Layouts/ItemSidebarView.vala:523
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1442
 msgid "Change History"
 msgstr "Povijest promjena"
 
@@ -2044,11 +2129,14 @@ msgstr "Filtar"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/MainWindow.vala:874 src/MainWindow.vala:882
 msgid "Archived Projects"
 msgstr "Arhivirani projekti"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
+#: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
+#: src/Layouts/SectionRow.vala:722 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 msgid "Manage Sections"
 msgstr "Upravljaj odjeljcima"
@@ -2058,8 +2146,9 @@ msgid "You can sort your sections by dragging and dropping"
 msgstr "Odjeljke može razvrstati povlačenjem i ispuštanjem"
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
-#: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
+#: src/Views/Project/Project.vala:398 src/Views/Project/Project.vala:263
+#: src/Views/Project/Project.vala:372 src/Views/Project/Project.vala:403
 msgid "New Section"
 msgstr "Novi odjeljak"
 
@@ -2219,6 +2308,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:302
 #: src/Dialogs/Preferences/PreferencesWindow.vala:292
 msgid "Privacy Policy"
 msgstr "Politika privatnosti"
@@ -2409,68 +2499,79 @@ msgstr "Kako dobiti svoj token"
 msgid "Synchronizing…"
 msgstr "Sinkroniziranje …"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:111
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:102
 msgid "Appearance"
 msgstr "Izgled"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:74
-msgid "Style"
-msgstr ""
+#: src/Dialogs/Preferences/Pages/Appearance.vala:54
+msgid "Use System Settings"
+msgstr "Korisit postavke sustava"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:94
-msgid "Colors"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:97
-msgid "Dark Gray"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:98
-msgid "Dark Blue"
-msgstr "Tamnoplava"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:114
-msgid "Planify's light and dark colors"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:120
-msgid "Standard GNOME colors"
-msgstr ""
-
+#: src/Dialogs/Preferences/Pages/Appearance.vala:69
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr "Koristi boju isticanja sustava"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:79
+msgid "Select theme"
+msgstr "Odaberi temu"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:89
+msgid "Use Adwaita Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:90
+msgid "Use the standard GNOME colors in light and dark mode"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:106
+msgid "Light Style"
+msgstr "Svijetli stil"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:107
+msgid "Clean light theme"
+msgstr "Čista svijetla tema"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:123
+msgid "Dark Style"
+msgstr "Tamni stil"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:124
+msgid "Elegant dark theme"
+msgstr "Elegantna tamna tema"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:140
+msgid "Dark Blue Style"
+msgstr "Tamnoplavi stil"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:141
+#: src/Dialogs/Preferences/Pages/Appearance.vala:297
+msgid "Professional blue theme"
+msgstr "Profesionalna plava tema"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:157
 #: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "Boja isticanja"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:163
+msgid "Custom themes are not available when using the system light theme"
+msgstr "Prilagođene teme nisu dostupne kada se koristi svijetla tema sustava"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:201
 #: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Veličina fonta"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:340
-msgid "Pink"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:342
-msgid "Purple"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:344
-msgid "Slate"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:383
-msgid "Your system is using the dark style"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:384
-msgid "Your system is using the light style"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:297
+msgid "Not available with Adwaita colors"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
 #: src/Dialogs/Preferences/PreferencesWindow.vala:138
 msgid "Backups"
 msgstr "Sigurnosne kopije"
@@ -2596,6 +2697,7 @@ msgstr ""
 "i zamijeniti ih s podacima sigurnosne kopije."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 #: src/Dialogs/Preferences/PreferencesWindow.vala:112
 msgid "Calendar Events"
 msgstr "Kalendarski događaji"
@@ -2609,6 +2711,7 @@ msgid "Display events from your calendars in Planify"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:176
 #: src/Dialogs/Preferences/PreferencesWindow.vala:166
 msgid "Donate"
 msgstr "Doniraj"
@@ -2672,181 +2775,75 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "Rvoj doprinos pomaže da Planify ostane živ i da raste."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
 #: src/Dialogs/Preferences/PreferencesWindow.vala:79
 msgid "General"
 msgstr "Opće"
 
-#: src/Dialogs/Preferences/Pages/General.vala:39
-msgid "New Task Position"
-msgstr "Pozicija novog zadatka"
+#: src/Dialogs/Preferences/Pages/General.vala:36
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+msgid "Custom Sort Order"
+msgstr "Prilagođeni redoslijed razvrstavanja"
 
-#: src/Dialogs/Preferences/Pages/General.vala:39
-msgid "Start"
-msgstr "Započni"
+#: src/Dialogs/Preferences/Pages/General.vala:37
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
+#: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:851
+#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:856
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Project/Project.vala:605
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+msgid "Alphabetically"
+msgstr "Abecednim redom"
 
-#: src/Dialogs/Preferences/Pages/General.vala:43
-msgid "Default Priority"
-msgstr "Standardni prioritet"
+#: src/Dialogs/Preferences/Pages/General.vala:40
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+msgid "Sort by"
+msgstr "Razvrstaj po"
 
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 1"
-msgstr "Prioritet 1"
+#: src/Dialogs/Preferences/Pages/General.vala:45
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+msgid "Ascending"
+msgstr "Uzlazno"
 
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 2"
-msgstr "Prioritet 2"
-
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 3"
-msgstr "Prioritet 3"
-
-#: src/Dialogs/Preferences/Pages/General.vala:48
-msgid "Complete Instantly"
-msgstr "Završi trenutno"
+#: src/Dialogs/Preferences/Pages/General.vala:46
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+msgid "Descending"
+msgstr "Silazno"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
-msgid "Complete with Undo"
-msgstr "Završi s funkcijom Poništi"
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+msgid "Ordered"
+msgstr "Razvrstano"
 
-#: src/Dialogs/Preferences/Pages/General.vala:52
-msgid "Task Completion"
-msgstr "Završetak zadatka"
+#: src/Dialogs/Preferences/Pages/General.vala:60
+msgid "DE Integration"
+msgstr "DE integracija"
 
-#: src/Dialogs/Preferences/Pages/General.vala:53
-msgid "Choose how tasks behave when marked as complete"
-msgstr "Odaberi ponašanja zadataka kada su označeni kao završeni"
-
-#: src/Dialogs/Preferences/Pages/General.vala:68
-msgid "Cross Out Completed Tasks"
-msgstr "Prekriži završene zadatke"
-
-#: src/Dialogs/Preferences/Pages/General.vala:70
-msgid "Always Show Completed Sub-Tasks"
-msgstr "Uvijek prikaži završene podzadatke"
-
-#: src/Dialogs/Preferences/Pages/General.vala:71
-msgid "Keep all completed subtasks visible without collapsing them"
-msgstr "Zadrži sve završene podzatake vidljivima bez sažimanja"
-
-#: src/Dialogs/Preferences/Pages/General.vala:75
-msgid "Task Complete Tone"
-msgstr "Zvuk završetka zadatka"
-
-#: src/Dialogs/Preferences/Pages/General.vala:75
-msgid "Play a sound when tasks are completed"
-msgstr "Reproduciraj zvuk kada se zadaci završe"
-
-#: src/Dialogs/Preferences/Pages/General.vala:80
-msgid "Single Task Focus Mode"
-msgstr "Modus fokusiranja na jedan zadatak"
-
-#: src/Dialogs/Preferences/Pages/General.vala:81
-msgid "Allow only one task to be expanded at a time in list view"
-msgstr "Dozvoli proširivanje samo jednog zadatka u prikazu popisa"
-
-#: src/Dialogs/Preferences/Pages/General.vala:88
-msgid "Task Details"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:91
-msgid "Open Tasks in Sidebar View"
-msgstr "Otvori zadatke u prikazu bočne trake"
-
-#: src/Dialogs/Preferences/Pages/General.vala:92
-msgid ""
-"Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
-"Detalje zadatka prikaži uvijek u bočnoj traci umjesto proširivanja u prikazu "
-"popisa."
-
-#: src/Dialogs/Preferences/Pages/General.vala:96
-msgid "Always Show Details Sidebar"
-msgstr "Uvijek prikaži bočnu traku s detaljima"
-
-#: src/Dialogs/Preferences/Pages/General.vala:97
-msgid ""
-"Keep the details sidebar always visible for faster task navigation, without "
-"repeatedly opening and closing it"
-msgstr ""
-"Zadrži bočnu traku s detaljima uvijek vidljivom za bržu navigaciju zadacima, "
-"bez stalnog otvaranja i zatvaranja"
-
-#: src/Dialogs/Preferences/Pages/General.vala:102
-msgid "Enable Markdown Formatting"
-msgstr "Uključi Markdown fomatiranje"
-
-#: src/Dialogs/Preferences/Pages/General.vala:102
-msgid "Toggle Markdown support for tasks on or off"
-msgstr "Uključi/isključi Markdown podršku za zadatke"
-
-#: src/Dialogs/Preferences/Pages/General.vala:106
-msgid "Enable Spell Checking"
-msgstr "Aktiviraj provjeru pravopisa"
-
-#: src/Dialogs/Preferences/Pages/General.vala:106
-msgid "Check spelling in task descriptions and notes"
-msgstr "Provjeri pravopis u opisima zadataka i bilješkama"
-
-#: src/Dialogs/Preferences/Pages/General.vala:121
-msgid "Remind Me"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:132
-msgid "Automatic Reminders"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:133
-msgid "Add a reminder before the task’s due time by default"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:147
-msgid "Date and Time"
-msgstr "Datum i vrijeme"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "Clock Format"
-msgstr "Format sata"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "24h"
-msgstr "24 h"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "12h"
-msgstr "12 h"
-
-#: src/Dialogs/Preferences/Pages/General.vala:151
-msgid "Start of the Week"
-msgstr "Početak tjedna"
-
-#: src/Dialogs/Preferences/Pages/General.vala:156
-msgid "Smart Date Recognition"
-msgstr "Pametno prepoznavanje datuma"
-
-#: src/Dialogs/Preferences/Pages/General.vala:157
-msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr "Automatsko otkrivanje datuma poput „sutra” ili „sljedeći tjedan”"
-
+#: src/Dialogs/Preferences/Pages/General.vala:69
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Run on Startup"
 msgstr "Pokreni prilikom pokretanja sustava"
 
+#: src/Dialogs/Preferences/Pages/General.vala:70
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
 msgstr "Pokreni Planify automatski kada pokreneš računalo"
 
+#: src/Dialogs/Preferences/Pages/General.vala:82
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Run in Background"
 msgstr "Izvodi u pozadini"
 
+#: src/Dialogs/Preferences/Pages/General.vala:83
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr "Ostavi Planify pokrenutim u traci sustava prilikom zatvaranja prozora"
 
+#: src/Dialogs/Preferences/Pages/General.vala:91
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
 msgstr "Pretraga GNOME ljuske"
 
+#: src/Dialogs/Preferences/Pages/General.vala:92
 #: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
@@ -2855,12 +2852,48 @@ msgstr ""
 "Pretraži zadatke i projekte izravno iz GNOME ljuske. Aktiviraj u Postavke → "
 "Pretraga"
 
+#: src/Dialogs/Preferences/Pages/General.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:147
+msgid "Date and Time"
+msgstr "Datum i vrijeme"
+
+#: src/Dialogs/Preferences/Pages/General.vala:100
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "24h"
+msgstr "24 h"
+
+#: src/Dialogs/Preferences/Pages/General.vala:101
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "12h"
+msgstr "12 h"
+
+#: src/Dialogs/Preferences/Pages/General.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "Clock Format"
+msgstr "Format sata"
+
+#: src/Dialogs/Preferences/Pages/General.vala:120
+#: src/Dialogs/Preferences/Pages/General.vala:151
+msgid "Start of the Week"
+msgstr "Početak tjedna"
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+#: src/Dialogs/Preferences/Pages/General.vala:156
+msgid "Smart Date Recognition"
+msgstr "Pametno prepoznavanje datuma"
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+#: src/Dialogs/Preferences/Pages/General.vala:157
+msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
+msgstr "Automatsko otkrivanje datuma poput „sutra” ili „sljedeći tjedan”"
+
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
 msgid "Home View"
 msgstr "Početna stranica"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
 #: src/Dialogs/Preferences/PreferencesWindow.vala:127
 msgid "Quick Add"
 msgstr "Brzo dodavanje"
@@ -2909,6 +2942,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Naredba je kopirana u međuspremnik"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 #: src/Dialogs/Preferences/PreferencesWindow.vala:91
 msgid "Sidebar"
 msgstr "Bočni stupac"
@@ -2933,37 +2967,165 @@ msgstr "Prikaži filtre u jednostavnom popisu umjesto u rešetki"
 msgid "Show in Sidebar"
 msgstr "Prikaži u bočnoj traci"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
-msgid "Custom Sort Order"
-msgstr "Prilagođeni redoslijed razvrstavanja"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
-#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
-msgid "Alphabetically"
-msgstr "Abecednim redom"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
-msgid "Sort by"
-msgstr "Razvrstaj po"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
-msgid "Ascending"
-msgstr "Uzlazno"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
-msgid "Descending"
-msgstr "Silazno"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
-msgid "Ordered"
-msgstr "Razvrstano"
-
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:110
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "Prikaze možeš razvrstati povlačenjem i ispuštanjem"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:90
+msgid "Task Settings"
+msgstr "Postavke zadatka"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
+#: src/Dialogs/Preferences/Pages/General.vala:48
+msgid "Complete Instantly"
+msgstr "Završi trenutno"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
+#: src/Dialogs/Preferences/Pages/General.vala:49
+msgid "Complete with Undo"
+msgstr "Završi s funkcijom Poništi"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
+#: src/Dialogs/Preferences/Pages/General.vala:52
+msgid "Task Completion"
+msgstr "Završetak zadatka"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
+#: src/Dialogs/Preferences/Pages/General.vala:53
+msgid "Choose how tasks behave when marked as complete"
+msgstr "Odaberi ponašanja zadataka kada su označeni kao završeni"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 1"
+msgstr "Prioritet 1"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 2"
+msgstr "Prioritet 2"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 3"
+msgstr "Prioritet 3"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
+#: src/Dialogs/Preferences/Pages/General.vala:43
+msgid "Default Priority"
+msgstr "Standardni prioritet"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:68
+msgid "Cross Out Completed Tasks"
+msgstr "Prekriži završene zadatke"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "Start"
+msgstr "Započni"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "New Task Position"
+msgstr "Pozicija novog zadatka"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
+#: src/Dialogs/Preferences/Pages/General.vala:70
+msgid "Always Show Completed Sub-Tasks"
+msgstr "Uvijek prikaži završene podzadatke"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
+#: src/Dialogs/Preferences/Pages/General.vala:71
+msgid "Keep all completed subtasks visible without collapsing them"
+msgstr "Zadrži sve završene podzatake vidljivima bez sažimanja"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Task Complete Tone"
+msgstr "Zvuk završetka zadatka"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Play a sound when tasks are completed"
+msgstr "Reproduciraj zvuk kada se zadaci završe"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:91
+msgid "Open Tasks in Sidebar View"
+msgstr "Otvori zadatke u prikazu bočne trake"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
+#: src/Dialogs/Preferences/Pages/General.vala:92
+msgid ""
+"Always display task details in the sidebar instead of expanding in list view."
+msgstr ""
+"Detalje zadatka prikaži uvijek u bočnoj traci umjesto proširivanja u prikazu "
+"popisa."
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:80
+msgid "Single Task Focus Mode"
+msgstr "Modus fokusiranja na jedan zadatak"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:81
+msgid "Allow only one task to be expanded at a time in list view"
+msgstr "Dozvoli proširivanje samo jednog zadatka u prikazu popisa"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Enable Markdown Formatting"
+msgstr "Uključi Markdown fomatiranje"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Toggle Markdown support for tasks on or off"
+msgstr "Uključi/isključi Markdown podršku za zadatke"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
+#: src/Dialogs/Preferences/Pages/General.vala:96
+msgid "Always Show Details Sidebar"
+msgstr "Uvijek prikaži bočnu traku s detaljima"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
+#: src/Dialogs/Preferences/Pages/General.vala:97
+msgid ""
+"Keep the details sidebar always visible for faster task navigation, without "
+"repeatedly opening and closing it"
+msgstr ""
+"Zadrži bočnu traku s detaljima uvijek vidljivom za bržu navigaciju zadacima, "
+"bez stalnog otvaranja i zatvaranja"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Enable Spell Checking"
+msgstr "Aktiviraj provjeru pravopisa"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Check spelling in task descriptions and notes"
+msgstr "Provjeri pravopis u opisima zadataka i bilješkama"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
+#: src/Dialogs/Project.vala:237
+msgid "Enabled"
+msgstr "Uključeno"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
+msgid "Automatic reminders"
+msgstr "Automatski podsjetnici"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
+msgid ""
+"When enabled, a reminder before the task’s due time will be added by default."
+msgstr ""
+"Kada je uključeno, standardno će se dodati podsjetnik prije roka zadatka."
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/MainWindow.vala:848 src/MainWindow.vala:856
 msgid "Preferences"
 msgstr "Osobitosti"
 
@@ -2976,102 +3138,127 @@ msgid "Set the view shown at first launch"
 msgstr "Postavi prikaz koji se prikazuje pri prvom pokretanju"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
-msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgid "Customize to your liking"
+msgstr "Prilagodite po svom ukusu"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:101
 #: src/Dialogs/Preferences/PreferencesWindow.vala:92
 msgid "Customize your sidebar"
 msgstr "Prilagodi bočnu traku"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:122
 #: src/Dialogs/Preferences/PreferencesWindow.vala:113
 msgid "Manage which calendars are shown"
 msgstr ""
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:137
 #: src/Dialogs/Preferences/PreferencesWindow.vala:128
 msgid "Adding to-do's from anywhere"
 msgstr "Dodavanje zadataka s bilo kojeg mjesta"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:148
 #: src/Dialogs/Preferences/PreferencesWindow.vala:139
 msgid "Backup or migrate from Planner."
 msgstr "Spremi sigurnosnu kopiju ili migriraj iz Plannera."
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:154
 #: src/Dialogs/Preferences/PreferencesWindow.vala:145
 msgid "Create Tutorial Project"
 msgstr "Stvori projekt za vježbu"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:155
 #: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Nauči aplikaciju korak po korak s kratkim projektom za vježbu"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
 #: src/Dialogs/Preferences/PreferencesWindow.vala:167
 msgid "Want to buy me a drink?"
 msgstr "Želiš li mi platiti piće?"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:187
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
 msgid "Report Issue or Request Feature"
 msgstr "Prijavi problem ili zatraži funkciju"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 #: src/Dialogs/Preferences/PreferencesWindow.vala:178
 msgid "Share bugs or ideas on GitHub"
 msgstr "Dijeli greške ili ideje na GitHub-u"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
 #: src/Dialogs/Preferences/PreferencesWindow.vala:204
 msgid "Get Involved"
 msgstr "Uključi se"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
 msgid "Reach Us"
 msgstr "Javi nam se"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Contact Us"
 msgstr "Kontaktiraj nas"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 #: src/Dialogs/Preferences/PreferencesWindow.vala:221
 msgid "Request a feature or ask us anything"
 msgstr "Zatraži funkciju ili nas pitaj bilo što"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:247
 #: src/Dialogs/Preferences/PreferencesWindow.vala:237
 msgid "Tweet Us"
 msgstr "Pošalji nam tweet"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:248
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 #: src/Dialogs/Preferences/PreferencesWindow.vala:238
 #: src/Dialogs/Preferences/PreferencesWindow.vala:268
 msgid "Share some love"
 msgstr "Dijeli nešto ljubavi"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:262
 #: src/Dialogs/Preferences/PreferencesWindow.vala:252
 msgid "Discord"
 msgstr "Discord"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:263
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Discuss and share your feedback"
 msgstr "Raspravljaj i dijeli svoje povratne informacije"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:277
 #: src/Dialogs/Preferences/PreferencesWindow.vala:267
 msgid "Mastodon"
 msgstr "Mastodon"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:296
 #: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Privatnost"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:303
 #: src/Dialogs/Preferences/PreferencesWindow.vala:293
 msgid "We have nothing on you"
 msgstr "Nemamo nikakve podatke o tebi"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:309
 #: src/Dialogs/Preferences/PreferencesWindow.vala:299
 msgid "Delete App Data"
 msgstr "Ukloni podatke aplikacije"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:318
 #: src/Dialogs/Preferences/PreferencesWindow.vala:308
 msgid "A tutorial project has been created"
 msgstr "Stvoren je projekt za vježbe"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:334
 #: src/Dialogs/Preferences/PreferencesWindow.vala:324
 msgid "Delete All Data?"
 msgstr "Izbrisati sve podatke?"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:335
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Nepovratno briše sve tvoje popise, zadatke i podsjetnike"
@@ -3090,7 +3277,7 @@ msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:859
+#: src/MainWindow.vala:865 src/MainWindow.vala:851 src/MainWindow.vala:859
 msgid "Summary & Productivity"
 msgstr "Sažetak i produktivnost"
 
@@ -3145,7 +3332,7 @@ msgstr "Produktivnost"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:958
+#: src/MainWindow.vala:964 src/MainWindow.vala:950 src/MainWindow.vala:958
 msgid "See More"
 msgstr "Pogledaj više"
 
@@ -3216,7 +3403,8 @@ msgid "Pending"
 msgstr "Na čekanju"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:161
+#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
+#: src/Views/Today.vala:161
 msgid "Overdue"
 msgstr "Prekoračen rok"
 
@@ -3228,7 +3416,8 @@ msgstr "Napredak"
 msgid "New Project"
 msgstr "Novi projekt"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:703
+#: src/Views/Project/Project.vala:395 src/Layouts/ProjectRow.vala:736
 #: src/Views/Project/Project.vala:400
 msgid "Edit Project"
 msgstr "Uredi projekt"
@@ -3252,10 +3441,6 @@ msgstr "Aktualiziraj projekt"
 #: src/Dialogs/Project.vala:236
 msgid "Global Default"
 msgstr "Globalna zadana vrijednost"
-
-#: src/Dialogs/Project.vala:237
-msgid "Enabled"
-msgstr "Uključeno"
 
 #: src/Dialogs/Project.vala:238
 msgid "Disabled"
@@ -3282,8 +3467,12 @@ msgid "Project added successfully!"
 msgstr "Projekt je uspješno dodan!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
+#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
+#: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemRow.vala:1435
 msgid "Move"
 msgstr "Premjesti"
 
@@ -3304,8 +3493,9 @@ msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "Brzo zamijeni projekte i prikaze, pronađi zadatke, pretraži po etiketama"
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:730
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:623
+#: src/Layouts/SectionRow.vala:716 src/Layouts/SectionRow.vala:720
+#: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "Uredi odjeljak"
 
@@ -3326,54 +3516,75 @@ msgstr "Aktualiziraj odjeljak"
 msgid "Section added"
 msgstr "Odjeljak je dodan"
 
-#: src/Layouts/HeaderBar.vala:94
+#: src/Layouts/HeaderBar.vala:79 src/Layouts/HeaderBar.vala:94
 msgid "Open/Close Sidebar"
 msgstr "Otvori/zatvori bočnu traku"
 
-#: src/Layouts/HeaderBar.vala:149
-msgid "Open in New Window"
-msgstr ""
-
-#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
+#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
+#: src/Layouts/ItemRow.vala:1264 src/Layouts/ItemRow.vala:1258
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
+#: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:836
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1263
 #: src/Layouts/ItemRow.vala:1278
 msgid "Unpin"
 msgstr "Otkvači"
 
-#: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:674
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Završeno. Sljedeće pojavljivanje: %s"
 
+#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemRow.vala:1280
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 msgid "Add Subtask"
 msgstr "Dodaj podzadatak"
 
+#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 msgid "Edit"
 msgstr "Uredi"
 
-#: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
-#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
+#: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:396
+#: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1429
+#: src/Layouts/SectionRow.vala:723 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemBoard.vala:860
+#: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1434
 #: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:401
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
+#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1277
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1434
+#: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1439
 msgid "Delete Task"
 msgstr "Izbriši zadatak"
 
+#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
+#: src/Layouts/ItemRow.vala:1990 src/Layouts/ItemRow.vala:1989
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 msgid "Order changed to 'Custom sort order'"
 msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
+#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
+#: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #, c-format
 msgid "%s was deleted"
 msgstr "%s je izbrisan"
 
+#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
+#: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 msgid "Undo"
 msgstr "Poništi"
@@ -3382,47 +3593,64 @@ msgstr "Poništi"
 msgid "Add Subtasks"
 msgstr "Dodaj podzadatke"
 
-#: src/Layouts/ItemRow.vala:1092
+#: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 msgid "Hide Sub-tasks"
 msgstr "Sakrij podzadatke"
 
-#: src/Layouts/ItemRow.vala:1092
+#: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
+#: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 msgid "Show Sub-tasks"
 msgstr "Prikaži podzadatke"
 
+#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
+#: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
+#: src/Layouts/ItemRow.vala:1430
 msgid "Use as a Note"
 msgstr "Koristi kao bilješku"
 
-#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:330 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemRow.vala:1433
 #: src/Widgets/MultiSelectToolbar.vala:338
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u međuspremnik"
 
-#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1436
 msgid "Export as .ics"
 msgstr "Izvezi kao .ics"
 
-#: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
+#: src/Layouts/ItemRow.vala:1444
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
+#: src/Layouts/ItemRow.vala:1446
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1684
+#: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
+#: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1880
+#: src/Layouts/ItemRow.vala:1853 src/Layouts/ItemRow.vala:1867
+#: src/Layouts/ItemRow.vala:1866 src/Layouts/ItemRow.vala:1880
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3446,8 +3674,10 @@ msgstr "Proširi opis"
 msgid "Are you sure you want to delete?"
 msgstr "Stvarno želiš izbrisati?"
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:601
-#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
+#: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:848
+#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
 msgid "Sorting"
 msgstr "Razvrstavanje"
 
@@ -3455,75 +3685,96 @@ msgstr "Razvrstavanje"
 msgid "Project"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:608
-#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
+#: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:854
+#: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
 msgid "Date Added"
 msgstr "Datum dodavanja"
 
-#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:609
-#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
+#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:855
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 msgid "Date Modified"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:612
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
+#: src/Views/Project/Project.vala:612
 msgid "Ascending Order"
 msgstr "Uzlazni redoslijed"
 
-#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:618
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:618
 msgid "Duedate"
 msgstr "Datum roka"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:621
+#: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:621
 msgid "All (default)"
 msgstr "Sve (standardno)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 msgid "This Week"
 msgstr "Ovaj tjedan"
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 msgid "Next 7 Days"
 msgstr "Sljedećih 7 dana"
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 msgid "This Month"
 msgstr "Ovaj mjesec"
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 msgid "Next 30 Days"
 msgstr "Sljedećih 30 dana"
 
-#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:633
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
+#: src/Views/Scheduled/Scheduled.vala:244 src/Views/Today.vala:863
+#: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
 msgid "P1"
 msgstr "P1"
 
-#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:639
-#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
+#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:869
+#: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
 msgid "P2"
 msgstr "P2"
 
-#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:645
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
+#: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:875
+#: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
 msgid "P3"
 msgstr "P3"
 
-#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:651
-#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
+#: src/Views/Scheduled/Scheduled.vala:262 src/Views/Today.vala:881
+#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
 msgid "P4"
 msgstr "P4"
 
-#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:658
-#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
+#: src/Views/Scheduled/Scheduled.vala:269 src/Views/Today.vala:888
+#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
 msgid "Filter by Labels"
 msgstr "Filtriraj po etiketama"
 
-#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:707
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
+#: src/Views/Project/Project.vala:707
 msgid "Sort By"
 msgstr "Razvrstaj po"
 
@@ -3531,41 +3782,45 @@ msgstr "Razvrstaj po"
 msgid "Delete Label"
 msgstr "Izbriši etiketu"
 
+#: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:246
 #: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr ""
 "Redoslijed projekta je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
+#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Remove From Favorites"
 msgstr "Ukloni iz favorita"
 
+#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Add to Favorites"
 msgstr "Dodaj u favorite"
 
-#: src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:705 src/Layouts/ProjectRow.vala:738
 msgid "Refresh"
 msgstr "Osvježi"
 
-#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
-#: src/Widgets/ProjectItemRow.vala:154
+#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:408
+#: src/Widgets/ProjectItemRow.vala:154 src/Layouts/ProjectRow.vala:741
+#: src/Views/Project/Project.vala:413
 msgid "Delete Project"
 msgstr "Izbriši projekt"
 
-#: src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:711 src/Layouts/ProjectRow.vala:744
 msgid "Share"
 msgstr "Dijeli"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:712 src/Layouts/ProjectRow.vala:745
 msgid "Send by E-Mail"
 msgstr "Pošalji e-poštom"
 
-#: src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:713 src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
 msgstr "Izvezi kao PDF"
 
-#: src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
 msgstr "Projekt je izvezen kao PDF"
 
@@ -3578,29 +3833,38 @@ msgid "Add tasks"
 msgstr "Dodaj zadatke"
 
 #: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
-#: src/Views/Filter.vala:186
+#: src/Views/Filter.vala:185 src/Views/Filter.vala:186
 msgid "Load more"
 msgstr "Učitaj više"
 
+#: src/Layouts/SectionBoard.vala:604 src/Layouts/SectionRow.vala:672
+#: src/Widgets/SubItems.vala:422 src/Layouts/SectionRow.vala:676
 #: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
 #: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "završeni zadaci"
 
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
+#: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:717
+#: src/Layouts/SectionRow.vala:721 src/Layouts/SectionBoard.vala:630
+#: src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr "Premjesti odjeljak"
 
-#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
+#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:720
+#: src/Layouts/SectionRow.vala:724 src/Layouts/SectionBoard.vala:633
+#: src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr "Prikaži završene zadatke"
 
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:723
+#: src/Widgets/SectionItemRow.vala:186 src/Layouts/SectionRow.vala:727
 #: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
-#: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr "Izbriši odjeljak"
 
-#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:547
+#: src/Layouts/SectionRow.vala:675 src/Views/Filter.vala:542
+#: src/Layouts/SectionRow.vala:679 src/Views/Filter.vala:546
+#: src/Views/Filter.vala:547 src/Layouts/SectionRow.vala:689
 msgid "No more tasks"
 msgstr ""
 
@@ -3660,26 +3924,30 @@ msgstr "Zadatak je promijenjen na jednom drugom uređaju"
 msgid "Sync Now"
 msgstr "Sinkroniziraj sada"
 
-#: src/MainWindow.vala:880
+#: src/MainWindow.vala:886 src/MainWindow.vala:872 src/MainWindow.vala:880
 msgid "About Planify"
 msgstr "O aplikaciji Planify"
 
-#: src/MainWindow.vala:955
+#: src/MainWindow.vala:961 src/MainWindow.vala:947 src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Ups! Nešto se dogodilo"
 
-#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1002 src/MainWindow.vala:1010 src/MainWindow.vala:1008
 msgid "Task completed"
 msgstr "Zadatak završen"
 
+#: src/MainWindow.vala:981 src/MainWindow.vala:1003 src/MainWindow.vala:1011
 #: src/MainWindow.vala:1009
 msgid "View"
 msgstr "Prikaz"
 
+#: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
 #: src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "Provjera integriteta baze podataka nije uspjela"
 
+#: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
 #: src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
@@ -3703,6 +3971,7 @@ msgstr ""
 "Nakon resetiranja možeš obnoviti bazu podataka pomoću prethodno izrađene "
 "sigurnosne kopije. Hvala na strpljenju"
 
+#: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
 #: src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "Resetiraj bazu podataka"
@@ -3736,23 +4005,24 @@ msgstr "Ponovo pokreni sada"
 msgid "Planify Backup Files"
 msgstr "Datoteke sigurnosnih kopija aplikacije Planify"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:203 src/Services/Notification.vala:204
 msgid "10m Snooze"
 msgstr "Odgoda alarma za 10 min"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:205 src/Services/Notification.vala:206
 msgid "30m Snooze"
 msgstr "Odgoda alarma za 30 min"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:207 src/Services/Notification.vala:208
 msgid "1h Snooze"
 msgstr "Odgoda alarma za 1 sat"
 
-#: src/Utils/TaskUtils.vala:149
+#: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
-#: src/Views/Filter.vala:120 src/Views/Filter.vala:777
+#: src/Views/Filter.vala:120 src/Views/Filter.vala:772
+#: src/Views/Filter.vala:776 src/Views/Filter.vala:777
 msgid "All Projects"
 msgstr "Svi projekti"
 
@@ -3762,48 +4032,64 @@ msgstr "Svi projekti"
 msgid "View Option Menu"
 msgstr "Prikaz izbornika opcija"
 
-#: src/Views/Filter.vala:207 src/Views/Filter.vala:768
-#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:280
+#: src/Views/Filter.vala:206 src/Views/Filter.vala:763
+#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:270
 #: src/Views/Project/Board.vala:121 src/Views/Project/List.vala:117
-#: src/Views/Today.vala:311
+#: src/Views/Today.vala:310 src/Views/Filter.vala:767
+#: src/Views/Label/Label.vala:274 src/Views/Today.vala:311
+#: src/Views/Filter.vala:207 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:280
 msgid "Add Some Tasks"
 msgstr "Dodaj neke zadatke"
 
-#: src/Views/Filter.vala:208 src/Views/Filter.vala:769
-#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:281
+#: src/Views/Filter.vala:207 src/Views/Filter.vala:764
+#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:271
 #: src/Views/Project/Board.vala:122 src/Views/Project/List.vala:118
-#: src/Views/Today.vala:312
+#: src/Views/Today.vala:311 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:275 src/Views/Today.vala:312
+#: src/Views/Filter.vala:208 src/Views/Filter.vala:769
+#: src/Views/Label/Label.vala:281
 msgid "Press 'a' to create a new task"
 msgstr "Pritisni 'a' za stvaranje novog zadatka"
 
+#: src/Views/Filter.vala:539 src/Views/Filter.vala:543
 #: src/Views/Filter.vala:544
 msgid "tasks"
 msgstr "zadaci"
 
+#: src/Views/Filter.vala:754 src/Views/Filter.vala:758
 #: src/Views/Filter.vala:759
 msgid "No completed tasks"
 msgstr "Nema završenih zadataka"
 
+#: src/Views/Filter.vala:755 src/Views/Filter.vala:759
 #: src/Views/Filter.vala:760
 msgid "No tasks found for the selected projects"
 msgstr "Nije pronađen nijedan zadatak za odabrane projekte"
 
+#: src/Views/Filter.vala:757 src/Views/Filter.vala:761
 #: src/Views/Filter.vala:762
 msgid "All tasks completed!"
 msgstr "Svi zadaci su završeni!"
 
+#: src/Views/Filter.vala:758 src/Views/Filter.vala:762
 #: src/Views/Filter.vala:763
 msgid "Great job, nothing left to do 🎉"
 msgstr "Odličan posao, nema ničega za obaviti 🎉"
 
+#: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
+#: src/Views/Filter.vala:764 src/Views/Label/Label.vala:271
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 msgid "No tasks found"
 msgstr "Nije pronađen nijedan zadatak"
 
+#: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
+#: src/Views/Filter.vala:765 src/Views/Label/Label.vala:272
 #: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 msgid "No tasks match the selected filters"
 msgstr "Nijedan zadatak ne odgovara odabranim filtrima"
 
+#: src/Views/Filter.vala:774 src/Views/Filter.vala:778
 #: src/Views/Filter.vala:779
 #, c-format
 msgid "%d Project"
@@ -3812,6 +4098,7 @@ msgstr[0] "%d projekt"
 msgstr[1] "%d projekta"
 msgstr[2] "%d projekata"
 
+#: src/Views/Filter.vala:803 src/Views/Filter.vala:807
 #: src/Views/Filter.vala:808
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
@@ -3819,6 +4106,7 @@ msgstr[0] "Izbriši završeni zadatak"
 msgstr[1] "Izbriši završene zadatke"
 msgstr[2] "Izbriši završene zadatke"
 
+#: src/Views/Filter.vala:808 src/Views/Filter.vala:812
 #: src/Views/Filter.vala:813
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
@@ -3836,11 +4124,11 @@ msgstr "Nema dostupnih etiketa. Stvori etiketu klikom na gumb '+'"
 msgid "All labels are hidden by the filter"
 msgstr "Sve etikete su skrivene filterom"
 
-#: src/Views/Label/Labels.vala:149
+#: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
 msgid "Only Active Projects"
 msgstr "Samo aktivni projekti"
 
-#: src/Views/Label/Labels.vala:150
+#: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 "Prikaži samo etikete koje koriste zadaci u aktivnim (nearhiviranim) "
@@ -3862,7 +4150,8 @@ msgstr ""
 msgid "Schedule"
 msgstr "Termin"
 
-#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:401
+#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
+#: src/Views/Project/List.vala:401
 msgid "When?"
 msgstr "Kada?"
 
@@ -3874,63 +4163,68 @@ msgstr "Dodaj neke zadatke. Pritisni 'a' za stvaranje novog zadatka"
 msgid "Project Actions"
 msgstr "Radnje projekta"
 
-#: src/Views/Project/Project.vala:262
+#: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
 msgid "New Task"
 msgstr "Novi zadatak"
 
-#: src/Views/Project/Project.vala:370
+#: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
+#: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 msgid "Project Deadline"
 msgstr "Rok projekta"
 
-#: src/Views/Project/Project.vala:407
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
 msgid "Select"
 msgstr "Odaberi"
 
-#: src/Views/Project/Project.vala:408
+#: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
 msgid "Paste"
 msgstr "Umetni"
 
+#: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
 #: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
 msgid "Expand All"
 msgstr "Proširi sve"
 
-#: src/Views/Project/Project.vala:532
+#: src/Views/Project/Project.vala:527 src/Views/Project/Project.vala:532
 msgid "Collapse All"
 msgstr "Sažmi sve"
 
-#: src/Views/Project/Project.vala:583
+#: src/Views/Project/Project.vala:573 src/Views/Project/Project.vala:583
 msgid "List"
 msgstr "Popis"
 
-#: src/Views/Project/Project.vala:589
+#: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:589
 msgid "Board"
 msgstr "Ploča"
 
-#: src/Views/Project/Project.vala:604
+#: src/Views/Project/Project.vala:594 src/Views/Project/Project.vala:604
 msgid "Custom sort order"
 msgstr "Prilagođeni redoslijed razvrstavanja"
 
-#: src/Views/Project/Project.vala:662 src/Views/Today.vala:917
+#: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
+#: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
 msgid "Show Completed"
 msgstr "Prikaži završene"
 
-#: src/Views/Project/Project.vala:663 src/Views/Today.vala:918
+#: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
+#: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
 msgid "Display completed tasks in the list"
 msgstr "Prikaži završene zadatke u popisu"
 
-#: src/Views/Project/Project.vala:669
+#: src/Views/Project/Project.vala:659 src/Views/Project/Project.vala:669
 msgid "Search completed tasks"
 msgstr "Traži dovršene zadatke"
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:169
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
+#: src/Views/Today.vala:169
 msgid "Reschedule"
 msgstr "Promijeni termin"
 
-#: src/Views/Today.vala:902
+#: src/Views/Today.vala:897 src/Views/Today.vala:902
 msgid "Me"
 msgstr "Ja"
 
@@ -4175,10 +4469,12 @@ msgstr "Završeno"
 msgid "Move to Project"
 msgstr "Premjesti u projekt"
 
+#: src/Widgets/MultiSelectToolbar.vala:328
 #: src/Widgets/MultiSelectToolbar.vala:336
 msgid "Mark as Completed"
 msgstr "Označi kao završeno"
 
+#: src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:382
 #, c-format
 msgid "%d task copied to clipboard"
@@ -4187,14 +4483,17 @@ msgstr[0] "%d zadatak je kopiran u međuspremnik"
 msgstr[1] "%d zadatka su kopirana u međuspremnik"
 msgstr[2] "%d zadataka je kopirano u međuspremnik"
 
+#: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:393
 msgid "Delete To-Do"
 msgstr "Izbriši zadatak"
 
+#: src/Widgets/MultiSelectToolbar.vala:386
 #: src/Widgets/MultiSelectToolbar.vala:394
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Stvarno želiš izbrisati ovaj zadatak?"
 
+#: src/Widgets/MultiSelectToolbar.vala:389
 #: src/Widgets/MultiSelectToolbar.vala:397
 #, c-format
 msgid "Delete %d To-Do"
@@ -4203,6 +4502,7 @@ msgstr[0] "Izbriši %d zadatak"
 msgstr[1] "Izbriši %d zadatka"
 msgstr[2] "Izbriši %d zadataka"
 
+#: src/Widgets/MultiSelectToolbar.vala:395
 #: src/Widgets/MultiSelectToolbar.vala:403
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
@@ -4211,6 +4511,7 @@ msgstr[0] "Stvarno želiš izbrisati ovaj %d zadatak?"
 msgstr[1] "Stvarno želiš izbrisati ova %d zadatka?"
 msgstr[2] "Stvarno želiš izbrisati ovih %d zadataka?"
 
+#: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
 #, c-format
 msgid "%d task moved to %s"
@@ -4223,7 +4524,7 @@ msgstr[2] "%d zadataka je premješteno u %s"
 msgid "New version available!"
 msgstr "Dostupna je nova verzija!"
 
-#: src/Widgets/NewVersionPopup.vala:67
+#: src/Widgets/NewVersionPopup.vala:66 src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4231,11 +4532,11 @@ msgstr ""
 "Aktualiziraj sada i uživaj u najnovijim poboljšanjima, ispravcima "
 "programskih grešaka i novim funkcijama koje Planify čine još boljim"
 
-#: src/Widgets/NewVersionPopup.vala:74
+#: src/Widgets/NewVersionPopup.vala:73 src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Aktualiziraj sada"
 
-#: src/Widgets/NewVersionPopup.vala:99
+#: src/Widgets/NewVersionPopup.vala:98 src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Odbaci"
 
@@ -4247,7 +4548,7 @@ msgstr ""
 msgid "Unarchive"
 msgstr "Dearhiviraj"
 
-#: src/Widgets/SubItems.vala:562
+#: src/Widgets/SubItems.vala:556 src/Widgets/SubItems.vala:562
 msgid "No subtasks added yet. Get started!"
 msgstr "Još nema dodanih podzadataka. Započni!"
 
@@ -4407,51 +4708,82 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
 
-#~ msgid "DE Integration"
-#~ msgstr "DE integracija"
+#: src/Layouts/HeaderBar.vala:149
+msgid "Open in New Window"
+msgstr ""
 
-#~ msgid "Task Settings"
-#~ msgstr "Postavke zadatka"
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
+msgid "System"
+msgstr ""
 
-#~ msgid "Automatic reminders"
-#~ msgstr "Automatski podsjetnici"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
 
-#~ msgid ""
-#~ "When enabled, a reminder before the task’s due time will be added by "
-#~ "default."
-#~ msgstr ""
-#~ "Kada je uključeno, standardno će se dodati podsjetnik prije roka zadatka."
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
 
-#~ msgid "Customize to your liking"
-#~ msgstr "Prilagodite po svom ukusu"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
 
-#~ msgid "Use System Settings"
-#~ msgstr "Korisit postavke sustava"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
 
-#~ msgid "Select theme"
-#~ msgstr "Odaberi temu"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
 
-#~ msgid "Light Style"
-#~ msgstr "Svijetli stil"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
 
-#~ msgid "Clean light theme"
-#~ msgstr "Čista svijetla tema"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
 
-#~ msgid "Dark Style"
-#~ msgstr "Tamni stil"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
 
-#~ msgid "Elegant dark theme"
-#~ msgstr "Elegantna tamna tema"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
 
-#~ msgid "Dark Blue Style"
-#~ msgstr "Tamnoplavi stil"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
 
-#~ msgid "Professional blue theme"
-#~ msgstr "Profesionalna plava tema"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
 
-#~ msgid "Custom themes are not available when using the system light theme"
-#~ msgstr ""
-#~ "Prilagođene teme nisu dostupne kada se koristi svijetla tema sustava"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+msgid "Tasks, reminders, dates and system"
+msgstr ""
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
