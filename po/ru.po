@@ -218,8 +218,8 @@ msgstr "выполнено"
 msgid "logbook"
 msgstr "журнал действий"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:625
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
@@ -290,7 +290,7 @@ msgstr "запланировано"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
@@ -349,7 +349,7 @@ msgid "Task exported successfully"
 msgstr "Задача успешно экспортирована"
 
 # c-format
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Перемещено в %s"
@@ -370,7 +370,7 @@ msgstr "Это действие не может быть отменено"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -918,15 +918,15 @@ msgstr "%b"
 msgid "Berry Red"
 msgstr "Ягодно-красный"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:44 src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "Красный"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:45 src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "Оранжевый"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:46 src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "Жёлтый"
 
@@ -938,7 +938,7 @@ msgstr "Оливковый"
 msgid "Lime Green"
 msgstr "Лайм"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:49 src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "Зелёный"
 
@@ -946,7 +946,7 @@ msgstr "Зелёный"
 msgid "Mint Green"
 msgstr "Мятно-зелёный"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:51 src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr "Зеленовато-голубой"
 
@@ -958,7 +958,7 @@ msgstr "Небесно-голубой"
 msgid "Light Blue"
 msgstr "Светло-голубой"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:54 src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "Синий"
 
@@ -994,48 +994,56 @@ msgstr "Серый"
 msgid "Taupe"
 msgstr "Тауп"
 
-#: core/Utils/Util.vala:220
+#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "Светлый"
 
-#: core/Utils/Util.vala:223
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+msgid "System"
+msgstr ""
+
+#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "Тёмный"
 
-#: core/Utils/Util.vala:226
-msgid "Dark Blue"
-msgstr "Тёмно-синий"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
 
-#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "Нет"
 
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Сегодня + входящие"
 
-#: core/Utils/Util.vala:481
+#: core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Удалить все"
 
-#: core/Utils/Util.vala:504
+#: core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "Процесс завершён, нужно снова запустить Planify."
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "ОК"
 
-#: core/Utils/Util.vala:616
+#: core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "На этом компьютере"
 
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Встречайте Planify"
 
-#: core/Utils/Util.vala:644
+#: core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1045,20 +1053,20 @@ msgstr ""
 "работе. Не стесняйтесь экспериментировать — вы всегда можете воссоздать "
 "проект в настройках."
 
-#: core/Utils/Util.vala:651
+#: core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Нажмите на эту задачу"
 
-#: core/Utils/Util.vala:652
+#: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr "Вы смотрите на задание! Выполните его, нажав на флажок слева. "
 
-#: core/Utils/Util.vala:657
+#: core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Создать новую задачу"
 
-#: core/Utils/Util.vala:658
+#: core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1066,21 +1074,21 @@ msgstr ""
 "Сейчас ваша очередь! Нажмите кнопку «+» в нижней части проекта, введите все "
 "оставшиеся данные и нажмите кнопку «Добавить задачу»."
 
-#: core/Utils/Util.vala:663
+#: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Запланируйте это задание на сегодня или позже"
 
-#: core/Utils/Util.vala:664
+#: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Нажмите кнопку календаря внизу, чтобы решить, когда выполнить это задание."
 
-#: core/Utils/Util.vala:669
+#: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Организуйте свои задания"
 
-#: core/Utils/Util.vala:670
+#: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1088,11 +1096,11 @@ msgstr ""
 "Чтобы изменить список, нажмите и удерживайте задание, а затем перетащите его "
 "на нужное место."
 
-#: core/Utils/Util.vala:675
+#: core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Создайте проект"
 
-#: core/Utils/Util.vala:676
+#: core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1100,11 +1108,11 @@ msgstr ""
 "Организуйте свои задания лучше. Перейдите на боковую панель, нажмите кнопку "
 "«+» в разделе «На этом компьютере» и добавьте собственный проект."
 
-#: core/Utils/Util.vala:681
+#: core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "Готово!"
 
-#: core/Utils/Util.vala:682
+#: core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1118,15 +1126,15 @@ msgstr ""
 "функции, указанные ниже.\n"
 "Мы надеемся, что вам понравится использовать Planify!"
 
-#: core/Utils/Util.vala:696
+#: core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "Настройте параметры приложения"
 
-#: core/Utils/Util.vala:704
+#: core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "Отобразите события календаря"
 
-#: core/Utils/Util.vala:705
+#: core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1134,11 +1142,11 @@ msgstr ""
 "Вы можете отображать события календаря вашей системы в Planify. Перейдите в "
 "«Настройки» 🡒 «Общие» 🡒 «События календаря», чтобы включить их."
 
-#: core/Utils/Util.vala:711
+#: core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "Включите синхронизацию со сторонними сервисами"
 
-#: core/Utils/Util.vala:712
+#: core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1146,15 +1154,15 @@ msgstr ""
 "Planify не только создаёт задачи локально, но и может синхронизироваться с "
 "вашей учётной записью Todoist. Перейдите в «Настройки» 🡒 «Учётные записи»."
 
-#: core/Utils/Util.vala:720
+#: core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "Повысьте свою продуктивность"
 
-#: core/Utils/Util.vala:728
+#: core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "Перетащите кнопку плюс!"
 
-#: core/Utils/Util.vala:729
+#: core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1163,11 +1171,11 @@ msgstr ""
 "кажется: она создана для перемещения. Перетащите её вверх, чтобы создать "
 "задачу там, где вам нужно."
 
-#: core/Utils/Util.vala:735
+#: core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "Добавьте метки к своим задачам!"
 
-#: core/Utils/Util.vala:736
+#: core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1175,11 +1183,11 @@ msgstr ""
 "Метки помогают упорядочивать и классифицировать задачи. Чтобы добавить "
 "метку, нажмите на кнопку метки внизу."
 
-#: core/Utils/Util.vala:742
+#: core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "Устанавливайте своевременные напоминания!"
 
-#: core/Utils/Util.vala:743
+#: core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1187,70 +1195,70 @@ msgstr ""
 "Получайте уведомления о важных задачах и событиях. Нажмите на кнопку с "
 "часами ниже, чтобы добавить напоминание."
 
-#: core/Utils/Util.vala:754
+#: core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️ Работа"
 
-#: core/Utils/Util.vala:760
+#: core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️ Учёба"
 
-#: core/Utils/Util.vala:766
+#: core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️ Делегировано"
 
-#: core/Utils/Util.vala:772
+#: core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️ Дом"
 
-#: core/Utils/Util.vala:778
+#: core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Ожидает продолжения"
 
-#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1373
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
 #: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Перемещение задач на доску Nextcloud Deck или с неё пока не поддерживается"
 
-#: core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Задача дублирована"
 
-#: core/Utils/Util.vala:1095
+#: core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Раздел дублирован"
 
-#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
+#: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Проект дублирован"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "В указанное время"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "За 10 минут"
 
-#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "За 30 минут"
 
-#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "За 45 минут"
 
-#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "За 1 час"
 
-#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "За 2 часа"
 
-#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "За 3 часа"
 
@@ -2405,72 +2413,66 @@ msgstr "Как получить токен"
 msgid "Synchronizing…"
 msgstr "Синхронизация…"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 msgid "Appearance"
 msgstr "Оформление"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:54
-msgid "Use System Settings"
-msgstr "Использовать настройки системы"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:69
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "Тёмно-синий"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr "Использовать системный акцентный цвет"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:79
-msgid "Select theme"
-msgstr "Выбрать тему"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:89
-msgid "Use Adwaita Colors"
-msgstr "Использовать цветовую схему Adwaita"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:90
-msgid "Use the standard GNOME colors in light and dark mode"
-msgstr "Использовать стандартные цвета GNOME в светлом и тёмном режимах"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:106
-msgid "Light Style"
-msgstr "Светлый стиль"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:107
-msgid "Clean light theme"
-msgstr "Чистая лёгкая тема"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:123
-msgid "Dark Style"
-msgstr "Тёмный стиль"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:124
-msgid "Elegant dark theme"
-msgstr "Элегантная тёмная тема"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:140
-msgid "Dark Blue Style"
-msgstr "Тёмно-синий стиль"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:141
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Professional blue theme"
-msgstr "Профессиональная голубая тема"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:157
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "Акцентный цвет"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:163
-msgid "Custom themes are not available when using the system light theme"
-msgstr ""
-"Пользовательские темы недоступны при использовании системной светлой темы"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:201
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Размер шрифта"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Not available with Adwaita colors"
-msgstr "Недоступно при использовании цветовой схемы Adwaita"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
@@ -3685,19 +3687,19 @@ msgstr "О Planify"
 msgid "Oops! Something happened"
 msgstr "Произошла ошибка"
 
-#: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Задача выполнена"
 
-#: src/MainWindow.vala:1011
+#: src/MainWindow.vala:1009
 msgid "View"
 msgstr "Обзор"
 
-#: src/MainWindow.vala:1049
+#: src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "Проверка целостности базы данных не выполнена"
 
-#: src/MainWindow.vala:1050
+#: src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3720,7 +3722,7 @@ msgstr ""
 "После сброса вы сможете восстановить любую резервную копию, созданную ранее. "
 "Благодарим вас за терпение"
 
-#: src/MainWindow.vala:1052
+#: src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "Сбросить базу данных"
 
@@ -4420,6 +4422,43 @@ msgstr "Открыть следующий проект"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Открыть предыдущий проект"
+
+#~ msgid "Use System Settings"
+#~ msgstr "Использовать настройки системы"
+
+#~ msgid "Select theme"
+#~ msgstr "Выбрать тему"
+
+#~ msgid "Use Adwaita Colors"
+#~ msgstr "Использовать цветовую схему Adwaita"
+
+#~ msgid "Use the standard GNOME colors in light and dark mode"
+#~ msgstr "Использовать стандартные цвета GNOME в светлом и тёмном режимах"
+
+#~ msgid "Light Style"
+#~ msgstr "Светлый стиль"
+
+#~ msgid "Clean light theme"
+#~ msgstr "Чистая лёгкая тема"
+
+#~ msgid "Dark Style"
+#~ msgstr "Тёмный стиль"
+
+#~ msgid "Elegant dark theme"
+#~ msgstr "Элегантная тёмная тема"
+
+#~ msgid "Dark Blue Style"
+#~ msgstr "Тёмно-синий стиль"
+
+#~ msgid "Professional blue theme"
+#~ msgstr "Профессиональная голубая тема"
+
+#~ msgid "Custom themes are not available when using the system light theme"
+#~ msgstr ""
+#~ "Пользовательские темы недоступны при использовании системной светлой темы"
+
+#~ msgid "Not available with Adwaita colors"
+#~ msgstr "Недоступно при использовании цветовой схемы Adwaita"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
