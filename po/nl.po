@@ -217,8 +217,8 @@ msgstr "afgewerkt"
 msgid "logbook"
 msgstr "logboek"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:625
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
@@ -289,7 +289,7 @@ msgstr "aankomend"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
@@ -348,7 +348,7 @@ msgid "Task exported successfully"
 msgstr "Taak succesvol geëxporteerd"
 
 # # c-format
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -369,7 +369,7 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:919
 #: core/Objects/Project.vala:981 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -923,15 +923,15 @@ msgstr "%b"
 msgid "Berry Red"
 msgstr "Bessenrood"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:44 src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "Rood"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:45 src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "Oranje"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:46 src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "Geel"
 
@@ -943,7 +943,7 @@ msgstr "Olijfgroen"
 msgid "Lime Green"
 msgstr "Lijmgroen"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:49 src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "Groen"
 
@@ -951,7 +951,7 @@ msgstr "Groen"
 msgid "Mint Green"
 msgstr "Muntgroen"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:51 src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr "Groenblauw"
 
@@ -963,7 +963,7 @@ msgstr "Hemelblauw"
 msgid "Light Blue"
 msgstr "Lichtblauw"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:54 src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "Blauw"
 
@@ -1000,48 +1000,56 @@ msgstr "Grijs"
 msgid "Taupe"
 msgstr "Taupe"
 
-#: core/Utils/Util.vala:220
+#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "Licht"
 
-#: core/Utils/Util.vala:223
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+msgid "System"
+msgstr ""
+
+#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "Donker"
 
-#: core/Utils/Util.vala:226
-msgid "Dark Blue"
-msgstr "Donkerblauw"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
 
-#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "Geen"
 
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Vandaag + Postvak"
 
-#: core/Utils/Util.vala:481
+#: core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Alles verwijderen"
 
-#: core/Utils/Util.vala:504
+#: core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "Proces afgerond, gelieve Planify opnieuw op te starten."
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:616
+#: core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "Op deze computer"
 
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Planify leren kennen"
 
-#: core/Utils/Util.vala:644
+#: core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1051,22 +1059,22 @@ msgstr ""
 "Voel je vrij om ermee te klooien - je kan het altijd herstellen in "
 "Voorkeuren."
 
-#: core/Utils/Util.vala:651
+#: core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Klik op deze taak"
 
-#: core/Utils/Util.vala:652
+#: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Dit is dus een taak! Markeer als afgerond door het linker vakje aan te "
 "vinken. "
 
-#: core/Utils/Util.vala:657
+#: core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Nieuwe taak aanmaken"
 
-#: core/Utils/Util.vala:658
+#: core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1074,22 +1082,22 @@ msgstr ""
 "Nu is het aan jou. Klik op de '+'-knop onderaan je project, voer een "
 "beschrijving in en druk op de 'Taak Toevoegen'-knop om op te slaan."
 
-#: core/Utils/Util.vala:663
+#: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Plan deze taak voor vandaag of een later moment"
 
-#: core/Utils/Util.vala:664
+#: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Druk op de kalenderknop onderaan om te bepalen tegen wanneer deze taak klaar "
 "moet zijn."
 
-#: core/Utils/Util.vala:669
+#: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Verander je taken van volgorde"
 
-#: core/Utils/Util.vala:670
+#: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1097,11 +1105,11 @@ msgstr ""
 "Om de lijst van volgorde te veranderen, houd je de muis ingedrukt op een "
 "taak en sleep je deze naar zijn nieuwe bestemming."
 
-#: core/Utils/Util.vala:675
+#: core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Maak een project aan"
 
-#: core/Utils/Util.vala:676
+#: core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1109,11 +1117,11 @@ msgstr ""
 "Deel je taken beter in! Ga naar het linkerpaneel en klik op de '+'-knop in "
 "de sectie 'Op deze computer' en voeg een eigen project toe."
 
-#: core/Utils/Util.vala:681
+#: core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "Je bent klaar!"
 
-#: core/Utils/Util.vala:682
+#: core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1127,16 +1135,16 @@ msgstr ""
 "functionaliteiten onderaan te leren.\n"
 "We hopen dat het gebruik van Planify je blij zal maken!"
 
-#: core/Utils/Util.vala:696
+#: core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "Stel je omgeving af"
 
-#: core/Utils/Util.vala:704
+#: core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "Toon je kalenderevenementen"
 
 # Assumed error "turn ir on" -> "turn it on"
-#: core/Utils/Util.vala:705
+#: core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1144,11 +1152,11 @@ msgstr ""
 "Je kan de kalenderevenementen uit je systeem ook in Planify weergeven. Ga "
 "naar 'Voorkeuren' 🡒 Algemeen 🡒 Kalenderevenementen om dit aan te zetten."
 
-#: core/Utils/Util.vala:711
+#: core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "Synchronisatie met diensten van derde partijen activeren"
 
-#: core/Utils/Util.vala:712
+#: core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1156,15 +1164,15 @@ msgstr ""
 "Planify maakt taken niet enkel lokaal aan, maar kan deze ook synchroniseren "
 "naar je Todoist-account. Navigeer hiervoor naar 'Voorkeuren' 🡒 'Accounts'."
 
-#: core/Utils/Util.vala:720
+#: core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "Wees productiever dan ooit tevoren"
 
-#: core/Utils/Util.vala:728
+#: core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "Sleep de plus-knop!"
 
-#: core/Utils/Util.vala:729
+#: core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1173,11 +1181,11 @@ msgstr ""
 "ziet: hij kan bewegen! Sleep deze naar een plaats waar je een taak wil "
 "aanmaken."
 
-#: core/Utils/Util.vala:735
+#: core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "Geef je taken een label!"
 
-#: core/Utils/Util.vala:736
+#: core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1185,11 +1193,11 @@ msgstr ""
 "Met labels kan je je workflow in Planify verbeteren. Om een label toe te "
 "voegen, klik je op de label-knop onderaan."
 
-#: core/Utils/Util.vala:742
+#: core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "Stel herinneringen op tijd in!"
 
-#: core/Utils/Util.vala:743
+#: core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1197,27 +1205,27 @@ msgstr ""
 "Ontvang meldingen over belangrijke taken of gebeurtenissen. Tik op de knop "
 "met klok symbool hieronder om een herinnering toe te voegen."
 
-#: core/Utils/Util.vala:754
+#: core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️ Werk"
 
-#: core/Utils/Util.vala:760
+#: core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️ School"
 
-#: core/Utils/Util.vala:766
+#: core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️ Gedelegeerd"
 
-#: core/Utils/Util.vala:772
+#: core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️ Thuis"
 
-#: core/Utils/Util.vala:778
+#: core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Opvolging"
 
-#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1373
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
 #: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1225,43 +1233,43 @@ msgstr ""
 "Taken van en naar een Nextcloud Deck-bord verplaatsen wordt nog niet "
 "ondersteund"
 
-#: core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Taak gedupliceerd"
 
-#: core/Utils/Util.vala:1095
+#: core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Onderverdeling gedupliceerd"
 
-#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
+#: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Project gedupliceerd"
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 msgid "At due time"
 msgstr "Met deadline"
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 msgid "10 minutes before"
 msgstr "10 minuten ervoor"
 
-#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 msgid "30 minutes before"
 msgstr "30 minuten ervoor"
 
-#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 msgid "45 minutes before"
 msgstr "45 minuten ervoor"
 
-#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 msgid "1 hour before"
 msgstr "1 uur ervoor"
 
-#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 msgid "2 hours before"
 msgstr "2 uren ervoor"
 
-#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 msgid "3 hours before"
 msgstr "3 uren ervoor"
 
@@ -2422,73 +2430,66 @@ msgstr "Zo verkrijg je je API-token"
 msgid "Synchronizing…"
 msgstr "Synchroniseren…"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:54
-msgid "Use System Settings"
-msgstr "Systeeminstellingen volgen"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:69
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "Donkerblauw"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr "Systeemaccentkleur gebruiken"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:79
-msgid "Select theme"
-msgstr "Thema selecteren"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:89
-msgid "Use Adwaita Colors"
-msgstr "Gebruik Adwaita kleuren"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:90
-msgid "Use the standard GNOME colors in light and dark mode"
-msgstr "Gebruik de standaard GNOME-kleuren in de lichte en donkere modus"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:106
-msgid "Light Style"
-msgstr "Lichte stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:107
-msgid "Clean light theme"
-msgstr "Strak licht thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:123
-msgid "Dark Style"
-msgstr "Donkere stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:124
-msgid "Elegant dark theme"
-msgstr "Elegant donker thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:140
-msgid "Dark Blue Style"
-msgstr "Donkerblauwe stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:141
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Professional blue theme"
-msgstr "Professioneel blauw thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:157
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "Accentkleur"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:163
-msgid "Custom themes are not available when using the system light theme"
-msgstr ""
-"Gepersonaliseerde thema's zijn niet beschikbaar wanneer systeemweergave "
-"wordt gebruikt"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:201
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Lettergrootte"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Not available with Adwaita colors"
-msgstr "Niet beschikbaar met Adwaita-kleuren"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
@@ -3700,19 +3701,19 @@ msgstr "Over Planify"
 msgid "Oops! Something happened"
 msgstr "Oeps! Er is iets gebeurd"
 
-#: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Taak afgewerkt"
 
-#: src/MainWindow.vala:1011
+#: src/MainWindow.vala:1009
 msgid "View"
 msgstr "Weergave"
 
-#: src/MainWindow.vala:1049
+#: src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "Integriteitscheck database mislukt"
 
-#: src/MainWindow.vala:1050
+#: src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3734,7 +3735,7 @@ msgstr ""
 "\n"
 "Hierna kan je één van je vorige back-ups terugzetten. Bedankt voor je geduld."
 
-#: src/MainWindow.vala:1052
+#: src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "Database opnieuw instellen"
 
@@ -4434,6 +4435,44 @@ msgstr "Open het volgende project"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Open het vorige project"
+
+#~ msgid "Use System Settings"
+#~ msgstr "Systeeminstellingen volgen"
+
+#~ msgid "Select theme"
+#~ msgstr "Thema selecteren"
+
+#~ msgid "Use Adwaita Colors"
+#~ msgstr "Gebruik Adwaita kleuren"
+
+#~ msgid "Use the standard GNOME colors in light and dark mode"
+#~ msgstr "Gebruik de standaard GNOME-kleuren in de lichte en donkere modus"
+
+#~ msgid "Light Style"
+#~ msgstr "Lichte stijl"
+
+#~ msgid "Clean light theme"
+#~ msgstr "Strak licht thema"
+
+#~ msgid "Dark Style"
+#~ msgstr "Donkere stijl"
+
+#~ msgid "Elegant dark theme"
+#~ msgstr "Elegant donker thema"
+
+#~ msgid "Dark Blue Style"
+#~ msgstr "Donkerblauwe stijl"
+
+#~ msgid "Professional blue theme"
+#~ msgstr "Professioneel blauw thema"
+
+#~ msgid "Custom themes are not available when using the system light theme"
+#~ msgstr ""
+#~ "Gepersonaliseerde thema's zijn niet beschikbaar wanneer systeemweergave "
+#~ "wordt gebruikt"
+
+#~ msgid "Not available with Adwaita colors"
+#~ msgstr "Niet beschikbaar met Adwaita-kleuren"
 
 # Assumed error "Planner" -> "Planify"
 #~ msgid ""
