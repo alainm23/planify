@@ -141,7 +141,6 @@ sources = files(
   'Dialogs/Preferences/Pages/Appearance.vala',
   'Dialogs/Preferences/Pages/HomeView.vala',
   'Dialogs/Preferences/Pages/General.vala',
-  'Dialogs/Preferences/Pages/TaskSetting.vala',
   'Dialogs/Preferences/Pages/QuickAdd.vala',
   'Dialogs/Preferences/Pages/Donate.vala',
   'Dialogs/Preferences/Pages/Accounts/Accounts.vala',

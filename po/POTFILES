@@ -130,7 +130,6 @@ src/Dialogs/Preferences/Pages/General.vala
 src/Dialogs/Preferences/Pages/HomeView.vala
 src/Dialogs/Preferences/Pages/QuickAdd.vala
 src/Dialogs/Preferences/Pages/Sidebar.vala
-src/Dialogs/Preferences/Pages/TaskSetting.vala
 src/Dialogs/Preferences/PreferencesWindow.vala
 src/Dialogs/ProductivityReport/HeatMap.vala
 src/Dialogs/ProductivityReport/ProductivityReport.vala
