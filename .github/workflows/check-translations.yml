@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   gettext:
@@ -15,11 +16,6 @@ jobs:
 
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
-
-      - name: Configure git
-        run: |
-          git config --local user.name "Planify Bot"
-          git config --local user.email "actions@github.com"
 
       - name: Update POTFILES and translations
         run: |
@@ -38,18 +34,34 @@ jobs:
 
           python3 scripts/update_translations.py
 
-      - name: Commit and push changes
+      # Only date headers changed: drop them, so no pull request is opened for nothing.
+      - name: Check for meaningful changes
+        id: changes
         run: |
-          git add po/
-          if git diff --staged --ignore-matching-lines='^"POT-Creation-Date:' \
-                                --ignore-matching-lines='^"PO-Revision-Date:' \
-                                --ignore-matching-lines='^"Report-Msgid-Bugs-To:' \
-                                --quiet; then
-            echo "No meaningful changes, skipping commit"
+          if git diff --ignore-matching-lines='^"POT-Creation-Date:' \
+                      --ignore-matching-lines='^"PO-Revision-Date:' \
+                      --ignore-matching-lines='^"Report-Msgid-Bugs-To:' \
+                      --quiet -- po/; then
+            echo "No meaningful changes"
+            git checkout -- po/
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Update translations"
-            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # main only takes pull requests; this opens one, or updates it if it's still open.
+      - name: Open pull request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: bot/update-translations
+          commit-message: Update translations
+          title: Update translations
+          body: Updates po/POTFILES and the translation templates from the source strings.
+          add-paths: po/
+          committer: Planify Bot <actions@github.com>
+          author: Planify Bot <actions@github.com>
+          delete-branch: true
 
       - name: Notify Weblate
         run: |
