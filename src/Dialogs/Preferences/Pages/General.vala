@@ -32,109 +32,151 @@ public class Dialogs.Preferences.Pages.General : Dialogs.Preferences.Pages.BaseP
     }
 
     construct {
-        var sort_projects_model = new Gtk.StringList (null);
-        sort_projects_model.append (_("Custom Sort Order"));
-        sort_projects_model.append (_("Alphabetically"));
+        var settings = Services.Settings.get_default ().settings;
 
-        var sort_projects_row = new Adw.ComboRow ();
-        sort_projects_row.title = _("Sort by");
-        sort_projects_row.model = sort_projects_model;
-        sort_projects_row.selected = Services.Settings.get_default ().settings.get_enum ("projects-sort-by");
+        // Tasks
+        var tasks_position_row = build_combo_row (
+            _("New Task Position"), null, { _("Start"), _("End") }, "new-tasks-position"
+        );
 
-        var sort_order_projects_model = new Gtk.StringList (null);
-        sort_order_projects_model.append (_("Ascending"));
-        sort_order_projects_model.append (_("Descending"));
+        var default_priority_row = build_combo_row (
+            _("Default Priority"), null,
+            { _("Priority 1"), _("Priority 2"), _("Priority 3"), _("None") }, "default-priority"
+        );
 
-        var sort_order_projects_row = new Adw.ComboRow ();
-        sort_order_projects_row.title = _("Ordered");
-        sort_order_projects_row.model = sort_order_projects_model;
-        sort_order_projects_row.selected = Services.Settings.get_default ().settings.get_enum ("projects-ordered");
-        sort_order_projects_row.sensitive = Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1;
+        var complete_tasks_model = new Gtk.StringList (null);
+        complete_tasks_model.append (_("Complete Instantly"));
+        complete_tasks_model.append (_("Complete with Undo"));
 
-        var sort_setting_group = new Adw.PreferencesGroup ();
-        sort_setting_group.title = _("Projects");
-        sort_setting_group.add (sort_projects_row);
-        sort_setting_group.add (sort_order_projects_row);
-
-        var de_group = new Adw.PreferencesGroup ();
-        de_group.title = _("DE Integration");
-
-        #if WITH_LIBPORTAL
-        var run_on_startup_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
-            active = Services.Settings.get_default ().settings.get_boolean ("run-on-startup")
+        var complete_tasks_row = new Widgets.ComboWrapRow () {
+            title = _("Task Completion"),
+            subtitle = _("Choose how tasks behave when marked as complete"),
+            model = complete_tasks_model,
+            selected = settings.get_enum ("complete-task")
         };
 
-        var run_on_startup_row = new Adw.ActionRow ();
-        run_on_startup_row.title = _("Run on Startup");
-        run_on_startup_row.subtitle = _("Launch Planify automatically when you start your computer");
-        run_on_startup_row.set_activatable_widget (run_on_startup_switch);
-        run_on_startup_row.add_suffix (run_on_startup_switch);
+        signal_map[complete_tasks_row.notify["selected"].connect (() => {
+            settings.set_enum ("complete-task", (int) complete_tasks_row.selected);
+        })] = complete_tasks_row;
 
-        de_group.add (run_on_startup_row);
+        var tasks_group = new Adw.PreferencesGroup () {
+            title = _("Tasks")
+        };
+        tasks_group.add (tasks_position_row);
+        tasks_group.add (default_priority_row);
+        tasks_group.add (complete_tasks_row);
+        tasks_group.add (build_switch_row (_("Cross Out Completed Tasks"), null, "underline-completed-tasks"));
+        tasks_group.add (build_switch_row (
+            _("Always Show Completed Sub-Tasks"),
+            _("Keep all completed subtasks visible without collapsing them"),
+            "always-show-completed-subtasks"
+        ));
+        tasks_group.add (build_switch_row (
+            _("Task Complete Tone"), _("Play a sound when tasks are completed"), "task-complete-tone"
+        ));
 
-        var run_background_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
-            active = Services.Settings.get_default ().settings.get_boolean ("run-in-background")
+        // Task details
+        var attention_at_one = build_switch_row (
+            _("Single Task Focus Mode"),
+            _("Allow only one task to be expanded at a time in list view"),
+            "attention-at-one"
+        );
+        // Tasks don't expand in the list when they open in the sidebar.
+        settings.bind ("open-task-sidebar", attention_at_one, "sensitive", GLib.SettingsBindFlags.INVERT_BOOLEAN);
+
+        var details_group = new Adw.PreferencesGroup () {
+            title = _("Task Details")
+        };
+        details_group.add (build_switch_row (
+            _("Open Tasks in Sidebar View"),
+            _("Always display task details in the sidebar instead of expanding in list view."),
+            "open-task-sidebar"
+        ));
+        details_group.add (build_switch_row (
+            _("Always Show Details Sidebar"),
+            _("Keep the details sidebar always visible for faster task navigation, without repeatedly opening and closing it"),
+            "always-show-details-sidebar"
+        ));
+        details_group.add (attention_at_one);
+        details_group.add (build_switch_row (
+            _("Enable Markdown Formatting"), _("Toggle Markdown support for tasks on or off"),
+            "enable-markdown-formatting"
+        ));
+        details_group.add (build_switch_row (
+            _("Enable Spell Checking"), _("Check spelling in task descriptions and notes"),
+            "spell-checking-enabled"
+        ));
+
+        // Reminders
+        var reminders_model = new Gtk.StringList (null);
+        reminders_model.append (_("At due time"));
+        reminders_model.append (_("10 minutes before"));
+        reminders_model.append (_("30 minutes before"));
+        reminders_model.append (_("45 minutes before"));
+        reminders_model.append (_("1 hour before"));
+        reminders_model.append (_("2 hours before"));
+        reminders_model.append (_("3 hours before"));
+
+        var reminders_comborow = new Adw.ComboRow () {
+            title = _("Remind Me"),
+            model = reminders_model,
+            selected = settings.get_enum ("automatic-reminders")
         };
 
-        var run_background_row = new Adw.ActionRow ();
-        run_background_row.title = _("Run in Background");
-        run_background_row.subtitle = _("Keep Planify running in the system tray when closing the window");
-        run_background_row.set_activatable_widget (run_background_switch);
-        run_background_row.add_suffix (run_background_switch);
+        signal_map[reminders_comborow.notify["selected"].connect (() => {
+            settings.set_enum ("automatic-reminders", (int) reminders_comborow.selected);
+        })] = reminders_comborow;
 
-        de_group.add (run_background_row);
-        #endif
+        // Its own switch turns automatic reminders on, and shows when they're added.
+        var reminders_row = new Adw.ExpanderRow () {
+            title = _("Automatic Reminders"),
+            subtitle = _("Add a reminder before the task’s due time by default"),
+            show_enable_switch = true,
+            expanded = settings.get_boolean ("automatic-reminders-enabled")
+        };
+        reminders_row.add_row (reminders_comborow);
+        settings.bind ("automatic-reminders-enabled", reminders_row, "enable-expansion", GLib.SettingsBindFlags.DEFAULT);
 
-        var search_provider_row = new Adw.ActionRow ();
-        search_provider_row.title = _("GNOME Shell Search");
-        search_provider_row.subtitle = _("Search tasks and projects directly from GNOME Shell. Enable it in Settings → Search");
+        var reminders_group = new Adw.PreferencesGroup () {
+            title = _("Reminders")
+        };
+        reminders_group.add (reminders_row);
 
-        de_group.add (search_provider_row);
+        // Date and time
+        var datetime_group = new Adw.PreferencesGroup () {
+            title = _("Date and Time")
+        };
+        datetime_group.add (build_combo_row (_("Clock Format"), null, { _("24h"), _("12h") }, "clock-format"));
+        datetime_group.add (build_combo_row (
+            _("Start of the Week"), null,
+            { _("Sunday"), _("Monday"), _("Tuesday"), _("Wednesday"), _("Thursday"), _("Friday"), _("Saturday") },
+            "start-week"
+        ));
+        datetime_group.add (build_switch_row (
+            _("Smart Date Recognition"),
+            _("Automatically detect dates like \"tomorrow\" or \"next week\""),
+            "smart-date-recognition"
+        ));
 
-        var datetime_group = new Adw.PreferencesGroup ();
-        datetime_group.title = _("Date and Time");
-
-        var clock_format_model = new Gtk.StringList (null);
-        clock_format_model.append (_("24h"));
-        clock_format_model.append (_("12h"));
-
-        var clock_format_row = new Adw.ComboRow ();
-        clock_format_row.title = _("Clock Format");
-        clock_format_row.model = clock_format_model;
-        clock_format_row.selected = Services.Settings.get_default ().settings.get_enum ("clock-format");
-
-        datetime_group.add (clock_format_row);
-
-        var start_week_model = new Gtk.StringList (null);
-        start_week_model.append (_("Sunday"));
-        start_week_model.append (_("Monday"));
-        start_week_model.append (_("Tuesday"));
-        start_week_model.append (_("Wednesday"));
-        start_week_model.append (_("Thursday"));
-        start_week_model.append (_("Friday"));
-        start_week_model.append (_("Saturday"));
-
-        var start_week_row = new Adw.ComboRow ();
-        start_week_row.title = _("Start of the Week");
-        start_week_row.model = start_week_model;
-        start_week_row.selected = Services.Settings.get_default ().settings.get_enum ("start-week");
-
-        datetime_group.add (start_week_row);
-
-        var smart_date_recognition_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
-            active = Services.Settings.get_default ().settings.get_boolean ("smart-date-recognition")
+        // System
+        var system_group = new Adw.PreferencesGroup () {
+            title = _("System")
         };
 
-        var smart_date_recognition_row = new Adw.ActionRow ();
-        smart_date_recognition_row.title = _("Smart Date Recognition");
-        smart_date_recognition_row.subtitle = _("Automatically detect dates like \"tomorrow\" or \"next week\"");
-        smart_date_recognition_row.set_activatable_widget (smart_date_recognition_switch);
-        smart_date_recognition_row.add_suffix (smart_date_recognition_switch);
-        
-        datetime_group.add (smart_date_recognition_row);
+#if WITH_LIBPORTAL
+        system_group.add (build_switch_row (
+            _("Run on Startup"), _("Launch Planify automatically when you start your computer"), "run-on-startup"
+        ));
+        system_group.add (build_switch_row (
+            _("Run in Background"), _("Keep Planify running in the system tray when closing the window"),
+            "run-in-background"
+        ));
+#endif
+
+        system_group.add (new Adw.ActionRow () {
+            title = _("GNOME Shell Search"),
+            subtitle = _("Search tasks and projects directly from GNOME Shell. Enable it in Settings → Search")
+        });
 
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12) {
             margin_start = 12,
@@ -142,63 +184,64 @@ public class Dialogs.Preferences.Pages.General : Dialogs.Preferences.Pages.BaseP
             margin_bottom = 12,
             margin_top = 6
         };
-        content_box.append (sort_setting_group);
-        content_box.append (de_group);
+        content_box.append (tasks_group);
+        content_box.append (details_group);
+        content_box.append (reminders_group);
         content_box.append (datetime_group);
+        content_box.append (system_group);
 
         var scrolled_window = new Gtk.ScrolledWindow () {
             hscrollbar_policy = Gtk.PolicyType.NEVER,
             hexpand = true,
-            vexpand = true
+            vexpand = true,
+            child = content_box
         };
-        scrolled_window.child = content_box;
 
-        var toolbar_view = new Adw.ToolbarView ();
+        var toolbar_view = new Adw.ToolbarView () {
+            content = scrolled_window
+        };
         toolbar_view.add_top_bar (new Adw.HeaderBar ());
-        toolbar_view.content = scrolled_window;
 
         child = toolbar_view;
-
-        signal_map[sort_projects_row.notify["selected"].connect (() => {
-            Services.Settings.get_default ().settings.set_enum ("projects-sort-by", (int) sort_projects_row.selected);
-            sort_order_projects_row.sensitive =
-                Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1;
-        })] = sort_projects_row;
-
-        signal_map[sort_order_projects_row.notify["selected"].connect (() => {
-            Services.Settings.get_default ().settings.set_enum ("projects-ordered",
-                                                                (int) sort_order_projects_row.selected);
-        })] = sort_order_projects_row;
-
-#if WITH_LIBPORTAL
-        var run_background_handler = run_background_switch.notify["active"].connect (() => {
-            Services.Settings.get_default ().settings.set_boolean ("run-in-background", run_background_switch.active);
-        });
-        
-        signal_map[run_background_handler] = run_background_switch;
-
-        var run_on_startup_handler = run_on_startup_switch.notify["active"].connect (() => {
-            Services.Settings.get_default ().settings.set_boolean ("run-on-startup", run_on_startup_switch.active);
-        });
-
-        signal_map[run_on_startup_handler] = run_on_startup_switch;
-#endif
-
-        signal_map[smart_date_recognition_switch.notify["active"].connect (() => {
-            Services.Settings.get_default ().settings.set_boolean ("smart-date-recognition", smart_date_recognition_switch.active);
-        })] = smart_date_recognition_switch;
-
-        signal_map[clock_format_row.notify["selected"].connect (() => {
-            Services.Settings.get_default ().settings.set_enum ("clock-format", (int) clock_format_row.selected);
-        })] = clock_format_row;
-
-        signal_map[start_week_row.notify["selected"].connect (() => {
-            Services.Settings.get_default ().settings.set_enum ("start-week", (int) start_week_row.selected);
-        })] = start_week_row;
 
         destroy.connect (() => {
             clean_up ();
         });
+    }
+
+    // A switch bound to the boolean setting @key.
+    private Adw.SwitchRow build_switch_row (string title, string? subtitle, string key) {
+        var row = new Adw.SwitchRow () {
+            title = title
+        };
+
+        if (subtitle != null) {
+            row.subtitle = subtitle;
+        }
+
+        Services.Settings.get_default ().settings.bind (key, row, "active", GLib.SettingsBindFlags.DEFAULT);
+        return row;
+    }
+
+    // A combo row for the enum setting @key; @options are in the enum's order.
+    private Adw.ComboRow build_combo_row (string title, string? subtitle, string[] options, string key) {
+        var settings = Services.Settings.get_default ().settings;
+
+        var row = new Adw.ComboRow () {
+            title = title,
+            model = new Gtk.StringList (options),
+            selected = settings.get_enum (key)
+        };
+
+        if (subtitle != null) {
+            row.subtitle = subtitle;
+        }
+
+        signal_map[row.notify["selected"].connect (() => {
+            settings.set_enum (key, (int) row.selected);
+        })] = row;
+
+        return row;
     }
 
     public override void clean_up () {
@@ -209,4 +252,3 @@ public class Dialogs.Preferences.Pages.General : Dialogs.Preferences.Pages.BaseP
         signal_map.clear ();
     }
 }
-

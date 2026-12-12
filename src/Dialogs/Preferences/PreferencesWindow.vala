@@ -77,21 +77,12 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         general_row.add_prefix (generate_icon ("settings-symbolic"));
         general_row.add_suffix (generate_icon ("go-next-symbolic"));
         general_row.title = _("General");
-        general_row.subtitle = _("Customize to your liking");
+        general_row.subtitle = _("Tasks, reminders, dates and system");
 
         signal_map[general_row.activated.connect (() => {
             push_subpage (build_page ("general-page"));
         })] = general_row;
 
-        var task_setting_row = new Adw.ActionRow ();
-        task_setting_row.activatable = true;
-        task_setting_row.add_prefix (generate_icon ("check-round-outline-symbolic"));
-        task_setting_row.add_suffix (generate_icon ("go-next-symbolic"));
-        task_setting_row.title = _("Task Settings");
-
-        signal_map[task_setting_row.activated.connect (() => {
-            push_subpage (build_page ("task-setting"));
-        })] = task_setting_row;
 
         var sidebar_row = new Adw.ActionRow ();
         sidebar_row.activatable = true;
@@ -157,7 +148,6 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         var personalization_group = new Adw.PreferencesGroup ();
         personalization_group.add (home_page_row);
         personalization_group.add (general_row);
-        personalization_group.add (task_setting_row);
         personalization_group.add (sidebar_row);
         personalization_group.add (appearance_row);
 #if WITH_EVOLUTION
@@ -391,9 +381,6 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
 #endif
             case "general-page":
                 page_map[page] = new Dialogs.Preferences.Pages.General (this);
-                break;
-            case "task-setting":
-                page_map[page] = new Dialogs.Preferences.Pages.TaskSetting (this);
                 break;
             case "quick-add":
                 page_map[page] = new Dialogs.Preferences.Pages.QuickAdd (this);
