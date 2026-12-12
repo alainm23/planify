@@ -204,6 +204,7 @@ src/Widgets/FilterFlowBoxChild.vala
 src/Widgets/IgnoreSSLSwitchRow.vala
 src/Widgets/ItemChangeHistoryRow.vala
 src/Widgets/ItemDetailCompleted.vala
+src/Widgets/LabelsFlow.vala
 src/Widgets/LabelsSummary.vala
 src/Widgets/MagicButton.vala
 src/Widgets/MultiSelectToolbar.vala

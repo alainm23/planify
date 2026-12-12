@@ -281,7 +281,8 @@ msgstr "nhật ký"
 #: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:615
 #: core/Utils/Util.vala:260 core/Utils/Util.vala:627 core/Utils/Util.vala:625
 #: src/Views/Project/List.vala:329 src/ViewWindow.vala:45
-#: src/Views/Project/Project.vala:195
+#: src/Views/Project/Project.vala:195 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 msgid "Inbox"
 msgstr "Hộp Thư Đến"
 
@@ -376,6 +377,7 @@ msgstr "sắp tới"
 #: src/Views/Today.vala:214 src/Layouts/ItemRow.vala:1264
 #: src/Layouts/ItemBoard.vala:843 src/Layouts/ItemRow.vala:1270
 #: src/Views/Project/Project.vala:622 src/Views/Project/Project.vala:815
+#: core/Utils/Util.vala:266
 msgid "Today"
 msgstr "Hôm Nay"
 
@@ -467,7 +469,7 @@ msgstr "Xuất nhiệm vụ thành công"
 #: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
 #: core/Utils/Util.vala:916 core/Objects/Item.vala:2448
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
-#: core/Utils/Util.vala:933
+#: core/Utils/Util.vala:933 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
@@ -557,7 +559,7 @@ msgstr "Không thể hoàn tác"
 #: core/Objects/Section.vala:449 core/Objects/Section.vala:500
 #: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
 #: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
-#: src/Widgets/MultiSelectToolbar.vala:412
+#: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -1227,14 +1229,17 @@ msgid "Berry Red"
 msgstr "Đỏ Berry"
 
 #: core/Utils/Util.vala:42 core/Utils/Util.vala:44
+#: src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "Đỏ"
 
 #: core/Utils/Util.vala:43 core/Utils/Util.vala:45
+#: src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "Cam"
 
 #: core/Utils/Util.vala:44 core/Utils/Util.vala:46
+#: src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "Vàng"
 
@@ -1247,6 +1252,7 @@ msgid "Lime Green"
 msgstr "Xanh Chanh"
 
 #: core/Utils/Util.vala:47 core/Utils/Util.vala:49
+#: src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "Xanh Lá"
 
@@ -1255,6 +1261,7 @@ msgid "Mint Green"
 msgstr "Xanh Bạc Hà"
 
 #: core/Utils/Util.vala:49 core/Utils/Util.vala:51
+#: src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr "Xanh Mòng Két"
 
@@ -1267,6 +1274,7 @@ msgid "Light Blue"
 msgstr "Xanh Dương Nhạt"
 
 #: core/Utils/Util.vala:52 core/Utils/Util.vala:54
+#: src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "Xanh Dương"
 
@@ -1303,55 +1311,58 @@ msgid "Taupe"
 msgstr "Nâu Be"
 
 #: core/Utils/Util.vala:218 core/Utils/Util.vala:220
+#: src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "Sáng"
 
-#: core/Utils/Util.vala:221 core/Utils/Util.vala:223
+#: core/Utils/Util.vala:221 core/Utils/Util.vala:223 core/Utils/Util.vala:222
+#: src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "Tối"
 
 #: core/Utils/Util.vala:224 core/Utils/Util.vala:226
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
 msgid "Dark Blue"
 msgstr "Tối Xanh Dương"
 
 #: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:894 src/Widgets/ItemChangeHistoryRow.vala:268
 #: src/Views/Today.vala:895 src/Views/Today.vala:896 core/Utils/Util.vala:257
-#: src/Views/Today.vala:904 src/Views/Today.vala:909
+#: src/Views/Today.vala:904 src/Views/Today.vala:909 core/Utils/Util.vala:260
 msgid "None"
 msgstr "Không"
 
-#: core/Utils/Util.vala:264 core/Utils/Util.vala:266
+#: core/Utils/Util.vala:264 core/Utils/Util.vala:266 core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Hôm Nay + Hộp Thư Đến"
 
 #: core/Utils/Util.vala:458 core/Utils/Util.vala:480 core/Utils/Util.vala:483
-#: core/Utils/Util.vala:481
+#: core/Utils/Util.vala:481 core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Xóa Tất Cả"
 
 #: core/Utils/Util.vala:472 core/Utils/Util.vala:494 core/Utils/Util.vala:506
-#: core/Utils/Util.vala:504
+#: core/Utils/Util.vala:504 core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "Quá trình hoàn thành, bạn cần khởi động lại Planify."
 
 #: core/Utils/Util.vala:474 core/Utils/Util.vala:496 core/Utils/Util.vala:508
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:506 core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "Ok"
 
 #: core/Utils/Util.vala:584 core/Utils/Util.vala:606 core/Utils/Util.vala:618
-#: core/Utils/Util.vala:616
+#: core/Utils/Util.vala:616 core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "Trên Máy Tính Này"
 
 #: core/Utils/Util.vala:609 core/Utils/Util.vala:631 core/Utils/Util.vala:643
-#: core/Utils/Util.vala:641
+#: core/Utils/Util.vala:641 core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Gặp Planify"
 
 #: core/Utils/Util.vala:612 core/Utils/Util.vala:634 core/Utils/Util.vala:646
-#: core/Utils/Util.vala:644
+#: core/Utils/Util.vala:644 core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1361,24 +1372,24 @@ msgstr ""
 "nghiệm – bạn luôn có thể tạo lại từ Tùy Chỉnh."
 
 #: core/Utils/Util.vala:619 core/Utils/Util.vala:641 core/Utils/Util.vala:653
-#: core/Utils/Util.vala:651
+#: core/Utils/Util.vala:651 core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Nhấn nhiệm vụ này"
 
 #: core/Utils/Util.vala:620 core/Utils/Util.vala:642 core/Utils/Util.vala:654
-#: core/Utils/Util.vala:652
+#: core/Utils/Util.vala:652 core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Bạn đang xem một nhiệm vụ! Hoàn thành bằng cách nhấn hộp kiểm bên trái. "
 
 #: core/Utils/Util.vala:625 core/Utils/Util.vala:647 core/Utils/Util.vala:659
-#: core/Utils/Util.vala:657
+#: core/Utils/Util.vala:657 core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Tạo nhiệm vụ mới"
 
 #: core/Utils/Util.vala:626 core/Utils/Util.vala:648 core/Utils/Util.vala:660
-#: core/Utils/Util.vala:658
+#: core/Utils/Util.vala:658 core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -1387,23 +1398,23 @@ msgstr ""
 "nhấn 'Thêm Nhiệm Vụ'."
 
 #: core/Utils/Util.vala:631 core/Utils/Util.vala:653 core/Utils/Util.vala:665
-#: core/Utils/Util.vala:663
+#: core/Utils/Util.vala:663 core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Lập kế hoạch nhiệm vụ này cho hôm nay hoặc sau"
 
 #: core/Utils/Util.vala:632 core/Utils/Util.vala:654 core/Utils/Util.vala:666
-#: core/Utils/Util.vala:664
+#: core/Utils/Util.vala:664 core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr "Nhấn nút lịch ở dưới để quyết định khi nào hoàn thành nhiệm vụ này."
 
 #: core/Utils/Util.vala:637 core/Utils/Util.vala:659 core/Utils/Util.vala:671
-#: core/Utils/Util.vala:669
+#: core/Utils/Util.vala:669 core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Sắp xếp lại nhiệm vụ"
 
 #: core/Utils/Util.vala:638 core/Utils/Util.vala:660 core/Utils/Util.vala:672
-#: core/Utils/Util.vala:670
+#: core/Utils/Util.vala:670 core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -1411,12 +1422,12 @@ msgstr ""
 "Để sắp xếp lại danh sách, nhấn và giữ nhiệm vụ, sau đó kéo đến vị trí cần."
 
 #: core/Utils/Util.vala:643 core/Utils/Util.vala:665 core/Utils/Util.vala:677
-#: core/Utils/Util.vala:675
+#: core/Utils/Util.vala:675 core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Tạo dự án"
 
 #: core/Utils/Util.vala:644 core/Utils/Util.vala:666 core/Utils/Util.vala:678
-#: core/Utils/Util.vala:676
+#: core/Utils/Util.vala:676 core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -1425,12 +1436,12 @@ msgstr ""
 "'Trên Máy Tính Này' và thêm dự án của bạn."
 
 #: core/Utils/Util.vala:649 core/Utils/Util.vala:671 core/Utils/Util.vala:683
-#: core/Utils/Util.vala:681
+#: core/Utils/Util.vala:681 core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "Bạn đã xong!"
 
 #: core/Utils/Util.vala:650 core/Utils/Util.vala:672 core/Utils/Util.vala:684
-#: core/Utils/Util.vala:682
+#: core/Utils/Util.vala:682 core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1444,17 +1455,17 @@ msgstr ""
 "Chúng tôi hy vọng bạn thích sử dụng Planify!"
 
 #: core/Utils/Util.vala:664 core/Utils/Util.vala:686 core/Utils/Util.vala:698
-#: core/Utils/Util.vala:696
+#: core/Utils/Util.vala:696 core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "Điều chỉnh thiết lập"
 
 #: core/Utils/Util.vala:672 core/Utils/Util.vala:694 core/Utils/Util.vala:706
-#: core/Utils/Util.vala:704
+#: core/Utils/Util.vala:704 core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "Hiển thị sự kiện lịch"
 
 #: core/Utils/Util.vala:673 core/Utils/Util.vala:695 core/Utils/Util.vala:707
-#: core/Utils/Util.vala:705
+#: core/Utils/Util.vala:705 core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1463,12 +1474,12 @@ msgstr ""
 "🡒 Tổng Quan 🡒 Sự Kiện Lịch để bật."
 
 #: core/Utils/Util.vala:679 core/Utils/Util.vala:701 core/Utils/Util.vala:713
-#: core/Utils/Util.vala:711
+#: core/Utils/Util.vala:711 core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "Bật đồng bộ với dịch vụ bên thứ ba"
 
 #: core/Utils/Util.vala:680 core/Utils/Util.vala:702 core/Utils/Util.vala:714
-#: core/Utils/Util.vala:712
+#: core/Utils/Util.vala:712 core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1477,17 +1488,17 @@ msgstr ""
 "Todoist. Đi đến 'Tùy Chỉnh' 🡒 'Tài Khoản'."
 
 #: core/Utils/Util.vala:688 core/Utils/Util.vala:710 core/Utils/Util.vala:722
-#: core/Utils/Util.vala:720
+#: core/Utils/Util.vala:720 core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "Tăng năng suất"
 
 #: core/Utils/Util.vala:696 core/Utils/Util.vala:718 core/Utils/Util.vala:730
-#: core/Utils/Util.vala:728
+#: core/Utils/Util.vala:728 core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "Kéo nút cộng!"
 
 #: core/Utils/Util.vala:697 core/Utils/Util.vala:719 core/Utils/Util.vala:731
-#: core/Utils/Util.vala:729
+#: core/Utils/Util.vala:729 core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1496,12 +1507,12 @@ msgstr ""
 "chuyển! Kéo lên để tạo nhiệm vụ bất cứ đâu."
 
 #: core/Utils/Util.vala:703 core/Utils/Util.vala:725 core/Utils/Util.vala:737
-#: core/Utils/Util.vala:735
+#: core/Utils/Util.vala:735 core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "Thêm nhãn cho nhiệm vụ!"
 
 #: core/Utils/Util.vala:704 core/Utils/Util.vala:726 core/Utils/Util.vala:738
-#: core/Utils/Util.vala:736
+#: core/Utils/Util.vala:736 core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1509,12 +1520,12 @@ msgstr ""
 "Nhãn giúp tổ chức và phân loại nhiệm vụ. Để thêm nhãn, nhấn nút nhãn ở dưới."
 
 #: core/Utils/Util.vala:710 core/Utils/Util.vala:732 core/Utils/Util.vala:744
-#: core/Utils/Util.vala:742
+#: core/Utils/Util.vala:742 core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "Đặt lời nhắc kịp thời!"
 
 #: core/Utils/Util.vala:711 core/Utils/Util.vala:733 core/Utils/Util.vala:745
-#: core/Utils/Util.vala:743
+#: core/Utils/Util.vala:743 core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1523,27 +1534,27 @@ msgstr ""
 "bên dưới để thêm lời nhắc."
 
 #: core/Utils/Util.vala:722 core/Utils/Util.vala:744 core/Utils/Util.vala:756
-#: core/Utils/Util.vala:754
+#: core/Utils/Util.vala:754 core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️Công Việc"
 
 #: core/Utils/Util.vala:728 core/Utils/Util.vala:750 core/Utils/Util.vala:762
-#: core/Utils/Util.vala:760
+#: core/Utils/Util.vala:760 core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️Trường Học"
 
 #: core/Utils/Util.vala:734 core/Utils/Util.vala:756 core/Utils/Util.vala:768
-#: core/Utils/Util.vala:766
+#: core/Utils/Util.vala:766 core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️Giao Phó"
 
 #: core/Utils/Util.vala:740 core/Utils/Util.vala:762 core/Utils/Util.vala:774
-#: core/Utils/Util.vala:772
+#: core/Utils/Util.vala:772 core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️Nhà"
 
 #: core/Utils/Util.vala:746 core/Utils/Util.vala:768 core/Utils/Util.vala:780
-#: core/Utils/Util.vala:778
+#: core/Utils/Util.vala:778 core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Theo Dõi"
 
@@ -1567,19 +1578,21 @@ msgstr "🏃‍♀️️Theo Dõi"
 #: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
 #: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
 #: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
+#: core/Utils/Util.vala:857
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
 #: core/Utils/Util.vala:949 core/Utils/Util.vala:971 core/Utils/Util.vala:982
 #: core/Utils/Util.vala:997 core/Utils/Util.vala:1032 core/Utils/Util.vala:1044
 #: core/Utils/Util.vala:1042 core/Utils/Util.vala:1059
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Nhiệm vụ đã nhân bản"
 
 #: core/Utils/Util.vala:985 core/Utils/Util.vala:1007 core/Utils/Util.vala:1018
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1068
 #: core/Utils/Util.vala:1080 core/Utils/Util.vala:1078
-#: core/Utils/Util.vala:1095
+#: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Phần đã nhân bản"
 
@@ -1590,7 +1603,8 @@ msgstr "Phần đã nhân bản"
 #: core/Utils/Util.vala:1120 core/Utils/Util.vala:1106
 #: core/Utils/Util.vala:1132 core/Utils/Util.vala:1104
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1121
-#: core/Utils/Util.vala:1147
+#: core/Utils/Util.vala:1147 core/Utils/Util.vala:1125
+#: core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Dự án đã nhân bản"
 
@@ -1598,7 +1612,7 @@ msgstr "Dự án đã nhân bản"
 #: core/Utils/Util.vala:1101 core/Utils/Util.vala:1112
 #: core/Utils/Util.vala:1127 core/Utils/Util.vala:1162
 #: core/Utils/Util.vala:1174 core/Utils/Util.vala:1172
-#: core/Utils/Util.vala:1189
+#: core/Utils/Util.vala:1189 core/Utils/Util.vala:1193
 msgid "At due time"
 msgstr "Vào thời gian đến hạn"
 
@@ -1606,7 +1620,7 @@ msgstr "Vào thời gian đến hạn"
 #: core/Utils/Util.vala:1104 core/Utils/Util.vala:1115
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1165
 #: core/Utils/Util.vala:1177 core/Utils/Util.vala:1175
-#: core/Utils/Util.vala:1192
+#: core/Utils/Util.vala:1192 core/Utils/Util.vala:1196
 msgid "10 minutes before"
 msgstr "10 phút trước"
 
@@ -1614,7 +1628,7 @@ msgstr "10 phút trước"
 #: core/Utils/Util.vala:1107 core/Utils/Util.vala:1118
 #: core/Utils/Util.vala:1133 core/Utils/Util.vala:1168
 #: core/Utils/Util.vala:1180 core/Utils/Util.vala:1178
-#: core/Utils/Util.vala:1195
+#: core/Utils/Util.vala:1195 core/Utils/Util.vala:1199
 msgid "30 minutes before"
 msgstr "30 phút trước"
 
@@ -1622,7 +1636,7 @@ msgstr "30 phút trước"
 #: core/Utils/Util.vala:1110 core/Utils/Util.vala:1121
 #: core/Utils/Util.vala:1136 core/Utils/Util.vala:1171
 #: core/Utils/Util.vala:1183 core/Utils/Util.vala:1181
-#: core/Utils/Util.vala:1198
+#: core/Utils/Util.vala:1198 core/Utils/Util.vala:1202
 msgid "45 minutes before"
 msgstr "45 phút trước"
 
@@ -1630,7 +1644,7 @@ msgstr "45 phút trước"
 #: core/Utils/Util.vala:1113 core/Utils/Util.vala:1124
 #: core/Utils/Util.vala:1139 core/Utils/Util.vala:1174
 #: core/Utils/Util.vala:1186 core/Utils/Util.vala:1184
-#: core/Utils/Util.vala:1201
+#: core/Utils/Util.vala:1201 core/Utils/Util.vala:1205
 msgid "1 hour before"
 msgstr "1 giờ trước"
 
@@ -1638,7 +1652,7 @@ msgstr "1 giờ trước"
 #: core/Utils/Util.vala:1116 core/Utils/Util.vala:1127
 #: core/Utils/Util.vala:1142 core/Utils/Util.vala:1177
 #: core/Utils/Util.vala:1189 core/Utils/Util.vala:1187
-#: core/Utils/Util.vala:1204
+#: core/Utils/Util.vala:1204 core/Utils/Util.vala:1208
 msgid "2 hours before"
 msgstr "2 giờ trước"
 
@@ -1646,7 +1660,7 @@ msgstr "2 giờ trước"
 #: core/Utils/Util.vala:1119 core/Utils/Util.vala:1130
 #: core/Utils/Util.vala:1145 core/Utils/Util.vala:1180
 #: core/Utils/Util.vala:1192 core/Utils/Util.vala:1190
-#: core/Utils/Util.vala:1207
+#: core/Utils/Util.vala:1207 core/Utils/Util.vala:1211
 msgid "3 hours before"
 msgstr "3 giờ trước"
 
@@ -3073,6 +3087,7 @@ msgstr "Đang đồng bộ…"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:38
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 #: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
 msgid "Appearance"
 msgstr "Giao Diện"
 
@@ -3083,6 +3098,7 @@ msgstr "Sử Dụng Cài Đặt Hệ Thống"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:68
 #: src/Dialogs/Preferences/Pages/Appearance.vala:69
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr ""
 
@@ -3124,6 +3140,7 @@ msgstr "Chủ đề xanh dương chuyên nghiệp"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:139
 #: src/Dialogs/Preferences/Pages/Appearance.vala:157
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr ""
 
@@ -3135,6 +3152,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:183
 #: src/Dialogs/Preferences/Pages/Appearance.vala:201
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Cỡ Chữ"
 
@@ -4521,28 +4539,28 @@ msgstr "Ối! Đã xảy ra lỗi"
 #: src/MainWindow.vala:899 src/MainWindow.vala:905 src/MainWindow.vala:906
 #: src/MainWindow.vala:888 src/MainWindow.vala:909 src/MainWindow.vala:935
 #: src/MainWindow.vala:937 src/MainWindow.vala:980 src/MainWindow.vala:1002
-#: src/MainWindow.vala:1010
+#: src/MainWindow.vala:1010 src/MainWindow.vala:1008
 msgid "Task completed"
 msgstr "Nhiệm vụ đã hoàn thành"
 
 #: src/MainWindow.vala:890 src/MainWindow.vala:900 src/MainWindow.vala:906
 #: src/MainWindow.vala:907 src/MainWindow.vala:889 src/MainWindow.vala:910
 #: src/MainWindow.vala:936 src/MainWindow.vala:938 src/MainWindow.vala:981
-#: src/MainWindow.vala:1003 src/MainWindow.vala:1011
+#: src/MainWindow.vala:1003 src/MainWindow.vala:1011 src/MainWindow.vala:1009
 msgid "View"
 msgstr "Xem"
 
 #: src/MainWindow.vala:928 src/MainWindow.vala:938 src/MainWindow.vala:944
 #: src/MainWindow.vala:945 src/MainWindow.vala:927 src/MainWindow.vala:948
 #: src/MainWindow.vala:974 src/MainWindow.vala:976 src/MainWindow.vala:1019
-#: src/MainWindow.vala:1041 src/MainWindow.vala:1049
+#: src/MainWindow.vala:1041 src/MainWindow.vala:1049 src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "Kiểm Tra Tính Toàn Vẹn Cơ Sở Dữ Liệu Thất Bại"
 
 #: src/MainWindow.vala:929 src/MainWindow.vala:939 src/MainWindow.vala:945
 #: src/MainWindow.vala:946 src/MainWindow.vala:928 src/MainWindow.vala:949
 #: src/MainWindow.vala:975 src/MainWindow.vala:977 src/MainWindow.vala:1020
-#: src/MainWindow.vala:1042 src/MainWindow.vala:1050
+#: src/MainWindow.vala:1042 src/MainWindow.vala:1050 src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4567,7 +4585,7 @@ msgstr ""
 #: src/MainWindow.vala:931 src/MainWindow.vala:941 src/MainWindow.vala:947
 #: src/MainWindow.vala:948 src/MainWindow.vala:930 src/MainWindow.vala:951
 #: src/MainWindow.vala:977 src/MainWindow.vala:979 src/MainWindow.vala:1022
-#: src/MainWindow.vala:1044 src/MainWindow.vala:1052
+#: src/MainWindow.vala:1044 src/MainWindow.vala:1052 src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "Đặt Lại Cơ Sở Dữ Liệu"
 
@@ -5807,6 +5825,58 @@ msgstr ""
 
 #: src/Layouts/HeaderBar.vala:149
 msgid "Open in New Window"
+msgstr ""
+
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+msgid "System"
+msgstr ""
+
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
+
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
 msgstr ""
 
 #~ msgid "%a, %b %-e, %Y"
