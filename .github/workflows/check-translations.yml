@@ -1,21 +1,36 @@
 name: Update Translations
 on:
+  # Updates the translation templates in the pull request's own branch, so they're merged with it.
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+  # After a merge, Weblate pulls the updated templates from main.
   push:
     branches:
       - main
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   gettext:
+    # Pull requests from forks get a read-only token, so they can't be pushed to.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
 
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - name: Configure git
+        run: |
+          git config --local user.name "Planify Bot"
+          git config --local user.email "actions@github.com"
 
       - name: Update POTFILES and translations
         run: |
@@ -34,35 +49,26 @@ jobs:
 
           python3 scripts/update_translations.py
 
-      # Only date headers changed: drop them, so no pull request is opened for nothing.
-      - name: Check for meaningful changes
-        id: changes
+      # Pushes made with GITHUB_TOKEN don't start workflows, so this doesn't run again.
+      - name: Commit to the pull request branch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          if git diff --ignore-matching-lines='^"POT-Creation-Date:' \
-                      --ignore-matching-lines='^"PO-Revision-Date:' \
-                      --ignore-matching-lines='^"Report-Msgid-Bugs-To:' \
-                      --quiet -- po/; then
-            echo "No meaningful changes"
-            git checkout -- po/
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          git add po/
+          if git diff --staged --ignore-matching-lines='^"POT-Creation-Date:' \
+                                --ignore-matching-lines='^"PO-Revision-Date:' \
+                                --ignore-matching-lines='^"Report-Msgid-Bugs-To:' \
+                                --quiet; then
+            echo "No meaningful changes, skipping commit"
           else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "Update translations"
+            git push origin "HEAD:$HEAD_REF"
           fi
 
-      # main only takes pull requests; this opens one, or updates it if it's still open.
-      - name: Open pull request
-        if: steps.changes.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: bot/update-translations
-          commit-message: Update translations
-          title: Update translations
-          body: Updates po/POTFILES and the translation templates from the source strings.
-          add-paths: po/
-          committer: Planify Bot <actions@github.com>
-          author: Planify Bot <actions@github.com>
-          delete-branch: true
-
+  notify-weblate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
       - name: Notify Weblate
         run: |
           curl -X POST "https://hosted.weblate.org/api/components/planner/io-github-alainm23-planify/repository/" \
