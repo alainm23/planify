@@ -360,6 +360,27 @@ entry.flat:focus-within {
 .item-label-child label {
     font-weight: 600;
 }
+/* Appearance: the system accent color, set per widget with Util.set_widget_color */
+.accent-dot {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 9999px;
+    background-color: @accent_color;
+}
+/* Appearance: light and dark preview of each color option */
+.palette-preview {
+    border-radius: 6px;
+    border: 1px solid alpha(@window_fg_color, 0.15);
+}
+.palette-swatch {
+    min-width: 16px;
+    min-height: 28px;
+}
+.palette-planify-light { background-color: #f9f9f9; }
+.palette-planify-dark { background-color: #181818; }
+.palette-blue-dark { background-color: #0C0D12; }
+.palette-adwaita-light { background-color: #fafafb; }
+.palette-adwaita-dark { background-color: #222226; }
 .labels-overflow {
     background-color: alpha(@window_fg_color, 0.08);
     border-radius: 6px;
