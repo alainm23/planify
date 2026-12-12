@@ -360,6 +360,13 @@ entry.flat:focus-within {
 .item-label-child label {
     font-weight: 600;
 }
+/* Appearance: the system accent color, set per widget with Util.set_widget_color */
+.accent-dot {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 9999px;
+    background-color: @accent_color;
+}
 /* Appearance: light and dark preview of each color option */
 .palette-preview {
     border-radius: 6px;

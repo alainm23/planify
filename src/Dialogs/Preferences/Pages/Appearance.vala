@@ -27,6 +27,7 @@
  */
 public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.BasePage {
     private Adw.ToggleGroup style_group;
+    private Adw.PreferencesGroup style_preferences_group;
     private Gtk.CheckButton planify_radio;
     private Gtk.CheckButton adwaita_radio;
     private Adw.PreferencesRow dark_themes_row;
@@ -34,6 +35,8 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
     private Gtk.CheckButton blue_radio;
     private Adw.Bin planify_dark_swatch;
     private Gtk.Switch system_accent_switch;
+    private Adw.ActionRow system_accent_row;
+    private Adw.Bin accent_dot;
 
     // Set while the controls are updated from the settings, so they don't write them back.
     private bool syncing = false;
@@ -67,7 +70,7 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
             label = _("Dark")
         });
 
-        var style_preferences_group = new Adw.PreferencesGroup () {
+        style_preferences_group = new Adw.PreferencesGroup () {
             title = _("Style")
         };
         style_preferences_group.add (style_group);
@@ -126,13 +129,22 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
             active = Services.Settings.get_default ().settings.get_boolean ("use-system-accent")
         };
 
-        var system_accent_row = new Adw.ActionRow () {
+        system_accent_row = new Adw.ActionRow () {
             title = _("Use System Accent Color")
         };
         system_accent_row.add_prefix (new Gtk.Image.from_icon_name ("color-symbolic") {
             pixel_size = 16
         });
+
+        // The system's accent color, shown while it's in use.
+        accent_dot = new Adw.Bin () {
+            valign = CENTER,
+            margin_end = 6,
+            css_classes = { "accent-dot" }
+        };
+
         system_accent_row.set_activatable_widget (system_accent_switch);
+        system_accent_row.add_suffix (accent_dot);
         system_accent_row.add_suffix (system_accent_switch);
 
         var accent_group = new Adw.PreferencesGroup () {
@@ -216,7 +228,12 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
         signal_map[system_accent_switch.notify["active"].connect (() => {
             Services.Settings.get_default ().settings.set_boolean ("use-system-accent",
                                                                     system_accent_switch.active);
+            update_accent_info ();
         })] = system_accent_switch;
+
+        var style_manager = Adw.StyleManager.get_default ();
+        signal_map[style_manager.notify["accent-color"].connect (update_accent_info)] = style_manager;
+        update_accent_info ();
 
         uint update_timeout_id = 0;
         signal_map[font_size_scale.value_changed.connect (() => {
@@ -294,6 +311,42 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
         Services.Settings.get_default ().settings.set_enum ("appearance", appearance);
     }
 
+    // Names the system's accent color and shows it in a dot, while the row's switch is on.
+    private void update_accent_info () {
+        bool active = system_accent_switch.active;
+        var accent = Adw.StyleManager.get_default ().accent_color;
+
+        system_accent_row.subtitle = active ? get_accent_color_name (accent) : "";
+        accent_dot.visible = active;
+
+        if (active) {
+            Util.get_default ().set_widget_color (accent.to_rgba ().to_string (), accent_dot);
+        }
+    }
+
+    private string get_accent_color_name (Adw.AccentColor accent) {
+        switch (accent) {
+            case Adw.AccentColor.TEAL:
+                return _("Teal");
+            case Adw.AccentColor.GREEN:
+                return _("Green");
+            case Adw.AccentColor.YELLOW:
+                return _("Yellow");
+            case Adw.AccentColor.ORANGE:
+                return _("Orange");
+            case Adw.AccentColor.RED:
+                return _("Red");
+            case Adw.AccentColor.PINK:
+                return _("Pink");
+            case Adw.AccentColor.PURPLE:
+                return _("Purple");
+            case Adw.AccentColor.SLATE:
+                return _("Slate");
+            default:
+                return _("Blue");
+        }
+    }
+
     private void on_style_selected () {
         if (syncing) {
             return;
@@ -326,8 +379,12 @@ public class Dialogs.Preferences.Pages.Appearance : Dialogs.Preferences.Pages.Ba
 
         if (settings.get_boolean ("system-appearance")) {
             style_group.active_name = "system";
+            style_preferences_group.description = Util.get_default ().is_dark_mode_active ()
+                ? _("Your system is using the dark style")
+                : _("Your system is using the light style");
         } else {
             style_group.active_name = settings.get_boolean ("dark-mode") ? "dark" : "light";
+            style_preferences_group.description = null;
         }
 
         bool adwaita_colors = settings.get_boolean ("use-adwaita-colors");
