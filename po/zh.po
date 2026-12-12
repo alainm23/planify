@@ -17,7 +17,7 @@ msgstr ""
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
-#: src/Dialogs/Preferences/Pages/General.vala:55
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "项目"
 
@@ -26,6 +26,7 @@ msgid "Sections"
 msgstr "分区"
 
 #: core/Enum.vala:174 core/Enum.vala:183
+#: src/Dialogs/Preferences/Pages/General.vala:63
 msgid "Tasks"
 msgstr "任务"
 
@@ -965,6 +966,7 @@ msgid "Light"
 msgstr "浅色"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
 msgstr ""
 
@@ -980,7 +982,7 @@ msgstr ""
 msgid "Planify Blue"
 msgstr ""
 
-#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "无"
@@ -1187,31 +1189,31 @@ msgstr "分区已复制"
 msgid "Project duplicated"
 msgstr "项目已复制"
 
-#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "到期时"
 
-#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "提前 10 分钟"
 
-#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "提前 30 分钟"
 
-#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "提前 45 分钟"
 
-#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "提前 1 小时"
 
-#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "提前 2 小时"
 
-#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "提前 3 小时"
 
@@ -1308,37 +1310,37 @@ msgid "Sa"
 msgstr "周六"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:111
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "星期日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "星期一"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "星期二"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:114
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "星期三"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:115
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "星期四"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:116
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "星期五"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:117
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "星期六"
 
@@ -1502,7 +1504,7 @@ msgid "Repeat every"
 msgstr "重复间隔"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "结束"
 
@@ -1704,7 +1706,7 @@ msgstr "输入搜索"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
+#: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "提醒"
 
@@ -2138,7 +2140,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:302
+#: src/Dialogs/Preferences/PreferencesWindow.vala:292
 msgid "Privacy Policy"
 msgstr "隐私政策"
 
@@ -2326,7 +2328,7 @@ msgid "Synchronizing…"
 msgstr "同步中…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:111
+#: src/Dialogs/Preferences/PreferencesWindow.vala:102
 msgid "Appearance"
 msgstr "外观"
 
@@ -2387,7 +2389,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+#: src/Dialogs/Preferences/PreferencesWindow.vala:138
 msgid "Backups"
 msgstr "备份"
 
@@ -2509,7 +2511,7 @@ msgid ""
 msgstr "确定要继续吗？此操作将删除您当前的数据并替换为备份数据。"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:112
 msgid "Calendar Events"
 msgstr "日历事件"
 
@@ -2522,7 +2524,7 @@ msgid "Display events from your calendars in Planify"
 msgstr "在Planify里显示你的日历事件"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:166
 msgid "Donate"
 msgstr "捐赠"
 
@@ -2584,94 +2586,182 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "您的贡献帮助 Planify 持续发展。"
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
 #: src/Dialogs/Preferences/PreferencesWindow.vala:79
 msgid "General"
 msgstr "通用"
 
-#: src/Dialogs/Preferences/Pages/General.vala:36
-msgid "Custom Sort Order"
-msgstr "自定义排序"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "New Task Position"
+msgstr "新任务位置"
 
-#: src/Dialogs/Preferences/Pages/General.vala:37
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
-#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
-msgid "Alphabetically"
-msgstr "按字母顺序"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "Start"
+msgstr "开头"
 
-#: src/Dialogs/Preferences/Pages/General.vala:40
-msgid "Sort by"
-msgstr "排序方式"
+#: src/Dialogs/Preferences/Pages/General.vala:43
+msgid "Default Priority"
+msgstr "默认优先级"
 
-#: src/Dialogs/Preferences/Pages/General.vala:45
-msgid "Ascending"
-msgstr "升序"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 1"
+msgstr "优先级 1"
 
-#: src/Dialogs/Preferences/Pages/General.vala:46
-msgid "Descending"
-msgstr "降序"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 2"
+msgstr "优先级 2"
+
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 3"
+msgstr "优先级 3"
+
+#: src/Dialogs/Preferences/Pages/General.vala:48
+msgid "Complete Instantly"
+msgstr "立即完成"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
-msgid "Ordered"
-msgstr "有序"
+msgid "Complete with Undo"
+msgstr "完成后可撤销"
 
-#: src/Dialogs/Preferences/Pages/General.vala:60
-msgid "DE Integration"
-msgstr "桌面环境集成"
+#: src/Dialogs/Preferences/Pages/General.vala:52
+msgid "Task Completion"
+msgstr "任务完成方式"
 
-#: src/Dialogs/Preferences/Pages/General.vala:69
+#: src/Dialogs/Preferences/Pages/General.vala:53
+msgid "Choose how tasks behave when marked as complete"
+msgstr "选择任务标记为完成时的行为"
+
+#: src/Dialogs/Preferences/Pages/General.vala:68
+msgid "Cross Out Completed Tasks"
+msgstr "划掉已完成的任务"
+
+#: src/Dialogs/Preferences/Pages/General.vala:70
+msgid "Always Show Completed Sub-Tasks"
+msgstr "始终显示已完成的子任务"
+
+#: src/Dialogs/Preferences/Pages/General.vala:71
+msgid "Keep all completed subtasks visible without collapsing them"
+msgstr "保持所有已完成的子任务可见，不折叠它们"
+
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Task Complete Tone"
+msgstr "任务完成提示音"
+
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Play a sound when tasks are completed"
+msgstr "任务完成时播放提示音"
+
+#: src/Dialogs/Preferences/Pages/General.vala:80
+msgid "Single Task Focus Mode"
+msgstr "单任务专注模式"
+
+#: src/Dialogs/Preferences/Pages/General.vala:81
+msgid "Allow only one task to be expanded at a time in list view"
+msgstr "列表视图中一次只允许展开一个任务"
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:91
+msgid "Open Tasks in Sidebar View"
+msgstr "在侧边栏视图中打开任务"
+
+#: src/Dialogs/Preferences/Pages/General.vala:92
+msgid ""
+"Always display task details in the sidebar instead of expanding in list view."
+msgstr "始终在侧边栏中显示任务详情，而不是在列表视图中展开。"
+
+#: src/Dialogs/Preferences/Pages/General.vala:96
+msgid "Always Show Details Sidebar"
+msgstr "始终显示详情侧边栏"
+
+#: src/Dialogs/Preferences/Pages/General.vala:97
+msgid ""
+"Keep the details sidebar always visible for faster task navigation, without "
+"repeatedly opening and closing it"
+msgstr "始终保持详情侧边栏可见，以便更快速地浏览任务，无需反复打开和关闭"
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Enable Markdown Formatting"
+msgstr "启用 Markdown 格式"
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Toggle Markdown support for tasks on or off"
+msgstr "开启或关闭任务的 Markdown 支持"
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Enable Spell Checking"
+msgstr "启用拼写检查"
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Check spelling in task descriptions and notes"
+msgstr "在任务描述和备注中检查拼写"
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:147
+msgid "Date and Time"
+msgstr "日期和时间"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "Clock Format"
+msgstr "时间格式"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "24h"
+msgstr "24 小时制"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "12h"
+msgstr "12 小时制"
+
+#: src/Dialogs/Preferences/Pages/General.vala:151
+msgid "Start of the Week"
+msgstr "一周开始于"
+
+#: src/Dialogs/Preferences/Pages/General.vala:156
+msgid "Smart Date Recognition"
+msgstr "智能日期识别"
+
+#: src/Dialogs/Preferences/Pages/General.vala:157
+msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
+msgstr "自动识别如\"明天\"或\"下周\"等日期"
+
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Run on Startup"
 msgstr "开机启动"
 
-#: src/Dialogs/Preferences/Pages/General.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
 msgstr "在您启动计算机时自动启动 Planify"
 
-#: src/Dialogs/Preferences/Pages/General.vala:82
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Run in Background"
 msgstr "在后台运行"
 
-#: src/Dialogs/Preferences/Pages/General.vala:83
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr "关闭窗口时保持 Planify 在系统托盘中运行"
 
-#: src/Dialogs/Preferences/Pages/General.vala:91
+#: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
 msgstr "GNOME Shell 搜索"
 
-#: src/Dialogs/Preferences/Pages/General.vala:92
+#: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr "直接从 GNOME Shell 搜索任务和项目。在设置 → 搜索中启用"
-
-#: src/Dialogs/Preferences/Pages/General.vala:97
-msgid "Date and Time"
-msgstr "日期和时间"
-
-#: src/Dialogs/Preferences/Pages/General.vala:100
-msgid "24h"
-msgstr "24 小时制"
-
-#: src/Dialogs/Preferences/Pages/General.vala:101
-msgid "12h"
-msgstr "12 小时制"
-
-#: src/Dialogs/Preferences/Pages/General.vala:104
-msgid "Clock Format"
-msgstr "时间格式"
-
-#: src/Dialogs/Preferences/Pages/General.vala:120
-msgid "Start of the Week"
-msgstr "一周开始于"
-
-#: src/Dialogs/Preferences/Pages/General.vala:132
-msgid "Smart Date Recognition"
-msgstr "智能日期识别"
-
-#: src/Dialogs/Preferences/Pages/General.vala:133
-msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr "自动识别如\"明天\"或\"下周\"等日期"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
@@ -2679,7 +2769,7 @@ msgid "Home View"
 msgstr "主页视图"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:127
 msgid "Quick Add"
 msgstr "快速添加"
 
@@ -2723,7 +2813,7 @@ msgid "The command was copied to the clipboard"
 msgstr "命令已复制到剪贴板"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:91
 msgid "Sidebar"
 msgstr "侧边栏"
 
@@ -2747,131 +2837,35 @@ msgstr "以简单列表而非网格形式显示筛选器"
 msgid "Show in Sidebar"
 msgstr "在侧边栏中显示"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:110
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+msgid "Custom Sort Order"
+msgstr "自定义排序"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
+msgid "Alphabetically"
+msgstr "按字母顺序"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+msgid "Sort by"
+msgstr "排序方式"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+msgid "Ascending"
+msgstr "升序"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+msgid "Descending"
+msgstr "降序"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+msgid "Ordered"
+msgstr "有序"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "您可以通过拖放来排序视图"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:90
-msgid "Task Settings"
-msgstr "任务设置"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
-msgid "Complete Instantly"
-msgstr "立即完成"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
-msgid "Complete with Undo"
-msgstr "完成后可撤销"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
-msgid "Task Completion"
-msgstr "任务完成方式"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
-msgid "Choose how tasks behave when marked as complete"
-msgstr "选择任务标记为完成时的行为"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
-msgid "Priority 1"
-msgstr "优先级 1"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
-msgid "Priority 2"
-msgstr "优先级 2"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
-msgid "Priority 3"
-msgstr "优先级 3"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
-msgid "Default Priority"
-msgstr "默认优先级"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
-msgid "Cross Out Completed Tasks"
-msgstr "划掉已完成的任务"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
-msgid "Start"
-msgstr "开头"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
-msgid "New Task Position"
-msgstr "新任务位置"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
-msgid "Always Show Completed Sub-Tasks"
-msgstr "始终显示已完成的子任务"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
-msgid "Keep all completed subtasks visible without collapsing them"
-msgstr "保持所有已完成的子任务可见，不折叠它们"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
-msgid "Task Complete Tone"
-msgstr "任务完成提示音"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
-msgid "Play a sound when tasks are completed"
-msgstr "任务完成时播放提示音"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
-msgid "Open Tasks in Sidebar View"
-msgstr "在侧边栏视图中打开任务"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
-msgid ""
-"Always display task details in the sidebar instead of expanding in list view."
-msgstr "始终在侧边栏中显示任务详情，而不是在列表视图中展开。"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
-msgid "Single Task Focus Mode"
-msgstr "单任务专注模式"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
-msgid "Allow only one task to be expanded at a time in list view"
-msgstr "列表视图中一次只允许展开一个任务"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
-msgid "Enable Markdown Formatting"
-msgstr "启用 Markdown 格式"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
-msgid "Toggle Markdown support for tasks on or off"
-msgstr "开启或关闭任务的 Markdown 支持"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
-msgid "Always Show Details Sidebar"
-msgstr "始终显示详情侧边栏"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
-msgid ""
-"Keep the details sidebar always visible for faster task navigation, without "
-"repeatedly opening and closing it"
-msgstr "始终保持详情侧边栏可见，以便更快速地浏览任务，无需反复打开和关闭"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
-msgid "Enable Spell Checking"
-msgstr "启用拼写检查"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
-msgid "Check spelling in task descriptions and notes"
-msgstr "在任务描述和备注中检查拼写"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
-#: src/Dialogs/Project.vala:237
-msgid "Enabled"
-msgstr "已启用"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
-msgid "Automatic reminders"
-msgstr "自动提醒"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
-msgid ""
-"When enabled, a reminder before the task’s due time will be added by default."
-msgstr "启用后，将默认在任务到期前添加提醒。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
 msgid "Preferences"
@@ -2886,103 +2880,103 @@ msgid "Set the view shown at first launch"
 msgstr "设置首次启动时显示的视图"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
-msgid "Customize to your liking"
-msgstr "根据您的喜好自定义"
+msgid "Tasks, reminders, dates and system"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:92
 msgid "Customize your sidebar"
 msgstr "自定义您的侧边栏"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:113
 msgid "Manage which calendars are shown"
 msgstr "管理要显示的日历"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:137
+#: src/Dialogs/Preferences/PreferencesWindow.vala:128
 msgid "Adding to-do's from anywhere"
 msgstr "从任何地方添加待办事项"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:148
+#: src/Dialogs/Preferences/PreferencesWindow.vala:139
 msgid "Backup or migrate from Planner."
 msgstr "备份或从 Planner 迁移。"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:145
 msgid "Create Tutorial Project"
 msgstr "创建教程项目"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "通过简短的教程项目逐步学习应用"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:167
 msgid "Want to buy me a drink?"
 msgstr "想请我喝一杯吗？"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
 msgid "Report Issue or Request Feature"
 msgstr "报告问题或请求功能"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:178
 msgid "Share bugs or ideas on GitHub"
 msgstr "在 GitHub 上分享错误或想法"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:204
 msgid "Get Involved"
 msgstr "参与贡献"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:224
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
 msgid "Reach Us"
 msgstr "联系我们"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:230
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Contact Us"
 msgstr "联系我们"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:231
+#: src/Dialogs/Preferences/PreferencesWindow.vala:221
 msgid "Request a feature or ask us anything"
 msgstr "请求功能或向我们提问"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:247
+#: src/Dialogs/Preferences/PreferencesWindow.vala:237
 msgid "Tweet Us"
 msgstr "在 Twitter 上联系我们"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:248
-#: src/Dialogs/Preferences/PreferencesWindow.vala:278
+#: src/Dialogs/Preferences/PreferencesWindow.vala:238
+#: src/Dialogs/Preferences/PreferencesWindow.vala:268
 msgid "Share some love"
 msgstr "分享您的喜爱"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:262
+#: src/Dialogs/Preferences/PreferencesWindow.vala:252
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:263
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Discuss and share your feedback"
 msgstr "讨论并分享您的反馈"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:277
+#: src/Dialogs/Preferences/PreferencesWindow.vala:267
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "隐私"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:293
 msgid "We have nothing on you"
 msgstr "我们不会收集您的任何信息"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:299
 msgid "Delete App Data"
 msgstr "删除应用数据"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:308
 msgid "A tutorial project has been created"
 msgstr "教程项目已创建"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:324
 msgid "Delete All Data?"
 msgstr "删除所有数据？"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "不可逆地删除所有列表、任务和提醒"
 
@@ -3160,6 +3154,10 @@ msgstr "更新项目"
 #: src/Dialogs/Project.vala:236
 msgid "Global Default"
 msgstr "全局默认"
+
+#: src/Dialogs/Project.vala:237
+msgid "Enabled"
+msgstr "已启用"
 
 #: src/Dialogs/Project.vala:238
 msgid "Disabled"
@@ -4278,6 +4276,23 @@ msgstr "打开下一个项目"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
+
+#~ msgid "DE Integration"
+#~ msgstr "桌面环境集成"
+
+#~ msgid "Task Settings"
+#~ msgstr "任务设置"
+
+#~ msgid "Automatic reminders"
+#~ msgstr "自动提醒"
+
+#~ msgid ""
+#~ "When enabled, a reminder before the task’s due time will be added by "
+#~ "default."
+#~ msgstr "启用后，将默认在任务到期前添加提醒。"
+
+#~ msgid "Customize to your liking"
+#~ msgstr "根据您的喜好自定义"
 
 #~ msgid "Use System Settings"
 #~ msgstr "使用系统设置"
