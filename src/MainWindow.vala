@@ -978,10 +978,8 @@ public class MainWindow : Adw.ApplicationWindow {
             if (Util.get_default ().is_dark_mode_active ()) {
                 window.add_css_class ("theme-dark");
             }
-        } else if (appearance_mode == Appearance.DARK) {
-            window.add_css_class ("theme-dark");
-        } else if (appearance_mode == Appearance.DARK_BLUE) {
-            window.add_css_class ("theme-dark-blue");
+        } else if (Util.get_default ().is_dark_mode_active ()) {
+            window.add_css_class (appearance_mode == Appearance.DARK_BLUE ? "theme-dark-blue" : "theme-dark");
         }
     }
 

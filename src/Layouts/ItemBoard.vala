@@ -250,7 +250,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             child = due_box
         };
 
-        labels_summary = new Widgets.LabelsSummary (item, 1, true) {
+        labels_summary = new Widgets.LabelsSummary (item, true) {
             end_margin = 6
         };
 
