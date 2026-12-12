@@ -18,6 +18,7 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/General.vala:55
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "プロジェクト"
 
@@ -26,6 +27,7 @@ msgid "Sections"
 msgstr "セクション"
 
 #: core/Enum.vala:174 core/Enum.vala:183
+#: src/Dialogs/Preferences/Pages/General.vala:63
 msgid "Tasks"
 msgstr "タスク"
 
@@ -987,7 +989,7 @@ msgstr "ダークブルー"
 
 #: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
-#: core/Utils/Util.vala:260
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 msgid "None"
 msgstr "なし"
 
@@ -1182,37 +1184,37 @@ msgid "Project duplicated"
 msgstr "プロジェクトを複製しました"
 
 #: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
-#: core/Utils/Util.vala:1193
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "期限時刻"
 
 #: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
-#: core/Utils/Util.vala:1196
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 分前"
 
 #: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
-#: core/Utils/Util.vala:1199
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 分前"
 
 #: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
-#: core/Utils/Util.vala:1202
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 分前"
 
 #: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
-#: core/Utils/Util.vala:1205
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 時間前"
 
 #: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
-#: core/Utils/Util.vala:1208
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 時間前"
 
 #: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
-#: core/Utils/Util.vala:1211
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 時間前"
 
@@ -1310,36 +1312,43 @@ msgstr "土"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:111
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "日曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "月曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "火曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:114
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "水曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:115
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "木曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:116
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "金曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:117
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "土曜日"
 
@@ -1504,6 +1513,7 @@ msgstr "次の期間ごとに繰り返す"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "終了"
 
@@ -1706,6 +1716,7 @@ msgstr "検索ワードを入力"
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
+#: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "リマインダー"
 
@@ -2141,6 +2152,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
+#: src/Dialogs/Preferences/PreferencesWindow.vala:292
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
 
@@ -2327,6 +2339,7 @@ msgstr "同期しています…"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
+#: src/Dialogs/Preferences/PreferencesWindow.vala:102
 msgid "Appearance"
 msgstr "外観"
 
@@ -2396,6 +2409,7 @@ msgstr "Adwaita カラーでは利用できません"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
+#: src/Dialogs/Preferences/PreferencesWindow.vala:138
 msgid "Backups"
 msgstr "バックアップ"
 
@@ -2525,6 +2539,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:112
 msgid "Calendar Events"
 msgstr "カレンダーの予定"
 
@@ -2538,6 +2553,7 @@ msgstr "カレンダーの予定を Planify に表示します"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:166
 msgid "Donate"
 msgstr "寄付"
 
@@ -2606,28 +2622,34 @@ msgid "General"
 msgstr "一般"
 
 #: src/Dialogs/Preferences/Pages/General.vala:36
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
 msgid "Custom Sort Order"
 msgstr "カスタマイズした並び順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:37
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 msgid "Alphabetically"
 msgstr "アルファベット順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:40
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
 msgid "Sort by"
 msgstr "並べ替え"
 
 #: src/Dialogs/Preferences/Pages/General.vala:45
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
 msgid "Ascending"
 msgstr "昇順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:46
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
 msgid "Descending"
 msgstr "降順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
 msgid "Ordered"
 msgstr "順番"
 
@@ -2636,26 +2658,32 @@ msgid "DE Integration"
 msgstr "デスクトップ環境との統合"
 
 #: src/Dialogs/Preferences/Pages/General.vala:69
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Run on Startup"
 msgstr "起動時に実行"
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
 msgstr "コンピューターの起動時に Planify を自動起動します"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Run in Background"
 msgstr "バックグラウンドで実行"
 
 #: src/Dialogs/Preferences/Pages/General.vala:83
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr "Planify のウィンドウを閉じてもシステムトレイで実行し続けます"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
+#: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
 msgstr "GNOME Shell の検索機能"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
+#: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
@@ -2664,30 +2692,37 @@ msgstr ""
 "してください"
 
 #: src/Dialogs/Preferences/Pages/General.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:147
 msgid "Date and Time"
 msgstr "日付と時刻"
 
 #: src/Dialogs/Preferences/Pages/General.vala:100
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "24h"
 msgstr "24 時制"
 
 #: src/Dialogs/Preferences/Pages/General.vala:101
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "12h"
 msgstr "12 時制"
 
 #: src/Dialogs/Preferences/Pages/General.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "Clock Format"
 msgstr "時刻の書式"
 
 #: src/Dialogs/Preferences/Pages/General.vala:120
+#: src/Dialogs/Preferences/Pages/General.vala:151
 msgid "Start of the Week"
 msgstr "週の開始日"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
+#: src/Dialogs/Preferences/Pages/General.vala:156
 msgid "Smart Date Recognition"
 msgstr "自動日付検出"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
+#: src/Dialogs/Preferences/Pages/General.vala:157
 msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
 msgstr "\"明日\" や \"来週\" といった日付を自動的に検出します"
 
@@ -2698,6 +2733,7 @@ msgstr "ホーム画面"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:127
 msgid "Quick Add"
 msgstr "クイック追加"
 
@@ -2744,6 +2780,7 @@ msgstr "コマンドをクリップボードにコピーしました"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:91
 msgid "Sidebar"
 msgstr "サイドバー"
 
@@ -2768,6 +2805,7 @@ msgid "Show in Sidebar"
 msgstr "サイドバーに表示"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:110
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "ドラッグ & ドロップでビューを並べ替えできます"
 
@@ -2777,96 +2815,119 @@ msgid "Task Settings"
 msgstr "タスク設定"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
+#: src/Dialogs/Preferences/Pages/General.vala:48
 msgid "Complete Instantly"
 msgstr "すぐに実行済みにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
+#: src/Dialogs/Preferences/Pages/General.vala:49
 msgid "Complete with Undo"
 msgstr "元に戻せるようにする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
+#: src/Dialogs/Preferences/Pages/General.vala:52
 msgid "Task Completion"
 msgstr "タスクを実行済みにした際の挙動"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
+#: src/Dialogs/Preferences/Pages/General.vala:53
 msgid "Choose how tasks behave when marked as complete"
 msgstr "タスクを実行済みにした際の挙動を選択してください"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 1"
 msgstr "優先度 1"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 2"
 msgstr "優先度 2"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 3"
 msgstr "優先度 3"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
+#: src/Dialogs/Preferences/Pages/General.vala:43
 msgid "Default Priority"
 msgstr "デフォルトの優先度"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:68
 msgid "Cross Out Completed Tasks"
 msgstr "実行済みタスクに取り消し線を引く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "Start"
 msgstr "先頭"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "New Task Position"
 msgstr "新しいタスクの位置"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
+#: src/Dialogs/Preferences/Pages/General.vala:70
 msgid "Always Show Completed Sub-Tasks"
 msgstr "実行済みのサブタスクを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
+#: src/Dialogs/Preferences/Pages/General.vala:71
 msgid "Keep all completed subtasks visible without collapsing them"
 msgstr "すべての実行済みサブタスクを折り畳まずに表示します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
+#: src/Dialogs/Preferences/Pages/General.vala:75
 msgid "Task Complete Tone"
 msgstr "音を鳴らす"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:75
 msgid "Play a sound when tasks are completed"
 msgstr "タスクを実行済みにした際に音を再生します"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "Open Tasks in Sidebar View"
 msgstr "タスクをサイドバー表示で開く"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
+#: src/Dialogs/Preferences/Pages/General.vala:92
 msgid ""
 "Always display task details in the sidebar instead of expanding in list view."
 msgstr ""
 "タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:80
 msgid "Single Task Focus Mode"
 msgstr "単一タスク集中モード"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:81
 msgid "Allow only one task to be expanded at a time in list view"
 msgstr "リストビューで同時に 1 つのタスクだけが展開できるようにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
+#: src/Dialogs/Preferences/Pages/General.vala:102
 msgid "Enable Markdown Formatting"
 msgstr "Markdown での書式設定を有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
+#: src/Dialogs/Preferences/Pages/General.vala:102
 msgid "Toggle Markdown support for tasks on or off"
 msgstr "タスクでの Markdown サポートをオン/オフにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
+#: src/Dialogs/Preferences/Pages/General.vala:96
 msgid "Always Show Details Sidebar"
 msgstr "詳細サイドバーを常に表示"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
+#: src/Dialogs/Preferences/Pages/General.vala:97
 msgid ""
 "Keep the details sidebar always visible for faster task navigation, without "
 "repeatedly opening and closing it"
@@ -2875,10 +2936,12 @@ msgstr ""
 "に表示したままにします"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
+#: src/Dialogs/Preferences/Pages/General.vala:106
 msgid "Enable Spell Checking"
 msgstr "スペルチェックを有効にする"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
+#: src/Dialogs/Preferences/Pages/General.vala:106
 msgid "Check spelling in task descriptions and notes"
 msgstr "タスクの説明とメモでスペルをチェックします"
 
@@ -2915,101 +2978,126 @@ msgid "Customize to your liking"
 msgstr "好みに合わせてカスタマイズします"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:92
 msgid "Customize your sidebar"
 msgstr "サイドバーをカスタマイズします"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:113
 msgid "Manage which calendars are shown"
 msgstr "表示するカレンダーを管理します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:137
+#: src/Dialogs/Preferences/PreferencesWindow.vala:128
 msgid "Adding to-do's from anywhere"
 msgstr "思いついたその場で ToDo を追加できます"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:148
+#: src/Dialogs/Preferences/PreferencesWindow.vala:139
 msgid "Backup or migrate from Planner."
 msgstr "バックアップしたり、Planner から移行したりします。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:145
 msgid "Create Tutorial Project"
 msgstr "チュートリアルプロジェクトを作成"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Learn the app step by step with a short tutorial project"
 msgstr ""
 "簡単なチュートリアルプロジェクトを使って、アプリの操作方法を段階的に学びま"
 "しょう"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:167
 msgid "Want to buy me a drink?"
 msgstr "飲み物をご馳走してくださいませんか?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
 msgid "Report Issue or Request Feature"
 msgstr "不具合の報告/追加機能のリクエスト"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:178
 msgid "Share bugs or ideas on GitHub"
 msgstr "バグやアイデアを GitHub で共有しましょう"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:204
 msgid "Get Involved"
 msgstr "開発に参加"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:224
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
 msgid "Reach Us"
 msgstr "お問い合わせ"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:230
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Contact Us"
 msgstr "メール"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:231
+#: src/Dialogs/Preferences/PreferencesWindow.vala:221
 msgid "Request a feature or ask us anything"
 msgstr "追加機能のリクエストなど、何でもお問い合わせください"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:247
+#: src/Dialogs/Preferences/PreferencesWindow.vala:237
 msgid "Tweet Us"
 msgstr "ポストする"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:248
 #: src/Dialogs/Preferences/PreferencesWindow.vala:278
+#: src/Dialogs/Preferences/PreferencesWindow.vala:238
+#: src/Dialogs/Preferences/PreferencesWindow.vala:268
 msgid "Share some love"
 msgstr "好意的な意見をぜひ共有してください"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:262
+#: src/Dialogs/Preferences/PreferencesWindow.vala:252
 msgid "Discord"
 msgstr "Discord"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:263
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Discuss and share your feedback"
 msgstr "議論したりフィードバックを共有したりしましょう"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:277
+#: src/Dialogs/Preferences/PreferencesWindow.vala:267
 msgid "Mastodon"
 msgstr "Mastodon"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "プライバシー"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:293
 msgid "We have nothing on you"
 msgstr "あなたに関する情報は一切収集しません"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:299
 msgid "Delete App Data"
 msgstr "アプリのデータを削除"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:308
 msgid "A tutorial project has been created"
 msgstr "チュートリアルプロジェクトを作成しました"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:324
 msgid "Delete All Data?"
 msgstr "すべてのデータを削除しますか?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "すべてのリスト、タスク、リマインダーを完全に削除します"
 
@@ -4307,6 +4395,7 @@ msgstr ""
 "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
 msgstr ""
 
@@ -4356,4 +4445,24 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+msgid "Tasks, reminders, dates and system"
 msgstr ""

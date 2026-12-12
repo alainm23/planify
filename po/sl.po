@@ -20,6 +20,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:619
 #: src/Dialogs/Preferences/Pages/General.vala:55
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "Projekti"
 
@@ -29,6 +30,7 @@ msgid "Sections"
 msgstr "Razdelki"
 
 #: core/Enum.vala:174 core/Enum.vala:183
+#: src/Dialogs/Preferences/Pages/General.vala:63
 msgid "Tasks"
 msgstr "Naloge"
 
@@ -1336,6 +1338,7 @@ msgstr "Temno modra"
 #: src/Views/Today.vala:894 src/Widgets/ItemChangeHistoryRow.vala:268
 #: src/Views/Today.vala:895 src/Views/Today.vala:896 core/Utils/Util.vala:257
 #: src/Views/Today.vala:904 src/Views/Today.vala:909 core/Utils/Util.vala:260
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "None"
 msgstr "Brez"
 
@@ -1622,7 +1625,7 @@ msgstr "Projekt je podvojen"
 #: core/Utils/Util.vala:1112 core/Utils/Util.vala:1127
 #: core/Utils/Util.vala:1162 core/Utils/Util.vala:1174
 #: core/Utils/Util.vala:1172 core/Utils/Util.vala:1189
-#: core/Utils/Util.vala:1193
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "Ob času zapadlosti"
 
@@ -1630,7 +1633,7 @@ msgstr "Ob času zapadlosti"
 #: core/Utils/Util.vala:1115 core/Utils/Util.vala:1130
 #: core/Utils/Util.vala:1165 core/Utils/Util.vala:1177
 #: core/Utils/Util.vala:1175 core/Utils/Util.vala:1192
-#: core/Utils/Util.vala:1196
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 minut prej"
 
@@ -1638,7 +1641,7 @@ msgstr "10 minut prej"
 #: core/Utils/Util.vala:1118 core/Utils/Util.vala:1133
 #: core/Utils/Util.vala:1168 core/Utils/Util.vala:1180
 #: core/Utils/Util.vala:1178 core/Utils/Util.vala:1195
-#: core/Utils/Util.vala:1199
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 minut prej"
 
@@ -1646,7 +1649,7 @@ msgstr "30 minut prej"
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1136
 #: core/Utils/Util.vala:1171 core/Utils/Util.vala:1183
 #: core/Utils/Util.vala:1181 core/Utils/Util.vala:1198
-#: core/Utils/Util.vala:1202
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 minut prej"
 
@@ -1654,7 +1657,7 @@ msgstr "45 minut prej"
 #: core/Utils/Util.vala:1124 core/Utils/Util.vala:1139
 #: core/Utils/Util.vala:1174 core/Utils/Util.vala:1186
 #: core/Utils/Util.vala:1184 core/Utils/Util.vala:1201
-#: core/Utils/Util.vala:1205
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 uro prej"
 
@@ -1662,7 +1665,7 @@ msgstr "1 uro prej"
 #: core/Utils/Util.vala:1127 core/Utils/Util.vala:1142
 #: core/Utils/Util.vala:1177 core/Utils/Util.vala:1189
 #: core/Utils/Util.vala:1187 core/Utils/Util.vala:1204
-#: core/Utils/Util.vala:1208
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 uri prej"
 
@@ -1670,7 +1673,7 @@ msgstr "2 uri prej"
 #: core/Utils/Util.vala:1130 core/Utils/Util.vala:1145
 #: core/Utils/Util.vala:1180 core/Utils/Util.vala:1192
 #: core/Utils/Util.vala:1190 core/Utils/Util.vala:1207
-#: core/Utils/Util.vala:1211
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 ure prej"
 
@@ -1771,36 +1774,43 @@ msgstr "So"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:111
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "Nedelja"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "Ponedeljek"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "Torek"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
 #: src/Dialogs/Preferences/Pages/General.vala:114
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "Sreda"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:115
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "Četrtek"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:116
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "Petek"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
 #: src/Dialogs/Preferences/Pages/General.vala:117
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "Sobota"
 
@@ -2031,6 +2041,7 @@ msgstr "Ponovi vsakih"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "Konec"
 
@@ -2314,6 +2325,7 @@ msgstr "Vnesite iskalni niz"
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
+#: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "Opomniki"
 
@@ -3115,6 +3127,7 @@ msgstr "Sinhronizacija …"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:111
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
+#: src/Dialogs/Preferences/PreferencesWindow.vala:102
 msgid "Appearance"
 msgstr "Videz"
 
@@ -3185,6 +3198,7 @@ msgstr "Ni na voljo pri uporabi barv Adwaita"
 #: src/Dialogs/Preferences/Pages/Backup.vala:34
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:138
 msgid "Backups"
 msgstr "Varnostne kopije"
 
@@ -3340,6 +3354,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:112
 msgid "Calendar Events"
 msgstr "Dogodki v koledarju"
 
@@ -3353,6 +3368,7 @@ msgstr "Prikaži dogodke iz svojih koledarjev v programu Planify"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:166
 msgid "Donate"
 msgstr "Doniraj"
 
@@ -3421,6 +3437,7 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/Dialogs/Preferences/Pages/General.vala:36
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
 msgid "Custom Sort Order"
 msgstr "Vrstni red po meri"
 
@@ -3432,22 +3449,27 @@ msgstr "Vrstni red po meri"
 #: src/Views/Today.vala:851 src/Views/Scheduled/Scheduled.vala:236
 #: src/Views/Today.vala:856 src/Views/Scheduled/Scheduled.vala:237
 #: src/Views/Project/Project.vala:605
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 msgid "Alphabetically"
 msgstr "Po abecedi"
 
 #: src/Dialogs/Preferences/Pages/General.vala:40
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
 msgid "Sort by"
 msgstr "Razvrsti po"
 
 #: src/Dialogs/Preferences/Pages/General.vala:45
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
 msgid "Ascending"
 msgstr "Naraščajoče"
 
 #: src/Dialogs/Preferences/Pages/General.vala:46
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
 msgid "Descending"
 msgstr "Padajoče"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
 msgid "Ordered"
 msgstr "Razvrščeno"
 
@@ -3456,26 +3478,32 @@ msgid "DE Integration"
 msgstr "Povezava z namiznim okoljem"
 
 #: src/Dialogs/Preferences/Pages/General.vala:69
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Run on Startup"
 msgstr "Zaženi ob zagonu sistema"
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
 msgstr "Samodejno zaženi Planify ob zagonu računalnika"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Run in Background"
 msgstr "Delovanje v ozadju"
 
 #: src/Dialogs/Preferences/Pages/General.vala:83
+#: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr "Po zaprtju okna naj Planify še naprej deluje v sistemski vrstici"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
+#: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
 msgstr "Iskanje v lupini GNOME"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
+#: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
@@ -3484,30 +3512,37 @@ msgstr ""
 "→ Iskanje"
 
 #: src/Dialogs/Preferences/Pages/General.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:147
 msgid "Date and Time"
 msgstr "Datum in čas"
 
 #: src/Dialogs/Preferences/Pages/General.vala:100
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "24h"
 msgstr "24-urni"
 
 #: src/Dialogs/Preferences/Pages/General.vala:101
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "12h"
 msgstr "12-urni"
 
 #: src/Dialogs/Preferences/Pages/General.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:149
 msgid "Clock Format"
 msgstr "Oblika zapisa časa"
 
 #: src/Dialogs/Preferences/Pages/General.vala:120
+#: src/Dialogs/Preferences/Pages/General.vala:151
 msgid "Start of the Week"
 msgstr "Začetek tedna"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
+#: src/Dialogs/Preferences/Pages/General.vala:156
 msgid "Smart Date Recognition"
 msgstr "Pametno prepoznavanje datumov"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
+#: src/Dialogs/Preferences/Pages/General.vala:157
 msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
 msgstr "Samodejno zaznaj datume, kot sta »jutri« ali »naslednji teden«"
 
@@ -3518,6 +3553,7 @@ msgstr "Začetni pogled"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:127
 msgid "Quick Add"
 msgstr "Hitro dodajanje"
 
@@ -3567,6 +3603,7 @@ msgstr "Ukaz je bil kopiran v odložišče"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:91
 msgid "Sidebar"
 msgstr "Stranska vrstica"
 
@@ -3591,6 +3628,7 @@ msgid "Show in Sidebar"
 msgstr "Prikaži v stranski vrstici"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:110
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "Poglede lahko razvrstite z vlečenjem in spuščanjem"
 
@@ -3600,70 +3638,87 @@ msgid "Task Settings"
 msgstr "Nastavitve nalog"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
+#: src/Dialogs/Preferences/Pages/General.vala:48
 msgid "Complete Instantly"
 msgstr "Dokončaj takoj"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
+#: src/Dialogs/Preferences/Pages/General.vala:49
 msgid "Complete with Undo"
 msgstr "Dokončaj z možnostjo razveljavitve"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
+#: src/Dialogs/Preferences/Pages/General.vala:52
 msgid "Task Completion"
 msgstr "Dokončanje nalog"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
+#: src/Dialogs/Preferences/Pages/General.vala:53
 msgid "Choose how tasks behave when marked as complete"
 msgstr "Izberite, kaj se zgodi, ko naloge označite kot dokončane"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 1"
 msgstr "Prednost 1"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 2"
 msgstr "Prednost 2"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
+#: src/Dialogs/Preferences/Pages/General.vala:44
 msgid "Priority 3"
 msgstr "Prednost 3"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
+#: src/Dialogs/Preferences/Pages/General.vala:43
 msgid "Default Priority"
 msgstr "Privzeta prednost"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:68
 msgid "Cross Out Completed Tasks"
 msgstr "Prečrtaj dokončane naloge"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "Start"
 msgstr "Začetek"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "New Task Position"
 msgstr "Položaj nove naloge"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
+#: src/Dialogs/Preferences/Pages/General.vala:70
 msgid "Always Show Completed Sub-Tasks"
 msgstr "Vedno prikaži dokončane podnaloge"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
+#: src/Dialogs/Preferences/Pages/General.vala:71
 msgid "Keep all completed subtasks visible without collapsing them"
 msgstr "Ohrani vse dokončane podnaloge vidne, ne da bi jih strnil"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
+#: src/Dialogs/Preferences/Pages/General.vala:75
 msgid "Task Complete Tone"
 msgstr "Zvok ob dokončanju naloge"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:75
 msgid "Play a sound when tasks are completed"
 msgstr "Predvajaj zvok ob dokončanju nalog"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "Open Tasks in Sidebar View"
 msgstr "Odpri naloge v stranski vrstici"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
+#: src/Dialogs/Preferences/Pages/General.vala:92
 msgid ""
 "Always display task details in the sidebar instead of expanding in list view."
 msgstr ""
@@ -3671,26 +3726,32 @@ msgstr ""
 "seznamskem pogledu."
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:80
 msgid "Single Task Focus Mode"
 msgstr "Način osredotočenosti na eno nalogo"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:81
 msgid "Allow only one task to be expanded at a time in list view"
 msgstr "V seznamskem pogledu dovoli le eno razširjeno nalogo hkrati"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
+#: src/Dialogs/Preferences/Pages/General.vala:102
 msgid "Enable Markdown Formatting"
 msgstr "Omogoči oblikovanje Markdown"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
+#: src/Dialogs/Preferences/Pages/General.vala:102
 msgid "Toggle Markdown support for tasks on or off"
 msgstr "Vklopi ali izklopi podporo za Markdown v nalogah"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
+#: src/Dialogs/Preferences/Pages/General.vala:96
 msgid "Always Show Details Sidebar"
 msgstr "Vedno prikaži stransko vrstico s podrobnostmi"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
+#: src/Dialogs/Preferences/Pages/General.vala:97
 msgid ""
 "Keep the details sidebar always visible for faster task navigation, without "
 "repeatedly opening and closing it"
@@ -3699,10 +3760,12 @@ msgstr ""
 "med nalogami brez ponovnega odpiranja in zapiranja"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
+#: src/Dialogs/Preferences/Pages/General.vala:106
 msgid "Enable Spell Checking"
 msgstr "Omogoči preverjanje črkovanja"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
+#: src/Dialogs/Preferences/Pages/General.vala:106
 msgid "Check spelling in task descriptions and notes"
 msgstr "Preverjaj črkovanje v opisih nalog in zapiskih"
 
@@ -3742,104 +3805,130 @@ msgid "Customize to your liking"
 msgstr "Prilagodite po svojih željah"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:92
 msgid "Customize your sidebar"
 msgstr "Prilagodite stransko vrstico"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:113
 msgid "Manage which calendars are shown"
 msgstr "Upravljajte prikazane koledarje"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:137
+#: src/Dialogs/Preferences/PreferencesWindow.vala:128
 msgid "Adding to-do's from anywhere"
 msgstr "Dodajanje opravila od koder koli"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:148
+#: src/Dialogs/Preferences/PreferencesWindow.vala:139
 msgid "Backup or migrate from Planner."
 msgstr "Varnostno kopiranje ali selitev iz programa Planner."
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:145
 msgid "Create Tutorial Project"
 msgstr "Ustvari učni projekt"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Spoznajte aplikacijo korak za korakom s kratkim učnim projektom"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:167
 msgid "Want to buy me a drink?"
 msgstr "Bi mi častili pijačo?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
 msgid "Report Issue or Request Feature"
 msgstr "Prijavi težavo ali predlagaj funkcijo"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:178
 msgid "Share bugs or ideas on GitHub"
 msgstr "Sporočite napake ali zamisli na GitHubu"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:204
 msgid "Get Involved"
 msgstr "Sodelujte"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:224
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
 msgid "Reach Us"
 msgstr "Povežite se z nami"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:230
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Contact Us"
 msgstr "Stopite v stik z nami"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:231
+#: src/Dialogs/Preferences/PreferencesWindow.vala:221
 msgid "Request a feature or ask us anything"
 msgstr "Predlagajte funkcijo ali nas kar koli vprašajte"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:247
+#: src/Dialogs/Preferences/PreferencesWindow.vala:237
 msgid "Tweet Us"
 msgstr "Pišite nam na Twitterju"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:248
 #: src/Dialogs/Preferences/PreferencesWindow.vala:278
+#: src/Dialogs/Preferences/PreferencesWindow.vala:238
+#: src/Dialogs/Preferences/PreferencesWindow.vala:268
 msgid "Share some love"
 msgstr "Izkažite nam podporo"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:262
+#: src/Dialogs/Preferences/PreferencesWindow.vala:252
 msgid "Discord"
 msgstr "Discord"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:263
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Discuss and share your feedback"
 msgstr "Razpravljajte in delite svoje mnenje"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:277
+#: src/Dialogs/Preferences/PreferencesWindow.vala:267
 msgid "Mastodon"
 msgstr "Mastodon"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Zasebnost"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:292
 msgid "Privacy Policy"
 msgstr "Pravilnik o zasebnosti"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:293
 msgid "We have nothing on you"
 msgstr "O vas ne zbiramo podatkov"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:299
 msgid "Delete App Data"
 msgstr "Izbriši podatke aplikacije"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:308
 msgid "A tutorial project has been created"
 msgstr "Učni projekt je bil ustvarjen"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:324
 msgid "Delete All Data?"
 msgstr "Izbriši vse podatke?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Nepovratno izbriše vse vaše sezname, naloge in opomnike"
 
@@ -5812,6 +5901,7 @@ msgid "Open in New Window"
 msgstr ""
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
 msgstr ""
 
@@ -5861,6 +5951,26 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+msgid "Tasks, reminders, dates and system"
 msgstr ""
 
 #~ msgid "%a, %b %-e"
