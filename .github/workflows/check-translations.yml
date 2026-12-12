@@ -1,28 +1,22 @@
 name: Update Translations
 on:
-  # Updates the translation templates in the pull request's own branch, so they're merged with it.
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
-  # After a merge, Weblate pulls the updated templates from main.
   push:
     branches:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   gettext:
-    # Pull requests from forks get a read-only token, so they can't be pushed to.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # The bot's own push starts this again (deploy key pushes start workflows); skip that run.
+    if: github.event.head_commit.message != 'Update translations'
     runs-on: ubuntu-latest
     steps:
+      # main only takes pull requests; the translations bot's deploy key is allowed to bypass that.
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ssh-key: ${{ secrets.TRANSLATIONS_DEPLOY_KEY }}
 
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
@@ -49,10 +43,7 @@ jobs:
 
           python3 scripts/update_translations.py
 
-      # Pushes made with GITHUB_TOKEN don't start workflows, so this doesn't run again.
-      - name: Commit to the pull request branch
-        env:
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      - name: Commit and push changes
         run: |
           git add po/
           if git diff --staged --ignore-matching-lines='^"POT-Creation-Date:' \
@@ -62,13 +53,9 @@ jobs:
             echo "No meaningful changes, skipping commit"
           else
             git commit -m "Update translations"
-            git push origin "HEAD:$HEAD_REF"
+            git push origin main
           fi
 
-  notify-weblate:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
       - name: Notify Weblate
         run: |
           curl -X POST "https://hosted.weblate.org/api/components/planner/io-github-alainm23-planify/repository/" \
