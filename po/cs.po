@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-13 09:12+0000\n"
+"PO-Revision-Date: 2026-12-13 11:01+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -5796,11 +5796,11 @@ msgstr "Otevřít v novém okně"
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "Systém"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
@@ -5808,43 +5808,43 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "Styl"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "Barvy"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "Tmavě šedá"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Světlé a tmavé barvy Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "Standardní barvy GNOME"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "Růžová"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "Fialová"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "Břidlicová"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "Váš systém používá tmavý styl"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "Váš systém používá světlý styl"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
@@ -5856,11 +5856,11 @@ msgstr "Připomeň mi"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "Automatická připomenutí"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
-msgstr ""
+msgstr "Přidat výchozí připomenutí před termínem splnění úkolu"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 msgid "Tasks, reminders, dates and system"
