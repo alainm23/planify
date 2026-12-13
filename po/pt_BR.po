@@ -6050,6 +6050,7 @@ msgstr ""
 "Adicionar um lembrete antes do horário de vencimento da tarefa por padrão"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr "Tarefas, lembretes, datas e sistema"
 

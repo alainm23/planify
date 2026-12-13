@@ -5896,6 +5896,7 @@ msgid "Add a reminder before the task’s due time by default"
 msgstr "Přidat výchozí připomenutí před termínem splnění úkolu"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr "Úkoly, připomenutí, data a systém"
 
