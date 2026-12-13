@@ -230,7 +230,6 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         delete_row.activatable = true;
         delete_row.add_prefix (generate_icon ("user-trash-symbolic"));
         delete_row.title = _("Delete App Data");
-        // Destructive: shown in the error color. It asks for confirmation, not a subpage, so no arrow.
         delete_row.add_css_class ("error");
 
         privacy_group.add (privacy_policy_row);
