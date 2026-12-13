@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-07 18:42+0000\n"
+"PO-Revision-Date: 2026-12-13 22:04+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -5944,80 +5944,81 @@ msgstr "Clique com o botão direito em um rótulo para excluí-lo do filtro"
 
 #: src/Layouts/HeaderBar.vala:149
 msgid "Open in New Window"
-msgstr ""
+msgstr "Abrir em nova janela"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
-msgstr ""
+msgstr "Azul Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "Estilo"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "Cores"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "Cinza escuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Cores claras e escuras do Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "Cores padrão do GNOME"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "Rosa"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "Roxo"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "Ardósia"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "O seu sistema está usando o tema escuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "O seu sistema está usando o tema claro"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "Detalhes da tarefa"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "Lembrar-me"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "Lembretes automáticos"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
 msgstr ""
+"Adicionar um lembrete antes do horário de vencimento da tarefa por padrão"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "Tarefas, lembretes, datas e sistema"
 
 #, c-format
 #~ msgid "Backup files are stored in: %s"
