@@ -3228,6 +3228,7 @@ msgstr "სინქრონიზაცია…"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:39
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "გარეგნობა"
 
@@ -3300,6 +3301,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:34
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "მარქაფები"
 
@@ -3467,6 +3469,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
 #: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "კალენდრის მოვლენები"
 
@@ -3481,6 +3484,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:176
 #: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "შეიწირვა"
 
@@ -3542,6 +3546,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
 #: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "ზოგადი"
 
@@ -3657,12 +3662,14 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "საწყისი გვერდი"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 #: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "სწრაფი დამატება"
 
@@ -3706,6 +3713,7 @@ msgstr "ბრძანება დაკოპირდა ბუფერშ�
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
 #: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "გვერდითი პანელი"
 
@@ -3891,10 +3899,12 @@ msgid "Preferences"
 msgstr "მორგება"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:50
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Sync your favorite to-do providers"
 msgstr "სინქრონიზაცია თქვენს რჩეულ დაგეგმვის პროვაიდერებთან"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr ""
 
@@ -3904,11 +3914,13 @@ msgstr "მოირგეთ თქვენი სურვილისამ�
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:101
 #: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "მოირგეთ თქვენი გვერდითი პანელი"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:122
 #: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr ""
 
@@ -3924,31 +3936,37 @@ msgstr "მარქაფი ან დამგეგმავიდან მ
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:154
 #: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "სასწავლო პროექტის შექმნა"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:155
 #: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "ისწავლეთ აპი ნაბიჯ-ნაბიჯ მოკლე სასწავლო პროექტით"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
 #: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "გნებავთ, სასმელი შემიძინოთ?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:187
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:188
 #: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
 #: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr ""
 
@@ -3959,16 +3977,19 @@ msgstr "დაგვიკავშირდით"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:230
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
 msgid "Contact Us"
 msgstr "დაგვიკავშირდით"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:231
 #: src/Dialogs/Preferences/PreferencesWindow.vala:221
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
 msgid "Request a feature or ask us anything"
 msgstr "მოითხოვეთ ფუნქცია, ან გვკითხეთ, რაც გნებავთ"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:247
 #: src/Dialogs/Preferences/PreferencesWindow.vala:237
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Tweet Us"
 msgstr "დაგვიკავშირდით Twitter-ზე"
 
@@ -3976,57 +3997,69 @@ msgstr "დაგვიკავშირდით Twitter-ზე"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:278
 #: src/Dialogs/Preferences/PreferencesWindow.vala:238
 #: src/Dialogs/Preferences/PreferencesWindow.vala:268
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Share some love"
 msgstr "გაგვიზიარეთ სიყვარული"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:262
 #: src/Dialogs/Preferences/PreferencesWindow.vala:252
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
 msgid "Discord"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:263
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
 msgid "Discuss and share your feedback"
 msgstr "გაგვიზიარეთ თქვენი გამოცდილება"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:277
 #: src/Dialogs/Preferences/PreferencesWindow.vala:267
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Mastodon"
 msgstr "Mastodon"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:296
 #: src/Dialogs/Preferences/PreferencesWindow.vala:286
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Privacy"
 msgstr "პირადი ინფორმაცია"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "კონფიდენციალობის პოლიტიკა"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
 #: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "თქვენზე არაფერი გვაქვს"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:309
 #: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "აპლიკაციის მონაცემების წაშლა"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:318
 #: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "სასწავლო პროექტი შექიმნა"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:334
 #: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "წავშალო სრულად მონაცემები?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "შეუქცევადად წაშლის ყველა თქვენს სიას, ამოცანას და შეხსენებას"
 
@@ -6255,8 +6288,24 @@ msgid "Add a reminder before the task’s due time by default"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #, fuzzy, c-format
 #~ msgid "Load more history from %d week ago…"
