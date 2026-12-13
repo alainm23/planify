@@ -9,6 +9,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'po/**'
 
 jobs:
   flatpak:
