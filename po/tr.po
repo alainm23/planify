@@ -2224,7 +2224,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "Gizlilik İlkesi"
 
@@ -2419,7 +2419,7 @@ msgid "Synchronizing…"
 msgstr "Senkronize ediliyor…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Görünüm"
 
@@ -2480,7 +2480,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Yedekler"
 
@@ -2609,7 +2609,7 @@ msgstr ""
 "silecek ve yedek verilerle değiştirecek."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "Takvim Etkinlikleri"
 
@@ -2622,7 +2622,7 @@ msgid "Display events from your calendars in Planify"
 msgstr "Planify'da Takviminiz üzerindeki etkinlikleri görüntüleyin"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "Bağış"
 
@@ -2686,7 +2686,7 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "Katkınız, Planify'ın yaşayıp büyümesine yardım ediyor."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Genel"
 
@@ -2872,12 +2872,12 @@ msgstr ""
 "Arama kısmından etkinleştirilebilir"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "Ana Sayfa"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Hızlı Ekle"
 
@@ -2925,7 +2925,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Komut panoya kopyalandı"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Kenar çubuğu"
 
@@ -2983,116 +2983,119 @@ msgstr "Görünümlerinizi sürükleyip bırakarak sıralayabilirsiniz"
 msgid "Preferences"
 msgstr "Tercihler"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Favori yapılacaklar sağlayıcılarınızla senkronize edin"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "İlk başlatmada gösterilecek görünümü seç"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Kenar çubuğunuzu özelleştirin"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr "Hangi takvimlerin görüntüleneceğini yönet"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:128
-msgid "Adding to-do's from anywhere"
-msgstr "Her yerden yapılacaklar ekleme"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:139
-msgid "Backup or migrate from Planner."
-msgstr "Planlayıcı'dan yedekleme yap veya taşı."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Eğitim Projesi Oluştur"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Kısa eğitim projesi ile uygulamayı adım adım öğrenin"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Bana bir içecek ısmarlamak ister misin?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "Sorun Bildir veya Özellik Rica et"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "Github'da hatalar veya fikirler paylaşın"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "Topluluğa Katılın"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
-msgid "Reach Us"
-msgstr "Bize Ulaşın"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Contact Us"
-msgstr "İletişime Geç"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:221
-msgid "Request a feature or ask us anything"
-msgstr "Özellik talep edin ya da bize bir şey sorun"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:237
-msgid "Tweet Us"
-msgstr "Bize Tweet Atın"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:238
-#: src/Dialogs/Preferences/PreferencesWindow.vala:268
-msgid "Share some love"
-msgstr "Sevginizi paylaşın"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:252
-msgid "Discord"
-msgstr "Discord"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Discuss and share your feedback"
-msgstr "Tartışın ve görüşlerinizi paylaşın"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:267
-msgid "Mastodon"
-msgstr "Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "Sana karşı hiçbir şeyimiz yok"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "Planify Verilerini Sil"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "İletişime Geç"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Özellik talep edin ya da bize bir şey sorun"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Sevginizi paylaşın"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Bize Tweet Atın"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr "Discord"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Tartışın ve görüşlerinizi paylaşın"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "Öğretici proje oluşturuldu"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Tüm Veriyi Sil?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 "Tüm listelerinizi, görevlerinizi ve hatırlatıcılarınızı geri döndürülemez "
 "şekilde siler"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Favori yapılacaklar sağlayıcılarınızla senkronize edin"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -4423,6 +4426,15 @@ msgstr "Sonraki Projeyi Aç"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Önceki Projeyi Aç"
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Her yerden yapılacaklar ekleme"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Planlayıcı'dan yedekleme yap veya taşı."
+
+#~ msgid "Reach Us"
+#~ msgstr "Bize Ulaşın"
 
 #~ msgid "DE Integration"
 #~ msgstr "Masaüstü Ortamı Entegrasyonu"
