@@ -2209,7 +2209,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "Жеке өмір саясаты"
 
@@ -2395,7 +2395,7 @@ msgid "Synchronizing…"
 msgstr "Синхрондалуда…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Сыртқы түр"
 
@@ -2456,7 +2456,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Сақтық көшірмелер"
 
@@ -2582,7 +2582,7 @@ msgstr ""
 "жойып, оларды сақтық көшірме деректерімен ауыстырады."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "Күнтізбе оқиғалары"
 
@@ -2595,7 +2595,7 @@ msgid "Display events from your calendars in Planify"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr ""
 
@@ -2655,7 +2655,7 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Жалпы"
 
@@ -2840,13 +2840,13 @@ msgid ""
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 #, fuzzy
 msgid "Home View"
 msgstr "Басты бет"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Жылдам қосу"
 
@@ -2893,7 +2893,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Команда буферге көшірілді"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Бүйір тақта"
 
@@ -2951,115 +2951,118 @@ msgstr "Көріністерді сүйреп апару арқылы ретте
 msgid "Preferences"
 msgstr "Параметрлер"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Сүйікті тапсырма провайдерлерімен синхрондау"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Бүйір тақтаны реттеу"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:128
-msgid "Adding to-do's from anywhere"
-msgstr "Кез келген жерден тапсырмалар қосу"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:139
-msgid "Backup or migrate from Planner."
-msgstr "Planner-ден сақтық көшірме жасау немесе көшіру."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Оқу жобасын жасау"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Қысқа оқу жобасымен қолданбаны қадам сайын үйрену"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Маған сусын сатып алғыңыз келе ме?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
-msgid "Reach Us"
-msgstr "Бізбен байланысу"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Contact Us"
-msgstr "Бізбен хабарласу"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:221
-msgid "Request a feature or ask us anything"
-msgstr "Мүмкіндік сұрау немесе кез келген сұрақ қою"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:237
-msgid "Tweet Us"
-msgstr "Бізге твит жазыңыз"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:238
-#: src/Dialogs/Preferences/PreferencesWindow.vala:268
-msgid "Share some love"
-msgstr "Махаббатпен бөлісіңіз"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:252
-msgid "Discord"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Discuss and share your feedback"
-msgstr "Талқылаңыз және пікіріңізбен бөлісіңіз"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:267
-msgid "Mastodon"
-msgstr "Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Жеке өмір"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "Сіз туралы ешнәрсе жинамаймыз"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "Қолданба деректерін жою"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "Бізбен хабарласу"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Мүмкіндік сұрау немесе кез келген сұрақ қою"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Махаббатпен бөлісіңіз"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Бізге твит жазыңыз"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Талқылаңыз және пікіріңізбен бөлісіңіз"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "Оқу жобасы жасалды"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Барлық деректерді жою керек пе?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 "Барлық тізімдер, тапсырмалар және еске салғыштарды қайтарылмайтын түрде жояды"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Сүйікті тапсырма провайдерлерімен синхрондау"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -4388,6 +4391,15 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Кез келген жерден тапсырмалар қосу"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Planner-ден сақтық көшірме жасау немесе көшіру."
+
+#~ msgid "Reach Us"
+#~ msgstr "Бізбен байланысу"
 
 #~ msgid "DE Integration"
 #~ msgstr "Жүйелік интеграция"

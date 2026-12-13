@@ -2218,7 +2218,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "Política de privacidade"
 
@@ -2412,7 +2412,7 @@ msgid "Synchronizing…"
 msgstr "A sincronizar…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Aspeto"
 
@@ -2473,7 +2473,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Cópias de segurança"
 
@@ -2605,7 +2605,7 @@ msgstr ""
 "seus dados atuais e substituir os mesmos pelos dados da cópia de segurança."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "Eventos do calendário"
 
@@ -2618,7 +2618,7 @@ msgid "Display events from your calendars in Planify"
 msgstr "Mostrar no Planify os eventos dos seus calendários"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "Doar"
 
@@ -2681,7 +2681,7 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "A sua contribuição ajuda a manter o Planify vivo e a crescer."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Geral"
 
@@ -2870,12 +2870,12 @@ msgstr ""
 "em Definições → Pesquisar"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "Página principal"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Adicionar rápido"
 
@@ -2926,7 +2926,7 @@ msgid "The command was copied to the clipboard"
 msgstr "O comando foi copiado para a sua área de transferência"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Barra lateral"
 
@@ -2984,118 +2984,121 @@ msgstr "Pode ordenar as suas visualizações ao clicar, arrastar e largar"
 msgid "Preferences"
 msgstr "Definições"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Sincronizar com os seus gestores de tarefas favoritos"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "Defina o que deseja ver na página principal ao iniciar a aplicação"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Personalizar a sua barra lateral"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr "Gerir os calendários apresentados"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:128
-msgid "Adding to-do's from anywhere"
-msgstr "Adicionar tarefas a partir de qualquer lado"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:139
-msgid "Backup or migrate from Planner."
-msgstr "Cópia de segurança ou migrar a partir do Planner."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Criar o projeto de tutorial"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr ""
 "Aprenda como usar a aplicação passo a passo, com um projeto de tutorial "
 "pequeno"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Quer pagar-me uma bebida?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "Reportar um problema ou solicitar uma funcionalidade"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "Partilhe problemas ou ideias no GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "Junte-se a nós"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
-msgid "Reach Us"
-msgstr "Venha até nós"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Contact Us"
-msgstr "Contacte-nos"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:221
-msgid "Request a feature or ask us anything"
-msgstr "Solicite uma funcionalidade ou coloque as questões que quiser"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:237
-msgid "Tweet Us"
-msgstr "Envie-nos um tweet"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:238
-#: src/Dialogs/Preferences/PreferencesWindow.vala:268
-msgid "Share some love"
-msgstr "Partilhe o seu carinho"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:252
-msgid "Discord"
-msgstr "Discord"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Discuss and share your feedback"
-msgstr "Converse ou partilhe as suas opiniões"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:267
-msgid "Mastodon"
-msgstr "Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Privacidade"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "Não guardamos nada sobre si"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "Eliminar dados da aplicação"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "Contacte-nos"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Solicite uma funcionalidade ou coloque as questões que quiser"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Partilhe o seu carinho"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Envie-nos um tweet"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr "Discord"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Converse ou partilhe as suas opiniões"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "O projeto do tutorial foi criado"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Eliminar todos os dados?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 "Isto vai eliminar todas as suas listas, tarefas e lembretes de forma "
 "irreversível"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Sincronizar com os seus gestores de tarefas favoritos"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -4420,6 +4423,15 @@ msgstr "Abrir projeto seguinte"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Abrir projeto anterior"
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Adicionar tarefas a partir de qualquer lado"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Cópia de segurança ou migrar a partir do Planner."
+
+#~ msgid "Reach Us"
+#~ msgstr "Venha até nós"
 
 #~ msgid "DE Integration"
 #~ msgstr "Integração do ambiente de área de trabalho"

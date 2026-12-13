@@ -2223,7 +2223,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "Политика конфиденциальности"
 
@@ -2416,7 +2416,7 @@ msgid "Synchronizing…"
 msgstr "Синхронизация…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Оформление"
 
@@ -2477,7 +2477,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Резервные копии"
 
@@ -2604,7 +2604,7 @@ msgstr ""
 "данных и замене их резервной копией."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "События календаря"
 
@@ -2617,7 +2617,7 @@ msgid "Display events from your calendars in Planify"
 msgstr "Показывать события из ваших календарей в Planify"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "Пожертвовать"
 
@@ -2680,7 +2680,7 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "Ваш вклад помогает Planify продолжать существовать и развиваться."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Общие"
 
@@ -2864,12 +2864,12 @@ msgstr ""
 "Настройках → Поиск"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "Вид домашней страницы"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Быстрое добавление"
 
@@ -2919,7 +2919,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Команда скопирована в буфер обмена"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Боковая панель"
 
@@ -2977,114 +2977,117 @@ msgstr "Вы можете менять порядок списков, перет
 msgid "Preferences"
 msgstr "Параметры"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Синхронизируйте со своими любимыми планировщиками задач"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "Установите вид, отображаемый при первом запуске"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Настройте вашу боковую панель"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr "Управление отображением календарей"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:128
-msgid "Adding to-do's from anywhere"
-msgstr "Добавляйте задачи из любого места"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:139
-msgid "Backup or migrate from Planner."
-msgstr "Создать резервную копию или перенести из планировщика."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Создать обучающий проект"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Изучите приложение шаг за шагом с помощью короткого обучающего проекта"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Хотите угостить меня выпивкой?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "Сообщить об ошибке или запросить функционал"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "Делитесь ошибками или идеями на GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "Присоединяйтесь"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
-msgid "Reach Us"
-msgstr "Связаться с нами"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Contact Us"
-msgstr "Свяжитесь с нами"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:221
-msgid "Request a feature or ask us anything"
-msgstr "Предложите функцию или задайте нам вопрос"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:237
-msgid "Tweet Us"
-msgstr "Пишите нам в Twitter"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:238
-#: src/Dialogs/Preferences/PreferencesWindow.vala:268
-msgid "Share some love"
-msgstr "Делитесь любовью"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:252
-msgid "Discord"
-msgstr "Чат Discord"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Discuss and share your feedback"
-msgstr "Обсуждайте и делитесь своим мнением"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:267
-msgid "Mastodon"
-msgstr "Соцсеть Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Конфиденциальность"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "У нас нет ничего на вас"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "Удалить данные Planify"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "Свяжитесь с нами"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Предложите функцию или задайте нам вопрос"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Соцсеть Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Делитесь любовью"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Пишите нам в Twitter"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr "Чат Discord"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Обсуждайте и делитесь своим мнением"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "Обучающий проект был создан"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Удалить все данные?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Безвозвратно удаляет списки, задачи и напоминания"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Синхронизируйте со своими любимыми планировщиками задач"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -4418,6 +4421,15 @@ msgstr "Открыть следующий проект"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Открыть предыдущий проект"
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Добавляйте задачи из любого места"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Создать резервную копию или перенести из планировщика."
+
+#~ msgid "Reach Us"
+#~ msgstr "Связаться с нами"
 
 #~ msgid "DE Integration"
 #~ msgstr "Интеграция с рабочим окружением"

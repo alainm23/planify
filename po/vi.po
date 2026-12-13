@@ -2179,7 +2179,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:292
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "Chính Sách Quyền Riêng Tư"
 
@@ -2368,7 +2368,7 @@ msgid "Synchronizing…"
 msgstr "Đang đồng bộ…"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
-#: src/Dialogs/Preferences/PreferencesWindow.vala:102
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Giao Diện"
 
@@ -2429,7 +2429,7 @@ msgid "Your system is using the light style"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:138
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Sao Lưu"
 
@@ -2555,7 +2555,7 @@ msgstr ""
 "bạn và thay thế bằng dữ liệu sao lưu."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:112
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "Sự Kiện Lịch"
 
@@ -2568,7 +2568,7 @@ msgid "Display events from your calendars in Planify"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:166
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "Quyên góp"
 
@@ -2631,7 +2631,7 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "Sự đóng góp của bạn giúp Planify tồn tại và phát triển."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Tổng Quan"
 
@@ -2815,12 +2815,12 @@ msgid ""
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "Chế Độ Xem Trang Chủ"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:127
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Thêm Nhanh"
 
@@ -2866,7 +2866,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Lệnh đã được sao chép vào bộ nhớ tạm"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:91
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Thanh Bên"
 
@@ -2924,114 +2924,116 @@ msgstr "Bạn có thể sắp xếp các chế độ xem bằng cách kéo và t
 msgid "Preferences"
 msgstr "Tùy Chọn"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Đồng bộ các nhà cung cấp nhiệm vụ yêu thích của bạn"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "Đặt chế độ xem hiển thị khi khởi chạy lần đầu"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:92
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Tùy chỉnh thanh bên của bạn"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:113
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:128
-msgid "Adding to-do's from anywhere"
-msgstr "Thêm nhiệm vụ cần làm từ bất cứ đâu"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:139
-msgid "Backup or migrate from Planner."
-msgstr "Sao lưu hoặc di chuyển từ Planner."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:145
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Tạo Dự Án Hướng Dẫn"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:146
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Tìm hiểu ứng dụng từng bước với một dự án hướng dẫn ngắn"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:167
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Muốn mời tôi một ly nước?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "Báo Cáo Sự Cố hoặc Yêu Cầu Tính Năng"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:178
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "Chia sẻ lỗi hoặc ý tưởng trên GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:204
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "Tham Gia"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
-msgid "Reach Us"
-msgstr "Liên Hệ Với Chúng Tôi"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Contact Us"
-msgstr "Liên Hệ Với Chúng Tôi"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:221
-msgid "Request a feature or ask us anything"
-msgstr "Yêu cầu một tính năng hoặc hỏi chúng tôi bất cứ điều gì"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:237
-msgid "Tweet Us"
-msgstr "Tweet Cho Chúng Tôi"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:238
-#: src/Dialogs/Preferences/PreferencesWindow.vala:268
-msgid "Share some love"
-msgstr "Chia sẻ tình yêu"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:252
-msgid "Discord"
-msgstr "Discord"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Discuss and share your feedback"
-msgstr "Thảo luận và chia sẻ phản hồi của bạn"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:267
-msgid "Mastodon"
-msgstr "Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:286
 msgid "Privacy"
 msgstr "Quyền Riêng Tư"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "Chúng tôi không có thông tin gì về bạn"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "Xóa Dữ Liệu Ứng Dụng"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:308
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "Liên Hệ Với Chúng Tôi"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Yêu cầu một tính năng hoặc hỏi chúng tôi bất cứ điều gì"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Chia sẻ tình yêu"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Tweet Cho Chúng Tôi"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr "Discord"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Thảo luận và chia sẻ phản hồi của bạn"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "Một dự án hướng dẫn đã được tạo"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:324
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Xóa Tất Cả Dữ Liệu?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Xóa vĩnh viễn tất cả danh sách, nhiệm vụ và lời nhắc của bạn"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Đồng bộ các nhà cung cấp nhiệm vụ yêu thích của bạn"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -4341,6 +4343,15 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Thêm nhiệm vụ cần làm từ bất cứ đâu"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Sao lưu hoặc di chuyển từ Planner."
+
+#~ msgid "Reach Us"
+#~ msgstr "Liên Hệ Với Chúng Tôi"
 
 #~ msgid "DE Integration"
 #~ msgstr "Tích Hợp DE"
