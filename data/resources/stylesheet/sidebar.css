@@ -1,25 +1,88 @@
 .filter-pane-child {
+    padding: 9px;
+    border-radius: 12px;
+    background-color: @card_bg_color;
+    box-shadow: inset 0 0 0 1px alpha(@window_fg_color, 0.08);
+    color: @window_fg_color;
+    transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+
+.filter-pane-child:hover {
+    background-color: mix(@card_bg_color, @window_fg_color, 0.05);
+}
+
+.filter-pane-child.selected {
+    background-color: @colorAccent;
     box-shadow: none;
-    padding: 6px;
-    border-radius: 9px;
-    transition: all 225ms ease-in-out;
-    background-color: alpha(@colorAccent, 0.15);
+    color: @window_bg_color;
+}
+
+.filter-pane-child .filter-name {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.filter-pane-child:not(.selected) .filter-name {
+    color: alpha(@window_fg_color, 0.7);
+}
+
+.filter-pane-icon {
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 9999px;
+    background-color: @colorAccent;
+    color: @window_bg_color;
+}
+
+.filter-pane-child.selected .filter-pane-icon {
+    background-color: @window_bg_color;
     color: @colorAccent;
+}
+
+.filter-count {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.filter-pane-child .filter-overdue {
+    padding: 0 5px;
+    font-size: 0.75em;
 }
 
 .filter-pane-child.animation image {
     animation: fancy-turn 0.7s ease-in-out;
 }
 
-.filter-pane-child:hover,
-.filter-pane-child.selected {
-    box-shadow: 0px 0px 3px 1px @colorAccent;
+.filter-row-icon {
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 6px;
+    background-color: @colorAccent;
+    color: @window_bg_color;
 }
 
+.filter-count-pill {
+    min-width: 12px;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background-color: alpha(@window_fg_color, 0.07);
+    color: alpha(@window_fg_color, 0.7);
+    font-size: 0.8em;
+    font-weight: 600;
+}
 .filter-pane-row.animation image {
     animation: fancy-turn 0.7s ease-in-out;
 }
 
+.filter-overdue {
+    min-width: 12px;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background-color: @error_bg_color;
+    color: @error_fg_color;
+    font-size: 0.8em;
+    font-weight: 700;
+}
 .sidebar-row {
     padding: 0;
     transition: all 220ms ease-in-out;

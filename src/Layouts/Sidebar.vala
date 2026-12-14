@@ -301,6 +301,54 @@ public class Layouts.Sidebar : Adw.Bin {
         filters_revealer.child = null;
     }
 
+    // The filters in the sidebar, in their default order; Preferences can reorder or hide them.
+    private static Objects.BaseObject[] get_sidebar_filters () {
+        return {
+            Objects.Filters.Inbox.get_default (),
+            Objects.Filters.Today.get_default (),
+            Objects.Filters.Scheduled.get_default (),
+            Objects.Filters.Labels.get_default (),
+            Objects.Filters.Pinboard.get_default (),
+            Objects.Filters.Completed.get_default (),
+            Objects.Filters.Tomorrow.get_default (),
+            Objects.Filters.Anytime.get_default (),
+            Objects.Filters.Repeating.get_default (),
+            Objects.Filters.Unlabeled.get_default (),
+            Objects.Filters.AllItems.get_default ()
+        };
+    }
+
+    // The keyboard shortcut of the filters that have one, or null.
+    private static string? get_filter_tooltip (Objects.BaseObject filter) {
+        if (filter is Objects.Filters.Today) {
+            return Util.get_default ().markup_accel_tooltip (_("Go to Today"), "Ctrl+T");
+        } else if (filter is Objects.Filters.Scheduled) {
+            return Util.get_default ().markup_accel_tooltip (_("Go to Scheduled"), "Ctrl+U");
+        } else if (filter is Objects.Filters.Labels) {
+            return Util.get_default ().markup_accel_tooltip (_("Go to Labels"), "Ctrl+L");
+        } else if (filter is Objects.Filters.Pinboard) {
+            return Util.get_default ().markup_accel_tooltip (_("Go to Pinboard"), "Ctrl+P");
+        }
+
+        return null;
+    }
+
+    private static Layouts.FilterPaneModel get_filter_model (Gtk.Widget widget) {
+        if (widget is Layouts.FilterPaneChild) {
+            return ((Layouts.FilterPaneChild) widget).model;
+        }
+
+        return ((Layouts.FilterPaneRow) widget).model;
+    }
+
+    private static int sort_filters (Gtk.Widget widget1, Gtk.Widget widget2) {
+        return get_filter_model (widget1).item_order () - get_filter_model (widget2).item_order ();
+    }
+
+    private static void select_filter (Gtk.Widget widget) {
+        Services.EventBus.get_default ().pane_selected (PaneType.FILTER, get_filter_model (widget).filter_type.view_id);
+    }
+
     private Gtk.Widget build_filters_flowbox () {
         var flowbox = new Gtk.FlowBox () {
             homogeneous = true,
@@ -314,45 +362,21 @@ public class Layouts.Sidebar : Adw.Bin {
             max_children_per_line = 2,
         };
 
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Inbox.get_default ()));
+        foreach (var filter in get_sidebar_filters ()) {
+            flowbox.append (new Layouts.FilterPaneChild (filter) {
+                tooltip_markup = get_filter_tooltip (filter)
+            });
+        }
 
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Today.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Today"), "Ctrl+T")
-        });
-
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Scheduled.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Scheduled"), "Ctrl+U")
-        });
-        
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Labels.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Labels"), "Ctrl+L")
-        });
-        
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Pinboard.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Pinboard"), "Ctrl+P")
-        });
-        
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Completed.get_default ()));
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Tomorrow.get_default ()));
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Anytime.get_default ()));
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Repeating.get_default ()));
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.Unlabeled.get_default ()));
-        flowbox.append (new Layouts.FilterPaneChild (Objects.Filters.AllItems.get_default ()));
-
+        // Clicks and the keyboard (Enter or Space) both activate a child.
         flowbox.child_activated.connect ((child) => {
-            var filter = (Layouts.FilterPaneChild) child;
-            Services.EventBus.get_default ().pane_selected (PaneType.FILTER, filter.filter_type.view_id);
+            select_filter (child);
         });
-
         flowbox.set_sort_func ((child1, child2) => {
-            int item1 = ((Layouts.FilterPaneChild) child1).item_order ();
-            int item2 = ((Layouts.FilterPaneChild) child2).item_order ();
-
-            return item1 - item2;
+            return sort_filters (child1, child2);
         });
-
         flowbox.set_filter_func ((child) => {
-            return ((Layouts.FilterPaneChild) child).active ();
+            return get_filter_model (child).active ();
         });
 
         return flowbox;
@@ -366,49 +390,26 @@ public class Layouts.Sidebar : Adw.Bin {
         listbox.add_css_class ("bg-transparent");
         listbox.add_css_class ("listbox-separator-3");
 
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Inbox.get_default ()));
+        foreach (var filter in get_sidebar_filters ()) {
+            listbox.append (new Layouts.FilterPaneRow (filter) {
+                tooltip_markup = get_filter_tooltip (filter)
+            });
+        }
 
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Today.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Today"), "Ctrl+T")
-        });
-
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Scheduled.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Scheduled"), "Ctrl+U")
-        });
-        
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Labels.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Labels"), "Ctrl+L")
-        });
-        
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Pinboard.get_default ()) {
-            tooltip_markup = Util.get_default ().markup_accel_tooltip (_("Go to Pinboard"), "Ctrl+P")
-        });
-        
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Completed.get_default ()));
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Tomorrow.get_default ()));
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Anytime.get_default ()));
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Repeating.get_default ()));
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.Unlabeled.get_default ()));
-        listbox.append (new Layouts.FilterPaneRow (Objects.Filters.AllItems.get_default ()));
-
+        // Clicks and the keyboard (Enter or Space) both activate a row.
         listbox.row_activated.connect ((row) => {
-            var filter = (Layouts.FilterPaneRow) row;
-            Services.EventBus.get_default ().pane_selected (PaneType.FILTER, filter.filter_type.view_id);
+            select_filter (row);
         });
-
         listbox.set_sort_func ((row1, row2) => {
-            int item1 = ((Layouts.FilterPaneRow) row1).item_order ();
-            int item2 = ((Layouts.FilterPaneRow) row2).item_order ();
-
-            return item1 - item2;
+            return sort_filters (row1, row2);
         });
-
         listbox.set_filter_func ((row) => {
-            return ((Layouts.FilterPaneRow) row).active ();
+            return get_filter_model (row).active ();
         });
 
         return listbox;
     }
+
     public void clean_up () {
         sources_listbox.set_sort_func (null);
         if (filter_view_timeout_id != 0) {
