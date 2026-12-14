@@ -11,3 +11,4 @@ planify*txt
 .buildconfig
 .DS_Store
 .kiro
+subprojects/chrono/
