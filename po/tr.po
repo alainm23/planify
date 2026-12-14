@@ -3644,19 +3644,19 @@ msgstr "Hesap Ekle"
 msgid "Customize Sidebar"
 msgstr "Kenar Çubuğunu Özelleştir"
 
-#: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "Bugün'e git"
 
-#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "Zamanlanmış"
 
-#: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr "Etiketlere Git"
 
-#: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "Pano'ya Git"
 

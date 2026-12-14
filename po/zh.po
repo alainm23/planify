@@ -3520,19 +3520,19 @@ msgstr "添加账户"
 msgid "Customize Sidebar"
 msgstr "自定义侧边栏"
 
-#: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "转到今天"
 
-#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "转到计划"
 
-#: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr "转到标签"
 
-#: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "转到置顶板"
 

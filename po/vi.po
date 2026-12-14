@@ -3574,19 +3574,19 @@ msgstr "Thêm Tài Khoản"
 msgid "Customize Sidebar"
 msgstr "Tùy Chỉnh Thanh Bên"
 
-#: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "Đi đến Hôm Nay"
 
-#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "Đi đến Đã Lên Lịch"
 
-#: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr "Đi đến Nhãn"
 
-#: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "Đi đến Bảng Ghim"
 
