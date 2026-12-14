@@ -3,8 +3,9 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-10-11 16:51+0000\n"
-"Last-Translator: Cocopyright <krlosgarciar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 16:37+0000\n"
+"Last-Translator: Andres Blasco Arnáiz "
+"<andresbarnaiz@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/es/>\n"
 "Language: es\n"
@@ -12,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -1126,9 +1127,8 @@ msgid "Unknown error"
 msgstr "Error desconocido"
 
 #: core/Services/Todoist/TodoistAuth.vala:96
-#, fuzzy
 msgid "Invalid API token"
-msgstr "Token de API inválido"
+msgstr "Código API no válido"
 
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
@@ -1442,7 +1442,6 @@ msgstr ""
 
 #: core/Utils/Util.vala:637 core/Utils/Util.vala:659 core/Utils/Util.vala:671
 #: core/Utils/Util.vala:669 core/Utils/Util.vala:673
-#, fuzzy
 msgid "Reorder your to-dos"
 msgstr "Reordena tus tareas"
 
@@ -1476,7 +1475,6 @@ msgstr "¡Terminaste!"
 
 #: core/Utils/Util.vala:650 core/Utils/Util.vala:672 core/Utils/Util.vala:684
 #: core/Utils/Util.vala:682 core/Utils/Util.vala:686
-#, fuzzy
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1617,9 +1615,8 @@ msgstr "🏃‍♀️️Seguimiento"
 #: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
 #: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
 #: core/Utils/Util.vala:857
-#, fuzzy
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
-msgstr "Aún no es posible mover tareas desde o hacia el tablero Nextcloud Deck"
+msgstr "Mover tareas a o desde el tablero de Nextcloud no está soportado aún"
 
 #: core/Utils/Util.vala:949 core/Utils/Util.vala:971 core/Utils/Util.vala:982
 #: core/Utils/Util.vala:997 core/Utils/Util.vala:1032 core/Utils/Util.vala:1044
@@ -1968,7 +1965,6 @@ msgstr "A diario"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:585
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:587
-#, fuzzy
 msgid "Weekdays"
 msgstr "Semanalmente"
 
@@ -2042,13 +2038,12 @@ msgid "Repeat from completion date"
 msgstr "Repetir desde el día completado"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:290
-#, fuzzy
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
 msgstr ""
-"Calcula la siguiente ocurrencia a partir del día en que completes la tarea "
-"en lugar de su fecha de vencimiento."
+"Calcula la próxima vez desde el día que completas la tarea en vez su fecha "
+"de vencimiento"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -2091,7 +2086,6 @@ msgstr[0] "Minuto"
 msgstr[1] "Minutos"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:542
-#, fuzzy
 msgid "Hour"
 msgid_plural "Hours"
 msgstr[0] "Hora"
@@ -2099,7 +2093,6 @@ msgstr[1] "Horas"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:543
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:547
-#, fuzzy
 msgid "Day"
 msgid_plural "Days"
 msgstr[0] "Día"
@@ -2112,7 +2105,6 @@ msgstr[0] "Semana"
 msgstr[1] "Semanas"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:545
-#, fuzzy
 msgid "Month"
 msgid_plural "Months"
 msgstr[0] "Mes"
@@ -2146,7 +2138,6 @@ msgstr "Fecha"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:88
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:225
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:229
-#, fuzzy
 msgid "The date you plan to work on this task"
 msgstr "La fecha en la que planeas trabajar en esta tarea"
 
@@ -2162,9 +2153,8 @@ msgstr "Eliminar fecha"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:216
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:186
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:224
-#, fuzzy
 msgid "When do you plan to work on this?"
-msgstr "¿Cuándo planeas trabajar en esto?"
+msgstr "¿Cuándo vas a trabajar en esto?"
 
 #: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:135
 #: core/Widgets/DeadlineButton.vala:141
@@ -2176,31 +2166,26 @@ msgstr "Establecer fecha límite"
 #: core/Widgets/DeadlineButton.vala:139 core/Widgets/DeadlineButton.vala:96
 #: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
 #: core/Widgets/DeadlineButton.vala:145 core/Widgets/DeadlineButton.vala:146
-#, fuzzy
 msgid "The latest date to complete this task"
-msgstr "Fecha límite para completar esta tarea"
+msgstr "El último día para completar la tarea"
 
 #: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:157
 #: core/Widgets/DeadlineButton.vala:163 core/Widgets/DeadlineButton.vala:166
-#, fuzzy
 msgid "What is the latest date to complete this?"
-msgstr "¿Cuál es la fecha límite para completar esto?"
+msgstr "¿Cuándo es el último día para completar esto?"
 
 #: core/Widgets/DeadlineButton.vala:218 core/Widgets/DeadlineButton.vala:224
 #: core/Widgets/DeadlineButton.vala:227
-#, fuzzy
 msgid "In 3 days"
 msgstr "En 3 días"
 
 #: core/Widgets/DeadlineButton.vala:220 core/Widgets/DeadlineButton.vala:226
 #: core/Widgets/DeadlineButton.vala:229
-#, fuzzy
 msgid "In 2 weeks"
 msgstr "En 2 semanas"
 
 #: core/Widgets/DeadlineButton.vala:221 core/Widgets/DeadlineButton.vala:227
 #: core/Widgets/DeadlineButton.vala:230
-#, fuzzy
 msgid "In a month"
 msgstr "En un mes"
 
@@ -2256,9 +2241,8 @@ msgstr "Buscar o crear"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:119
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:121
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:140
-#, fuzzy
 msgid "Hide unused labels"
-msgstr "Ocultar etiquetas no utilizadas"
+msgstr "Esconder etiquetas sin uso"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:338
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:609
@@ -2268,7 +2252,6 @@ msgstr "Ocultar etiquetas no utilizadas"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:383
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:662
-#, fuzzy
 msgid "No Labels"
 msgstr "Sin etiquetas"
 
@@ -2283,27 +2266,24 @@ msgstr ""
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:652
-#, fuzzy
 msgid "All Hidden"
-msgstr "Todo oculto"
+msgstr "Todas escondidas"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:600
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:653
-#, fuzzy
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
-"Todas las etiquetas están ocultas por el filtro. Desactive el filtro para "
+"Todas las etiquetas están escondidas por el filtro. Desactiva el filtro para "
 "verlas."
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:607
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:660
-#, fuzzy
 msgid "Press Enter to create and assign it"
-msgstr "Presione Enter para crearlo y asignarlo."
+msgstr "Pulsa Enter para crearla y asignarla"
 
 #: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2033
 #: src/Layouts/ItemRow.vala:2092 src/Layouts/ItemRow.vala:2096
@@ -2313,9 +2293,8 @@ msgstr "Presione Enter para crearlo y asignarlo."
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 #: src/Layouts/ItemRow.vala:2204
-#, fuzzy
 msgid "Task description"
-msgstr "Descripción de la tarea"
+msgstr "Descripción tarea"
 
 #: core/Widgets/MarkdownEditor.vala:1427 core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
@@ -2431,12 +2410,12 @@ msgstr ""
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:257
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
-msgstr ""
+msgstr "Escoge una fecha a futuro"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:268
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr ""
+msgstr "Ya tienes un recordatorio en esa fecha"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -2604,14 +2583,12 @@ msgstr "Eliminar todas las tareas completadas"
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:560
 #: src/Views/Project/Project.vala:543 src/Views/Project/Project.vala:549
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
-#, fuzzy, c-format
+#, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
-msgstr[0] ""
-"Esto eliminará %d tareas completadas y sus subtareas del proyecto %s"
-msgstr[1] ""
-"Esto eliminará %d tareas completadas y sus subtareas del proyecto %s"
+msgstr[0] "Esto eliminará %d tarea completadasy sus subtareas del proyecto %s"
+msgstr[1] "Esto eliminará %d tareas completadas y sus subtareas del proyecto %s"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Views/Filter.vala:985
 #: src/Views/Project/Project.vala:656 src/Views/Scheduled/Scheduled.vala:276
@@ -2728,9 +2705,8 @@ msgid "Manage Sections"
 msgstr "Gestionar secciones"
 
 #: src/Dialogs/ManageSectionOrder.vala:55
-#, fuzzy
 msgid "You can sort your sections by dragging and dropping"
-msgstr "Puedes ordenar tus cuentas arrastrando y soltando"
+msgstr "Puedes ordenar tus seciones arrastrando y soltando"
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:46
 #: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:359
@@ -2744,11 +2720,11 @@ msgstr "Nueva sección"
 
 #: src/Dialogs/ManageSectionOrder.vala:88
 msgid "No Sections"
-msgstr ""
+msgstr "Sin secciones"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
 msgid "Add a section to organize your tasks"
-msgstr ""
+msgstr "Añade una sección para organizar tus tareas"
 
 #: src/Dialogs/ManageSectionOrder.vala:100
 msgid "Archived"
@@ -2772,12 +2748,11 @@ msgstr "Añadir fuente"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:75
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
-msgstr ""
+msgstr "Fuentes de tareas sincronizadas. Arrastra para reordenarlas."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:97
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:99
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
-#, fuzzy
 msgid "Inbox Page"
 msgstr "Bandeja de entrada"
 
@@ -2785,13 +2760,13 @@ msgstr "Bandeja de entrada"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:233
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "Cuentas detectadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:234
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:240
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr ""
+msgstr "Cuentas configuradas en Cuentas en Línea de Gnome"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:282
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:288
@@ -2799,14 +2774,14 @@ msgstr ""
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d cuenta disponible para importar desde Cuentas en Línea de Gnome"
+msgstr[1] "%d cuentas disponibles para importar desde Cuentas en Línea de Gnome"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:411
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:778
@@ -2827,7 +2802,7 @@ msgstr "La verificación SSL está desactivada"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:500
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr ""
+msgstr "Autenticación expirada"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:512
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:518
@@ -2871,19 +2846,20 @@ msgstr "Cambiar la Bandeja de entrada"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:748
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:754
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:756
-#, fuzzy
 msgid "Syncing…"
 msgstr "Sincronizando…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:56
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr ""
+msgstr "Conectar a CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:61
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
+"Conectar a cualquier servidor compatible con CalDAV para sincronizar tus "
+"tareas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:77
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:73
@@ -2894,7 +2870,6 @@ msgstr "URL del servidor"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:80
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:81
-#, fuzzy
 msgid "Username"
 msgstr "Nombre de usuario"
 
@@ -2911,19 +2886,19 @@ msgstr "URL de inicio del calendario"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:104
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:106
 msgid "Advanced"
-msgstr ""
+msgstr "Avanzado"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:119
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:137
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Show advanced options"
-msgstr ""
+msgstr "Mostrar opciones avanzadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:137
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr ""
+msgstr "Ocultar opciones avanzadas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:141
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:108
@@ -2950,34 +2925,35 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Conectar a Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:58
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
+"Inicia sesión con tu cuenta de Nextcloud para sincronizar tareas con CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:79
 msgid "https://cloud.example.com"
-msgstr ""
+msgstr "https://nube.ejemplo.com"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:83
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:84
 msgid "https://example.com/nextcloud"
-msgstr ""
+msgstr "https://ejemplo.com/nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:100
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:101
 msgid "URL examples"
-msgstr ""
+msgstr "Ejemplos de enlaces"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:269
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:276
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:275
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
-msgstr ""
+msgstr "Detectado Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:270
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:277
@@ -2987,20 +2963,23 @@ msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
+"Nextcloud Deck está disponible en este servidor. ¿Quieres activar la "
+"integración Deck para gestionar tus tableros y tarjetas directamente en "
+"Planify?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:273
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:279
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
-msgstr ""
+msgstr "Ahora no"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:274
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:281
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
-msgstr ""
+msgstr "Activar Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:29
 #: src/Dialogs/Project.vala:181 src/Dialogs/Project.vala:183
@@ -3041,21 +3020,21 @@ msgstr "Última sincronización"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:123
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:117
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:124
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr ""
+msgstr "Sincronizar tableros y tarjetas desde Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:136
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:141
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:164
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr ""
+msgstr "Nextcloud Deck no está disponible en este servidor"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:152
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:214
@@ -3105,43 +3084,43 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
-msgstr ""
+msgstr "Conectar a Todoist"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:93
 msgid "Sign in with your Todoist account to sync your tasks"
-msgstr ""
+msgstr "Inicia sesión con tu cuenta de Todoist para sincronizar tus tareas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
 msgid "Sign in with Browser"
-msgstr ""
+msgstr "Iniciar sesión en el nagevador"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:112
 msgid "Use API Token instead"
-msgstr ""
+msgstr "Utilizar la API en su lugar"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:155
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:154
 msgid "API Token"
-msgstr ""
+msgstr "Código API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:160
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:159
 msgid "Connect using your personal Todoist API token"
-msgstr ""
+msgstr "Conectar utilizando tu código API personal de Todoist"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:175
 msgid "Paste your API token"
-msgstr ""
+msgstr "Pega tu código API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:181
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:180
 msgid "Connect"
-msgstr ""
+msgstr "Conectar"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:188
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:187
@@ -3151,7 +3130,7 @@ msgstr "1. Ve a Todoist → Configuración → Integraciones → Desarrollador"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:193
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:192
 msgid "2. Copy your API token"
-msgstr ""
+msgstr "2. Copia tu código API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:198
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:197
@@ -3161,14 +3140,14 @@ msgstr "3. Pégalo en el campo de arriba"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:216
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:215
 msgid "How to get your token"
-msgstr ""
+msgstr "Cómo conseguir tu código"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:255
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:113
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:127
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:254
 msgid "Waiting for login…"
-msgstr ""
+msgstr "Esperando al inicio de sesión…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:292
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:291
@@ -3193,7 +3172,7 @@ msgstr "Usar la configuración del sistema"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:69
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
-msgstr ""
+msgstr "Utilizar color de acento del sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:78
 #: src/Dialogs/Preferences/Pages/Appearance.vala:79
@@ -3235,7 +3214,7 @@ msgstr "Tema azul elegante"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:157
 #: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
-msgstr ""
+msgstr "Color de acento"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:145
 #: src/Dialogs/Preferences/Pages/Appearance.vala:163
@@ -3270,22 +3249,24 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:55
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
+msgstr "Copia de seguridad diaria automática"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:56
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "Crea una copia cada día a medianoche"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 #: src/Dialogs/Preferences/Pages/Backup.vala:66
 msgid "Backups to Keep"
-msgstr ""
+msgstr "Copias conservadas"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:62
 #: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
 msgstr ""
+"Las copias más antiguas se eliminan automáticamente. El valor cero conserva "
+"todas"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:70
 #: src/Dialogs/Preferences/Pages/Backup.vala:75
@@ -3312,29 +3293,29 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:88
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
 msgid "Open backup folder"
-msgstr ""
+msgstr "Abrir carpeta de copias de seguridad"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
 #: src/Dialogs/Preferences/Pages/Backup.vala:98
 msgid "Backup Location"
-msgstr ""
+msgstr "Ubicación de copias"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:132
 #: src/Dialogs/Preferences/Pages/Backup.vala:137
 msgid "Extra Backup Locations"
-msgstr ""
+msgstr "Ubicación adicional de las copias"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:135
 #: src/Dialogs/Preferences/Pages/Backup.vala:140
 msgid "No extra locations added yet."
-msgstr ""
+msgstr "No hay ubicación adicionales aún."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:147
 #: src/Dialogs/Preferences/Pages/Backup.vala:152
 msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
-msgstr ""
+msgstr "Las copias de seguridad también se guardarán en estas carpetas."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:156
 #: src/Dialogs/Preferences/Pages/Backup.vala:161
@@ -3393,7 +3374,7 @@ msgstr "Tareas"
 #: src/Dialogs/Preferences/Pages/Backup.vala:688
 #: src/Dialogs/Preferences/Pages/Backup.vala:754
 msgid "This will replace all your current data"
-msgstr ""
+msgstr "Esto reemplazará todos tus datos actuales"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:697
 #: src/Dialogs/Preferences/Pages/Backup.vala:763
@@ -3418,11 +3399,11 @@ msgstr "Eventos del calendario"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:41
 msgid "Show Calendar Events"
-msgstr ""
+msgstr "Mostrar Eventos del Calendario"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:42
 msgid "Display events from your calendars in Planify"
-msgstr ""
+msgstr "Mostrar eventos de tus calendarios en Planify"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:176
@@ -3546,7 +3527,7 @@ msgstr "Ejecutar al iniciar"
 #: src/Dialogs/Preferences/Pages/General.vala:70
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
-msgstr ""
+msgstr "Iniciar Planify automáticamente cuando enciendes tu ordenador"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
 #: src/Dialogs/Preferences/Pages/General.vala:171
@@ -3556,12 +3537,12 @@ msgstr "Ejecutar en segundo plano"
 #: src/Dialogs/Preferences/Pages/General.vala:83
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
-msgstr ""
+msgstr "Mantener Planify en segundo plano cuando cierras la ventana"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
-msgstr ""
+msgstr "Búsqueda de Gnome"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
 #: src/Dialogs/Preferences/Pages/General.vala:178
@@ -3569,6 +3550,8 @@ msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
+"Busca tareas y proyectos directamente en la búsqueda de Gnome. Actívalo en "
+"Configuración → Búsqueda"
 
 #: src/Dialogs/Preferences/Pages/General.vala:97
 #: src/Dialogs/Preferences/Pages/General.vala:147
@@ -3653,11 +3636,13 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
-msgstr ""
+msgstr "Mantener Propiedades de Tarea"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:105
 msgid "When 'Keep adding' is enabled, preserve date, labels, and pinned status"
 msgstr ""
+"Cuando 'seguir añadiendo' está activado, se mantienen fecha, etiquetas y "
+"estado"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:134
 msgid "The command was copied to the clipboard"
@@ -3777,9 +3762,8 @@ msgstr "Reproducir un sonido cuando se completen las tareas"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
 #: src/Dialogs/Preferences/Pages/General.vala:91
-#, fuzzy
 msgid "Open Tasks in Sidebar View"
-msgstr "Abrir tarea en la vista de barra lateral"
+msgstr "Abrir tarea en la vista lateral"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
 #: src/Dialogs/Preferences/Pages/General.vala:92
@@ -3816,14 +3800,12 @@ msgstr "Mostrar siempre la barra lateral de detalles"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
 #: src/Dialogs/Preferences/Pages/General.vala:97
-#, fuzzy
 msgid ""
 "Keep the details sidebar always visible for faster task navigation, without "
 "repeatedly opening and closing it"
 msgstr ""
-"Mantenga el panel de detalles siempre visible para facilitar la navegación "
-"entre tareas, evitando la necesidad de abrir y cerrar el panel "
-"constantemente."
+"Mantiene el panel de detalles siempre visible para facilitar la navegación "
+"entre tareas, evitando la necesidad de abrir y cerrar el panel constantemente"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
 #: src/Dialogs/Preferences/Pages/General.vala:106
@@ -3883,7 +3865,7 @@ msgstr "Personaliza tu barra lateral"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:113
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
-msgstr ""
+msgstr "Gestionar qué calendarios se muestran"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:137
 #: src/Dialogs/Preferences/PreferencesWindow.vala:128
@@ -4027,14 +4009,14 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
-msgstr ""
+msgstr "Últimas 8 semanas"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:119
 #, c-format
 msgid "%d task"
 msgid_plural "%d tasks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d tarea"
+msgstr[1] "%d tareas"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
@@ -4043,38 +4025,38 @@ msgstr[1] ""
 #: src/MainWindow.vala:820 src/MainWindow.vala:822 src/MainWindow.vala:865
 #: src/MainWindow.vala:851 src/MainWindow.vala:859
 msgid "Summary & Productivity"
-msgstr ""
+msgstr "Resumen y Productividad"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:87
 msgid "Use Scheduled Tasks as Goal"
-msgstr ""
+msgstr "Utilizar tareas programadas como Meta"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:88
 msgid "Use today's scheduled tasks as your daily goal"
-msgstr ""
+msgstr "Utiliza tus tareas programadas para hoy como tu meta diaria"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:93
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:235
 #: src/Widgets/ProductivityMiniWidget.vala:31
 msgid "Daily Goal"
-msgstr ""
+msgstr "Meta Diaria"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:98
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:263
 msgid "Weekly Goal"
-msgstr ""
+msgstr "Meta Semanal"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:103
 msgid "Fixed Goals"
-msgstr ""
+msgstr "Metas seleccionadas"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:207
 msgid "Summary Details"
-msgstr ""
+msgstr "Informe detallado"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:208
 msgid "Detailed summary will appear here"
-msgstr ""
+msgstr "Los detalles de tu informe aparecerán aquí"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:216
 #: src/Dialogs/ProductivityReport/SummarySection.vala:33
@@ -4083,16 +4065,16 @@ msgstr "Resumen"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:224
 msgid "Productivity Details"
-msgstr ""
+msgstr "Detalles de Productividad"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:225
 msgid "Detailed productivity stats will appear here"
-msgstr ""
+msgstr "Las estadísticas detalladas de productividad aparecerán aquí"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:233
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:38
 msgid "Productivity"
-msgstr ""
+msgstr "Productividad"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
@@ -4107,67 +4089,69 @@ msgstr "Ver más"
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
 #: src/Widgets/ProductivityMiniWidget.vala:76
 msgid "(scheduled)"
-msgstr ""
+msgstr "(programadas)"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:165
 msgid "All goals achieved! You're unstoppable"
-msgstr ""
+msgstr "¡Metas alcanzadas! Eres imparable"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:169
 msgid "Daily goal crushed! Keep the momentum going"
-msgstr ""
+msgstr "¡Meta diaria conseguida! Mantén el ritmo"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:173
 msgid "Weekly goal achieved! Enjoy the rest of your week"
-msgstr ""
+msgstr "¡Meta semanal conseguida! Disfruta del resto de la semana"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:177
 msgid "Start your day, your first task awaits"
-msgstr ""
+msgstr "Empieza el día, tu primera tarea te espera"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:181
 msgid "Almost there! Just a few more tasks today"
-msgstr ""
+msgstr "¡Ya casi! Sólo unas pocas tareas más hoy"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:185
 msgid "Great pace this week, you're almost at your goal"
-msgstr ""
+msgstr "Buen ritmo esta semana, casi has llegado a tu meta"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:189
 msgid "Halfway through your daily goal, nice progress"
-msgstr ""
+msgstr "Buen progreso, estás a medio camino de tu meta diaria"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:193
 msgid "Solid week so far, keep it up"
-msgstr ""
+msgstr "Buena semana hasta ahora, continúa así"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:196
 msgid "Every task completed is a step forward"
-msgstr ""
+msgstr "Cada tarea completada es un paso adelante"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:200
 msgid "Set your daily and weekly goals to start tracking your productivity"
 msgstr ""
+"Define tus metas diarias y semanales para empezar a monitorizar tu "
+"productividad"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:207
 msgid "Set Up Goals"
-msgstr ""
+msgstr "Definir Metas"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:313
 msgid "Goals"
-msgstr ""
+msgstr "Metas"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:321
 msgid "Edit Goals"
-msgstr ""
+msgstr "Editar Metas"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:56
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:57
 msgid "Pending"
-msgstr ""
+msgstr "Pendientes"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:159
@@ -4177,7 +4161,7 @@ msgstr "Atrasada"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "Progreso"
 
 #: src/Dialogs/Project.vala:62 src/Layouts/Sidebar.vala:121
 #: src/Layouts/Sidebar.vala:123 src/Dialogs/Project.vala:64
@@ -4211,27 +4195,27 @@ msgstr "Actualizar proyecto"
 
 #: src/Dialogs/Project.vala:234 src/Dialogs/Project.vala:236
 msgid "Global Default"
-msgstr ""
+msgstr "Configuración Global"
 
 #: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:238
 msgid "Disabled"
-msgstr ""
+msgstr "Desactivado"
 
 #: src/Dialogs/Project.vala:239 src/Dialogs/Project.vala:241
 msgid "Markdown Formatting"
-msgstr ""
+msgstr "Formato Markdown"
 
 #: src/Dialogs/Project.vala:240 src/Dialogs/Project.vala:242
 msgid "Override the global markdown setting for this project"
-msgstr ""
+msgstr "Ignorar la configuración global de markdown para este proyecto"
 
 #: src/Dialogs/Project.vala:264 src/Dialogs/Project.vala:266
 msgid "Create as Deck Board"
-msgstr ""
+msgstr "Crear como un tablero Deck"
 
 #: src/Dialogs/Project.vala:265 src/Dialogs/Project.vala:267
 msgid "Create a Nextcloud Deck board instead of a task list"
-msgstr ""
+msgstr "Crear un tablero de Nextcloud Deck en lugar de una lista de tareas"
 
 #: src/Dialogs/Project.vala:576 src/Dialogs/Project.vala:581
 #: src/Dialogs/Project.vala:585 src/Dialogs/Project.vala:575
@@ -4263,8 +4247,8 @@ msgstr "Búsqueda rápida"
 #, c-format
 msgid "%u result"
 msgid_plural "%u results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u resultado"
+msgstr[1] "%u resultados"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:352
 msgid "Quickly switch projects and views, find tasks, search by labels"
@@ -4458,7 +4442,7 @@ msgstr "Mostrar subtareas"
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 msgid "Pick a Date"
-msgstr ""
+msgstr "Elige una Fecha"
 
 #: src/Layouts/ItemRow.vala:1397 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1400 src/Layouts/ItemRow.vala:1412
@@ -4484,7 +4468,7 @@ msgstr "Copiar al portapapeles"
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1436
 msgid "Export as .ics"
-msgstr ""
+msgstr "Exportar como .ics"
 
 #: src/Layouts/ItemRow.vala:1411 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemRow.vala:1426
@@ -4493,7 +4477,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1444
 #, c-format
 msgid "Updated: %s"
-msgstr ""
+msgstr "Actualizado: %s"
 
 #: src/Layouts/ItemRow.vala:1413 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1428
@@ -4502,7 +4486,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1446
 #, c-format
 msgid "Created: %s"
-msgstr ""
+msgstr "Creado: %s"
 
 #: src/Layouts/ItemRow.vala:1631 src/Layouts/ItemRow.vala:1634
 #: src/Layouts/ItemRow.vala:1646 src/Layouts/ItemRow.vala:1654
@@ -4511,7 +4495,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
 #, c-format
 msgid "Task completed · Next: %s"
-msgstr ""
+msgstr "Tarea completada . Próxima: %s"
 
 #: src/Layouts/ItemRow.vala:2098 src/Layouts/ItemRow.vala:2157
 #: src/Layouts/ItemRow.vala:2161 core/QuickAddCore.vala:298
@@ -4540,7 +4524,7 @@ msgstr "Propiedades"
 
 #: src/Layouts/ItemSidebarView.vala:195
 msgid "Expand Description"
-msgstr ""
+msgstr "Ampliar descripción"
 
 #: src/Layouts/ItemSidebarView.vala:618
 msgid "Are you sure you want to delete?"
@@ -4594,12 +4578,12 @@ msgstr "Enviar por correo electrónico"
 #: src/Layouts/ProjectRow.vala:719 src/Layouts/ProjectRow.vala:713
 #: src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
-msgstr ""
+msgstr "Exportar como PDF"
 
 #: src/Layouts/ProjectRow.vala:794 src/Layouts/ProjectRow.vala:788
 #: src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
-msgstr ""
+msgstr "Proyecto exportado como PDF"
 
 #: src/Layouts/ProjectRow.vala:796 src/Widgets/Attachments.vala:142
 #: core/QuickAddCore.vala:1077 src/Widgets/Attachments.vala:144
@@ -4631,9 +4615,8 @@ msgstr "Cargar más"
 #: src/Layouts/SectionRow.vala:673 src/Layouts/SectionRow.vala:672
 #: src/Layouts/SectionRow.vala:676 src/Layouts/SectionBoard.vala:610
 #: src/Layouts/SectionRow.vala:686 src/Widgets/SubItems.vala:428
-#, fuzzy
 msgid "completed tasks"
-msgstr "Tareas completadas"
+msgstr "tareas completadas"
 
 #: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:701
 #: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:711
@@ -4665,7 +4648,7 @@ msgstr "Eliminar sección"
 #: src/Layouts/SectionRow.vala:679 src/Views/Filter.vala:546
 #: src/Views/Filter.vala:547 src/Layouts/SectionRow.vala:689
 msgid "No more tasks"
-msgstr ""
+msgstr "No hay más tareas"
 
 #: src/Layouts/Sidebar.vala:40 src/Layouts/Sidebar.vala:42
 msgid "Favorites"
@@ -4727,13 +4710,13 @@ msgstr "Abrir búsqueda rápida"
 #: src/MainWindow.vala:349 src/MainWindow.vala:370 src/MainWindow.vala:374
 #: src/MainWindow.vala:379
 msgid "Task was modified on another device"
-msgstr ""
+msgstr "Tarea modificada en otro dispositivo"
 
 #: src/MainWindow.vala:342 src/MainWindow.vala:344 src/MainWindow.vala:345
 #: src/MainWindow.vala:351 src/MainWindow.vala:372 src/MainWindow.vala:376
 #: src/MainWindow.vala:381
 msgid "Sync Now"
-msgstr ""
+msgstr "Sincronizar Ahora"
 
 #: src/MainWindow.vala:795 src/MainWindow.vala:805 src/MainWindow.vala:811
 #: src/MainWindow.vala:812 src/MainWindow.vala:794 src/MainWindow.vala:815
@@ -4807,13 +4790,13 @@ msgstr "Reiniciar base de datos"
 #: src/Services/BackupManager.vala:154 src/Services/BackupManager.vala:158
 #: src/Services/BackupManager.vala:179 src/Services/BackupManager.vala:213
 msgid "Automatic backup failed"
-msgstr ""
+msgstr "La copia automática ha fallado"
 
 #: src/Services/BackupManager.vala:200 src/Services/BackupManager.vala:204
 #: src/Services/BackupManager.vala:226 src/Services/BackupManager.vala:260
 #, c-format
 msgid "Failed to copy backup to %s"
-msgstr ""
+msgstr "Fallo al duplicar copia en %s"
 
 #: src/Services/BackupManager.vala:224 src/Services/BackupManager.vala:228
 #: src/Services/BackupManager.vala:250 src/Services/BackupManager.vala:284
@@ -4861,7 +4844,7 @@ msgstr "Posponer la alarma durante 1 hora"
 #: src/Views/Filter.vala:772 src/Views/Filter.vala:776
 #: src/Views/Filter.vala:777
 msgid "All Projects"
-msgstr ""
+msgstr "Todos los Proyectos"
 
 #: src/Views/Filter.vala:158 src/Views/Label/Labels.vala:45
 #: src/Views/Project/Project.vala:119 src/Views/Scheduled/Scheduled.vala:61
@@ -4903,13 +4886,13 @@ msgstr "tareas"
 #: src/Views/Filter.vala:754 src/Views/Filter.vala:758
 #: src/Views/Filter.vala:759
 msgid "No completed tasks"
-msgstr ""
+msgstr "Sin tareas completadas"
 
 #: src/Views/Filter.vala:812 src/Views/Filter.vala:819
 #: src/Views/Filter.vala:755 src/Views/Filter.vala:759
 #: src/Views/Filter.vala:760
 msgid "No tasks found for the selected projects"
-msgstr ""
+msgstr "No se han encontrado tareas para los proyectos seleccionados"
 
 #: src/Views/Filter.vala:814 src/Views/Filter.vala:821
 #: src/Views/Filter.vala:757 src/Views/Filter.vala:761
@@ -4935,7 +4918,7 @@ msgstr "No se han encontrado tareas"
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:272
 #: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 msgid "No tasks match the selected filters"
-msgstr ""
+msgstr "No hay tareas para los filtros seleccionados"
 
 #: src/Views/Filter.vala:859 src/Views/Filter.vala:866
 #: src/Views/Filter.vala:774 src/Views/Filter.vala:778
@@ -4943,8 +4926,8 @@ msgstr ""
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Proyecto"
+msgstr[1] "%d Proyectos"
 
 #: src/Views/Filter.vala:888 src/Views/Filter.vala:895
 #: src/Views/Filter.vala:803 src/Views/Filter.vala:807
@@ -4978,7 +4961,7 @@ msgstr "Ordenando"
 #: src/Views/Filter.vala:922 src/Views/Filter.vala:929
 #: src/Layouts/ItemSortFilter.vala:67
 msgid "Project"
-msgstr ""
+msgstr "Proyecto"
 
 #: src/Views/Filter.vala:925 src/Views/Project/Project.vala:559
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:844
@@ -5004,7 +4987,7 @@ msgstr "Fecha añadida"
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 msgid "Date Modified"
-msgstr ""
+msgstr "Fecha Modificada"
 
 #: src/Views/Filter.vala:929 src/Views/Project/Project.vala:563
 #: src/Views/Filter.vala:936 src/Layouts/ItemSortFilter.vala:74
@@ -5171,15 +5154,16 @@ msgstr "No hay etiquetas disponibles. Crea una haciendo clic en el botón '+'"
 
 #: src/Views/Label/LabelSourceRow.vala:122
 msgid "All labels are hidden by the filter"
-msgstr ""
+msgstr "Todas las etiquetas están escondidas por el filtro"
 
 #: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
 msgid "Only Active Projects"
-msgstr ""
+msgstr "Solo Proyectos Activos"
 
 #: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
+"Mostrar solo etiquetas usadas en tareas de proyectos activos (no archivados)"
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 msgid "Note"
@@ -5187,11 +5171,11 @@ msgstr "Nota"
 
 #: src/Views/Project/Board.vala:121
 msgid "No Sections Yet"
-msgstr ""
+msgstr "Sin secciones aún"
 
 #: src/Views/Project/Board.vala:122
 msgid "Create a section to start adding tasks to this board"
-msgstr ""
+msgstr "Crea una sección para empezar a añadir tareas en este tablero"
 
 #: src/Views/Project/Board.vala:327
 msgid "Schedule"
@@ -5217,7 +5201,7 @@ msgstr "Nueva Tarea"
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
 msgid "Add a section first to create tasks in this board"
-msgstr ""
+msgstr "Añade una sección antes de crear tareas en este tablero"
 
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:421
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
@@ -5361,12 +5345,12 @@ msgstr "Mostrar menos"
 
 #: src/Widgets/ErrorView.vala:111
 msgid "Copy error message"
-msgstr ""
+msgstr "Copiar mensaje de error"
 
 #: src/Widgets/ErrorView.vala:129
 #, c-format
 msgid "For more details, share your log file: %s"
-msgstr ""
+msgstr "Para más detalles, comparte tu archivo de errores: %s"
 
 #: src/Widgets/ErrorView.vala:148
 msgid "Report Issue"
@@ -5441,15 +5425,15 @@ msgstr "Tarea movida al proyecto"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:53
 msgid "Unknown project"
-msgstr ""
+msgstr "Proyecto desconocido"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:56
 msgid "Unknown"
-msgstr ""
+msgstr "Desconocido"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:59
 msgid "Unknown section"
-msgstr ""
+msgstr "Sección desconocida"
 
 # # c-format
 #: src/Widgets/ItemChangeHistoryRow.vala:63
@@ -5459,27 +5443,27 @@ msgstr "Tarea movida a"
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See more"
-msgstr ""
+msgstr "Ver más"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:199
 msgid "See less"
-msgstr ""
+msgstr "Ver menos"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:276
 msgid "Empty"
-msgstr ""
+msgstr "Vacío"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No priority"
-msgstr ""
+msgstr "Sin prioridad"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:298
 msgid "No labels"
-msgstr ""
+msgstr "Sin etiquetas"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
-msgstr ""
+msgstr "No fijada"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:304
 #: src/Widgets/ItemChangeHistoryRow.vala:305
@@ -5493,16 +5477,16 @@ msgstr "Fijar: Inactivo"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
 msgid "No deadline"
-msgstr ""
+msgstr "Sin vecimiento"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:319
 msgid "No parent"
-msgstr ""
+msgstr "Sin anidar"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:322
 #: src/Widgets/ItemChangeHistoryRow.vala:326
 msgid "Unknown task"
-msgstr ""
+msgstr "Tarea desconocida"
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
@@ -5530,8 +5514,8 @@ msgstr "Marcar como completada"
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d tarea copiada al portapapeles"
+msgstr[1] "%d tareas copiadas al portapapeles"
 
 #: src/Widgets/MultiSelectToolbar.vala:325
 #: src/Widgets/MultiSelectToolbar.vala:334
@@ -5602,7 +5586,7 @@ msgstr "Descartar"
 
 #: src/Widgets/ProductivityMiniWidget.vala:75
 msgid "No tasks scheduled"
-msgstr ""
+msgstr "Sin tareas programadas"
 
 #: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
 msgid "Unarchive"
@@ -5757,17 +5741,17 @@ msgstr "Abrir Importantes"
 #: data/resources/ui/shortcuts.ui:136
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
-msgstr ""
+msgstr "Abrir Proyecto Nº"
 
 #: data/resources/ui/shortcuts.ui:143
 msgctxt "shortcut window"
 msgid "Open Next Project"
-msgstr ""
+msgstr "Abrir Proyecto Siguiente"
 
 #: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Open Previous Project"
-msgstr ""
+msgstr "Abrir Proyecto Anterior"
 
 #: src/Layouts/ItemRow.vala:1817 src/Layouts/ItemRow.vala:1829
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
@@ -5775,7 +5759,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
 #: src/Layouts/ItemRow.vala:1880
 msgid "A task can only become a subtask of a task in the same account"
-msgstr ""
+msgstr "Una tarea solo puede pasar a subtarea de una tarea de la misma cuenta"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:89
 msgid "Use Adwaita Colors"
