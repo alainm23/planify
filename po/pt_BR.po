@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-13 22:04+0000\n"
+"PO-Revision-Date: 2026-12-14 05:45+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -3022,11 +3022,11 @@ msgstr "Gerencie quais agendas são exibidas"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "Adicionar tarefas de qualquer lugar"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "Fazer backup ou migrar do Planner"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
@@ -3113,8 +3113,8 @@ msgstr "Sincronize seus provedores de tarefas favoritos"
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d conta conectada"
+msgstr[1] "%d contas conectadas"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
