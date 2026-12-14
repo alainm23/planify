@@ -4508,19 +4508,19 @@ msgstr "Konto hinzufügen"
 msgid "Customize Sidebar"
 msgstr "Seitenleiste anpassen"
 
-#: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "Nach 'Heute'"
 
-#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "Gehe zu 'Geplant'"
 
-#: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr "Zu den 'Labels'"
 
-#: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "Zur 'Pinnwand'"
 

@@ -49,6 +49,7 @@ sources = files(
   'Utils/TaskUtils.vala',
 
   'Layouts/Sidebar.vala',
+  'Layouts/FilterPaneModel.vala',
   'Layouts/FilterPaneChild.vala',
   'Layouts/FilterPaneRow.vala',
   'Layouts/ProjectRow.vala',

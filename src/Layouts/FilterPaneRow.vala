@@ -1,4 +1,3 @@
-
 /*
  * Copyright © 2023 Alain M. (https://github.com/alainm23/planify)
  *
@@ -22,11 +21,13 @@
 
 public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     public Objects.BaseObject filter_type { get; construct; }
+    public Layouts.FilterPaneModel model { get; private set; }
 
+    private Adw.Bin icon_bin;
     private Gtk.Label count_label;
-    private Gtk.Revealer indicator_revealer;
-    private Objects.Project? current_inbox_project = null;
-    private ulong inbox_count_signal_id = 0;
+    private Gtk.Label overdue_label;
+    private Gtk.Revealer overdue_revealer;
+    private Adw.Bin handle_grid;
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     public FilterPaneRow (Objects.BaseObject filter_type) {
@@ -42,53 +43,52 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     construct {
         css_classes = { "row", "transition", "no-padding", "filter-pane-row" };
 
-        var title_image = new Gtk.Image.from_icon_name (filter_type.icon_name) {
-            pixel_size = 16,
+        icon_bin = new Adw.Bin () {
             valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
+            css_classes = { "filter-row-icon" },
+            child = new Gtk.Image.from_icon_name (filter_type.icon_name) {
+                pixel_size = 14,
+                halign = CENTER,
+                valign = CENTER
+            }
         };
-        title_image.add_css_class ("view-icon");
 
         var title_label = new Gtk.Label (filter_type.name) {
             margin_start = 3,
             ellipsize = Pango.EllipsizeMode.END
         };
 
-        var indicator_widget = new Adw.Bin () {
-            width_request = 9,
-            height_request = 9,
-            margin_end = 3,
-            margin_top = 3,
-            valign = END,
-            css_classes = { "indicator", "bg-danger" }
+        overdue_label = new Gtk.Label (null) {
+            valign = CENTER,
+            css_classes = { "filter-overdue" },
+            margin_end = 6
         };
 
-        indicator_revealer = new Gtk.Revealer () {
+        overdue_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.CROSSFADE,
-            child = indicator_widget,
-            hexpand = true,
-            halign = END
+            valign = CENTER,
+            child = overdue_label
         };
 
         count_label = new Gtk.Label (null) {
-            hexpand = true,
-            margin_end = 12,
-            halign = Gtk.Align.CENTER,
-            css_classes = { "caption", "dimmed" }
+            valign = CENTER,
+            css_classes = { "filter-count-pill" },
+            margin_end = 6
         };
 
         var count_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.CROSSFADE,
+            valign = CENTER,
             child = count_label
         };
 
-        var end_box = new Gtk.Box (VERTICAL, 0) {
+        var end_box = new Gtk.Box (HORIZONTAL, 0) {
             hexpand = true,
             halign = END,
             valign = CENTER
         };
 
+        end_box.append (overdue_revealer);
         end_box.append (count_revealer);
 
         var main_box = new Gtk.Box (HORIZONTAL, 6) {
@@ -98,11 +98,11 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
             margin_bottom = 3
         };
 
-        main_box.append (title_image);
+        main_box.append (icon_bin);
         main_box.append (title_label);
         main_box.append (end_box);
 
-        var handle_grid = new Adw.Bin () {
+        handle_grid = new Adw.Bin () {
             css_classes = { "transition", "selectable-item" },
             child = main_box
         };
@@ -110,128 +110,49 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
         child = handle_grid;
         Services.Settings.get_default ().settings.bind ("show-tasks-count", count_revealer, "reveal_child", GLib.SettingsBindFlags.DEFAULT);
 
-        Util.get_default ().set_widget_color (filter_type.theme_color (), title_image);
+        Util.get_default ().set_widget_color (filter_type.theme_color (), icon_bin);
         signals_map[Services.EventBus.get_default ().theme_changed.connect (() => {
-            Util.get_default ().set_widget_color (filter_type.theme_color (), title_image);
-        })] = Services.EventBus.get_default ();
-        
-        var select_gesture = new Gtk.GestureClick ();
-        add_controller (select_gesture);
-        signals_map[select_gesture.pressed.connect (() => {
-            Services.EventBus.get_default ().pane_selected (PaneType.FILTER, filter_type.view_id);
-        })] = select_gesture;
-
-        signals_map[Services.EventBus.get_default ().pane_selected.connect ((pane_type, id) => {
-            if (pane_type == PaneType.FILTER && filter_type.view_id == id) {
-                handle_grid.add_css_class ("selected");
-
-                if (!has_css_class ("animation")) {
-                    add_css_class ("animation");
-                    Timeout.add (700, () => {
-                        remove_css_class ("animation");
-                        return GLib.Source.REMOVE;
-                    });
-                }
-            } else {
-                handle_grid.remove_css_class ("selected");
-            }
+            Util.get_default ().set_widget_color (filter_type.theme_color (), icon_bin);
         })] = Services.EventBus.get_default ();
 
-        if (Services.Database.get_default ().is_opened) {
-            init_badge_count ();
-        }
-        
-        signals_map[Services.Database.get_default ().opened.connect (() => {
-            init_badge_count ();
-        })] = Services.Database.get_default ();
+        model = new Layouts.FilterPaneModel (filter_type);
+        signals_map[model.notify["count"].connect (update_count)] = model;
+        signals_map[model.notify["overdue-count"].connect (update_count)] = model;
+        signals_map[model.notify["selected"].connect (update_selected)] = model;
+        update_count ();
+        update_selected ();
     }
 
-    private void update_count_label (int count) {
-        count_label.label = count <= 0 ? "" : count.to_string ();
+    private void update_count () {
+        count_label.label = model.count.to_string ();
+        count_label.visible = model.count > 0;
+        overdue_label.label = model.overdue_count.to_string ();
+        overdue_revealer.reveal_child = model.overdue_count > 0;
     }
 
-    public void init_badge_count () {
-        if (filter_type is Objects.Filters.Inbox) {
-            init_inbox_count ();
-
-            ulong inbox_project_id = Services.Settings.get_default ().settings.changed["local-inbox-project-id"].connect (() => {
-                init_inbox_count ();
-            });
-            signals_map[inbox_project_id] = Services.Settings.get_default ().settings;
-        } else if (filter_type is Objects.Filters.Today) {
-            var today_filter = filter_type as Objects.Filters.Today;
-            update_count_label (today_filter.item_count + today_filter.overdeue_count);
-            indicator_revealer.reveal_child = today_filter.overdeue_count > 0;
-                signals_map[Objects.Filters.Today.get_default ().count_updated.connect (() => {
-                    update_count_label (today_filter.item_count + today_filter.overdeue_count);
-                    indicator_revealer.reveal_child = today_filter.overdeue_count > 0;
-                })] = Objects.Filters.Today.get_default ();
-        } else {
-            update_count_label (filter_type.item_count);
-            signals_map[filter_type.count_updated.connect (() => {
-                update_count_label (filter_type.item_count);
-            })] = filter_type;
-        }
-    }
-
-    private void init_inbox_count () {
-        if (current_inbox_project != null && inbox_count_signal_id > 0) {
-            current_inbox_project.disconnect (inbox_count_signal_id);
-        }
-
-        inbox_count_signal_id = 0;
-        current_inbox_project = Services.Store.instance ().get_project (
-            Services.Settings.get_default ().settings.get_string ("local-inbox-project-id")
-        );
-
-        // Missing while all data is being deleted; set again once the Inbox is recreated.
-        if (current_inbox_project == null) {
-            update_count_label (0);
+    private void update_selected () {
+        if (!model.selected) {
+            handle_grid.remove_css_class ("selected");
             return;
         }
 
-        update_count_label (current_inbox_project.item_count);
-        inbox_count_signal_id = current_inbox_project.count_updated.connect (() => {
-            update_count_label (current_inbox_project.item_count);
-        });
-    }
+        handle_grid.add_css_class ("selected");
 
-    public int item_order () {
-        return find_index (Services.Settings.get_default ().settings.get_strv ("views-order-visible"), filter_type.view_id);
-    }
-
-    public bool active () {
-        var views_order = Services.Settings.get_default ().settings.get_strv ("views-order-visible");
-
-        for (int i = 0; i < views_order.length; i++) {
-            if (views_order[i] == filter_type.view_id) {
-                return true;
-            }
+        if (!has_css_class ("animation")) {
+            add_css_class ("animation");
+            Timeout.add (700, () => {
+                remove_css_class ("animation");
+                return GLib.Source.REMOVE;
+            });
         }
-
-        return false;
-    }
-
-    private int find_index (string[] array, string elemento) {
-        for (int i = 0; i < array.length; i++) {
-            if (array[i] == elemento) {
-                return i;
-            }
-        }
-
-        return -1;
     }
 
     public void clean_up () {
-        if (current_inbox_project != null && inbox_count_signal_id > 0) {
-            current_inbox_project.disconnect (inbox_count_signal_id);
-            inbox_count_signal_id = 0;
-        }
-
         foreach (var entry in signals_map.entries) {
             entry.value.disconnect (entry.key);
         }
 
         signals_map.clear ();
+        model.clean_up ();
     }
 }

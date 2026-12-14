@@ -146,6 +146,7 @@ src/Dialogs/QuickFind/QuickFindSectionSorter.vala
 src/Dialogs/QuickFind/Synapse.vala
 src/Dialogs/Section.vala
 src/Layouts/FilterPaneChild.vala
+src/Layouts/FilterPaneModel.vala
 src/Layouts/FilterPaneRow.vala
 src/Layouts/HeaderBar.vala
 src/Layouts/ItemBase.vala

@@ -4814,11 +4814,13 @@ msgstr "Prilagodi stransko vrstico"
 
 #: src/Layouts/Sidebar.vala:313 src/Layouts/Sidebar.vala:365
 #: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "Pojdi na Danes"
 
 #: src/Layouts/Sidebar.vala:317 src/Layouts/Sidebar.vala:369
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "Pojdi na Načrtovano"
 
@@ -4829,6 +4831,7 @@ msgstr "Pojdi na Oznake"
 
 #: src/Layouts/Sidebar.vala:325 src/Layouts/Sidebar.vala:377
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "Pojdi na tablo pripetih nalog"
 
