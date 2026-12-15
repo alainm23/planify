@@ -383,7 +383,7 @@ msgid "Cancel"
 msgstr "取消"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1050
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -484,7 +484,7 @@ msgstr "設定優先等級"
 msgid "Add Reminders"
 msgstr "添加提醒"
 
-#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "添加附件"
@@ -496,7 +496,7 @@ msgstr "添加附件"
 msgid "Add Task"
 msgstr "添加任務"
 
-#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "保持添加"
 
@@ -510,68 +510,68 @@ msgid ""
 "project from Planify."
 msgstr "抱歉，快速添加無法找到任何可用的專案，請從 Planify 中建立一個專案。"
 
-#: core/QuickAddCore.vala:961 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "附件"
 
-#: core/QuickAddCore.vala:993 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "找無附件。添加檔案於此。"
 
-#: core/QuickAddCore.vala:1094 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "開啟"
 
-#: core/QuickAddCore.vala:1750 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: core/QuickAddCore.vala:1756
+#: core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "利用這些快速鍵來加快任務建立"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "設定優先等級"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高 、 p4 = 最低"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "添加標籤"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "開啟標籤選取"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "指派專案"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "開啟專案選擇"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "設定提醒"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "開啟提醒選項"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr "切換成保持開啟狀態，在建立任務之後"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "技巧"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "在標題欄位中組合快速鍵操作，以利更快建立"
 

@@ -617,6 +617,7 @@ msgstr "Cancelar"
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
+#: core/QuickAddCore.vala:1051
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -770,6 +771,7 @@ msgstr "Añadir Tarea"
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
 #: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 #: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "Seguir agregando"
 
@@ -794,90 +796,91 @@ msgstr ""
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 #: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
+#: core/QuickAddCore.vala:1757
 msgid "Keyboard Shortcuts"
 msgstr "Atajos de teclado"
 
 #: core/QuickAddCore.vala:1461 core/QuickAddCore.vala:1693
 #: core/QuickAddCore.vala:1698 core/QuickAddCore.vala:1689
 #: core/QuickAddCore.vala:1711 core/QuickAddCore.vala:1750
-#: core/QuickAddCore.vala:1756
+#: core/QuickAddCore.vala:1756 core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "Acelera la creación de tareas con estos atajos"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1770 core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "Establecer prioridad"
 
 #: core/QuickAddCore.vala:1475 core/QuickAddCore.vala:1707
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1770 core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = más alta, p4 = más baja"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1771 core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "Agregar etiquetas"
 
 #: core/QuickAddCore.vala:1476 core/QuickAddCore.vala:1708
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1771 core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "Abrir selector de etiquetas"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1772 core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "Asignar proyecto"
 
 #: core/QuickAddCore.vala:1477 core/QuickAddCore.vala:1709
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1772 core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "Abrir selector de proyectos"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
 #: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1773 core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "Establecer recordatorio"
 
 #: core/QuickAddCore.vala:1478 core/QuickAddCore.vala:1710
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
 #: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1773 core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "Abrir opciones de recordatorio"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1725
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
 #: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr "Alternar mantener abierto después de crear tarea"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
 #: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1794 core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "Sugerencia"
 
 #: core/QuickAddCore.vala:1499 core/QuickAddCore.vala:1731
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
 #: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1794 core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Combina atajos en el campo de título para una creación más rápida"
 
@@ -4533,7 +4536,7 @@ msgstr "Tarea completada . Próxima: %s"
 #: src/Layouts/ItemRow.vala:2212 src/Layouts/ItemRow.vala:2229
 #: src/Layouts/ItemRow.vala:2243 src/Layouts/ItemRow.vala:2242
 #: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
-#: core/QuickAddCore.vala:974
+#: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
 msgid "Add Attachments"
 msgstr "Agregar archivos adjuntos"
 
@@ -4617,6 +4620,7 @@ msgstr "Proyecto exportado como PDF"
 #: src/Layouts/ProjectRow.vala:790 core/QuickAddCore.vala:1082
 #: core/QuickAddCore.vala:1073 core/QuickAddCore.vala:1089
 #: src/Layouts/ProjectRow.vala:823 core/QuickAddCore.vala:1094
+#: core/QuickAddCore.vala:1095
 msgid "Open"
 msgstr "Abrir"
 
@@ -5317,13 +5321,14 @@ msgstr "Yo"
 #: src/Widgets/Attachments.vala:58 core/QuickAddCore.vala:944
 #: core/QuickAddCore.vala:949 core/QuickAddCore.vala:940
 #: core/QuickAddCore.vala:956 core/QuickAddCore.vala:961
+#: core/QuickAddCore.vala:962
 msgid "Attachments"
 msgstr "Archivos adjuntos"
 
 #: src/Widgets/Attachments.vala:248 core/QuickAddCore.vala:976
 #: src/Widgets/Attachments.vala:231 core/QuickAddCore.vala:981
 #: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
-#: core/QuickAddCore.vala:993
+#: core/QuickAddCore.vala:993 core/QuickAddCore.vala:994
 msgid "No attachments found. Add files here."
 msgstr "No se encontraron archivos adjuntos. Agrega archivos aquí."
 
