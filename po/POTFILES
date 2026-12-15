@@ -61,6 +61,7 @@ core/Utils/Datetime.vala
 core/Utils/JsonUtils.vala
 core/Utils/MarkdownProcessor.vala
 core/Utils/Util.vala
+core/Widgets/BounceBin.vala
 core/Widgets/Calendar/Calendar.vala
 core/Widgets/Calendar/CalendarDay.vala
 core/Widgets/Calendar/CalendarHeader.vala
