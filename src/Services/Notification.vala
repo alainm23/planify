@@ -32,6 +32,7 @@ public class Services.Notification : GLib.Object {
     private Gee.HashMap<string, string> reminders;
     // Snoozes are one-off: they are deleted after firing even on recurring tasks.
     private Gee.HashSet<string> one_shot_reminders = new Gee.HashSet<string> ();
+    private Gee.HashSet<string> firing_reminders = new Gee.HashSet<string> ();
 
     public void mark_one_shot (Objects.Reminder reminder) {
         one_shot_reminders.add (reminder.id);
@@ -79,7 +80,7 @@ public class Services.Notification : GLib.Object {
 
     // Mark the reminder as used: deleted, or remembered for recurring tasks.
     private void consume_reminder (Objects.Reminder reminder) {
-        if (keeps_after_firing (reminder)) {
+        if (reminder.datetime != null && keeps_after_firing (reminder)) {
             // Saved, so it doesn't fire again after restarting, and the views
             // show it as waiting for the next occurrence.
             reminder.fired_at = reminder.datetime.to_string ();
@@ -91,9 +92,19 @@ public class Services.Notification : GLib.Object {
     }
 
     private void fire_reminder (Objects.Reminder reminder) {
+        // Saving the fired reminder emits reminder_updated, which schedules it again;
+        // without this it could fire in a loop until the stack runs out.
+        if (firing_reminders.contains (reminder.id)) {
+            return;
+        }
+
+        firing_reminders.add (reminder.id);
+
         GLib.Notification notification = build_notification (reminder);
         Planify.instance.send_notification (reminder.id, notification);
         consume_reminder (reminder);
+
+        firing_reminders.remove (reminder.id);
     }
 
     public void regresh () {
@@ -140,11 +151,18 @@ public class Services.Notification : GLib.Object {
             return;
         }
 
-        if (reminder.has_fired) {
+        if (reminder.has_fired || firing_reminders.contains (reminder.id)) {
             return;
         }
 
-        bool is_past = reminder.datetime.compare (new GLib.DateTime.now_local ()) <= 0;
+        // No valid time (an empty or unreadable date): it can't be scheduled, so it's left alone.
+        // Compared as is, a null date counts as "due now" and fires on every check.
+        var datetime = reminder.datetime;
+        if (datetime == null) {
+            return;
+        }
+
+        bool is_past = datetime.compare (new GLib.DateTime.now_local ()) <= 0;
 
         if (is_muted (reminder) || (drop_past && is_past)) {
             // An automatic reminder that came due while reminders were off is
@@ -158,8 +176,8 @@ public class Services.Notification : GLib.Object {
 
         if (is_past) {
             fire_reminder (reminder);
-        } else if (Utils.Datetime.is_same_day (reminder.datetime, new GLib.DateTime.now_local ())) {
-            uint interval = (uint) time_until_now (reminder.datetime);
+        } else if (Utils.Datetime.is_same_day (datetime, new GLib.DateTime.now_local ())) {
+            uint interval = (uint) time_until_now (datetime);
             string uid = "%u-%u".printf (interval, GLib.Random.next_int ());
             reminders.set (reminder.id, uid);
 

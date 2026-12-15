@@ -42,13 +42,17 @@ public class Objects.Reminder : Objects.BaseObject {
         }
     }
 
-    GLib.DateTime _datetime;
-    public GLib.DateTime datetime {
+    // Null when there's no valid time: an absolute reminder whose date can't be read (e.g. empty
+    // from a CalDAV server), or a relative one on a task without a time.
+    GLib.DateTime? _datetime;
+    public GLib.DateTime? datetime {
         get {
             if (reminder_type == ReminderType.ABSOLUTE) {
                 _datetime = due.datetime;
             } else {
-                _datetime = item.due.datetime.add_minutes (mm_offset * -1);
+                var task = item;
+                var task_datetime = task != null ? task.due.datetime : null;
+                _datetime = task_datetime != null ? task_datetime.add_minutes (mm_offset * -1) : null;
             }
 
             return _datetime;

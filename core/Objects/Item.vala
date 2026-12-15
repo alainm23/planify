@@ -1229,8 +1229,11 @@ public class Objects.Item : Objects.BaseObject {
         lock (_reminders) {
             // Use the getter: _reminders is null until the list is loaded (e.g. a task
             // that was never shown gets a new reminder during sync).
+            // A null date compares equal to any other; a reminder without a time matches none.
+            var reminder_datetime = reminder.datetime;
             foreach (var _reminder in reminders) {
-                if (reminder.datetime.compare (_reminder.datetime) == 0) {
+                var other = _reminder.datetime;
+                if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
                     return_value = _reminder;
                     break;
                 }
