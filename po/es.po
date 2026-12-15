@@ -1648,7 +1648,8 @@ msgstr "🏃‍♀️️Seguimiento"
 #: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
 #: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
 #: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
-#: core/Utils/Util.vala:857
+#: core/Utils/Util.vala:857 src/Layouts/ItemRow.vala:1743
+#: src/Layouts/ItemRow.vala:1895
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Mover tareas a o desde el tablero de Nextcloud no está soportado aún"
 
@@ -2332,7 +2333,7 @@ msgstr "Pulsa Enter para crearla y asignarla"
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
-#: src/Layouts/ItemRow.vala:2204
+#: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
 msgid "Task description"
 msgstr "Descripción tarea"
 
@@ -2626,6 +2627,7 @@ msgstr "Eliminar todas las tareas completadas"
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:560
 #: src/Views/Project/Project.vala:543 src/Views/Project/Project.vala:549
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
+#: src/Views/Project/Project.vala:580
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -4503,6 +4505,7 @@ msgstr "Mostrar subtareas"
 #: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
 msgid "Pick a Date"
 msgstr "Elige una Fecha"
 
@@ -4529,7 +4532,7 @@ msgstr "Copiar al portapapeles"
 #: src/Layouts/ItemRow.vala:1406 src/Layouts/ItemRow.vala:1418
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemRow.vala:1422
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
-#: src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1443
 msgid "Export as .ics"
 msgstr "Exportar como .ics"
 
@@ -4537,7 +4540,7 @@ msgstr "Exportar como .ics"
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemRow.vala:1426
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
-#: src/Layouts/ItemRow.vala:1444
+#: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemRow.vala:1451
 #, c-format
 msgid "Updated: %s"
 msgstr "Actualizado: %s"
@@ -4546,7 +4549,7 @@ msgstr "Actualizado: %s"
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1432
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
-#: src/Layouts/ItemRow.vala:1446
+#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1453
 #, c-format
 msgid "Created: %s"
 msgstr "Creado: %s"
@@ -4556,6 +4559,7 @@ msgstr "Creado: %s"
 #: src/Layouts/ItemRow.vala:1666 src/Layouts/ItemRow.vala:1668
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
+#: src/Layouts/ItemRow.vala:1691
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Tarea completada . Próxima: %s"
@@ -5055,6 +5059,7 @@ msgstr "Fecha añadida"
 #: src/Views/Project/Project.vala:599 src/Views/Today.vala:855
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
+#: src/Views/Project/Project.vala:628
 msgid "Date Modified"
 msgstr "Fecha Modificada"
 
@@ -5280,6 +5285,7 @@ msgstr "Nueva Tarea"
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
+#: src/Views/Project/Project.vala:389
 msgid "Add a section first to create tasks in this board"
 msgstr "Añade una sección antes de crear tareas en este tablero"
 
@@ -5829,17 +5835,17 @@ msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Abrir Importantes"
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Abrir Proyecto Nº"
 
-#: data/resources/ui/shortcuts.ui:143
+#: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Abrir Proyecto Siguiente"
 
-#: data/resources/ui/shortcuts.ui:150
+#: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Abrir Proyecto Anterior"
@@ -5848,7 +5854,7 @@ msgstr "Abrir Proyecto Anterior"
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
-#: src/Layouts/ItemRow.vala:1880
+#: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Una tarea solo puede pasar a subtarea de una tarea de la misma cuenta"
 
