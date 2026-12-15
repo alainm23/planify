@@ -1397,6 +1397,13 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         }
     }
 
+    public override void select_in_multi_select () {
+        if (!select_checkbutton.active) {
+            select_checkbutton.active = true;
+            selected_toggled (true);
+        }
+    }
+
     public override void select_row (bool active) {
         if (active) {
             card_widget.add_css_class ("complete");

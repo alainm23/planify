@@ -191,6 +191,25 @@ public class Views.Project : Adw.Bin {
         right_click.pressed.connect (on_right_click);
         add_controller (right_click);
 
+        var select_all_controller = new Gtk.ShortcutController () {
+            scope = Gtk.ShortcutScope.MANAGED,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+        select_all_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Control>a"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return select_all_tasks ();
+            })
+        ));
+
+        select_all_controller.add_shortcut (new Gtk.Shortcut (
+            new Gtk.KeyvalTrigger (Gdk.Key.Escape, 0),
+            new Gtk.CallbackAction ((widget, args) => {
+                return end_multi_select ();
+            })
+        ));
+        add_controller (select_all_controller);
+
         signal_map[project.updated.connect (() => {
             headerbar.title = project.is_inbox_project ? _("Inbox") : project.name;
 #if WITH_EVOLUTION
@@ -857,6 +876,59 @@ public class Views.Project : Adw.Bin {
 
         var dialog = new Dialogs.Section.new (project);
         dialog.present (this);
+    }
+
+    private bool select_all_tasks () {
+        if (!get_mapped ()) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        var focus = window != null ? window.get_focus () : null;
+        if (focus is Gtk.Editable || focus is Gtk.TextView) {
+            return false;
+        }
+
+        var event_bus = Services.EventBus.get_default ();
+        if (event_bus.multi_select_active_elsewhere (this)) {
+            return false;
+        }
+
+        if (!event_bus.multi_select_enabled) {
+            event_bus.begin_multi_select_from (this);
+            project.show_multi_select = true;
+        }
+
+        select_tasks_in (project_view_revealer);
+        return true;
+    }
+
+    private bool end_multi_select () {
+        if (!get_mapped () || !Services.EventBus.get_default ().multi_select_active_in (this)) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        var focus = window != null ? window.get_focus () : null;
+        if (focus is Gtk.Editable || focus is Gtk.TextView) {
+            return false;
+        }
+
+        clear_multi_select ();
+        return true;
+    }
+
+    private void select_tasks_in (Gtk.Widget widget) {
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            if (child is Layouts.ItemBase) {
+                var row = (Layouts.ItemBase) child;
+                if (row.get_mapped () && !row.item.checked) {
+                    row.select_in_multi_select ();
+                }
+            }
+
+            select_tasks_in (child);
+        }
     }
 
     private void clear_multi_select () {

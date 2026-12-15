@@ -37,6 +37,12 @@
                 <property name="title" translatable="yes" context="shortcut window">Create a New Section in a Project</property>
               </object>
             </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="select-all-tasks">
+                <property name="accelerator">&lt;ctrl&gt;a</property>
+                <property name="title" translatable="yes" context="shortcut window">Select All Tasks in a Project</property>
+              </object>
+            </child>
           </object>
         </child>
 
