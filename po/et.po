@@ -389,7 +389,7 @@ msgid "Cancel"
 msgstr "Katkesta"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1050
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -490,7 +490,7 @@ msgstr "Määra olulisus"
 msgid "Add Reminders"
 msgstr "Lisa meeldetuletusi"
 
-#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "Lisa manuseid"
@@ -502,7 +502,7 @@ msgstr "Lisa manuseid"
 msgid "Add Task"
 msgstr "Lisa ülesanne"
 
-#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "Jätka lisamist"
 
@@ -518,68 +518,68 @@ msgstr ""
 "Vabandust, kiirlisamine ei suuda ühtegi projekti/ettevõtmist leida. Proovi "
 "mõni Planify's lisada."
 
-#: core/QuickAddCore.vala:961 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Manused"
 
-#: core/QuickAddCore.vala:993 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Ühtegi manust ei leidu. Lisa siit mõni fail."
 
-#: core/QuickAddCore.vala:1094 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Ava"
 
-#: core/QuickAddCore.vala:1750 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Klaviatuuri kiirklahvid"
 
-#: core/QuickAddCore.vala:1756
+#: core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "Ülesannete koostamist saad kiirendada nende kiirklahvidega"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "Määra olulisus"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = olulisim, p4 = ebaoluline"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "Lisa silte"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "Avab sildivalija"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "Määra projekti/ettevõtmise täitja"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "Avab ettevõtmiste valija"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "Lisa meeldetuletus"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "Avab meeldetuletuste valikud"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr "Jäta avatuks peale ülesande lisamist - lülita sisse/välja"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "Soovitus"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 

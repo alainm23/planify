@@ -389,7 +389,7 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1050
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -490,7 +490,7 @@ msgstr "Definir a prioridade"
 msgid "Add Reminders"
 msgstr "Adicionar lembretes"
 
-#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "Adicionar anexos"
@@ -502,7 +502,7 @@ msgstr "Adicionar anexos"
 msgid "Add Task"
 msgstr "Nova tarefa"
 
-#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "Continuar a adicionar"
 
@@ -518,68 +518,68 @@ msgstr ""
 "Lamentamos mas o 'Adicionar rápido' não encontrou nenhum projeto disponível, "
 "tente criar um a partir do Planify."
 
-#: core/QuickAddCore.vala:961 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Anexos"
 
-#: core/QuickAddCore.vala:993 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Não foram encontrados anexos. Adicione os ficheiros aqui."
 
-#: core/QuickAddCore.vala:1094 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Abrir"
 
-#: core/QuickAddCore.vala:1750 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos do teclado"
 
-#: core/QuickAddCore.vala:1756
+#: core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "Acelerar a criação de tarefas com este atalhos"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "Definir prioridade"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = mais alta, p4 = mais baixa"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "Adicionar etiquetas"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "Abre o selecionador de etiquetas"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "Atribuir projeto"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "Abre o seletor de projetos"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "Definir lembrete"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "Abre as opções do lembrete"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr "Ative para manter a tarefa criada aberta"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "Sugestão"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Combinar atalhos no campo do título para uma criação mais rápida"
 

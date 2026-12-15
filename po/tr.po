@@ -391,7 +391,7 @@ msgid "Cancel"
 msgstr "İptal"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1050
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -495,7 +495,7 @@ msgstr "Önceliği Ayarla"
 msgid "Add Reminders"
 msgstr "Hatırlatıcı Ekle"
 
-#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "Ek Ekle"
@@ -507,7 +507,7 @@ msgstr "Ek Ekle"
 msgid "Add Task"
 msgstr "Görev Ekle"
 
-#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "Eklemeye devam et"
 
@@ -523,68 +523,68 @@ msgstr ""
 "Üzgünüm, Hızlı Ekleme kullanılabilir bir proje bulamadı. Planify'dan proje "
 "oluşturmayı deneyin."
 
-#: core/QuickAddCore.vala:961 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Ekler"
 
-#: core/QuickAddCore.vala:993 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Ek bulunamadı. Dosyaları buraya ekleyin."
 
-#: core/QuickAddCore.vala:1094 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Aç"
 
-#: core/QuickAddCore.vala:1750 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
-#: core/QuickAddCore.vala:1756
+#: core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "Bu kısayollarla görev oluşturmayı hızlandır"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "Önceliği ayarla"
 
-#: core/QuickAddCore.vala:1770
+#: core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = en yüksek, p4 = en düşük"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "Etiket ekle"
 
-#: core/QuickAddCore.vala:1771
+#: core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "Etiket seçiciyi açar"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "Proje ata"
 
-#: core/QuickAddCore.vala:1772
+#: core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "Proje seçiciyi açar"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "Hatırlatıcı ayarla"
 
-#: core/QuickAddCore.vala:1773
+#: core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "Hatırlatıcı ayarlarını açar"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr "Görev oluşturulduktan sonra açık kalmayı değiştir"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "İpucu"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Daha hızlı oluşturma için başlık alanındaki kısayolları birleştirin"
 
