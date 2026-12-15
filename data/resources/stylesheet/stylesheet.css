@@ -467,6 +467,14 @@ entry.flat:focus-within {
     padding: 0;
 }
 
+.quick-add-added-check {
+    color: @accent_color;
+}
+
+.check-pop-animation {
+    animation: check-pop 260ms ease-out;
+}
+
 .fancy-turn-animation,
 .fancy-turn-animation image {
     animation: fancy-turn 0.7s ease-in-out;
