@@ -4,7 +4,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
 "PO-Revision-Date: 2026-12-15 13:45+0000\n"
-"Last-Translator: Matheus Lima <killpop_01@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Davi B C Silva "
+"<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "planner/io-github-alainm23-planify/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -4217,7 +4218,7 @@ msgstr[1] "%u resultados"
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "Alterne rapidamente entre projetos e visualizações, encontre tarefas, "
-"pesquise por etiquetas"
+"pesquise por rótulos"
 
 #: src/Dialogs/Section.vala:53 src/Layouts/SectionBoard.vala:608
 #: src/Layouts/SectionRow.vala:700 src/Layouts/SectionBoard.vala:623
