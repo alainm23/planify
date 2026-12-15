@@ -26,6 +26,7 @@ echo "Configuring project..."
 meson setup build \
     -Dspelling=disabled \
     -Dportal=false \
+    -Dgoa=false \
     -Devolution=false \
     -Dgxml-0.20:docs=false \
     -Dc_args="-D__APPLE__" \
