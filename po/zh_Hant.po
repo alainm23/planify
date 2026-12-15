@@ -326,23 +326,23 @@ msgstr "無標籤"
 msgid "unlabeled"
 msgstr "尚無標籤"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "任務已經複製至剪貼簿"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "iCalendar 檔案"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "任務匯出成功"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "已經移至 %s"
@@ -419,7 +419,7 @@ msgstr "此將封存 %s 及其全部任務。"
 msgid "Archive"
 msgstr "封存檔庫"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1784,7 +1784,7 @@ msgstr "待辦事項"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "完成"
 
@@ -3640,17 +3640,17 @@ msgstr "立即重新啟動"
 msgid "Planify Backup Files"
 msgstr "Planify 備份檔案"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "小憩 10 分鐘"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "小憩 30 分鐘"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "小憩 1 小時"

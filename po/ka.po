@@ -332,23 +332,23 @@ msgstr "ჭდის გარეშე"
 msgid "unlabeled"
 msgstr "ჭდემოხსნილი"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "ვადა:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "ამოცანა დაკოპირდა ბუფერში"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "გადატანილია %s-ში"
@@ -425,7 +425,7 @@ msgstr "ეს დააარქივებს %s-ს და მის ყვ�
 msgid "Archive"
 msgstr "არქივი"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1792,7 +1792,7 @@ msgstr "გასაკეთებელი"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "დასრულებულია"
 
@@ -3629,17 +3629,17 @@ msgstr ""
 msgid "Planify Backup Files"
 msgstr "Planify-ის მარქაფის ფაილები"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "დადუმება 10 წუთით"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "დადუმება 30 წუთით"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "დადუმება 1 საათით"

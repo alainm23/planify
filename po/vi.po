@@ -326,23 +326,23 @@ msgstr "không có nhãn"
 msgid "unlabeled"
 msgstr "chưa có nhãn"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Thời gian tới hạn:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Nhiệm vụ đã sao chép vào bộ nhớ tạm"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Tệp iCalendar"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Xuất nhiệm vụ thành công"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
@@ -419,7 +419,7 @@ msgstr "Điều này sẽ lưu trữ %s và tất cả nhiệm vụ của nó."
 msgid "Archive"
 msgstr "Lưu Trữ"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1803,7 +1803,7 @@ msgstr "Cần làm"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Hoàn thành"
 
@@ -3689,17 +3689,17 @@ msgstr "Khởi Động Lại Ngay"
 msgid "Planify Backup Files"
 msgstr "Tệp Sao Lưu Planify"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Tạm dừng 10 phút"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Tạm dừng 30 phút"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Tạm dừng 1 giờ"

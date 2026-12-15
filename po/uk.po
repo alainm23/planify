@@ -332,24 +332,24 @@ msgstr "немає міток"
 msgid "unlabeled"
 msgstr "без міток"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Кінцевий термін:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Завдання скопійовано до буфера"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Файли iCalendar"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Завдання експортовано"
 
 # c-format
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Переміщено до %s"
@@ -429,7 +429,7 @@ msgstr "%s і всі його завдання буде переміщено в 
 msgid "Archive"
 msgstr "Архівувати"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1842,7 +1842,7 @@ msgstr "Завдання"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Завершити"
 
@@ -3747,17 +3747,17 @@ msgstr "Перезавантажити зараз"
 msgid "Planify Backup Files"
 msgstr "Планування резервних копій файлів"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Відкласти на 10 хвилин"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Відкласти на 30 хвилин"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Відкласти на 1 годину"

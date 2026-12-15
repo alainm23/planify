@@ -345,23 +345,23 @@ msgstr "brez oznake"
 msgid "unlabeled"
 msgstr "neoznačeno"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Skrajni rok:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Naloga je bila kopirana v odložišče"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Datoteke iCalendar"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Naloga je bila uspešno izvožena"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Premaknjeno v %s"
@@ -438,7 +438,7 @@ msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
 msgid "Archive"
 msgstr "Arhiviraj"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1858,7 +1858,7 @@ msgstr "Za opraviti"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Dokončaj"
 
@@ -3770,15 +3770,15 @@ msgstr "Znova zaženi zdaj"
 msgid "Planify Backup Files"
 msgstr "Datoteke varnostnih kopij programa Planify"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "Odloži za 10 minut"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "Odloži za 30 minut"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "Odloži za 1 uro"
 
