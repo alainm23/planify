@@ -663,7 +663,7 @@ msgstr "Отмена"
 #: src/Widgets/MultiSelectToolbar.vala:405 src/Views/Filter.vala:820
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:342
-#: src/Widgets/MultiSelectToolbar.vala:413
+#: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
 msgid "Delete"
 msgstr "Удалить"
 
@@ -747,36 +747,42 @@ msgid "Todoist"
 msgstr "Todoist"
 
 #: core/QuickAddCore.vala:149 core/QuickAddCore.vala:154
+#: core/QuickAddCore.vala:155
 msgid "Task added successfully!"
 msgstr "Задача успешно добавлена!"
 
 #: core/QuickAddCore.vala:165 src/Layouts/ItemRow.vala:402
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 #: src/Layouts/ItemRow.vala:405 core/QuickAddCore.vala:170
-#: src/Layouts/ItemRow.vala:406
+#: src/Layouts/ItemRow.vala:406 core/QuickAddCore.vala:171
 msgid "To-do name"
 msgstr "Название задания"
 
 #: core/QuickAddCore.vala:195 core/QuickAddCore.vala:200
+#: core/QuickAddCore.vala:201
 msgid "This field is required"
 msgstr "Это поле обязательно для заполнения"
 
 #: core/QuickAddCore.vala:219 src/Dialogs/Project.vala:139
 #: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:225
 msgid "Add a description…"
 msgstr "Добавить описание…"
 
 #: core/QuickAddCore.vala:260 core/QuickAddCore.vala:265
+#: core/QuickAddCore.vala:266
 msgid "Set date"
 msgstr "Установить дату"
 
 #: core/QuickAddCore.vala:272 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64 core/QuickAddCore.vala:277
+#: core/QuickAddCore.vala:278
 msgid "Add Labels"
 msgstr "Добавить метки"
 
 #: core/QuickAddCore.vala:277 core/Widgets/PriorityButton.vala:40
 #: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:282
+#: core/QuickAddCore.vala:283
 msgid "Set The Priority"
 msgstr "Установить приоритет"
 
@@ -788,6 +794,7 @@ msgstr "Установить приоритет"
 #: core/QuickAddCore.vala:287
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
 #: core/Widgets/ReminderPicker/ReminderButton.vala:169
+#: core/QuickAddCore.vala:288
 msgid "Add Reminders"
 msgstr "Добавить напоминания"
 
@@ -806,7 +813,7 @@ msgstr "Добавить напоминания"
 #: src/Layouts/SectionBoard.vala:628 src/Layouts/SectionRow.vala:729
 #: src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
-#: src/Views/Scheduled/ScheduledRange.vala:156
+#: src/Views/Scheduled/ScheduledRange.vala:156 core/QuickAddCore.vala:358
 msgid "Add Task"
 msgstr "Добавить задачу"
 
@@ -814,15 +821,18 @@ msgstr "Добавить задачу"
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:363
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1730
 #: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
-#: core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:1782 core/QuickAddCore.vala:364
+#: core/QuickAddCore.vala:1788
 msgid "Keep adding"
 msgstr "Добавить заметку"
 
 #: core/QuickAddCore.vala:349 core/QuickAddCore.vala:380
+#: core/QuickAddCore.vala:381
 msgid "Select a Project"
 msgstr "Выберите проект"
 
 #: core/QuickAddCore.vala:376 core/QuickAddCore.vala:407
+#: core/QuickAddCore.vala:408
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -838,91 +848,91 @@ msgstr ""
 #: core/QuickAddCore.vala:1683 src/MainWindow.vala:812
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
-#: src/MainWindow.vala:869 src/MainWindow.vala:877
+#: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
 #: core/QuickAddCore.vala:1455 core/QuickAddCore.vala:1461
 #: core/QuickAddCore.vala:1693 core/QuickAddCore.vala:1698
 #: core/QuickAddCore.vala:1689 core/QuickAddCore.vala:1711
-#: core/QuickAddCore.vala:1750
+#: core/QuickAddCore.vala:1750 core/QuickAddCore.vala:1756
 msgid "Speed up task creation with these shortcuts"
 msgstr "Ускорьте создание задач с помощью этих комбинаций клавиш"
 
 #: core/QuickAddCore.vala:1469 core/QuickAddCore.vala:1475
 #: core/QuickAddCore.vala:1707 core/QuickAddCore.vala:1712
 #: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1764 core/QuickAddCore.vala:1770
 msgid "Set priority"
 msgstr "Задать важность"
 
 #: core/QuickAddCore.vala:1469 core/QuickAddCore.vala:1475
 #: core/QuickAddCore.vala:1707 core/QuickAddCore.vala:1712
 #: core/QuickAddCore.vala:1703 core/QuickAddCore.vala:1725
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1764 core/QuickAddCore.vala:1770
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = высший, p4 = низший"
 
 #: core/QuickAddCore.vala:1470 core/QuickAddCore.vala:1476
 #: core/QuickAddCore.vala:1708 core/QuickAddCore.vala:1713
 #: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1765 core/QuickAddCore.vala:1771
 msgid "Add labels"
 msgstr "Добавить метки"
 
 #: core/QuickAddCore.vala:1470 core/QuickAddCore.vala:1476
 #: core/QuickAddCore.vala:1708 core/QuickAddCore.vala:1713
 #: core/QuickAddCore.vala:1704 core/QuickAddCore.vala:1726
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1765 core/QuickAddCore.vala:1771
 msgid "Opens label selector"
 msgstr "Открыть селектор меток"
 
 #: core/QuickAddCore.vala:1471 core/QuickAddCore.vala:1477
 #: core/QuickAddCore.vala:1709 core/QuickAddCore.vala:1714
 #: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1766 core/QuickAddCore.vala:1772
 msgid "Assign project"
 msgstr "Начать проект"
 
 #: core/QuickAddCore.vala:1471 core/QuickAddCore.vala:1477
 #: core/QuickAddCore.vala:1709 core/QuickAddCore.vala:1714
 #: core/QuickAddCore.vala:1705 core/QuickAddCore.vala:1727
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1766 core/QuickAddCore.vala:1772
 msgid "Opens project selector"
 msgstr "Открыть селектор проекта"
 
 #: core/QuickAddCore.vala:1472 core/QuickAddCore.vala:1478
 #: core/QuickAddCore.vala:1710 core/QuickAddCore.vala:1715
 #: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1767 core/QuickAddCore.vala:1773
 msgid "Set reminder"
 msgstr "Установить напоминания"
 
 #: core/QuickAddCore.vala:1472 core/QuickAddCore.vala:1478
 #: core/QuickAddCore.vala:1710 core/QuickAddCore.vala:1715
 #: core/QuickAddCore.vala:1706 core/QuickAddCore.vala:1728
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1767 core/QuickAddCore.vala:1773
 msgid "Opens reminder options"
 msgstr "Открыть настройки напоминания"
 
 #: core/QuickAddCore.vala:1487 core/QuickAddCore.vala:1493
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1730
 #: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
-#: core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:1782 core/QuickAddCore.vala:1788
 msgid "Toggle stay open after creating task"
 msgstr "Переключатель остаётся открытым после создания задачи"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1499
 #: core/QuickAddCore.vala:1731 core/QuickAddCore.vala:1736
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1794
 msgid "Tip"
 msgstr "Подсказка"
 
 #: core/QuickAddCore.vala:1493 core/QuickAddCore.vala:1499
 #: core/QuickAddCore.vala:1731 core/QuickAddCore.vala:1736
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1749
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1794
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Комбинируйте ярлыки в поле заголовка для более быстрого создания"
 
@@ -4747,7 +4757,8 @@ msgstr "Создано: %s"
 #: core/QuickAddCore.vala:969 src/Layouts/ItemRow.vala:2202
 #: src/Layouts/ItemRow.vala:2212 src/Layouts/ItemRow.vala:2229
 #: src/Layouts/ItemRow.vala:2243 src/Layouts/ItemRow.vala:2242
-#: src/Layouts/ItemRow.vala:2271
+#: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
+#: core/QuickAddCore.vala:974
 msgid "Add Attachments"
 msgstr "Добавить вложения"
 
@@ -5521,7 +5532,7 @@ msgstr "Я"
 
 #: src/Widgets/Attachments.vala:58 core/QuickAddCore.vala:944
 #: core/QuickAddCore.vala:949 core/QuickAddCore.vala:940
-#: core/QuickAddCore.vala:956
+#: core/QuickAddCore.vala:956 core/QuickAddCore.vala:961
 msgid "Attachments"
 msgstr "Вложения"
 
@@ -5530,12 +5541,14 @@ msgstr "Вложения"
 #: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:790
 #: core/QuickAddCore.vala:1082 core/QuickAddCore.vala:1073
 #: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1094
 msgid "Open"
 msgstr "Открыть"
 
 #: src/Widgets/Attachments.vala:248 core/QuickAddCore.vala:976
 #: src/Widgets/Attachments.vala:231 core/QuickAddCore.vala:981
 #: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
+#: core/QuickAddCore.vala:993
 msgid "No attachments found. Add files here."
 msgstr "Вложения не найдены. Добавьте файлы здесь."
 

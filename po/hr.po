@@ -435,7 +435,7 @@ msgstr "Odustani"
 #: src/Widgets/MultiSelectToolbar.vala:405 src/Views/Filter.vala:820
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:342
-#: src/Widgets/MultiSelectToolbar.vala:413
+#: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
 msgid "Delete"
 msgstr "Izbriži"
 
@@ -492,34 +492,36 @@ msgstr "Todoist"
 msgid "Google Tasks"
 msgstr "Google Tasks"
 
-#: core/QuickAddCore.vala:154
+#: core/QuickAddCore.vala:154 core/QuickAddCore.vala:155
 msgid "Task added successfully!"
 msgstr "Zadatak je uspješno dodan!"
 
 #: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
+#: core/QuickAddCore.vala:171
 msgid "To-do name"
 msgstr "Ime zadatka"
 
-#: core/QuickAddCore.vala:200
+#: core/QuickAddCore.vala:200 core/QuickAddCore.vala:201
 msgid "This field is required"
 msgstr "Ovo je obavezno polje"
 
 #: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:225
 msgid "Add a description…"
 msgstr "Dodaj opis …"
 
-#: core/QuickAddCore.vala:265
+#: core/QuickAddCore.vala:265 core/QuickAddCore.vala:266
 msgid "Set date"
 msgstr "Postavi datum"
 
 #: core/QuickAddCore.vala:277 core/Widgets/LabelPicker/LabelButton.vala:57
-#: core/Widgets/LabelPicker/LabelButton.vala:64
+#: core/Widgets/LabelPicker/LabelButton.vala:64 core/QuickAddCore.vala:278
 msgid "Add Labels"
 msgstr "Dodaj etikete"
 
 #: core/QuickAddCore.vala:282 core/Widgets/PriorityButton.vala:40
-#: core/Widgets/PriorityButton.vala:47
+#: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:283
 msgid "Set The Priority"
 msgstr "Postavi prioritet"
 
@@ -528,12 +530,14 @@ msgstr "Postavi prioritet"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
 #: core/Widgets/ReminderPicker/ReminderButton.vala:169
+#: core/QuickAddCore.vala:288
 msgid "Add Reminders"
 msgstr "Dodaj podsjetnike"
 
 #: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
 #: src/Layouts/ItemRow.vala:2229 src/Layouts/ItemRow.vala:2243
 #: src/Layouts/ItemRow.vala:2242 src/Layouts/ItemRow.vala:2271
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
 msgid "Add Attachments"
 msgstr "Dodaj priloge"
 
@@ -547,19 +551,20 @@ msgstr "Dodaj priloge"
 #: src/Layouts/SectionBoard.vala:628 src/Layouts/SectionRow.vala:729
 #: src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
-#: src/Views/Scheduled/ScheduledRange.vala:156
+#: src/Views/Scheduled/ScheduledRange.vala:156 core/QuickAddCore.vala:358
 msgid "Add Task"
 msgstr "Dodaj zadatak"
 
 #: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
 msgid "Keep adding"
 msgstr "Nastavi dodavati"
 
-#: core/QuickAddCore.vala:380
+#: core/QuickAddCore.vala:380 core/QuickAddCore.vala:381
 msgid "Select a Project"
 msgstr "Odaberi projekt"
 
-#: core/QuickAddCore.vala:407
+#: core/QuickAddCore.vala:407 core/QuickAddCore.vala:408
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -568,68 +573,71 @@ msgstr ""
 "stvoriti projekt iz aplikacije Planify."
 
 #: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:961
 msgid "Attachments"
 msgstr "Prilozi"
 
 #: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:993
 msgid "No attachments found. Add files here."
 msgstr "Nije pronađen nijedan prilog. Ovdje dodaj datoteke."
 
 #: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1094
 msgid "Open"
 msgstr "Otvori"
 
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:883 src/MainWindow.vala:869
-#: src/MainWindow.vala:877
+#: src/MainWindow.vala:877 core/QuickAddCore.vala:1750
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovni prečaci"
 
-#: core/QuickAddCore.vala:1750
+#: core/QuickAddCore.vala:1750 core/QuickAddCore.vala:1756
 msgid "Speed up task creation with these shortcuts"
 msgstr "Ubrzaj stvaranje zadataka pomoću ovih prečaca"
 
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1764 core/QuickAddCore.vala:1770
 msgid "Set priority"
 msgstr "Postavi prioritet"
 
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1764 core/QuickAddCore.vala:1770
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = najviši, p4 = najniži"
 
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1765 core/QuickAddCore.vala:1771
 msgid "Add labels"
 msgstr "Dodaj etikete"
 
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1765 core/QuickAddCore.vala:1771
 msgid "Opens label selector"
 msgstr "Otvara birač etiketa"
 
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1766 core/QuickAddCore.vala:1772
 msgid "Assign project"
 msgstr "Dodijeli projekt"
 
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1766 core/QuickAddCore.vala:1772
 msgid "Opens project selector"
 msgstr "Otvara birač projekta"
 
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1767 core/QuickAddCore.vala:1773
 msgid "Set reminder"
 msgstr "Postavi podsjetnika"
 
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1767 core/QuickAddCore.vala:1773
 msgid "Opens reminder options"
 msgstr "Otvara opcije podsjetnika"
 
-#: core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:1782 core/QuickAddCore.vala:1788
 msgid "Toggle stay open after creating task"
 msgstr "Uključi/Isključi ostavljanje otvorenim nakon stvaranja zadatka"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1794
 msgid "Tip"
 msgstr "Savjet"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1794
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Kombiniraj prečace u polju naslova za bržu izradu"
 

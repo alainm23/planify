@@ -43,6 +43,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
     private Gee.ArrayList<File> pending_attachments = new Gee.ArrayList<File> ();
     private Gtk.Image added_image;
     private Gtk.Stack main_stack;
+    private Widgets.BounceBin bounce_bin;
     private Gtk.ToggleButton create_more_button;
     private Gtk.Revealer info_revealer;
     private Gtk.Overlay animation_overlay;
@@ -437,8 +438,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
             can_target = false
         };
 
+        bounce_bin = new Widgets.BounceBin () {
+            child = main_stack
+        };
+
         animation_overlay = new Gtk.Overlay ();
-        animation_overlay.set_child (main_stack);
+        animation_overlay.set_child (bounce_bin);
         animation_overlay.add_overlay (animation_container);
 
         Gtk.Widget container;
@@ -1145,6 +1150,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
             added_image.remove_css_class ("fancy-turn-animation");
 
             show_success_notification ();
+            bounce_bin.bounce ();
 
             reset_item ();
 

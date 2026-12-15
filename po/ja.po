@@ -387,7 +387,7 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1050
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -449,38 +449,38 @@ msgstr "Todoist"
 msgid "Google Tasks"
 msgstr "Google ToDo リスト"
 
-#: core/QuickAddCore.vala:154
+#: core/QuickAddCore.vala:155
 msgid "Task added successfully!"
 msgstr "タスクを追加しました!"
 
-#: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
+#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "ToDo 名"
 
-#: core/QuickAddCore.vala:200
+#: core/QuickAddCore.vala:201
 msgid "This field is required"
 msgstr "この項目は必須です"
 
-#: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:225 src/Dialogs/Project.vala:141
 msgid "Add a description…"
 msgstr "説明を追加…"
 
-#: core/QuickAddCore.vala:265
+#: core/QuickAddCore.vala:266
 msgid "Set date"
 msgstr "日付を設定"
 
-#: core/QuickAddCore.vala:277 core/Widgets/LabelPicker/LabelButton.vala:57
+#: core/QuickAddCore.vala:278 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64
 msgid "Add Labels"
 msgstr "ラベルを追加"
 
-#: core/QuickAddCore.vala:282 core/Widgets/PriorityButton.vala:40
+#: core/QuickAddCore.vala:283 core/Widgets/PriorityButton.vala:40
 #: core/Widgets/PriorityButton.vala:47
 msgid "Set The Priority"
 msgstr "優先度を設定"
 
-#: core/QuickAddCore.vala:287
+#: core/QuickAddCore.vala:288
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
@@ -488,27 +488,27 @@ msgstr "優先度を設定"
 msgid "Add Reminders"
 msgstr "リマインダーを追加"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:974
 #: src/Layouts/ItemRow.vala:2271
 msgid "Add Attachments"
 msgstr "添付ファイルを追加"
 
-#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:628
+#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:628
 #: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
 msgstr "タスクを追加"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1788
 msgid "Keep adding"
 msgstr "続けて追加"
 
-#: core/QuickAddCore.vala:380
+#: core/QuickAddCore.vala:381
 msgid "Select a Project"
 msgstr "プロジェクトを選択"
 
-#: core/QuickAddCore.vala:407
+#: core/QuickAddCore.vala:408
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -516,68 +516,68 @@ msgstr ""
 "申し訳ありません。クイック追加で利用可能なプロジェクトが見つかりません。"
 "Planify からプロジェクトを作成してみてください。"
 
-#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:961 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:993 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "添付ファイルが見つかりません。ここにファイルを追加してください。"
 
-#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1094 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "開く"
 
-#: core/QuickAddCore.vala:1744 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1750 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: core/QuickAddCore.vala:1750
+#: core/QuickAddCore.vala:1756
 msgid "Speed up task creation with these shortcuts"
 msgstr "これらのショートカットを使用してタスク作成を高速化できます"
 
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1770
 msgid "Set priority"
 msgstr "優先度を設定"
 
-#: core/QuickAddCore.vala:1764
+#: core/QuickAddCore.vala:1770
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高、p4 = 最低"
 
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1771
 msgid "Add labels"
 msgstr "ラベルを追加"
 
-#: core/QuickAddCore.vala:1765
+#: core/QuickAddCore.vala:1771
 msgid "Opens label selector"
 msgstr "ラベルの一覧を表示します"
 
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1772
 msgid "Assign project"
 msgstr "プロジェクトに割り当て"
 
-#: core/QuickAddCore.vala:1766
+#: core/QuickAddCore.vala:1772
 msgid "Opens project selector"
 msgstr "プロジェクトの一覧を表示します"
 
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1773
 msgid "Set reminder"
 msgstr "リマインダーを設定"
 
-#: core/QuickAddCore.vala:1767
+#: core/QuickAddCore.vala:1773
 msgid "Opens reminder options"
 msgstr "リマインダーオプションを開きます"
 
-#: core/QuickAddCore.vala:1782
+#: core/QuickAddCore.vala:1788
 msgid "Toggle stay open after creating task"
 msgstr "タスク作成後に続けて追加するかどうかを切り替えます"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1794
 msgid "Tip"
 msgstr "ヒント"
 
-#: core/QuickAddCore.vala:1788
+#: core/QuickAddCore.vala:1794
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 "素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
