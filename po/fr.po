@@ -380,32 +380,35 @@ msgstr "sans étiquette"
 #: core/Objects/Item.vala:1838 src/Services/ExportService.vala:138
 #: core/Objects/Item.vala:1866 core/Objects/Item.vala:1867
 #: core/Objects/Item.vala:1929 core/Objects/Item.vala:1935
-#: core/Objects/Item.vala:1963
+#: core/Objects/Item.vala:1963 core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "Échéance :"
 
 #: core/Objects/Item.vala:1863 core/Objects/Item.vala:1891
 #: core/Objects/Item.vala:1892 core/Objects/Item.vala:1954
 #: core/Objects/Item.vala:1960 core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
 #: core/Objects/Item.vala:1909 core/Objects/Item.vala:1971
 #: core/Objects/Item.vala:1977 core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
 #: core/Objects/Item.vala:1925 core/Objects/Item.vala:1987
 #: core/Objects/Item.vala:1993 core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
 # # c-format
 #: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
-#: core/Utils/Util.vala:937
+#: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "Déplacé vers %s"
@@ -512,7 +515,7 @@ msgstr "%s et toutes ses tâches seront archivés."
 msgid "Archive"
 msgstr "Archiver"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -2134,6 +2137,7 @@ msgstr "À faire"
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Compléter"
 
@@ -4330,16 +4334,19 @@ msgid "Planify Backup Files"
 msgstr "Fichiers de sauvegarde Planify"
 
 #: src/Services/Notification.vala:203 src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Remettre à dans 10 minutes"
 
 #: src/Services/Notification.vala:205 src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Remettre à dans 30 minutes"
 
 #: src/Services/Notification.vala:207 src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Remettre à dans 1 heure"

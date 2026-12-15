@@ -333,24 +333,24 @@ msgstr "कोई लेबल नहीं"
 msgid "unlabeled"
 msgstr "लेबल नहीं किया गया"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "कार्य को क्लिपबोर्ड पर कॉपी किया गया"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "कार्य को %s पर भेजा गया"
@@ -430,7 +430,7 @@ msgstr "यह %s और उसके सभी कार्यों को स
 msgid "Archive"
 msgstr "संग्रहीत करें"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1844,7 +1844,7 @@ msgstr "लंबित"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "पूर्ण"
 
@@ -3719,17 +3719,17 @@ msgstr ""
 msgid "Planify Backup Files"
 msgstr "प्लॅानिफाई की बैकअप फाइलें"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "30 मिनट पहले"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "30 मिनट पहले"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr ""
 

@@ -399,27 +399,28 @@ msgstr "nicht gelabelt"
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
+#: core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "Frist:"
 
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Aufgabe in die Zwischenablage kopiert"
 
 #: core/Objects/Item.vala:1815 core/Objects/Item.vala:1880
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "iCalendar-Dateien"
 
 #: core/Objects/Item.vala:1831 core/Objects/Item.vala:1896
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Aufgabe erfolgreich exportiert"
 
@@ -431,6 +432,7 @@ msgstr "Aufgabe erfolgreich exportiert"
 #: core/Utils/Util.vala:916 core/Objects/Item.vala:2448
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "Verschoben nach: %s"
@@ -569,7 +571,7 @@ msgstr "Dies wird %s und alle seine Aufgaben archivieren."
 msgid "Archive"
 msgstr "Archivieren"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr "%s · Nächstes Vorkommen"
@@ -2255,6 +2257,7 @@ msgstr "Zu tun"
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Erledigt"
 
@@ -4663,19 +4666,19 @@ msgid "Planify Backup Files"
 msgstr "Planify Sicherungsdateien"
 
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Für 10 Minuten schlummern"
 
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Für 30 Minuten schlummern"
 
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Für 1 Stunde schlummern"

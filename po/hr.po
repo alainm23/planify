@@ -365,23 +365,24 @@ msgid "unlabeled"
 msgstr "bez etikete"
 
 #: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "Rok:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Zadatak je kopiran u međuspremnik"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "iCalendar datoteke"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
-#: core/Utils/Util.vala:937
+#: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
@@ -466,7 +467,7 @@ msgstr "Ovo će arhivirati %s i sve njegove zadatke."
 msgid "Archive"
 msgstr "Arhiva"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr "%s · Sljedeća pojava"
@@ -1924,6 +1925,7 @@ msgstr "Zadatak"
 #: src/Services/Notification.vala:199 src/Services/Notification.vala:200
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Završi"
 
@@ -4047,14 +4049,17 @@ msgid "Planify Backup Files"
 msgstr "Datoteke sigurnosnih kopija aplikacije Planify"
 
 #: src/Services/Notification.vala:203 src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "Odgoda alarma za 10 min"
 
 #: src/Services/Notification.vala:205 src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "Odgoda alarma za 30 min"
 
 #: src/Services/Notification.vala:207 src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "Odgoda alarma za 1 sat"
 

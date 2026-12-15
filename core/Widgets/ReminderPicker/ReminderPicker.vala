@@ -295,7 +295,8 @@ public class Widgets.ReminderPicker.ReminderPicker : Gtk.Popover {
 
     private bool has_reminder_at (GLib.DateTime datetime) {
         foreach (Widgets.ReminderPicker.ReminderRow row in reminders_map.values) {
-            if (row.reminder.datetime.compare (datetime) == 0) {
+            var row_datetime = row.reminder.datetime;
+            if (row_datetime != null && row_datetime.compare (datetime) == 0) {
                 return true;
             }
         }

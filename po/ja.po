@@ -330,23 +330,24 @@ msgid "unlabeled"
 msgstr "ラベルなし"
 
 #: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "期限:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "タスクをクリップボードにコピーしました"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "iCalendar ファイル"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "タスクをエクスポートしました"
 
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
-#: core/Utils/Util.vala:937
+#: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "%s に移動しました"
@@ -423,7 +424,7 @@ msgstr "%s とそのタスクをアーカイブします。"
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1793,7 +1794,7 @@ msgstr "To Do"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:200 src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "完了"
 
@@ -3775,15 +3776,15 @@ msgstr "今すぐ再起動"
 msgid "Planify Backup Files"
 msgstr "Planify バックアップファイル"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "10 分スヌーズ"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "30 分スヌーズ"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "1 時間スヌーズ"
 

@@ -450,6 +450,7 @@ msgstr "без міток"
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
+#: core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "Кінцевий термін:"
 
@@ -459,7 +460,7 @@ msgstr "Кінцевий термін:"
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Завдання скопійовано до буфера"
 
@@ -469,7 +470,7 @@ msgstr "Завдання скопійовано до буфера"
 #: core/Objects/Item.vala:1815 core/Objects/Item.vala:1880
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Файли iCalendar"
 
@@ -479,7 +480,7 @@ msgstr "Файли iCalendar"
 #: core/Objects/Item.vala:1831 core/Objects/Item.vala:1896
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Завдання експортовано"
 
@@ -497,6 +498,7 @@ msgstr "Завдання експортовано"
 #: core/Utils/Util.vala:916 core/Objects/Item.vala:2448
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "Переміщено до %s"
@@ -2548,7 +2550,7 @@ msgstr "Завдання"
 #: src/Services/Notification.vala:200 core/Widgets/StatusButton.vala:79
 #: core/Widgets/StatusButton.vala:113 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:858
-#: src/Layouts/ItemRow.vala:1287
+#: src/Layouts/ItemRow.vala:1287 src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Завершити"
 
@@ -6023,21 +6025,21 @@ msgstr ""
 
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 #, fuzzy
 msgid "10m Snooze"
 msgstr "Відкласти на 10 хвилин"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 #, fuzzy
 msgid "30m Snooze"
 msgstr "Відкласти на 30 хвилин"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 #, fuzzy
 msgid "1h Snooze"
 msgstr "Відкласти на 1 годину"
@@ -6150,7 +6152,7 @@ msgstr ""
 msgid "Failed to read file"
 msgstr ""
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""

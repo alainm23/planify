@@ -440,6 +440,7 @@ msgstr "neoznačeno"
 #: core/Objects/Item.vala:1838 core/Objects/Item.vala:1866
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
+#: core/Objects/Item.vala:1966
 msgid "Deadline:"
 msgstr "Skrajni rok:"
 
@@ -448,7 +449,7 @@ msgstr "Skrajni rok:"
 #: core/Objects/Item.vala:1798 core/Objects/Item.vala:1863
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "Naloga je bila kopirana v odložišče"
 
@@ -457,7 +458,7 @@ msgstr "Naloga je bila kopirana v odložišče"
 #: core/Objects/Item.vala:1815 core/Objects/Item.vala:1880
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Datoteke iCalendar"
 
@@ -466,7 +467,7 @@ msgstr "Datoteke iCalendar"
 #: core/Objects/Item.vala:1831 core/Objects/Item.vala:1896
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Naloga je bila uspešno izvožena"
 
@@ -480,7 +481,7 @@ msgstr "Naloga je bila uspešno izvožena"
 #: core/Utils/Util.vala:918 core/Utils/Util.vala:916
 #: core/Objects/Item.vala:2448 core/Objects/Item.vala:2454
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
-#: core/Utils/Util.vala:937
+#: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #, c-format
 msgid "Moved to %s"
 msgstr "Premaknjeno v %s"
@@ -2445,6 +2446,7 @@ msgstr "Za opraviti"
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Dokončaj"
 
@@ -4996,19 +4998,19 @@ msgstr "Datoteke varnostnih kopij programa Planify"
 
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "Odloži za 10 minut"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "Odloži za 30 minut"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "Odloži za 1 uro"
 
@@ -5817,7 +5819,7 @@ msgstr ""
 msgid "Failed to read file"
 msgstr ""
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""

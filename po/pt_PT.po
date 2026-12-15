@@ -332,23 +332,23 @@ msgstr "nenhuma etiqueta"
 msgid "unlabeled"
 msgstr "sem etiqueta"
 
-#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Tempo limite:"
 
-#: core/Objects/Item.vala:1988
+#: core/Objects/Item.vala:1991
 msgid "Task copied to clipboard"
 msgstr "A tarefa foi copiada para a área de transferência"
 
-#: core/Objects/Item.vala:2005
+#: core/Objects/Item.vala:2008
 msgid "iCalendar Files"
 msgstr "Ficheiros iCalendar"
 
-#: core/Objects/Item.vala:2021
+#: core/Objects/Item.vala:2024
 msgid "Task exported successfully"
 msgstr "Tarefa exportada com sucesso"
 
-#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "A tarefa foi movida para %s"
@@ -425,7 +425,7 @@ msgstr "Isto vai arquivar o %s e todas as respetivas tarefas."
 msgid "Archive"
 msgstr "Arquivar"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
@@ -1837,7 +1837,7 @@ msgstr "Tarefa"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:200
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr "Terminado"
 
@@ -3761,15 +3761,15 @@ msgstr "Reiniciar agora"
 msgid "Planify Backup Files"
 msgstr "Ficheiros da cópia de segurança do Planify"
 
-#: src/Services/Notification.vala:204
+#: src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "Adiar 10 min"
 
-#: src/Services/Notification.vala:206
+#: src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "Adiar 30 min"
 
-#: src/Services/Notification.vala:208
+#: src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "Adiar 1 h"
 
