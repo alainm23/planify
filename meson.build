@@ -1,7 +1,7 @@
 project(
   'io.github.alainm23.planify',
   'vala', 'c',
-  version: '4.20.0'
+  version: '4.21.3'
 )
 
 ###########
@@ -47,7 +47,6 @@ sqlite3_dep = dependency('sqlite3')
 libadwaita_dep = dependency('libadwaita-1', version: '>= 1.7.0')
 json_dep = dependency('json-glib-1.0')
 libical_dep = dependency('libical-glib')
-libgxml_dep = dependency('gxml-0.20')
 libsecret_dep = dependency('libsecret-1')
 libspelling = dependency('libspelling-1', required: get_option('spelling'))
 gtksourceview_dep = dependency('gtksourceview-5')
@@ -104,6 +103,10 @@ if get_option('goa')
     if not goa_dep.found()
         error('goa-1.0 requested but not found')
     endif
+endif
+
+if get_option('google-tasks')
+    add_project_arguments('-D', 'WITH_GOOGLE_TASKS', language: 'vala')
 endif
 
 ############

@@ -68,6 +68,8 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
     private Gee.ArrayList<Objects.Item> completed_items_list;
     private int completed_page_index = 0;
+    private uint add_items_idle_id = 0;
+    private uint reveal_timeout_id = 0;
     private const int PAGE_SIZE = Constants.COMPLETED_PAGE_SIZE;
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
@@ -254,8 +256,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             margin_start = 24,
             margin_bottom = 6,
             margin_top = 3,
-            halign = START,
-            visible = !section.project.is_deck
+            halign = START
         };
         add_button.add_css_class ("flat");
         add_button.add_css_class ("add-button");
@@ -293,7 +294,8 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         child = content_revealer;
 
-        Timeout.add (content_revealer.transition_duration, () => {
+        reveal_timeout_id = Timeout.add (content_revealer.transition_duration, () => {
+            reveal_timeout_id = 0;
             content_revealer.reveal_child = true;
             return GLib.Source.REMOVE;
         });
@@ -305,6 +307,10 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         })] = section;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             sectionrow_box.sensitive = !active;
             add_button.sensitive = !active;
         })] = Services.EventBus.get_default ();
@@ -324,7 +330,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         signal_map[edit_gesture.released.connect ((n_press, x, y) => {
             if (n_press == 2) {
                 var dialog = new Dialogs.Section (section);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             }
         })] = edit_gesture;
 
@@ -394,6 +400,16 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
                 checked_items_map[item.id].hide_destroy ();
                 checked_items_map.unset (item.id);
             }
+
+            if (checked_items_map.has_key (item.id_string)) {
+                checked_items_map[item.id_string].hide_destroy ();
+                checked_items_map.unset (item.id_string);
+            }
+
+            if (completed_items_list != null) {
+                completed_items_list.remove (item);
+                update_load_more_button_label ();
+            }
         })] = Services.Store.instance ();
 
         signal_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
@@ -451,11 +467,21 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             }
         })] = Services.EventBus.get_default ();
 
+        signal_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
+            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
+                update_sort ();
+            }
+        })] = Services.EventBus.get_default ();
+
         signal_map[section.section_count_updated.connect (() => {
             update_count_label (section.section_count);
         })] = section;
 
         signal_map[Services.EventBus.get_default ().drag_n_drop_active.connect ((project_id, active) => {
+            if (active && !Services.EventBus.get_default ().is_drag_target (this)) {
+                return;
+            }
+
             if (section.project_id == project_id) {
                 drop_inbox_revealer.reveal_child = active;
                 if (active) {
@@ -512,7 +538,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         signal_map[section.project.sync_finished.connect (() => {
             update_sort ();
-        })] = section.project.source;
+        })] = section.project;
     }
 
     private void update_count_label (int count) {
@@ -554,7 +580,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         });
 
         int index = 0;
-        Idle.add (() => {
+        add_items_idle_id = Idle.add (() => {
             int count = 0;
 
             while (index < items.size && count < 50) {
@@ -563,7 +589,11 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
                 count++;
             }
 
-            return index < items.size;
+            if (index < items.size) {
+                return Source.CONTINUE;
+            }
+            add_items_idle_id = 0;
+            return Source.REMOVE;
         });
 
         update_sort ();
@@ -683,7 +713,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         dialog.for_base_object (section);
         dialog.update_content (content);
         dialog.set_new_task_position (new_task_position);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public void hide_destroy () {
@@ -746,13 +776,13 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Section (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         move_item.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (section.source);
             dialog.project = section.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -763,21 +793,21 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
         manage_item.clicked.connect (() => {
             var dialog = new Dialogs.ManageSectionOrder (section.project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         delete_item.clicked.connect (() => {
-            section.delete_section ((Gtk.Window) Planify.instance.main_window);
+            section.delete_section ((Gtk.Window) get_root ());
         });
 
         show_completed_item.clicked.connect (() => {
             var dialog = new Dialogs.CompletedTasks (section.project);
             dialog.add_update_filter (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         archive_item.clicked.connect (() => {
-            section.archive_section ((Gtk.Window) Planify.instance.main_window);
+            section.archive_section ((Gtk.Window) get_root ());
         });
 
         duplicate_item.clicked.connect (() => {
@@ -790,10 +820,16 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
     private void build_drag_and_drop () {
         var drop_inbox_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
         drop_inbox_widget.add_controller (drop_inbox_target);
+        ViewWindow.accept_same_window (drop_inbox_target);
         signal_map[drop_inbox_target.drop.connect ((target, value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             picked_widget.drag_end ();
 
+            string old_project_id = picked_widget.item.project_id;
             string old_section_id = picked_widget.item.section_id;
             string old_parent_id = picked_widget.item.parent_id;
 
@@ -821,12 +857,20 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
                         picked_widget.item.move_deck.end (res);
                     });
                 } else {
+                    var source_list = (Gtk.ListBox) picked_widget.parent;
+                    source_list.remove (picked_widget);
+                    listbox.append (picked_widget);
+
                     var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
                     caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
                         if (caldav_client.add_item.end (res).status) {
                             Services.Store.instance ().move_item (picked_widget.item, old_section_id, old_parent_id);
+                            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
                         }
                     });
+                    
+                    Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
+                    return true;
                 }
             } else if (picked_widget.item.project.source_type == SourceType.LOCAL) {
                 Services.Store.instance ().move_item (picked_widget.item, old_section_id, old_parent_id);
@@ -836,7 +880,9 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             source_list.remove (picked_widget);
 
             listbox.append (picked_widget);
-            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
+            Utils.TaskUtils.update_single_item_order (
+                listbox, picked_widget, picked_widget.get_index (), old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 
@@ -873,6 +919,15 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
     }
 
     public void clean_up () {
+        if (reveal_timeout_id != 0) {
+            GLib.Source.remove (reveal_timeout_id);
+            reveal_timeout_id = 0;
+        }
+        if (add_items_idle_id != 0) {
+            GLib.Source.remove (add_items_idle_id);
+            add_items_idle_id = 0;
+        }
+
         listbox.set_sort_func (null);
         listbox.set_filter_func (null);
 
@@ -883,6 +938,10 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
         foreach (var row in Util.get_default ().get_children (checked_listbox)) {
             ((Layouts.ItemRow) row).clean_up ();
         }
+
+        items_map.clear ();
+        checked_items_map.clear ();
+        completed_items_list = null;
 
         // Clear Signals
         foreach (var entry in signal_map.entries) {

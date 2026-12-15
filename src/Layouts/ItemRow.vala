@@ -129,7 +129,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 hide_loading_button.remove_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
-                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck;
+                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
 
                 // Due labels
                 due_box_revealer.reveal_child = false;
@@ -218,6 +218,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public uint destroy_timeout { get; set; default = 0; }
     public uint complete_timeout { get; set; default = 0; }
     private bool _recurrency_reset = false;
+    private bool _syncing_checked = false;
     public bool drag_enabled { get; set; default = true; }
     // Off in views that span projects: they can reparent by dropping onto a row, but a manual
     // order across projects means nothing.
@@ -490,11 +491,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         menu_button = new Gtk.MenuButton () {
             icon_name = "view-more-symbolic",
-            popover = build_button_context_menu (),
             css_classes = { "flat" },
             hexpand = Services.EventBus.get_default ().mobile_mode ? true : false,
             halign = Services.EventBus.get_default ().mobile_mode ? Gtk.Align.END : Gtk.Align.FILL
         };
+
+        menu_button.set_create_popup_func (create_button_context_menu);
 
         action_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
             margin_start = 16,
@@ -671,13 +673,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         
         signals_map[handle_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = handle_gesture_click.get_current_event_state ();
-            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0) {
+
+            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 &&
+                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
                 Idle.add (() => {
                     if (item.project == null) {
                         return GLib.Source.REMOVE;
                     }
                     
                     if (!Services.EventBus.get_default ().multi_select_enabled) {
+                        Services.EventBus.get_default ().begin_multi_select_from (this);
                         item.project.show_multi_select = true;
                     }
                     
@@ -690,7 +695,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 return;
             }
             
-            if (Services.EventBus.get_default ().multi_select_enabled) {
+            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
                 select_checkbutton.active = !select_checkbutton.active;
                 selected_toggled (select_checkbutton.active);
                 return;
@@ -769,8 +774,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = checked_button_gesture;
 
         signals_map[checked_button.toggled.connect (() => {
-            // Only handle keyboard activation (Enter) — click is handled by GestureClick
-            if (!checked_button_gesture.is_active () && !_recurrency_reset) {
+            if (!checked_button_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
                 checked_toggled (checked_button.active);
             }
         })] = checked_button;
@@ -817,6 +821,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = multiselect_gesture;
 
         signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
+            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
+                return;
+            }
+
             if (active) {
                 select_revealer.reveal_child = true;
                 checked_button.sensitive = false;
@@ -854,6 +862,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         signals_map[item.sensitive_change.connect (() => {
             sensitive = item.sensitive;
         })] = item;
+
+        signals_map[map.connect (flash_if_duplicated)] = this;
 
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
@@ -912,6 +922,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = Services.EventBus.get_default ();
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (!edit) {
                 if (active) {
                     if (item.id != focused_item_id) {
@@ -929,6 +943,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
 
         signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             if (active) {
                 show_subtasks_button.add_css_class ("dimmed");
             } else {
@@ -952,15 +970,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     
     private void show_details () {
         if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
-            Services.EventBus.get_default ().open_item (item);
-        } else {
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-                edit = true;
-                Services.EventBus.get_default ().item_edit_active = true;
-                Services.EventBus.get_default ().dim_content (true, item.id);
-            } else {
-                edit = true;
-            }
+            Services.EventBus.get_default ().open_item_from (this, item);
+            return;
+        }
+
+        edit = true;
+
+        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
+            Services.EventBus.get_default ().focus_item (this, item.id);
         }
     }
 
@@ -1012,11 +1029,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (complete_timeout <= 0) {
             Util.get_default ().set_widget_priority (item.priority, checked_button);
+            _syncing_checked = true;
             checked_button.active = item.completed;
+            _syncing_checked = false;
 
             if (item.completed && Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
                 content_label.add_css_class ("line-through");
-            } else if (item.completed && !Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
+            } else {
                 content_label.remove_css_class ("line-through");
             }
         }
@@ -1091,7 +1110,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             pin_button.sensitive = !item.completed;
             if (reminder_button != null) reminder_button.sensitive = !item.completed;
             add_subtasks_button.sensitive = !item.completed;
-            if (attachments_button != null) attachments_button.sensitive = !item.completed;
+            if (attachments != null) attachments.add_button.sensitive = !item.completed;
             if (deadline_button != null) deadline_button.sensitive = !item.completed;
             if (deadline_button_detail != null) deadline_button_detail.sensitive = !item.completed;
         } else {
@@ -1287,7 +1306,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_box.append (move_item);
         menu_box.append (labels_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        if (!item.project.is_deck) {
+        if (!item.project.is_deck && !is_google_subtask ()) {
             menu_box.append (add_item);
         }
         menu_box.append (duplicate_item);
@@ -1306,7 +1325,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             if (item.has_due) {
                 dialog.datetime = item.due.datetime;
             }
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             signals_map[dialog.date_changed.connect (() => {
                 if (dialog.datetime != null) {
                     update_date (Utils.Datetime.get_date_only (dialog.datetime));
@@ -1341,7 +1360,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = move_item;
 
         signals_map[labels_item.activate_item.connect (() => {
@@ -1356,7 +1375,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 item.update_labels (labels);
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = labels_item;
 
         signals_map[complete_item.activate_item.connect (() => {
@@ -1365,13 +1384,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = complete_item;
 
         signals_map[edit_item.activate_item.connect (() => {
-            Services.EventBus.get_default ().open_item (item);
+            Services.EventBus.get_default ().open_item_from (this, item);
         })] = edit_item;
 
         signals_map[add_item.activate_item.connect (() => {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = add_item;
 
         signals_map[duplicate_item.clicked.connect (() => {
@@ -1394,6 +1413,17 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_handle_popover.set_parent (this);
         menu_handle_popover.pointing_to = { ((int) x), (int) y, 1, 1 };
         menu_handle_popover.popup ();
+    }
+
+    private static void create_button_context_menu (Gtk.MenuButton button) {
+        if (button.popover != null) {
+            return;
+        }
+        // The button owns its factory; a static callback avoids retaining the row.
+        var row = (Layouts.ItemRow) button.get_ancestor (typeof (Layouts.ItemRow));
+        if (row != null) {
+            button.popover = row.build_button_context_menu ();
+        }
     }
 
     private Gtk.Popover build_button_context_menu () {
@@ -1447,7 +1477,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             })] = duplicate_item;
 
             signals_map[export_ics_item.clicked.connect (() => {
-                item.export_ics (Planify._instance.main_window);
+                item.export_ics ((Gtk.Window) get_root ());
             })] = export_ics_item;
 
             signals_map[move_item.clicked.connect (() => {
@@ -1462,7 +1492,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 })] = dialog;
 
                 dialog.project = item.project;
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = move_item;
         }
 
@@ -1478,7 +1508,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[more_information_item.activate_item.connect (() => {
             var dialog = new Dialogs.ItemChangeHistory (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = more_information_item;
 
         return popover;
@@ -1620,6 +1650,26 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         content_label.remove_css_class ("line-through");
         check_due ();
 
+        if (schedule_button != null) {
+            schedule_button.update_from_item (item);
+        }
+
+        if (reminder_button != null) {
+            reminder_button.set_reminders (item.reminders);
+        }
+
+        check_deadline ();
+
+        if (deadline_button != null) {
+            deadline_button.datetime = item.deadline_datetime;
+            deadline_button.reveal_content = !item.has_deadline;
+        }
+
+        if (deadline_button_detail != null) {
+            deadline_button_detail.datetime = item.deadline_datetime;
+            deadline_button_detail.reveal_content = item.has_deadline;
+        }
+
         // Re-trigger the flash even if the class is still present from a rapid previous completion.
         due_label.remove_css_class ("date-updated");
         Timeout.add (10, () => {
@@ -1655,21 +1705,26 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void delete_undo () {
         Services.Store.instance ().set_item_trash (item, true);
 
-        var toast = new Adw.Toast (_("%s was deleted".printf (Util.get_default ().get_short_name (item.content))));
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;
 
-        Services.EventBus.get_default ().send_toast (toast);
+        bool undone = false;
 
         signals_map[toast.dismissed.connect (() => {
-            item.delete_item ();
+            if (!undone) {
+                item.delete_item ();
+            }
         })] = toast;
 
         signals_map[toast.button_clicked.connect (() => {
+            undone = true;
             Services.Store.instance ().set_item_trash (item, false);
             main_revealer.reveal_child = true;
         })] = toast;
+
+        Services.EventBus.get_default ().send_toast (toast);
     }
 
     public void move (Objects.Project project, string section_id) {
@@ -1731,6 +1786,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             try {
                 drop.drag.content.get_value (ref value);
 
+                if (!ViewWindow.same_window (this, value)) {
+                    return;
+                }
+
                 if (value.dup_object () is Layouts.ItemRow) {
                     var picked_widget = (Layouts.ItemRow) value;
 
@@ -1784,10 +1843,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.add_controller (drop_target);
 
         dnd_handlerses[drop_target.accept.connect ((drop) => {
-            return !item.project.is_deck;
+            return !item.project.is_deck && ViewWindow.accepts_drop (drop_target, drop);
         })] = drop_target;
 
         dnd_handlerses[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             var target_widget = this;
 
@@ -1861,6 +1924,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
             });
+        } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
+            Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
+                if (Utils.TaskUtils.google_make_subtask.end (res)) {
+                    target_item.collapsed = true;
+                    Services.Store.instance ().update_item (picked_item);
+                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
+                }
+            });
         } else if (picked_item.project.source_type == SourceType.CALDAV) {
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
             caldav_client.add_item.begin (picked_item, true, (obj, res) => {
@@ -1876,18 +1947,28 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void build_drop_magic_button_target () {
         drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         itemrow_box.add_controller (drop_magic_button_target);
+        ViewWindow.accept_same_window (drop_magic_button_target);
 
         dnd_handlerses[drop_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             return true;
         })] = drop_magic_button_target;
 
         drop_order_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_magic_button_target);
+        ViewWindow.accept_same_window (drop_order_magic_button_target);
         dnd_handlerses[drop_order_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.QuickAdd () {
                 position = get_index ()
             };
@@ -1905,7 +1986,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             signals_map[dialog.closed.connect (() => {
                 motion_top_revealer.reveal_child = false;
             })] = dialog;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             return true;
         })] = drop_order_magic_button_target;
     }
@@ -1913,7 +1994,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void build_drop_order_target () {
         drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_target);
+        ViewWindow.accept_same_window (drop_order_target);
         dnd_handlerses[drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemRow) value;
             var target_widget = this;
 
@@ -1937,6 +2023,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             string old_project_id = picked_widget.item.project_id;
             string old_section_id = picked_widget.item.section_id;
             string old_parent_id = picked_widget.item.parent_id;
+
+            var source_list = (Gtk.ListBox) picked_widget.parent;
+            source_list.remove (picked_widget);
+
+            var target_list = (Gtk.ListBox) target_widget.parent;
+            int new_index = target_widget.get_index ();
+
+            target_list.insert (picked_widget, new_index);
 
             if (picked_widget.item.project_id != target_widget.item.project_id ||
                 picked_widget.item.section_id != target_widget.item.section_id ||
@@ -1985,20 +2079,18 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                         caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
                             if (caldav_client.add_item.end (res).status) {
                                 Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
+                                Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
                             }
                         });
+                        Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
+                        return true;
                     }
                 }
             }
 
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            source_list.remove (picked_widget);
-
-            var target_list = (Gtk.ListBox) target_widget.parent;
-            int new_index = target_widget.get_index ();
-
-            target_list.insert (picked_widget, new_index);
-            Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
+            Utils.TaskUtils.update_single_item_order (
+                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 
@@ -2061,16 +2153,36 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
 
+    private void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        itemrow_box.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            itemrow_box.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
+    }
+
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
         main_revealer.reveal_child = false;
-        Services.EventBus.get_default ().drag_n_drop_active (item.project_id, true);
+        Services.EventBus.get_default ().drag_started_from (this, item.project_id);
     }
 
     public void drag_end () {
         itemrow_box.remove_css_class ("drop-begin");
         main_revealer.reveal_child = item.show_item;
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
+    }
+
+    // Google Tasks only has one level of subtasks.
+    private bool is_google_subtask () {
+        return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
     private void build_markdown_editor () {
@@ -2151,7 +2263,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         attachments = new Widgets.Attachments ();
         attachments.present_item (item);
+        attachments.add_button.sensitive = !item.completed;
 
+        // Kept sensitive on completed tasks so their attachments can still be opened
         attachments_button = new Gtk.MenuButton () {
             icon_name = "mail-attachment-symbolic",
             tooltip_text = _ ("Add Attachments"),
@@ -2160,8 +2274,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 child = attachments,
                 width_request = 350
             },
-            css_classes = { "flat" },
-            sensitive = !item.completed
+            css_classes = { "flat" }
         };
 
         attachments_count = new Gtk.Label (item.attachments.size.to_string ()) {
@@ -2287,6 +2400,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     public override void clean_up () {
+        menu_button.set_create_popup_func (null);
         foreach (var entry in signals_map.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
                 entry.value.disconnect (entry.key);

@@ -78,7 +78,7 @@ public class Objects.Filters.Pinboard : Objects.BaseObject {
         return Services.Store.instance ().get_items_pinned (false).size;
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _item_count = update_count ();
         count_updated ();
     }

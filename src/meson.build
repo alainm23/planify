@@ -33,6 +33,7 @@ endif
 sources = files(
   'App.vala',
   'MainWindow.vala',
+  'ViewWindow.vala',
 
   'Objects/Backup.vala',
   'Services/ActionManager.vala',
@@ -48,12 +49,14 @@ sources = files(
   'Utils/TaskUtils.vala',
 
   'Layouts/Sidebar.vala',
+  'Layouts/FilterPaneModel.vala',
   'Layouts/FilterPaneChild.vala',
   'Layouts/FilterPaneRow.vala',
   'Layouts/ProjectRow.vala',
   'Layouts/SectionRow.vala',
   'Layouts/ItemBase.vala',
   'Layouts/ItemRow.vala',
+  'Layouts/ItemSortFilter.vala',
   'Layouts/ItemBoard.vala',
   'Layouts/LabelRow.vala',
   'Layouts/ItemSidebarView.vala',
@@ -68,6 +71,7 @@ sources = files(
   'Widgets/SyncButton.vala',
   'Widgets/MultiSelectToolbar.vala',
   'Widgets/SubItems.vala',
+  'Widgets/LabelsFlow.vala',
   'Widgets/LabelsSummary.vala',
   'Widgets/SectionsOrderPopover.vala',
   'Widgets/ScrolledWindow.vala',
@@ -77,6 +81,7 @@ sources = files(
   'Widgets/FilterFlowBoxChild.vala',
   'Widgets/BypassResolveSwitchRow.vala',
   'Widgets/IgnoreSSLSwitchRow.vala',
+  'Widgets/ClientCertificateRow.vala',
   'Widgets/Attachments.vala',
   'Widgets/AttachmentRow.vala',
   'Widgets/ItemChangeHistoryRow.vala',
@@ -137,13 +142,13 @@ sources = files(
   'Dialogs/Preferences/Pages/Appearance.vala',
   'Dialogs/Preferences/Pages/HomeView.vala',
   'Dialogs/Preferences/Pages/General.vala',
-  'Dialogs/Preferences/Pages/TaskSetting.vala',
   'Dialogs/Preferences/Pages/QuickAdd.vala',
   'Dialogs/Preferences/Pages/Donate.vala',
   'Dialogs/Preferences/Pages/Accounts/Accounts.vala',
   'Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala',
   'Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala',
   'Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala',
+  'Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala',
   'Dialogs/Preferences/Pages/Accounts/SourceView.vala',
   'Dialogs/Preferences/Pages/Accounts/InboxPage.vala'
 )
@@ -164,4 +169,39 @@ executable(
   install: true
 )
 
+
+# Keep this target in src so Vala preserves the paths of identically named files.
+test_ui_memory = executable(
+  'test-ui-memory',
+  join_paths(meson.project_source_root(), 'test/test-ui-memory.vala'),
+  join_paths(meson.project_source_root(), 'test/ui-memory-scenarios.vala'),
+  sources,
+  asresources,
+  config_file,
+  dependencies: deps,
+  vala_args: ['--main=PlanifyUITests.main'],
+  install: false
+)
+
+# Opt-in review workloads, controlled through isolated fixture-local IPC files.
+executable(
+  'test-ui-review',
+  join_paths(meson.project_source_root(), 'test/ui-review-scenarios.vala'),
+  sources, asresources, config_file,
+  dependencies: deps,
+  vala_args: ['--main=PlanifyUIReview.main'],
+  install: false,
+  build_by_default: false
+)
+
+# Run explicitly under a profiler against disposable generated fixtures.
+executable(
+  'test-ui-transitions',
+  join_paths(meson.project_source_root(), 'test/ui-transition-profile.vala'),
+  sources, asresources, config_file,
+  dependencies: deps,
+  vala_args: ['--main=PlanifyTransitionProfile.main'],
+  install: false,
+  build_by_default: false
+)
 

@@ -29,8 +29,8 @@ public class Services.TodoistItems : GLib.Object {
         this.session = session;
     }
 
-    public async HttpResponse add (Objects.BaseObject object) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse add (Objects.BaseObject object) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (object.source.needs_migration ()) {
             response.status = false;
@@ -49,7 +49,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -61,7 +61,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    object.source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     object.source.last_sync = new GLib.DateTime.now_local ().to_string ();
                     object.source.save ();
 
@@ -77,7 +76,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -102,8 +102,8 @@ public class Services.TodoistItems : GLib.Object {
         return response;
     }
 
-    public async HttpResponse update (Objects.BaseObject object) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse update (Objects.BaseObject object) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (object.source.needs_migration ()) {
             response.status = false;
@@ -121,7 +121,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -133,7 +133,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     response.status = true;
                     source.last_sync = new GLib.DateTime.now_local ().to_string ();
                     source.save ();
@@ -146,7 +145,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -165,8 +165,8 @@ public class Services.TodoistItems : GLib.Object {
         return response;
     }
 
-    public async HttpResponse delete (Objects.BaseObject object) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse delete (Objects.BaseObject object) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (object.source.needs_migration ()) {
             response.status = false;
@@ -183,7 +183,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -195,7 +195,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    object.source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     object.source.last_sync = new GLib.DateTime.now_local ().to_string ();
                     object.source.save ();
                     response.status = true;
@@ -208,7 +207,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -221,14 +221,15 @@ public class Services.TodoistItems : GLib.Object {
 
                 Services.Database.get_default ().insert_queue (queue);
                 response.status = true;
+                response.offline = true;
             }
         }
 
         return response;
     }
     
-    public async HttpResponse close_item (Objects.Item item) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse close_item (Objects.Item item) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (item.source.needs_migration ()) {
             response.status = false;
@@ -246,7 +247,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -258,7 +259,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     response.status = true;
 
                     var root = parser.get_root ().get_object ();
@@ -286,7 +286,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -305,8 +306,8 @@ public class Services.TodoistItems : GLib.Object {
         return response;
     }
 
-    public async HttpResponse complete_item (Objects.Item item) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse complete_item (Objects.Item item) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (item.source.needs_migration ()) {
             response.status = false;
@@ -324,7 +325,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -336,7 +337,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     response.status = true;
                     source.last_sync = new GLib.DateTime.now_local ().to_string ();
                     source.save ();
@@ -349,7 +349,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -368,8 +369,8 @@ public class Services.TodoistItems : GLib.Object {
         return response;
     }
 
-    public async HttpResponse move_item (Objects.Item item, string type, string id) {
-        HttpResponse response = new HttpResponse ();
+    public async TodoistResponse move_item (Objects.Item item, string type, string id) {
+        TodoistResponse response = new TodoistResponse ();
 
         if (item.source.needs_migration ()) {
             response.status = false;
@@ -387,7 +388,7 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
@@ -399,7 +400,6 @@ public class Services.TodoistItems : GLib.Object {
                 var uuid_member = sync_status.get_member (uuid);
 
                 if (uuid_member.get_node_type () == Json.NodeType.VALUE) {
-                    source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                     response.status = true;
                     source.last_sync = new GLib.DateTime.now_local ().to_string ();
                     source.save ();
@@ -412,7 +412,8 @@ public class Services.TodoistItems : GLib.Object {
                 }
             }
         } catch (Error e) {
-            if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
+            // Rate limited: queue the change like when offline, it's sent once the limit ends.
+            if (!Services.Todoist.is_rate_limited_error (e) && Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 response.error = e.message;
                 debug_error (message.status_code, e.message);
             } else {
@@ -452,14 +453,13 @@ public class Services.TodoistItems : GLib.Object {
         message.set_request_body_from_bytes ("application/json", new Bytes (json.data));
 
         try {
-            GLib.Bytes stream = yield session.send_and_read_async (message, GLib.Priority.HIGH, null);
+            GLib.Bytes stream = yield Services.Todoist.get_default ().send_request (message, GLib.Priority.HIGH);
             var parser = new Json.Parser ();
             parser.load_from_data ((string) stream.get_data ());
 
             if (Services.Todoist.get_default ().is_todoist_error (message.status_code)) {
                 debug_error (message.status_code, Services.Todoist.get_default ().get_todoist_error (message.status_code));
             } else {
-                source.todoist_data.sync_token = parser.get_root ().get_object ().get_string_member ("sync_token");
                 source.last_sync = new GLib.DateTime.now_local ().to_string ();
                 source.save ();
             }

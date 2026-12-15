@@ -2,9 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
-"POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-08-10 23:58+0000\n"
-"Last-Translator: Bart Ratgers <bart@optiprise.nl>\n"
+"POT-Creation-Date: 2026-10-16 13:11+0200\n"
+"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"Last-Translator: Gert <gert-dev-weblate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/nl/>\n"
 "Language: nl\n"
@@ -12,27 +12,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
-#: src/Dialogs/Preferences/Pages/Backup.vala:619
-#: src/Dialogs/Preferences/Pages/General.vala:55
+#: src/Dialogs/Preferences/Pages/Backup.vala:685
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "Projecten"
 
-#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:623
+#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:689
 msgid "Sections"
 msgstr "Onderverdelingen"
 
 #: core/Enum.vala:174 core/Enum.vala:183
+#: src/Dialogs/Preferences/Pages/General.vala:63
 msgid "Tasks"
 msgstr "Taken"
 
-#: core/Enum.vala:177 core/Enum.vala:548 core/Objects/Filters/Labels.vala:33
-#: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:46
-#: src/Dialogs/Preferences/Pages/Backup.vala:631 src/Layouts/ItemBoard.vala:825
-#: src/Layouts/ItemRow.vala:1265
+#: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
+#: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1284
 msgid "Labels"
 msgstr "Labels"
 
@@ -60,7 +61,7 @@ msgstr[1] "Elke %d minuten"
 msgid "Every hour"
 msgid_plural "Every %d hours"
 msgstr[0] "Elk uur"
-msgstr[1] "Elk %d uren"
+msgstr[1] "Elke %d uren"
 
 #: core/Enum.vala:220
 #, c-format
@@ -88,81 +89,85 @@ msgstr[1] "Elke %d maanden"
 msgid "Every year"
 msgid_plural "Every %d years"
 msgstr[0] "Elk jaar"
-msgstr[1] "Elk %d jaren"
+msgstr[1] "Elke %d jaren"
 
 #: core/Enum.vala:276 src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:45
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:38
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:39
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:124
+#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:477
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:46
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:42
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:43
 msgid "CalDAV"
 msgstr "CalDAV"
 
-#: core/Enum.vala:345 core/Enum.vala:545 core/Widgets/PriorityButton.vala:90
-#: src/Views/Filter.vala:934 src/Views/Filter.vala:973
-#: src/Views/Project/Project.vala:561 src/Views/Project/Project.vala:606
-#: src/Views/Scheduled/Scheduled.vala:236
-#: src/Views/Scheduled/Scheduled.vala:265 src/Views/Today.vala:846
-#: src/Views/Today.vala:875 src/Widgets/ItemDetailCompleted.vala:82
+#: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
+#: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
+#: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:655
+#: src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
+#: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
 msgid "Priority"
 msgstr "Prioriteit"
 
-#: core/Enum.vala:348
+#: core/Enum.vala:352
 msgid "Label"
 msgstr "Label"
 
-#: core/Enum.vala:351 src/Views/Filter.vala:931
-#: src/Views/Project/Project.vala:558 src/Views/Scheduled/Scheduled.vala:233
-#: src/Views/Today.vala:843
+#: core/Enum.vala:355
+msgid "Without Label"
+msgstr ""
+
+#: core/Enum.vala:358
 msgid "Due Date"
 msgstr "Deadline"
 
-#: core/Enum.vala:354 core/Widgets/SectionPicker/SectionButton.vala:35
+#: core/Enum.vala:361 core/Widgets/SectionPicker/SectionButton.vala:35
 #: src/Dialogs/CompletedTasks.vala:315 src/Widgets/ItemDetailCompleted.vala:80
 msgid "Section"
 msgstr "Onderverdeling"
 
-#: core/Enum.vala:357 src/Views/Today.vala:899
+#: core/Enum.vala:364 src/Views/Today.vala:914
 msgid "Assignment"
 msgstr "Toewijzing"
 
-#: core/Enum.vala:469
+#: core/Enum.vala:479
 msgid "Task Created"
 msgstr "Taak aangemaakt"
 
-#: core/Enum.vala:472
+#: core/Enum.vala:482
 msgid "Task Updated"
 msgstr "Taak bijgewerkt"
 
-#: core/Enum.vala:536
+#: core/Enum.vala:546
 msgid "Content"
 msgstr "Inhoud"
 
-#: core/Enum.vala:539 src/Dialogs/Project.vala:151 src/Dialogs/Section.vala:91
-#: src/Layouts/ItemRow.vala:2082 src/Layouts/ItemSidebarView.vala:184
+#: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
+#: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Beschrijving"
 
-#: core/Enum.vala:542 core/Objects/Filters/Scheduled.vala:48
+#: core/Enum.vala:552 core/Objects/Filters/Scheduled.vala:48
 msgid "Scheduled"
 msgstr "Gepland"
 
-#: core/Enum.vala:551 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:806 src/Layouts/ItemBoard.vala:819
-#: src/Layouts/ItemRow.vala:1244 src/Layouts/ItemRow.vala:1259
+#: core/Enum.vala:561 core/Widgets/PinButton.vala:47
+#: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemBoard.vala:849
+#: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 msgid "Pin"
 msgstr "Vastgeprikt"
 
-#: core/Enum.vala:554 core/Widgets/DeadlineButton.vala:152
-#: src/Services/ExportService.vala:57
+#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
+#: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
+#: src/Views/Project/Project.vala:607 src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Today.vala:858
 msgid "Deadline"
 msgstr "Deadline"
 
-#: core/Enum.vala:557
+#: core/Enum.vala:567
 msgid "Parent task"
 msgstr "Bovenliggende taak"
 
@@ -201,7 +206,7 @@ msgstr "geen datum"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Views/Today.vala:259
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
 msgid "Completed"
 msgstr "Afgewerkt"
 
@@ -213,12 +218,12 @@ msgstr "afgewerkt"
 msgid "logbook"
 msgstr "logboek"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:258
-#: core/Utils/Util.vala:593
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
-#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
-#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
+#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
+#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:195
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "Postvak"
@@ -235,19 +240,19 @@ msgstr "labels"
 msgid "Pinboard"
 msgstr "Prikbord"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:117
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Prioriteit 1: hoog"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:119
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Prioriteit 2: gemiddeld"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:121
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Prioriteit 3: laag"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:123
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Prioriteit 4: geen"
 
@@ -285,13 +290,13 @@ msgstr "aankomend"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:261 core/Widgets/Calendar/CalendarHeader.vala:82
-#: core/Widgets/Calendar/CalendarScroll.vala:56
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:389
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:813
-#: src/Layouts/ItemRow.vala:1251 src/Views/Filter.vala:944
-#: src/Views/Filter.vala:1070 src/Views/Project/Project.vala:573
-#: src/Views/Project/Project.vala:739 src/Views/Today.vala:212
+#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Widgets/Calendar/CalendarScroll.vala:58
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:391
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:815 src/Views/Today.vala:214
 msgid "Today"
 msgstr "Vandaag"
 
@@ -301,9 +306,9 @@ msgstr "vandaag"
 
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
 #: core/Utils/Datetime.vala:776
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:395
-#: core/Widgets/DeadlineButton.vala:217 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:816 src/Layouts/ItemRow.vala:1254
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:397
+#: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
 msgid "Tomorrow"
 msgstr "Morgen"
 
@@ -327,24 +332,24 @@ msgstr "geen label"
 msgid "unlabeled"
 msgstr "ongelabeld"
 
-#: core/Objects/Item.vala:1619 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Deadline:"
 
-#: core/Objects/Item.vala:1644
+#: core/Objects/Item.vala:1988
 msgid "Task copied to clipboard"
 msgstr "Taak gekopieerd naar klembord"
 
-#: core/Objects/Item.vala:1661
+#: core/Objects/Item.vala:2005
 msgid "iCalendar Files"
 msgstr "iCalendar Bestanden"
 
-#: core/Objects/Item.vala:1677
+#: core/Objects/Item.vala:2021
 msgid "Task exported successfully"
 msgstr "Taak succesvol geëxporteerd"
 
 # # c-format
-#: core/Objects/Item.vala:2037 core/Utils/Util.vala:869
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -355,143 +360,162 @@ msgstr "Verplaatst naar %s"
 msgid "Delete Label %s"
 msgstr "Label %s verwijderen"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:891
-#: core/Objects/Section.vala:427
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:198
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:272
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:225
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:916
+#: core/Objects/Section.vala:446
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 msgid "This can not be undone"
 msgstr "Dit kan niet ongedaan gemaakt worden"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:894
-#: core/Objects/Project.vala:968 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:476 core/Utils/Util.vala:457
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:919
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:638
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:148
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:115
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:200
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:274
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:318
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:107
-#: src/Dialogs/Preferences/Pages/Backup.vala:702
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:63
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:117
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:245
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
+#: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:228 src/Views/Filter.vala:907
+#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Views/Project/Project.vala:568
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:344
+#: src/Widgets/MultiSelectToolbar.vala:412
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:895
-#: core/Objects/Section.vala:431 core/Widgets/DeadlineButton.vala:242
-#: src/Dialogs/CompletedTasks.vala:173
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:201
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:275
-#: src/Dialogs/Preferences/Pages/Backup.vala:468
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:229
-#: src/Views/Filter.vala:908 src/Widgets/AttachmentRow.vala:52
-#: src/Widgets/MultiSelectToolbar.vala:276
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:920
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1045
+#: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
+#: src/Dialogs/Preferences/Pages/Backup.vala:525
+#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:413
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: core/Objects/Project.vala:854
+#: core/Objects/Project.vala:879
 msgid "The project was copied to the Clipboard."
 msgstr "Het project werd naar het klembord gekopieerd."
 
 # # c-format
-#: core/Objects/Project.vala:890
+#: core/Objects/Project.vala:915
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Project %s verwijderen?"
 
-#: core/Objects/Project.vala:964 core/Objects/Section.vala:472
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Archiveren?"
 
 # # c-format
-#: core/Objects/Project.vala:965 core/Objects/Section.vala:473
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dit zal %s en alle bijhorende taken archiveren."
 
-#: core/Objects/Project.vala:969 core/Objects/Section.vala:477
-#: src/Layouts/ProjectRow.vala:713 src/Layouts/SectionBoard.vala:614
-#: src/Layouts/SectionRow.vala:706 src/Views/Project/Project.vala:399
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 msgid "Archive"
 msgstr "Archiveren"
 
+#: core/Objects/Reminder.vala:93
+#, c-format
+msgid "%s · Next occurrence"
+msgstr "%s · Volgende herhaling"
+
 # # c-format
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Onderverdeling %s verwijderen"
 
-#: core/Objects/Source.vala:60
+#: core/Objects/Source.vala:85
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:44
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:38
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:263
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:271
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:288
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:262
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:270
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:287
 msgid "Todoist"
 msgstr "Todoist"
 
-#: core/QuickAddCore.vala:149
+#: core/Objects/Source.vala:94
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:47
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: core/QuickAddCore.vala:154
 msgid "Task added successfully!"
 msgstr "Taak succesvol toegevoegd!"
 
-#: core/QuickAddCore.vala:165 src/Layouts/ItemRow.vala:405
+#: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "Naam taak"
 
-#: core/QuickAddCore.vala:195
+#: core/QuickAddCore.vala:200
 msgid "This field is required"
 msgstr "Dit veld is verplicht"
 
-#: core/QuickAddCore.vala:219 src/Dialogs/Project.vala:139
+#: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
 msgid "Add a description…"
 msgstr "Voeg een beschrijving toe…"
 
-#: core/QuickAddCore.vala:260
+#: core/QuickAddCore.vala:265
 msgid "Set date"
 msgstr "Stel datum in"
 
-#: core/QuickAddCore.vala:272 core/Widgets/LabelPicker/LabelButton.vala:57
+#: core/QuickAddCore.vala:277 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64
 msgid "Add Labels"
 msgstr "Labels toevoegen"
 
-#: core/QuickAddCore.vala:277 core/Widgets/PriorityButton.vala:40
+#: core/QuickAddCore.vala:282 core/Widgets/PriorityButton.vala:40
 #: core/Widgets/PriorityButton.vala:47
 msgid "Set The Priority"
 msgstr "Prioriteit instellen"
 
-#: core/QuickAddCore.vala:282
+#: core/QuickAddCore.vala:287
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
-#: core/Widgets/ReminderPicker/ReminderButton.vala:67
-#: core/Widgets/ReminderPicker/ReminderButton.vala:168
+#: core/Widgets/ReminderPicker/ReminderButton.vala:68
+#: core/Widgets/ReminderPicker/ReminderButton.vala:169
 msgid "Add Reminders"
 msgstr "Herinneringen toevoegen"
 
-#: core/QuickAddCore.vala:326 src/Layouts/SectionBoard.vala:607
-#: src/Layouts/SectionRow.vala:699 src/Views/Scheduled/ScheduledDay.vala:148
-#: src/Views/Scheduled/ScheduledMonth.vala:137
-#: src/Views/Scheduled/ScheduledRange.vala:147 src/Widgets/MagicButton.vala:50
+#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
+#: src/Layouts/ItemRow.vala:2271
+msgid "Add Attachments"
+msgstr "Bijlagen toevoegen"
+
+#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
+#: src/Views/Scheduled/ScheduledMonth.vala:146
+#: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
 msgstr "Taak toevoegen"
 
-#: core/QuickAddCore.vala:332 core/QuickAddCore.vala:1493
+#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1782
 msgid "Keep adding"
 msgstr "Blijf toevoegen"
 
-#: core/QuickAddCore.vala:349
+#: core/QuickAddCore.vala:380
 msgid "Select a Project"
 msgstr "Project selecteren"
 
-#: core/QuickAddCore.vala:376
+#: core/QuickAddCore.vala:407
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -499,75 +523,93 @@ msgstr ""
 "Sorry, snel toevoegen lukt niet zonder een project, probeer eerst een "
 "project aan te maken."
 
-#: core/QuickAddCore.vala:1455 src/MainWindow.vala:792
+#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
+msgid "Attachments"
+msgstr "Bijlagen"
+
+#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
+msgid "No attachments found. Add files here."
+msgstr "Nog geen bijlagen. Voeg deze hier toe."
+
+#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
+#: src/Widgets/Attachments.vala:144
+msgid "Open"
+msgstr "Openen"
+
+#: core/QuickAddCore.vala:1744 src/MainWindow.vala:877
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
-#: core/QuickAddCore.vala:1461
+#: core/QuickAddCore.vala:1750
 msgid "Speed up task creation with these shortcuts"
 msgstr "Versnel het maken van taken met deze snelkoppelingen"
 
-#: core/QuickAddCore.vala:1475
+#: core/QuickAddCore.vala:1764
 msgid "Set priority"
 msgstr "Prioriteit instellen"
 
-#: core/QuickAddCore.vala:1475
+#: core/QuickAddCore.vala:1764
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = hoogste, p4 = laagste"
 
-#: core/QuickAddCore.vala:1476
+#: core/QuickAddCore.vala:1765
 msgid "Add labels"
 msgstr "Label(s) toevoegen"
 
-#: core/QuickAddCore.vala:1476
+#: core/QuickAddCore.vala:1765
 msgid "Opens label selector"
 msgstr "Toont de labelselectie"
 
-#: core/QuickAddCore.vala:1477
+#: core/QuickAddCore.vala:1766
 msgid "Assign project"
 msgstr "Project toewijzen"
 
-#: core/QuickAddCore.vala:1477
+#: core/QuickAddCore.vala:1766
 msgid "Opens project selector"
 msgstr "Opent projectselector"
 
-#: core/QuickAddCore.vala:1478
+#: core/QuickAddCore.vala:1767
 msgid "Set reminder"
 msgstr "herinnering instellen"
 
-#: core/QuickAddCore.vala:1478
+#: core/QuickAddCore.vala:1767
 msgid "Opens reminder options"
 msgstr "Opent herinneringsopties"
 
-#: core/QuickAddCore.vala:1493
+#: core/QuickAddCore.vala:1782
 msgid "Toggle stay open after creating task"
 msgstr "Open blijven na aanmaken nieuwe taak"
 
-#: core/QuickAddCore.vala:1499
+#: core/QuickAddCore.vala:1788
 msgid "Tip"
 msgstr "Tip"
 
-#: core/QuickAddCore.vala:1499
+#: core/QuickAddCore.vala:1788
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Combineer sneltoetsen in het titelveld om het aanmaken te versnellen"
 
-#: core/Services/CalDAV/CalDAVClient.vala:330
+#: core/Services/CalDAV/CalDAVClient.vala:130
+msgid "Couldn't reach the server. Check your connection and try again."
+msgstr ""
+"Kon de server niet bereiken. Controleer de verbinding en probeer opnieuw."
+
+#: core/Services/CalDAV/CalDAVClient.vala:665
 #, c-format
 msgid "Loading tasks for %s…"
 msgstr "Taken van %s worden geladen…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:341
-#: core/Services/CalDAV/CalDAVClient.vala:408
+#: core/Services/CalDAV/CalDAVClient.vala:676
+#: core/Services/CalDAV/CalDAVClient.vala:702
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr "Taken geladen voor %s…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:401
+#: core/Services/CalDAV/CalDAVClient.vala:695
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr "Taak %d van de %d synchroniseren"
 
-#: core/Services/CalDAV/CalDAVClient.vala:779
+#: core/Services/CalDAV/CalDAVClient.vala:1224
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -575,7 +617,7 @@ msgstr ""
 "Deze server staat het aanmaken van projecten via CalDAV niet toe. Om dit te "
 "doen kunt u de website van uw kalender provider gebruiken."
 
-#: core/Services/CalDAV/CalDAVClient.vala:834
+#: core/Services/CalDAV/CalDAVClient.vala:1296
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -583,49 +625,62 @@ msgstr ""
 "Deze server staat het verwijderen van projected via CalDAV niet toe. Om dit "
 "te doen kunt u de website van uw kalender provider gebruiken."
 
-#: core/Services/CalDAV/CalDAVClient.vala:838
-#, fuzzy
+#: core/Services/CalDAV/CalDAVClient.vala:1300
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
 msgstr ""
 "Deze server ondersteunt het verwijderen van projecten via CalDAV niet. "
-"Verwijder het project van de server handmatig."
+"Verwijder het project handmatig van de server."
 
-#: core/Services/CalDAV/CalDAVClient.vala:872
-#: core/Services/CalDAV/CalDAVClient.vala:919
+#: core/Services/CalDAV/CalDAVClient.vala:1359
+#: core/Services/CalDAV/CalDAVClient.vala:1414
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 "De taak is aangepast op een ander apparaat. Synchroniseer voor de nieuwste "
 "versie."
 
-#: core/Services/CalDAV/Core.vala:170
+#: core/Services/CalDAV/CalDAVClient.vala:1465
+msgid ""
+"The server did not accept moving the task to another list. If you connect "
+"through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
+"headers and allows MOVE."
+msgstr ""
+
+#: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
 msgstr "Bron bestaat al"
 
-#: core/Services/CalDAV/Core.vala:181 core/Services/CalDAV/Core.vala:229
+#: core/Services/CalDAV/Core.vala:201
+#: core/Services/CalDAV/Providers/Nextcloud.vala:69
+#, c-format
+msgid "Failed to load client certificate: %s"
+msgstr "Client-certificaat laden mislukt: %s"
+
+#: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
 msgstr "Mislukt om primaire URL op te lossen"
 
-#: core/Services/CalDAV/Core.vala:238
+#: core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
 msgstr "Sync wordt gestart…"
 
-#: core/Services/CalDAV/Core.vala:253
+#: core/Services/CalDAV/Core.vala:291
 #, c-format
 msgid "Syncing %s…"
 msgstr "%s Synchroniseren…"
 
-#: core/Services/CalDAV/Core.vala:274
+#: core/Services/CalDAV/Core.vala:312
 msgid "Sync completed"
 msgstr "Synchronisatie voltooid"
 
-#: core/Services/CalDAV/Core.vala:324
+#: core/Services/CalDAV/Core.vala:372
+#: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Aanmelding Verlopen"
 
-#: core/Services/CalDAV/Core.vala:325
+#: core/Services/CalDAV/Core.vala:373
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -633,11 +688,11 @@ msgstr ""
 "Uw sessie is verlopen. Verwijder en voeg uw account opnieuw toe via de "
 "Voorkeuren."
 
-#: core/Services/CalDAV/Core.vala:332
+#: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
 msgstr "Te Veel Verzoeken"
 
-#: core/Services/CalDAV/Core.vala:333
+#: core/Services/CalDAV/Core.vala:381
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
@@ -649,47 +704,105 @@ msgstr ""
 msgid "On this computer"
 msgstr "Op deze computer"
 
-#: core/Services/Todoist/Todoist.vala:594 src/Widgets/ErrorView.vala:187
+#: core/Services/GoogleTasks/GoogleTasks.vala:77
+msgid "This Google account is already added"
+msgstr "Deze Google-account is reeds toegevoegd"
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:555
+msgid "Google didn't delete this list. The default list can't be deleted."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:619
+msgid "No connection. Check your network and try again."
+msgstr ""
+
+#: core/Services/GoogleTasks/GoogleTasks.vala:650
+msgid ""
+"Your Google session has expired. Please remove and re-add your account in "
+"Preferences."
+msgstr ""
+"Je Google-sessie is verlopen. Gelieve je account te verwijderen en opnieuw "
+"toe te voegen in de voorkeuren."
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
+msgid "This sign-in link isn't valid anymore. Please try again from Planify."
+msgstr ""
+"Deze aanmeldlink is niet langer geldig. Probeer opnieuw vanuit Planify."
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
+msgid "Access was denied"
+msgstr "Toegang werd niet gegeven"
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
+msgid "Sign-in was cancelled. You can close this tab."
+msgstr "Aanmelden werd geannuleerd. Je mag dit tabblad sluiten."
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
+msgid "Something went wrong. Please try again from Planify."
+msgstr "Er ging iets mis. Gelieve opnieuw te proberen vanuit Planify."
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
+msgid "You're signed in. You can close this tab and go back to Planify."
+msgstr ""
+"Je bent aangemeld. Je mag dit tabblad sluiten en terug naar Planify gaan."
+
+#: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
+msgid "Sign-in took too long"
+msgstr "Aanmelden duurde te lang"
+
+#: core/Services/Todoist/Todoist.vala:159
+#, c-format
+msgid ""
+"Todoist is limiting how often Planify can sync.\n"
+"Syncing will resume automatically at %s.\n"
+"Changes you make in the meantime are saved\n"
+"and will be synced then."
+msgstr ""
+"Todoist limiteert hoe vaak Planify kan synchroniseren.\n"
+"Synchroniseren zal automatisch verder gaan op %s.\n"
+"Aanpassingen die in de tussentijd gemaakt worden,\n"
+"worden opgeslagen en op dat moment gesynchroniseerd."
+
+#: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
 msgstr "De aanvraag was incorrect."
 
-#: core/Services/Todoist/Todoist.vala:595 src/Widgets/ErrorView.vala:188
+#: core/Services/Todoist/Todoist.vala:1057 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "Aanmelden is vereist en is mislukt of werd nog niet ingesteld."
 
-#: core/Services/Todoist/Todoist.vala:596 src/Widgets/ErrorView.vala:189
+#: core/Services/Todoist/Todoist.vala:1058 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
 msgstr "De aanvraag was geldig, maar er werd geen toegang gegeven."
 
-#: core/Services/Todoist/Todoist.vala:597 src/Widgets/ErrorView.vala:190
+#: core/Services/Todoist/Todoist.vala:1059 src/Widgets/ErrorView.vala:190
 msgid "The requested resource could not be found."
 msgstr "De opgevraagde bron kon niet teruggevonden worden."
 
-#: core/Services/Todoist/Todoist.vala:598 src/Widgets/ErrorView.vala:192
+#: core/Services/Todoist/Todoist.vala:1060 src/Widgets/ErrorView.vala:192
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "De gebruiker heeft te veel aanvragen verstuurd op korte tijd."
 
-#: core/Services/Todoist/Todoist.vala:599 src/Widgets/ErrorView.vala:193
+#: core/Services/Todoist/Todoist.vala:1061 src/Widgets/ErrorView.vala:193
 msgid "The request failed due to a server error."
 msgstr "De aanvraag is mislukt door een fout aan de serverkant."
 
-#: core/Services/Todoist/Todoist.vala:600 src/Widgets/ErrorView.vala:194
+#: core/Services/Todoist/Todoist.vala:1062 src/Widgets/ErrorView.vala:194
 msgid "The server is currently unable to handle the request."
 msgstr "De server kan de aanvraag momenteel niet behandelen."
 
-#: core/Services/Todoist/Todoist.vala:601 src/Widgets/ErrorView.vala:197
+#: core/Services/Todoist/Todoist.vala:1063 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
 msgstr "Onbekende fout"
 
 #: core/Services/Todoist/TodoistAuth.vala:96
-#, fuzzy
 msgid "Invalid API token"
-msgstr "Ongeldig API token"
+msgstr "Ongeldig API-token"
 
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
-#: src/Layouts/SidebarSourceRow.vala:81
+#: src/Layouts/SidebarSourceRow.vala:86
 msgid ""
 "Todoist has updated their API. Please reconnect your account in Preferences "
 "to continue syncing."
@@ -701,6 +814,12 @@ msgstr ""
 msgid "Yesterday"
 msgstr "Gisteren"
 
+# # c-format
+#: core/Utils/Datetime.vala:83
+#, c-format
+msgid "%s %s ago"
+msgstr "%s %s geleden"
+
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 msgid "days"
 msgstr "dagen"
@@ -710,24 +829,16 @@ msgid "day"
 msgstr "dag"
 
 # # c-format
-#: core/Utils/Datetime.vala:83
-#, c-format
-msgid "%s %s ago"
-msgstr "%s %s geleden"
-
-# # c-format
 #: core/Utils/Datetime.vala:85
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s over"
 
 #: core/Utils/Datetime.vala:95
-#, fuzzy
 msgid "%-l:%M:%S %p"
 msgstr "%-l:%M:%S %p"
 
 #: core/Utils/Datetime.vala:98
-#, fuzzy
 msgid "%-l:%M %p"
 msgstr "%-l:%M %p"
 
@@ -796,7 +907,6 @@ msgid "%Y"
 msgstr "%Y"
 
 #: core/Utils/Datetime.vala:858
-#, fuzzy
 msgid "%a %Y"
 msgstr "%a %Y"
 
@@ -806,132 +916,142 @@ msgid "%a"
 msgstr "%a"
 
 #: core/Utils/Datetime.vala:866
+#, c-format
 msgid "%b"
 msgstr "%b"
 
-#: core/Utils/Util.vala:41
+#: core/Utils/Util.vala:43
 msgid "Berry Red"
 msgstr "Bessenrood"
 
-#: core/Utils/Util.vala:42
+#: core/Utils/Util.vala:44 src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "Rood"
 
-#: core/Utils/Util.vala:43
+#: core/Utils/Util.vala:45 src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "Oranje"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:46 src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "Geel"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:47
 msgid "Olive Green"
 msgstr "Olijfgroen"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:48
 msgid "Lime Green"
 msgstr "Lijmgroen"
 
-#: core/Utils/Util.vala:47
+#: core/Utils/Util.vala:49 src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "Groen"
 
-#: core/Utils/Util.vala:48
+#: core/Utils/Util.vala:50
 msgid "Mint Green"
 msgstr "Muntgroen"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:51 src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr "Groenblauw"
 
-#: core/Utils/Util.vala:50
+#: core/Utils/Util.vala:52
 msgid "Sky Blue"
 msgstr "Hemelblauw"
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:53
 msgid "Light Blue"
 msgstr "Lichtblauw"
 
-#: core/Utils/Util.vala:52
+#: core/Utils/Util.vala:54 src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "Blauw"
 
-#: core/Utils/Util.vala:53
+#: core/Utils/Util.vala:55
 msgid "Grape"
 msgstr "Druif"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:56
 msgid "Violet"
 msgstr "Violet"
 
 # Assumed error "Lavander" -> "Lavender"
-#: core/Utils/Util.vala:55
+#: core/Utils/Util.vala:57
 msgid "Lavender"
 msgstr "Lavendel"
 
-#: core/Utils/Util.vala:56
+#: core/Utils/Util.vala:58
 msgid "Magenta"
 msgstr "Magenta"
 
-#: core/Utils/Util.vala:57
+#: core/Utils/Util.vala:59
 msgid "Salmon"
 msgstr "Zalm"
 
-#: core/Utils/Util.vala:58
+#: core/Utils/Util.vala:60
 msgid "Charcoal"
 msgstr "Houtskool"
 
-#: core/Utils/Util.vala:59
+#: core/Utils/Util.vala:61
 msgid "Grey"
 msgstr "Grijs"
 
-#: core/Utils/Util.vala:60
+#: core/Utils/Util.vala:62
 msgid "Taupe"
 msgstr "Taupe"
 
-#: core/Utils/Util.vala:218
+#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "Licht"
 
-#: core/Utils/Util.vala:221
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
+msgid "System"
+msgstr ""
+
+#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "Donker"
 
-#: core/Utils/Util.vala:224
-msgid "Dark Blue"
-msgstr "Donkerblauw"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr ""
 
-#: core/Utils/Util.vala:255 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
-#: src/Views/Today.vala:894 src/Widgets/ItemChangeHistoryRow.vala:268
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
+#: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "Geen"
 
-#: core/Utils/Util.vala:264
+#: core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Vandaag + Postvak"
 
-#: core/Utils/Util.vala:458
+#: core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Alles verwijderen"
 
-#: core/Utils/Util.vala:472
+#: core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "Proces afgerond, gelieve Planify opnieuw op te starten."
 
-#: core/Utils/Util.vala:474
+#: core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:584
+#: core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "Op deze computer"
 
-#: core/Utils/Util.vala:609
+#: core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Planify leren kennen"
 
-#: core/Utils/Util.vala:612
+#: core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -941,22 +1061,22 @@ msgstr ""
 "Voel je vrij om ermee te klooien - je kan het altijd herstellen in "
 "Voorkeuren."
 
-#: core/Utils/Util.vala:619
+#: core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Klik op deze taak"
 
-#: core/Utils/Util.vala:620
+#: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 "Dit is dus een taak! Markeer als afgerond door het linker vakje aan te "
 "vinken. "
 
-#: core/Utils/Util.vala:625
+#: core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Nieuwe taak aanmaken"
 
-#: core/Utils/Util.vala:626
+#: core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
@@ -964,22 +1084,22 @@ msgstr ""
 "Nu is het aan jou. Klik op de '+'-knop onderaan je project, voer een "
 "beschrijving in en druk op de 'Taak Toevoegen'-knop om op te slaan."
 
-#: core/Utils/Util.vala:631
+#: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Plan deze taak voor vandaag of een later moment"
 
-#: core/Utils/Util.vala:632
+#: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 "Druk op de kalenderknop onderaan om te bepalen tegen wanneer deze taak klaar "
 "moet zijn."
 
-#: core/Utils/Util.vala:637
+#: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Verander je taken van volgorde"
 
-#: core/Utils/Util.vala:638
+#: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
@@ -987,11 +1107,11 @@ msgstr ""
 "Om de lijst van volgorde te veranderen, houd je de muis ingedrukt op een "
 "taak en sleep je deze naar zijn nieuwe bestemming."
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Maak een project aan"
 
-#: core/Utils/Util.vala:644
+#: core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
@@ -999,11 +1119,11 @@ msgstr ""
 "Deel je taken beter in! Ga naar het linkerpaneel en klik op de '+'-knop in "
 "de sectie 'Op deze computer' en voeg een eigen project toe."
 
-#: core/Utils/Util.vala:649
+#: core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr "Je bent klaar!"
 
-#: core/Utils/Util.vala:650
+#: core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1017,16 +1137,16 @@ msgstr ""
 "functionaliteiten onderaan te leren.\n"
 "We hopen dat het gebruik van Planify je blij zal maken!"
 
-#: core/Utils/Util.vala:664
+#: core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr "Stel je omgeving af"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr "Toon je kalenderevenementen"
 
 # Assumed error "turn ir on" -> "turn it on"
-#: core/Utils/Util.vala:673
+#: core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
@@ -1034,11 +1154,11 @@ msgstr ""
 "Je kan de kalenderevenementen uit je systeem ook in Planify weergeven. Ga "
 "naar 'Voorkeuren' 🡒 Algemeen 🡒 Kalenderevenementen om dit aan te zetten."
 
-#: core/Utils/Util.vala:679
+#: core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr "Synchronisatie met diensten van derde partijen activeren"
 
-#: core/Utils/Util.vala:680
+#: core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
@@ -1046,15 +1166,15 @@ msgstr ""
 "Planify maakt taken niet enkel lokaal aan, maar kan deze ook synchroniseren "
 "naar je Todoist-account. Navigeer hiervoor naar 'Voorkeuren' 🡒 'Accounts'."
 
-#: core/Utils/Util.vala:688
+#: core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr "Wees productiever dan ooit tevoren"
 
-#: core/Utils/Util.vala:696
+#: core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr "Sleep de plus-knop!"
 
-#: core/Utils/Util.vala:697
+#: core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
@@ -1063,11 +1183,11 @@ msgstr ""
 "ziet: hij kan bewegen! Sleep deze naar een plaats waar je een taak wil "
 "aanmaken."
 
-#: core/Utils/Util.vala:703
+#: core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr "Geef je taken een label!"
 
-#: core/Utils/Util.vala:704
+#: core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
@@ -1075,11 +1195,11 @@ msgstr ""
 "Met labels kan je je workflow in Planify verbeteren. Om een label toe te "
 "voegen, klik je op de label-knop onderaan."
 
-#: core/Utils/Util.vala:710
+#: core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr "Stel herinneringen op tijd in!"
 
-#: core/Utils/Util.vala:711
+#: core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
@@ -1087,75 +1207,76 @@ msgstr ""
 "Ontvang meldingen over belangrijke taken of gebeurtenissen. Tik op de knop "
 "met klok symbool hieronder om een herinnering toe te voegen."
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️ Werk"
 
-#: core/Utils/Util.vala:728
+#: core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️ School"
 
-#: core/Utils/Util.vala:734
+#: core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️ Gedelegeerd"
 
-#: core/Utils/Util.vala:740
+#: core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️ Thuis"
 
-#: core/Utils/Util.vala:746
+#: core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Opvolging"
 
-#: core/Utils/Util.vala:804 src/Layouts/ItemBoard.vala:1275
-#: src/Layouts/ItemRow.vala:1681 src/Layouts/ItemRow.vala:1825
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:439
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
+#: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
+"Taken van en naar een Nextcloud Deck-bord verplaatsen wordt nog niet "
+"ondersteund"
 
-#: core/Utils/Util.vala:949
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Taak gedupliceerd"
 
-#: core/Utils/Util.vala:985
+#: core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Onderverdeling gedupliceerd"
 
-#: core/Utils/Util.vala:1011 core/Utils/Util.vala:1037
+#: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Project gedupliceerd"
 
-#: core/Utils/Util.vala:1079 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "Met deadline"
 
-#: core/Utils/Util.vala:1082 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 minuten ervoor"
 
-#: core/Utils/Util.vala:1085 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 minuten ervoor"
 
-#: core/Utils/Util.vala:1088 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 minuten ervoor"
 
-#: core/Utils/Util.vala:1091 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 uur ervoor"
 
-#: core/Utils/Util.vala:1094 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 uren ervoor"
 
-#: core/Utils/Util.vala:1097 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 uren ervoor"
 
 #: core/Widgets/Calendar/CalendarDay.vala:103
-#: core/Widgets/Calendar/CalendarScroll.vala:353
-#, fuzzy
+#: core/Widgets/Calendar/CalendarScroll.vala:383
 msgid "%A, %B %e, %Y"
 msgstr "%A, %B %e, %Y"
 
@@ -1165,9 +1286,9 @@ msgid "%OB"
 msgstr "%OB"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:64
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:728
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:763
-#: src/Layouts/HeaderBar.vala:88
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:730
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:765
+#: src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "Terug"
 
@@ -1190,7 +1311,6 @@ msgstr "Vorige maand, %s"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:110
 #: core/Widgets/Calendar/CalendarHeader.vala:112
-#, fuzzy
 msgid "%B %Y"
 msgstr "%B %Y"
 
@@ -1207,163 +1327,170 @@ msgstr "Datum kiezen"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:46
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:264
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Su"
 msgstr "Zo"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:47
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:228
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Mo"
 msgstr "Ma"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:48
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:234
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Tu"
 msgstr "Di"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:49
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:240
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "We"
 msgstr "Wo"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:50
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:246
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Th"
 msgstr "Do"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:51
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:252
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Fr"
 msgstr "Vr"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:52
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:258
+#: src/Dialogs/ProductivityReport/HeatMap.vala:34
 msgid "Sa"
 msgstr "Za"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:111
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "Zondag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "Maandag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "Dinsdag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:114
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "Woensdag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:115
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "Donderdag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:116
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "Vrijdag"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:117
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "Zaterdag"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:80
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:197
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:527
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:144
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:83
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:199
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:529
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "Tijd"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:91
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:858
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:94
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
-#: src/Layouts/ItemBoard.vala:728 src/Layouts/ItemRow.vala:1193
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:265
+#: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 msgid "until"
 msgstr "tot"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:861
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:97
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1196
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "for"
 msgstr "voor"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:861
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:97
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1196
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "times"
 msgstr "tijden"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:861
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:97
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:731 src/Layouts/ItemRow.vala:1196
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 msgid "time"
 msgstr "tijd"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:106
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:199
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:109
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:201
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:112
 msgid "Repeat"
 msgstr "Herhalen"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:162
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:164
 #: src/Dialogs/DatePicker.vala:68
 msgid "Type a date…"
 msgstr "Voer datum in…"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:401
-#: core/Widgets/DeadlineButton.vala:219
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:403
+#: core/Widgets/DeadlineButton.vala:228
 msgid "Next week"
 msgstr "Volgende week"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:545
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:547
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
 msgid "Save"
 msgstr "Opslaan"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:581
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:583
 msgid "Daily"
 msgstr "Dagelijks"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:585
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:587
 msgid "Weekdays"
 msgstr "Weekdagen"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:589
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:591
 msgid "Weekends"
 msgstr "Weekends"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:593
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:595
 msgid "Weekly"
 msgstr "Wekelijks"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:597
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:599
 msgid "Monthly"
 msgstr "Maandelijks"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:601
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:603
 msgid "Yearly"
 msgstr "Jaarlijks"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:605
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:607
 msgid "Custom"
 msgstr "Aangepast"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:885
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:894
 #: src/Widgets/ItemChangeHistoryRow.vala:281
 msgid "No date"
 msgstr "Geen datum"
@@ -1404,13 +1531,15 @@ msgstr "Laatste dag van de maand"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
-msgstr ""
+msgstr "Herhalen vanaf afwerkingsdatum"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:290
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
 msgstr ""
+"Bereken het moment van de volgende herhaling vanaf de dag dat de taak "
+"afgerond wordt i.p.v. de deadline"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -1425,8 +1554,8 @@ msgid "After"
 msgstr "Na"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1422 src/Layouts/ItemBoard.vala:886
-#: src/Layouts/ItemRow.vala:1349
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:916
+#: src/Layouts/ItemRow.vala:1368
 msgid "Apply"
 msgstr "Toepassen"
 
@@ -1435,7 +1564,7 @@ msgid "Repeat every"
 msgstr "Herhalen elke"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "Einde"
 
@@ -1476,55 +1605,57 @@ msgid_plural "Years"
 msgstr[0] "Jaar"
 msgstr[1] "Jaren"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:69
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:78
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:76
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:85
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:606
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 msgid "Date"
 msgstr "Datum"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:73
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:80
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:88
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:225
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:229
 msgid "The date you plan to work on this task"
 msgstr "De datum waarop u van plan bent aan deze taak te werken"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:144
 msgid "Remove date"
 msgstr "Datum verwijderen"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:186
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:224
 msgid "When do you plan to work on this?"
 msgstr "Wanneer bent u van plan aan deze taak te werken?"
 
-#: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:135
+#: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:141
 msgid "Set Deadline"
 msgstr "Deadline instellen"
 
-#: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:90
-#: core/Widgets/DeadlineButton.vala:97 core/Widgets/DeadlineButton.vala:104
-#: core/Widgets/DeadlineButton.vala:139
+#: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:96
+#: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
+#: core/Widgets/DeadlineButton.vala:146
 msgid "The latest date to complete this task"
 msgstr "De laatste datum om deze taak af te ronden"
 
-#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:157
+#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:166
 msgid "What is the latest date to complete this?"
 msgstr "Wat is de laatste dag om dit af te ronden?"
 
-#: core/Widgets/DeadlineButton.vala:218
+#: core/Widgets/DeadlineButton.vala:227
 msgid "In 3 days"
 msgstr "In 3 dagen"
 
-#: core/Widgets/DeadlineButton.vala:220
+#: core/Widgets/DeadlineButton.vala:229
 msgid "In 2 weeks"
 msgstr "In 2 weken"
 
-#: core/Widgets/DeadlineButton.vala:221
+#: core/Widgets/DeadlineButton.vala:230
 msgid "In a month"
 msgstr "In een maand"
 
-#: core/Widgets/LabelPicker/LabelButton.vala:81
-#: core/Widgets/LabelPicker/LabelButton.vala:135
+#: core/Widgets/LabelPicker/LabelButton.vala:82
+#: core/Widgets/LabelPicker/LabelButton.vala:136
 msgid "Select Labels"
 msgstr "Labels selecteren"
 
@@ -1533,7 +1664,11 @@ msgstr "Labels selecteren"
 msgid "Label not found: Create '%s'"
 msgstr "Label niet gevonden: Maak '%s'"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:74
+#: core/Widgets/LabelPicker/LabelRow.vala:99
+msgid "Excluded"
+msgstr ""
+
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
 "Your list of filters will show up here. Create one by entering the name and "
 "pressing the Enter key."
@@ -1542,79 +1677,83 @@ msgstr ""
 "geven en op Enter te drukken."
 
 # # c-format
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:75
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:104
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:64
 #, c-format
 msgid "Create '%s'"
 msgstr "'%s' aanmaken"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:93
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:125
 msgid "Your list of filters will show up here."
 msgstr "Je filters zullen hier getoond worden."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:97
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:129
 #: core/Widgets/SectionPicker/SectionPicker.vala:39
 #: src/Dialogs/CompletedTasks.vala:63
 msgid "Search"
 msgstr "Zoeken"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:97
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:129
 msgid "Search or Create"
 msgstr "Zoeken of Aanmaken"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:108
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:140
 msgid "Hide unused labels"
 msgstr "Verberg ongebruikte labels"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:316
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:399
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:383
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:662
 msgid "No Labels"
 msgstr "Geen Labels"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:391
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
+msgid "Label color"
+msgstr "Labelkleur"
+
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:652
 msgid "All Hidden"
 msgstr "Alles Verborgen"
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:392
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:653
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Alle labels zijn door het filter verborgen. Schakel het filter uit om ze te "
 "zien."
 
-#: core/Widgets/LabelPicker/LabelsPickerCore.vala:397
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:660
 msgid "Press Enter to create and assign it"
 msgstr "Druk op Enter om het aan te maken en toe te voegen"
 
-#: core/Widgets/MarkdownEditor.vala:99 src/Layouts/ItemRow.vala:2092
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2204
 msgid "Task description"
 msgstr "Taakomschrijving"
 
-#: core/Widgets/MarkdownEditor.vala:1427
+#: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
 msgstr "Link verwijderen"
 
-#: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
-#: core/Widgets/PriorityButton.vala:200
+#: core/Widgets/PriorityButton.vala:96 core/Widgets/PriorityButton.vala:137
+#: core/Widgets/PriorityButton.vala:202
 msgid "Priority 4: None"
 msgstr "Prioriteit 4: geen"
 
-#: core/Widgets/PriorityButton.vala:126 core/Widgets/PriorityButton.vala:182
+#: core/Widgets/PriorityButton.vala:128 core/Widgets/PriorityButton.vala:184
 msgid "Priority 1: High"
 msgstr "Prioriteit 1: hoog"
 
-#: core/Widgets/PriorityButton.vala:129
+#: core/Widgets/PriorityButton.vala:131
 msgid "Priority 2: Medium"
 msgstr "Prioriteit 2: gemiddeld"
 
-#: core/Widgets/PriorityButton.vala:132
+#: core/Widgets/PriorityButton.vala:134
 msgid "Priority 3: Low"
 msgstr "Prioriteit 3: laag"
 
-#: core/Widgets/PriorityButton.vala:188
+#: core/Widgets/PriorityButton.vala:190
 msgid "Priority 1: Medium"
 msgstr "Prioriteit 1: gemiddeld"
 
-#: core/Widgets/PriorityButton.vala:194
+#: core/Widgets/PriorityButton.vala:196
 msgid "Priority 1: Low"
 msgstr "Prioriteit 1: laag"
 
@@ -1624,7 +1763,7 @@ msgstr "Je secties zullen hier getoond worden."
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:88
+#: core/Widgets/SectionPicker/SectionButton.vala:89
 #: core/Widgets/SectionPicker/SectionPicker.vala:96
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
@@ -1636,60 +1775,70 @@ msgid "Type a search"
 msgstr "Zoekterm ingeven"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:110
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:98
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:126
+#: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "Herinneringen"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:112
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:100
 msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr ""
 "Je herinneringen zullen hier getoond worden. Voeg er één toe via de '+'-knop."
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:158
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:146
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:192
 msgid "Add Reminder"
 msgstr "Herinnering toevoegen"
 
 # # c-format
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:208
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:196
 msgid "In 5 minutes"
 msgstr "Binnen 5 minuten"
 
 # # c-format
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:209
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:197
 msgid "In 15 minutes"
 msgstr "Binnen 15 minuten"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:210
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:198
 msgid "In 30 minutes"
 msgstr "Binnen 30 minuten"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:211
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:199
 msgid "In 1 hour"
 msgstr "Binnen 1 uur"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:212
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:200
 msgid "In 3 hours"
 msgstr "Binnen 3 uren"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:213
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:201
 msgid "In 6 hours"
 msgstr "Binnen 6 uren"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:270
-msgid "Choose a time in the future"
-msgstr ""
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:242
+msgid "Suggestions"
+msgstr "Suggesties"
 
-#: core/Widgets/ReminderPicker/ReminderPicker.vala:279
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:258
+msgid "Choose a time in the future"
+msgstr "Kies een tijdstip in de toekomst"
+
+#: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr ""
+msgstr "Je hebt al een herinnering op dat tijdstip"
+
+#: core/Widgets/ReminderPicker/ReminderRow.vala:76
+msgid "Will remind you again when the task repeats"
+msgstr "Je wordt opnieuw herinnerd zodra de taak zich herhaalt"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
 msgstr "Onderverdeling instellen"
 
-#: core/Widgets/SectionPicker/SectionButton.vala:40
+#: core/Widgets/SectionPicker/SectionButton.vala:41
 msgid "Select Section"
 msgstr "Onderverdeling selecteren"
 
@@ -1701,18 +1850,18 @@ msgstr "Status instellen"
 msgid "Status"
 msgstr "Status"
 
-#: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
-#: core/Widgets/StatusButton.vala:114
+#: core/Widgets/StatusButton.vala:45 core/Widgets/StatusButton.vala:78
+#: core/Widgets/StatusButton.vala:116
 msgid "To Do"
 msgstr "Open"
 
-#: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
-#: src/Layouts/ItemBoard.vala:828 src/Layouts/ItemRow.vala:1268
-#: src/Services/Notification.vala:98
+#: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:200
 msgid "Complete"
 msgstr "Afgerond"
 
-#: src/App.vala:185
+#: src/App.vala:241
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
@@ -1721,7 +1870,7 @@ msgstr ""
 "het sluiten van het venster zodat meldingen verstuurd kunnen worden."
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:473
 msgid "Calendar Sync"
 msgstr "Kalendersynchronisatie"
 
@@ -1824,12 +1973,13 @@ msgid "No completed tasks yet."
 msgstr "Nog geen afgeronde taken."
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:876
+#: src/Views/Filter.vala:789 src/Views/Project/Project.vala:558
+#: src/Views/Project/Project.vala:680
 msgid "Delete All Completed Tasks"
 msgstr "Alle afgeronde taken verwijderen"
 
 # # c-format
-#: src/Dialogs/CompletedTasks.vala:165
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:561
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1841,20 +1991,20 @@ msgstr[1] ""
 "Dit zal %d afgeronde taken en hun onderliggende subtaken uit project %s "
 "verwijderen"
 
-#: src/Dialogs/CompletedTasks.vala:322 src/Views/Filter.vala:992
-#: src/Views/Project/Project.vala:656 src/Views/Scheduled/Scheduled.vala:276
-#: src/Views/Today.vala:910
+#: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
+#: src/Views/Project/Project.vala:716 src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Today.vala:925
 msgid "Filter By"
 msgstr "Filteren op"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:821
-#: src/Layouts/ItemRow.vala:1261 src/Views/Filter.vala:949
-#: src/Views/Filter.vala:1085 src/Views/Project/Project.vala:578
-#: src/Views/Project/Project.vala:749
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:627
+#: src/Views/Project/Project.vala:825
 msgid "No Date"
 msgstr "Geen datum"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:90
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:100
 msgid "Done"
 msgstr "Toepassen"
 
@@ -1862,7 +2012,7 @@ msgstr "Toepassen"
 msgid "Next Week"
 msgstr "Volgende week"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1412
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Geschiedenis wijzigen"
@@ -1905,16 +2055,20 @@ msgstr "Label toevoegen"
 msgid "Update Label"
 msgstr "Label bewerken"
 
-#: src/Dialogs/LabelPicker.vala:62
+#: src/Dialogs/LabelPicker.vala:69
 msgid "Filter"
 msgstr "Filteren"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:797
+#: src/Dialogs/LabelPicker.vala:79
+msgid "Right-click a label to exclude it"
+msgstr ""
+
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
 msgid "Archived Projects"
 msgstr "Gearchiveerde projecten"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:610
-#: src/Layouts/SectionRow.vala:702 src/Views/Project/Project.vala:392
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 msgid "Manage Sections"
 msgstr "Onderverdelingen beheren"
 
@@ -1922,87 +2076,90 @@ msgstr "Onderverdelingen beheren"
 msgid "You can sort your sections by dragging and dropping"
 msgstr "Je kan onderverdelingen sorteren door te slepen"
 
-#: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:46
-#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:359
-#: src/Views/Project/Project.vala:390
+#: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
+#: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
+#: src/Views/Project/Project.vala:403
 msgid "New Section"
 msgstr "Nieuwe onderverdeling"
 
 #: src/Dialogs/ManageSectionOrder.vala:88
 msgid "No Sections"
-msgstr ""
+msgstr "Geen onderverdelingen"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
 msgid "Add a section to organize your tasks"
-msgstr ""
+msgstr "Voeg een onderverdeling toe om je taken te organiseren"
 
 #: src/Dialogs/ManageSectionOrder.vala:100
 msgid "Archived"
 msgstr "Gearchiveerd"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:35
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:69
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:73
 #: src/Dialogs/Preferences/PreferencesWindow.vala:49
 msgid "Accounts"
 msgstr "Accounts"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:65
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:69
 msgid "Add Source"
 msgstr "Bron toevoegen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:73
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
 msgstr ""
+"Bronnen van taken om mee te synchroniseren. Sleep om de volgorde te wijzigen."
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:97
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
 msgstr "Postvak-pagina"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:227
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "Gedetecteerde accounts"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:234
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
-msgstr ""
+msgstr "Accounts geconfigureerd via GNOME Online Accounts"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:282
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
 #, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
 msgstr[0] ""
+"%d account beschikbaar om te importeren vanuit GNOME Online Accounts"
 msgstr[1] ""
+"%d accounts beschikbaar om te importeren vanuit GNOME Online Accounts"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:326
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "Importeren"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:411
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:778
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
 msgid "Planify is syncing your tasks, this may take a few moments"
 msgstr "Planify synchroniseert je taken, even geduld"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:484
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
 msgstr "SSL-verificatie staat uit"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:494
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
 msgstr "Aanmelding verlopen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:512
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
 msgstr "Accountmigratie vereist"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:516
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:524
 msgid "Reconnect"
 msgstr "Opnieuw verbinden"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:634
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:642
 msgid "Cannot Hide This Account"
 msgstr "Dit account kan niet worden verborgen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:635
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:643
 msgid ""
 "This account contains your current Inbox project. Please change your Inbox "
 "project first."
@@ -2010,57 +2167,92 @@ msgstr ""
 "Deze account bevat je huidige postvak-project. Gelieve je postvak-project "
 "eerst te wijzigen."
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:639
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:319
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 msgid "Change Inbox"
 msgstr "Postvak veranderen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:748
+#: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:756
 msgid "Syncing…"
 msgstr "Synchroniseren…"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:56
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
 msgstr "Verbind met CalDAV"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:61
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
+"Verbind met elke CalDAV-compatibele server om je taken te synchroniseren"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:77
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:73
 msgid "Server URL"
 msgstr "Server-URL"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:80
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:81
 msgid "Username"
 msgstr "Gebruikersnaam"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:83
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:84
 msgid "Password"
 msgstr "Wachtwoord"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:94
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:95
 msgid "Calendar Home URL"
 msgstr "Home-URL kalender"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:104
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:106
 msgid "Advanced"
 msgstr "Geavanceerd"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:119
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:137
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Show advanced options"
 msgstr "Toon geavanceerde opties"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:137
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
 msgstr "Verberg geavanceerd opties"
 
-#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:141
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:108
+#: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
 msgid "Log In"
 msgstr "Aanmelden"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
+msgid "Connect to Google Tasks"
+msgstr "Verbinden met Google Tasks"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
+msgid "Sign in with your Google account in the browser to sync your tasks"
+msgstr ""
+"Meld je aan met je Google-account in de browser om je taken te synchroniseren"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
+msgid "Sign in with Browser"
+msgstr "Aanmelden met browser"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
+msgid "Your tasks are stored on this device and in your Google account."
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+msgid "Privacy Policy"
+msgstr "Privacy-verklaring"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:127
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:254
+msgid "Waiting for login…"
+msgstr "Wachten op inloggen…"
+
+#: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
+msgid ""
+"Finish signing in in your browser. You can close the tab when it's done."
+msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
@@ -2078,218 +2270,235 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Verbinden met Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
+"Aanmelden met je Nextcloud-account om taken te synchroniseren via CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:78
 msgid "https://cloud.example.com"
-msgstr ""
+msgstr "https://cloud.example.com"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:83
 msgid "https://example.com/nextcloud"
-msgstr ""
+msgstr "https://example.com/nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:100
 msgid "URL examples"
-msgstr ""
+msgstr "URL-voorbeelden"
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:269
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
-msgstr ""
+msgstr "Nextcloud Deck gedetecteerd"
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:270
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:285
 msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
+"Nextcloud Deck is beschikbaar op deze server. Wil je integratie met Deck "
+"inschakelen om je borden en kaarten rechtstreeks via Planify te beheren?"
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:273
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
-msgstr ""
+msgstr "Niet nu"
 
-#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:274
+#: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
-msgstr ""
+msgstr "Deck inschakelen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:29
-#: src/Dialogs/Project.vala:181
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:31
+#: src/Dialogs/Project.vala:183
 msgid "Source"
 msgstr "Bron"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:74
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:82
 msgid "Display Name"
 msgstr "Weergavenaam"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:80
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:88
 msgid "Sync Server"
 msgstr "Met server synchroniseren"
 
-# Assumed error "Planner" -> "Planify"
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:83
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account account every 15 minutes"
+"account every 15 minutes"
 msgstr ""
-"Activeer deze instelling om Planify elke 15 minuten automatisch te laten "
-"synchroniseren met je account"
+"Activeer deze instelling zodat Planify automatisch elke 15 minuten met je "
+"account kan synchroniseren"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:96
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
 msgstr "Laatste synchronisatie"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:116
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:117
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr ""
+msgstr "Synchroniseer borden en kaarten vanuit Nextcloud Deck"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:136
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr ""
+msgstr "Nextcloud Deck is niet beschikbaar op deze server"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:152
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:214
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:259
 msgid "Delete Source"
 msgstr "Bron verwijderen"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:197
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:271
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:242
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:328
 msgid "Delete Source?"
 msgstr "Bron verwijderen?"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:314
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
+msgid "Apply Certificate"
+msgstr "Certificaat toepassen"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
+#, c-format
+msgid "Invalid certificate: %s"
+msgstr "Ongeldig certificaat: %s"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
+msgid "Client certificate updated"
+msgstr "Clientcertificaat bijgewerkt"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
+msgid "Client certificate removed"
+msgstr "Clientcertificaat verwijderd"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
 msgstr "Deze bron kan niet worden verwijderd"
 
-#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:315
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:436
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
 msgstr ""
 "Deze bron bevat je huidige Inbox-project. Wijzig eerst je Inbox-project."
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
 msgstr "Verbinden met Todoist"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:94
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:93
 msgid "Sign in with your Todoist account to sync your tasks"
 msgstr "Meld je aan met je Todoist-account om je taken te synchroniseren"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:101
-msgid "Sign in with Browser"
-msgstr "Aanmelden met browser"
-
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:113
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:112
 msgid "Use API Token instead"
 msgstr "Gebruik in plaats daarvan een API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:155
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:154
 msgid "API Token"
-msgstr ""
+msgstr "API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:160
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:159
 msgid "Connect using your personal Todoist API token"
-msgstr ""
+msgstr "Maak verbinding met je persoonlijke Todoist API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:176
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:175
 msgid "Paste your API token"
-msgstr ""
+msgstr "Plak je API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:181
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:180
 msgid "Connect"
-msgstr ""
+msgstr "Verbinden"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:188
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:187
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
 msgstr "1. Ga naar Todoist → Instellingen → Integraties → Ontwikkelaar"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:193
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:192
 msgid "2. Copy your API token"
-msgstr ""
+msgstr "2. Kopieer je API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:198
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:197
 msgid "3. Paste it in the field above"
 msgstr "3. Plak dit in het bovenstaande veld"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:216
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:215
 msgid "How to get your token"
-msgstr ""
+msgstr "Zo verkrijg je je API-token"
 
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:255
-msgid "Waiting for login…"
-msgstr "Wachten op inloggen…"
-
-#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:292
+#: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:291
 msgid "Synchronizing…"
 msgstr "Synchroniseren…"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:38
-#: src/Dialogs/Preferences/PreferencesWindow.vala:111
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:53
-msgid "Use System Settings"
-msgstr "Systeeminstellingen volgen"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:68
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "Donkerblauw"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
-msgstr ""
+msgstr "Systeemaccentkleur gebruiken"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:78
-msgid "Select theme"
-msgstr "Thema selecteren"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:88
-msgid "Light Style"
-msgstr "Lichte stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:89
-msgid "Clean light theme"
-msgstr "Strak licht thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:105
-msgid "Dark Style"
-msgstr "Donkere stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:106
-msgid "Elegant dark theme"
-msgstr "Elegant donker thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:122
-msgid "Dark Blue Style"
-msgstr "Donkerblauwe stijl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:123
-msgid "Professional blue theme"
-msgstr "Professioneel blauw thema"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:139
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
-msgstr ""
+msgstr "Accentkleur"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:145
-msgid "Custom themes are not available when using the system light theme"
-msgstr ""
-"Gepersonaliseerde thema's zijn niet beschikbaar wanneer systeemweergave "
-"wordt gebruikt"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:183
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Lettergrootte"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:34
-#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Backup.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Back-ups"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:44
+#: src/Dialogs/Preferences/Pages/Backup.vala:49
 msgid ""
 "Never worry about losing your data. You can create backups of your active "
 "projects, tasks and comments and import them later."
@@ -2297,112 +2506,114 @@ msgstr ""
 "Wees niet ongerust over dataverlies. Je kan altijd back-ups van je actieve "
 "projecten, taken en opmerkingen maken en deze later weer importeren."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:55
+#: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Backup.vala:56
-msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "Automatische dagelijkse back-up"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
-msgid "Backups to Keep"
-msgstr ""
+msgid "Creates a backup every day at midnight"
+msgstr "Maakt elke dag om middernacht een back-up"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:62
+#: src/Dialogs/Preferences/Pages/Backup.vala:66
+msgid "Backups to Keep"
+msgstr "Aantal te bewaren back-ups"
+
+#: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
 msgstr ""
+"Oudere back-ups worden automatisch verwijderd. Bij 0 worden alle back-ups "
+"bewaard"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:70
+#: src/Dialogs/Preferences/Pages/Backup.vala:75
 msgid "Create Backup"
 msgstr "Back-up maken"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:74
+#: src/Dialogs/Preferences/Pages/Backup.vala:79
 msgid "Import Backup"
 msgstr "Back-up importeren"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:76
+#: src/Dialogs/Preferences/Pages/Backup.vala:81
 msgid "Backup Files"
 msgstr "Bestanden back-uppen"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:79
+#: src/Dialogs/Preferences/Pages/Backup.vala:84
 msgid "No backups found, create one clicking the button above."
 msgstr "Geen back-ups teruggevonden, maak er één aan via de '+'-knop."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:88
-msgid "Open backup folder"
-msgstr ""
-
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
+msgid "Open backup folder"
+msgstr "Open back-up map"
+
+#: src/Dialogs/Preferences/Pages/Backup.vala:98
 msgid "Backup Location"
-msgstr ""
+msgstr "Back-up locatie"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:132
+#: src/Dialogs/Preferences/Pages/Backup.vala:137
 msgid "Extra Backup Locations"
-msgstr ""
+msgstr "Extra back-uplocaties"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:135
+#: src/Dialogs/Preferences/Pages/Backup.vala:140
 msgid "No extra locations added yet."
-msgstr ""
+msgstr "Nog geen extra locaties toegevoegd."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:147
+#: src/Dialogs/Preferences/Pages/Backup.vala:152
 msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
-msgstr ""
+msgstr "Na elke back-up worden ook kopieën opgeslagen in deze mappen."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:156
+#: src/Dialogs/Preferences/Pages/Backup.vala:161
 msgid "Migrate"
 msgstr "Migreren"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:158
+#: src/Dialogs/Preferences/Pages/Backup.vala:163
 msgid "Migrate From Planner"
 msgstr "Migreren van Planner"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:212
+#: src/Dialogs/Preferences/Pages/Backup.vala:217
 msgid "The Backup was created successfully."
 msgstr "De back-up werd met succes aangemaakt."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:229
+#: src/Dialogs/Preferences/Pages/Backup.vala:234
 msgid "Tasks Migrate Successfully"
 msgstr "Taken succesvol gemigreerd"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:233
+#: src/Dialogs/Preferences/Pages/Backup.vala:238
 msgid "The database file does not exist."
 msgstr "Het database-bestand bestaat niet."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:369
+#: src/Dialogs/Preferences/Pages/Backup.vala:419
 msgid "Selected file is invalid"
 msgstr "Geselecteerd bestand is ongeldig"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:467
+#: src/Dialogs/Preferences/Pages/Backup.vala:524
 msgid "Download"
 msgstr "Downloaden"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:603
-#: src/Dialogs/Preferences/Pages/Backup.vala:644
-#: src/Dialogs/Preferences/Pages/Backup.vala:703
+#: src/Dialogs/Preferences/Pages/Backup.vala:669
+#: src/Dialogs/Preferences/Pages/Backup.vala:710
+#: src/Dialogs/Preferences/Pages/Backup.vala:769
 msgid "Restore Backup"
 msgstr "Back-up terugzetten"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:615 src/Dialogs/Project.vala:450
+#: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
 msgid "Sources"
 msgstr "Bronnen"
 
 # Maybe just "Hinzufügen" because of space issues
-#: src/Dialogs/Preferences/Pages/Backup.vala:627
+#: src/Dialogs/Preferences/Pages/Backup.vala:693
 msgid "To-Dos"
 msgstr "To-do's"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:688
+#: src/Dialogs/Preferences/Pages/Backup.vala:754
 msgid "This will replace all your current data"
-msgstr ""
+msgstr "Hiermee worden al je huidige gegevens vervangen"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:697
+#: src/Dialogs/Preferences/Pages/Backup.vala:763
 msgid "Restore backup"
 msgstr "Back-up terugzetten"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:698
+#: src/Dialogs/Preferences/Pages/Backup.vala:764
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
@@ -2411,20 +2622,20 @@ msgstr ""
 "en vervangen met die uit de back-up."
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "Kalenderevenementen"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:41
 msgid "Show Calendar Events"
-msgstr ""
+msgstr "Agenda-afspraken weergeven"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:42
 msgid "Display events from your calendars in Planify"
-msgstr ""
+msgstr "Toon afspraken uit je agenda's in Planify"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "Doneren"
 
@@ -2486,102 +2697,197 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "Jouw bijdrage helpt Planify levend te houden."
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "Algemeen"
 
-#: src/Dialogs/Preferences/Pages/General.vala:36
-msgid "Custom Sort Order"
-msgstr "Aangepaste volgorde"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "New Task Position"
+msgstr "Positie nieuwe taken"
 
-#: src/Dialogs/Preferences/Pages/General.vala:37 src/Views/Filter.vala:930
-#: src/Views/Project/Project.vala:557 src/Views/Scheduled/Scheduled.vala:232
-#: src/Views/Today.vala:842
-msgid "Alphabetically"
-msgstr "Alfabetisch"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "Start"
+msgstr "Begin"
 
-#: src/Dialogs/Preferences/Pages/General.vala:40
-msgid "Sort by"
-msgstr "Sorteren op"
+#: src/Dialogs/Preferences/Pages/General.vala:43
+msgid "Default Priority"
+msgstr "Standaardprioriteit"
 
-#: src/Dialogs/Preferences/Pages/General.vala:45
-msgid "Ascending"
-msgstr "Oplopend"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 1"
+msgstr "Prioriteit 1"
 
-#: src/Dialogs/Preferences/Pages/General.vala:46
-msgid "Descending"
-msgstr "Aflopend"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 2"
+msgstr "Prioriteit 2"
+
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 3"
+msgstr "Prioriteit 3"
+
+#: src/Dialogs/Preferences/Pages/General.vala:48
+msgid "Complete Instantly"
+msgstr "Onmiddellijk afronden"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
-msgid "Ordered"
-msgstr "Gesorteerd"
+msgid "Complete with Undo"
+msgstr "Afronden met mogelijkheid ongedaan te maken"
 
-#: src/Dialogs/Preferences/Pages/General.vala:60
-msgid "DE Integration"
-msgstr "DE-integratie"
+#: src/Dialogs/Preferences/Pages/General.vala:52
+msgid "Task Completion"
+msgstr "Taakafrondingsmodus"
 
-#: src/Dialogs/Preferences/Pages/General.vala:69
-msgid "Run on Startup"
-msgstr "Mee opstarten met systeem"
+#: src/Dialogs/Preferences/Pages/General.vala:53
+msgid "Choose how tasks behave when marked as complete"
+msgstr "Bepaal hoe taken zich gedragen wanneer ze afgerond worden"
+
+#: src/Dialogs/Preferences/Pages/General.vala:68
+msgid "Cross Out Completed Tasks"
+msgstr "Afgeronde taken doorstrepen"
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
-msgid "Launch Planify automatically when you start your computer"
-msgstr ""
+msgid "Always Show Completed Sub-Tasks"
+msgstr "Afgeronde subtaken altijd tonen"
 
-#: src/Dialogs/Preferences/Pages/General.vala:82
-msgid "Run in Background"
-msgstr "Op de achtergrond draaien"
+#: src/Dialogs/Preferences/Pages/General.vala:71
+msgid "Keep all completed subtasks visible without collapsing them"
+msgstr "Houd alle afgeronde subtaken zichtbaar zonder ze in te klappen"
 
-#: src/Dialogs/Preferences/Pages/General.vala:83
-msgid "Keep Planify running in the system tray when closing the window"
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Task Complete Tone"
+msgstr "Tint afgeronde taak"
+
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Play a sound when tasks are completed"
+msgstr "Geluid afspelen bij afronden van taken"
+
+#: src/Dialogs/Preferences/Pages/General.vala:80
+msgid "Single Task Focus Mode"
+msgstr "Concentratiemodus één taak"
+
+#: src/Dialogs/Preferences/Pages/General.vala:81
+msgid "Allow only one task to be expanded at a time in list view"
+msgstr "Altijd slechts één taak tegelijk uitgeklapt houden in lijstweergave"
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
-msgid "GNOME Shell Search"
-msgstr ""
+msgid "Open Tasks in Sidebar View"
+msgstr "Taken in zijbalk openen"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
+msgid ""
+"Always display task details in the sidebar instead of expanding in list view."
+msgstr ""
+"Taakdetails als weergeven in de zijbalk i.p.v. de lijstweergave te vergroten."
+
+#: src/Dialogs/Preferences/Pages/General.vala:96
+msgid "Always Show Details Sidebar"
+msgstr "Zijbalk met details altijd tonen"
+
+#: src/Dialogs/Preferences/Pages/General.vala:97
+msgid ""
+"Keep the details sidebar always visible for faster task navigation, without "
+"repeatedly opening and closing it"
+msgstr ""
+"Houd de zijbalk altijd zichtbaar om eenvoudiger te wisselen tussen taken, "
+"zodat je deze niet steeds opnieuw moet openen"
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Enable Markdown Formatting"
+msgstr "Markdown-formattering inschakelen"
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Toggle Markdown support for tasks on or off"
+msgstr ""
+"Of Markdown-ondersteuning in taken in- of uitgeschakeld dient te worden"
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Enable Spell Checking"
+msgstr "Spellingscontrole inschakelen"
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Check spelling in task descriptions and notes"
+msgstr "Spelling in taakbeschrijvingen en -notities controleren"
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:147
+msgid "Date and Time"
+msgstr "Datum en tijd"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "Clock Format"
+msgstr "Klokformaat"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "24h"
+msgstr "24-uur"
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "12h"
+msgstr "12-uur"
+
+#: src/Dialogs/Preferences/Pages/General.vala:151
+msgid "Start of the Week"
+msgstr "Start van de week"
+
+#: src/Dialogs/Preferences/Pages/General.vala:156
+msgid "Smart Date Recognition"
+msgstr "Slimme datumherkenning"
+
+#: src/Dialogs/Preferences/Pages/General.vala:157
+msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
+msgstr "Detecteert automatisch datums zoals \"morgen\" of \"volgende week\""
+
+#: src/Dialogs/Preferences/Pages/General.vala:168
+msgid "Run on Startup"
+msgstr "Mee opstarten met systeem"
+
+#: src/Dialogs/Preferences/Pages/General.vala:168
+msgid "Launch Planify automatically when you start your computer"
+msgstr "Start Planify automatisch wanneer je je computer opstart"
+
+#: src/Dialogs/Preferences/Pages/General.vala:171
+msgid "Run in Background"
+msgstr "Op de achtergrond draaien"
+
+#: src/Dialogs/Preferences/Pages/General.vala:171
+msgid "Keep Planify running in the system tray when closing the window"
+msgstr ""
+"Laat Planify actief blijven in het systeemvak wanneer je het venster sluit"
+
+#: src/Dialogs/Preferences/Pages/General.vala:177
+msgid "GNOME Shell Search"
+msgstr "Zoeken via GNOME Shell"
+
+#: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:97
-msgid "Date and Time"
-msgstr "Datum en tijd"
-
-#: src/Dialogs/Preferences/Pages/General.vala:100
-msgid "24h"
-msgstr "24-uur"
-
-#: src/Dialogs/Preferences/Pages/General.vala:101
-msgid "12h"
-msgstr "12-uur"
-
-#: src/Dialogs/Preferences/Pages/General.vala:104
-msgid "Clock Format"
-msgstr "Klokformaat"
-
-#: src/Dialogs/Preferences/Pages/General.vala:120
-msgid "Start of the Week"
-msgstr "Start van de week"
-
-#: src/Dialogs/Preferences/Pages/General.vala:132
-msgid "Smart Date Recognition"
-msgstr "Slimme datumherkenning"
-
-#: src/Dialogs/Preferences/Pages/General.vala:133
-msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr "Detecteert automatisch datums zoals \"morgen\" of \"volgende week\""
+"Zoek rechtstreeks vanuit GNOME Shell naar taken en projecten. Schakel dit in "
+"via Instellingen → Zoeken"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "Startpagina"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Snel toevoegen"
 
@@ -2601,7 +2907,7 @@ msgstr ""
 "Ga naar Instellingen → Toetsenbord → Sneltoetsen bekijken en aanpassen → "
 "Aangepaste sneltoets, en voeg een sneltoets toe met onderstaande inhoud:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -2628,7 +2934,7 @@ msgid "The command was copied to the clipboard"
 msgstr "Het commando werd naar het klembord gekopieerd"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "Zijbalk"
 
@@ -2652,322 +2958,199 @@ msgstr "Filters in een eenvoudige lijst tonen i.p.v. een tabel"
 msgid "Show in Sidebar"
 msgstr "In zijbalk tonen"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:88
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+msgid "Custom Sort Order"
+msgstr "Aangepaste volgorde"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
+msgid "Alphabetically"
+msgstr "Alfabetisch"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+msgid "Sort by"
+msgstr "Sorteren op"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+msgid "Ascending"
+msgstr "Oplopend"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+msgid "Descending"
+msgstr "Aflopend"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+msgid "Ordered"
+msgstr "Gesorteerd"
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "Je kan je weergaves sorteren door drag-'n-drop"
 
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:90
-msgid "Task Settings"
-msgstr "Taakinstellingen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
-msgid "Complete Instantly"
-msgstr "Onmiddellijk afronden"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
-msgid "Complete with Undo"
-msgstr "Afronden met mogelijkheid ongedaan te maken"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
-msgid "Task Completion"
-msgstr "Taakafrondingsmodus"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
-msgid "Choose how tasks behave when marked as complete"
-msgstr "Bepaal hoe taken zich gedragen wanneer ze afgerond worden"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
-msgid "Priority 1"
-msgstr "Prioriteit 1"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
-msgid "Priority 2"
-msgstr "Prioriteit 2"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
-msgid "Priority 3"
-msgstr "Prioriteit 3"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
-msgid "Default Priority"
-msgstr "Standaardprioriteit"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
-msgid "Cross Out Completed Tasks"
-msgstr "Afgeronde taken doorstrepen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
-msgid "Start"
-msgstr "Begin"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
-msgid "New Task Position"
-msgstr "Positie nieuwe taken"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
-msgid "Always Show Completed Sub-Tasks"
-msgstr "Afgeronde subtaken altijd tonen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
-msgid "Keep all completed subtasks visible without collapsing them"
-msgstr "Houd alle afgeronde subtaken zichtbaar zonder ze in te klappen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
-msgid "Task Complete Tone"
-msgstr "Tint afgeronde taak"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
-msgid "Play a sound when tasks are completed"
-msgstr "Geluid afspelen bij afronden van taken"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
-msgid "Open Tasks in Sidebar View"
-msgstr "Taken in zijbalk openen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
-msgid ""
-"Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
-"Taakdetails als weergeven in de zijbalk i.p.v. de lijstweergave te vergroten."
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
-msgid "Single Task Focus Mode"
-msgstr "Concentratiemodus één taak"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
-msgid "Allow only one task to be expanded at a time in list view"
-msgstr "Altijd slechts één taak tegelijk uitgeklapt houden in lijstweergave"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
-msgid "Enable Markdown Formatting"
-msgstr "Markdown-formattering inschakelen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
-msgid "Toggle Markdown support for tasks on or off"
-msgstr ""
-"Of Markdown-ondersteuning in taken in- of uitgeschakeld dient te worden"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
-msgid "Always Show Details Sidebar"
-msgstr "Zijbalk met details altijd tonen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
-msgid ""
-"Keep the details sidebar always visible for faster task navigation, without "
-"repeatedly opening and closing it"
-msgstr ""
-"Houd de zijbalk altijd zichtbaar om eenvoudiger te wisselen tussen taken, "
-"zodat je deze niet steeds opnieuw moet openen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
-msgid "Enable Spell Checking"
-msgstr "Spellingscontrole inschakelen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
-msgid "Check spelling in task descriptions and notes"
-msgstr "Spelling in taakbeschrijvingen en -notities controleren"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
-#: src/Dialogs/Project.vala:235
-msgid "Enabled"
-msgstr "Ingeschakeld"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
-msgid "Automatic reminders"
-msgstr "Automatische herinneringen"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
-msgid ""
-"When enabled, a reminder before the task’s due time will be added by default."
-msgstr ""
-"Wanneer ingeschakeld zal er standaard een herinnering ingesteld worden "
-"vooraleer de deadline van de taak afloopt."
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:771
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
 msgid "Preferences"
 msgstr "Voorkeuren"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr "Synchroniseer met je favoriete providers"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "De pagina instellen die getoond wordt bij het opstarten"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
-msgid "Customize to your liking"
-msgstr "Planify naar wens aanpassen"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
+msgid "Tasks, reminders, dates and system"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "Pas de zijbalk aan"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
+msgstr "Beheer welke agenda's worden weergegeven"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:137
-msgid "Adding to-do's from anywhere"
-msgstr "Taken van eender waar toevoegen"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:148
-msgid "Backup or migrate from Planner."
-msgstr "Back-up maken of migreren van Planner."
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "Voorbeeldproject aanmaken"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Leer stap voor stap hoe de applicatie werkt via een voorbeeldproject"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Wil je me trakteren op een koffie?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "Probleem rapporteren of uitbreiding aanvragen"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "Deel bugs of ideeën via GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "Geraak betrokken"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:224
-msgid "Reach Us"
-msgstr "Bereik ons"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:230
-msgid "Contact Us"
-msgstr "Contacteer ons"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:231
-msgid "Request a feature or ask us anything"
-msgstr "Stel een nieuwe functionaliteit voor of stel ons een vraag"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:247
-msgid "Tweet Us"
-msgstr "Tweet ons"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:248
-#: src/Dialogs/Preferences/PreferencesWindow.vala:278
-msgid "Share some love"
-msgstr "Deel in de liefde"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:262
-msgid "Discord"
-msgstr "Discord"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:263
-msgid "Discuss and share your feedback"
-msgstr "Bespreek en deel je feedback"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:277
-msgid "Mastodon"
-msgstr "Mastodon"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:302
-msgid "Privacy Policy"
-msgstr "Privacy-verklaring"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr "We weten niets over jou"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr "App-data verwijderen"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr "Contacteer ons"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr "Stel een nieuwe functionaliteit voor of stel ons een vraag"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr "Deel in de liefde"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "Tweet ons"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr "Discord"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr "Bespreek en deel je feedback"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "Een voorbeeldproject werd aangemaakt"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "Alle data verwijderen?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Verwijdert permanent al je lijsten, taken, en herinneringen"
 
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "M"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "Synchroniseer met je favoriete providers"
 
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "T"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "W"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "F"
-msgstr ""
-
-#: src/Dialogs/ProductivityReport/HeatMap.vala:34
-msgid "S"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
-msgstr ""
+msgstr "Laatste 8 weken"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:119
 #, c-format
 msgid "%d task"
 msgid_plural "%d tasks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d taak"
+msgstr[1] "%d taken"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:774
+#: src/MainWindow.vala:859
 msgid "Summary & Productivity"
-msgstr ""
+msgstr "Overzicht en productiviteit"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:87
 msgid "Use Scheduled Tasks as Goal"
-msgstr ""
+msgstr "Geplande taken als doel gebruiken"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:88
 msgid "Use today's scheduled tasks as your daily goal"
-msgstr ""
+msgstr "Gebruik de voor vandaag geplande taken als je dagelijkse doel"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:93
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:235
 #: src/Widgets/ProductivityMiniWidget.vala:31
 msgid "Daily Goal"
-msgstr ""
+msgstr "Dagelijks doel"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:98
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:263
 msgid "Weekly Goal"
-msgstr ""
+msgstr "Wekelijks doel"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:103
 msgid "Fixed Goals"
-msgstr ""
+msgstr "Vaste doelen"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:207
 msgid "Summary Details"
-msgstr ""
+msgstr "Overzichtsdetails"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:208
 msgid "Detailed summary will appear here"
-msgstr ""
+msgstr "Hier verschijnt een gedetailleerd overzicht"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:216
 #: src/Dialogs/ProductivityReport/SummarySection.vala:33
@@ -2976,20 +3159,20 @@ msgstr "Samenvatting"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:224
 msgid "Productivity Details"
-msgstr ""
+msgstr "Productiviteitsdetails"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:225
 msgid "Detailed productivity stats will appear here"
-msgstr ""
+msgstr "Hier verschijnen gedetailleerde productiviteitsstatistieken"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:233
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:38
 msgid "Productivity"
-msgstr ""
+msgstr "Productiviteit"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:873
+#: src/MainWindow.vala:958
 msgid "See More"
 msgstr "Meer tonen"
 
@@ -2997,133 +3180,138 @@ msgstr "Meer tonen"
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
 #: src/Widgets/ProductivityMiniWidget.vala:76
 msgid "(scheduled)"
-msgstr ""
+msgstr "(gepland)"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:165
 msgid "All goals achieved! You're unstoppable"
-msgstr ""
+msgstr "Alle doelen behaald! Je bent niet te stoppen"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:169
 msgid "Daily goal crushed! Keep the momentum going"
-msgstr ""
+msgstr "Dagelijks doel ruimschoots behaald! Houd dit tempo vast"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:173
 msgid "Weekly goal achieved! Enjoy the rest of your week"
-msgstr ""
+msgstr "Weekdoel behaald! Geniet van de rest van je week"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:177
 msgid "Start your day, your first task awaits"
-msgstr ""
+msgstr "Begin je dag, je eerste taak wacht op je"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:181
 msgid "Almost there! Just a few more tasks today"
-msgstr ""
+msgstr "Bijna zover! Nog maar een paar taken te gaan vandaag"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:185
 msgid "Great pace this week, you're almost at your goal"
-msgstr ""
+msgstr "Goed op weg deze week! Je hebt je doel bijna bereikt"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:189
 msgid "Halfway through your daily goal, nice progress"
-msgstr ""
+msgstr "Halverwege je dagelijkse doel, goed bezig"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:193
 msgid "Solid week so far, keep it up"
-msgstr ""
+msgstr "Goed bezig deze week, ga zo door"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:196
 msgid "Every task completed is a step forward"
-msgstr ""
+msgstr "Elke afgeronde taak is een stap vooruit"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:200
 msgid "Set your daily and weekly goals to start tracking your productivity"
 msgstr ""
+"Stel je dagelijkse en wekelijkse doelen in om je productiviteit bij te houden"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:207
 msgid "Set Up Goals"
-msgstr ""
+msgstr "Doelen instellen"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:313
 msgid "Goals"
-msgstr ""
+msgstr "Doelen"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:321
 msgid "Edit Goals"
-msgstr ""
+msgstr "Doelen bewerken"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:56
 msgid "Total"
-msgstr ""
+msgstr "Totaal"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:57
 msgid "Pending"
-msgstr ""
+msgstr "Openstaand"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:159
+#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:161
 msgid "Overdue"
 msgstr "Over tijd"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "Voortgang"
 
-#: src/Dialogs/Project.vala:62 src/Layouts/Sidebar.vala:121
+#: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 msgid "New Project"
 msgstr "Project aanmaken"
 
-#: src/Dialogs/Project.vala:70 src/Layouts/ProjectRow.vala:709
-#: src/Views/Project/Project.vala:387
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Views/Project/Project.vala:400
 msgid "Edit Project"
 msgstr "Project bewerken"
 
-#: src/Dialogs/Project.vala:115
+#: src/Dialogs/Project.vala:117
 msgid "Give your project a name"
 msgstr "Geef je project een naam"
 
-#: src/Dialogs/Project.vala:126
+#: src/Dialogs/Project.vala:128
 msgid "Use Emoji"
 msgstr "Emoji gebruiken"
 
-#: src/Dialogs/Project.vala:220 src/Views/Label/LabelSourceRow.vala:56
+#: src/Dialogs/Project.vala:222 src/Views/Label/LabelSourceRow.vala:56
 msgid "Add Project"
 msgstr "Project toevoegen"
 
-#: src/Dialogs/Project.vala:220
+#: src/Dialogs/Project.vala:222
 msgid "Update Project"
 msgstr "Project bewerken"
 
-#: src/Dialogs/Project.vala:234
-msgid "Global Default"
-msgstr ""
-
 #: src/Dialogs/Project.vala:236
+msgid "Global Default"
+msgstr "Globale standaardinstelling"
+
+#: src/Dialogs/Project.vala:237
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+#: src/Dialogs/Project.vala:238
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
-#: src/Dialogs/Project.vala:239
+#: src/Dialogs/Project.vala:241
 msgid "Markdown Formatting"
-msgstr ""
+msgstr "Markdown formaat"
 
-#: src/Dialogs/Project.vala:240
+#: src/Dialogs/Project.vala:242
 msgid "Override the global markdown setting for this project"
-msgstr ""
+msgstr "De algemene Markdown-instelling voor dit project overschrijven"
 
-#: src/Dialogs/Project.vala:264
+#: src/Dialogs/Project.vala:266
 msgid "Create as Deck Board"
-msgstr ""
+msgstr "Aanmaken als Deck-bord"
 
-#: src/Dialogs/Project.vala:265
+#: src/Dialogs/Project.vala:267
 msgid "Create a Nextcloud Deck board instead of a task list"
-msgstr ""
+msgstr "Maak een Nextcloud Deck-bord aan in plaats van een takenlijst"
 
-#: src/Dialogs/Project.vala:576
+#: src/Dialogs/Project.vala:592
 msgid "Project added successfully!"
 msgstr "Project met succes toegevoegd!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:824 src/Layouts/ItemRow.vala:1264
-#: src/Layouts/ItemRow.vala:1405 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "Verplaatsen"
 
@@ -3135,8 +3323,8 @@ msgstr "Snel zoeken"
 #, c-format
 msgid "%u result"
 msgid_plural "%u results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u resultaat"
+msgstr[1] "%u resultaten"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:352
 msgid "Quickly switch projects and views, find tasks, search by labels"
@@ -3144,129 +3332,130 @@ msgstr ""
 "Schakel snel tussen projecten en weergaves, vind taken terug, of zoek op "
 "labels"
 
-#: src/Dialogs/Section.vala:53 src/Layouts/SectionBoard.vala:608
-#: src/Layouts/SectionRow.vala:700
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "Onderverdeling bewerken"
 
-#: src/Dialogs/Section.vala:67
+#: src/Dialogs/Section.vala:69
 msgid "Section Name"
 msgstr "Naam onderverdeling"
 
-#: src/Dialogs/Section.vala:102 src/Widgets/SectionsOrderPopover.vala:39
+#: src/Dialogs/Section.vala:104 src/Widgets/SectionsOrderPopover.vala:39
 msgid "Add Section"
 msgstr "Onderverdeling toevoegen"
 
-#: src/Dialogs/Section.vala:102
+#: src/Dialogs/Section.vala:104
 msgid "Update Section"
 msgstr "Onderverdeling bewerken"
 
-#: src/Dialogs/Section.vala:244 src/Dialogs/Section.vala:258
-#: src/Dialogs/Section.vala:282 src/Dialogs/Section.vala:296
+#: src/Dialogs/Section.vala:252 src/Dialogs/Section.vala:266
+#: src/Dialogs/Section.vala:288 src/Dialogs/Section.vala:302
 msgid "Section added"
 msgstr "Onderverdeling toegevoegd"
 
-#: src/Layouts/HeaderBar.vala:79
+#: src/Layouts/HeaderBar.vala:94
 msgid "Open/Close Sidebar"
 msgstr "Zijbalk tonen/verbergen"
 
-#: src/Layouts/ItemBoard.vala:155 src/Layouts/ItemBoard.vala:806
-#: src/Layouts/ItemBoard.vala:819 src/Layouts/ItemRow.vala:1244
-#: src/Layouts/ItemRow.vala:1259
+#: src/Layouts/HeaderBar.vala:149
+msgid "Open in New Window"
+msgstr ""
+
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1263
+#: src/Layouts/ItemRow.vala:1278
 msgid "Unpin"
 msgstr "Losmaken"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:646 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemSidebarView.vala:697
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Afgewerkt. Volgende datum: %s"
 
-#: src/Layouts/ItemBoard.vala:827 src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 msgid "Add Subtask"
 msgstr "Subtaak toevoegen"
 
-#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemRow.vala:1269
+#: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 msgid "Edit"
 msgstr "Bewerken"
 
-#: src/Layouts/ItemBoard.vala:830 src/Layouts/ItemRow.vala:1270
-#: src/Layouts/ItemRow.vala:1404 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:710 src/Layouts/SectionBoard.vala:611
-#: src/Layouts/SectionRow.vala:703 src/Views/Project/Project.vala:388
+#: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:401
 msgid "Duplicate"
 msgstr "Dupliceren"
 
-#: src/Layouts/ItemBoard.vala:832 src/Layouts/ItemRow.vala:1272
-#: src/Layouts/ItemRow.vala:1409 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "Taak verwijderen"
 
-#: src/Layouts/ItemBoard.vala:1136 src/Layouts/ItemRow.vala:1932
+#: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 msgid "Order changed to 'Custom sort order'"
 msgstr "Volgorde aangepast naar 'Aangepaste volgorde'"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:1252 src/Layouts/ItemRow.vala:1658
+#: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #, c-format
 msgid "%s was deleted"
 msgstr "%s werd verwijderd"
 
-#: src/Layouts/ItemBoard.vala:1253 src/Layouts/ItemRow.vala:1659
+#: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 msgid "Undo"
 msgstr "Ongedaan maken"
 
-#: src/Layouts/ItemRow.vala:565
+#: src/Layouts/ItemRow.vala:567
 msgid "Add Subtasks"
 msgstr "Subtaken toevoegen"
 
-#: src/Layouts/ItemRow.vala:1073
+#: src/Layouts/ItemRow.vala:1092
 msgid "Hide Sub-tasks"
 msgstr "Subtaken verbergen"
 
-#: src/Layouts/ItemRow.vala:1073
+#: src/Layouts/ItemRow.vala:1092
 msgid "Show Sub-tasks"
 msgstr "Subtaken tonen"
 
-#: src/Layouts/ItemRow.vala:1257 src/Layouts/ItemRow.vala:1305
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 msgid "Pick a Date"
-msgstr ""
+msgstr "Selecteer een datum"
 
-#: src/Layouts/ItemRow.vala:1400 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "Als opmerking gebruiken"
 
-#: src/Layouts/ItemRow.vala:1403 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:274
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:338
 msgid "Copy to Clipboard"
 msgstr "Naar klembord kopiëren"
 
-#: src/Layouts/ItemRow.vala:1406 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
-msgstr ""
+msgstr "Exporteren als .ics"
 
-#: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
-msgstr ""
+msgstr "Bijgewerkt: %s"
 
-#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
-msgstr ""
+msgstr "Aangemaakt: %s"
 
-#: src/Layouts/ItemRow.vala:1634
+#: src/Layouts/ItemRow.vala:1684
 #, c-format
 msgid "Task completed · Next: %s"
-msgstr ""
+msgstr "Taak voltooid · Volgende: %s"
 
-#: src/Layouts/ItemRow.vala:1817
+#: src/Layouts/ItemRow.vala:1880
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
-
-#: src/Layouts/ItemRow.vala:2157
-msgid "Add Attachments"
-msgstr "Bijlagen toevoegen"
+"Een taak kan alleen een subtaak worden van een taak binnen hetzelfde account"
 
 #: src/Layouts/ItemSidebarView.vala:80
 msgid "Close Detail"
@@ -3282,171 +3471,248 @@ msgstr "Eigenschappen"
 
 #: src/Layouts/ItemSidebarView.vala:195
 msgid "Expand Description"
-msgstr ""
+msgstr "Beschrijving uitklappen"
 
 #: src/Layouts/ItemSidebarView.vala:618
 msgid "Are you sure you want to delete?"
 msgstr "Ben je zeker dat je wilt verwijderen?"
 
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:601
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
+msgid "Sorting"
+msgstr "Sortering"
+
+#: src/Layouts/ItemSortFilter.vala:67
+msgid "Project"
+msgstr "Project"
+
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:608
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
+msgid "Date Added"
+msgstr "Datum ingesteld"
+
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:609
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
+msgid "Date Modified"
+msgstr "Datum gewijzigd"
+
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:612
+msgid "Ascending Order"
+msgstr "Oplopende volgorde"
+
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:618
+msgid "Duedate"
+msgstr "Deadline"
+
+#: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
+#: src/Views/Project/Project.vala:621
+msgid "All (default)"
+msgstr "Alles (standaard)"
+
+#: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
+msgid "This Week"
+msgstr "Deze week"
+
+#: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
+msgid "Next 7 Days"
+msgstr "Volgende 7 dagen"
+
+#: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
+msgid "This Month"
+msgstr "Deze maand"
+
+#: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
+msgid "Next 30 Days"
+msgstr "Volgende 30 dagen"
+
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:633
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
+msgid "P1"
+msgstr "P1"
+
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:639
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
+msgid "P2"
+msgstr "P2"
+
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:645
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
+msgid "P3"
+msgstr "P3"
+
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:651
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
+msgid "P4"
+msgstr "P4"
+
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:658
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
+msgid "Filter by Labels"
+msgstr "Op label filteren"
+
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:707
+msgid "Sort By"
+msgstr "Sorteren op"
+
 #: src/Layouts/LabelRow.vala:162
 msgid "Delete Label"
 msgstr "Label verwijderen"
 
-#: src/Layouts/ProjectRow.vala:440 src/Layouts/SidebarSourceRow.vala:240
+#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Sortering van projecten aangepast naar 'Aangepaste volgorde'"
 
-#: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Remove From Favorites"
 msgstr "Uit favorieten verwijderen"
 
-#: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Add to Favorites"
 msgstr "Aan favorieten toevoegen"
 
-#: src/Layouts/ProjectRow.vala:711
+#: src/Layouts/ProjectRow.vala:738
 msgid "Refresh"
 msgstr "Herladen"
 
-#: src/Layouts/ProjectRow.vala:714 src/Views/Project/Project.vala:400
+#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "Project verwijderen"
 
-#: src/Layouts/ProjectRow.vala:717
+#: src/Layouts/ProjectRow.vala:744
 msgid "Share"
 msgstr "Delen"
 
-#: src/Layouts/ProjectRow.vala:718
+#: src/Layouts/ProjectRow.vala:745
 msgid "Send by E-Mail"
 msgstr "Per e-mail verzenden"
 
-#: src/Layouts/ProjectRow.vala:719
+#: src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
-msgstr ""
+msgstr "Exporteren als PDF"
 
-#: src/Layouts/ProjectRow.vala:794
+#: src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
-msgstr ""
+msgstr "Project geëxporteerd als PDF"
 
-#: src/Layouts/ProjectRow.vala:796 src/Widgets/Attachments.vala:142
-msgid "Open"
-msgstr "Openen"
-
-#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:89
+#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
 msgid "(No Section)"
 msgstr "(Geen onderverdeling)"
 
-#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:250
+#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
 msgid "Add tasks"
 msgstr "Taken toevoegen"
 
-#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:217
-#: src/Views/Filter.vala:197
+#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
+#: src/Views/Filter.vala:186
 msgid "Load more"
 msgstr "Meer ophalen"
 
-#: src/Layouts/SectionBoard.vala:589 src/Layouts/SectionRow.vala:656
-#: src/Widgets/SubItems.vala:422
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "afgeronde taken"
 
-#: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:701
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr "Onderverdeling verplaatsen"
 
-#: src/Layouts/SectionBoard.vala:612 src/Layouts/SectionRow.vala:704
+#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr "Afgeronde taken tonen"
 
-#: src/Layouts/SectionBoard.vala:615 src/Layouts/SectionRow.vala:707
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
 #: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr "Onderverdeling verwijderen"
 
-#: src/Layouts/SectionRow.vala:659 src/Views/Filter.vala:583
+#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:547
 msgid "No more tasks"
-msgstr ""
+msgstr "Geen taken meer"
 
-#: src/Layouts/Sidebar.vala:40
+#: src/Layouts/Sidebar.vala:42
 msgid "Favorites"
 msgstr "Favorieten"
 
-#: src/Layouts/Sidebar.vala:42
+#: src/Layouts/Sidebar.vala:44
 msgid "No favorites available. Create one by clicking on the '+' button"
 msgstr ""
 "Geen favorieten beschikbaar. Maak er één aan door op de '+'-knop te drukken"
 
-#: src/Layouts/Sidebar.vala:122
+#: src/Layouts/Sidebar.vala:124
 msgid "Add Account"
 msgstr "Account toevoegen"
 
-#: src/Layouts/Sidebar.vala:123
+#: src/Layouts/Sidebar.vala:125
 msgid "Customize Sidebar"
 msgstr "Zijbalk personaliseren"
 
-#: src/Layouts/Sidebar.vala:313 src/Layouts/Sidebar.vala:365
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr "Naar Vandaag navigeren"
 
-#: src/Layouts/Sidebar.vala:317 src/Layouts/Sidebar.vala:369
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr "Naar Gepland navigeren"
 
-#: src/Layouts/Sidebar.vala:321 src/Layouts/Sidebar.vala:373
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr "Naar Labels navigeren"
 
-#: src/Layouts/Sidebar.vala:325 src/Layouts/Sidebar.vala:377
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr "Naar Prikbord navigeren"
 
-#: src/Layouts/SidebarSourceRow.vala:43
+#: src/Layouts/SidebarSourceRow.vala:45
 msgid "No project available. Create one by clicking on the '+' button"
 msgstr ""
 "Geen project beschikbaar. Maak er één aan door op de '+'-knop te klikken"
 
-#: src/Layouts/SidebarSourceRow.vala:80
+#: src/Layouts/SidebarSourceRow.vala:85
 msgid "Account Migration Required"
 msgstr "Accountmigratie vereist"
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr "Snel zoeken openen"
 
-#: src/MainWindow.vala:340
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
-msgstr ""
+msgstr "Taak gewijzigd op een ander apparaat"
 
-#: src/MainWindow.vala:342
+#: src/MainWindow.vala:381
 msgid "Sync Now"
-msgstr ""
+msgstr "Nu synchroniseren"
 
-#: src/MainWindow.vala:795
+#: src/MainWindow.vala:880
 msgid "About Planify"
 msgstr "Over Planify"
 
-#: src/MainWindow.vala:870
+#: src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Oeps! Er is iets gebeurd"
 
-#: src/MainWindow.vala:889 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Taak afgewerkt"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:1009
 msgid "View"
 msgstr "Weergave"
 
-#: src/MainWindow.vala:928
+#: src/MainWindow.vala:1047
 msgid "Database Integrity Check Failed"
 msgstr "Integriteitscheck database mislukt"
 
-#: src/MainWindow.vala:929
+#: src/MainWindow.vala:1048
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3468,202 +3734,127 @@ msgstr ""
 "\n"
 "Hierna kan je één van je vorige back-ups terugzetten. Bedankt voor je geduld."
 
-#: src/MainWindow.vala:931
+#: src/MainWindow.vala:1050
 msgid "Reset Database"
 msgstr "Database opnieuw instellen"
 
-#: src/Services/BackupManager.vala:154
+#: src/Services/BackupManager.vala:213
 msgid "Automatic backup failed"
-msgstr ""
+msgstr "Automatische back-up mislukt"
 
-#: src/Services/BackupManager.vala:200
+#: src/Services/BackupManager.vala:260
 #, c-format
 msgid "Failed to copy backup to %s"
-msgstr ""
+msgstr "Kopiëren van back-up naar %s mislukt"
 
-#: src/Services/BackupManager.vala:224
+#: src/Services/BackupManager.vala:284
 msgid "Delete Backup"
 msgstr "Back-up verwijderen"
 
-#: src/Services/BackupManager.vala:394
+#: src/Services/BackupManager.vala:485
 msgid "Backup Successfully Imported"
 msgstr "Back-up met succes geïmporteerd"
 
-#: src/Services/BackupManager.vala:395
+#: src/Services/BackupManager.vala:486
 msgid "Planify will restart to apply the changes"
 msgstr "Planify zal nu herstarten om de wijzigingen door te voeren"
 
-#: src/Services/BackupManager.vala:398
+#: src/Services/BackupManager.vala:489
 msgid "Restart Now"
 msgstr "Nu herstarten"
 
-#: src/Services/BackupManager.vala:412
+#: src/Services/BackupManager.vala:503
 msgid "Planify Backup Files"
 msgstr "Back-up-bestanden van Planify"
 
-#: src/Services/Notification.vala:99
-msgid "Snooze for 10 minutes"
-msgstr "10 minuten uitstellen"
+#: src/Services/Notification.vala:204
+msgid "10m Snooze"
+msgstr "10m uitstellen"
 
-#: src/Services/Notification.vala:100
-msgid "Snooze for 30 minutes"
-msgstr "30 minuten uitstellen"
+#: src/Services/Notification.vala:206
+msgid "30m Snooze"
+msgstr "30m uitstellen"
 
-#: src/Services/Notification.vala:101
-msgid "Snooze for 1 hour"
-msgstr "1 uur uitstellen"
+#: src/Services/Notification.vala:208
+msgid "1h Snooze"
+msgstr "1u uitstellen"
 
-#: src/Views/Filter.vala:132 src/Views/Filter.vala:864
-msgid "All Projects"
+#: src/Utils/TaskUtils.vala:149
+msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
-#: src/Views/Filter.vala:158 src/Views/Label/Labels.vala:45
-#: src/Views/Project/Project.vala:119 src/Views/Scheduled/Scheduled.vala:61
-#: src/Views/Today.vala:92
+#: src/Views/Filter.vala:120 src/Views/Filter.vala:777
+msgid "All Projects"
+msgstr "Alle projecten"
+
+#: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
+#: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
+#: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
 msgid "View Option Menu"
 msgstr "Optiemenu bekijken"
 
-#: src/Views/Filter.vala:218 src/Views/Filter.vala:827
-#: src/Views/Label/Label.vala:97 src/Views/Project/Board.vala:121
-#: src/Views/Project/List.vala:117 src/Views/Today.vala:309
+#: src/Views/Filter.vala:207 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:280
+#: src/Views/Project/Board.vala:121 src/Views/Project/List.vala:117
+#: src/Views/Today.vala:311
 msgid "Add Some Tasks"
 msgstr "Voeg enkele taken toe"
 
-#: src/Views/Filter.vala:219 src/Views/Filter.vala:828
-#: src/Views/Label/Label.vala:98 src/Views/Project/Board.vala:122
-#: src/Views/Project/List.vala:118 src/Views/Today.vala:310
+#: src/Views/Filter.vala:208 src/Views/Filter.vala:769
+#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:281
+#: src/Views/Project/Board.vala:122 src/Views/Project/List.vala:118
+#: src/Views/Today.vala:312
 msgid "Press 'a' to create a new task"
 msgstr "Druk op 'a' om een nieuwe taak aan te maken"
 
-#: src/Views/Filter.vala:580
+#: src/Views/Filter.vala:544
 msgid "tasks"
 msgstr "taken"
 
-#: src/Views/Filter.vala:818
+#: src/Views/Filter.vala:759
 msgid "No completed tasks"
-msgstr ""
+msgstr "Geen voltooide taken"
 
-#: src/Views/Filter.vala:819
+#: src/Views/Filter.vala:760
 msgid "No tasks found for the selected projects"
-msgstr ""
+msgstr "Geen taken gevonden voor de geselecteerde projecten"
 
-#: src/Views/Filter.vala:821
+#: src/Views/Filter.vala:762
 msgid "All tasks completed!"
 msgstr "Alle taken afgewerkt!"
 
-#: src/Views/Filter.vala:822
+#: src/Views/Filter.vala:763
 msgid "Great job, nothing left to do 🎉"
 msgstr "Goed gedaan, er is niets meer te doen 🎉"
 
-#: src/Views/Filter.vala:824
+#: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 msgid "No tasks found"
-msgstr ""
+msgstr "Geen taken gevonden"
 
-#: src/Views/Filter.vala:825
+#: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 msgid "No tasks match the selected filters"
-msgstr ""
+msgstr "Geen taken gevonden die voldoen aan de geselecteerde filters"
 
-#: src/Views/Filter.vala:866
+#: src/Views/Filter.vala:779
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d project"
+msgstr[1] "%d projecten"
 
-#: src/Views/Filter.vala:895
+#: src/Views/Filter.vala:808
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "Afgeronde taak verwijderen"
 msgstr[1] "Afgeronde taken verwijderen"
 
 # # c-format
-#: src/Views/Filter.vala:900
+#: src/Views/Filter.vala:813
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
 msgstr[0] "Dit zal %d afgeronde taak en de bijhorende subtaken verwijderen"
 msgstr[1] "Dit zal %d afgeronde taken en de bijhorende subtaken verwijderen"
-
-#: src/Views/Filter.vala:925 src/Views/Project/Project.vala:553
-#: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:839
-msgid "Sorting"
-msgstr "Sortering"
-
-#: src/Views/Filter.vala:929
-msgid "Project"
-msgstr ""
-
-#: src/Views/Filter.vala:932 src/Views/Project/Project.vala:559
-#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:844
-msgid "Date Added"
-msgstr "Datum ingesteld"
-
-#: src/Views/Filter.vala:933 src/Views/Project/Project.vala:560
-#: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:845
-msgid "Date Modified"
-msgstr ""
-
-#: src/Views/Filter.vala:936 src/Views/Project/Project.vala:563
-msgid "Ascending Order"
-msgstr "Oplopende volgorde"
-
-#: src/Views/Filter.vala:940 src/Views/Project/Project.vala:569
-msgid "Duedate"
-msgstr "Deadline"
-
-#: src/Views/Filter.vala:943 src/Views/Filter.vala:1088
-#: src/Views/Project/Project.vala:572
-msgid "All (default)"
-msgstr "Alles (standaard)"
-
-#: src/Views/Filter.vala:945 src/Views/Filter.vala:1073
-#: src/Views/Project/Project.vala:574 src/Views/Project/Project.vala:741
-msgid "This Week"
-msgstr "Deze week"
-
-#: src/Views/Filter.vala:946 src/Views/Filter.vala:1076
-#: src/Views/Project/Project.vala:575 src/Views/Project/Project.vala:743
-msgid "Next 7 Days"
-msgstr "Volgende 7 dagen"
-
-#: src/Views/Filter.vala:947 src/Views/Filter.vala:1079
-#: src/Views/Project/Project.vala:576 src/Views/Project/Project.vala:745
-msgid "This Month"
-msgstr "Deze maand"
-
-#: src/Views/Filter.vala:948 src/Views/Filter.vala:1082
-#: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:747
-msgid "Next 30 Days"
-msgstr "Volgende 30 dagen"
-
-#: src/Views/Filter.vala:954 src/Views/Project/Project.vala:584
-#: src/Views/Scheduled/Scheduled.vala:243 src/Views/Today.vala:853
-msgid "P1"
-msgstr "P1"
-
-#: src/Views/Filter.vala:959 src/Views/Project/Project.vala:590
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:859
-msgid "P2"
-msgstr "P2"
-
-#: src/Views/Filter.vala:964 src/Views/Project/Project.vala:596
-#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:865
-msgid "P3"
-msgstr "P3"
-
-#: src/Views/Filter.vala:969 src/Views/Project/Project.vala:602
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:871
-msgid "P4"
-msgstr "P4"
-
-#: src/Views/Filter.vala:976 src/Views/Project/Project.vala:609
-#: src/Views/Scheduled/Scheduled.vala:268 src/Views/Today.vala:878
-msgid "Filter by Labels"
-msgstr "Op label filteren"
-
-#: src/Views/Filter.vala:982 src/Views/Project/Project.vala:647
-msgid "Sort By"
-msgstr "Sorteren op"
 
 #: src/Views/Label/LabelSourceRow.vala:49
 #: src/Views/Label/LabelSourceRow.vala:125
@@ -3672,15 +3863,17 @@ msgstr "Geen labels beschikbaar. Maak er één aan via de '+'-knop"
 
 #: src/Views/Label/LabelSourceRow.vala:122
 msgid "All labels are hidden by the filter"
-msgstr ""
-
-#: src/Views/Label/Labels.vala:148
-msgid "Only Active Projects"
-msgstr ""
+msgstr "Alle labels zijn verborgen door het filter"
 
 #: src/Views/Label/Labels.vala:149
+msgid "Only Active Projects"
+msgstr "Alleen actieve projecten"
+
+#: src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
+"Toon alleen labels die worden gebruikt door taken in actieve (niet-"
+"gearchiveerde) projecten"
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 msgid "Note"
@@ -3688,17 +3881,17 @@ msgstr "Opmerking"
 
 #: src/Views/Project/Board.vala:121
 msgid "No Sections Yet"
-msgstr ""
+msgstr "Nog geen secties"
 
 #: src/Views/Project/Board.vala:122
 msgid "Create a section to start adding tasks to this board"
-msgstr ""
+msgstr "Maak een sectie aan om taken aan dit bord toe te voegen"
 
 #: src/Views/Project/Board.vala:327
 msgid "Schedule"
 msgstr "Inplannen"
 
-#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
+#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:401
 msgid "When?"
 msgstr "Wanneer?"
 
@@ -3710,73 +3903,65 @@ msgstr "Voeg enkele taken toe. Druk op 'a' om een nieuwe taak aan te maken"
 msgid "Project Actions"
 msgstr "Projectacties"
 
-#: src/Views/Project/Project.vala:257
+#: src/Views/Project/Project.vala:262
 msgid "New Task"
 msgstr "Nieuwe taak"
 
-#: src/Views/Project/Project.vala:357
+#: src/Views/Project/Project.vala:370
 msgid "Add a section first to create tasks in this board"
-msgstr ""
+msgstr "Voeg eerst een sectie toe om taken op dit bord aan te maken"
 
-#: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:421
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 msgid "Project Deadline"
 msgstr "Deadline project"
 
-#: src/Views/Project/Project.vala:394
+#: src/Views/Project/Project.vala:407
 msgid "Select"
 msgstr "Selecteren"
 
-#: src/Views/Project/Project.vala:395
+#: src/Views/Project/Project.vala:408
 msgid "Paste"
 msgstr "Plakken"
 
-#: src/Views/Project/Project.vala:396 src/Views/Project/Project.vala:515
+#: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
 msgid "Expand All"
 msgstr "Alles uitklappen"
 
-#: src/Views/Project/Project.vala:519
+#: src/Views/Project/Project.vala:532
 msgid "Collapse All"
 msgstr "Alles inklappen"
 
-#: src/Views/Project/Project.vala:535
+#: src/Views/Project/Project.vala:583
 msgid "List"
 msgstr "Lijst"
 
-#: src/Views/Project/Project.vala:541
+#: src/Views/Project/Project.vala:589
 msgid "Board"
 msgstr "Bord"
 
-#: src/Views/Project/Project.vala:556
+#: src/Views/Project/Project.vala:604
 msgid "Custom sort order"
 msgstr "Aangepaste volgorde"
 
-#: src/Views/Project/Project.vala:613 src/Views/Today.vala:902
+#: src/Views/Project/Project.vala:662 src/Views/Today.vala:917
 msgid "Show Completed"
 msgstr "Afgeronde taken weergeven"
 
-#: src/Views/Project/Project.vala:614 src/Views/Today.vala:903
+#: src/Views/Project/Project.vala:663 src/Views/Today.vala:918
 msgid "Display completed tasks in the list"
 msgstr "Afgeronde taken in de lijst weergeven"
 
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:669
 msgid "Search completed tasks"
 msgstr "Afgeronde taken doorzoeken"
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:167
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:169
 msgid "Reschedule"
 msgstr "Uitstellen"
 
-#: src/Views/Today.vala:887
+#: src/Views/Today.vala:902
 msgid "Me"
 msgstr "Ik"
-
-#: src/Widgets/Attachments.vala:58
-msgid "Attachments"
-msgstr "Bijlagen"
-
-#: src/Widgets/Attachments.vala:248
-msgid "No attachments found. Add files here."
-msgstr "Nog geen bijlagen. Voeg deze hier toe."
 
 #: src/Widgets/BypassResolveSwitchRow.vala:31
 msgid "Bypass Location Resolve"
@@ -3808,6 +3993,51 @@ msgstr ""
 msgid "Continue Anyway"
 msgstr "Toch doorgaan"
 
+#: src/Widgets/ClientCertificateRow.vala:49
+msgid "Client certificate (mTLS)"
+msgstr "Clientcertificaat (mTLS)"
+
+#: src/Widgets/ClientCertificateRow.vala:50
+msgid "Authenticate to the server with a client certificate"
+msgstr "Authenticeer bij de server met een clientcertificaat"
+
+#: src/Widgets/ClientCertificateRow.vala:55
+msgid "Certificate file"
+msgstr "Certificaatbestand"
+
+#: src/Widgets/ClientCertificateRow.vala:56
+#: src/Widgets/ClientCertificateRow.vala:100
+msgid "No file selected"
+msgstr "Geen bestand geselecteerd"
+
+#: src/Widgets/ClientCertificateRow.vala:60
+msgid "Choose…"
+msgstr "Kies…"
+
+#: src/Widgets/ClientCertificateRow.vala:68
+msgid "Certificate password (PKCS#12)"
+msgstr "Cettificaatwachtwoord (PKCS#12)"
+
+#: src/Widgets/ClientCertificateRow.vala:96
+msgid "PKCS#12 certificate stored"
+msgstr "PKCS#12 certificaat opgeslagen"
+
+#: src/Widgets/ClientCertificateRow.vala:97
+msgid "PEM certificate stored"
+msgstr "PEM-certificaat opgeslagen"
+
+#: src/Widgets/ClientCertificateRow.vala:106
+msgid "Select client certificate"
+msgstr "Selecteer clientcertificaat"
+
+#: src/Widgets/ClientCertificateRow.vala:111
+msgid "Certificates (PEM, PKCS#12)"
+msgstr "Certificaten (PEM, PKCS#12)"
+
+#: src/Widgets/ClientCertificateRow.vala:149
+msgid "Failed to read file"
+msgstr "Kan bestand niet lezen"
+
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:130 src/Widgets/SubItems.vala:94
 msgid "Sub-tasks"
@@ -3823,12 +4053,12 @@ msgstr "Minder tonen"
 
 #: src/Widgets/ErrorView.vala:111
 msgid "Copy error message"
-msgstr ""
+msgstr "Kopieer foutmelding"
 
 #: src/Widgets/ErrorView.vala:129
 #, c-format
 msgid "For more details, share your log file: %s"
-msgstr ""
+msgstr "Deel voor meer informatie je logbestand: %s"
 
 #: src/Widgets/ErrorView.vala:148
 msgid "Report Issue"
@@ -3941,7 +4171,7 @@ msgstr "Geen labels"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
-msgstr ""
+msgstr "Niet vastgezet"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:304
 #: src/Widgets/ItemChangeHistoryRow.vala:305
@@ -3955,11 +4185,11 @@ msgstr "Vastgeprikt: Inactief"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
 msgid "No deadline"
-msgstr ""
+msgstr "Geen deadline"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:319
 msgid "No parent"
-msgstr ""
+msgstr "Geen bovenliggende taak"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:322
 #: src/Widgets/ItemChangeHistoryRow.vala:326
@@ -3970,39 +4200,39 @@ msgstr "Onbekende taak"
 msgid "Completed At"
 msgstr "Afgewerkt op"
 
-#: src/Widgets/MultiSelectToolbar.vala:67
+#: src/Widgets/MultiSelectToolbar.vala:74
 msgid "Move to Project"
 msgstr "Naar project verplaatsen"
 
 # Assumed error "Mask" -> "Mark"
-#: src/Widgets/MultiSelectToolbar.vala:272
+#: src/Widgets/MultiSelectToolbar.vala:336
 msgid "Mark as Completed"
 msgstr "Als afgerond markeren"
 
-#: src/Widgets/MultiSelectToolbar.vala:314
+#: src/Widgets/MultiSelectToolbar.vala:382
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d taak gekopieerd naar het klembord"
 msgstr[1] "%d taken gekopieerd naar het klembord"
 
-#: src/Widgets/MultiSelectToolbar.vala:325
+#: src/Widgets/MultiSelectToolbar.vala:393
 msgid "Delete To-Do"
 msgstr "Taak verwijderen"
 
-#: src/Widgets/MultiSelectToolbar.vala:326
+#: src/Widgets/MultiSelectToolbar.vala:394
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ben je zeker dat je deze taak wil verwijderen?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:329
+#: src/Widgets/MultiSelectToolbar.vala:397
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d taak verwijderen"
 msgstr[1] "%d taken verwijderen"
 
-#: src/Widgets/MultiSelectToolbar.vala:335
+#: src/Widgets/MultiSelectToolbar.vala:403
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4010,18 +4240,18 @@ msgstr[0] "Ben je zeker dat je deze %d taak wil verwijderen?"
 msgstr[1] "Ben je zeker dat je deze %d taken wil verwijderen?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:521
 #, c-format
-msgid "Task moved to %s"
+msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Taak verplaatst naar %s"
+msgstr[0] "%d taak verplaatst naar %s"
 msgstr[1] "%d taken verplaatst naar %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
 msgstr "Nieuwe versie beschikbaar!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4029,23 +4259,23 @@ msgstr ""
 "Werk nu bij om de laatste verbeteringen, bugfixes en nieuwe functies te "
 "verkrijgen die Planify nog beter maken"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Nu bijwerken"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr "Negeren"
 
 #: src/Widgets/ProductivityMiniWidget.vala:75
 msgid "No tasks scheduled"
-msgstr ""
+msgstr "Geen taken gepland"
 
 #: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
 msgid "Unarchive"
 msgstr "Dearchiveren"
 
-#: src/Widgets/SubItems.vala:556
+#: src/Widgets/SubItems.vala:562
 msgid "No subtasks added yet. Get started!"
 msgstr "Nog geen subtaken. Voeg er nu één toe!"
 
@@ -4193,17 +4423,125 @@ msgstr "Prikbord weergeven"
 #: data/resources/ui/shortcuts.ui:136
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
-msgstr ""
+msgstr "Open het bijbehorende project"
 
 #: data/resources/ui/shortcuts.ui:143
 msgctxt "shortcut window"
 msgid "Open Next Project"
-msgstr ""
+msgstr "Open het volgende project"
 
 #: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Open Previous Project"
-msgstr ""
+msgstr "Open het vorige project"
+
+# Assumed error "Planner" -> "Planify"
+#~ msgid ""
+#~ "Activate this setting so that Planify automatically synchronizes with "
+#~ "your account account every 15 minutes"
+#~ msgstr ""
+#~ "Activeer deze instelling om Planify elke 15 minuten automatisch te laten "
+#~ "synchroniseren met je account"
+
+#~ msgid "Client Certificate (mTLS)"
+#~ msgstr "Clientcertificaat (mTLS)"
+
+#~ msgid ""
+#~ "Use a client certificate to authenticate with servers that require mutual "
+#~ "TLS"
+#~ msgstr ""
+#~ "Gebruik een clientcertificaat om je te authenticeren bij servers die "
+#~ "wederzijdse TLS-authenticatie vereisen"
+
+#~ msgid "Use System Settings"
+#~ msgstr "Systeeminstellingen volgen"
+
+#~ msgid "Select theme"
+#~ msgstr "Thema selecteren"
+
+#~ msgid "Use Adwaita Colors"
+#~ msgstr "Gebruik Adwaita kleuren"
+
+#~ msgid "Use the standard GNOME colors in light and dark mode"
+#~ msgstr "Gebruik de standaard GNOME-kleuren in de lichte en donkere modus"
+
+#~ msgid "Light Style"
+#~ msgstr "Lichte stijl"
+
+#~ msgid "Clean light theme"
+#~ msgstr "Strak licht thema"
+
+#~ msgid "Dark Style"
+#~ msgstr "Donkere stijl"
+
+#~ msgid "Elegant dark theme"
+#~ msgstr "Elegant donker thema"
+
+#~ msgid "Dark Blue Style"
+#~ msgstr "Donkerblauwe stijl"
+
+#~ msgid "Professional blue theme"
+#~ msgstr "Professioneel blauw thema"
+
+#~ msgid "Custom themes are not available when using the system light theme"
+#~ msgstr ""
+#~ "Gepersonaliseerde thema's zijn niet beschikbaar wanneer systeemweergave "
+#~ "wordt gebruikt"
+
+#~ msgid "Not available with Adwaita colors"
+#~ msgstr "Niet beschikbaar met Adwaita-kleuren"
+
+#~ msgid "DE Integration"
+#~ msgstr "DE-integratie"
+
+#~ msgid "Task Settings"
+#~ msgstr "Taakinstellingen"
+
+#~ msgid "Automatic reminders"
+#~ msgstr "Automatische herinneringen"
+
+#~ msgid ""
+#~ "When enabled, a reminder before the task’s due time will be added by "
+#~ "default."
+#~ msgstr ""
+#~ "Wanneer ingeschakeld zal er standaard een herinnering ingesteld worden "
+#~ "vooraleer de deadline van de taak afloopt."
+
+#~ msgid "Customize to your liking"
+#~ msgstr "Planify naar wens aanpassen"
+
+#~ msgid "Adding to-do's from anywhere"
+#~ msgstr "Taken van eender waar toevoegen"
+
+#~ msgid "Backup or migrate from Planner."
+#~ msgstr "Back-up maken of migreren van Planner."
+
+#~ msgid "Reach Us"
+#~ msgstr "Bereik ons"
+
+#~ msgid "M"
+#~ msgstr "M"
+
+#~ msgid "T"
+#~ msgstr "D"
+
+#~ msgid "W"
+#~ msgstr "W"
+
+#~ msgid "F"
+#~ msgstr "V"
+
+#~ msgid "S"
+#~ msgstr "Z"
+
+#~ msgid "Snooze for 10 minutes"
+#~ msgstr "10 minuten uitstellen"
+
+#~ msgid "Snooze for 30 minutes"
+#~ msgstr "30 minuten uitstellen"
+
+#~ msgid "Snooze for 1 hour"
+#~ msgstr "1 uur uitstellen"
 
 #, fuzzy
 #~ msgid "%a, %b %-e, %Y"
@@ -4787,9 +5125,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Drücke 'a' oder tippe auf den Plus-Knopf, um eine neue Aufgabe zu "
 #~ "erstellen."
-
-#~ msgid "Google Tasks"
-#~ msgstr "Google Tasks"
 
 #~ msgid "No to-dos for this filter yet"
 #~ msgstr "Keine Aufgaben für diesen Filter vorhanden"

@@ -49,7 +49,7 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
     public Gtk.Revealer drop_target_end_revealer;
 
     public Gee.HashMap<string, Layouts.ProjectRow> subprojects_hashmap = new Gee.HashMap<string, Layouts.ProjectRow> ();
-    private Gee.HashMap<ulong, GLib.Object> signals_map = new Gee.HashMap<ulong, GLib.Object> ();
+    private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     private bool has_subprojects {
         get {
@@ -345,7 +345,7 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
             }
         })] = Services.EventBus.get_default ();
 
-        Services.EventBus.get_default ().projects_drag_begin.connect ((source_id) => {
+        signals_map[Services.EventBus.get_default ().projects_drag_begin.connect ((source_id) => {
             if (source_id == project.source.id) {
                 var listbox_parent = parent as Gtk.ListBox;
                 if (listbox_parent == null) {
@@ -359,26 +359,20 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
                     drop_target_end_revealer.reveal_child = true;
                 }
             }
-        });
+        })] = Services.EventBus.get_default ();
 
-        Services.EventBus.get_default ().projects_drag_end.connect ((source_id) => {
+        signals_map[Services.EventBus.get_default ().projects_drag_end.connect ((source_id) => {
             if (source_id == project.source.id) {
                 drop_target_end_revealer.reveal_child = false;
             }
-        });
+        })] = Services.EventBus.get_default ();
 
-        Services.Settings.get_default ().settings.changed["local-inbox-project-id"].connect (() => {
+        signals_map[Services.Settings.get_default ().settings.changed["local-inbox-project-id"].connect (() => {
             update_request ();
             main_revealer.reveal_child = !project.is_inbox_project;
-        });
+        })] = Services.Settings.get_default ().settings;
 
-        destroy.connect (() => {
-            foreach (var entry in signals_map.entries) {
-                entry.value.disconnect (entry.key);
-            }
-
-            signals_map.clear ();
-        });
+        destroy.connect (clean_up);
     }
 
     private void update_count_label (int count) {
@@ -395,7 +389,12 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         // Magic Button
         var drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         handle_grid.add_controller (drop_magic_button_target);
+        ViewWindow.accept_same_window (drop_magic_button_target);
         signals_map[drop_magic_button_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var dialog = new Dialogs.Project.new (project.source_id, false, project.id);
             dialog.present (Planify._instance.main_window);
             return true;
@@ -409,12 +408,20 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         var drop_order_target = new Gtk.DropTarget (typeof (Layouts.ProjectRow), Gdk.DragAction.MOVE);
         motion_top_grid.add_controller (drop_order_target);
         signals_map[drop_order_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             return on_order_drop (value, x, y, false);
         })] = drop_order_target;
 
         var drop_order_end_target = new Gtk.DropTarget (typeof (Layouts.ProjectRow), Gdk.DragAction.MOVE);
         drop_target_end.add_controller (drop_order_end_target);
         signals_map[drop_order_end_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             return on_order_drop (value, x, y, true);
         })] = drop_order_end_target;
     }
@@ -544,6 +551,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_target;
 
         signals_map[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ProjectRow) value;
             var target_widget = this;
 
@@ -590,6 +601,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
                 debug (e.message);
             }
 
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             if (value.dup_object () is Layouts.ItemRow) {
                 var picked_widget = (Layouts.ItemRow) value;
 
@@ -611,6 +626,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_row_target;
 
         signals_map[drop_row_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             var target_widget = this;
 
@@ -638,6 +657,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
                 debug (e.message);
             }
 
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             if (value.dup_object () is Layouts.ItemBoard) {
                 var picked_widget = (Layouts.ItemBoard) value;
 
@@ -654,6 +677,10 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
         })] = drop_board_target;
 
         signals_map[drop_board_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             var target_widget = this;
 
@@ -873,6 +900,7 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
     }
 
     public void hide_destroy () {
+        clean_up ();
         main_revealer.reveal_child = false;
         Timeout.add (main_revealer.transition_duration, () => {
             ((Gtk.ListBox) parent).remove (this);
@@ -886,4 +914,17 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
             listbox.append (subprojects_hashmap[project.id]);
         }
     }
+    public void clean_up () {
+        foreach (var row in subprojects_hashmap.values) {
+            row.clean_up ();
+        }
+        subprojects_hashmap.clear ();
+        foreach (var entry in signals_map.entries) {
+            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                entry.value.disconnect (entry.key);
+            }
+        }
+        signals_map.clear ();
+    }
+
 }

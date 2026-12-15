@@ -217,7 +217,7 @@ public class Objects.Label : Objects.BaseObject {
 
     public async void delete_label (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
-            _("Delete Label %s".printf (name)),
+            _("Delete Label %s").printf (name),
             _("This can not be undone")
         );
 

@@ -69,6 +69,7 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             title = Objects.Filters.Scheduled.get_default ().name
         };
         headerbar.pack_end (view_setting_overlay);
+        headerbar.open_window_view_id = Objects.Filters.Scheduled.get_default ().view_id;
 
         listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
@@ -178,6 +179,10 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         })] = Services.EventBus.get_default ();
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             filters.sensitive = !active;
         })] = Services.EventBus.get_default ();
@@ -222,7 +227,7 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         var dialog = new Dialogs.QuickAdd ();
         dialog.update_content (content);
         dialog.set_due (Utils.Datetime.get_date_only (new GLib.DateTime.now_local ().add_days (1)));
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private Gtk.Popover build_view_setting_popover () {
@@ -230,7 +235,8 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             selected = Services.Settings.get_default ().settings.get_string ("scheduled-sort-order")
         };
         sorted_by_item.add_item (_("Alphabetically"), SortedByType.NAME.to_string ());
-        sorted_by_item.add_item (_("Due Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Deadline"), SortedByType.DEADLINE.to_string ());
         sorted_by_item.add_item (_("Date Added"), SortedByType.ADDED_DATE.to_string ());
         sorted_by_item.add_item (_("Date Modified"), SortedByType.UPDATED_DATE.to_string ());
         sorted_by_item.add_item (_("Priority"), SortedByType.PRIORITY.to_string ());
@@ -300,45 +306,10 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             } else {
                 Objects.Filters.Scheduled.get_default ().remove_filter (filter);
             }
-        })] = signal_map;
+        })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Scheduled.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels_list (Services.Store.instance ().labels);
-            dialog.labels = _labels;
-
-            signal_map[dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    Objects.Filters.Scheduled.get_default ().add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in Objects.Filters.Scheduled.get_default ().filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    Objects.Filters.Scheduled.get_default ().remove_filter (filter);
-                }
-            })] = dialog;
-            
-            dialog.present (Planify._instance.main_window);
+            Dialogs.LabelPicker.present_filter (Objects.Filters.Scheduled.get_default (), null, this);
         })] = labels_filter;
 
         return popover;

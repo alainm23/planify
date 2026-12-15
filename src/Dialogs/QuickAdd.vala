@@ -47,6 +47,10 @@ public class Dialogs.QuickAdd : Adw.Dialog {
     }
 
     construct {
+        if (!Services.EventBus.get_default ().mobile_mode) {
+            presentation_mode = Adw.DialogPresentationMode.FLOATING;
+        }
+
         Services.EventBus.get_default ().disconnect_all_accels ();
 
         quick_add_widget = new Layouts.QuickAddCore ();
@@ -80,8 +84,11 @@ public class Dialogs.QuickAdd : Adw.Dialog {
         Services.Store.instance ().insert_item (item);
 
         foreach (Objects.Reminder reminder in reminders) {
-            if (Services.Database.get_default ().insert_reminder (reminder)) {
-                Services.Store.instance ().reminders.add (reminder);
+            if (item.project.source_type == SourceType.CALDAV && !item.project.is_deck) {
+                // Already attached to the item and uploaded with it by QuickAddCore
+                Services.Database.get_default ().insert_reminder (reminder);
+            } else {
+                item.add_reminder (reminder);
             }
         }
 

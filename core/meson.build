@@ -5,6 +5,7 @@ core_files = files(
 
     'Utils/Util.vala',
     'Utils/Datetime.vala',
+    'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
     'Utils/JsonUtils.vala',
 
@@ -13,10 +14,13 @@ core_files = files(
     'Services/Database.vala',
     'Services/LogService.vala',
     'Services/Store.vala',
+    'Services/HttpResponse.vala',
     'Services/Todoist/Todoist.vala',
     'Services/Todoist/TodoistAuth.vala',
     'Services/Todoist/TodoistItems.vala',
     'Services/Todoist/TodoistProjects.vala',
+    'Services/GoogleTasks/GoogleTasksAuth.vala',
+    'Services/GoogleTasks/GoogleTasks.vala',
     'Services/BackupExporter.vala',
     'Services/ColorSchemeSettings.vala',
 
@@ -134,7 +138,6 @@ core_deps = [
   json_dep,
   libsoup_dep,
   libical_dep,
-  libgxml_dep,
   libsecret_dep,
   libspelling,
   gtksourceview_dep

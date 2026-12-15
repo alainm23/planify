@@ -129,6 +129,7 @@ public class Views.Project : Adw.Bin {
 
         headerbar.pack_end (menu_button);
         headerbar.pack_end (view_setting_overlay);
+        headerbar.open_window_view_id = project.view_id;
 #if WITH_EVOLUTION
         headerbar.pack_end (calendar_sync_revealer);
 #endif
@@ -203,6 +204,10 @@ public class Views.Project : Adw.Bin {
         })] = multiselect_toolbar;
 
         signal_map[project.show_multi_select_change.connect (() => {
+            if (project.show_multi_select && !Services.EventBus.get_default ().is_multi_select_target (this)) {
+                return;
+            }
+
             toolbar_view.reveal_bottom_bars = project.show_multi_select;
             
             if (project.show_multi_select) {
@@ -248,7 +253,7 @@ public class Views.Project : Adw.Bin {
 #if WITH_EVOLUTION
         calendar_sync_button.clicked.connect (() => {
             var dialog = new Dialogs.CalendarSync (project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 #endif
     }
@@ -260,7 +265,9 @@ public class Views.Project : Adw.Bin {
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
         menu_box.append (add_task_item);
-        menu_box.append (add_section_item);
+        if (project.source_type != SourceType.GOOGLE_TASKS) {
+            menu_box.append (add_section_item);
+        }
 
         context_menu = new Gtk.Popover () {
             has_arrow = false,
@@ -306,15 +313,21 @@ public class Views.Project : Adw.Bin {
         indicator_revealer.reveal_child = !defaults;
     }
 
+    private uint update_view_timeout_id = 0;
+
     private void update_project_view () {
+        if (update_view_timeout_id != 0) {
+            GLib.Source.remove (update_view_timeout_id);
+        }
         project_stack.visible_child = loading_spinner;
         project_view_revealer.reveal_child = false;
 
-        if (Services.EventBus.get_default ().multi_select_enabled) {
+        if (Services.EventBus.get_default ().multi_select_active_in (this)) {
             clear_multi_select ();
         }
 
-        Timeout.add (project_view_revealer.transition_duration, () => {
+        update_view_timeout_id = Timeout.add (project_view_revealer.transition_duration, () => {
+            update_view_timeout_id = 0;
             destroy_current_view ();
 
             if (view_style == ProjectViewStyle.LIST) {
@@ -366,7 +379,7 @@ public class Views.Project : Adw.Bin {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (sections[0]);
             dialog.update_content (content);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             return;
         }
 
@@ -408,7 +421,7 @@ public class Views.Project : Adw.Bin {
 
             signal_map[edit_item.activate_item.connect (() => {
                 var dialog = new Dialogs.Project (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = edit_item;
         }
 
@@ -431,7 +444,7 @@ public class Views.Project : Adw.Bin {
                     project.update_local ();
                 })] = dialog;
 
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = schedule_item;
 
             signal_map[duplicate_item.clicked.connect (() => {
@@ -452,7 +465,7 @@ public class Views.Project : Adw.Bin {
 
             signal_map[manage_sections.clicked.connect (() => {
                 var dialog = new Dialogs.ManageSectionOrder (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = manage_sections;
         }
 
@@ -467,7 +480,7 @@ public class Views.Project : Adw.Bin {
 
             calendar_sync_item.clicked.connect (() => {
                 var dialog = new Dialogs.CalendarSync (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             });
         }
 #endif
@@ -482,11 +495,11 @@ public class Views.Project : Adw.Bin {
             menu_box.append (delete_item);
 
             signal_map[archive_item.clicked.connect (() => {
-                project.archive_project ((Gtk.Window) Planify.instance.main_window);
+                project.archive_project ((Gtk.Window) get_root ());
             })] = archive_item;
 
             signal_map[delete_item.clicked.connect (() => {
-                project.delete_project ((Gtk.Window) Planify.instance.main_window);
+                project.delete_project ((Gtk.Window) get_root ());
             })] = delete_item;
         }
 
@@ -503,7 +516,7 @@ public class Views.Project : Adw.Bin {
             clipboard.read_text_async.begin (null, (obj, res) => {
                 try {
                     string content = clipboard.read_text_async.end (res);
-                    Planify.instance.main_window.add_task_action (content);
+                    prepare_new_item (content);
                 } catch (GLib.Error error) {
                     debug (error.message);
                 }
@@ -523,10 +536,45 @@ public class Views.Project : Adw.Bin {
         })] = expand_all_item;
 
         signal_map[select_item.clicked.connect (() => {
+            Services.EventBus.get_default ().begin_multi_select_from (this);
             project.show_multi_select = true;
         })] = select_item;
 
+        signal_map[popover.show.connect (() => {
+            select_item.visible = !Services.EventBus.get_default ().multi_select_active_elsewhere (this);
+        })] = popover;
+
         return popover;
+    }
+
+    private void delete_completed_tasks_action () {
+        var items = Services.Store.instance ().get_items_checked_by_project (project);
+        if (items.size == 0) {
+            return;
+        }
+
+        // TRANSLATORS: Dialog title confirming deletion of completed tasks
+        var dialog = new Adw.AlertDialog (
+            _ ("Delete All Completed Tasks"),
+            // TRANSLATORS: %d is the number of completed tasks, %s is the project name
+            GLib.ngettext (
+                "This will delete %d completed task and its subtasks from project %s",
+                "This will delete %d completed tasks and their subtasks from project %s",
+                items.size
+            ).printf (items.size, project.name)
+        );
+
+        dialog.body_use_markup = true;
+        dialog.add_response ("cancel", _ ("Cancel"));
+        dialog.add_response ("delete", _ ("Delete"));
+        dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+        dialog.present (this);
+
+        dialog.response.connect ((response) => {
+            if (response == "delete") {
+                Services.Store.instance ().delete_completed_items_by_project (project);
+            }
+        });
     }
 
     private Gtk.Popover build_view_setting_popover () {
@@ -555,7 +603,8 @@ public class Views.Project : Adw.Bin {
         };
         sorted_by_item.add_item (_("Custom sort order"), SortedByType.MANUAL.to_string ());
         sorted_by_item.add_item (_("Alphabetically"), SortedByType.NAME.to_string ());
-        sorted_by_item.add_item (_("Due Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Date"), SortedByType.DUE_DATE.to_string ());
+        sorted_by_item.add_item (_("Deadline"), SortedByType.DEADLINE.to_string ());
         sorted_by_item.add_item (_("Date Added"), SortedByType.ADDED_DATE.to_string ());
         sorted_by_item.add_item (_("Date Modified"), SortedByType.UPDATED_DATE.to_string ());
         sorted_by_item.add_item (_("Priority"), SortedByType.PRIORITY.to_string ());
@@ -627,6 +676,17 @@ public class Views.Project : Adw.Bin {
         show_completed_box.append (show_completed_item);
         show_completed_box.append (show_completed_item_button);
 
+        // TRANSLATORS: View option menu item to delete all completed tasks of the project
+        var delete_completed_tasks_item = new Widgets.ContextMenu.MenuItem (_ ("Delete All Completed Tasks"), "user-trash-symbolic") {
+            visible = project.show_completed
+        };
+        delete_completed_tasks_item.add_css_class ("menu-item-danger");
+
+        // Separa la acción destructiva del toggle para evitar clics accidentales.
+        var delete_completed_separator = new Widgets.ContextMenu.MenuSeparator () {
+            visible = project.show_completed
+        };
+
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
 
@@ -665,6 +725,8 @@ public class Views.Project : Adw.Bin {
         menu_box.append (labels_filter);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
         menu_box.append (show_completed_box);
+        menu_box.append (delete_completed_separator);
+        menu_box.append (delete_completed_tasks_item);
 
         var popover = new Gtk.Popover () {
             has_arrow = false,
@@ -697,13 +759,27 @@ public class Views.Project : Adw.Bin {
 
         signal_map[project.show_completed_changed.connect (() => {
             show_completed_item.active = project.show_completed;
+            // Solo se ofrece borrar completadas mientras se están mostrando.
+            delete_completed_tasks_item.visible = project.show_completed;
+            delete_completed_separator.visible = project.show_completed;
         })] = project;
+
+        signal_map[popover.notify["visible"].connect (() => {
+            if (popover.visible) {
+                delete_completed_tasks_item.sensitive = project.items_checked.size > 0;
+            }
+        })] = popover;
+
+        signal_map[delete_completed_tasks_item.clicked.connect (() => {
+            popover.popdown ();
+            delete_completed_tasks_action ();
+        })] = delete_completed_tasks_item;
 
         signal_map[show_completed_item_button.clicked.connect (() => {
             popover.popdown ();
 
             var dialog = new Dialogs.CompletedTasks (project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = show_completed_item_button;
 
         signal_map[project.sorted_by_changed.connect (() => {
@@ -768,49 +844,19 @@ public class Views.Project : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Gee.ArrayList<Objects.Label> _labels = new Gee.ArrayList<Objects.Label> ();
-            foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                if (filter.filter_type == FilterItemType.LABEL) {
-                    _labels.add (Services.Store.instance ().get_label (filter.value));
-                }
-            }
-
-            var dialog = new Dialogs.LabelPicker ();
-            dialog.add_labels (project.source);
-            dialog.labels = _labels;
-            dialog.present (Planify._instance.main_window);
-
-            dialog.labels_changed.connect ((labels) => {
-                foreach (Objects.Label label in labels.values) {
-                    var filter = new Objects.Filters.FilterItem ();
-                    filter.filter_type = FilterItemType.LABEL;
-                    filter.name = label.name;
-                    filter.value = label.id;
-
-                    project.add_filter (filter);
-                }
-
-                Gee.ArrayList<Objects.Filters.FilterItem> to_remove = new Gee.ArrayList<Objects.Filters.FilterItem> ();
-                foreach (Objects.Filters.FilterItem filter in project.filters.values) {
-                    if (filter.filter_type == FilterItemType.LABEL) {
-                        if (!labels.has_key (filter.value)) {
-                            to_remove.add (filter);
-                        }
-                    }
-                }
-
-                foreach (Objects.Filters.FilterItem filter in to_remove) {
-                    project.remove_filter (filter);
-                }
-            });
+            Dialogs.LabelPicker.present_filter (project, project.source);
         })] = labels_filter;
 
         return popover;
     }
 
     public void prepare_new_section () {
+        if (project.source_type == SourceType.GOOGLE_TASKS) {
+            return;
+        }
+
         var dialog = new Dialogs.Section.new (project);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private void clear_multi_select () {
@@ -820,12 +866,18 @@ public class Views.Project : Adw.Bin {
     }
 
     public void clean_up () {
+        if (update_view_timeout_id != 0) {
+            GLib.Source.remove (update_view_timeout_id);
+            update_view_timeout_id = 0;
+        }
+
         foreach (var entry in signal_map.entries) {
             entry.value.disconnect (entry.key);
         }
 
         signal_map.clear ();
 
+        multiselect_toolbar.clean_up ();
         destroy_current_view ();
     }
 

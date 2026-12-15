@@ -33,6 +33,22 @@ public class Objects.BaseObject : GLib.Object {
 
     public uint update_timeout_id { get; set; default = 0; }
 
+    construct {
+        deleted.connect (cancel_pending_timers);
+    }
+
+    protected virtual void cancel_pending_timers () {
+        if (update_timeout_id != 0) {
+            GLib.Source.remove (update_timeout_id);
+            update_timeout_id = 0;
+        }
+
+        if (count_update_id != 0) {
+            GLib.Source.remove (count_update_id);
+            count_update_id = 0;
+        }
+    }
+
     public Gee.HashMap<string, Objects.Filters.FilterItem> filters = new Gee.HashMap<string, Objects.Filters.FilterItem> ();
     public signal void filter_added (Objects.Filters.FilterItem filters);
     public signal void filter_removed (Objects.Filters.FilterItem filters);
@@ -304,7 +320,21 @@ public class Objects.BaseObject : GLib.Object {
         return 0.0;
     }
 
-    public virtual void count_update () { }
+    private uint count_update_id = 0;
+
+    public void count_update () {
+        if (count_update_id != 0) {
+            return;
+        }
+
+        count_update_id = GLib.Timeout.add_full (GLib.Priority.DEFAULT_IDLE, 80, () => {
+            count_update_id = 0;
+            recount ();
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    protected virtual void recount () { }
 
     public virtual string theme_color () {
         return color;

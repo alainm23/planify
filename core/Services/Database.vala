@@ -28,6 +28,9 @@ public class Services.Database : GLib.Object {
     private Gee.HashMap<string, Gee.ArrayList<string> > table_columns = new Gee.HashMap<string, Gee.ArrayList<string> > ();
 
     public bool is_opened { get; set; default = false; }
+
+    // Items pointing at labels that were never stored; see migrate_labels_unique_per_source ().
+    private Gee.ArrayList<string> items_missing_labels = new Gee.ArrayList<string> ();
     public signal void opened ();
     public signal void reset ();
 
@@ -160,6 +163,7 @@ public class Services.Database : GLib.Object {
         table_columns["Reminders"].add ("due");
         table_columns["Reminders"].add ("mm_offset");
         table_columns["Reminders"].add ("is_deleted");
+        table_columns["Reminders"].add ("fired_at");
 
         table_columns["Sections"] = new Gee.ArrayList<string> ();
         table_columns["Sections"].add ("id");
@@ -198,6 +202,7 @@ public class Services.Database : GLib.Object {
         create_tables ();
         create_triggers ();
         patch_database ();
+        restore_missing_item_labels ();
         opened ();
         is_opened = true;
     }
@@ -213,7 +218,7 @@ public class Services.Database : GLib.Object {
                 is_favorite     INTEGER,
                 backend_type    TEXT,
                 source_id       TEXT,
-                CONSTRAINT unique_label UNIQUE (name)
+                CONSTRAINT unique_label UNIQUE (name, source_id)
             );
         """;
 
@@ -322,6 +327,7 @@ public class Services.Database : GLib.Object {
                 due                 TEXT,
                 mm_offset           INTEGER,
                 is_deleted          INTEGER,
+                fired_at            TEXT,
                 FOREIGN KEY (item_id) REFERENCES Items (id) ON DELETE CASCADE ON UPDATE CASCADE
             );
         """;
@@ -722,6 +728,17 @@ public class Services.Database : GLib.Object {
          * - Add is_trash column to Items for pending delete support
          */
         add_int_column ("Items", "is_trash", 0);
+
+        /*
+         * - Make label names unique per source instead of across all sources
+         */
+        migrate_labels_unique_per_source ();
+
+        /*
+         * - Add fired_at column to Reminders: reminders of recurring tasks are kept
+         *   after firing, so remember which occurrence already fired
+         */
+        add_text_column ("Reminders", "fired_at", "");
     }
 
     public void clear_database () {
@@ -839,11 +856,7 @@ public class Services.Database : GLib.Object {
         return_value.sync_server = get_parameter_bool (stmt, 7);
         return_value.last_sync = stmt.column_text (8);
 
-        if (return_value.source_type == SourceType.TODOIST) {
-            return_value.data = new Objects.SourceTodoistData.from_json (stmt.column_text (9));
-        } else if (return_value.source_type == SourceType.CALDAV) {
-            return_value.data = new Objects.SourceCalDAVData.from_json (stmt.column_text (9));
-        }
+        return_value.data = Objects.Source.data_from_json (return_value.source_type, stmt.column_text (9));
 
         return return_value;
     }
@@ -868,7 +881,7 @@ public class Services.Database : GLib.Object {
         set_parameter_int (stmt, "$child_order", source.child_order);
         set_parameter_bool (stmt, "$sync_server", source.sync_server);
         set_parameter_str (stmt, "$last_sync", source.last_sync);
-        set_parameter_str (stmt, "$data", source.data.to_json ());
+        set_parameter_str (stmt, "$data", source.data != null ? source.data.to_json () : "");
 
         int result = stmt.step ();
         if (result != Sqlite.DONE) {
@@ -922,7 +935,7 @@ public class Services.Database : GLib.Object {
         set_parameter_int (stmt, "$child_order", source.child_order);
         set_parameter_bool (stmt, "$sync_server", source.sync_server);
         set_parameter_str (stmt, "$last_sync", source.last_sync);
-        set_parameter_str (stmt, "$data", source.data.to_json ());
+        set_parameter_str (stmt, "$data", source.data != null ? source.data.to_json () : "");
         set_parameter_str (stmt, "$id", source.id);
 
         int result = stmt.step ();
@@ -1232,6 +1245,12 @@ public class Services.Database : GLib.Object {
         int result = stmt.step ();
         if (result != Sqlite.DONE) {
             warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+            return false;
+        }
+
+        // INSERT OR IGNORE reports DONE even when a constraint made it skip the row.
+        if (db.changes () == 0) {
+            warning ("Label '%s' was not stored: a label with this id or name already exists", label.name);
             return false;
         }
 
@@ -1596,7 +1615,25 @@ public class Services.Database : GLib.Object {
         return success;
     }
 
-    public Gee.ArrayList<Objects.Item> get_items_collection () {
+    public delegate void ItemVisitor (Objects.Item item) throws GLib.Error;
+
+    // Keep only the current row alive during exports of large databases.
+    public void foreach_item (ItemVisitor visitor) throws GLib.Error {
+        Sqlite.Statement stmt;
+        const string query = "SELECT * FROM Items WHERE is_deleted = 0 AND is_trash = 0;";
+        if (db.prepare_v2 (query, query.length, out stmt) != Sqlite.OK) {
+            throw new IOError.FAILED ("Unable to read tasks: %s", db.errmsg ());
+        }
+        int result;
+        while ((result = stmt.step ()) == Sqlite.ROW) {
+            visitor (_fill_item (stmt));
+        }
+        if (result != Sqlite.DONE) {
+            throw new IOError.FAILED ("Unable to read tasks: %s", db.errmsg ());
+        }
+    }
+
+    public Gee.ArrayList<Objects.Item> get_items_collection (bool load_extra_data = true) {
         Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
         Sqlite.Statement stmt;
 
@@ -1605,7 +1642,7 @@ public class Services.Database : GLib.Object {
         db.prepare_v2 (sql, sql.length, out stmt);
 
         while (stmt.step () == Sqlite.ROW) {
-            return_value.add (_fill_item (stmt));
+            return_value.add (_fill_item (stmt, load_extra_data));
         }
 
         return return_value;
@@ -1661,7 +1698,21 @@ public class Services.Database : GLib.Object {
         return returned;
     }
 
-    public Objects.Item _fill_item (Sqlite.Statement stmt) {
+    public string get_item_extra_data (string id) {
+        Sqlite.Statement stmt;
+        const string query = "SELECT extra_data FROM Items WHERE id = $id LIMIT 1;";
+        if (db.prepare_v2 (query, query.length, out stmt) != Sqlite.OK) {
+            warning ("Unable to load task details: %s", db.errmsg ());
+            return "";
+        }
+        set_parameter_str (stmt, "$id", id);
+        if (stmt.step () == Sqlite.ROW) {
+            return stmt.column_text (0) ?? "";
+        }
+        return "";
+    }
+
+    public Objects.Item _fill_item (Sqlite.Statement stmt, bool load_extra_data = true) {
         Objects.Item return_value = new Objects.Item ();
         return_value.id = stmt.column_text (0);
         return_value.content = stmt.column_text (1);
@@ -1681,7 +1732,11 @@ public class Services.Database : GLib.Object {
         return_value.collapsed = get_parameter_bool (stmt, 15);
         return_value.pinned = get_parameter_bool (stmt, 16);
         return_value.labels = Services.Store.instance ().get_labels_by_item_labels (stmt.column_text (17));
-        return_value.extra_data = stmt.column_text (18);
+        if (load_extra_data) {
+            return_value.extra_data = stmt.column_text (18);
+        } else {
+            return_value.defer_extra_data ();
+        }
         return_value.item_type = ItemType.parse (stmt.column_text (19));
         return_value.calendar_event_uid = stmt.column_text (20);
         return_value.deadline_date = stmt.column_text (21);
@@ -1810,10 +1865,10 @@ public class Services.Database : GLib.Object {
 
     public bool complete_item (Objects.Item item, bool old_checked) {
         Sqlite.Statement stmt;
-
+        
         sql = """
             UPDATE Items SET checked=$checked, completed_at=$completed_at
-            WHERE id=$id OR parent_id=$id;
+            WHERE id=$id;
         """;
 
         db.prepare_v2 (sql, sql.length, out stmt);
@@ -1865,8 +1920,8 @@ public class Services.Database : GLib.Object {
         string sql;
 
         sql = """
-            INSERT OR IGNORE INTO Reminders (id, item_id, type, due, mm_offset)
-            VALUES ($id, $item_id, $type, $due, $mm_offset);
+            INSERT OR IGNORE INTO Reminders (id, item_id, type, due, mm_offset, fired_at)
+            VALUES ($id, $item_id, $type, $due, $mm_offset, $fired_at);
         """;
 
         db.prepare_v2 (sql, sql.length, out stmt);
@@ -1875,6 +1930,7 @@ public class Services.Database : GLib.Object {
         set_parameter_str (stmt, "$type", reminder.reminder_type.to_string ());
         set_parameter_str (stmt, "$due", reminder.due.to_string ());
         set_parameter_int (stmt, "$mm_offset", reminder.mm_offset);
+        set_parameter_str (stmt, "$fired_at", reminder.fired_at);
 
         int result = stmt.step ();
         if (result != Sqlite.DONE) {
@@ -1890,7 +1946,7 @@ public class Services.Database : GLib.Object {
         Sqlite.Statement stmt;
 
         sql = """
-            SELECT id, item_id, type, due, mm_offset FROM Reminders;
+            SELECT id, item_id, type, due, mm_offset, fired_at FROM Reminders;
         """;
 
         db.prepare_v2 (sql, sql.length, out stmt);
@@ -1909,6 +1965,7 @@ public class Services.Database : GLib.Object {
         return_value.reminder_type = stmt.column_text (2) == "absolute" ? ReminderType.ABSOLUTE : ReminderType.RELATIVE;
         return_value.due.update_from_json (get_due_parameter (stmt.column_text (3)));
         return_value.mm_offset = stmt.column_int (4);
+        return_value.fired_at = stmt.column_text (5) ?? "";
         return return_value;
     }
 
@@ -1917,7 +1974,7 @@ public class Services.Database : GLib.Object {
         Sqlite.Statement stmt;
 
         sql = """
-            SELECT id, item_id, type, due, mm_offset FROM Reminders WHERE item_id=$item_id;
+            SELECT id, item_id, type, due, mm_offset, fired_at FROM Reminders WHERE item_id=$item_id;
         """;
 
         db.prepare_v2 (sql, sql.length, out stmt);
@@ -1928,6 +1985,29 @@ public class Services.Database : GLib.Object {
         }
 
         return return_value;
+    }
+
+    public bool update_reminder (Objects.Reminder reminder) {
+        Sqlite.Statement stmt;
+
+        sql = """
+            UPDATE Reminders SET type=$type, due=$due, mm_offset=$mm_offset, fired_at=$fired_at WHERE id=$id;
+        """;
+
+        db.prepare_v2 (sql, sql.length, out stmt);
+        set_parameter_str (stmt, "$type", reminder.reminder_type.to_string ());
+        set_parameter_str (stmt, "$due", reminder.due.to_string ());
+        set_parameter_int (stmt, "$mm_offset", reminder.mm_offset);
+        set_parameter_str (stmt, "$fired_at", reminder.fired_at);
+        set_parameter_str (stmt, "$id", reminder.id);
+
+        int result = stmt.step ();
+        if (result != Sqlite.DONE) {
+            warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+            return false;
+        }
+
+        return true;
     }
 
     public bool delete_reminder (Objects.Reminder reminder) {
@@ -2055,13 +2135,13 @@ public class Services.Database : GLib.Object {
 
         if (source_id != "") {
             sql = """
-                SELECT * FROM Queue WHERE source_id=$source_id ORDER BY date_added;
+                SELECT * FROM Queue WHERE source_id=$source_id ORDER BY date_added, rowid;
             """;
             db.prepare_v2 (sql, sql.length, out stmt);
             set_parameter_str (stmt, "$source_id", source_id);
         } else {
             sql = """
-                SELECT * FROM Queue ORDER BY date_added;
+                SELECT * FROM Queue ORDER BY date_added, rowid;
             """;
             db.prepare_v2 (sql, sql.length, out stmt);
         }
@@ -2289,6 +2369,31 @@ public class Services.Database : GLib.Object {
 
         db.prepare_v2 (sql, sql.length, out stmt);
         set_parameter_str (stmt, "$id", id);
+
+        if (stmt.step () != Sqlite.DONE) {
+            warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+        }
+    }
+
+    public void update_queue_ids (string old_id, string new_id) {
+        if (old_id == "" || old_id == new_id) {
+            return;
+        }
+
+        Sqlite.Statement stmt;
+
+        sql = """
+            UPDATE Queue
+            SET object_id = CASE WHEN object_id = $old_id THEN $new_id ELSE object_id END,
+                args = REPLACE (args, $old_quoted, $new_quoted)
+            WHERE object_id = $old_id OR instr (args, $old_quoted) > 0;
+        """;
+
+        db.prepare_v2 (sql, sql.length, out stmt);
+        set_parameter_str (stmt, "$old_id", old_id);
+        set_parameter_str (stmt, "$new_id", new_id);
+        set_parameter_str (stmt, "$old_quoted", "\"%s\"".printf (old_id));
+        set_parameter_str (stmt, "$new_quoted", "\"%s\"".printf (new_id));
 
         if (stmt.step () != Sqlite.DONE) {
             warning ("Error: %d: %s", db.errcode (), db.errmsg ());
@@ -2729,6 +2834,99 @@ public class Services.Database : GLib.Object {
         }
 
         db.exec ("PRAGMA foreign_keys = ON;", null, null);
+    }
+
+    private bool labels_unique_by_name_only () {
+        Sqlite.Statement stmt;
+
+        sql = """
+            SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'Labels';
+        """;
+
+        db.prepare_v2 (sql, sql.length, out stmt);
+
+        if (stmt.step () == Sqlite.ROW) {
+            return stmt.column_text (0).contains ("UNIQUE (name)");
+        }
+
+        return false;
+    }
+
+    // Labels were unique by name across sources, so a name used in another source was dropped.
+    private void migrate_labels_unique_per_source () {
+        if (!labels_unique_by_name_only ()) {
+            return;
+        }
+
+        bool success = db.exec ("BEGIN TRANSACTION;", null, out errormsg) == Sqlite.OK;
+
+        if (success) {
+            success = rebuild_table (
+                "Labels",
+                """
+                    CREATE TABLE Labels_new (
+                        id              TEXT PRIMARY KEY,
+                        name            TEXT,
+                        color           TEXT,
+                        item_order      INTEGER,
+                        is_deleted      INTEGER,
+                        is_favorite     INTEGER,
+                        backend_type    TEXT,
+                        source_id       TEXT,
+                        CONSTRAINT unique_label UNIQUE (name, source_id)
+                    );
+                """,
+                "id, name, color, item_order, is_deleted, is_favorite, backend_type, source_id"
+            );
+        }
+
+        if (success) {
+            success = db.exec ("COMMIT;", null, out errormsg) == Sqlite.OK;
+        }
+
+        if (!success) {
+            warning ("Labels migration failed, rolling back: %s", errormsg);
+            db.exec ("ROLLBACK;", null, null);
+            return;
+        }
+
+        items_missing_labels = get_items_with_missing_labels ();
+    }
+
+    private Gee.ArrayList<string> get_items_with_missing_labels () {
+        var label_ids = new Gee.HashSet<string> ();
+        var return_value = new Gee.ArrayList<string> ();
+        Sqlite.Statement stmt;
+
+        sql = "SELECT id FROM Labels;";
+        db.prepare_v2 (sql, sql.length, out stmt);
+        while (stmt.step () == Sqlite.ROW) {
+            label_ids.add (stmt.column_text (0));
+        }
+
+        sql = "SELECT id, labels FROM Items WHERE labels <> '';";
+        db.prepare_v2 (sql, sql.length, out stmt);
+        while (stmt.step () == Sqlite.ROW) {
+            foreach (string label_id in stmt.column_text (1).split (";")) {
+                if (label_id != "" && !label_ids.contains (label_id)) {
+                    return_value.add (stmt.column_text (0));
+                    break;
+                }
+            }
+        }
+
+        return return_value;
+    }
+
+    private void restore_missing_item_labels () {
+        foreach (string id in items_missing_labels) {
+            Objects.Item ? item = Services.Store.instance ().get_item (id);
+            if (item != null && item.restore_labels_from_calendar_data ()) {
+                update_item (item);
+            }
+        }
+
+        items_missing_labels.clear ();
     }
 
     private bool rebuild_table (string table, string create_new_sql, string columns) {

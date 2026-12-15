@@ -32,12 +32,42 @@ public class Services.TimeMonitor : Object {
     private DateTime last_registered_date;
     private uint midnight_timeout_id = 0;
 
+    private const uint HEARTBEAT_SECONDS = 60;
+    private Utils.ClockJumpDetector clock_jump_detector;
+
     public void init_timeout () {
+        // Called again when the main window is recreated; timers and subscriptions are app-wide.
+        if (last_registered_date != null) {
+            return;
+        }
+
         last_registered_date = new DateTime.now_local ();
         Services.LogService.get_default ().info ("TimeMonitor", "Initialized, tracking date: %s".printf (last_registered_date.format ("%Y-%m-%d")));
 
         schedule_midnight_check ();
         listen_for_system_resume ();
+        start_heartbeat ();
+    }
+
+    // Resume signals are missing on some desktops (e.g. Plasma in Flatpak).
+    private void start_heartbeat () {
+        clock_jump_detector = new Utils.ClockJumpDetector (GLib.get_real_time (), GLib.get_monotonic_time ());
+
+        Timeout.add_seconds (HEARTBEAT_SECONDS, () => {
+            if (clock_jump_detector.check (GLib.get_real_time (), GLib.get_monotonic_time ())) {
+                Services.LogService.get_default ().info ("TimeMonitor", ("Clock jumped %" + int64.FORMAT + " seconds, rescheduling reminders").printf (clock_jump_detector.last_jump / TimeSpan.SECOND));
+
+                if (!check_day_change ()) {
+                    Services.Notification.get_default ().regresh ();
+                }
+
+                schedule_midnight_check ();
+            } else {
+                check_day_change ();
+            }
+
+            return GLib.Source.CONTINUE;
+        });
     }
 
     private void schedule_midnight_check () {
@@ -116,7 +146,19 @@ public class Services.TimeMonitor : Object {
         }
     }
 
-    private void check_day_change () {
+    public void check_on_window_activated () {
+        // The midnight timeout doesn't count time spent suspended and the resume
+        // signals aren't available on every desktop, so also check when the user returns.
+        if (last_registered_date == null ||
+            Utils.Datetime.is_same_day (last_registered_date, new DateTime.now_local ())) {
+            return;
+        }
+
+        check_day_change ();
+        schedule_midnight_check ();
+    }
+
+    private bool check_day_change () {
         DateTime now = new DateTime.now_local ();
         Services.LogService.get_default ().debug ("TimeMonitor", "Checking day change: last=%s now=%s".printf (last_registered_date.format ("%Y-%m-%d"), now.format ("%Y-%m-%d")));
 
@@ -129,6 +171,9 @@ public class Services.TimeMonitor : Object {
             Services.Notification.get_default ().regresh ();
 
             last_registered_date = now;
+            return true;
         }
+
+        return false;
     }
 }

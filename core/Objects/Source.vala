@@ -47,6 +47,31 @@ public class Objects.Source : Objects.BaseObject {
         }
     }
 
+    Objects.SourceGoogleTasksData _google_tasks_data;
+    public Objects.SourceGoogleTasksData google_tasks_data {
+        get {
+            _google_tasks_data = data as Objects.SourceGoogleTasksData;
+            return _google_tasks_data;
+        }
+    }
+
+    public static Objects.SourceData? data_from_json (SourceType source_type, string? json) {
+        if (json == null) {
+            return null;
+        }
+
+        switch (source_type) {
+            case SourceType.TODOIST:
+                return new Objects.SourceTodoistData.from_json (json);
+            case SourceType.CALDAV:
+                return new Objects.SourceCalDAVData.from_json (json);
+            case SourceType.GOOGLE_TASKS:
+                return new Objects.SourceGoogleTasksData.from_json (json);
+            default:
+                return null;
+        }
+    }
+
     public string header_text {
         get {
             return display_name;
@@ -65,13 +90,24 @@ public class Objects.Source : Objects.BaseObject {
                 return _subheader_text;
             }
 
+            if (source_type == SourceType.GOOGLE_TASKS) {
+                return _("Google Tasks");
+            }
+
             return "";
         }
     }
 
     public string avatar_path {
-        get {
-            return todoist_data.user_image_id;
+        // owned: para Google se construye un string nuevo en cada lectura.
+        owned get {
+            if (source_type == SourceType.GOOGLE_TASKS) {
+                // Prefijo para que no choque con los ids de imagen de Todoist.
+                return google_tasks_data != null && google_tasks_data.user_id != ""
+                    ? "google-%s".printf (google_tasks_data.user_id) : "";
+            }
+
+            return todoist_data != null ? todoist_data.user_image_id : "";
         }
     }
 
@@ -83,6 +119,10 @@ public class Objects.Source : Objects.BaseObject {
 
             if (source_type == SourceType.CALDAV) {
                 return caldav_data.user_displayname;
+            }
+
+            if (source_type == SourceType.GOOGLE_TASKS) {
+                return google_tasks_data.user_name;
             }
 
             return "";
@@ -97,6 +137,10 @@ public class Objects.Source : Objects.BaseObject {
 
             if (source_type == SourceType.CALDAV) {
                 return caldav_data.user_email;
+            }
+
+            if (source_type == SourceType.GOOGLE_TASKS) {
+                return google_tasks_data.user_email;
             }
 
             return "";
@@ -126,10 +170,8 @@ public class Objects.Source : Objects.BaseObject {
             last_sync = node.get_object ().get_string_member ("last_sync");
         }
 
-        if (source_type == SourceType.TODOIST) {
-            data = new Objects.SourceTodoistData.from_json (node.get_object ().get_string_member ("data"));
-        } else if (source_type == SourceType.CALDAV) {
-            data = new Objects.SourceCalDAVData.from_json (node.get_object ().get_string_member ("data"));
+        if (node.get_object ().has_member ("data")) {
+            data = data_from_json (source_type, node.get_object ().get_string_member ("data"));
         }
     }
 
@@ -173,6 +215,8 @@ public class Objects.Source : Objects.BaseObject {
             Services.Todoist.get_default ().sync.begin (this);
         } else if (source_type == SourceType.CALDAV) {
             Services.CalDAV.Core.get_default ().sync.begin (this);
+        } else if (source_type == SourceType.GOOGLE_TASKS) {
+            Services.GoogleTasks.get_default ().sync.begin (this);
         }
     }
 
@@ -212,7 +256,7 @@ public class Objects.Source : Objects.BaseObject {
         ---------------------------------
         """.printf (
             id,
-            data.to_json (),
+            data != null ? data.to_json () : "",
             source_type.to_string (),
             sync_server.to_string (),
             display_name,
@@ -252,7 +296,23 @@ public class Objects.SourceData : GLib.Object {
 
 public class Objects.SourceTodoistData : Objects.SourceData {
     public string access_token { get; set; default = ""; }
-    public string sync_token { get; set; default = ""; }
+
+    public const string FULL_SYNC_TOKEN = "*";
+
+    private string _sync_token = "";
+    public string sync_token {
+        owned get {
+            return is_valid_sync_token (_sync_token) ? _sync_token : FULL_SYNC_TOKEN;
+        }
+        set {
+            if (is_valid_sync_token (value)) {
+                _sync_token = value;
+            } else {
+                Services.LogService.get_default ().warn ("Todoist", "Ignoring invalid sync token, keeping the previous one");
+            }
+        }
+    }
+
     public string user_id { get; set; default = ""; }
     public string user_image_id { get; set; default = ""; }
     public string user_email { get; set; default = ""; }
@@ -348,6 +408,106 @@ public class Objects.SourceTodoistData : Objects.SourceData {
 
         return generator.to_data (null);
     }
+
+    public static bool is_valid_sync_token (string? token) {
+        if (token == null) {
+            return false;
+        }
+
+        string value = token.strip ();
+        return value != "" && value != "(null)" && value != "null";
+    }
+}
+
+public class Objects.SourceGoogleTasksData : Objects.SourceData {
+    public string access_token { get; set; default = ""; }
+    public string refresh_token { get; set; default = ""; }
+    public int64 expires_at { get; set; default = 0; }
+    public string user_id { get; set; default = ""; }
+    public string user_email { get; set; default = ""; }
+    public string user_name { get; set; default = ""; }
+    public string user_avatar { get; set; default = ""; }
+    public string last_updated_min { get; set; default = ""; }
+
+    public SourceGoogleTasksData.from_json (string json) {
+        Json.Parser parser = new Json.Parser ();
+
+        try {
+            parser.load_from_data (json, -1);
+            var object = parser.get_root ().get_object ();
+
+            if (object.has_member ("access_token")) {
+                access_token = object.get_string_member ("access_token");
+            }
+
+            if (object.has_member ("refresh_token")) {
+                refresh_token = object.get_string_member ("refresh_token");
+            }
+
+            if (object.has_member ("expires_at")) {
+                expires_at = object.get_int_member ("expires_at");
+            }
+
+            if (object.has_member ("user_id")) {
+                user_id = object.get_string_member ("user_id");
+            }
+
+            if (object.has_member ("user_email")) {
+                user_email = object.get_string_member ("user_email");
+            }
+
+            if (object.has_member ("user_name")) {
+                user_name = object.get_string_member ("user_name");
+            }
+
+            if (object.has_member ("user_avatar")) {
+                user_avatar = object.get_string_member ("user_avatar");
+            }
+
+            if (object.has_member ("last_updated_min")) {
+                last_updated_min = object.get_string_member ("last_updated_min");
+            }
+        } catch (Error e) {
+            debug (e.message);
+        }
+    }
+
+    public override string to_json () {
+        builder.reset ();
+
+        builder.begin_object ();
+
+        builder.set_member_name ("access_token");
+        builder.add_string_value (access_token);
+
+        builder.set_member_name ("refresh_token");
+        builder.add_string_value (refresh_token);
+
+        builder.set_member_name ("expires_at");
+        builder.add_int_value (expires_at);
+
+        builder.set_member_name ("user_id");
+        builder.add_string_value (user_id);
+
+        builder.set_member_name ("user_email");
+        builder.add_string_value (user_email);
+
+        builder.set_member_name ("user_name");
+        builder.add_string_value (user_name);
+
+        builder.set_member_name ("user_avatar");
+        builder.add_string_value (user_avatar);
+
+        builder.set_member_name ("last_updated_min");
+        builder.add_string_value (last_updated_min);
+
+        builder.end_object ();
+
+        Json.Generator generator = new Json.Generator ();
+        generator.set_root (builder.get_root ());
+
+        return generator.to_data (null);
+    }
 }
 
 public class Objects.SourceCalDAVData : Objects.SourceData {
@@ -392,6 +552,34 @@ public class Objects.SourceCalDAVData : Objects.SourceData {
     public bool ignore_ssl { get; set; default = false; }
     public bool use_deck { get; set; default = false; }
     public string deck_last_sync { get; set; default = ""; }
+
+    public string client_cert_data { get; set; default = ""; }
+    public string client_cert_format { get; set; default = ""; }
+    public string client_cert_password { get; set; default = ""; }
+
+    public bool has_client_cert {
+        get {
+            return client_cert_data != "";
+        }
+    }
+
+    public GLib.TlsCertificate? load_client_certificate () throws GLib.Error {
+        return build_client_certificate (client_cert_data, client_cert_format, client_cert_password);
+    }
+
+    public static GLib.TlsCertificate? build_client_certificate (string data_b64, string format, string password) throws GLib.Error {
+        if (data_b64 == "") {
+            return null;
+        }
+
+        uint8[] raw = Base64.decode (data_b64);
+
+        if (format == "pkcs12") {
+            return new GLib.TlsCertificate.from_pkcs12 (raw, password == "" ? null : password);
+        }
+
+        return new GLib.TlsCertificate.from_pem ((string) raw, raw.length);
+    }
 
     public string deck_base_url {
         owned get {
@@ -451,6 +639,18 @@ public class Objects.SourceCalDAVData : Objects.SourceData {
                 deck_last_sync = object.get_string_member ("deck_last_sync");
             }
 
+            if (object.has_member ("client_cert_data")) {
+                client_cert_data = object.get_string_member ("client_cert_data");
+            }
+
+            if (object.has_member ("client_cert_format")) {
+                client_cert_format = object.get_string_member ("client_cert_format");
+            }
+
+            if (object.has_member ("client_cert_password")) {
+                client_cert_password = object.get_string_member ("client_cert_password");
+            }
+
             if (object.has_member ("credentials")) {
                 var decoded = (string) Base64.decode (object.get_string_member ("credentials"));
 
@@ -498,6 +698,15 @@ public class Objects.SourceCalDAVData : Objects.SourceData {
 
         builder.set_member_name ("deck_last_sync");
         builder.add_string_value (deck_last_sync);
+
+        builder.set_member_name ("client_cert_data");
+        builder.add_string_value (client_cert_data);
+
+        builder.set_member_name ("client_cert_format");
+        builder.add_string_value (client_cert_format);
+
+        builder.set_member_name ("client_cert_password");
+        builder.add_string_value (client_cert_password);
 
         builder.end_object ();
 

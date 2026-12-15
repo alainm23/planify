@@ -39,6 +39,24 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
         }
     }
 
+    // Filter pickers only: right click excludes the label.
+    public bool excludable { get; set; default = false; }
+
+    private bool _excluded = false;
+    public bool excluded {
+        get { return _excluded; }
+        set {
+            _excluded = value;
+            excluded_label.visible = value;
+            checked_button.inconsistent = value;
+            if (value) {
+                name_label.add_css_class ("dimmed");
+            } else {
+                name_label.remove_css_class ("dimmed");
+            }
+        }
+    }
+
     public int margin {
         set {
             content_box.margin_start = value;
@@ -49,8 +67,14 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
     }
 
     private Gtk.CheckButton checked_button;
+    private Gtk.Label excluded_label;
+    private Gtk.GestureClick checked_button_gesture;
+    private Gtk.GestureClick exclude_gesture;
+    private Gtk.Grid color_grid;
+    private Gtk.Label name_label;
     private Gtk.Revealer loading_revealer;
     public signal void checked_toggled (Objects.Label label, bool active);
+    public signal void excluded_toggled (Objects.Label label, bool excluded);
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     public LabelRow (Objects.Label label) {
@@ -72,7 +96,15 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
             css_classes = { "checkbutton-label" }
         };
 
-        var color_grid = new Gtk.Grid () {
+        excluded_label = new Gtk.Label (_("Excluded")) {
+            valign = Gtk.Align.CENTER,
+            halign = Gtk.Align.END,
+            margin_end = 6,
+            visible = false,
+            css_classes = { "caption", "error" }
+        };
+
+        color_grid = new Gtk.Grid () {
             width_request = 3,
             height_request = 16,
             valign = Gtk.Align.CENTER,
@@ -80,7 +112,7 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
         };
         Util.get_default ().set_widget_color (Util.get_default ().get_color (label.color), color_grid);
 
-        var name_label = new Gtk.Label (label.name) {
+        name_label = new Gtk.Label (label.name) {
             valign = Gtk.Align.CENTER,
         };
 
@@ -100,15 +132,29 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
         content_box.append (color_grid);
         content_box.append (name_label);
         content_box.append (loading_revealer);
+        content_box.append (excluded_label);
 
         child = content_box;
 
-        var checked_button_gesture = new Gtk.GestureClick ();
+        checked_button_gesture = new Gtk.GestureClick ();
         content_box.add_controller (checked_button_gesture);
         signals_map[checked_button_gesture.pressed.connect (() => {
             checked_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
             update_checked_toggled ();
         })] = checked_button_gesture;
+
+        exclude_gesture = new Gtk.GestureClick () {
+            button = Gdk.BUTTON_SECONDARY
+        };
+        content_box.add_controller (exclude_gesture);
+        signals_map[exclude_gesture.pressed.connect (() => {
+            if (!excludable) {
+                return;
+            }
+
+            exclude_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+            toggle_excluded ();
+        })] = exclude_gesture;
 
         signals_map[activate.connect (() => {
             update_checked_toggled ();
@@ -121,8 +167,23 @@ public class Widgets.LabelPicker.LabelRow : Gtk.ListBoxRow {
     }
 
     public void update_checked_toggled () {
+        if (_excluded) {
+            toggle_excluded ();
+            return;
+        }
+
         checked_button.active = !checked_button.active;
         checked_toggled (label, checked_button.active);
+    }
+
+    public void toggle_excluded () {
+        if (!_excluded && checked_button.active) {
+            checked_button.active = false;
+            checked_toggled (label, false);
+        }
+
+        excluded = !_excluded;
+        excluded_toggled (label, _excluded);
     }
 
     public void show_loading (bool show) {

@@ -24,12 +24,14 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
     private Gtk.Label size_label;
     private Widgets.ScheduleButton schedule_button;
+    private Widgets.DeadlineButton deadline_button;
     private Gtk.Button move_button;
     private Widgets.LabelPicker.LabelButton label_button;
     private Widgets.PriorityButton priority_button;
     private Gtk.MenuButton menu_button;
     private Widgets.LoadingButton done_button;
     private Widgets.ContextMenu.MenuItem complete_item;
+    private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
     public Gee.HashMap<string, Layouts.ItemBase> items_selected = new Gee.HashMap<string, Layouts.ItemBase> ();
@@ -59,7 +61,12 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         schedule_button = new Widgets.ScheduleButton () {
             sensitive = false,
             visible_clear_button = false,
-            visible_no_date = true
+            visible_no_date = true,
+            show_label = false
+        };
+
+        deadline_button = new Widgets.DeadlineButton () {
+            sensitive = false
         };
 
         move_button = new Gtk.Button.from_icon_name ("arrow3-right-symbolic") {
@@ -87,19 +94,21 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             popover = build_menu_popover ()
         };
 
-        done_button = new Widgets.LoadingButton.with_label (_ ("Done")) {
+        done_button = new Widgets.LoadingButton.with_icon ("window-close-symbolic") {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
-            margin_start = 12,
-            width_request = 100,
-            css_classes = { "suggested-action" }
+            tooltip_text = _ ("Done"),
+            css_classes = { "circular" }
         };
 
+        // Icons only: the bar is measured even while hidden, so it has to fit the narrowest window.
         var content_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
             margin_top = 9,
-            margin_bottom = 9
+            margin_bottom = 9,
+            margin_start = 6,
+            margin_end = 6
         };
 
         content_box.append (size_label);
@@ -107,13 +116,18 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         content_box.append (move_button);
         content_box.append (label_button);
         content_box.append (priority_button);
+        content_box.append (deadline_button);
         content_box.append (menu_button);
         content_box.append (done_button);
-
+        
         child = content_box;
 
         Services.EventBus.get_default ().select_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
+            if (row.get_root () != get_root ()) {
+                return;
+            }
+
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -129,6 +143,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         Services.EventBus.get_default ().unselect_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
+            if (row.get_root () != get_root ()) {
+                return;
+            }
+
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -151,6 +169,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             set_datetime (schedule_button.duedate);
         });
 
+        deadline_button.date_selected.connect ((date) => {
+            set_deadline (date);
+        });
+
         move_button.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
 
@@ -160,7 +182,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 move (Services.Store.instance ().get_project (id));
             });
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         label_button.picker_opened.connect ((active) => {
@@ -179,6 +201,15 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         priority_button.changed.connect ((priority) => {
             set_priority (priority);
         });
+    }
+
+    public void clean_up () {
+        schedule_button.clean_up ();
+        label_button.clean_up ();
+        priority_button.clean_up ();
+        items_selected.clear ();
+        labels.clear ();
+        _initial_labels.clear ();
     }
 
     private void update_items (Gee.ArrayList<Objects.Item> objects) {
@@ -211,6 +242,39 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         }
 
         update_items (objects);
+    }
+
+    private void set_deadline (GLib.DateTime? date) {
+        Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
+        string deadline_date = date == null ? "" : date.to_string ();
+
+        foreach (string key in items_selected.keys) {
+            var item = items_selected[key].item;
+            item.deadline_date = deadline_date;
+            objects.add (item);
+        }
+
+        update_items (objects);
+    }
+
+    private void update_deadline_button () {
+        Objects.Item? first = null;
+        bool same = true;
+        bool any = false;
+
+        foreach (Layouts.ItemBase item_base in items_selected.values) {
+            var item = item_base.item;
+            any = any || item.has_deadline;
+
+            if (first == null) {
+                first = item;
+            } else if (first.deadline_date != item.deadline_date) {
+                same = false;
+            }
+        }
+
+        deadline_button.datetime = same && first != null ? first.deadline_datetime : null;
+        deadline_button.visible_delete = any;
     }
 
     private void set_priority (int priority) {
@@ -271,9 +335,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gtk.Popover build_menu_popover () {
         complete_item = new Widgets.ContextMenu.MenuItem (_ ("Mark as Completed"), "check-round-outline-symbolic");
 
-        var copy_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "edit-copy-symbolic");
+        copy_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "edit-copy-symbolic") {
+            sensitive = false
+        };
 
-        delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete"), "user-trash-symbolic");
+        delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete"), "user-trash-symbolic") {
+            sensitive = false
+        };
         delete_item.add_css_class ("menu-item-danger");
 
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
@@ -318,7 +386,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 )
             );
 
-            popover.popdown ();
+            menu_button.popover.popdown ();
         });
 
         delete_item.clicked.connect (() => {
@@ -344,7 +412,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             dialog.add_response ("cancel", _ ("Cancel"));
             dialog.add_response ("delete", _ ("Delete"));
             dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.response.connect ((response) => {
                 if (response == "delete") {
@@ -367,7 +435,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         items_selected.clear ();
         labels.clear ();
-        size_label.label = "0";
+        check_select_bar ();
         closed ();
     }
 
@@ -382,10 +450,16 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         size_label.label = items_selected.size.to_string ();
         schedule_button.sensitive = active;
+        deadline_button.sensitive = active;
+        update_deadline_button ();
         move_button.sensitive = active;
         priority_button.sensitive = active;
         label_button.sensitive = active;
         complete_item.sensitive = active;
+
+        // Completed tasks can still be copied and deleted.
+        copy_item.sensitive = items_selected.size > 0;
+        delete_item.sensitive = items_selected.size > 0;
     }
 
     private void check_labels (Objects.Item item, bool active) {
@@ -444,7 +518,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         }
 
         string message = GLib.ngettext (
-                "Task moved to %s",
+                "%d task moved to %s",
                 "%d tasks moved to %s",
                 count
             ).printf (count, project.name);

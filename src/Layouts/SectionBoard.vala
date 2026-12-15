@@ -306,6 +306,21 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
                 items_map[item.id].hide_destroy ();
                 items_map.unset (item.id);
             }
+
+            if (checked_items_map.has_key (item.id)) {
+                checked_items_map[item.id].hide_destroy ();
+                checked_items_map.unset (item.id);
+            }
+
+            if (checked_items_map.has_key (item.id_string)) {
+                checked_items_map[item.id_string].hide_destroy ();
+                checked_items_map.unset (item.id_string);
+            }
+
+            if (completed_items_list != null) {
+                completed_items_list.remove (item);
+                update_load_more_button_label ();
+            }
         })] = Services.Store.instance ();
 
         signals_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
@@ -337,6 +352,12 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         signals_map[Services.EventBus.get_default ().update_section_sort_func.connect ((project_id, section_id, value) => {
             if (section.project_id == project_id && section.id == section_id) {
                update_sort ();
+            }
+        })] = Services.EventBus.get_default ();
+
+        signals_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
+            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
+                update_sort ();
             }
         })] = Services.EventBus.get_default ();
 
@@ -402,7 +423,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         signals_map[edit_gesture.released.connect ((n_press, x, y) => {
             if (n_press == 2) {
                 var dialog = new Dialogs.Section (section);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             }
         })] = edit_gesture;
 
@@ -650,13 +671,13 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Section (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         move_item.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (section.source);
             dialog.project = section.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -667,21 +688,21 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         manage_item.clicked.connect (() => {
             var dialog = new Dialogs.ManageSectionOrder (section.project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         archive_item.clicked.connect (() => {
-            section.archive_section ((Gtk.Window) Planify.instance.main_window);
+            section.archive_section ((Gtk.Window) get_root ());
         });
 
         delete_item.clicked.connect (() => {
-            section.delete_section ((Gtk.Window) Planify.instance.main_window);
+            section.delete_section ((Gtk.Window) get_root ());
         });
 
         show_completed_item.clicked.connect (() => {
             var dialog = new Dialogs.CompletedTasks (section.project);
             dialog.add_update_filter (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         duplicate_item.clicked.connect (() => {
@@ -696,7 +717,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         dialog.for_base_object (section);
         dialog.update_content (content);
         dialog.set_new_task_position (new_task_position);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private void move_section (string project_id) {
@@ -726,10 +747,16 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
     private void build_drop_target () {
         var drop_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
         content_box.add_controller (drop_target);
+        ViewWindow.accept_same_window (drop_target);
         signals_map[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             picked_widget.drag_end ();
 
+            string old_project_id = picked_widget.item.project_id;
             string old_section_id = picked_widget.item.section_id;
             string old_parent_id = picked_widget.item.parent_id;
 
@@ -757,12 +784,21 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
                         picked_widget.item.move_deck.end (res);
                     });
                 } else {
+                    var source_list = (Gtk.ListBox) picked_widget.parent;
+                    source_list.remove (picked_widget);
+                    listbox.append (picked_widget);
+
                     var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
                     caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
                         if (caldav_client.add_item.end (res).status) {
                             Services.Store.instance ().move_item (picked_widget.item);
+                            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
                         }
                     });
+                    
+                    Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
+                    section.project.count_update ();
+                    return true;
                 }
             } else if (picked_widget.item.project.source_type == SourceType.LOCAL) {
                 Services.Store.instance ().move_item (picked_widget.item);
@@ -772,7 +808,9 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             source_list.remove (picked_widget);
 
             listbox.append (picked_widget);
-            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
+            Utils.TaskUtils.update_single_item_order (
+                listbox, picked_widget, picked_widget.get_index (), old_project_id, old_section_id, old_parent_id
+            );
 
             Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
 

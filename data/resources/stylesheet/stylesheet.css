@@ -81,6 +81,24 @@ entry.flat:focus-within {
     -gtk-icon-shadow: 0 1px 1px shade(#fff, 0.85);
 }
 
+/* Keyboard focus ring; the circle has its own background, so the default
+   indicator outline isn't visible */
+.color-radio:focus-visible {
+    outline: 2px solid alpha(@accent_color, 0.6);
+    outline-offset: 2px;
+}
+
+/* Compact variant, used by the color strip when creating a label */
+.color-radio.small {
+    padding: 1px;
+}
+
+.color-radio.small radio {
+    min-width: 12px;
+    min-height: 12px;
+    -gtk-icon-size: 10px;
+}
+
 .color-label-widget {
     background: @colorAccent;
     border: 1px solid @colorAccent;
@@ -343,6 +361,43 @@ entry.flat:focus-within {
     font-weight: 600;
 }
 
+.reach-us-button {
+    padding: 6px 9px;
+}
+.reach-us-icon {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 9999px;
+    background-color: alpha(@window_fg_color, 0.08);
+}
+/* Appearance: the system accent color, set per widget with Util.set_widget_color */
+.accent-dot {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 9999px;
+    background-color: @accent_color;
+}
+/* Appearance: light and dark preview of each color option */
+.palette-preview {
+    border-radius: 6px;
+    border: 1px solid alpha(@window_fg_color, 0.15);
+}
+.palette-swatch {
+    min-width: 16px;
+    min-height: 28px;
+}
+.palette-planify-light { background-color: #f9f9f9; }
+.palette-planify-dark { background-color: #181818; }
+.palette-blue-dark { background-color: #0C0D12; }
+.palette-adwaita-light { background-color: #fafafb; }
+.palette-adwaita-dark { background-color: #222226; }
+.labels-overflow {
+    background-color: alpha(@window_fg_color, 0.08);
+    border-radius: 6px;
+    padding: 0 6px;
+    color: alpha(@window_fg_color, 0.7);
+}
+
 .description-box {
     background: alpha(@item_border_color, 0.25);
     padding: 0px 6px;
@@ -425,6 +480,15 @@ entry.flat:focus-within {
 .priority-pulse-animation {
     border-radius: 50%;
     animation: priority-pulse 0.6s ease-out;
+}
+
+.date-pulse-animation {
+    border-radius: 24px;
+    animation: priority-pulse 0.6s ease-out;
+}
+
+.date-pulse-animation image {
+    animation: fancy-turn 0.6s ease-in-out;
 }
 
 .pb-6 {
@@ -659,6 +723,12 @@ checkbutton.theme-selector radio:checked {
     transition: all 150ms ease-out;
 }
 
+.date-flying-label {
+    font-weight: bold;
+    color: @accent_color;
+    transition: all 150ms ease-out;
+}
+
 .shortcut-widget {
     background: @upcoming_bg_color;
     color: @colorAccent;
@@ -713,6 +783,11 @@ checkbutton.theme-selector radio:checked {
     animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
+.task-item.duplicated {
+    animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1),
+               duplicated-flash 1500ms ease-out;
+}
+
 .task-item.selected {
     margin-bottom: 12px;
     margin-top: 12px;
@@ -737,6 +812,17 @@ checkbutton.theme-selector radio:checked {
 
 .task-editing {
     background-color: @window_bg_color;
+}
+
+/* Task list on the view background, as in other GNOME apps */
+.adwaita-colors .main-content,
+.adwaita-colors .task-editing {
+    background-color: @view_bg_color;
+}
+
+.adwaita-colors .task-item.selected {
+    box-shadow: 0 0 0 1px @borders,
+                0 2px 4px alpha(@window_fg_color, 0.12);
 }
 
 .version-popup {

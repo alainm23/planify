@@ -38,6 +38,7 @@ public class Widgets.StatusButton : Adw.Bin {
 
         var title_label = new Gtk.Label (_("Status")) {
             halign = START,
+            ellipsize = Pango.EllipsizeMode.END,
             css_classes = { "title-4", "caption", "font-bold" }
         };
 
@@ -45,6 +46,7 @@ public class Widgets.StatusButton : Adw.Bin {
             xalign = 0,
             use_markup = true,
             halign = START,
+            ellipsize = Pango.EllipsizeMode.END,
             css_classes = { "caption" }
         };
 

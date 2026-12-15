@@ -55,6 +55,13 @@ public class Widgets.ScheduleButton : Gtk.Grid {
         }
     }
 
+    // Only the calendar icon; the date stays in the tooltip.
+    public bool show_label {
+        set {
+            due_label.visible = value;
+        }
+    }
+
     public bool visible_clear_button {
         set {
             clear_revealer.visible = value;
@@ -103,6 +110,13 @@ public class Widgets.ScheduleButton : Gtk.Grid {
         signal_map[datetime_picker.show.connect (() => {
             picker_opened (true);
         })] = datetime_picker;
+    }
+
+    // The visible date button, without the clear button next to it (it keeps its space while hidden).
+    public Gtk.Widget date_button {
+        get {
+            return button;
+        }
     }
 
     private void build_ui () {
@@ -165,6 +179,7 @@ public class Widgets.ScheduleButton : Gtk.Grid {
 
         var title_label = new Gtk.Label (label) {
             halign = START,
+            ellipsize = Pango.EllipsizeMode.END,
             css_classes = { "title-4", "caption", "font-bold" }
         };
 
@@ -266,6 +281,19 @@ public class Widgets.ScheduleButton : Gtk.Grid {
             due_label.label += ", <small>%s</small>".printf (repeat_text);
             due_label.tooltip_text = repeat_text;
         }
+    }
+
+    public void animation () {
+        button.remove_css_class ("date-pulse-animation");
+
+        Idle.add (() => {
+            button.add_css_class ("date-pulse-animation");
+            Timeout.add (700, () => {
+                button.remove_css_class ("date-pulse-animation");
+                return GLib.Source.REMOVE;
+            });
+            return GLib.Source.REMOVE;
+        });
     }
 
     public void reset () {

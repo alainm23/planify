@@ -47,7 +47,15 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         accounts_row.add_prefix (generate_icon ("cloud-outline-thick-symbolic"));
         accounts_row.add_suffix (generate_icon ("go-next-symbolic"));
         accounts_row.title = _("Accounts");
-        accounts_row.subtitle = _("Sync your favorite to-do providers");
+        update_accounts_subtitle (accounts_row);
+
+        var store = Services.Store.instance ();
+        signal_map[store.source_added.connect (() => {
+            update_accounts_subtitle (accounts_row);
+        })] = store;
+        signal_map[store.source_deleted.connect (() => {
+            update_accounts_subtitle (accounts_row);
+        })] = store;
 
         signal_map[accounts_row.activated.connect (() => {
             push_subpage (build_page ("accounts"));
@@ -77,21 +85,12 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         general_row.add_prefix (generate_icon ("settings-symbolic"));
         general_row.add_suffix (generate_icon ("go-next-symbolic"));
         general_row.title = _("General");
-        general_row.subtitle = _("Customize to your liking");
+        general_row.subtitle = _("Tasks, reminders, dates and system");
 
         signal_map[general_row.activated.connect (() => {
             push_subpage (build_page ("general-page"));
         })] = general_row;
 
-        var task_setting_row = new Adw.ActionRow ();
-        task_setting_row.activatable = true;
-        task_setting_row.add_prefix (generate_icon ("check-round-outline-symbolic"));
-        task_setting_row.add_suffix (generate_icon ("go-next-symbolic"));
-        task_setting_row.title = _("Task Settings");
-
-        signal_map[task_setting_row.activated.connect (() => {
-            push_subpage (build_page ("task-setting"));
-        })] = task_setting_row;
 
         var sidebar_row = new Adw.ActionRow ();
         sidebar_row.activatable = true;
@@ -134,7 +133,7 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         quick_add_row.add_prefix (generate_icon ("tab-new-symbolic"));
         quick_add_row.add_suffix (generate_icon ("go-next-symbolic"));
         quick_add_row.title = _("Quick Add");
-        quick_add_row.subtitle = _("Adding to-do's from anywhere");
+        quick_add_row.subtitle = _("Add tasks from anywhere");
 
         signal_map[quick_add_row.activated.connect (() => {
             push_subpage (build_page ("quick-add"));
@@ -145,19 +144,17 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         backups_row.add_prefix (generate_icon ("arrow3-down-symbolic"));
         backups_row.add_suffix (generate_icon ("go-next-symbolic"));
         backups_row.title = _("Backups");
-        backups_row.subtitle = _("Backup or migrate from Planner.");
+        backups_row.subtitle = _("Back up or migrate from Planner");
 
         var tutorial_row = new Adw.ActionRow ();
         tutorial_row.activatable = true;
         tutorial_row.add_prefix (generate_icon ("rescue-symbolic"));
-        tutorial_row.add_suffix (generate_icon ("go-next-symbolic"));
         tutorial_row.title = _("Create Tutorial Project");
         tutorial_row.subtitle = _("Learn the app step by step with a short tutorial project");
 
         var personalization_group = new Adw.PreferencesGroup ();
         personalization_group.add (home_page_row);
         personalization_group.add (general_row);
-        personalization_group.add (task_setting_row);
         personalization_group.add (sidebar_row);
         personalization_group.add (appearance_row);
 #if WITH_EVOLUTION
@@ -183,7 +180,7 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         var issue_row = new Adw.ActionRow ();
         issue_row.activatable = true;
         issue_row.add_prefix (generate_icon ("lightbulb-symbolic"));
-        issue_row.add_suffix (generate_icon ("go-next-symbolic"));
+        issue_row.add_suffix (generate_icon ("external-link-symbolic"));
         issue_row.title = _("Report Issue or Request Feature");
         issue_row.subtitle = _("Share bugs or ideas on GitHub");
 
@@ -219,99 +216,58 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
 
         page.add (collaboration_group);
 
-        // Reach Us Group
-        var reach_us_group = new Adw.PreferencesGroup ();
-        reach_us_group.title = _("Reach Us");
-
-        var contact_us_row = new Adw.ActionRow ();
-        contact_us_row.activatable = true;
-        contact_us_row.add_prefix (generate_icon ("mail-symbolic"));
-        contact_us_row.add_suffix (generate_icon ("go-next-symbolic"));
-        contact_us_row.title = _("Contact Us");
-        contact_us_row.subtitle = _("Request a feature or ask us anything");
-
-        signal_map[contact_us_row.activated.connect (() => {
-            string uri = "mailto:%s".printf (Constants.CONTACT_US);
-
-            try {
-                AppInfo.launch_default_for_uri (uri, null);
-            } catch (Error e) {
-                warning ("%s\n", e.message);
-            }
-        })] = contact_us_row;
-
-        var tweet_us_row = new Adw.ActionRow ();
-        tweet_us_row.activatable = true;
-        tweet_us_row.add_prefix (generate_icon ("chat-bubble-text-symbolic"));
-        tweet_us_row.add_suffix (generate_icon ("go-next-symbolic"));
-        tweet_us_row.title = _("Tweet Us");
-        tweet_us_row.subtitle = _("Share some love");
-
-        signal_map[tweet_us_row.activated.connect (() => {
-            try {
-                AppInfo.launch_default_for_uri (Constants.TWITTER_URL, null);
-            } catch (Error e) {
-                warning ("%s\n", e.message);
-            }
-        })] = tweet_us_row;
-
-        var discord_row = new Adw.ActionRow ();
-        discord_row.activatable = true;
-        discord_row.add_prefix (generate_icon ("navigate-symbolic"));
-        discord_row.add_suffix (generate_icon ("go-next-symbolic"));
-        discord_row.title = _("Discord");
-        discord_row.subtitle = _("Discuss and share your feedback");
-
-        signal_map[discord_row.activated.connect (() => {
-            try {
-                AppInfo.launch_default_for_uri (Constants.DISCORD_URL, null);
-            } catch (Error e) {
-                warning ("%s\n", e.message);
-            }
-        })] = discord_row;
-
-        var mastodon_row = new Adw.ActionRow ();
-        mastodon_row.activatable = true;
-        mastodon_row.add_prefix (generate_icon ("external-link-symbolic"));
-        mastodon_row.add_suffix (generate_icon ("go-next-symbolic"));
-        mastodon_row.title = _("Mastodon");
-        mastodon_row.subtitle = _("Share some love");
-
-        signal_map[mastodon_row.activated.connect (() => {
-            try {
-                AppInfo.launch_default_for_uri (Constants.MASTODON_URL, null);
-            } catch (Error e) {
-                warning ("%s\n", e.message);
-            }
-        })] = mastodon_row;
-
-        reach_us_group.add (contact_us_row);
-        reach_us_group.add (mastodon_row);
-        reach_us_group.add (tweet_us_row);
-        reach_us_group.add (discord_row);
-
-        page.add (reach_us_group);
-
         var privacy_group = new Adw.PreferencesGroup ();
         privacy_group.title = _("Privacy");
 
         var privacy_policy_row = new Adw.ActionRow ();
         privacy_policy_row.activatable = true;
         privacy_policy_row.add_prefix (generate_icon ("shield-safe-symbolic"));
-        privacy_policy_row.add_suffix (generate_icon ("go-next-symbolic"));
+        privacy_policy_row.add_suffix (generate_icon ("external-link-symbolic"));
         privacy_policy_row.title = _("Privacy Policy");
         privacy_policy_row.subtitle = _("We have nothing on you");
 
         var delete_row = new Adw.ActionRow ();
         delete_row.activatable = true;
         delete_row.add_prefix (generate_icon ("user-trash-symbolic"));
-        delete_row.add_suffix (generate_icon ("go-next-symbolic"));
         delete_row.title = _("Delete App Data");
+        delete_row.add_css_class ("error");
 
         privacy_group.add (privacy_policy_row);
         privacy_group.add (delete_row);
 
         page.add (privacy_group);
+
+        var reach_us_box = new Gtk.Box (HORIZONTAL, 12) {
+            halign = CENTER,
+            homogeneous = true,
+            margin_top = 6
+        };
+        reach_us_box.append (build_reach_us_button (
+            "mail-symbolic", _("Contact Us"), _("Request a feature or ask us anything"),
+            "mailto:%s".printf (Constants.CONTACT_US)
+        ));
+        reach_us_box.append (build_reach_us_button (
+            "external-link-symbolic", _("Mastodon"), _("Share some love"), Constants.MASTODON_URL
+        ));
+        reach_us_box.append (build_reach_us_button (
+            "chat-bubble-text-symbolic", _("Tweet Us"), _("Share some love"), Constants.TWITTER_URL
+        ));
+        reach_us_box.append (build_reach_us_button (
+            "navigate-symbolic", _("Discord"), _("Discuss and share your feedback"), Constants.DISCORD_URL
+        ));
+
+        var version_label = new Gtk.Label ("Planify %s".printf (Build.VERSION)) {
+            halign = CENTER,
+            margin_top = 12,
+            selectable = true,
+            css_classes = { "caption", "dimmed" }
+        };
+
+        var reach_us_group = new Adw.PreferencesGroup ();
+        reach_us_group.add (reach_us_box);
+        reach_us_group.add (version_label);
+
+        page.add (reach_us_group);
 
         signal_map[tutorial_row.activated.connect (() => {
             Util.get_default ().create_tutorial_project ();
@@ -333,7 +289,10 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         signal_map[delete_row.activated.connect (() => {
             Util.get_default ().clear_database (_("Delete All Data?"),
                                                 _("Deletes all your lists, tasks, and reminders irreversibly"),
-                                                Planify.instance.main_window);
+                                                Planify.instance.main_window, () => {
+                close ();
+                Planify.instance.recreate_main_window ();
+            });
         })] = delete_row;
 
         add (page);
@@ -352,6 +311,53 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
             clean_up ();
             Services.EventBus.get_default ().connect_typing_accel ();
         });
+    }
+
+    private void update_accounts_subtitle (Adw.ActionRow row) {
+        int count = 0;
+        foreach (Objects.Source source in Services.Store.instance ().sources) {
+            if (source.source_type != SourceType.LOCAL) {
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            row.subtitle = _("Sync your favorite to-do providers");
+        } else {
+            row.subtitle = ngettext ("%d account connected", "%d accounts connected", count).printf (count);
+        }
+    }
+
+    private Gtk.Button build_reach_us_button (string icon_name, string label, string description, string uri) {
+        var icon = new Adw.Bin () {
+            halign = CENTER,
+            css_classes = { "reach-us-icon" },
+            child = new Gtk.Image.from_icon_name (icon_name) {
+                pixel_size = 16
+            }
+        };
+
+        var content = new Gtk.Box (VERTICAL, 6);
+        content.append (icon);
+        content.append (new Gtk.Label (label) {
+            css_classes = { "caption" }
+        });
+
+        var button = new Gtk.Button () {
+            child = content,
+            tooltip_text = description,
+            css_classes = { "flat", "reach-us-button" }
+        };
+
+        signal_map[button.clicked.connect (() => {
+            try {
+                AppInfo.launch_default_for_uri (uri, null);
+            } catch (Error e) {
+                warning ("%s\n", e.message);
+            }
+        })] = button;
+
+        return button;
     }
 
     private Gtk.Widget generate_icon (string icon_name, int size = 16) {
@@ -388,9 +394,6 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
 #endif
             case "general-page":
                 page_map[page] = new Dialogs.Preferences.Pages.General (this);
-                break;
-            case "task-setting":
-                page_map[page] = new Dialogs.Preferences.Pages.TaskSetting (this);
                 break;
             case "quick-add":
                 page_map[page] = new Dialogs.Preferences.Pages.QuickAdd (this);

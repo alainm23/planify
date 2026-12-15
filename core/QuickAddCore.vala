@@ -36,6 +36,11 @@ public class Layouts.QuickAddCore : Adw.Bin {
     private Widgets.DeadlineButton deadline_button_detail;
     private Widgets.LabelPicker.LabelButton label_button;
     private Widgets.PinButton pin_button;
+    private Gtk.MenuButton attachments_button;
+    private Gtk.Label attachments_count;
+    private Gtk.Label attachments_header_count;
+    private Gtk.ListBox attachments_listbox;
+    private Gee.ArrayList<File> pending_attachments = new Gee.ArrayList<File> ();
     private Gtk.Image added_image;
     private Gtk.Stack main_stack;
     private Gtk.ToggleButton create_more_button;
@@ -286,6 +291,31 @@ public class Layouts.QuickAddCore : Adw.Bin {
 
         pin_button = new Widgets.PinButton ();
 
+        // Files picked here are attached once the task is saved. Hidden in the standalone Quick Add
+        // window, which runs as its own process: the main app wouldn't see the attachments until restart.
+        attachments_button = new Gtk.MenuButton () {
+            icon_name = "mail-attachment-symbolic",
+            tooltip_text = _("Add Attachments"),
+            popover = build_attachments_popover (),
+            css_classes = { "flat" }
+        };
+
+        attachments_count = new Gtk.Label (null) {
+            css_classes = { "badge", "caption" },
+            width_request = 12,
+            margin_end = 3,
+            halign = END,
+            valign = START,
+            visible = false,
+            can_target = false
+        };
+
+        var attachments_overlay = new Gtk.Overlay () {
+            child = attachments_button,
+            visible = !is_window_quick_add
+        };
+        attachments_overlay.add_overlay (attachments_count);
+
         var action_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12) {
             margin_start = 6,
             margin_end = 6,
@@ -298,6 +328,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
             halign = Gtk.Align.END
         };
 
+        action_box_right.append (attachments_overlay);
         action_box_right.append (label_button);
         action_box_right.append (priority_button);
         action_box_right.append (reminder_button);
@@ -566,6 +597,10 @@ public class Layouts.QuickAddCore : Adw.Bin {
             }
         })] = reminder_button;
 
+        signal_map[attachments_button.popover.notify["visible"].connect (() => {
+            parent_can_close (!attachments_button.popover.visible);
+        })] = attachments_button.popover;
+
         signal_map[deadline_button.date_selected.connect ((date) => {
             update_deadline (date);
         })] = deadline_button;
@@ -772,7 +807,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
                     return;
                 }
                 
-                hide_destroy ();
+                // Closing removes this widget's event controllers, which GTK is still
+                // running for this key event, so close once the event is handled.
+                Idle.add (() => {
+                    hide_destroy ();
+                    return GLib.Source.REMOVE;
+                });
             }
         })] = destroy_controller;
     }
@@ -827,11 +867,26 @@ public class Layouts.QuickAddCore : Adw.Bin {
             return;
         }
 
+        if (item.project.source_type == SourceType.GOOGLE_TASKS) {
+            is_loading = true;
+            Services.GoogleTasks.get_default ().add_task.begin (item, (obj, res) => {
+                HttpResponse response = Services.GoogleTasks.get_default ().add_task.end (res);
+                is_loading = false;
+
+                if (response.status) {
+                    _add_item (item);
+                } else {
+                    error (response);
+                }
+            });
+
+            return;
+        }
+
         if (item.project.source_type == SourceType.CALDAV) {
             is_loading = true;
             item.id = Util.get_default ().generate_id ();
             if (item.project.is_deck) {
-                var deck_client = Services.Deck.Core.get_default ().get_client (item.project.source);
                 int board_id = (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
                 int stack_id = 0;
                 if (item.section_id != "") {
@@ -843,24 +898,16 @@ public class Layouts.QuickAddCore : Adw.Bin {
                         item.section_id = sections[0].id;
                     }
                 }
-                string? duedate = null;
-                if (item.has_due) {
-                    if (item.has_time) {
-                        duedate = item.due.datetime.to_utc ().format ("%FT%T");
-                    } else {
-                        duedate = item.due.datetime.format ("%FT12:00:00");
-                    }
-                }
-                deck_client.create_card.begin (board_id, stack_id, item.content, item.description, duedate, item.child_order, (obj, res) => {
+
+                item.extra_data = Services.Deck.Core.build_card_extra_data (0, stack_id, board_id, "");
+                Services.Deck.Core.get_default ().save_card.begin (item, (obj, res) => {
                     is_loading = false;
-                    try {
-                        var card = deck_client.create_card.end (res);
-                        int card_id = (int) card.get_int_member ("id");
-                        string card_etag = card.get_string_member ("ETag");
-                        item.extra_data = Services.Deck.Core.build_card_extra_data (card_id, stack_id, board_id, card_etag);
+                    HttpResponse response = Services.Deck.Core.get_default ().save_card.end (res);
+
+                    if (response.status) {
                         _add_item (item);
-                    } catch (Error e) {
-                        error (new HttpResponse () { error = e.message });
+                    } else {
+                        error (response);
                     }
                 });
             } else {
@@ -888,10 +935,207 @@ public class Layouts.QuickAddCore : Adw.Bin {
     }
 
     private void _add_item (Objects.Item item) {
+        // Taken before add_item_db, which may reset the form for the next task
+        var files = pending_attachments;
+        pending_attachments = new Gee.ArrayList<File> ();
+        update_attachments_button ();
+
         add_item_db (item, reminder_button.reminders ());
+
+        if (files.size > 0) {
+            attach_files.begin (item, files);
+        }
 
         if (item.has_parent) {
             item.parent.collapsed = true;
+        }
+    }
+
+    // Same layout as the attachments popover of an existing task; files are only copied once the task is saved
+    private Gtk.Popover build_attachments_popover () {
+        var title = new Gtk.Label (_("Attachments")) {
+            css_classes = { "heading", "h4" }
+        };
+
+        attachments_header_count = new Gtk.Label (null) {
+            margin_start = 9,
+            css_classes = { "dimmed", "caption" }
+        };
+
+        var add_button = new Gtk.Button.from_icon_name ("plus-large-symbolic") {
+            css_classes = { "flat" },
+            hexpand = true,
+            halign = END,
+            tooltip_text = _("Add Attachments")
+        };
+
+        var headerbox = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
+            margin_start = 6,
+            margin_end = 6
+        };
+        headerbox.append (title);
+        headerbox.append (attachments_header_count);
+        headerbox.append (add_button);
+
+        attachments_listbox = new Gtk.ListBox () {
+            valign = Gtk.Align.START,
+            activate_on_single_click = true,
+            selection_mode = Gtk.SelectionMode.NONE,
+            hexpand = true,
+            css_classes = { "listbox-background" }
+        };
+
+        attachments_listbox.set_placeholder (new Gtk.Label (_("No attachments found. Add files here.")) {
+            wrap = true,
+            justify = Gtk.Justification.CENTER,
+            margin_top = 24,
+            margin_bottom = 24,
+            margin_start = 24,
+            margin_end = 24
+        });
+
+        var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
+        content.append (headerbox);
+        content.append (attachments_listbox);
+
+        var popover = new Gtk.Popover () {
+            has_arrow = false,
+            child = content,
+            width_request = 350
+        };
+
+        add_button.clicked.connect (() => {
+            popover.popdown ();
+            pick_attachments ();
+        });
+
+        attachments_listbox.row_activated.connect ((row) => {
+            open_pending_attachment (pending_attachments[row.get_index ()]);
+        });
+
+        return popover;
+    }
+
+    private Gtk.ListBoxRow build_attachment_row (File file) {
+        string content_type = "";
+        int64 size = 0;
+        try {
+            var info = file.query_info ("standard::size,standard::content-type", 0);
+            content_type = info.get_content_type () ?? "";
+            size = info.get_size ();
+        } catch (Error e) {
+            warning (e.message);
+        }
+
+        var name_label = new Gtk.Label (file.get_basename ()) {
+            valign = Gtk.Align.CENTER,
+            ellipsize = Pango.EllipsizeMode.END
+        };
+
+        var size_label = new Gtk.Label (size > 0 ? GLib.format_size ((uint64) size) : "") {
+            valign = Gtk.Align.CENTER,
+            css_classes = { "dimmed", "caption" }
+        };
+
+        var remove_button = new Gtk.Button.from_icon_name ("cross-large-circle-filled-symbolic") {
+            valign = CENTER,
+            halign = END,
+            hexpand = true,
+            css_classes = { "flat" },
+            tooltip_text = _("Delete")
+        };
+
+        var content_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
+            margin_top = 3,
+            margin_start = 6,
+            margin_bottom = 3,
+            margin_end = 6
+        };
+        content_box.append (new Gtk.Image.from_gicon (ContentType.get_symbolic_icon (content_type)));
+        content_box.append (name_label);
+        content_box.append (size_label);
+        content_box.append (remove_button);
+
+        var row = new Gtk.ListBoxRow () {
+            child = content_box,
+            css_classes = { "row", "no-padding" }
+        };
+
+        remove_button.clicked.connect (() => {
+            pending_attachments.remove (file);
+            update_attachments_button ();
+        });
+
+        return row;
+    }
+
+    private void open_pending_attachment (File file) {
+        try {
+            if (!file.query_exists ()) {
+                throw new GLib.IOError.NOT_FOUND ("File no longer exists");
+            }
+
+            GLib.AppInfo.launch_default_for_uri (file.get_uri (), null);
+        } catch (Error e) {
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast ("Error opening file: " + e.message)
+            );
+        }
+    }
+
+    private void pick_attachments () {
+        var chooser = new Gtk.FileDialog () {
+            // translators: Open file
+            title = _("Open"),
+            modal = true
+        };
+
+        parent_can_close (false);
+        chooser.open_multiple.begin ((Gtk.Window) get_root (), null, (obj, res) => {
+            try {
+                var files = chooser.open_multiple.end (res);
+                for (var i = 0; i < files.get_n_items (); i++) {
+                    var file = files.get_item (i) as File;
+                    if (file != null) {
+                        pending_attachments.add (file);
+                    }
+                }
+
+                update_attachments_button ();
+            } catch (Error e) {
+                // Also reached when the user dismisses the dialog
+                debug ("FileDialog: %s", e.message);
+            }
+
+            parent_can_close (true);
+            attachments_button.popup ();
+        });
+    }
+
+    private void update_attachments_button () {
+        var count = pending_attachments.size;
+        attachments_count.label = count.to_string ();
+        attachments_count.visible = count > 0;
+        attachments_header_count.label = count > 0 ? count.to_string () : "";
+
+        // Remove rows only; clearing all children would also drop the placeholder
+        Gtk.ListBoxRow? row;
+        while ((row = attachments_listbox.get_row_at_index (0)) != null) {
+            attachments_listbox.remove (row);
+        }
+
+        foreach (File file in pending_attachments) {
+            attachments_listbox.append (build_attachment_row (file));
+        }
+    }
+
+    private async void attach_files (Objects.Item item, Gee.ArrayList<File> files) {
+        foreach (File file in files) {
+            var attachment = yield Objects.Attachment.from_file (file);
+            if (attachment != null) {
+                attachment.item_id = item.id;
+                item.add_attachment_if_not_exists (attachment);
+            }
         }
     }
 
@@ -1178,6 +1422,12 @@ public class Layouts.QuickAddCore : Adw.Bin {
         item.section_id = _item.section_id;
         item.parent_id = _item.id;
 
+        // Google Tasks has one level of subtasks: Google would move a subtask of a subtask up
+        // to the top-level parent, so do the same here to keep both sides in sync.
+        if (_item.project.source_type == SourceType.GOOGLE_TASKS && _item.has_parent) {
+            item.parent_id = _item.parent_id;
+        }
+
         project_picker_button.project = _item.project;
         label_button.source = _item.project.source;
         labels_quick_picker.source = _item.project.source;
@@ -1198,12 +1448,26 @@ public class Layouts.QuickAddCore : Adw.Bin {
         if (shortcuts_regex_map["priority"].match (text, 0, out match)) {
             string result = match.fetch (1);
 
+            int start, end;
+            match.fetch_pos (1, out start, out end);
+
             animate_priority_to_button_single (result);
 
-            string new_text = text.replace (result, "");
-            content_entry.text = new_text;
+            // Only the matched shortcut: replace () would also cut "p1" out of words like "top1".
+            content_entry.text = remove_shortcut_at (text, start, end);
             entry_focus ();
         }
+    }
+
+    // start and end are byte offsets; one of the surrounding spaces goes too, so no double space is left.
+    private string remove_shortcut_at (string text, int start, int end) {
+        if (start > 0 && text[start - 1] == ' ' && (end >= text.length || text[end] == ' ')) {
+            start--;
+        } else if (start == 0 && end < text.length && text[end] == ' ') {
+            end++;
+        }
+
+        return text.splice (start, end);
     }
 
     private void handle_text_trigger (string key, string text) {
@@ -1218,10 +1482,10 @@ public class Layouts.QuickAddCore : Adw.Bin {
         }
 
         if (shortcuts_regex_map[key].match (text, 0, out match)) {
-            string result = match.fetch (1);
+            int start, end;
+            match.fetch_pos (1, out start, out end);
 
-            string new_text = text.replace (result, "");
-            content_entry.text = new_text;
+            content_entry.text = remove_shortcut_at (text, start, end);
 
             if (key == SHORTCUTS_KEY_PROJECTS) {
                 project_picker_activate_shortcut = true;
@@ -1262,6 +1526,14 @@ public class Layouts.QuickAddCore : Adw.Bin {
             css_classes = { "priority-flying-label" }
         };
 
+        // Gtk.Fixed positions the top-left corner; shift so the label's center travels instead.
+        double half_width, half_height;
+        get_half_size (flying_label, out half_width, out half_height);
+        start_x -= half_width;
+        start_y -= half_height;
+        end_x -= half_width;
+        end_y -= half_height;
+
         var priority = ItemPriority.parse (priority_text);
 
         animation_container.put (flying_label, (int) start_x, (int) start_y);
@@ -1290,13 +1562,30 @@ public class Layouts.QuickAddCore : Adw.Bin {
         animation.easing = Adw.Easing.EASE_OUT_CUBIC;
 
         animation.done.connect (() => {
-            flying_label.add_css_class ("priority-label-impact");
-            animation_container.remove (flying_label);
             priority_button.animation ();
             set_priority (priority);
+
+            // Removed after the CSS transition, or the impact never shows.
+            flying_label.add_css_class ("priority-label-impact");
+            Timeout.add (150, () => {
+                if (flying_label.get_parent () == animation_container) {
+                    animation_container.remove (flying_label);
+                }
+
+                return GLib.Source.REMOVE;
+            });
         });
 
         animation.play ();
+    }
+
+    private void get_half_size (Gtk.Widget widget, out double half_width, out double half_height) {
+        int minimum, natural_width, natural_height, minimum_baseline, natural_baseline;
+        widget.measure (Gtk.Orientation.HORIZONTAL, -1, out minimum, out natural_width, out minimum_baseline, out natural_baseline);
+        widget.measure (Gtk.Orientation.VERTICAL, natural_width, out minimum, out natural_height, out minimum_baseline, out natural_baseline);
+
+        half_width = natural_width / 2.0;
+        half_height = natural_height / 2.0;
     }
 
     private double get_cursor_position_in_entry () {
@@ -1304,7 +1593,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
         var cursor_pos = content_entry.get_position ();
 
         var pango_layout = content_entry.create_pango_layout ("");
-        pango_layout.set_text (text.substring (0, cursor_pos), -1);
+        pango_layout.set_text (text.substring (0, text.index_of_nth_char (cursor_pos)), -1);
         pango_layout.set_font_description (content_entry.get_pango_context ().get_font_description ());
 
         int text_width, text_height;
@@ -1325,7 +1614,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
 
         var layout = new Pango.Layout (pango_context);
         layout.set_font_description (font_desc);
-        layout.set_text (text.substring (0, cursor_pos), -1);
+        layout.set_text (text.substring (0, text.index_of_nth_char (cursor_pos)), -1);
 
         int width, height;
         layout.get_pixel_size (out width, out height);
@@ -1431,8 +1720,8 @@ public class Layouts.QuickAddCore : Adw.Bin {
         
         if (at_position != -1) {
             Timeout.add (10, () => {
-                string before_at = current_text.substring (0, at_position);
-                string after_cursor = current_text.substring (cursor_pos);
+                string before_at = current_text.substring (0, current_text.index_of_nth_char (at_position));
+                string after_cursor = current_text.substring (current_text.index_of_nth_char (cursor_pos));
                 string new_text = before_at + after_cursor;
                 
                 content_entry.set_text (new_text);
@@ -1671,8 +1960,10 @@ public class Layouts.QuickAddCore : Adw.Bin {
         entry_x = entry_point.x;
         entry_y = entry_point.y;
 
+        var date_button = schedule_button.date_button;
+
         Graphene.Point button_point;
-        if (!schedule_button.compute_point (animation_overlay, Graphene.Point (), out button_point)) {
+        if (!date_button.compute_point (animation_overlay, Graphene.Point (), out button_point)) {
             return;
         }
         button_x = button_point.x;
@@ -1682,12 +1973,19 @@ public class Layouts.QuickAddCore : Adw.Bin {
 
         var start_x = entry_x + cursor_x_offset;
         var start_y = entry_y + content_entry.get_height () / 2;
-        var end_x = button_x + schedule_button.get_width () / 2;
-        var end_y = button_y + schedule_button.get_height () / 2;
+        var end_x = button_x + date_button.get_width () / 2.0;
+        var end_y = button_y + date_button.get_height () / 2.0;
 
         var flying_label = new Gtk.Label (date_text) {
             css_classes = { "date-flying-label" }
         };
+
+        double half_width, half_height;
+        get_half_size (flying_label, out half_width, out half_height);
+        start_x -= half_width;
+        start_y -= half_height;
+        end_x -= half_width;
+        end_y -= half_height;
 
         animation_container.put (flying_label, (int) start_x, (int) start_y);
 
@@ -1711,13 +2009,21 @@ public class Layouts.QuickAddCore : Adw.Bin {
         animation.easing = Adw.Easing.EASE_IN_OUT_CUBIC;
 
         animation.done.connect (() => {
-            animation_container.remove (flying_label);
-            
             var duedate = new Objects.DueDate ();
             duedate.date = Utils.Datetime.get_todoist_datetime_format (date);
             set_duedate (duedate);
+            schedule_button.animation ();
             
             date_auto_detection_enabled = false;
+
+            flying_label.add_css_class ("priority-label-impact");
+            Timeout.add (150, () => {
+                if (flying_label.get_parent () == animation_container) {
+                    animation_container.remove (flying_label);
+                }
+
+                return GLib.Source.REMOVE;
+            });
         });
 
         animation.play ();

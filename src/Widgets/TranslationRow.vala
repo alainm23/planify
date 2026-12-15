@@ -294,6 +294,10 @@ public class Widgets.TranslationRow : Adw.PreferencesRow {
 
         main_box.append (_icon);
         main_box.append (text_box);
+        main_box.append (new Gtk.Image.from_icon_name ("external-link-symbolic") {
+            pixel_size = 16,
+            valign = Gtk.Align.CENTER
+        });
 
         child = main_box;
     }

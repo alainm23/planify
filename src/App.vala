@@ -33,6 +33,59 @@ public class Planify : Adw.Application {
     }
 
     private static bool run_in_background = false;
+    private bool background_hold = false;
+
+    // Pairs the hold () taken by --background; without it there is nothing to release.
+    public void release_background_hold () {
+        if (background_hold) {
+            background_hold = false;
+            release ();
+        }
+    }
+
+    // Views opened in their own window, by view id; each view has at most one.
+    private Gee.HashMap<string, ViewWindow> view_windows = new Gee.HashMap<string, ViewWindow> ();
+
+    public void open_view_window (string view_id) {
+        if (view_windows.has_key (view_id)) {
+            view_windows[view_id].present ();
+            return;
+        }
+
+        ViewWindow? window = ViewWindow.for_view (this, view_id);
+        if (window == null) {
+            return;
+        }
+
+        view_windows[view_id] = window;
+        window.close_request.connect (() => {
+            view_windows.unset (view_id);
+            window.clean_up ();
+            return false;
+        });
+
+        window.present ();
+    }
+
+    public ViewWindow? get_active_view_window () {
+        foreach (var window in view_windows.values) {
+            if (window.is_active) {
+                return window;
+            }
+        }
+
+        return null;
+    }
+
+    public void close_view_windows () {
+        // Copied: closing a window removes it from the map.
+        var windows = new Gee.ArrayList<ViewWindow> ();
+        windows.add_all (view_windows.values);
+
+        foreach (var window in windows) {
+            window.close ();
+        }
+    }
     private static bool n_version = false;
     private static bool clear_database = false;
     private static bool show_log_path = false;
@@ -101,7 +154,7 @@ public class Planify : Adw.Application {
             if (item != null) {
                 Services.EventBus.get_default ().pane_selected (PaneType.PROJECT, item.project_id);
                 Timeout.add (275, () => {
-                    Services.EventBus.get_default ().open_item (item);
+                    Services.EventBus.get_default ().open_item_from (main_window, item);
                     return GLib.Source.REMOVE;
                 });
             }
@@ -149,7 +202,10 @@ public class Planify : Adw.Application {
         }
 
         if (run_in_background) {
+            // Only the first launch starts hidden; a recreated window must be shown.
+            run_in_background = false;
             hold ();
+            background_hold = true;
         } else {
             main_window.show ();
         }
@@ -208,6 +264,8 @@ public class Planify : Adw.Application {
     }
 
     public void recreate_main_window () {
+        close_view_windows ();
+
         if (main_window != null) {
             main_window.destroy ();
             main_window = null;
@@ -225,6 +283,7 @@ public class Planify : Adw.Application {
                 Utils.Datetime.get_datetime_no_seconds (datetime, datetime)
             );
             item.add_reminder (reminder);
+            Services.Notification.get_default ().mark_one_shot (reminder);
         }
     }
 
@@ -237,17 +296,35 @@ public class Planify : Adw.Application {
 
         var complete = new SimpleAction ("complete", VariantType.STRING);
         complete.activate.connect ((parameter) => {
-            var item = Services.Store.instance ().get_item (parameter.get_string ());
-            if (item != null) {
-                if (item.due.is_recurring && !item.due.is_recurrency_end) {
-                    item.update_next_recurrency.begin ((obj, res) => {
-                        item.update_next_recurrency.end (res);
-                    });
-                } else {
-                    item.checked = true;
-                    item.completed_at = new GLib.DateTime.now_local ().to_string ();
-                    Services.Store.instance ().complete_item (item, false);
+            // "item_id|due date of the occurrence". Older notifications only have the id.
+            string[] parts = parameter.get_string ().split ("|", 2);
+            string occurrence = parts.length > 1 ? parts[1] : "";
+
+            var item = Services.Store.instance ().get_item (parts[0]);
+            if (item == null || item.checked) {
+                return;
+            }
+
+            if (item.due.is_recurring && !item.due.is_recurrency_end) {
+                if (occurrence != "" && item.due.date != occurrence) {
+                    return;
                 }
+
+                item.update_next_recurrency.begin ((obj, res) => {
+                    item.update_next_recurrency.end (res);
+                });
+            } else {
+                item.checked = true;
+                item.completed_at = new GLib.DateTime.now_local ().to_string ();
+
+                item.complete_item.begin (false, (obj, res) => {
+                    HttpResponse response = item.complete_item.end (res);
+                    if (!response.status) {
+                        item.checked = false;
+                        item.completed_at = "";
+                        Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+                    }
+                });
             }
         });
 

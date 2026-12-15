@@ -134,8 +134,93 @@ namespace PlanifyCLI {
             return item;
         }
 
-        public static bool save_and_notify (Objects.Item item) {
-            // Insert item into database
+        /*
+         * Sends a new or edited task to its account, as the app does, and waits for it.
+         * Offline, CalDAV, Deck and Todoist keep the change for the app's next sync.
+         */
+        public static HttpResponse push_item (Objects.Item item, bool update) {
+            if (item.project == null || item.project.source_type == SourceType.LOCAL) {
+                return new HttpResponse () { status = true };
+            }
+
+            HttpResponse? response = null;
+            var loop = new MainLoop ();
+            push_item_async.begin (item, update, (obj, res) => {
+                response = push_item_async.end (res);
+                loop.quit ();
+            });
+
+            if (response == null) {
+                loop.run ();
+            }
+
+            return response;
+        }
+
+        private static async HttpResponse push_item_async (Objects.Item item, bool update) {
+            var project = item.project;
+
+            if (project.source_type == SourceType.TODOIST) {
+                if (update) {
+                    return yield Services.Todoist.get_default ().update (item);
+                }
+
+                var response = yield Services.Todoist.get_default ().add (item);
+                if (response.status) {
+                    item.id = response.data;
+                }
+                return response;
+            }
+
+            if (project.source_type == SourceType.GOOGLE_TASKS) {
+                if (update) {
+                    return yield Services.GoogleTasks.get_default ().update_task (item);
+                }
+                return yield Services.GoogleTasks.get_default ().add_task (item);
+            }
+
+            if (project.is_deck) {
+                if (!update) {
+                    prepare_deck_card (item);
+                }
+                return yield Services.Deck.Core.get_default ().save_card (item);
+            }
+
+            var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
+            return yield caldav_client.add_item (item, update);
+        }
+
+        // Same as the new task dialog: a card goes to its section's stack, or the first one.
+        private static void prepare_deck_card (Objects.Item item) {
+            int board_id = (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
+            int stack_id = 0;
+
+            if (item.section_id != "") {
+                stack_id = (int) Utils.JsonUtils.get_int (item.section.extra_data, "deck_stack_id");
+            } else {
+                var sections = Services.Store.instance ().get_sections_by_project (item.project);
+                if (sections.size > 0) {
+                    stack_id = (int) Utils.JsonUtils.get_int (sections[0].extra_data, "deck_stack_id");
+                    item.section_id = sections[0].id;
+                }
+            }
+
+            item.extra_data = Services.Deck.Core.build_card_extra_data (0, stack_id, board_id, "");
+        }
+
+        public static bool save_and_notify (Objects.Item item, out string? error_message) {
+            error_message = null;
+
+            var response = push_item (item, false);
+            if (!response.status) {
+                error_message = "Error: Could not send the task to the server: %s".printf (response.error);
+                return false;
+            }
+
+            if (response.offline) {
+                stderr.printf ("Task saved locally, it will be sent to the server on the next sync\n");
+            }
+
             Services.Store.instance ().insert_item (item);
 
             // Notify main app via DBus

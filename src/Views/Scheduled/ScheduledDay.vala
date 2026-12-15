@@ -118,6 +118,10 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
         })] = Services.EventBus.get_default ();
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             header_content.sensitive = !active;
         })] = Services.EventBus.get_default ();
     }
@@ -125,6 +129,7 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
     private void build_drag_and_drop () {
         var drop_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
         header_content_wraper.add_controller (drop_target);
+        ViewWindow.accept_same_window (drop_target);
 
         drop_target.enter.connect ((x, y) => {
             header_content_wraper.add_css_class ("drop-target");
@@ -136,10 +141,14 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
         });
 
         drop_target.drop.connect ((val, x, y) => {
+            if (!ViewWindow.same_window (this, val)) {
+                return false;
+            }
+
             header_content_wraper.remove_css_class ("drop-target");
             var dialog = new Dialogs.QuickAdd ();
             dialog.set_due (Utils.Datetime.get_date_only (date));
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             return true;
         });
     }
@@ -158,10 +167,10 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
             width_request = 250
         };
 
-        add_item.clicked.connect (() => {
+        signal_map[add_item.clicked.connect (() => {
             popover.popdown ();
             open_quick_add (date);
-        });
+        })] = add_item;
 
         return popover;
     }
@@ -171,25 +180,29 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
             add_item (item);
         }
 
-        // Add items with deadline today
-        if (Utils.Datetime.is_today (date)) {
-            foreach (Objects.Item item in Services.Store.instance ().items) {
-                if (!item.checked && !item.was_archived () && item.has_deadline) {
-                    var deadline_date = Utils.Datetime.get_date_only (item.deadline_datetime);
-                    if (Utils.Datetime.is_today (deadline_date) && !items.has_key (item.id)) {
-                        add_item (item);
-                    }
-                }
+        foreach (Objects.Item item in Services.Store.instance ().items) {
+            if (valid_deadline (item)) {
+                add_item (item);
             }
         }
     }
 
+    /*
+     * Today shows every task whose deadline is today, even if it has a date.
+     * Other days show tasks that only have a deadline on that day.
+     */
+    private bool valid_deadline (Objects.Item item) {
+        if (Utils.Datetime.is_today (date)) {
+            return !item.checked && !item.was_archived () && item.has_deadline &&
+                   Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
+        }
+
+        return valid_deadline_only_item (item, date, date);
+    }
+
     protected override bool valid_item_predicate (Objects.Item item) {
         bool valid_due = item.has_due && Services.Store.instance ().valid_item_by_date (item, date, false);
-        bool valid_deadline = Utils.Datetime.is_today (date) && item.has_deadline &&
-        Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
-
-        return valid_due || valid_deadline;
+        return valid_due || valid_deadline (item);
     }
 
     #if WITH_EVOLUTION
@@ -212,25 +225,13 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
             items[item.id].update_request ();
         }
 
-        if (items.has_key (item.id) && !item.has_due && !item.has_deadline) {
+        if (items.has_key (item.id) && !valid_item_predicate (item)) {
             items[item.id].hide_destroy ();
             items.unset (item.id);
             Services.EventBus.get_default ().unfocus_item ();
         }
 
-        if (items.has_key (item.id) && (item.has_due || item.has_deadline)) {
-            bool valid_due = item.has_due && Services.Store.instance ().valid_item_by_date (item, date, false);
-            bool valid_deadline = Utils.Datetime.is_today (date) && item.has_deadline && 
-                                  Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
-            
-            if (!valid_due && !valid_deadline) {
-                items[item.id].hide_destroy ();
-                items.unset (item.id);
-                Services.EventBus.get_default ().unfocus_item ();
-            }
-        }
-
-        if (item.has_due || (Utils.Datetime.is_today (date) && item.has_deadline)) {
+        if (item.has_due || item.has_deadline) {
             valid_add_item (item);
         }
 

@@ -31,11 +31,11 @@ public class Dialogs.ProductivityReport.HeatMap : Adw.Bin {
             row_spacing = CELL_SPACING
         };
 
-        string[] day_names = { _("M"), _("T"), _("W"), _("T"), _("F"), _("S"), _("S") };
+        string[] day_names = { _("Mo"), _("Tu"), _("We"), _("Th"), _("Fr"), _("Sa"), _("Su") };
         for (int i = 0; i < 7; i++) {
             var label = new Gtk.Label (day_names[i]) {
                 css_classes = { "caption", "dimmed" },
-                width_request = 14,
+                width_request = 20,
                 halign = END,
                 valign = CENTER,
                 height_request = CELL_SIZE

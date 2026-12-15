@@ -30,6 +30,7 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
 
     // Advanced Options
     private Widgets.IgnoreSSLSwitchRow ignore_ssl_row;
+    private Widgets.ClientCertificateRow client_cert_row;
 
     public NextcloudSetup (Adw.PreferencesDialog preferences_dialog, Accounts accounts_page) {
         Object (
@@ -44,9 +45,8 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
     }
 
     construct {
-        var icon = new Gtk.Image.from_icon_name ("cloud-outline-thick-symbolic") {
-            pixel_size = 48,
-            css_classes = { "dimmed" }
+        var icon = new Gtk.Image.from_icon_name ("nextcloud") {
+            pixel_size = 94
         };
 
         var title_label = new Gtk.Label (_("Connect to Nextcloud")) {
@@ -102,8 +102,10 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
 
         // SSL option
         ignore_ssl_row = new Widgets.IgnoreSSLSwitchRow ();
+        client_cert_row = new Widgets.ClientCertificateRow ();
 
         entries_group.add (ignore_ssl_row);
+        entries_group.add (client_cert_row);
 
         login_button = new Widgets.LoadingButton.with_label (_("Log In")) {
             margin_top = 24,
@@ -124,7 +126,8 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
             hexpand = true,
             margin_start = 12,
             margin_end = 12,
-            margin_top = 24
+            margin_top = 24,
+            margin_bottom = 24
         };
 
         content_box.append (header_box);
@@ -143,7 +146,15 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
             transition_type = Gtk.StackTransitionType.CROSSFADE,
         };
 
-        main_stack.add_named (content_box, "main-page");
+        var scrolled_window = new Gtk.ScrolledWindow () {
+            hexpand = true,
+            vexpand = true,
+            hscrollbar_policy = Gtk.PolicyType.NEVER,
+            vscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+            child = content_box
+        };
+
+        main_stack.add_named (scrolled_window, "main-page");
         main_stack.add_named (loading_page, "loading-page");
 
         var toolbar_view = new Adw.ToolbarView ();
@@ -205,8 +216,12 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
         var core_service = Services.CalDAV.Core.get_default ();
         var nextcloud_provider = new Services.CalDAV.Providers.Nextcloud ();
 
+        string cert_data = client_cert_row.has_certificate ? client_cert_row.cert_data : "";
+        string cert_format = client_cert_row.has_certificate ? client_cert_row.cert_format : "";
+        string cert_password = client_cert_row.has_certificate ? client_cert_row.cert_password : "";
+
         Services.LogService.get_default ().info ("NextcloudSetup", "Starting Nextcloud login flow");
-        nextcloud_provider.start_login_flow.begin (server_entry.text, cancellable, ignore_ssl_row.active, (obj, res) => {
+        nextcloud_provider.start_login_flow.begin (server_entry.text, cancellable, ignore_ssl_row.active, cert_data, cert_format, cert_password, (obj, res) => {
             HttpResponse response = nextcloud_provider.start_login_flow.end (res);
 
             if (response.status) {
@@ -243,7 +258,7 @@ public class Dialogs.Preferences.Pages.NextcloudSetup : Dialogs.Preferences.Page
                 login_button.is_loading = false;
                 cancel_button.visible = false;
 
-                if (response.error_code == 409) {
+                if (response.error_code == 409 || response.error_code == 495) {
                     var toast = new Adw.Toast (response.error.strip ());
                     toast.timeout = 3;
                     preferences_dialog.add_toast (toast);
