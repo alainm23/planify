@@ -43,7 +43,7 @@ msgstr "Úkoly"
 #: src/Layouts/ItemRow.vala:1270 core/Enum.vala:558
 #: src/Dialogs/LabelPicker.vala:53 src/Layouts/ItemRow.vala:1279
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemBoard.vala:855
-#: src/Layouts/ItemRow.vala:1284
+#: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1291
 msgid "Labels"
 msgstr "Štítky"
 
@@ -144,7 +144,8 @@ msgstr "CalDAV"
 #: src/Views/Scheduled/Scheduled.vala:270 src/Views/Today.vala:861
 #: src/Views/Today.vala:890 src/Views/Scheduled/Scheduled.vala:242
 #: src/Views/Scheduled/Scheduled.vala:271 src/Views/Project/Project.vala:610
-#: src/Views/Project/Project.vala:655
+#: src/Views/Project/Project.vala:655 src/Views/Project/Project.vala:629
+#: src/Views/Project/Project.vala:674
 msgid "Priority"
 msgstr "Priorita"
 
@@ -193,7 +194,7 @@ msgstr "Obsah"
 #: src/Layouts/ItemRow.vala:2125 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2152 core/Enum.vala:549
 #: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
-#: src/Layouts/ItemRow.vala:2194
+#: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemRow.vala:2201
 msgid "Description"
 msgstr "Popis"
 
@@ -215,6 +216,7 @@ msgstr "Naplánované"
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
 msgid "Pin"
 msgstr "Připnout"
 
@@ -226,6 +228,7 @@ msgstr "Připnout"
 #: src/Views/Today.vala:853 core/Widgets/DeadlineButton.vala:160
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:858
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Project/Project.vala:607
+#: src/Views/Project/Project.vala:626
 msgid "Deadline"
 msgstr "Lhůta"
 
@@ -291,7 +294,7 @@ msgstr ""
 #: core/Utils/Util.vala:627 core/Utils/Util.vala:625
 #: src/Views/Project/List.vala:329 src/ViewWindow.vala:45
 #: src/Views/Project/Project.vala:195 core/Utils/Util.vala:263
-#: core/Utils/Util.vala:629
+#: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
 msgid "Inbox"
 msgstr "Schránka"
 
@@ -383,7 +386,8 @@ msgstr "nadcházející"
 #: src/Views/Today.vala:214 src/Layouts/ItemRow.vala:1264
 #: src/Layouts/ItemBoard.vala:843 src/Layouts/ItemRow.vala:1270
 #: src/Views/Project/Project.vala:622 src/Views/Project/Project.vala:815
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:266 src/Layouts/ItemRow.vala:1277
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:834
 msgid "Today"
 msgstr "Dnes"
 
@@ -403,7 +407,7 @@ msgstr "dnes"
 #: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
 #: core/Widgets/DeadlineButton.vala:226 src/Layouts/ItemRow.vala:1268
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:846
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1280
 msgid "Tomorrow"
 msgstr "Zítra"
 
@@ -563,6 +567,7 @@ msgstr "Tato akce nelze vzít zpět"
 #: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
 #: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
+#: src/Views/Project/Project.vala:587
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -602,7 +607,7 @@ msgstr "Zrušit"
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
-#: core/QuickAddCore.vala:1051
+#: core/QuickAddCore.vala:1051 src/Views/Project/Project.vala:588
 msgid "Delete"
 msgstr "Smazat"
 
@@ -657,6 +662,7 @@ msgstr "Toto archivuje %s a všechny související úkoly."
 #: core/Objects/Section.vala:501 src/Layouts/SectionRow.vala:726
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
+#: src/Views/Project/Project.vala:431
 msgid "Archive"
 msgstr "Archiv"
 
@@ -1591,7 +1597,8 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1730 src/Layouts/ItemRow.vala:1874
 #: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
 #: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
-#: core/Utils/Util.vala:857
+#: core/Utils/Util.vala:857 src/Layouts/ItemRow.vala:1743
+#: src/Layouts/ItemRow.vala:1895
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Přesouvání úkolů na nástěnku Nextcloud Deck nebo z ní zatím není podporováno"
@@ -1840,6 +1847,7 @@ msgstr "Čas"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
+#: src/Layouts/ItemRow.vala:1219
 msgid "until"
 msgstr "dokud"
 
@@ -1858,6 +1866,7 @@ msgstr "dokud"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222
 msgid "for"
 msgstr ""
 
@@ -1876,6 +1885,7 @@ msgstr ""
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222
 msgid "times"
 msgstr ""
 
@@ -1894,6 +1904,7 @@ msgstr ""
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222
 msgid "time"
 msgstr "čas"
 
@@ -2029,7 +2040,7 @@ msgstr "Po"
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
 #: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1363
 #: src/Layouts/ItemRow.vala:1362 src/Layouts/ItemBoard.vala:916
-#: src/Layouts/ItemRow.vala:1368
+#: src/Layouts/ItemRow.vala:1368 src/Layouts/ItemRow.vala:1375
 msgid "Apply"
 msgstr "Použít"
 
@@ -2095,6 +2106,7 @@ msgstr[2] ""
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
+#: src/Views/Project/Project.vala:625
 msgid "Date"
 msgstr "Datum"
 
@@ -2256,7 +2268,7 @@ msgstr "Klávesou Enter štítek vytvoříte a přiřadíte"
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2135
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
-#: src/Layouts/ItemRow.vala:2204
+#: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
 msgid "Task description"
 msgstr "Popis úkolu"
 
@@ -2412,7 +2424,7 @@ msgstr ""
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
-#: src/Services/Notification.vala:218
+#: src/Services/Notification.vala:218 src/Layouts/ItemRow.vala:1294
 msgid "Complete"
 msgstr ""
 
@@ -2425,6 +2437,7 @@ msgstr ""
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
+#: src/Views/Project/Project.vala:492
 msgid "Calendar Sync"
 msgstr ""
 
@@ -2521,12 +2534,13 @@ msgstr ""
 #: src/Views/Project/Project.vala:548 src/Views/Project/Project.vala:670
 #: src/Views/Filter.vala:788 src/Views/Filter.vala:789
 #: src/Views/Project/Project.vala:558 src/Views/Project/Project.vala:680
+#: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:699
 msgid "Delete All Completed Tasks"
 msgstr ""
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:543
 #: src/Views/Project/Project.vala:549 src/Views/Project/Project.vala:551
-#: src/Views/Project/Project.vala:561
+#: src/Views/Project/Project.vala:561 src/Views/Project/Project.vala:580
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2545,6 +2559,7 @@ msgstr[2] ""
 #: src/Views/Project/Project.vala:706 src/Views/Today.vala:920
 #: src/Views/Scheduled/Scheduled.vala:281 src/Views/Today.vala:925
 #: src/Views/Scheduled/Scheduled.vala:282 src/Views/Project/Project.vala:716
+#: src/Views/Project/Project.vala:735
 msgid "Filter By"
 msgstr ""
 
@@ -2564,6 +2579,8 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemRow.vala:1274
 #: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1280
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:825
+#: src/Layouts/ItemRow.vala:1287 src/Views/Project/Project.vala:646
+#: src/Views/Project/Project.vala:844
 msgid "No Date"
 msgstr ""
 
@@ -2581,7 +2598,7 @@ msgstr ""
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1436
-#: src/Layouts/ItemRow.vala:1442
+#: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemRow.vala:1449
 msgid "Change History"
 msgstr ""
 
@@ -2640,6 +2657,7 @@ msgstr ""
 #: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
 #: src/Layouts/SectionRow.vala:722 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
+#: src/Views/Project/Project.vala:424
 msgid "Manage Sections"
 msgstr ""
 
@@ -2653,7 +2671,8 @@ msgstr ""
 #: src/Views/Project/Project.vala:396 src/Dialogs/Section.vala:48
 #: src/Views/Project/Project.vala:367 src/Views/Project/Project.vala:398
 #: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:282
+#: src/Views/Project/Project.vala:391 src/Views/Project/Project.vala:422
 msgid "New Section"
 msgstr ""
 
@@ -3408,6 +3427,7 @@ msgstr ""
 #: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:856
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Project/Project.vala:605
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Views/Project/Project.vala:624
 msgid "Alphabetically"
 msgstr ""
 
@@ -4069,7 +4089,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:387 src/Layouts/ProjectRow.vala:703
 #: src/Views/Project/Project.vala:393 src/Dialogs/Project.vala:72
 #: src/Views/Project/Project.vala:395 src/Layouts/ProjectRow.vala:736
-#: src/Views/Project/Project.vala:400
+#: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
 msgid "Edit Project"
 msgstr ""
 
@@ -4131,7 +4151,8 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1435
+#: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemRow.vala:1290
+#: src/Layouts/ItemRow.vala:1442
 msgid "Move"
 msgstr ""
 
@@ -4200,6 +4221,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1257
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
 msgid "Unpin"
 msgstr ""
 
@@ -4217,7 +4239,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:850
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemBoard.vala:857
-#: src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1293
 msgid "Add Subtask"
 msgstr "Přidat dílčí úkol"
 
@@ -4227,7 +4249,7 @@ msgstr "Přidat dílčí úkol"
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:852
 #: src/Layouts/ItemRow.vala:1274 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemRow.vala:1282 src/Layouts/ItemBoard.vala:859
-#: src/Layouts/ItemRow.vala:1288
+#: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1295
 msgid "Edit"
 msgstr ""
 
@@ -4249,7 +4271,8 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemRow.vala:1434 src/Layouts/ProjectRow.vala:737
 #: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
-#: src/Views/Project/Project.vala:401
+#: src/Views/Project/Project.vala:401 src/Layouts/ItemRow.vala:1296
+#: src/Layouts/ItemRow.vala:1441 src/Views/Project/Project.vala:420
 msgid "Duplicate"
 msgstr ""
 
@@ -4263,7 +4286,8 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1434
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
-#: src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1298
+#: src/Layouts/ItemRow.vala:1446
 msgid "Delete Task"
 msgstr ""
 
@@ -4275,7 +4299,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1974 src/Layouts/ItemBoard.vala:1166
 #: src/Layouts/ItemRow.vala:1976 src/Layouts/ItemRow.vala:1990
 #: src/Layouts/ItemRow.vala:1989 src/Layouts/ItemBoard.vala:1200
-#: src/Layouts/ItemRow.vala:2018
+#: src/Layouts/ItemRow.vala:2018 src/Layouts/ItemRow.vala:2025
 msgid "Order changed to 'Custom sort order'"
 msgstr ""
 
@@ -4287,6 +4311,7 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
 #: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
+#: src/Layouts/ItemRow.vala:1715
 #, c-format
 msgid "%s was deleted"
 msgstr ""
@@ -4299,6 +4324,7 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
 #: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
+#: src/Layouts/ItemRow.vala:1716
 msgid "Undo"
 msgstr ""
 
@@ -4310,14 +4336,14 @@ msgstr "Přidat dílčí úkoly"
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 #: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
-#: src/Layouts/ItemRow.vala:1092
+#: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
 msgid "Hide Sub-tasks"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1073 src/Layouts/ItemRow.vala:1074
 #: src/Layouts/ItemRow.vala:1076 src/Layouts/ItemRow.vala:1078
 #: src/Layouts/ItemRow.vala:1087 src/Layouts/ItemRow.vala:1086
-#: src/Layouts/ItemRow.vala:1092
+#: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
 msgid "Show Sub-tasks"
 msgstr ""
 
@@ -4328,6 +4354,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
 msgid "Pick a Date"
 msgstr ""
 
@@ -4335,6 +4362,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1412 src/Layouts/ItemRow.vala:1414
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1425
 #: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1437
 msgid "Use as a Note"
 msgstr ""
 
@@ -4345,6 +4373,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1419 src/Widgets/MultiSelectToolbar.vala:330
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1433 src/Widgets/MultiSelectToolbar.vala:338
+#: src/Layouts/ItemRow.vala:1440
 msgid "Copy to Clipboard"
 msgstr ""
 
@@ -4352,6 +4381,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1418 src/Layouts/ItemRow.vala:1420
 #: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemRow.vala:1431
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemRow.vala:1443
 msgid "Export as .ics"
 msgstr ""
 
@@ -4359,6 +4389,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1439
 #: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemRow.vala:1444
+#: src/Layouts/ItemRow.vala:1451
 #, c-format
 msgid "Updated: %s"
 msgstr ""
@@ -4367,6 +4398,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemRow.vala:1441
 #: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemRow.vala:1446
+#: src/Layouts/ItemRow.vala:1453
 #, c-format
 msgid "Created: %s"
 msgstr ""
@@ -4375,7 +4407,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1654 src/Layouts/ItemRow.vala:1666
 #: src/Layouts/ItemRow.vala:1668 src/Layouts/ItemRow.vala:1670
 #: src/Layouts/ItemRow.vala:1679 src/Layouts/ItemRow.vala:1678
-#: src/Layouts/ItemRow.vala:1684
+#: src/Layouts/ItemRow.vala:1684 src/Layouts/ItemRow.vala:1691
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -4384,7 +4416,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
-#: src/Layouts/ItemRow.vala:1880
+#: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Úkol se může stát dílčím úkolem pouze úkolu pod stejným účtem"
 
@@ -4398,6 +4430,7 @@ msgstr "Úkol se může stát dílčím úkolem pouze úkolu pod stejným účte
 #: src/Layouts/ItemRow.vala:2243 src/Layouts/ItemRow.vala:2242
 #: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
 #: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
+#: src/Layouts/ItemRow.vala:2278
 msgid "Add Attachments"
 msgstr "Přidat přílohy"
 
@@ -4428,6 +4461,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:591 src/Views/Today.vala:848
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
+#: src/Views/Project/Project.vala:620
 msgid "Sorting"
 msgstr ""
 
@@ -4444,6 +4478,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:598 src/Views/Today.vala:854
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:627
 msgid "Date Added"
 msgstr ""
 
@@ -4456,6 +4491,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:599 src/Views/Today.vala:855
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
+#: src/Views/Project/Project.vala:628
 msgid "Date Modified"
 msgstr ""
 
@@ -4463,7 +4499,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:593
 #: src/Views/Project/Project.vala:599 src/Layouts/ItemSortFilter.vala:75
 #: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:602
-#: src/Views/Project/Project.vala:612
+#: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:631
 msgid "Ascending Order"
 msgstr ""
 
@@ -4471,7 +4507,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:599
 #: src/Views/Project/Project.vala:605 src/Layouts/ItemSortFilter.vala:79
 #: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:608
-#: src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:637
 msgid "Duedate"
 msgstr ""
 
@@ -4480,7 +4516,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:608
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
-#: src/Views/Project/Project.vala:621
+#: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
 msgid "All (default)"
 msgstr ""
 
@@ -4493,6 +4529,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:805
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
 msgid "This Week"
 msgstr ""
 
@@ -4505,6 +4542,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
+#: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
 msgid "Next 7 Days"
 msgstr ""
 
@@ -4517,6 +4555,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
 msgid "This Month"
 msgstr ""
 
@@ -4529,6 +4568,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
+#: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
 msgid "Next 30 Days"
 msgstr ""
 
@@ -4541,6 +4581,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:623 src/Views/Today.vala:863
 #: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
+#: src/Views/Project/Project.vala:652
 msgid "P1"
 msgstr ""
 
@@ -4553,6 +4594,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:629 src/Views/Today.vala:869
 #: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
+#: src/Views/Project/Project.vala:658
 msgid "P2"
 msgstr ""
 
@@ -4565,6 +4607,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:635 src/Views/Today.vala:875
 #: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
+#: src/Views/Project/Project.vala:664
 msgid "P3"
 msgstr ""
 
@@ -4577,6 +4620,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:641 src/Views/Today.vala:881
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
+#: src/Views/Project/Project.vala:670
 msgid "P4"
 msgstr ""
 
@@ -4589,6 +4633,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:648 src/Views/Today.vala:888
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
+#: src/Views/Project/Project.vala:677
 msgid "Filter by Labels"
 msgstr ""
 
@@ -4596,6 +4641,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:694 src/Views/Project/Project.vala:688
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
 #: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:707
+#: src/Views/Project/Project.vala:726
 msgid "Sort By"
 msgstr ""
 
@@ -4631,6 +4677,7 @@ msgstr ""
 #: src/Widgets/ProjectItemRow.vala:154 src/Layouts/ProjectRow.vala:708
 #: src/Views/Project/Project.vala:406 src/Views/Project/Project.vala:408
 #: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
+#: src/Views/Project/Project.vala:432
 msgid "Delete Project"
 msgstr ""
 
@@ -5039,11 +5086,13 @@ msgid "Project Actions"
 msgstr ""
 
 #: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
+#: src/Views/Project/Project.vala:281
 msgid "New Task"
 msgstr ""
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
+#: src/Views/Project/Project.vala:389
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
@@ -5051,16 +5100,19 @@ msgstr ""
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
+#: src/Views/Project/Project.vala:453
 msgid "Project Deadline"
 msgstr ""
 
 #: src/Views/Project/Project.vala:394 src/Views/Project/Project.vala:400
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
+#: src/Views/Project/Project.vala:426
 msgid "Select"
 msgstr ""
 
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:401
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
+#: src/Views/Project/Project.vala:427
 msgid "Paste"
 msgstr ""
 
@@ -5068,31 +5120,35 @@ msgstr ""
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:402
 #: src/Views/Project/Project.vala:521 src/Views/Project/Project.vala:404
 #: src/Views/Project/Project.vala:523 src/Views/Project/Project.vala:409
-#: src/Views/Project/Project.vala:528
+#: src/Views/Project/Project.vala:528 src/Views/Project/Project.vala:428
+#: src/Views/Project/Project.vala:547
 msgid "Expand All"
 msgstr ""
 
 #: src/Views/Project/Project.vala:519 src/Views/Project/Project.vala:536
 #: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
-#: src/Views/Project/Project.vala:532
+#: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
 msgid "Collapse All"
 msgstr ""
 
 #: src/Views/Project/Project.vala:535 src/Views/Project/Project.vala:582
 #: src/Views/Project/Project.vala:565 src/Views/Project/Project.vala:571
 #: src/Views/Project/Project.vala:573 src/Views/Project/Project.vala:583
+#: src/Views/Project/Project.vala:602
 msgid "List"
 msgstr ""
 
 #: src/Views/Project/Project.vala:541 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:577
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:589
+#: src/Views/Project/Project.vala:608
 msgid "Board"
 msgstr ""
 
 #: src/Views/Project/Project.vala:556 src/Views/Project/Project.vala:603
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:592
 #: src/Views/Project/Project.vala:594 src/Views/Project/Project.vala:604
+#: src/Views/Project/Project.vala:623
 msgid "Custom sort order"
 msgstr ""
 
@@ -5102,6 +5158,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:650 src/Views/Today.vala:904
 #: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
+#: src/Views/Project/Project.vala:681
 msgid "Show Completed"
 msgstr ""
 
@@ -5111,13 +5168,14 @@ msgstr ""
 #: src/Views/Project/Project.vala:651 src/Views/Today.vala:905
 #: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
+#: src/Views/Project/Project.vala:682
 msgid "Display completed tasks in the list"
 msgstr ""
 
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:667
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
-#: src/Views/Project/Project.vala:669
+#: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
 msgid "Search completed tasks"
 msgstr ""
 
@@ -5504,87 +5562,87 @@ msgctxt "shortcut window"
 msgid "Create a New Section in a Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:45
+#: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
 msgctxt "shortcut window"
 msgid "Search"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:49
+#: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:57
+#: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:61
+#: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:68
+#: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Otevřít Nastavení"
 
-#: data/resources/ui/shortcuts.ui:75
+#: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:82
+#: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:90
+#: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:94
+#: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:101
+#: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:108
+#: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:115
+#: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:143
+#: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:150
+#: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
@@ -5950,6 +6008,11 @@ msgid_plural "%d accounts connected"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+#: data/resources/ui/shortcuts.ui:43
+msgctxt "shortcut window"
+msgid "Select All Tasks in a Project"
+msgstr ""
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"

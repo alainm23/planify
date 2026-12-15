@@ -30,6 +30,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract void hide_destroy ();
     public abstract void delete_request (bool undo = true);
     public abstract void select_row (bool active);
+    public abstract void select_in_multi_select ();
     public abstract void checked_toggled (bool active, uint ? time = null);
     public abstract void clean_up ();
 

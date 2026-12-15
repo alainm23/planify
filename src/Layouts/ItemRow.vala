@@ -995,6 +995,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
+    public override void select_in_multi_select () {
+        if (!select_checkbutton.active) {
+            select_checkbutton.active = true;
+            selected_toggled (true);
+        }
+    }
+
     public override void select_row (bool active) {
         if (active) {
             itemrow_box.add_css_class ("complete");
