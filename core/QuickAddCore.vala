@@ -419,7 +419,8 @@ public class Layouts.QuickAddCore : Adw.Bin {
         warning_box.append (warning_label);
 
         added_image = new Gtk.Image.from_icon_name ("check-round-outline-symbolic") {
-            pixel_size = 64
+            pixel_size = 64,
+            css_classes = { "quick-add-added-check" }
         };
 
         var added_box = new Gtk.Box (VERTICAL, 6);
@@ -1147,7 +1148,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
     public void added_successfully () {
         if (create_more_button.active || shift_enter_used) {
             main_stack.visible_child_name = "main";
-            added_image.remove_css_class ("fancy-turn-animation");
+            added_image.remove_css_class ("check-pop-animation");
 
             show_success_notification ();
             bounce_bin.bounce ();
@@ -1218,10 +1219,16 @@ public class Layouts.QuickAddCore : Adw.Bin {
             return;
         }
 
-        main_stack.visible_child_name = "added";
-        added_image.add_css_class ("fancy-turn-animation");
+        if (!Gtk.Settings.get_default ().gtk_enable_animations) {
+            hide_destroy ();
+            return;
+        }
 
-        Timeout.add (750, () => {
+        main_stack.transition_duration = 120;
+        main_stack.visible_child_name = "added";
+        added_image.add_css_class ("check-pop-animation");
+
+        Timeout.add (380, () => {
             hide_destroy ();
             return GLib.Source.REMOVE;
         });

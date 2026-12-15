@@ -25,6 +25,21 @@
     }
 }
 
+@keyframes check-pop {
+    0% {
+        -gtk-icon-transform: scale(0.6);
+        opacity: 0;
+    }
+    60% {
+        -gtk-icon-transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        -gtk-icon-transform: scale(1);
+        opacity: 1;
+    }
+}
+
 @keyframes add-animation {
     0% {
         -gtk-icon-transform: rotate(0deg);
