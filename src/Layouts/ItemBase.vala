@@ -34,6 +34,39 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract void checked_toggled (bool active, uint ? time = null);
     public abstract void clean_up ();
 
+    public virtual bool is_editing {
+        get {
+            return false;
+        }
+    }
+
+    construct {
+        var delete_controller = new Gtk.ShortcutController ();
+        delete_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("Delete"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return delete_from_keyboard ();
+            })
+        ));
+        
+        add_controller (delete_controller);
+    }
+
+    private bool delete_from_keyboard () {
+        if (is_editing || Services.EventBus.get_default ().multi_select_enabled) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        var focus = window != null ? window.get_focus () : null;
+        if (focus is Gtk.Editable || focus is Gtk.TextView) {
+            return false;
+        }
+
+        delete_request ();
+        return true;
+    }
+
     public void _show_task_completed_toast () {
         if (item.project.show_completed) {
             return;

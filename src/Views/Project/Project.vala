@@ -38,6 +38,8 @@ public class Views.Project : Adw.Bin {
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;
 
+    private delegate void SelectionAction ();
+
     public ProjectViewStyle view_style {
         get {
             return project.view_style;
@@ -208,6 +210,32 @@ public class Views.Project : Adw.Bin {
                 return end_multi_select ();
             })
         ));
+
+        add_selection_shortcut (select_all_controller, "Delete", () => {
+            multiselect_toolbar.delete_selected ();
+        });
+        add_selection_shortcut (select_all_controller, "<Control>Return", () => {
+            multiselect_toolbar.complete_selected ();
+        });
+        add_selection_shortcut (select_all_controller, "<Control>KP_Enter", () => {
+            multiselect_toolbar.complete_selected ();
+        });
+        add_selection_shortcut (select_all_controller, "t", () => {
+            multiselect_toolbar.schedule_selected_today ();
+        });
+        add_selection_shortcut (select_all_controller, "1", () => {
+            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_1);
+        });
+        add_selection_shortcut (select_all_controller, "2", () => {
+            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_2);
+        });
+        add_selection_shortcut (select_all_controller, "3", () => {
+            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_3);
+        });
+        add_selection_shortcut (select_all_controller, "4", () => {
+            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_4);
+        });
+
         add_controller (select_all_controller);
 
         signal_map[project.updated.connect (() => {
@@ -901,6 +929,32 @@ public class Views.Project : Adw.Bin {
 
         select_tasks_in (project_view_revealer);
         return true;
+    }
+
+    private void add_selection_shortcut (Gtk.ShortcutController controller, string accelerator,
+                                         owned SelectionAction action) {
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string (accelerator),
+            new Gtk.CallbackAction ((widget, args) => {
+                if (!can_act_on_selection ()) {
+                    return false;
+                }
+
+                action ();
+                return true;
+            })
+        ));
+    }
+
+    private bool can_act_on_selection () {
+        if (!get_mapped () || !Services.EventBus.get_default ().multi_select_active_in (this) ||
+            !multiselect_toolbar.has_selection) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        var focus = window != null ? window.get_focus () : null;
+        return !(focus is Gtk.Editable || focus is Gtk.TextView);
     }
 
     private bool end_multi_select () {
