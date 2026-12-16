@@ -41,15 +41,91 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     construct {
-        var delete_controller = new Gtk.ShortcutController ();
-        delete_controller.add_shortcut (new Gtk.Shortcut (
+        add_controller (create_shortcuts ());
+    }
+
+    /*
+     * Static, and the actions use the widget they get: a lambda that captured `this` would keep
+     * the row alive through its own controller (row → controller → action → row) and leak it.
+     */
+    private static Gtk.ShortcutController create_shortcuts () {
+        var controller = new Gtk.ShortcutController ();
+
+        controller.add_shortcut (new Gtk.Shortcut (
             Gtk.ShortcutTrigger.parse_string ("Delete"),
             new Gtk.CallbackAction ((widget, args) => {
-                return delete_from_keyboard ();
+                return ((Layouts.ItemBase) widget).delete_from_keyboard ();
             })
         ));
-        
-        add_controller (delete_controller);
+
+        // Alt+Up and Alt+Down move the focused task within its list, like dragging it.
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Alt>Up"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Layouts.ItemBase) widget).move_by (-1);
+            })
+        ));
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Alt>Down"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Layouts.ItemBase) widget).move_by (1);
+            })
+        ));
+
+        return controller;
+    }
+
+    public virtual bool can_reorder {
+        get {
+            return true;
+        }
+    }
+
+    private bool move_by (int step) {
+        if (is_editing || !can_reorder || item.checked || item.project == null ||
+            Services.EventBus.get_default ().multi_select_enabled) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        if (window == null || window.get_focus () != this) {
+            return false;
+        }
+
+        var listbox = parent as Gtk.ListBox;
+        if (listbox == null) {
+            return false;
+        }
+
+        if (item.project.sorted_by != SortedByType.MANUAL) {
+            item.project.sorted_by = SortedByType.MANUAL;
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (_("Order changed to 'Custom sort order'"))
+            );
+            item.project.update_local ();
+        }
+
+        int target = get_index () + step;
+        Gtk.ListBoxRow? neighbor = null;
+        while (target >= 0) {
+            neighbor = listbox.get_row_at_index (target);
+            if (neighbor == null || (neighbor.visible && neighbor.get_child_visible ())) {
+                break;
+            }
+
+            target += step;
+        }
+
+        if (target < 0 || neighbor == null) {
+            return true;
+        }
+
+        listbox.remove (this);
+        listbox.insert (this, target);
+        grab_focus ();
+
+        Utils.TaskUtils.update_single_item_order (listbox, this, target);
+        return true;
     }
 
     private bool delete_from_keyboard () {
