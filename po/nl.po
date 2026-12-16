@@ -4415,67 +4415,72 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Afsluiten"
 
-#: data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:121
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:128
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Voorkeuren weergeven"
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Zijbalk tonen/verbergen"
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Sneltoetsen weergeven"
 
-#: data/resources/ui/shortcuts.ui:144
+#: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Navigeren"
 
-#: data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:154
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Homepagina weergeven"
 
-#: data/resources/ui/shortcuts.ui:155
+#: data/resources/ui/shortcuts.ui:161
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Postvak weergeven"
 
-#: data/resources/ui/shortcuts.ui:162
+#: data/resources/ui/shortcuts.ui:168
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Vandaag weergeven"
 
-#: data/resources/ui/shortcuts.ui:169
+#: data/resources/ui/shortcuts.ui:175
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Gepland weergeven"
 
-#: data/resources/ui/shortcuts.ui:176
+#: data/resources/ui/shortcuts.ui:182
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Labels weergeven"
 
-#: data/resources/ui/shortcuts.ui:183
+#: data/resources/ui/shortcuts.ui:189
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Prikbord weergeven"
 
-#: data/resources/ui/shortcuts.ui:190
+#: data/resources/ui/shortcuts.ui:196
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Open het bijbehorende project"
 
-#: data/resources/ui/shortcuts.ui:197
+#: data/resources/ui/shortcuts.ui:203
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Open het volgende project"
 
-#: data/resources/ui/shortcuts.ui:204
+#: data/resources/ui/shortcuts.ui:210
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Open het vorige project"

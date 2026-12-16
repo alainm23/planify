@@ -4406,67 +4406,72 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Salir"
 
-#: data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:121
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:128
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Abrir preferencias"
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Mostrar/ocultar barra lateral"
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Abrir atajos de teclado"
 
-#: data/resources/ui/shortcuts.ui:144
+#: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Navegar"
 
-#: data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:154
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Abrir página principal"
 
-#: data/resources/ui/shortcuts.ui:155
+#: data/resources/ui/shortcuts.ui:161
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Abrir bandeja de entrada"
 
-#: data/resources/ui/shortcuts.ui:162
+#: data/resources/ui/shortcuts.ui:168
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Abrir Hoy"
 
-#: data/resources/ui/shortcuts.ui:169
+#: data/resources/ui/shortcuts.ui:175
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Abrir Planificado"
 
-#: data/resources/ui/shortcuts.ui:176
+#: data/resources/ui/shortcuts.ui:182
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Abrir etiquetas"
 
-#: data/resources/ui/shortcuts.ui:183
+#: data/resources/ui/shortcuts.ui:189
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Abrir Importantes"
 
-#: data/resources/ui/shortcuts.ui:190
+#: data/resources/ui/shortcuts.ui:196
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Abrir Proyecto Nº"
 
-#: data/resources/ui/shortcuts.ui:197
+#: data/resources/ui/shortcuts.ui:203
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Abrir Proyecto Siguiente"
 
-#: data/resources/ui/shortcuts.ui:204
+#: data/resources/ui/shortcuts.ui:210
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Abrir Proyecto Anterior"

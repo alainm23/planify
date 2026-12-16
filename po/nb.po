@@ -4346,67 +4346,72 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Avslutt"
 
-#: data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:121
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:128
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Åpne innstillinger"
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Vis/skjul sidefelt"
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Åpne hurtigtaster"
 
-#: data/resources/ui/shortcuts.ui:144
+#: data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Naviger"
 
-#: data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:154
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Åpne hjemmeside"
 
-#: data/resources/ui/shortcuts.ui:155
+#: data/resources/ui/shortcuts.ui:161
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Åpne Innboks"
 
-#: data/resources/ui/shortcuts.ui:162
+#: data/resources/ui/shortcuts.ui:168
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Åpne I dag"
 
-#: data/resources/ui/shortcuts.ui:169
+#: data/resources/ui/shortcuts.ui:175
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Åpne planlagte"
 
-#: data/resources/ui/shortcuts.ui:176
+#: data/resources/ui/shortcuts.ui:182
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Åpne etiketter"
 
-#: data/resources/ui/shortcuts.ui:183
+#: data/resources/ui/shortcuts.ui:189
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Åpne oppslagstavle"
 
-#: data/resources/ui/shortcuts.ui:190
+#: data/resources/ui/shortcuts.ui:196
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:197
+#: data/resources/ui/shortcuts.ui:203
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:204
+#: data/resources/ui/shortcuts.ui:210
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
