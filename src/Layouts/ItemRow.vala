@@ -1013,6 +1013,26 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
+    public override void open_details () {
+        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") &&
+            Services.EventBus.get_default ().item_edit_active) {
+            Services.EventBus.get_default ().close_item_edit ();
+        }
+
+        show_details ();
+    }
+
+    public override void toggle_selected () {
+        select_checkbutton.active = !select_checkbutton.active;
+        selected_toggled (select_checkbutton.active);
+    }
+
+    public override void toggle_checked () {
+        if (checked_button.sensitive) {
+            checked_button.active = !checked_button.active;
+        }
+    }
+
     public override void select_in_multi_select () {
         if (!select_checkbutton.active) {
             select_checkbutton.active = true;

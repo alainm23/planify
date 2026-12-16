@@ -237,6 +237,19 @@ public class Views.Project : Adw.Bin {
             multiselect_toolbar.set_selected_priority (Constants.PRIORITY_4);
         });
 
+        select_all_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("Up"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return move_task_focus (-1);
+            })
+        ));
+        select_all_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("Down"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return move_task_focus (1);
+            })
+        ));
+
         add_controller (select_all_controller);
 
         signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
@@ -1010,6 +1023,31 @@ public class Views.Project : Adw.Bin {
         }
     }
     
+    private bool move_task_focus (int step) {
+        if (!get_mapped ()) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        var current = window != null ? window.get_focus () as Layouts.ItemBase : null;
+        if (current == null || current.is_editing || !current.is_ancestor (this)) {
+            return false;
+        }
+
+        var rows = get_visible_tasks (project_view_revealer);
+        int index = rows.index_of (current);
+        if (index < 0) {
+            return false;
+        }
+
+        int next = index + step;
+        if (next >= 0 && next < rows.size) {
+            rows[next].grab_focus ();
+        }
+
+        return true;
+    }
+
     private void select_range_to (Layouts.ItemBase target) {
         var rows = get_visible_tasks (project_view_revealer);
 

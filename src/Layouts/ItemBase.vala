@@ -34,6 +34,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract void checked_toggled (bool active, uint ? time = null);
     public abstract void clean_up ();
 
+    public abstract void open_details ();
+    public abstract void toggle_selected ();
+    public abstract void toggle_checked ();
+
     public virtual bool is_editing {
         get {
             return false;
@@ -50,6 +54,53 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         ));
         
         add_controller (delete_controller);
+
+        var activate_controller = new Gtk.ShortcutController () {
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+        string[] open_keys = { "Return", "KP_Enter" };
+        foreach (string key in open_keys) {
+            activate_controller.add_shortcut (new Gtk.Shortcut (
+                Gtk.ShortcutTrigger.parse_string (key),
+                new Gtk.CallbackAction ((widget, args) => {
+                    if (!has_keyboard_focus ()) {
+                        return false;
+                    }
+
+                    if (Services.EventBus.get_default ().multi_select_active_in (this)) {
+                        toggle_selected ();
+                    } else {
+                        open_details ();
+                    }
+
+                    return true;
+                })
+            ));
+        }
+
+        activate_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("space"),
+            new Gtk.CallbackAction ((widget, args) => {
+                if (!has_keyboard_focus ()) {
+                    return false;
+                }
+
+                if (Services.EventBus.get_default ().multi_select_active_in (this)) {
+                    toggle_selected ();
+                } else {
+                    toggle_checked ();
+                }
+
+                return true;
+            })
+        ));
+
+        add_controller (activate_controller);
+    }
+
+    private bool has_keyboard_focus () {
+        var window = get_root () as Gtk.Window;
+        return !is_editing && window != null && window.get_focus () == this;
     }
 
     private bool delete_from_keyboard () {
