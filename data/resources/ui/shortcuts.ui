@@ -44,6 +44,12 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id="reorder-focused-task">
+                <property name="accelerator">&lt;alt&gt;Up &lt;alt&gt;Down</property>
+                <property name="title" translatable="yes" context="shortcut window">Move the Focused Task Up or Down</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id="delete-focused-task">
                 <property name="accelerator">Delete</property>
                 <property name="title" translatable="yes" context="shortcut window">Delete the Focused Task</property>

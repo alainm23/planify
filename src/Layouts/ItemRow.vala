@@ -1013,6 +1013,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
+    public override bool can_reorder {
+        get {
+            return drag_enabled && reorder_enabled;
+        }
+    }
+
     public override void select_in_multi_select () {
         if (!select_checkbutton.active) {
             select_checkbutton.active = true;

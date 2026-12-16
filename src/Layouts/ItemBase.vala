@@ -50,6 +50,74 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         ));
         
         add_controller (delete_controller);
+
+        var reorder_controller = new Gtk.ShortcutController ();
+        reorder_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Alt>Up"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return move_by (-1);
+            })
+        ));
+        reorder_controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Alt>Down"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return move_by (1);
+            })
+        ));
+
+        add_controller (reorder_controller);
+    }
+
+        get {
+            return true;
+        }
+    }
+
+    private bool move_by (int step) {
+        if (is_editing || !can_reorder || item.checked || item.project == null ||
+            Services.EventBus.get_default ().multi_select_enabled) {
+            return false;
+        }
+
+        var window = get_root () as Gtk.Window;
+        if (window == null || window.get_focus () != this) {
+            return false;
+        }
+
+        var listbox = parent as Gtk.ListBox;
+        if (listbox == null) {
+            return false;
+        }
+
+        if (item.project.sorted_by != SortedByType.MANUAL) {
+            item.project.sorted_by = SortedByType.MANUAL;
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (_("Order changed to 'Custom sort order'"))
+            );
+            item.project.update_local ();
+        }
+
+        int target = get_index () + step;
+        Gtk.ListBoxRow? neighbor = null;
+        while (target >= 0) {
+            neighbor = listbox.get_row_at_index (target);
+            if (neighbor == null || (neighbor.visible && neighbor.get_child_visible ())) {
+                break;
+            }
+
+            target += step;
+        }
+
+        if (target < 0 || neighbor == null) {
+            return true;
+        }
+
+        listbox.remove (this);
+        listbox.insert (this, target);
+        grab_focus ();
+
+        Utils.TaskUtils.update_single_item_order (listbox, this, target);
+        return true;
     }
 
     private bool delete_from_keyboard () {
