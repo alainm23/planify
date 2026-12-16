@@ -35,7 +35,8 @@ msgstr "タスク"
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:855
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1291
-#: src/Layouts/ItemRow.vala:1297
+#: src/Layouts/ItemRow.vala:1297 src/Layouts/ItemBoard.vala:867
+#: src/Layouts/ItemRow.vala:1309
 msgid "Labels"
 msgstr "ラベル"
 
@@ -106,6 +107,7 @@ msgstr "CalDAV"
 #: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
 #: src/Views/Project/Project.vala:629 src/Views/Project/Project.vala:674
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:702
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:715
 msgid "Priority"
 msgstr "優先度"
 
@@ -146,7 +148,7 @@ msgstr "内容"
 #: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 #: src/Layouts/ItemRow.vala:2201 src/Layouts/ItemRow.vala:2207
-#: src/Layouts/ItemRow.vala:2208
+#: src/Layouts/ItemRow.vala:2208 src/Layouts/ItemRow.vala:2220
 msgid "Description"
 msgstr "説明"
 
@@ -159,6 +161,8 @@ msgstr "日時設定あり"
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
+#: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
 msgid "Pin"
 msgstr "ピン止め"
 
@@ -166,7 +170,7 @@ msgstr "ピン止め"
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:607 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Today.vala:858 src/Views/Project/Project.vala:626
-#: src/Views/Project/Project.vala:654
+#: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
 msgid "Deadline"
 msgstr "期限"
 
@@ -230,6 +234,7 @@ msgstr "日誌"
 #: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:263
 #: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:242
+#: src/Views/Project/Project.vala:130 src/Views/Project/Project.vala:255
 msgid "Inbox"
 msgstr "受信ボックス"
 
@@ -305,7 +310,9 @@ msgstr "今後"
 #: core/Utils/Util.vala:266 src/Layouts/ItemRow.vala:1277
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:834
 #: src/Layouts/ItemRow.vala:1283 src/Views/Project/Project.vala:669
-#: src/Views/Project/Project.vala:862
+#: src/Views/Project/Project.vala:862 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1295 src/Views/Project/Project.vala:682
+#: src/Views/Project/Project.vala:875
 msgid "Today"
 msgstr "今日"
 
@@ -319,6 +326,7 @@ msgstr "今日"
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1298
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -398,7 +406,7 @@ msgstr "これは元に戻せません"
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
-#: src/Widgets/MultiSelectToolbar.vala:461
+#: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -413,7 +421,7 @@ msgstr "キャンセル"
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:413 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 msgid "Delete"
 msgstr "削除"
 
@@ -439,6 +447,7 @@ msgstr "%s とそのタスクをアーカイブします。"
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
+#: src/Views/Project/Project.vala:472
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -510,6 +519,7 @@ msgstr "リマインダーを追加"
 #: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2271 src/Layouts/ItemRow.vala:2278
 #: src/Layouts/ItemRow.vala:2284 src/Layouts/ItemRow.vala:2285
+#: src/Layouts/ItemRow.vala:2297
 msgid "Add Attachments"
 msgstr "添付ファイルを追加"
 
@@ -1190,7 +1200,8 @@ msgstr "🏃‍♀️️フォローアップ"
 #: src/Layouts/ItemRow.vala:1895 src/Layouts/ItemRow.vala:1749
 #: src/Layouts/ItemRow.vala:1901 src/Widgets/MultiSelectToolbar.vala:559
 #: src/Layouts/ItemBoard.vala:1374 src/Layouts/ItemRow.vala:1750
-#: src/Layouts/ItemRow.vala:1902
+#: src/Layouts/ItemRow.vala:1902 src/Layouts/ItemBoard.vala:1386
+#: src/Layouts/ItemRow.vala:1762 src/Layouts/ItemRow.vala:1914
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1389,6 +1400,7 @@ msgstr "時刻"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 #: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
+#: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 msgid "until"
 msgstr "を次の日まで"
 
@@ -1398,6 +1410,7 @@ msgstr "を次の日まで"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "for"
 msgstr "を"
 
@@ -1407,6 +1420,7 @@ msgstr "を"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "times"
 msgstr "回"
 
@@ -1416,6 +1430,7 @@ msgstr "回"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "time"
 msgstr "回"
 
@@ -1532,7 +1547,8 @@ msgstr "特定の回数"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:916
 #: src/Layouts/ItemRow.vala:1368 src/Layouts/ItemRow.vala:1375
-#: src/Layouts/ItemRow.vala:1381
+#: src/Layouts/ItemRow.vala:1381 src/Layouts/ItemBoard.vala:928
+#: src/Layouts/ItemRow.vala:1393
 msgid "Apply"
 msgstr "適用"
 
@@ -1582,6 +1598,7 @@ msgstr[0] "年"
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:606
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
+#: src/Views/Project/Project.vala:666
 msgid "Date"
 msgstr "日付"
 
@@ -1694,7 +1711,7 @@ msgstr ""
 
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2204
 #: src/Layouts/ItemRow.vala:2211 src/Layouts/ItemRow.vala:2217
-#: src/Layouts/ItemRow.vala:2218
+#: src/Layouts/ItemRow.vala:2218 src/Layouts/ItemRow.vala:2230
 msgid "Task description"
 msgstr "タスクの説明"
 
@@ -1827,6 +1844,7 @@ msgstr "To Do"
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:218
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
+#: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
 msgid "Complete"
 msgstr "完了"
 
@@ -1838,7 +1856,7 @@ msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:473 src/Views/Project/Project.vala:492
-#: src/Views/Project/Project.vala:520
+#: src/Views/Project/Project.vala:520 src/Views/Project/Project.vala:533
 msgid "Calendar Sync"
 msgstr "カレンダー同期"
 
@@ -1883,7 +1901,7 @@ msgid "Calendar sync disabled successfully"
 msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
-#: src/Views/Project/Project.vala:64
+#: src/Views/Project/Project.vala:64 src/Views/Project/Project.vala:65
 msgid "Calendar Sync Active"
 msgstr "カレンダー同期が有効"
 
@@ -1932,12 +1950,14 @@ msgstr "実行済みのタスクはまだありません。"
 #: src/Views/Filter.vala:789 src/Views/Project/Project.vala:558
 #: src/Views/Project/Project.vala:680 src/Views/Project/Project.vala:577
 #: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:605
-#: src/Views/Project/Project.vala:727
+#: src/Views/Project/Project.vala:727 src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:740
 msgid "Delete All Completed Tasks"
 msgstr "実行済みのタスクをすべて削除"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:561
 #: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:621
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1948,7 +1968,7 @@ msgstr[0] ""
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:716 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Today.vala:925 src/Views/Project/Project.vala:735
-#: src/Views/Project/Project.vala:763
+#: src/Views/Project/Project.vala:763 src/Views/Project/Project.vala:776
 msgid "Filter By"
 msgstr "フィルター"
 
@@ -1958,7 +1978,9 @@ msgstr "フィルター"
 #: src/Views/Project/Project.vala:825 src/Layouts/ItemRow.vala:1287
 #: src/Views/Project/Project.vala:646 src/Views/Project/Project.vala:844
 #: src/Layouts/ItemRow.vala:1293 src/Views/Project/Project.vala:674
-#: src/Views/Project/Project.vala:872
+#: src/Views/Project/Project.vala:872 src/Layouts/ItemBoard.vala:863
+#: src/Layouts/ItemRow.vala:1305 src/Views/Project/Project.vala:687
+#: src/Views/Project/Project.vala:885
 msgid "No Date"
 msgstr "日付なし"
 
@@ -1973,7 +1995,7 @@ msgstr "来週"
 
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1449
-#: src/Layouts/ItemRow.vala:1455
+#: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1467
 msgid "Change History"
 msgstr "変更履歴"
 
@@ -2030,6 +2052,7 @@ msgstr "アーカイブ済みのプロジェクト"
 #: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 #: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
+#: src/Views/Project/Project.vala:465
 msgid "Manage Sections"
 msgstr "セクションを管理"
 
@@ -2042,7 +2065,8 @@ msgstr ""
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:282
 #: src/Views/Project/Project.vala:391 src/Views/Project/Project.vala:422
 #: src/Views/Project/Project.vala:310 src/Views/Project/Project.vala:419
-#: src/Views/Project/Project.vala:450
+#: src/Views/Project/Project.vala:450 src/Views/Project/Project.vala:323
+#: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:463
 msgid "New Section"
 msgstr "新しいセクション"
 
@@ -2686,6 +2710,7 @@ msgstr "カスタマイズした並び順"
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
+#: src/Views/Project/Project.vala:665
 msgid "Alphabetically"
 msgstr "アルファベット順"
 
@@ -3337,7 +3362,7 @@ msgstr "新しいプロジェクト"
 
 #: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
-#: src/Views/Project/Project.vala:447
+#: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
 msgid "Edit Project"
 msgstr "プロジェクトを編集"
 
@@ -3390,6 +3415,8 @@ msgstr "プロジェクトの追加に成功しました!"
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:517
 #: src/Layouts/ItemRow.vala:1290 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemRow.vala:1296 src/Layouts/ItemRow.vala:1448
+#: src/Layouts/ItemBoard.vala:866 src/Layouts/ItemRow.vala:1308
+#: src/Layouts/ItemRow.vala:1460
 msgid "Move"
 msgstr "移動"
 
@@ -3441,22 +3468,27 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1263
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1270
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1276
-#: src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemBoard.vala:848
+#: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1288
+#: src/Layouts/ItemRow.vala:1303
 msgid "Unpin"
 msgstr "ピン止めを解除"
 
 #: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:686
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr ""
 
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
+#: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
 msgid "Add Subtask"
 msgstr "サブタスクを追加"
 
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
+#: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
 msgid "Edit"
 msgstr "編集"
 
@@ -3467,6 +3499,8 @@ msgstr "編集"
 #: src/Layouts/ItemRow.vala:1296 src/Layouts/ItemRow.vala:1441
 #: src/Views/Project/Project.vala:420 src/Layouts/ItemRow.vala:1302
 #: src/Layouts/ItemRow.vala:1447 src/Views/Project/Project.vala:448
+#: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1314
+#: src/Layouts/ItemRow.vala:1459 src/Views/Project/Project.vala:461
 msgid "Duplicate"
 msgstr "複製"
 
@@ -3474,23 +3508,28 @@ msgstr "複製"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:520
 #: src/Layouts/ItemRow.vala:1298 src/Layouts/ItemRow.vala:1446
 #: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1452
+#: src/Layouts/ItemBoard.vala:874 src/Layouts/ItemRow.vala:1316
+#: src/Layouts/ItemRow.vala:1464
 msgid "Delete Task"
 msgstr "タスクを削除"
 
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 #: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
-#: src/Layouts/ItemRow.vala:2032
+#: src/Layouts/ItemRow.vala:2032 src/Layouts/ItemBoard.vala:1212
+#: src/Layouts/ItemRow.vala:2044
 msgid "Order changed to 'Custom sort order'"
 msgstr ""
 
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1721
+#: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
 #, c-format
 msgid "%s was deleted"
 msgstr "%s を削除しました"
 
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 #: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemRow.vala:1722
+#: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -3499,57 +3538,64 @@ msgid "Add Subtasks"
 msgstr "サブタスクを追加"
 
 #: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
-#: src/Layouts/ItemRow.vala:1105
+#: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
 msgid "Hide Sub-tasks"
 msgstr "サブタスクを非表示"
 
 #: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
-#: src/Layouts/ItemRow.vala:1105
+#: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
 msgid "Show Sub-tasks"
 msgstr "サブタスクを表示"
 
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
+#: src/Layouts/ItemRow.vala:1301 src/Layouts/ItemRow.vala:1349
 msgid "Pick a Date"
 msgstr "日付を選択"
 
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1443
+#: src/Layouts/ItemRow.vala:1455
 msgid "Use as a Note"
 msgstr "メモとして使う"
 
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:338 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Widgets/MultiSelectToolbar.vala:344
+#: src/Layouts/ItemRow.vala:1458
 msgid "Copy to Clipboard"
 msgstr "クリップボードにコピー"
 
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1461
 msgid "Export as .ics"
 msgstr ".ics 形式でエクスポート"
 
 #: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1451 src/Layouts/ItemRow.vala:1457
+#: src/Layouts/ItemRow.vala:1469
 #, c-format
 msgid "Updated: %s"
 msgstr "更新: %s"
 
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1453 src/Layouts/ItemRow.vala:1459
+#: src/Layouts/ItemRow.vala:1471
 #, c-format
 msgid "Created: %s"
 msgstr "作成: %s"
 
 #: src/Layouts/ItemRow.vala:1684 src/Layouts/ItemRow.vala:1691
-#: src/Layouts/ItemRow.vala:1697
+#: src/Layouts/ItemRow.vala:1697 src/Layouts/ItemRow.vala:1709
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
 #: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
+#: src/Layouts/ItemRow.vala:1906
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3576,6 +3622,7 @@ msgstr "削除してもよろしいですか?"
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:601
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
+#: src/Views/Project/Project.vala:661
 msgid "Sorting"
 msgstr "並べ替え"
 
@@ -3586,28 +3633,32 @@ msgstr "プロジェクト"
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:608
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
+#: src/Views/Project/Project.vala:668
 msgid "Date Added"
 msgstr "追加日"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:609
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
 #: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
+#: src/Views/Project/Project.vala:669
 msgid "Date Modified"
 msgstr "変更日"
 
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:612
 #: src/Views/Project/Project.vala:631 src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:672
 msgid "Ascending Order"
 msgstr "昇順"
 
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:618
 #: src/Views/Project/Project.vala:637 src/Views/Project/Project.vala:665
+#: src/Views/Project/Project.vala:678
 msgid "Duedate"
 msgstr "期日"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
-#: src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
 msgid "All (default)"
 msgstr "すべて (デフォルト)"
 
@@ -3615,6 +3666,7 @@ msgstr "すべて (デフォルト)"
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
+#: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
 msgid "This Week"
 msgstr "今週"
 
@@ -3622,6 +3674,7 @@ msgstr "今週"
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
+#: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
 msgid "Next 7 Days"
 msgstr "今後 7 日間"
 
@@ -3629,6 +3682,7 @@ msgstr "今後 7 日間"
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
+#: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
 msgid "This Month"
 msgstr "今月"
 
@@ -3636,41 +3690,48 @@ msgstr "今月"
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 #: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
 #: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
+#: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
 msgid "Next 30 Days"
 msgstr "今後 30 日間"
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:633
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
 #: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
+#: src/Views/Project/Project.vala:693
 msgid "P1"
 msgstr "P1"
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:639
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
 #: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
+#: src/Views/Project/Project.vala:699
 msgid "P2"
 msgstr "P2"
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:645
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
+#: src/Views/Project/Project.vala:705
 msgid "P3"
 msgstr "P3"
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:651
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
+#: src/Views/Project/Project.vala:711
 msgid "P4"
 msgstr "P4"
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:658
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
 #: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
+#: src/Views/Project/Project.vala:718
 msgid "Filter by Labels"
 msgstr "ラベルでフィルター"
 
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:707
 #: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
+#: src/Views/Project/Project.vala:767
 msgid "Sort By"
 msgstr "並べ替え"
 
@@ -3696,7 +3757,7 @@ msgstr "更新"
 
 #: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Widgets/ProjectItemRow.vala:154 src/Views/Project/Project.vala:432
-#: src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
 msgid "Delete Project"
 msgstr "プロジェクトを削除"
 
@@ -3897,7 +3958,7 @@ msgstr "すべてのプロジェクト"
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
 #: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
-#: src/Views/Project/Project.vala:121
+#: src/Views/Project/Project.vala:121 src/Views/Project/Project.vala:122
 msgid "View Option Menu"
 msgstr "表示オプションメニュー"
 
@@ -4002,73 +4063,78 @@ msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr ""
 
 #: src/Views/Project/Project.vala:94 src/Views/Project/Project.vala:96
+#: src/Views/Project/Project.vala:97
 msgid "Project Actions"
 msgstr "プロジェクトのアクション"
 
 #: src/Views/Project/Project.vala:262 src/Views/Project/Project.vala:281
-#: src/Views/Project/Project.vala:309
+#: src/Views/Project/Project.vala:309 src/Views/Project/Project.vala:322
 msgid "New Task"
 msgstr "新しいタスク"
 
 #: src/Views/Project/Project.vala:370 src/Views/Project/Project.vala:389
-#: src/Views/Project/Project.vala:417
+#: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:430
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 #: src/Views/Project/Project.vala:421 src/Views/Project/Project.vala:453
 #: src/Views/Project/Project.vala:449 src/Views/Project/Project.vala:481
+#: src/Views/Project/Project.vala:462 src/Views/Project/Project.vala:494
 msgid "Project Deadline"
 msgstr "プロジェクトの期日"
 
 #: src/Views/Project/Project.vala:407 src/Views/Project/Project.vala:426
-#: src/Views/Project/Project.vala:454
+#: src/Views/Project/Project.vala:454 src/Views/Project/Project.vala:467
 msgid "Select"
 msgstr "選択"
 
 #: src/Views/Project/Project.vala:408 src/Views/Project/Project.vala:427
-#: src/Views/Project/Project.vala:455
+#: src/Views/Project/Project.vala:455 src/Views/Project/Project.vala:468
 msgid "Paste"
 msgstr "貼り付け"
 
 #: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
 #: src/Views/Project/Project.vala:428 src/Views/Project/Project.vala:547
 #: src/Views/Project/Project.vala:456 src/Views/Project/Project.vala:575
+#: src/Views/Project/Project.vala:469 src/Views/Project/Project.vala:588
 msgid "Expand All"
 msgstr "すべて展開"
 
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
-#: src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:592
 msgid "Collapse All"
 msgstr "すべてしまう"
 
 #: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:602
-#: src/Views/Project/Project.vala:630
+#: src/Views/Project/Project.vala:630 src/Views/Project/Project.vala:643
 msgid "List"
 msgstr "リスト"
 
 #: src/Views/Project/Project.vala:589 src/Views/Project/Project.vala:608
-#: src/Views/Project/Project.vala:636
+#: src/Views/Project/Project.vala:636 src/Views/Project/Project.vala:649
 msgid "Board"
 msgstr "ボード"
 
 #: src/Views/Project/Project.vala:604 src/Views/Project/Project.vala:623
-#: src/Views/Project/Project.vala:651
+#: src/Views/Project/Project.vala:651 src/Views/Project/Project.vala:664
 msgid "Custom sort order"
 msgstr "カスタマイズした並び順"
 
 #: src/Views/Project/Project.vala:662 src/Views/Today.vala:917
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
+#: src/Views/Project/Project.vala:722
 msgid "Show Completed"
 msgstr "実行済みを表示"
 
 #: src/Views/Project/Project.vala:663 src/Views/Today.vala:918
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
+#: src/Views/Project/Project.vala:723
 msgid "Display completed tasks in the list"
 msgstr "リストに実行済みのタスクを表示します"
 
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
-#: src/Views/Project/Project.vala:716
+#: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:729
 msgid "Search completed tasks"
 msgstr "実行済みのタスクを検索"
 

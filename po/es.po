@@ -46,6 +46,7 @@ msgstr "Tareas"
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1284
 #: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemRow.vala:1297
+#: src/Layouts/ItemBoard.vala:867 src/Layouts/ItemRow.vala:1309
 msgid "Labels"
 msgstr "Etiquetas"
 
@@ -144,7 +145,8 @@ msgstr "CalDAV"
 #: src/Views/Scheduled/Scheduled.vala:271 src/Views/Project/Project.vala:610
 #: src/Views/Project/Project.vala:655 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:674 src/Views/Project/Project.vala:657
-#: src/Views/Project/Project.vala:702
+#: src/Views/Project/Project.vala:702 src/Views/Project/Project.vala:670
+#: src/Views/Project/Project.vala:715
 msgid "Priority"
 msgstr "Prioridad"
 
@@ -197,6 +199,7 @@ msgstr "Contenido"
 #: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
 #: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemRow.vala:2201
 #: src/Layouts/ItemRow.vala:2207 src/Layouts/ItemRow.vala:2208
+#: src/Layouts/ItemRow.vala:2220
 msgid "Description"
 msgstr "Descripción"
 
@@ -221,6 +224,8 @@ msgstr "Planificado"
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
+#: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
 msgid "Pin"
 msgstr "Fijar"
 
@@ -233,6 +238,7 @@ msgstr "Fijar"
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:858
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Project/Project.vala:607
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:654
+#: src/Views/Project/Project.vala:667
 msgid "Deadline"
 msgstr "Fecha límite"
 
@@ -300,6 +306,7 @@ msgstr "bitácora"
 #: src/Views/Project/Project.vala:195 core/Utils/Util.vala:263
 #: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:242
+#: src/Views/Project/Project.vala:130 src/Views/Project/Project.vala:255
 msgid "Inbox"
 msgstr "Bandeja de entrada"
 
@@ -397,7 +404,9 @@ msgstr "próximo"
 #: core/Utils/Util.vala:266 src/Layouts/ItemRow.vala:1277
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:834
 #: src/Layouts/ItemRow.vala:1283 src/Views/Project/Project.vala:669
-#: src/Views/Project/Project.vala:862
+#: src/Views/Project/Project.vala:862 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1295 src/Views/Project/Project.vala:682
+#: src/Views/Project/Project.vala:875
 msgid "Today"
 msgstr "Hoy"
 
@@ -419,7 +428,8 @@ msgstr "hoy"
 #: core/Widgets/DeadlineButton.vala:226 src/Layouts/ItemRow.vala:1268
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1280
-#: src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemBoard.vala:858
+#: src/Layouts/ItemRow.vala:1298
 msgid "Tomorrow"
 msgstr "Mañana"
 
@@ -590,7 +600,7 @@ msgstr "Esto no se puede deshacer"
 #: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
-#: src/Widgets/MultiSelectToolbar.vala:461
+#: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -633,7 +643,7 @@ msgstr "Cancelar"
 #: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
 #: core/QuickAddCore.vala:1051 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -691,6 +701,7 @@ msgstr "Esto archivará %s y todas sus tareas."
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
+#: src/Views/Project/Project.vala:472
 msgid "Archive"
 msgstr "Archivar"
 
@@ -1662,7 +1673,8 @@ msgstr "🏃‍♀️️Seguimiento"
 #: src/Layouts/ItemRow.vala:1895 src/Layouts/ItemRow.vala:1749
 #: src/Layouts/ItemRow.vala:1901 src/Widgets/MultiSelectToolbar.vala:559
 #: src/Layouts/ItemBoard.vala:1374 src/Layouts/ItemRow.vala:1750
-#: src/Layouts/ItemRow.vala:1902
+#: src/Layouts/ItemRow.vala:1902 src/Layouts/ItemBoard.vala:1386
+#: src/Layouts/ItemRow.vala:1762 src/Layouts/ItemRow.vala:1914
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Mover tareas a o desde el tablero de Nextcloud no está soportado aún"
 
@@ -1920,6 +1932,7 @@ msgstr "Hora"
 #: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 #: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
+#: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 msgid "until"
 msgstr "hasta"
 
@@ -1940,6 +1953,7 @@ msgstr "hasta"
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "for"
 msgstr "para"
 
@@ -1960,6 +1974,7 @@ msgstr "para"
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "times"
 msgstr "veces"
 
@@ -1980,6 +1995,7 @@ msgstr "veces"
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 msgid "time"
 msgstr "hora"
 
@@ -2119,6 +2135,7 @@ msgstr "Después"
 #: src/Layouts/ItemRow.vala:1363 src/Layouts/ItemRow.vala:1362
 #: src/Layouts/ItemBoard.vala:916 src/Layouts/ItemRow.vala:1368
 #: src/Layouts/ItemRow.vala:1375 src/Layouts/ItemRow.vala:1381
+#: src/Layouts/ItemBoard.vala:928 src/Layouts/ItemRow.vala:1393
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -2179,6 +2196,7 @@ msgstr[1] "Años"
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
+#: src/Views/Project/Project.vala:666
 msgid "Date"
 msgstr "Fecha"
 
@@ -2348,6 +2366,7 @@ msgstr "Pulsa Enter para crearla y asignarla"
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 #: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
 #: src/Layouts/ItemRow.vala:2217 src/Layouts/ItemRow.vala:2218
+#: src/Layouts/ItemRow.vala:2230
 msgid "Task description"
 msgstr "Descripción tarea"
 
@@ -2508,6 +2527,7 @@ msgstr "Por hacer"
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:858
 #: src/Layouts/ItemRow.vala:1287 src/Services/Notification.vala:218
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
+#: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
 msgid "Complete"
 msgstr "Completar"
 
@@ -2524,6 +2544,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:492 src/Views/Project/Project.vala:520
+#: src/Views/Project/Project.vala:533
 msgid "Calendar Sync"
 msgstr "Sincronización del calendario"
 
@@ -2577,7 +2598,7 @@ msgid "Calendar sync disabled successfully"
 msgstr "Sincronización del calendario desactivada correctamente"
 
 #: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
-#: src/Views/Project/Project.vala:64
+#: src/Views/Project/Project.vala:64 src/Views/Project/Project.vala:65
 msgid "Calendar Sync Active"
 msgstr "Sincronización del calendario activa"
 
@@ -2637,6 +2658,7 @@ msgstr "Aún no hay tareas completadas."
 #: src/Views/Project/Project.vala:558 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:699
 #: src/Views/Project/Project.vala:605 src/Views/Project/Project.vala:727
+#: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:740
 msgid "Delete All Completed Tasks"
 msgstr "Eliminar todas las tareas completadas"
 
@@ -2644,6 +2666,7 @@ msgstr "Eliminar todas las tareas completadas"
 #: src/Views/Project/Project.vala:543 src/Views/Project/Project.vala:549
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
 #: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:621
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2663,6 +2686,7 @@ msgstr[1] ""
 #: src/Views/Scheduled/Scheduled.vala:281 src/Views/Today.vala:925
 #: src/Views/Scheduled/Scheduled.vala:282 src/Views/Project/Project.vala:716
 #: src/Views/Project/Project.vala:735 src/Views/Project/Project.vala:763
+#: src/Views/Project/Project.vala:776
 msgid "Filter By"
 msgstr "Filtrar por"
 
@@ -2687,7 +2711,9 @@ msgstr "Filtrar por"
 #: src/Views/Project/Project.vala:825 src/Layouts/ItemRow.vala:1287
 #: src/Views/Project/Project.vala:646 src/Views/Project/Project.vala:844
 #: src/Layouts/ItemRow.vala:1293 src/Views/Project/Project.vala:674
-#: src/Views/Project/Project.vala:872
+#: src/Views/Project/Project.vala:872 src/Layouts/ItemBoard.vala:863
+#: src/Layouts/ItemRow.vala:1305 src/Views/Project/Project.vala:687
+#: src/Views/Project/Project.vala:885
 msgid "No Date"
 msgstr "Sin fecha"
 
@@ -2708,6 +2734,7 @@ msgstr "La próxima semana"
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1455
+#: src/Layouts/ItemRow.vala:1467
 msgid "Change History"
 msgstr "Historial de cambios"
 
@@ -2770,6 +2797,7 @@ msgstr "Proyectos archivados"
 #: src/Layouts/SectionRow.vala:722 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 #: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
+#: src/Views/Project/Project.vala:465
 msgid "Manage Sections"
 msgstr "Gestionar secciones"
 
@@ -2786,7 +2814,8 @@ msgstr "Puedes ordenar tus seciones arrastrando y soltando"
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:282
 #: src/Views/Project/Project.vala:391 src/Views/Project/Project.vala:422
 #: src/Views/Project/Project.vala:310 src/Views/Project/Project.vala:419
-#: src/Views/Project/Project.vala:450
+#: src/Views/Project/Project.vala:450 src/Views/Project/Project.vala:323
+#: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:463
 msgid "New Section"
 msgstr "Nueva sección"
 
@@ -3566,6 +3595,7 @@ msgstr "Orden personalizado"
 #: src/Views/Project/Project.vala:605
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
+#: src/Views/Project/Project.vala:665
 msgid "Alphabetically"
 msgstr "Alfabéticamente"
 
@@ -4247,7 +4277,7 @@ msgstr "Nuevo proyecto"
 #: src/Views/Project/Project.vala:393 src/Dialogs/Project.vala:72
 #: src/Views/Project/Project.vala:395 src/Layouts/ProjectRow.vala:736
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
-#: src/Views/Project/Project.vala:447
+#: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
 msgid "Edit Project"
 msgstr "Editar Proyecto"
 
@@ -4312,7 +4342,8 @@ msgstr "¡Proyecto añadido correctamente!"
 #: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemRow.vala:1290
 #: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemRow.vala:1296
-#: src/Layouts/ItemRow.vala:1448
+#: src/Layouts/ItemRow.vala:1448 src/Layouts/ItemBoard.vala:866
+#: src/Layouts/ItemRow.vala:1308 src/Layouts/ItemRow.vala:1460
 msgid "Move"
 msgstr "Mover"
 
@@ -4385,6 +4416,8 @@ msgstr "Abrir/Cerrar barra lateral"
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
+#: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
 msgid "Unpin"
 msgstr "Desanclar"
 
@@ -4392,7 +4425,7 @@ msgstr "Desanclar"
 #: src/Layouts/ItemBoard.vala:646 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:663 src/Layouts/ItemBoard.vala:664
 #: src/Layouts/ItemBoard.vala:665 src/Layouts/ItemBoard.vala:667
-#: src/Layouts/ItemBoard.vala:674
+#: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemBoard.vala:686
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Completada. Próxima ocurrencia: %s"
@@ -4405,6 +4438,7 @@ msgstr "Completada. Próxima ocurrencia: %s"
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemRow.vala:1280
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
+#: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
 msgid "Add Subtask"
 msgstr "Añadir subtarea"
 
@@ -4416,6 +4450,7 @@ msgstr "Añadir subtarea"
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
+#: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
 msgid "Edit"
 msgstr "Editar"
 
@@ -4441,7 +4476,9 @@ msgstr "Editar"
 #: src/Views/Project/Project.vala:401 src/Layouts/ItemRow.vala:1296
 #: src/Layouts/ItemRow.vala:1441 src/Views/Project/Project.vala:420
 #: src/Layouts/ItemRow.vala:1302 src/Layouts/ItemRow.vala:1447
-#: src/Views/Project/Project.vala:448
+#: src/Views/Project/Project.vala:448 src/Layouts/ItemBoard.vala:872
+#: src/Layouts/ItemRow.vala:1314 src/Layouts/ItemRow.vala:1459
+#: src/Views/Project/Project.vala:461
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -4458,7 +4495,8 @@ msgstr "Duplicar"
 #: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1298
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1304
-#: src/Layouts/ItemRow.vala:1452
+#: src/Layouts/ItemRow.vala:1452 src/Layouts/ItemBoard.vala:874
+#: src/Layouts/ItemRow.vala:1316 src/Layouts/ItemRow.vala:1464
 msgid "Delete Task"
 msgstr "Eliminar tarea"
 
@@ -4472,7 +4510,8 @@ msgstr "Eliminar tarea"
 #: src/Layouts/ItemRow.vala:1990 src/Layouts/ItemRow.vala:1989
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 #: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
-#: src/Layouts/ItemRow.vala:2032
+#: src/Layouts/ItemRow.vala:2032 src/Layouts/ItemBoard.vala:1212
+#: src/Layouts/ItemRow.vala:2044
 msgid "Order changed to 'Custom sort order'"
 msgstr "Orden cambiado a 'Orden personalizado'"
 
@@ -4487,6 +4526,7 @@ msgstr "Orden cambiado a 'Orden personalizado'"
 #: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1721
+#: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
 #, c-format
 msgid "%s was deleted"
 msgstr "%s fue eliminado"
@@ -4501,6 +4541,7 @@ msgstr "%s fue eliminado"
 #: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 #: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemRow.vala:1722
+#: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
 msgid "Undo"
 msgstr "Deshacer"
 
@@ -4514,6 +4555,7 @@ msgstr "Añadir subtareas"
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
+#: src/Layouts/ItemRow.vala:1117
 msgid "Hide Sub-tasks"
 msgstr "Ocultar subtareas"
 
@@ -4522,6 +4564,7 @@ msgstr "Ocultar subtareas"
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
+#: src/Layouts/ItemRow.vala:1117
 msgid "Show Sub-tasks"
 msgstr "Mostrar subtareas"
 
@@ -4535,6 +4578,7 @@ msgstr "Mostrar subtareas"
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
+#: src/Layouts/ItemRow.vala:1301 src/Layouts/ItemRow.vala:1349
 msgid "Pick a Date"
 msgstr "Elige una Fecha"
 
@@ -4543,7 +4587,7 @@ msgstr "Elige una Fecha"
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemRow.vala:1416
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1437
-#: src/Layouts/ItemRow.vala:1443
+#: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1455
 msgid "Use as a Note"
 msgstr "Usar como nota"
 
@@ -4555,7 +4599,7 @@ msgstr "Usar como nota"
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1433 src/Widgets/MultiSelectToolbar.vala:338
 #: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemRow.vala:1446
-#: src/Widgets/MultiSelectToolbar.vala:344
+#: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1458
 msgid "Copy to Clipboard"
 msgstr "Copiar al portapapeles"
 
@@ -4564,7 +4608,7 @@ msgstr "Copiar al portapapeles"
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemRow.vala:1422
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1443
-#: src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1461
 msgid "Export as .ics"
 msgstr "Exportar como .ics"
 
@@ -4573,7 +4617,7 @@ msgstr "Exportar como .ics"
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
 #: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemRow.vala:1451
-#: src/Layouts/ItemRow.vala:1457
+#: src/Layouts/ItemRow.vala:1457 src/Layouts/ItemRow.vala:1469
 #, c-format
 msgid "Updated: %s"
 msgstr "Actualizado: %s"
@@ -4583,7 +4627,7 @@ msgstr "Actualizado: %s"
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1432
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1453
-#: src/Layouts/ItemRow.vala:1459
+#: src/Layouts/ItemRow.vala:1459 src/Layouts/ItemRow.vala:1471
 #, c-format
 msgid "Created: %s"
 msgstr "Creado: %s"
@@ -4594,6 +4638,7 @@ msgstr "Creado: %s"
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemRow.vala:1697
+#: src/Layouts/ItemRow.vala:1709
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Tarea completada . Próxima: %s"
@@ -4610,7 +4655,7 @@ msgstr "Tarea completada . Próxima: %s"
 #: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
 #: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2278 src/Layouts/ItemRow.vala:2284
-#: src/Layouts/ItemRow.vala:2285
+#: src/Layouts/ItemRow.vala:2285 src/Layouts/ItemRow.vala:2297
 msgid "Add Attachments"
 msgstr "Agregar archivos adjuntos"
 
@@ -4667,6 +4712,7 @@ msgstr "Actualizar"
 #: src/Views/Project/Project.vala:406 src/Views/Project/Project.vala:408
 #: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:473
 msgid "Delete Project"
 msgstr "Eliminar Proyecto"
 
@@ -4960,7 +5006,7 @@ msgstr "Todos los Proyectos"
 #: src/Views/Project/Project.vala:119 src/Views/Scheduled/Scheduled.vala:61
 #: src/Views/Today.vala:92 src/Views/Filter.vala:146
 #: src/Views/Label/Label.vala:78 src/Views/Today.vala:93
-#: src/Views/Project/Project.vala:121
+#: src/Views/Project/Project.vala:121 src/Views/Project/Project.vala:122
 msgid "View Option Menu"
 msgstr "Ver menú de opciones"
 
@@ -5067,6 +5113,7 @@ msgstr[1] "Esto eliminará %d tareas completadas y sus subtareas"
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
+#: src/Views/Project/Project.vala:661
 msgid "Sorting"
 msgstr "Ordenando"
 
@@ -5086,6 +5133,7 @@ msgstr "Proyecto"
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
+#: src/Views/Project/Project.vala:668
 msgid "Date Added"
 msgstr "Fecha añadida"
 
@@ -5100,6 +5148,7 @@ msgstr "Fecha añadida"
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 #: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
+#: src/Views/Project/Project.vala:669
 msgid "Date Modified"
 msgstr "Fecha Modificada"
 
@@ -5109,7 +5158,7 @@ msgstr "Fecha Modificada"
 #: src/Views/Project/Project.vala:599 src/Layouts/ItemSortFilter.vala:75
 #: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:602
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:631
-#: src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:659 src/Views/Project/Project.vala:672
 msgid "Ascending Order"
 msgstr "Orden Ascendente"
 
@@ -5119,7 +5168,7 @@ msgstr "Orden Ascendente"
 #: src/Views/Project/Project.vala:605 src/Layouts/ItemSortFilter.vala:79
 #: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:637
-#: src/Views/Project/Project.vala:665
+#: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:678
 msgid "Duedate"
 msgstr "Fecha de vencimiento"
 
@@ -5131,7 +5180,7 @@ msgstr "Fecha de vencimiento"
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
-#: src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
 msgid "All (default)"
 msgstr "Todos (predeterminado)"
 
@@ -5148,6 +5197,7 @@ msgstr "Todos (predeterminado)"
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
+#: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
 msgid "This Week"
 msgstr "Esta semana"
 
@@ -5164,6 +5214,7 @@ msgstr "Esta semana"
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
+#: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
 msgid "Next 7 Days"
 msgstr "Próximos 7 días"
 
@@ -5180,6 +5231,7 @@ msgstr "Próximos 7 días"
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
+#: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
 msgid "This Month"
 msgstr "Este mes"
 
@@ -5196,6 +5248,7 @@ msgstr "Este mes"
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 #: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
 #: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
+#: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
 msgid "Next 30 Days"
 msgstr "Próximos 30 días"
 
@@ -5210,6 +5263,7 @@ msgstr "Próximos 30 días"
 #: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
 #: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
+#: src/Views/Project/Project.vala:693
 msgid "P1"
 msgstr "P1"
 
@@ -5224,6 +5278,7 @@ msgstr "P1"
 #: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
 #: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
+#: src/Views/Project/Project.vala:699
 msgid "P2"
 msgstr "P2"
 
@@ -5238,6 +5293,7 @@ msgstr "P2"
 #: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
+#: src/Views/Project/Project.vala:705
 msgid "P3"
 msgstr "P3"
 
@@ -5252,6 +5308,7 @@ msgstr "P3"
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
+#: src/Views/Project/Project.vala:711
 msgid "P4"
 msgstr "P4"
 
@@ -5266,6 +5323,7 @@ msgstr "P4"
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
 #: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
+#: src/Views/Project/Project.vala:718
 msgid "Filter by Labels"
 msgstr "Filtrar por etiquetas"
 
@@ -5275,6 +5333,7 @@ msgstr "Filtrar por etiquetas"
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
 #: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:707
 #: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
+#: src/Views/Project/Project.vala:767
 msgid "Sort By"
 msgstr "Ordenar por"
 
@@ -5322,17 +5381,20 @@ msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr "Añade algunas tareas. Pulsa \"a\" para crear una nueva tarea"
 
 #: src/Views/Project/Project.vala:94 src/Views/Project/Project.vala:96
+#: src/Views/Project/Project.vala:97
 msgid "Project Actions"
 msgstr "Acciones del proyecto"
 
 #: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
 #: src/Views/Project/Project.vala:281 src/Views/Project/Project.vala:309
+#: src/Views/Project/Project.vala:322
 msgid "New Task"
 msgstr "Nueva Tarea"
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:417
+#: src/Views/Project/Project.vala:430
 msgid "Add a section first to create tasks in this board"
 msgstr "Añade una sección antes de crear tareas en este tablero"
 
@@ -5341,19 +5403,22 @@ msgstr "Añade una sección antes de crear tareas en este tablero"
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
 #: src/Views/Project/Project.vala:453 src/Views/Project/Project.vala:449
-#: src/Views/Project/Project.vala:481
+#: src/Views/Project/Project.vala:481 src/Views/Project/Project.vala:462
+#: src/Views/Project/Project.vala:494
 msgid "Project Deadline"
 msgstr "Fecha límite del proyecto"
 
 #: src/Views/Project/Project.vala:394 src/Views/Project/Project.vala:400
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
 #: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:454
+#: src/Views/Project/Project.vala:467
 msgid "Select"
 msgstr "Seleccionar"
 
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:401
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
 #: src/Views/Project/Project.vala:427 src/Views/Project/Project.vala:455
+#: src/Views/Project/Project.vala:468
 msgid "Paste"
 msgstr "Pegar"
 
@@ -5363,14 +5428,15 @@ msgstr "Pegar"
 #: src/Views/Project/Project.vala:523 src/Views/Project/Project.vala:409
 #: src/Views/Project/Project.vala:528 src/Views/Project/Project.vala:428
 #: src/Views/Project/Project.vala:547 src/Views/Project/Project.vala:456
-#: src/Views/Project/Project.vala:575
+#: src/Views/Project/Project.vala:575 src/Views/Project/Project.vala:469
+#: src/Views/Project/Project.vala:588
 msgid "Expand All"
 msgstr "Expandir todo"
 
 #: src/Views/Project/Project.vala:519 src/Views/Project/Project.vala:536
 #: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
-#: src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:592
 msgid "Collapse All"
 msgstr "Contraer todo"
 
@@ -5378,6 +5444,7 @@ msgstr "Contraer todo"
 #: src/Views/Project/Project.vala:565 src/Views/Project/Project.vala:571
 #: src/Views/Project/Project.vala:573 src/Views/Project/Project.vala:583
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:630
+#: src/Views/Project/Project.vala:643
 msgid "List"
 msgstr "Lista"
 
@@ -5385,6 +5452,7 @@ msgstr "Lista"
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:577
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:589
 #: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:636
+#: src/Views/Project/Project.vala:649
 msgid "Board"
 msgstr "Tablero"
 
@@ -5392,6 +5460,7 @@ msgstr "Tablero"
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:592
 #: src/Views/Project/Project.vala:594 src/Views/Project/Project.vala:604
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:651
+#: src/Views/Project/Project.vala:664
 msgid "Custom sort order"
 msgstr "Orden personalizado"
 
@@ -5402,6 +5471,7 @@ msgstr "Orden personalizado"
 #: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
+#: src/Views/Project/Project.vala:722
 msgid "Show Completed"
 msgstr "Mostrar completadas"
 
@@ -5412,6 +5482,7 @@ msgstr "Mostrar completadas"
 #: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
+#: src/Views/Project/Project.vala:723
 msgid "Display completed tasks in the list"
 msgstr "Mostrar tareas completada en la lista"
 
@@ -5419,7 +5490,7 @@ msgstr "Mostrar tareas completada en la lista"
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
-#: src/Views/Project/Project.vala:716
+#: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:729
 msgid "Search completed tasks"
 msgstr "Buscar tareas completadas"
 
@@ -5943,6 +6014,7 @@ msgstr "Abrir Proyecto Anterior"
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
 #: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
 #: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
+#: src/Layouts/ItemRow.vala:1906
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Una tarea solo puede pasar a subtarea de una tarea de la misma cuenta"
 
