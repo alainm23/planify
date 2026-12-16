@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-13 11:01+0000\n"
+"PO-Revision-Date: 2026-12-16 10:34+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -2608,7 +2608,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:100
 #: src/Widgets/MultiSelectToolbar.vala:106
 msgid "Done"
-msgstr "Dokončit"
+msgstr "Hotovo"
 
 #: src/Dialogs/DatePicker.vala:211
 msgid "Next Week"
@@ -6085,42 +6085,42 @@ msgstr[2] ""
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "Vybrat všechny úkoly v projektu"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "Odstranit označený úkol"
 
 #: data/resources/ui/shortcuts.ui:57
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "Vybrané úkoly"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "Dokončit"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "Naplánovat na dnešek"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "Nastavit prioritu"
 
 #: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "Odstranit"
 
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "Zrušit výběr"
 
 #~ msgid "Clear"
 #~ msgstr "Vyčistit"
