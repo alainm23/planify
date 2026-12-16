@@ -121,6 +121,7 @@ public class Services.EventBus : Object {
     public bool multi_select_enabled = false;
     public signal void show_multi_select (bool enabled);
     public signal void select_item (Gtk.Widget itemrow);
+    public signal void select_range (Gtk.Widget itemrow);
     public signal void unselect_item (Gtk.Widget itemrow);
     public signal void unselect_all ();
 
