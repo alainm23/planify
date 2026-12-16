@@ -68,6 +68,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         add_controller (reorder_controller);
     }
 
+    public virtual bool can_reorder {
         get {
             return true;
         }
