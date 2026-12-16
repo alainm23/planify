@@ -35,6 +35,8 @@ public class Views.Project : Adw.Bin {
     private Widgets.ContextMenu.MenuItem calendar_sync_item;
 #endif
     private Widgets.MultiSelectToolbar multiselect_toolbar;
+    // The last task selected, where a Shift+click range starts. Weak: the row can be destroyed.
+    private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;
 
@@ -237,6 +239,18 @@ public class Views.Project : Adw.Bin {
         });
 
         add_controller (select_all_controller);
+
+        signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
+            if (row is Layouts.ItemBase && row.is_ancestor (this)) {
+                selection_anchor.set (row);
+            }
+        })] = Services.EventBus.get_default ();
+
+        signal_map[Services.EventBus.get_default ().select_range.connect ((row) => {
+            if (row is Layouts.ItemBase && row.is_ancestor (this) && get_mapped ()) {
+                select_range_to ((Layouts.ItemBase) row);
+            }
+        })] = Services.EventBus.get_default ();
 
         signal_map[project.updated.connect (() => {
             headerbar.title = project.is_inbox_project ? _("Inbox") : project.name;
@@ -973,16 +987,49 @@ public class Views.Project : Adw.Bin {
     }
 
     private void select_tasks_in (Gtk.Widget widget) {
+        foreach (var row in get_visible_tasks (widget)) {
+            row.select_in_multi_select ();
+        }
+    }
+
+    private Gee.ArrayList<Layouts.ItemBase> get_visible_tasks (Gtk.Widget widget) {
+        var rows = new Gee.ArrayList<Layouts.ItemBase> ();
+        collect_visible_tasks (widget, rows);
+        return rows;
+    }
+
+    private void collect_visible_tasks (Gtk.Widget widget, Gee.ArrayList<Layouts.ItemBase> rows) {
         for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
             if (child is Layouts.ItemBase) {
                 var row = (Layouts.ItemBase) child;
                 if (row.get_mapped () && !row.item.checked) {
-                    row.select_in_multi_select ();
+                    rows.add (row);
                 }
             }
 
-            select_tasks_in (child);
+            collect_visible_tasks (child, rows);
         }
+    }
+    
+    private void select_range_to (Layouts.ItemBase target) {
+        var rows = get_visible_tasks (project_view_revealer);
+
+        int end = rows.index_of (target);
+        if (end < 0) {
+            return;
+        }
+
+        var anchor = selection_anchor.get () as Layouts.ItemBase;
+        int start = anchor != null ? rows.index_of (anchor) : -1;
+        if (start < 0) {
+            start = end;
+        }
+
+        for (int i = int.min (start, end); i <= int.max (start, end); i++) {
+            rows[i].select_in_multi_select ();
+        }
+
+        selection_anchor.set (target);
     }
 
     private void clear_multi_select () {

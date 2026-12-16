@@ -403,6 +403,12 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         select_checkbutton.add_controller (select_button_gesture);
         signals_map[select_button_gesture.pressed.connect (() => {
             select_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+
+            if ((select_button_gesture.get_current_event_state () & Gdk.ModifierType.SHIFT_MASK) != 0) {
+                Services.EventBus.get_default ().select_range (this);
+                return;
+            }
+
             select_checkbutton.active = !select_checkbutton.active;
             selected_toggled (select_checkbutton.active);
         })] = select_button_gesture;
@@ -411,8 +417,16 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.add_controller (detail_gesture_click);
         signals_map[detail_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = detail_gesture_click.get_current_event_state ();
-            
-            if ((modifier & Gdk.ModifierType.CONTROL_MASK) != 0 &&
+
+            // Shift+click with multi-select on selects a range; without it, it starts
+            // multi-select like Ctrl+click.
+            if ((modifier & Gdk.ModifierType.SHIFT_MASK) != 0 &&
+                Services.EventBus.get_default ().multi_select_active_in (this)) {
+                Services.EventBus.get_default ().select_range (this);
+                return;
+            }
+
+            if ((modifier & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) != 0 &&
                 !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
                 Idle.add (() => {
                     if (item.project == null) {
