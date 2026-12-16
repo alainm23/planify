@@ -995,6 +995,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
+    public override bool is_editing {
+        get {
+            return _edit;
+        }
+    }
+
     public override void select_in_multi_select () {
         if (!select_checkbutton.active) {
             select_checkbutton.active = true;

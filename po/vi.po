@@ -44,7 +44,7 @@ msgstr "Nhiệm Vụ"
 #: core/Enum.vala:558 src/Dialogs/LabelPicker.vala:53
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1284
-#: src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemRow.vala:1297
 msgid "Labels"
 msgstr "Nhãn"
 
@@ -136,7 +136,8 @@ msgstr "CalDAV"
 #: src/Views/Today.vala:890 src/Views/Scheduled/Scheduled.vala:242
 #: src/Views/Scheduled/Scheduled.vala:271 src/Views/Project/Project.vala:610
 #: src/Views/Project/Project.vala:655 src/Views/Project/Project.vala:629
-#: src/Views/Project/Project.vala:674
+#: src/Views/Project/Project.vala:674 src/Views/Project/Project.vala:657
+#: src/Views/Project/Project.vala:702
 msgid "Priority"
 msgstr "Ưu Tiên"
 
@@ -188,6 +189,7 @@ msgstr "Nội Dung"
 #: src/Layouts/ItemRow.vala:2152 core/Enum.vala:549
 #: src/Layouts/ItemRow.vala:2166 src/Layouts/ItemRow.vala:2165
 #: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemRow.vala:2201
+#: src/Layouts/ItemRow.vala:2207
 msgid "Description"
 msgstr "Mô Tả"
 
@@ -211,6 +213,7 @@ msgstr "Đã Lên Lịch"
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
 msgid "Pin"
 msgstr "Ghim"
 
@@ -222,7 +225,7 @@ msgstr "Ghim"
 #: src/Views/Today.vala:853 core/Widgets/DeadlineButton.vala:160
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:858
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Project/Project.vala:607
-#: src/Views/Project/Project.vala:626
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:654
 msgid "Deadline"
 msgstr "Thời hạn"
 
@@ -289,6 +292,7 @@ msgstr "nhật ký"
 #: src/Views/Project/List.vala:329 src/ViewWindow.vala:45
 #: src/Views/Project/Project.vala:195 core/Utils/Util.vala:263
 #: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
+#: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:242
 msgid "Inbox"
 msgstr "Hộp Thư Đến"
 
@@ -385,6 +389,8 @@ msgstr "sắp tới"
 #: src/Views/Project/Project.vala:622 src/Views/Project/Project.vala:815
 #: core/Utils/Util.vala:266 src/Layouts/ItemRow.vala:1277
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:834
+#: src/Layouts/ItemRow.vala:1283 src/Views/Project/Project.vala:669
+#: src/Views/Project/Project.vala:862
 msgid "Today"
 msgstr "Hôm Nay"
 
@@ -406,6 +412,7 @@ msgstr "hôm nay"
 #: core/Widgets/DeadlineButton.vala:226 src/Layouts/ItemRow.vala:1268
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemRow.vala:1286
 msgid "Tomorrow"
 msgstr "Ngày Mai"
 
@@ -569,7 +576,8 @@ msgstr "Không thể hoàn tác"
 #: src/Widgets/MultiSelectToolbar.vala:404 src/Views/Filter.vala:819
 #: src/Views/Filter.vala:820 src/Views/Project/Project.vala:568
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
-#: src/Views/Project/Project.vala:587
+#: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
+#: src/Widgets/MultiSelectToolbar.vala:461
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -611,6 +619,8 @@ msgstr "Hủy"
 #: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:413 core/QuickAddCore.vala:1050
 #: core/QuickAddCore.vala:1051 src/Views/Project/Project.vala:588
+#: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
+#: src/Widgets/MultiSelectToolbar.vala:462
 msgid "Delete"
 msgstr "Xóa"
 
@@ -666,6 +676,7 @@ msgstr "Điều này sẽ lưu trữ %s và tất cả nhiệm vụ của nó."
 #: src/Layouts/SectionRow.vala:726 src/Layouts/ProjectRow.vala:740
 #: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
 #: src/Views/Project/Project.vala:412 src/Views/Project/Project.vala:431
+#: src/Views/Project/Project.vala:459
 msgid "Archive"
 msgstr "Lưu Trữ"
 
@@ -1615,7 +1626,8 @@ msgstr "🏃‍♀️️Theo Dõi"
 #: src/Layouts/ItemBoard.vala:1373 src/Layouts/ItemRow.vala:1736
 #: src/Layouts/ItemRow.vala:1888 src/Widgets/MultiSelectToolbar.vala:513
 #: core/Utils/Util.vala:857 src/Layouts/ItemRow.vala:1743
-#: src/Layouts/ItemRow.vala:1895
+#: src/Layouts/ItemRow.vala:1895 src/Layouts/ItemRow.vala:1749
+#: src/Layouts/ItemRow.vala:1901 src/Widgets/MultiSelectToolbar.vala:559
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1872,7 +1884,7 @@ msgstr "Thời gian"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemRow.vala:1207 src/Layouts/ItemRow.vala:1206
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
-#: src/Layouts/ItemRow.vala:1219
+#: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
 msgid "until"
 msgstr "cho đến"
 
@@ -1892,7 +1904,7 @@ msgstr "cho đến"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
-#: src/Layouts/ItemRow.vala:1222
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 msgid "for"
 msgstr "trong"
 
@@ -1912,7 +1924,7 @@ msgstr "trong"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
-#: src/Layouts/ItemRow.vala:1222
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 msgid "times"
 msgstr "lần"
 
@@ -1932,7 +1944,7 @@ msgstr "lần"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemRow.vala:1210 src/Layouts/ItemRow.vala:1209
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
-#: src/Layouts/ItemRow.vala:1222
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 msgid "time"
 msgstr "lần"
 
@@ -2069,7 +2081,7 @@ msgstr "Sau"
 #: src/Layouts/ItemBoard.vala:909 src/Layouts/ItemRow.vala:1354
 #: src/Layouts/ItemRow.vala:1363 src/Layouts/ItemRow.vala:1362
 #: src/Layouts/ItemBoard.vala:916 src/Layouts/ItemRow.vala:1368
-#: src/Layouts/ItemRow.vala:1375
+#: src/Layouts/ItemRow.vala:1375 src/Layouts/ItemRow.vala:1381
 msgid "Apply"
 msgstr "Áp dụng"
 
@@ -2123,7 +2135,7 @@ msgstr[0] ""
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
-#: src/Views/Project/Project.vala:625
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
 msgid "Date"
 msgstr "Ngày"
 
@@ -2289,6 +2301,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 #: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
+#: src/Layouts/ItemRow.vala:2217
 msgid "Task description"
 msgstr ""
 
@@ -2446,7 +2459,7 @@ msgstr "Cần làm"
 #: core/Widgets/StatusButton.vala:113 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:858
 #: src/Layouts/ItemRow.vala:1287 src/Services/Notification.vala:218
-#: src/Layouts/ItemRow.vala:1294
+#: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
 msgid "Complete"
 msgstr "Hoàn thành"
 
@@ -2461,7 +2474,7 @@ msgstr ""
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
-#: src/Views/Project/Project.vala:492
+#: src/Views/Project/Project.vala:492 src/Views/Project/Project.vala:520
 msgid "Calendar Sync"
 msgstr "Đồng bộ hóa lịch"
 
@@ -2515,6 +2528,7 @@ msgid "Calendar sync disabled successfully"
 msgstr "Đồng bộ hóa lịch đã được tắt thành công"
 
 #: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
+#: src/Views/Project/Project.vala:64
 msgid "Calendar Sync Active"
 msgstr "Đồng bộ hóa lịch đang hoạt động"
 
@@ -2573,13 +2587,14 @@ msgstr "Chưa có nhiệm vụ nào hoàn thành."
 #: src/Views/Filter.vala:788 src/Views/Filter.vala:789
 #: src/Views/Project/Project.vala:558 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:699
+#: src/Views/Project/Project.vala:605 src/Views/Project/Project.vala:727
 msgid "Delete All Completed Tasks"
 msgstr "Xóa Tất Cả Nhiệm Vụ Đã Hoàn Thành"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:560
 #: src/Views/Project/Project.vala:543 src/Views/Project/Project.vala:549
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
-#: src/Views/Project/Project.vala:580
+#: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2598,7 +2613,7 @@ msgstr[0] ""
 #: src/Views/Project/Project.vala:706 src/Views/Today.vala:920
 #: src/Views/Scheduled/Scheduled.vala:281 src/Views/Today.vala:925
 #: src/Views/Scheduled/Scheduled.vala:282 src/Views/Project/Project.vala:716
-#: src/Views/Project/Project.vala:735
+#: src/Views/Project/Project.vala:735 src/Views/Project/Project.vala:763
 msgid "Filter By"
 msgstr "Lọc Theo"
 
@@ -2622,12 +2637,15 @@ msgstr "Lọc Theo"
 #: src/Layouts/ItemRow.vala:1280 src/Views/Project/Project.vala:627
 #: src/Views/Project/Project.vala:825 src/Layouts/ItemRow.vala:1287
 #: src/Views/Project/Project.vala:646 src/Views/Project/Project.vala:844
+#: src/Layouts/ItemRow.vala:1293 src/Views/Project/Project.vala:674
+#: src/Views/Project/Project.vala:872
 msgid "No Date"
 msgstr "Không Có Ngày"
 
 #: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:90
 #: src/Widgets/MultiSelectToolbar.vala:95
 #: src/Widgets/MultiSelectToolbar.vala:100
+#: src/Widgets/MultiSelectToolbar.vala:106
 msgid "Done"
 msgstr "Xong"
 
@@ -2640,7 +2658,7 @@ msgstr "Tuần Tới"
 #: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemRow.vala:1426
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1442
-#: src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1455
 msgid "Change History"
 msgstr "Lịch Sử Thay Đổi"
 
@@ -2702,7 +2720,7 @@ msgstr "Dự Án Đã Lưu Trữ"
 #: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
 #: src/Layouts/SectionRow.vala:722 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
-#: src/Views/Project/Project.vala:424
+#: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
 msgid "Manage Sections"
 msgstr "Quản Lý Phần"
 
@@ -2718,6 +2736,8 @@ msgstr "Bạn có thể sắp xếp các phần bằng cách kéo và thả"
 #: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:282
 #: src/Views/Project/Project.vala:391 src/Views/Project/Project.vala:422
+#: src/Views/Project/Project.vala:310 src/Views/Project/Project.vala:419
+#: src/Views/Project/Project.vala:450
 msgid "New Section"
 msgstr "Phần Mới"
 
@@ -3486,7 +3506,7 @@ msgstr "Thứ Tự Sắp Xếp Tùy Chỉnh"
 #: src/Views/Today.vala:856 src/Views/Scheduled/Scheduled.vala:237
 #: src/Views/Project/Project.vala:605
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
-#: src/Views/Project/Project.vala:624
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
 msgid "Alphabetically"
 msgstr "Theo Bảng Chữ Cái"
 
@@ -4159,7 +4179,7 @@ msgstr "Dự Án Mới"
 #: src/Layouts/ProjectRow.vala:703 src/Views/Project/Project.vala:393
 #: src/Dialogs/Project.vala:72 src/Views/Project/Project.vala:395
 #: src/Layouts/ProjectRow.vala:736 src/Views/Project/Project.vala:400
-#: src/Views/Project/Project.vala:419
+#: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:447
 msgid "Edit Project"
 msgstr "Chỉnh Sửa Dự Án"
 
@@ -4223,7 +4243,8 @@ msgstr "Dự án đã được thêm thành công!"
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemRow.vala:1290
-#: src/Layouts/ItemRow.vala:1442
+#: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemRow.vala:1296
+#: src/Layouts/ItemRow.vala:1448
 msgid "Move"
 msgstr "Di Chuyển"
 
@@ -4293,6 +4314,7 @@ msgstr "Mở/Đóng Thanh Bên"
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemBoard.vala:849
 #: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
 msgid "Unpin"
 msgstr "Bỏ Ghim"
 
@@ -4311,7 +4333,7 @@ msgstr "Đã hoàn thành. Lần lặp lại tiếp theo: %s"
 #: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemRow.vala:1280
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1293
+#: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
 msgid "Add Subtask"
 msgstr "Thêm Nhiệm Vụ Phụ"
 
@@ -4322,7 +4344,7 @@ msgstr "Thêm Nhiệm Vụ Phụ"
 #: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1295
+#: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
 msgid "Edit"
 msgstr "Chỉnh Sửa"
 
@@ -4347,7 +4369,8 @@ msgstr "Chỉnh Sửa"
 #: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:401
 #: src/Layouts/ItemRow.vala:1296 src/Layouts/ItemRow.vala:1441
-#: src/Views/Project/Project.vala:420
+#: src/Views/Project/Project.vala:420 src/Layouts/ItemRow.vala:1302
+#: src/Layouts/ItemRow.vala:1447 src/Views/Project/Project.vala:448
 msgid "Duplicate"
 msgstr "Tạo Bản Sao"
 
@@ -4363,7 +4386,8 @@ msgstr "Tạo Bản Sao"
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1298
-#: src/Layouts/ItemRow.vala:1446
+#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1304
+#: src/Layouts/ItemRow.vala:1452
 msgid "Delete Task"
 msgstr "Xóa Nhiệm Vụ"
 
@@ -4376,7 +4400,7 @@ msgstr "Xóa Nhiệm Vụ"
 #: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
 #: src/Layouts/ItemRow.vala:1990 src/Layouts/ItemRow.vala:1989
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
-#: src/Layouts/ItemRow.vala:2025
+#: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
 msgid "Order changed to 'Custom sort order'"
 msgstr "Thứ tự đã thay đổi thành 'Thứ tự sắp xếp tùy chỉnh'"
 
@@ -4389,7 +4413,7 @@ msgstr "Thứ tự đã thay đổi thành 'Thứ tự sắp xếp tùy chỉnh'
 #: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
 #: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemRow.vala:1702
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
-#: src/Layouts/ItemRow.vala:1715
+#: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1721
 #, c-format
 msgid "%s was deleted"
 msgstr "%s đã bị xóa"
@@ -4403,7 +4427,7 @@ msgstr "%s đã bị xóa"
 #: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
 #: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemRow.vala:1703
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
-#: src/Layouts/ItemRow.vala:1716
+#: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemRow.vala:1722
 msgid "Undo"
 msgstr "Hoàn Tác"
 
@@ -4416,7 +4440,7 @@ msgstr "Thêm Nhiệm Vụ Phụ"
 #: src/Layouts/ItemRow.vala:1074 src/Layouts/ItemRow.vala:1076
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
-#: src/Layouts/ItemRow.vala:1099
+#: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
 msgid "Hide Sub-tasks"
 msgstr "Ẩn Nhiệm Vụ Phụ"
 
@@ -4424,7 +4448,7 @@ msgstr "Ẩn Nhiệm Vụ Phụ"
 #: src/Layouts/ItemRow.vala:1074 src/Layouts/ItemRow.vala:1076
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
-#: src/Layouts/ItemRow.vala:1099
+#: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
 msgid "Show Sub-tasks"
 msgstr "Hiển Thị Nhiệm Vụ Phụ"
 
@@ -4437,6 +4461,7 @@ msgstr "Hiển Thị Nhiệm Vụ Phụ"
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
+#: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
 msgid "Pick a Date"
 msgstr ""
 
@@ -4445,6 +4470,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemRow.vala:1416
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1443
 msgid "Use as a Note"
 msgstr "Sử Dụng như Ghi Chú"
 
@@ -4455,7 +4481,8 @@ msgstr "Sử Dụng như Ghi Chú"
 #: src/Layouts/ItemRow.vala:1419 src/Widgets/MultiSelectToolbar.vala:330
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1433 src/Widgets/MultiSelectToolbar.vala:338
-#: src/Layouts/ItemRow.vala:1440
+#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemRow.vala:1446
+#: src/Widgets/MultiSelectToolbar.vala:344
 msgid "Copy to Clipboard"
 msgstr "Sao Chép vào Bộ Nhớ Tạm"
 
@@ -4464,6 +4491,7 @@ msgstr "Sao Chép vào Bộ Nhớ Tạm"
 #: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemRow.vala:1422
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1443
+#: src/Layouts/ItemRow.vala:1449
 msgid "Export as .ics"
 msgstr ""
 
@@ -4472,6 +4500,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
 #: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemRow.vala:1451
+#: src/Layouts/ItemRow.vala:1457
 #, c-format
 msgid "Updated: %s"
 msgstr ""
@@ -4481,6 +4510,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1432
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1453
+#: src/Layouts/ItemRow.vala:1459
 #, c-format
 msgid "Created: %s"
 msgstr ""
@@ -4490,7 +4520,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1666 src/Layouts/ItemRow.vala:1668
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
-#: src/Layouts/ItemRow.vala:1691
+#: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemRow.vala:1697
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -4506,7 +4536,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:2243 src/Layouts/ItemRow.vala:2242
 #: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
 #: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
-#: src/Layouts/ItemRow.vala:2278
+#: src/Layouts/ItemRow.vala:2278 src/Layouts/ItemRow.vala:2284
 msgid "Add Attachments"
 msgstr "Thêm Tệp Đính Kèm"
 
@@ -4565,6 +4595,7 @@ msgstr "Làm Mới"
 #: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:406
 #: src/Views/Project/Project.vala:408 src/Layouts/ProjectRow.vala:741
 #: src/Views/Project/Project.vala:413 src/Views/Project/Project.vala:432
+#: src/Views/Project/Project.vala:460
 msgid "Delete Project"
 msgstr "Xóa Dự Án"
 
@@ -4853,6 +4884,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:119 src/Views/Scheduled/Scheduled.vala:61
 #: src/Views/Today.vala:92 src/Views/Filter.vala:146
 #: src/Views/Label/Label.vala:78 src/Views/Today.vala:93
+#: src/Views/Project/Project.vala:121
 msgid "View Option Menu"
 msgstr "Menu Tùy Chọn Chế Độ Xem"
 
@@ -4955,7 +4987,7 @@ msgstr[0] ""
 #: src/Views/Project/Project.vala:591 src/Views/Today.vala:848
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
 msgid "Sorting"
 msgstr "Sắp Xếp"
 
@@ -4974,7 +5006,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:598 src/Views/Today.vala:854
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
-#: src/Views/Project/Project.vala:627
+#: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
 msgid "Date Added"
 msgstr "Ngày Thêm"
 
@@ -4988,7 +5020,7 @@ msgstr "Ngày Thêm"
 #: src/Views/Project/Project.vala:599 src/Views/Today.vala:855
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
-#: src/Views/Project/Project.vala:628
+#: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
 msgid "Date Modified"
 msgstr ""
 
@@ -4998,6 +5030,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:599 src/Layouts/ItemSortFilter.vala:75
 #: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:602
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:631
+#: src/Views/Project/Project.vala:659
 msgid "Ascending Order"
 msgstr "Thứ Tự Tăng Dần"
 
@@ -5007,6 +5040,7 @@ msgstr "Thứ Tự Tăng Dần"
 #: src/Views/Project/Project.vala:605 src/Layouts/ItemSortFilter.vala:79
 #: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:637
+#: src/Views/Project/Project.vala:665
 msgid "Duedate"
 msgstr "Ngày Đến Hạn"
 
@@ -5018,6 +5052,7 @@ msgstr "Ngày Đến Hạn"
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
+#: src/Views/Project/Project.vala:668
 msgid "All (default)"
 msgstr "Tất Cả (mặc định)"
 
@@ -5033,6 +5068,7 @@ msgstr "Tất Cả (mặc định)"
 #: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
 msgid "This Week"
 msgstr "Tuần Này"
 
@@ -5048,6 +5084,7 @@ msgstr "Tuần Này"
 #: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
+#: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
 msgid "Next 7 Days"
 msgstr "7 Ngày Tới"
 
@@ -5063,6 +5100,7 @@ msgstr "7 Ngày Tới"
 #: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
+#: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
 msgid "This Month"
 msgstr "Tháng Này"
 
@@ -5078,6 +5116,7 @@ msgstr "Tháng Này"
 #: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
 #: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
+#: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
 msgid "Next 30 Days"
 msgstr "30 Ngày Tới"
 
@@ -5091,7 +5130,7 @@ msgstr "30 Ngày Tới"
 #: src/Views/Project/Project.vala:623 src/Views/Today.vala:863
 #: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
-#: src/Views/Project/Project.vala:652
+#: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
 msgid "P1"
 msgstr "P1"
 
@@ -5105,7 +5144,7 @@ msgstr "P1"
 #: src/Views/Project/Project.vala:629 src/Views/Today.vala:869
 #: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
-#: src/Views/Project/Project.vala:658
+#: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
 msgid "P2"
 msgstr "P2"
 
@@ -5119,7 +5158,7 @@ msgstr "P2"
 #: src/Views/Project/Project.vala:635 src/Views/Today.vala:875
 #: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
-#: src/Views/Project/Project.vala:664
+#: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
 msgid "P3"
 msgstr "P3"
 
@@ -5133,7 +5172,7 @@ msgstr "P3"
 #: src/Views/Project/Project.vala:641 src/Views/Today.vala:881
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
-#: src/Views/Project/Project.vala:670
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
 msgid "P4"
 msgstr "P4"
 
@@ -5147,7 +5186,7 @@ msgstr "P4"
 #: src/Views/Project/Project.vala:648 src/Views/Today.vala:888
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
-#: src/Views/Project/Project.vala:677
+#: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
 msgid "Filter by Labels"
 msgstr "Lọc theo Nhãn"
 
@@ -5156,7 +5195,7 @@ msgstr "Lọc theo Nhãn"
 #: src/Views/Project/Project.vala:694 src/Views/Project/Project.vala:688
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
 #: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:707
-#: src/Views/Project/Project.vala:726
+#: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
 msgid "Sort By"
 msgstr "Sắp Xếp Theo"
 
@@ -5202,18 +5241,18 @@ msgstr "Khi nào?"
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr "Thêm Vài Nhiệm Vụ. Nhấn 'a' để tạo một nhiệm vụ mới"
 
-#: src/Views/Project/Project.vala:94
+#: src/Views/Project/Project.vala:94 src/Views/Project/Project.vala:96
 msgid "Project Actions"
 msgstr "Hành Động Dự Án"
 
 #: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
-#: src/Views/Project/Project.vala:281
+#: src/Views/Project/Project.vala:281 src/Views/Project/Project.vala:309
 msgid "New Task"
 msgstr "Nhiệm Vụ Mới"
 
 #: src/Views/Project/Project.vala:357 src/Views/Project/Project.vala:363
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
-#: src/Views/Project/Project.vala:389
+#: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:417
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
@@ -5221,19 +5260,20 @@ msgstr ""
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:427
 #: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
-#: src/Views/Project/Project.vala:453
+#: src/Views/Project/Project.vala:453 src/Views/Project/Project.vala:449
+#: src/Views/Project/Project.vala:481
 msgid "Project Deadline"
 msgstr "Thời hạn dự án"
 
 #: src/Views/Project/Project.vala:394 src/Views/Project/Project.vala:400
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
-#: src/Views/Project/Project.vala:426
+#: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:454
 msgid "Select"
 msgstr "Chọn"
 
 #: src/Views/Project/Project.vala:395 src/Views/Project/Project.vala:401
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
-#: src/Views/Project/Project.vala:427
+#: src/Views/Project/Project.vala:427 src/Views/Project/Project.vala:455
 msgid "Paste"
 msgstr "Dán"
 
@@ -5242,34 +5282,36 @@ msgstr "Dán"
 #: src/Views/Project/Project.vala:521 src/Views/Project/Project.vala:404
 #: src/Views/Project/Project.vala:523 src/Views/Project/Project.vala:409
 #: src/Views/Project/Project.vala:528 src/Views/Project/Project.vala:428
-#: src/Views/Project/Project.vala:547
+#: src/Views/Project/Project.vala:547 src/Views/Project/Project.vala:456
+#: src/Views/Project/Project.vala:575
 msgid "Expand All"
 msgstr "Mở Rộng Tất Cả"
 
 #: src/Views/Project/Project.vala:519 src/Views/Project/Project.vala:536
 #: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
+#: src/Views/Project/Project.vala:579
 msgid "Collapse All"
 msgstr "Thu Gọn Tất Cả"
 
 #: src/Views/Project/Project.vala:535 src/Views/Project/Project.vala:582
 #: src/Views/Project/Project.vala:565 src/Views/Project/Project.vala:571
 #: src/Views/Project/Project.vala:573 src/Views/Project/Project.vala:583
-#: src/Views/Project/Project.vala:602
+#: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:630
 msgid "List"
 msgstr "Danh Sách"
 
 #: src/Views/Project/Project.vala:541 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:577
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:589
-#: src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:636
 msgid "Board"
 msgstr "Bảng"
 
 #: src/Views/Project/Project.vala:556 src/Views/Project/Project.vala:603
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:592
 #: src/Views/Project/Project.vala:594 src/Views/Project/Project.vala:604
-#: src/Views/Project/Project.vala:623
+#: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:651
 msgid "Custom sort order"
 msgstr "Thứ tự sắp xếp tùy chỉnh"
 
@@ -5279,7 +5321,7 @@ msgstr "Thứ tự sắp xếp tùy chỉnh"
 #: src/Views/Project/Project.vala:650 src/Views/Today.vala:904
 #: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
-#: src/Views/Project/Project.vala:681
+#: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
 msgid "Show Completed"
 msgstr "Hiển thị đã hoàn thành"
 
@@ -5289,7 +5331,7 @@ msgstr "Hiển thị đã hoàn thành"
 #: src/Views/Project/Project.vala:651 src/Views/Today.vala:905
 #: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
-#: src/Views/Project/Project.vala:682
+#: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
 msgid "Display completed tasks in the list"
 msgstr "Hiển thị các nhiệm vụ đã hoàn thành trong danh sách"
 
@@ -5297,6 +5339,7 @@ msgstr "Hiển thị các nhiệm vụ đã hoàn thành trong danh sách"
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
+#: src/Views/Project/Project.vala:716
 msgid "Search completed tasks"
 msgstr "Tìm kiếm nhiệm vụ đã hoàn thành"
 
@@ -5516,6 +5559,7 @@ msgstr "Hoàn Thành Lúc"
 #: src/Widgets/MultiSelectToolbar.vala:67
 #: src/Widgets/MultiSelectToolbar.vala:72
 #: src/Widgets/MultiSelectToolbar.vala:74
+#: src/Widgets/MultiSelectToolbar.vala:80
 msgid "Move to Project"
 msgstr "Di chuyển đến dự án"
 
@@ -5524,6 +5568,7 @@ msgstr "Di chuyển đến dự án"
 #: src/Widgets/MultiSelectToolbar.vala:324
 #: src/Widgets/MultiSelectToolbar.vala:328
 #: src/Widgets/MultiSelectToolbar.vala:336
+#: src/Widgets/MultiSelectToolbar.vala:342
 msgid "Mark as Completed"
 msgstr "Đánh Dấu là Đã Hoàn Thành"
 
@@ -5542,6 +5587,7 @@ msgstr[0] ""
 #: src/Widgets/MultiSelectToolbar.vala:377
 #: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:393
+#: src/Widgets/MultiSelectToolbar.vala:442
 msgid "Delete To-Do"
 msgstr "Xóa Nhiệm Vụ Cần Làm"
 
@@ -5550,6 +5596,7 @@ msgstr "Xóa Nhiệm Vụ Cần Làm"
 #: src/Widgets/MultiSelectToolbar.vala:378
 #: src/Widgets/MultiSelectToolbar.vala:386
 #: src/Widgets/MultiSelectToolbar.vala:394
+#: src/Widgets/MultiSelectToolbar.vala:443
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Bạn có chắc chắn muốn xóa nhiệm vụ cần làm này không?"
 
@@ -5558,6 +5605,7 @@ msgstr "Bạn có chắc chắn muốn xóa nhiệm vụ cần làm này không?
 #: src/Widgets/MultiSelectToolbar.vala:381
 #: src/Widgets/MultiSelectToolbar.vala:389
 #: src/Widgets/MultiSelectToolbar.vala:397
+#: src/Widgets/MultiSelectToolbar.vala:446
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -5568,6 +5616,7 @@ msgstr[0] "Xóa %d việc cần làm"
 #: src/Widgets/MultiSelectToolbar.vala:387
 #: src/Widgets/MultiSelectToolbar.vala:395
 #: src/Widgets/MultiSelectToolbar.vala:403
+#: src/Widgets/MultiSelectToolbar.vala:452
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -5684,86 +5733,103 @@ msgid "Create a New Section in a Project"
 msgstr "Tạo Một Phần Mới Trong Dự Án"
 
 #: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
+#: data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Tìm Kiếm"
 
 #: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
+#: data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Mở Tìm Kiếm Nhanh"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
+#: data/resources/ui/shortcuts.ui:105
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Điều Khiển Cửa Sổ"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Thoát"
 
 #: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
+#: data/resources/ui/shortcuts.ui:116
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Mở Tùy Chọn"
 
 #: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
+#: data/resources/ui/shortcuts.ui:123
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Bật/Tắt Thanh Bên"
 
 #: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
+#: data/resources/ui/shortcuts.ui:130
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Mở Phím Tắt Bàn Phím"
 
 #: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
+#: data/resources/ui/shortcuts.ui:138
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Điều Hướng"
 
 #: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
+#: data/resources/ui/shortcuts.ui:142
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Mở Trang Chủ"
 
 #: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
+#: data/resources/ui/shortcuts.ui:149
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Mở Hộp Thư Đến"
 
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
+#: data/resources/ui/shortcuts.ui:156
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Mở Hôm Nay"
 
 #: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
+#: data/resources/ui/shortcuts.ui:163
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Mở Đã Lên Lịch"
 
 #: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
+#: data/resources/ui/shortcuts.ui:170
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Mở Nhãn"
 
 #: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
+#: data/resources/ui/shortcuts.ui:177
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Mở Bảng Ghim"
 
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
+#: data/resources/ui/shortcuts.ui:184
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
+#: data/resources/ui/shortcuts.ui:191
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:198
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
@@ -5773,6 +5839,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
 #: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
+#: src/Layouts/ItemRow.vala:1893
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -5814,6 +5881,7 @@ msgstr "Tạm dừng 1 giờ"
 #: src/Widgets/MultiSelectToolbar.vala:501
 #: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
+#: src/Widgets/MultiSelectToolbar.vala:567
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -6142,9 +6210,44 @@ msgid "%d account connected"
 msgid_plural "%d accounts connected"
 msgstr[0] ""
 
-#: data/resources/ui/shortcuts.ui:43
+#: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:43
+msgctxt "shortcut window"
+msgid "Delete the Focused Task"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:57
+msgctxt "shortcut window"
+msgid "Selected Tasks"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:61
+msgctxt "shortcut window"
+msgid "Complete"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:67
+msgctxt "shortcut window"
+msgid "Schedule for Today"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:73
+msgctxt "shortcut window"
+msgid "Set Priority"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:79
+msgctxt "shortcut window"
+msgid "Delete"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:85
+msgctxt "shortcut window"
+msgid "Cancel Selection"
 msgstr ""
 
 #~ msgid "%a, %b %-e, %Y"
