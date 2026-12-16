@@ -298,6 +298,7 @@ public class Services.CalDAV.Core : GLib.Object {
 
             // Insert source after all projects and items are fetched
             // to avoid concurrent sync triggering duplicate project insertion
+            source.sync_status = caldav_client.uid_conflict_status ();
             Services.Store.instance ().insert_source (source);
 
             // Probe Deck if Nextcloud
@@ -309,7 +310,7 @@ public class Services.CalDAV.Core : GLib.Object {
                 }
             }
 
-            sync_progress (projects.size, projects.size, _("Sync completed"));
+            sync_progress (projects.size, projects.size, source.sync_status != null ? source.sync_status.title : _("Sync completed"));
             Services.LogService.get_default ().info ("CalDAV.Core", "Account added successfully, %d projects synced".printf (projects.size));
             response.status = true;
         } catch (Error e) {
@@ -352,16 +353,22 @@ public class Services.CalDAV.Core : GLib.Object {
                 yield caldav_client.sync_tasklist (project, cancellable);
             }
 
-            source.sync_finished ();
-            source.sync_status = null;
-            source.last_sync = new GLib.DateTime.now_local ().to_string ();
+            source.sync_status = caldav_client.uid_conflict_status ();
+            if (source.sync_status != null) {
+                source.sync_failed (source.sync_status);
+            } else {
+                source.sync_finished ();
+                source.last_sync = new GLib.DateTime.now_local ().to_string ();
+            }
 
             // Sync Deck if enabled
             if (source.caldav_data.caldav_type == CalDAVType.NEXTCLOUD && source.caldav_data.use_deck) {
                 yield Services.Deck.Core.get_default ().sync (source);
             }
 
-            Services.LogService.get_default ().info ("CalDAV.Core", "Sync completed successfully");
+            if (source.sync_status == null) {
+                Services.LogService.get_default ().info ("CalDAV.Core", "Sync completed successfully");
+            }
         } catch (Error e) {
             Services.LogService.get_default ().error ("CalDAV.Core", "Failed to sync source '%s': %s".printf (source.display_name, e.message));
 
