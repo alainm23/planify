@@ -139,7 +139,7 @@ msgid "Content"
 msgstr "目录"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2207 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2208 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "描述"
@@ -485,7 +485,7 @@ msgid "Add Reminders"
 msgstr "添加提醒"
 
 #: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
-#: src/Layouts/ItemRow.vala:2284
+#: src/Layouts/ItemRow.vala:2285
 msgid "Add Attachments"
 msgstr "添加附件"
 
@@ -524,7 +524,7 @@ msgstr "未找到附件。在此处添加文件。"
 msgid "Open"
 msgstr "打开"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:879
 msgid "Keyboard Shortcuts"
 msgstr "快捷键"
 
@@ -1171,8 +1171,8 @@ msgstr "🏡️家庭"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟进"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1373
-#: src/Layouts/ItemRow.vala:1749 src/Layouts/ItemRow.vala:1901
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1374
+#: src/Layouts/ItemRow.vala:1750 src/Layouts/ItemRow.vala:1902
 #: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:559
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "暂不支持从 Nextcloud Deck board 移入或移出任务"
@@ -1653,7 +1653,7 @@ msgstr "所有标签已被筛选器隐藏。禁用筛选器以查看它们。"
 msgid "Press Enter to create and assign it"
 msgstr "按回车键创建并分配"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2217
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2218
 msgid "Task description"
 msgstr "任务描述"
 
@@ -1971,7 +1971,7 @@ msgstr "筛选"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:884
 msgid "Archived Projects"
 msgstr "已归档项目"
 
@@ -2867,7 +2867,7 @@ msgstr "有序"
 msgid "You can sort your views by dragging and dropping"
 msgstr "您可以通过拖放来排序视图"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:858
 msgid "Preferences"
 msgstr "偏好设置"
 
@@ -2994,7 +2994,7 @@ msgstr[0] "%d个任务"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:859
+#: src/MainWindow.vala:861
 msgid "Summary & Productivity"
 msgstr "摘要与效率"
 
@@ -3049,7 +3049,7 @@ msgstr "效率"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:958
+#: src/MainWindow.vala:960
 msgid "See More"
 msgstr "查看更多"
 
@@ -3266,7 +3266,7 @@ msgstr "复制"
 msgid "Delete Task"
 msgstr "删除任务"
 
-#: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2031
+#: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2032
 msgid "Order changed to 'Custom sort order'"
 msgstr "排序方式已更改为'自定义排序'"
 
@@ -3323,7 +3323,7 @@ msgstr "创建于：%s"
 msgid "Task completed · Next: %s"
 msgstr "任务已完成 · 下一个：%s"
 
-#: src/Layouts/ItemRow.vala:1893
+#: src/Layouts/ItemRow.vala:1894
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "在同一账户中，一个任务只能有一个父任务"
 
@@ -3560,27 +3560,27 @@ msgstr "任务已在其他设备上修改"
 msgid "Sync Now"
 msgstr "立即同步"
 
-#: src/MainWindow.vala:880
+#: src/MainWindow.vala:882
 msgid "About Planify"
 msgstr "关于 Planify"
 
-#: src/MainWindow.vala:955
+#: src/MainWindow.vala:957
 msgid "Oops! Something happened"
 msgstr "糟糕！出了点问题"
 
-#: src/MainWindow.vala:1008 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1028 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "任务已完成"
 
-#: src/MainWindow.vala:1009
+#: src/MainWindow.vala:1029
 msgid "View"
 msgstr "查看"
 
-#: src/MainWindow.vala:1047
+#: src/MainWindow.vala:1067
 msgid "Database Integrity Check Failed"
 msgstr "数据库完整性检查失败"
 
-#: src/MainWindow.vala:1048
+#: src/MainWindow.vala:1068
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3599,7 +3599,7 @@ msgstr ""
 "\n"
 "重置后，您可以恢复之前创建的任何备份。感谢您的耐心等待。"
 
-#: src/MainWindow.vala:1050
+#: src/MainWindow.vala:1070
 msgid "Reset Database"
 msgstr "重置数据库"
 
@@ -4196,125 +4196,130 @@ msgstr "在项目中创建新分区"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
-msgid "Delete the Focused Task"
+msgid "Undo the Last Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
+msgid "Delete the Focused Task"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:55
+msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:57
+#: data/resources/ui/shortcuts.ui:63
 msgctxt "shortcut window"
 msgid "Selected Tasks"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:61
+#: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Complete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Schedule for Today"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:73
+#: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Set Priority"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:79
+#: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:85
+#: data/resources/ui/shortcuts.ui:91
 msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:93
+#: data/resources/ui/shortcuts.ui:99
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "搜索"
 
-#: data/resources/ui/shortcuts.ui:97
+#: data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "打开快速查找"
 
-#: data/resources/ui/shortcuts.ui:105
+#: data/resources/ui/shortcuts.ui:111
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "控制窗口"
 
-#: data/resources/ui/shortcuts.ui:109
+#: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "退出"
 
-#: data/resources/ui/shortcuts.ui:116
+#: data/resources/ui/shortcuts.ui:122
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "打开偏好设置"
 
-#: data/resources/ui/shortcuts.ui:123
+#: data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "切换侧边栏"
 
-#: data/resources/ui/shortcuts.ui:130
+#: data/resources/ui/shortcuts.ui:136
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "打开键盘快捷键"
 
-#: data/resources/ui/shortcuts.ui:138
+#: data/resources/ui/shortcuts.ui:144
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "导航"
 
-#: data/resources/ui/shortcuts.ui:142
+#: data/resources/ui/shortcuts.ui:148
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "打开主页"
 
-#: data/resources/ui/shortcuts.ui:149
+#: data/resources/ui/shortcuts.ui:155
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "打开收件箱"
 
-#: data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:162
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "打开今天"
 
-#: data/resources/ui/shortcuts.ui:163
+#: data/resources/ui/shortcuts.ui:169
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "打开计划"
 
-#: data/resources/ui/shortcuts.ui:170
+#: data/resources/ui/shortcuts.ui:176
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "打开标签"
 
-#: data/resources/ui/shortcuts.ui:177
+#: data/resources/ui/shortcuts.ui:183
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "打开置顶板"
 
-#: data/resources/ui/shortcuts.ui:184
+#: data/resources/ui/shortcuts.ui:190
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "打开第N个项目"
 
-#: data/resources/ui/shortcuts.ui:191
+#: data/resources/ui/shortcuts.ui:197
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "打开下一个项目"
 
-#: data/resources/ui/shortcuts.ui:198
+#: data/resources/ui/shortcuts.ui:204
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
