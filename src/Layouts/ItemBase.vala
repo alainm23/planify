@@ -41,31 +41,38 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     construct {
-        var delete_controller = new Gtk.ShortcutController ();
-        delete_controller.add_shortcut (new Gtk.Shortcut (
+        add_controller (create_shortcuts ());
+    }
+
+    /*
+     * Static, and the actions use the widget they get: a lambda that captured `this` would keep
+     * the row alive through its own controller (row → controller → action → row) and leak it.
+     */
+    private static Gtk.ShortcutController create_shortcuts () {
+        var controller = new Gtk.ShortcutController ();
+
+        controller.add_shortcut (new Gtk.Shortcut (
             Gtk.ShortcutTrigger.parse_string ("Delete"),
             new Gtk.CallbackAction ((widget, args) => {
-                return delete_from_keyboard ();
+                return ((Layouts.ItemBase) widget).delete_from_keyboard ();
             })
         ));
-        
-        add_controller (delete_controller);
 
-        var reorder_controller = new Gtk.ShortcutController ();
-        reorder_controller.add_shortcut (new Gtk.Shortcut (
+        // Alt+Up and Alt+Down move the focused task within its list, like dragging it.
+        controller.add_shortcut (new Gtk.Shortcut (
             Gtk.ShortcutTrigger.parse_string ("<Alt>Up"),
             new Gtk.CallbackAction ((widget, args) => {
-                return move_by (-1);
+                return ((Layouts.ItemBase) widget).move_by (-1);
             })
         ));
-        reorder_controller.add_shortcut (new Gtk.Shortcut (
+        controller.add_shortcut (new Gtk.Shortcut (
             Gtk.ShortcutTrigger.parse_string ("<Alt>Down"),
             new Gtk.CallbackAction ((widget, args) => {
-                return move_by (1);
+                return ((Layouts.ItemBase) widget).move_by (1);
             })
         ));
 
-        add_controller (reorder_controller);
+        return controller;
     }
 
     public virtual bool can_reorder {
