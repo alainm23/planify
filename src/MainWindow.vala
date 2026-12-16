@@ -452,7 +452,6 @@ public class MainWindow : Adw.ApplicationWindow {
             apply_theme_classes (this);
         })] = Services.EventBus.get_default ();
 
-        // Cast: Gtk.Window.add_controller is Gtk.ShortcutManager's, which doesn't attach it to the window.
         ((Gtk.Widget) this).add_controller (create_undo_shortcut ());
 
         var key_controller = new Gtk.EventControllerKey ();
