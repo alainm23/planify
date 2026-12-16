@@ -38,6 +38,12 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id="undo-delete">
+                <property name="accelerator">&lt;ctrl&gt;z</property>
+                <property name="title" translatable="yes" context="shortcut window">Undo the Last Delete</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id="delete-focused-task">
                 <property name="accelerator">Delete</property>
                 <property name="title" translatable="yes" context="shortcut window">Delete the Focused Task</property>

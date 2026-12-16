@@ -452,6 +452,9 @@ public class MainWindow : Adw.ApplicationWindow {
             apply_theme_classes (this);
         })] = Services.EventBus.get_default ();
 
+        // Cast: Gtk.Window.add_controller is Gtk.ShortcutManager's, which doesn't attach it to the window.
+        ((Gtk.Widget) this).add_controller (create_undo_shortcut ());
+
         var key_controller = new Gtk.EventControllerKey ();
         ((Gtk.Widget) this).add_controller (key_controller);
         key_controller.key_pressed.connect ((keyval, keycode, state) => {
@@ -962,6 +965,24 @@ public class MainWindow : Adw.ApplicationWindow {
         });
 
         add_toast (toast);
+    }
+
+    public static Gtk.ShortcutController create_undo_shortcut () {
+        var controller = new Gtk.ShortcutController ();
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Control>z"),
+            new Gtk.CallbackAction ((widget, args) => {
+                var window = widget.get_root () as Gtk.Window;
+                var focus = window != null ? window.get_focus () : null;
+                if (focus is Gtk.Editable || focus is Gtk.TextView) {
+                    return false;
+                }
+
+                return Services.EventBus.get_default ().undo_last ();
+            })
+        ));
+
+        return controller;
     }
 
     // Shared with ViewWindow, so views opened in their own window use the same palette.
