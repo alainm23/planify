@@ -39,7 +39,7 @@ public class Views.Project : Adw.Bin {
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;
 
-    private delegate void SelectionAction ();
+    private delegate void SelectionAction (Views.Project view);
 
     public ProjectViewStyle view_style {
         get {
@@ -194,50 +194,7 @@ public class Views.Project : Adw.Bin {
         right_click.pressed.connect (on_right_click);
         add_controller (right_click);
 
-        var select_all_controller = new Gtk.ShortcutController () {
-            scope = Gtk.ShortcutScope.MANAGED,
-            propagation_phase = Gtk.PropagationPhase.CAPTURE
-        };
-        select_all_controller.add_shortcut (new Gtk.Shortcut (
-            Gtk.ShortcutTrigger.parse_string ("<Control>a"),
-            new Gtk.CallbackAction ((widget, args) => {
-                return select_all_tasks ();
-            })
-        ));
-
-        select_all_controller.add_shortcut (new Gtk.Shortcut (
-            new Gtk.KeyvalTrigger (Gdk.Key.Escape, 0),
-            new Gtk.CallbackAction ((widget, args) => {
-                return end_multi_select ();
-            })
-        ));
-
-        add_selection_shortcut (select_all_controller, "Delete", () => {
-            multiselect_toolbar.delete_selected ();
-        });
-        add_selection_shortcut (select_all_controller, "<Control>Return", () => {
-            multiselect_toolbar.complete_selected ();
-        });
-        add_selection_shortcut (select_all_controller, "<Control>KP_Enter", () => {
-            multiselect_toolbar.complete_selected ();
-        });
-        add_selection_shortcut (select_all_controller, "t", () => {
-            multiselect_toolbar.schedule_selected_today ();
-        });
-        add_selection_shortcut (select_all_controller, "1", () => {
-            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_1);
-        });
-        add_selection_shortcut (select_all_controller, "2", () => {
-            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_2);
-        });
-        add_selection_shortcut (select_all_controller, "3", () => {
-            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_3);
-        });
-        add_selection_shortcut (select_all_controller, "4", () => {
-            multiselect_toolbar.set_selected_priority (Constants.PRIORITY_4);
-        });
-
-        add_controller (select_all_controller);
+        add_controller (create_shortcuts ());
 
         signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
             if (row is Layouts.ItemBase && row.is_ancestor (this)) {
@@ -944,16 +901,74 @@ public class Views.Project : Adw.Bin {
         return true;
     }
 
-    private void add_selection_shortcut (Gtk.ShortcutController controller, string accelerator,
-                                         owned SelectionAction action) {
+    /*
+     * Ctrl+A, Escape and the multi-select keys. Static, and the actions use the view they get:
+     * a lambda that captured `this` would keep the view alive through its own controller
+     * (view → controller → action → view) and leak it.
+     *
+     * Managed by the window, so they work wherever the focus is, and in the capture phase so
+     * the task lists (Gtk.ListBoxes, with their own Ctrl+A) don't take the keys first.
+     */
+    private static Gtk.ShortcutController create_shortcuts () {
+        var controller = new Gtk.ShortcutController () {
+            scope = Gtk.ShortcutScope.MANAGED,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Control>a"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Views.Project) widget).select_all_tasks ();
+            })
+        ));
+
+        controller.add_shortcut (new Gtk.Shortcut (
+            new Gtk.KeyvalTrigger (Gdk.Key.Escape, 0),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Views.Project) widget).end_multi_select ();
+            })
+        ));
+
+        add_selection_shortcut (controller, "Delete", (view) => {
+            view.multiselect_toolbar.delete_selected ();
+        });
+        add_selection_shortcut (controller, "<Control>Return", (view) => {
+            view.multiselect_toolbar.complete_selected ();
+        });
+        add_selection_shortcut (controller, "<Control>KP_Enter", (view) => {
+            view.multiselect_toolbar.complete_selected ();
+        });
+        add_selection_shortcut (controller, "t", (view) => {
+            view.multiselect_toolbar.schedule_selected_today ();
+        });
+        add_selection_shortcut (controller, "1", (view) => {
+            view.multiselect_toolbar.set_selected_priority (Constants.PRIORITY_1);
+        });
+        add_selection_shortcut (controller, "2", (view) => {
+            view.multiselect_toolbar.set_selected_priority (Constants.PRIORITY_2);
+        });
+        add_selection_shortcut (controller, "3", (view) => {
+            view.multiselect_toolbar.set_selected_priority (Constants.PRIORITY_3);
+        });
+        add_selection_shortcut (controller, "4", (view) => {
+            view.multiselect_toolbar.set_selected_priority (Constants.PRIORITY_4);
+        });
+
+        return controller;
+    }
+
+    // A key that acts on the selected tasks; it does nothing (and the key goes on) without them.
+    private static void add_selection_shortcut (Gtk.ShortcutController controller, string accelerator,
+                                                owned SelectionAction action) {
         controller.add_shortcut (new Gtk.Shortcut (
             Gtk.ShortcutTrigger.parse_string (accelerator),
             new Gtk.CallbackAction ((widget, args) => {
-                if (!can_act_on_selection ()) {
+                var view = (Views.Project) widget;
+                if (!view.can_act_on_selection ()) {
                     return false;
                 }
 
-                action ();
+                action (view);
                 return true;
             })
         ));

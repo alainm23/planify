@@ -41,7 +41,7 @@ msgstr "Taken"
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemBoard.vala:855
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemRow.vala:1297 src/Layouts/ItemBoard.vala:867
-#: src/Layouts/ItemRow.vala:1309
+#: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1315
 msgid "Labels"
 msgstr "Labels"
 
@@ -125,7 +125,8 @@ msgstr "CalDAV"
 #: src/Views/Project/Project.vala:655 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:674 src/Views/Project/Project.vala:657
 #: src/Views/Project/Project.vala:702 src/Views/Project/Project.vala:670
-#: src/Views/Project/Project.vala:715
+#: src/Views/Project/Project.vala:715 src/Views/Project/Project.vala:627
+#: src/Views/Project/Project.vala:672
 msgid "Priority"
 msgstr "Prioriteit"
 
@@ -169,6 +170,7 @@ msgstr "Inhoud"
 #: src/Layouts/ItemRow.vala:2165 src/Layouts/ItemRow.vala:2194
 #: src/Layouts/ItemRow.vala:2201 src/Layouts/ItemRow.vala:2207
 #: src/Layouts/ItemRow.vala:2208 src/Layouts/ItemRow.vala:2220
+#: src/Layouts/ItemRow.vala:2226
 msgid "Description"
 msgstr "Beschrijving"
 
@@ -191,7 +193,8 @@ msgstr "Gepland"
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1276
 #: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1303
+#: src/Layouts/ItemRow.vala:1303 src/Layouts/ItemRow.vala:1294
+#: src/Layouts/ItemRow.vala:1309
 msgid "Pin"
 msgstr "Vastgeprikt"
 
@@ -204,6 +207,7 @@ msgstr "Vastgeprikt"
 #: src/Views/Today.vala:858 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Project/Project.vala:607 src/Views/Project/Project.vala:626
 #: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
+#: src/Views/Project/Project.vala:624
 msgid "Deadline"
 msgstr "Deadline"
 
@@ -272,6 +276,7 @@ msgstr "logboek"
 #: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:242
 #: src/Views/Project/Project.vala:130 src/Views/Project/Project.vala:255
+#: src/Views/Project/Project.vala:212
 msgid "Inbox"
 msgstr "Postvak"
 
@@ -360,7 +365,8 @@ msgstr "aankomend"
 #: src/Layouts/ItemRow.vala:1283 src/Views/Project/Project.vala:669
 #: src/Views/Project/Project.vala:862 src/Layouts/ItemBoard.vala:855
 #: src/Layouts/ItemRow.vala:1295 src/Views/Project/Project.vala:682
-#: src/Views/Project/Project.vala:875
+#: src/Views/Project/Project.vala:875 src/Layouts/ItemRow.vala:1301
+#: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:832
 msgid "Today"
 msgstr "Vandaag"
 
@@ -379,7 +385,7 @@ msgstr "vandaag"
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:846
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1280
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemBoard.vala:858
-#: src/Layouts/ItemRow.vala:1298
+#: src/Layouts/ItemRow.vala:1298 src/Layouts/ItemRow.vala:1304
 msgid "Tomorrow"
 msgstr "Morgen"
 
@@ -506,6 +512,7 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
+#: src/Views/Project/Project.vala:585
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -535,6 +542,7 @@ msgstr "Annuleren"
 #: core/QuickAddCore.vala:1051 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
+#: src/Views/Project/Project.vala:586
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -568,7 +576,7 @@ msgstr "Dit zal %s en alle bijhorende taken archiveren."
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
-#: src/Views/Project/Project.vala:472
+#: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
 msgid "Archive"
 msgstr "Archiveren"
 
@@ -649,6 +657,7 @@ msgstr "Herinneringen toevoegen"
 #: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2278 src/Layouts/ItemRow.vala:2284
 #: src/Layouts/ItemRow.vala:2285 src/Layouts/ItemRow.vala:2297
+#: src/Layouts/ItemRow.vala:2303
 msgid "Add Attachments"
 msgstr "Bijlagen toevoegen"
 
@@ -1447,6 +1456,7 @@ msgstr "🏃‍♀️️ Opvolging"
 #: src/Layouts/ItemBoard.vala:1374 src/Layouts/ItemRow.vala:1750
 #: src/Layouts/ItemRow.vala:1902 src/Layouts/ItemBoard.vala:1386
 #: src/Layouts/ItemRow.vala:1762 src/Layouts/ItemRow.vala:1914
+#: src/Layouts/ItemRow.vala:1768 src/Layouts/ItemRow.vala:1920
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Taken van en naar een Nextcloud Deck-bord verplaatsen wordt nog niet "
@@ -1687,6 +1697,7 @@ msgstr "Tijd"
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 #: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
+#: src/Layouts/ItemRow.vala:1243
 msgid "until"
 msgstr "tot"
 
@@ -1703,6 +1714,7 @@ msgstr "tot"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246
 msgid "for"
 msgstr "voor"
 
@@ -1719,6 +1731,7 @@ msgstr "voor"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246
 msgid "times"
 msgstr "tijden"
 
@@ -1735,6 +1748,7 @@ msgstr "tijden"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246
 msgid "time"
 msgstr "tijd"
 
@@ -1859,6 +1873,7 @@ msgstr "Na"
 #: src/Layouts/ItemBoard.vala:916 src/Layouts/ItemRow.vala:1368
 #: src/Layouts/ItemRow.vala:1375 src/Layouts/ItemRow.vala:1381
 #: src/Layouts/ItemBoard.vala:928 src/Layouts/ItemRow.vala:1393
+#: src/Layouts/ItemRow.vala:1399
 msgid "Apply"
 msgstr "Toepassen"
 
@@ -1919,7 +1934,7 @@ msgstr[1] "Jaren"
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:857
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
-#: src/Views/Project/Project.vala:666
+#: src/Views/Project/Project.vala:666 src/Views/Project/Project.vala:623
 msgid "Date"
 msgstr "Datum"
 
@@ -2071,6 +2086,7 @@ msgstr "Druk op Enter om het aan te maken en toe te voegen"
 #: src/Layouts/ItemRow.vala:2175 src/Layouts/ItemRow.vala:2204
 #: src/Layouts/ItemRow.vala:2211 src/Layouts/ItemRow.vala:2217
 #: src/Layouts/ItemRow.vala:2218 src/Layouts/ItemRow.vala:2230
+#: src/Layouts/ItemRow.vala:2236
 msgid "Task description"
 msgstr "Taakomschrijving"
 
@@ -2218,6 +2234,7 @@ msgstr "Open"
 #: src/Layouts/ItemRow.vala:1287 src/Services/Notification.vala:218
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
 #: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
+#: src/Layouts/ItemRow.vala:1318
 msgid "Complete"
 msgstr "Afgerond"
 
@@ -2233,6 +2250,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:466 src/Views/Project/Project.vala:468
 #: src/Views/Project/Project.vala:473 src/Views/Project/Project.vala:492
 #: src/Views/Project/Project.vala:520 src/Views/Project/Project.vala:533
+#: src/Views/Project/Project.vala:490
 msgid "Calendar Sync"
 msgstr "Kalendersynchronisatie"
 
@@ -2343,7 +2361,8 @@ msgstr "Nog geen afgeronde taken."
 #: src/Views/Project/Project.vala:680 src/Views/Project/Project.vala:577
 #: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:605
 #: src/Views/Project/Project.vala:727 src/Views/Project/Project.vala:618
-#: src/Views/Project/Project.vala:740
+#: src/Views/Project/Project.vala:740 src/Views/Project/Project.vala:575
+#: src/Views/Project/Project.vala:697
 msgid "Delete All Completed Tasks"
 msgstr "Alle afgeronde taken verwijderen"
 
@@ -2351,7 +2370,7 @@ msgstr "Alle afgeronde taken verwijderen"
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:549
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
 #: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
-#: src/Views/Project/Project.vala:621
+#: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:578
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2370,6 +2389,7 @@ msgstr[1] ""
 #: src/Views/Today.vala:925 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:735
 #: src/Views/Project/Project.vala:763 src/Views/Project/Project.vala:776
+#: src/Views/Project/Project.vala:733
 msgid "Filter By"
 msgstr "Filteren op"
 
@@ -2387,7 +2407,8 @@ msgstr "Filteren op"
 #: src/Layouts/ItemRow.vala:1293 src/Views/Project/Project.vala:674
 #: src/Views/Project/Project.vala:872 src/Layouts/ItemBoard.vala:863
 #: src/Layouts/ItemRow.vala:1305 src/Views/Project/Project.vala:687
-#: src/Views/Project/Project.vala:885
+#: src/Views/Project/Project.vala:885 src/Layouts/ItemRow.vala:1311
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:842
 msgid "No Date"
 msgstr "Geen datum"
 
@@ -2406,7 +2427,7 @@ msgstr "Volgende week"
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1455
-#: src/Layouts/ItemRow.vala:1467
+#: src/Layouts/ItemRow.vala:1467 src/Layouts/ItemRow.vala:1473
 msgid "Change History"
 msgstr "Geschiedenis wijzigen"
 
@@ -2464,6 +2485,7 @@ msgstr "Gearchiveerde projecten"
 #: src/Layouts/SectionBoard.vala:631 src/Layouts/SectionRow.vala:732
 #: src/Views/Project/Project.vala:405 src/Views/Project/Project.vala:424
 #: src/Views/Project/Project.vala:452 src/Views/Project/Project.vala:465
+#: src/Views/Project/Project.vala:422
 msgid "Manage Sections"
 msgstr "Onderverdelingen beheren"
 
@@ -2480,7 +2502,8 @@ msgstr "Je kan onderverdelingen sorteren door te slepen"
 #: src/Views/Project/Project.vala:422 src/Views/Project/Project.vala:310
 #: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:450
 #: src/Views/Project/Project.vala:323 src/Views/Project/Project.vala:432
-#: src/Views/Project/Project.vala:463
+#: src/Views/Project/Project.vala:463 src/Views/Project/Project.vala:280
+#: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:420
 msgid "New Section"
 msgstr "Nieuwe onderverdeling"
 
@@ -3238,7 +3261,7 @@ msgstr "Aangepaste volgorde"
 #: src/Views/Scheduled/Scheduled.vala:237 src/Views/Project/Project.vala:605
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
-#: src/Views/Project/Project.vala:665
+#: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:622
 msgid "Alphabetically"
 msgstr "Alfabetisch"
 
@@ -3928,7 +3951,7 @@ msgstr "Project aanmaken"
 #: src/Views/Project/Project.vala:393 src/Views/Project/Project.vala:395
 #: src/Layouts/ProjectRow.vala:736 src/Views/Project/Project.vala:400
 #: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:447
-#: src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:417
 msgid "Edit Project"
 msgstr "Project bewerken"
 
@@ -3989,6 +4012,7 @@ msgstr "Project met succes toegevoegd!"
 #: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemRow.vala:1296
 #: src/Layouts/ItemRow.vala:1448 src/Layouts/ItemBoard.vala:866
 #: src/Layouts/ItemRow.vala:1308 src/Layouts/ItemRow.vala:1460
+#: src/Layouts/ItemRow.vala:1314 src/Layouts/ItemRow.vala:1466
 msgid "Move"
 msgstr "Verplaatsen"
 
@@ -4051,6 +4075,7 @@ msgstr "Zijbalk tonen/verbergen"
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
 #: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
+#: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1309
 msgid "Unpin"
 msgstr "Losmaken"
 
@@ -4069,6 +4094,7 @@ msgstr "Afgewerkt. Volgende datum: %s"
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
 #: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
+#: src/Layouts/ItemRow.vala:1317
 msgid "Add Subtask"
 msgstr "Subtaak toevoegen"
 
@@ -4079,6 +4105,7 @@ msgstr "Subtaak toevoegen"
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
 #: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
+#: src/Layouts/ItemRow.vala:1319
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -4100,7 +4127,8 @@ msgstr "Bewerken"
 #: src/Layouts/ItemRow.vala:1302 src/Layouts/ItemRow.vala:1447
 #: src/Views/Project/Project.vala:448 src/Layouts/ItemBoard.vala:872
 #: src/Layouts/ItemRow.vala:1314 src/Layouts/ItemRow.vala:1459
-#: src/Views/Project/Project.vala:461
+#: src/Views/Project/Project.vala:461 src/Layouts/ItemRow.vala:1320
+#: src/Layouts/ItemRow.vala:1465 src/Views/Project/Project.vala:418
 msgid "Duplicate"
 msgstr "Dupliceren"
 
@@ -4116,6 +4144,7 @@ msgstr "Dupliceren"
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1304
 #: src/Layouts/ItemRow.vala:1452 src/Layouts/ItemBoard.vala:874
 #: src/Layouts/ItemRow.vala:1316 src/Layouts/ItemRow.vala:1464
+#: src/Layouts/ItemRow.vala:1322 src/Layouts/ItemRow.vala:1470
 msgid "Delete Task"
 msgstr "Taak verwijderen"
 
@@ -4127,7 +4156,8 @@ msgstr "Taak verwijderen"
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 #: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
 #: src/Layouts/ItemRow.vala:2032 src/Layouts/ItemBoard.vala:1212
-#: src/Layouts/ItemRow.vala:2044
+#: src/Layouts/ItemRow.vala:2044 src/Layouts/ItemBase.vala:103
+#: src/Layouts/ItemRow.vala:2050
 msgid "Order changed to 'Custom sort order'"
 msgstr "Volgorde aangepast naar 'Aangepaste volgorde'"
 
@@ -4139,7 +4169,7 @@ msgstr "Volgorde aangepast naar 'Aangepaste volgorde'"
 #: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemBoard.vala:1345
 #: src/Layouts/ItemRow.vala:1708 src/Layouts/ItemRow.vala:1715
 #: src/Layouts/ItemRow.vala:1721 src/Layouts/ItemBoard.vala:1357
-#: src/Layouts/ItemRow.vala:1733
+#: src/Layouts/ItemRow.vala:1733 src/Layouts/ItemRow.vala:1739
 #, c-format
 msgid "%s was deleted"
 msgstr "%s werd verwijderd"
@@ -4151,7 +4181,7 @@ msgstr "%s werd verwijderd"
 #: src/Layouts/ItemRow.vala:1703 src/Layouts/ItemBoard.vala:1346
 #: src/Layouts/ItemRow.vala:1709 src/Layouts/ItemRow.vala:1716
 #: src/Layouts/ItemRow.vala:1722 src/Layouts/ItemBoard.vala:1358
-#: src/Layouts/ItemRow.vala:1734
+#: src/Layouts/ItemRow.vala:1734 src/Layouts/ItemRow.vala:1740
 msgid "Undo"
 msgstr "Ongedaan maken"
 
@@ -4163,7 +4193,7 @@ msgstr "Subtaken toevoegen"
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
-#: src/Layouts/ItemRow.vala:1117
+#: src/Layouts/ItemRow.vala:1117 src/Layouts/ItemRow.vala:1123
 msgid "Hide Sub-tasks"
 msgstr "Subtaken verbergen"
 
@@ -4171,7 +4201,7 @@ msgstr "Subtaken verbergen"
 #: src/Layouts/ItemRow.vala:1078 src/Layouts/ItemRow.vala:1087
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
-#: src/Layouts/ItemRow.vala:1117
+#: src/Layouts/ItemRow.vala:1117 src/Layouts/ItemRow.vala:1123
 msgid "Show Sub-tasks"
 msgstr "Subtaken tonen"
 
@@ -4184,6 +4214,7 @@ msgstr "Subtaken tonen"
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
 #: src/Layouts/ItemRow.vala:1301 src/Layouts/ItemRow.vala:1349
+#: src/Layouts/ItemRow.vala:1307 src/Layouts/ItemRow.vala:1355
 msgid "Pick a Date"
 msgstr "Selecteer een datum"
 
@@ -4192,6 +4223,7 @@ msgstr "Selecteer een datum"
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1455
+#: src/Layouts/ItemRow.vala:1461
 msgid "Use as a Note"
 msgstr "Als opmerking gebruiken"
 
@@ -4202,6 +4234,7 @@ msgstr "Als opmerking gebruiken"
 #: src/Layouts/ItemRow.vala:1433 src/Widgets/MultiSelectToolbar.vala:338
 #: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemRow.vala:1446
 #: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1458
+#: src/Layouts/ItemRow.vala:1464
 msgid "Copy to Clipboard"
 msgstr "Naar klembord kopiëren"
 
@@ -4210,6 +4243,7 @@ msgstr "Naar klembord kopiëren"
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1461
+#: src/Layouts/ItemRow.vala:1467
 msgid "Export as .ics"
 msgstr "Exporteren als .ics"
 
@@ -4218,6 +4252,7 @@ msgstr "Exporteren als .ics"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
 #: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemRow.vala:1451
 #: src/Layouts/ItemRow.vala:1457 src/Layouts/ItemRow.vala:1469
+#: src/Layouts/ItemRow.vala:1475
 #, c-format
 msgid "Updated: %s"
 msgstr "Bijgewerkt: %s"
@@ -4227,6 +4262,7 @@ msgstr "Bijgewerkt: %s"
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1453
 #: src/Layouts/ItemRow.vala:1459 src/Layouts/ItemRow.vala:1471
+#: src/Layouts/ItemRow.vala:1477
 #, c-format
 msgid "Created: %s"
 msgstr "Aangemaakt: %s"
@@ -4235,7 +4271,7 @@ msgstr "Aangemaakt: %s"
 #: src/Layouts/ItemRow.vala:1670 src/Layouts/ItemRow.vala:1679
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemRow.vala:1697
-#: src/Layouts/ItemRow.vala:1709
+#: src/Layouts/ItemRow.vala:1709 src/Layouts/ItemRow.vala:1715
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Taak voltooid · Volgende: %s"
@@ -4245,6 +4281,7 @@ msgstr "Taak voltooid · Volgende: %s"
 #: src/Layouts/ItemRow.vala:1866 src/Layouts/ItemRow.vala:1880
 #: src/Layouts/ItemRow.vala:1887 src/Layouts/ItemRow.vala:1893
 #: src/Layouts/ItemRow.vala:1894 src/Layouts/ItemRow.vala:1906
+#: src/Layouts/ItemRow.vala:1912
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 "Een taak kan alleen een subtaak worden van een taak binnen hetzelfde account"
@@ -4275,7 +4312,7 @@ msgstr "Ben je zeker dat je wilt verwijderen?"
 #: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:853
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
-#: src/Views/Project/Project.vala:661
+#: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:618
 msgid "Sorting"
 msgstr "Sortering"
 
@@ -4289,7 +4326,7 @@ msgstr "Project"
 #: src/Views/Scheduled/Scheduled.vala:239 src/Views/Today.vala:859
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
-#: src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:625
 msgid "Date Added"
 msgstr "Datum ingesteld"
 
@@ -4299,21 +4336,21 @@ msgstr "Datum ingesteld"
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:860
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 #: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
-#: src/Views/Project/Project.vala:669
+#: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:626
 msgid "Date Modified"
 msgstr "Datum gewijzigd"
 
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:600
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:612
 #: src/Views/Project/Project.vala:631 src/Views/Project/Project.vala:659
-#: src/Views/Project/Project.vala:672
+#: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:629
 msgid "Ascending Order"
 msgstr "Oplopende volgorde"
 
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:606
 #: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:618
 #: src/Views/Project/Project.vala:637 src/Views/Project/Project.vala:665
-#: src/Views/Project/Project.vala:678
+#: src/Views/Project/Project.vala:678 src/Views/Project/Project.vala:635
 msgid "Duedate"
 msgstr "Deadline"
 
@@ -4321,6 +4358,7 @@ msgstr "Deadline"
 #: src/Views/Project/Project.vala:609 src/Views/Project/Project.vala:611
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
+#: src/Views/Project/Project.vala:638
 msgid "All (default)"
 msgstr "Alles (standaard)"
 
@@ -4331,6 +4369,7 @@ msgstr "Alles (standaard)"
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
 #: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
+#: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:834
 msgid "This Week"
 msgstr "Deze week"
 
@@ -4341,6 +4380,7 @@ msgstr "Deze week"
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
 #: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:836
 msgid "Next 7 Days"
 msgstr "Volgende 7 dagen"
 
@@ -4351,6 +4391,7 @@ msgstr "Volgende 7 dagen"
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
 #: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:838
 msgid "This Month"
 msgstr "Deze maand"
 
@@ -4361,6 +4402,7 @@ msgstr "Deze maand"
 #: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
 #: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
 #: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
+#: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:840
 msgid "Next 30 Days"
 msgstr "Volgende 30 dagen"
 
@@ -4370,7 +4412,7 @@ msgstr "Volgende 30 dagen"
 #: src/Views/Scheduled/Scheduled.vala:248 src/Views/Today.vala:868
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
 #: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
-#: src/Views/Project/Project.vala:693
+#: src/Views/Project/Project.vala:693 src/Views/Project/Project.vala:650
 msgid "P1"
 msgstr "P1"
 
@@ -4380,7 +4422,7 @@ msgstr "P1"
 #: src/Views/Scheduled/Scheduled.vala:254 src/Views/Today.vala:874
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
 #: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
-#: src/Views/Project/Project.vala:699
+#: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:656
 msgid "P2"
 msgstr "P2"
 
@@ -4390,7 +4432,7 @@ msgstr "P2"
 #: src/Views/Scheduled/Scheduled.vala:260 src/Views/Today.vala:880
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
-#: src/Views/Project/Project.vala:705
+#: src/Views/Project/Project.vala:705 src/Views/Project/Project.vala:662
 msgid "P3"
 msgstr "P3"
 
@@ -4400,7 +4442,7 @@ msgstr "P3"
 #: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:886
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
-#: src/Views/Project/Project.vala:711
+#: src/Views/Project/Project.vala:711 src/Views/Project/Project.vala:668
 msgid "P4"
 msgstr "P4"
 
@@ -4410,14 +4452,14 @@ msgstr "P4"
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:893
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
 #: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
-#: src/Views/Project/Project.vala:718
+#: src/Views/Project/Project.vala:718 src/Views/Project/Project.vala:675
 msgid "Filter by Labels"
 msgstr "Op label filteren"
 
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:695
 #: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:707
 #: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
-#: src/Views/Project/Project.vala:767
+#: src/Views/Project/Project.vala:767 src/Views/Project/Project.vala:724
 msgid "Sort By"
 msgstr "Sorteren op"
 
@@ -4449,7 +4491,7 @@ msgstr "Herladen"
 #: src/Widgets/ProjectItemRow.vala:154 src/Views/Project/Project.vala:408
 #: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:460
-#: src/Views/Project/Project.vala:473
+#: src/Views/Project/Project.vala:473 src/Views/Project/Project.vala:430
 msgid "Delete Project"
 msgstr "Project verwijderen"
 
@@ -4820,13 +4862,14 @@ msgstr "Projectacties"
 
 #: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
 #: src/Views/Project/Project.vala:281 src/Views/Project/Project.vala:309
-#: src/Views/Project/Project.vala:322
+#: src/Views/Project/Project.vala:322 src/Views/Project/Project.vala:279
 msgid "New Task"
 msgstr "Nieuwe taak"
 
 #: src/Views/Project/Project.vala:363 src/Views/Project/Project.vala:365
 #: src/Views/Project/Project.vala:370 src/Views/Project/Project.vala:389
 #: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:430
+#: src/Views/Project/Project.vala:387
 msgid "Add a section first to create tasks in this board"
 msgstr "Voeg eerst een sectie toe om taken op dit bord aan te maken"
 
@@ -4836,18 +4879,21 @@ msgstr "Voeg eerst een sectie toe om taken op dit bord aan te maken"
 #: src/Views/Project/Project.vala:421 src/Views/Project/Project.vala:453
 #: src/Views/Project/Project.vala:449 src/Views/Project/Project.vala:481
 #: src/Views/Project/Project.vala:462 src/Views/Project/Project.vala:494
+#: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:451
 msgid "Project Deadline"
 msgstr "Deadline project"
 
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:402
 #: src/Views/Project/Project.vala:407 src/Views/Project/Project.vala:426
 #: src/Views/Project/Project.vala:454 src/Views/Project/Project.vala:467
+#: src/Views/Project/Project.vala:424
 msgid "Select"
 msgstr "Selecteren"
 
 #: src/Views/Project/Project.vala:401 src/Views/Project/Project.vala:403
 #: src/Views/Project/Project.vala:408 src/Views/Project/Project.vala:427
 #: src/Views/Project/Project.vala:455 src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:425
 msgid "Paste"
 msgstr "Plakken"
 
@@ -4857,30 +4903,35 @@ msgstr "Plakken"
 #: src/Views/Project/Project.vala:428 src/Views/Project/Project.vala:547
 #: src/Views/Project/Project.vala:456 src/Views/Project/Project.vala:575
 #: src/Views/Project/Project.vala:469 src/Views/Project/Project.vala:588
+#: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:545
 msgid "Expand All"
 msgstr "Alles uitklappen"
 
 #: src/Views/Project/Project.vala:525 src/Views/Project/Project.vala:527
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:592
+#: src/Views/Project/Project.vala:549
 msgid "Collapse All"
 msgstr "Alles inklappen"
 
 #: src/Views/Project/Project.vala:571 src/Views/Project/Project.vala:573
 #: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:602
 #: src/Views/Project/Project.vala:630 src/Views/Project/Project.vala:643
+#: src/Views/Project/Project.vala:600
 msgid "List"
 msgstr "Lijst"
 
 #: src/Views/Project/Project.vala:577 src/Views/Project/Project.vala:579
 #: src/Views/Project/Project.vala:589 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:636 src/Views/Project/Project.vala:649
+#: src/Views/Project/Project.vala:606
 msgid "Board"
 msgstr "Bord"
 
 #: src/Views/Project/Project.vala:592 src/Views/Project/Project.vala:594
 #: src/Views/Project/Project.vala:604 src/Views/Project/Project.vala:623
 #: src/Views/Project/Project.vala:651 src/Views/Project/Project.vala:664
+#: src/Views/Project/Project.vala:621
 msgid "Custom sort order"
 msgstr "Aangepaste volgorde"
 
@@ -4888,7 +4939,7 @@ msgstr "Aangepaste volgorde"
 #: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
-#: src/Views/Project/Project.vala:722
+#: src/Views/Project/Project.vala:722 src/Views/Project/Project.vala:679
 msgid "Show Completed"
 msgstr "Afgeronde taken weergeven"
 
@@ -4896,13 +4947,14 @@ msgstr "Afgeronde taken weergeven"
 #: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
-#: src/Views/Project/Project.vala:723
+#: src/Views/Project/Project.vala:723 src/Views/Project/Project.vala:680
 msgid "Display completed tasks in the list"
 msgstr "Afgeronde taken in de lijst weergeven"
 
 #: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:659
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
 #: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:729
+#: src/Views/Project/Project.vala:686
 msgid "Search completed tasks"
 msgstr "Afgeronde taken doorzoeken"
 
@@ -5326,115 +5378,119 @@ msgstr "Nieuwe onderverdeling in een project aanmaken"
 
 #: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
 #: data/resources/ui/shortcuts.ui:93 data/resources/ui/shortcuts.ui:99
+#: data/resources/ui/shortcuts.ui:105
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Zoeken"
 
 #: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:103
+#: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Snel zoeken weergeven"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:111
+#: data/resources/ui/shortcuts.ui:117
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Vensters beheren"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:115
+#: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Afsluiten"
 
 #: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
 #: data/resources/ui/shortcuts.ui:116 data/resources/ui/shortcuts.ui:122
-#: data/resources/ui/shortcuts.ui:128
+#: data/resources/ui/shortcuts.ui:128 data/resources/ui/shortcuts.ui:134
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Voorkeuren weergeven"
 
 #: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
 #: data/resources/ui/shortcuts.ui:123 data/resources/ui/shortcuts.ui:129
-#: data/resources/ui/shortcuts.ui:135
+#: data/resources/ui/shortcuts.ui:135 data/resources/ui/shortcuts.ui:141
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Zijbalk tonen/verbergen"
 
 #: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
 #: data/resources/ui/shortcuts.ui:130 data/resources/ui/shortcuts.ui:136
-#: data/resources/ui/shortcuts.ui:142
+#: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Sneltoetsen weergeven"
 
 #: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
 #: data/resources/ui/shortcuts.ui:138 data/resources/ui/shortcuts.ui:144
-#: data/resources/ui/shortcuts.ui:150
+#: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Navigeren"
 
 #: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
 #: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
-#: data/resources/ui/shortcuts.ui:154
+#: data/resources/ui/shortcuts.ui:154 data/resources/ui/shortcuts.ui:160
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Homepagina weergeven"
 
 #: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
 #: data/resources/ui/shortcuts.ui:149 data/resources/ui/shortcuts.ui:155
-#: data/resources/ui/shortcuts.ui:161
+#: data/resources/ui/shortcuts.ui:161 data/resources/ui/shortcuts.ui:167
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Postvak weergeven"
 
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
 #: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
-#: data/resources/ui/shortcuts.ui:168
+#: data/resources/ui/shortcuts.ui:168 data/resources/ui/shortcuts.ui:174
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Vandaag weergeven"
 
 #: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
 #: data/resources/ui/shortcuts.ui:163 data/resources/ui/shortcuts.ui:169
-#: data/resources/ui/shortcuts.ui:175
+#: data/resources/ui/shortcuts.ui:175 data/resources/ui/shortcuts.ui:181
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Gepland weergeven"
 
 #: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
 #: data/resources/ui/shortcuts.ui:170 data/resources/ui/shortcuts.ui:176
-#: data/resources/ui/shortcuts.ui:182
+#: data/resources/ui/shortcuts.ui:182 data/resources/ui/shortcuts.ui:188
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Labels weergeven"
 
 #: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
 #: data/resources/ui/shortcuts.ui:177 data/resources/ui/shortcuts.ui:183
-#: data/resources/ui/shortcuts.ui:189
+#: data/resources/ui/shortcuts.ui:189 data/resources/ui/shortcuts.ui:195
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Prikbord weergeven"
 
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 #: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
-#: data/resources/ui/shortcuts.ui:196
+#: data/resources/ui/shortcuts.ui:196 data/resources/ui/shortcuts.ui:202
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Open het bijbehorende project"
 
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 #: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
-#: data/resources/ui/shortcuts.ui:203
+#: data/resources/ui/shortcuts.ui:203 data/resources/ui/shortcuts.ui:209
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Open het volgende project"
 
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 #: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
-#: data/resources/ui/shortcuts.ui:210
+#: data/resources/ui/shortcuts.ui:210 data/resources/ui/shortcuts.ui:216
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Open het vorige project"
@@ -5644,42 +5700,49 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
-#: data/resources/ui/shortcuts.ui:55
+#: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
+#: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
+#: data/resources/ui/shortcuts.ui:69
 msgctxt "shortcut window"
 msgid "Selected Tasks"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
+#: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Schedule for Today"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
+#: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
+#: data/resources/ui/shortcuts.ui:91
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
+#: data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
@@ -5689,9 +5752,14 @@ msgctxt "shortcut window"
 msgid "Undo the Last Delete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:121
+#: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
 msgctxt "shortcut window"
 msgid "Close Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:49
+msgctxt "shortcut window"
+msgid "Move the Focused Task Up or Down"
 msgstr ""
 
 #~ msgid "Snooze for 10 minutes"
