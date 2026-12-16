@@ -2564,7 +2564,8 @@ public class Objects.Item : Objects.BaseObject {
             var reminder = new Objects.Reminder ();
             reminder.mm_offset = Util.get_reminders_mm_offset ();
             reminder.reminder_type = ReminderType.RELATIVE;
-            add_reminder (reminder);
+            // The final update_async below saves both the date and the reminder.
+            add_reminder_internal (reminder, false);
         }
 
         if (due.date == "") {
@@ -2580,6 +2581,10 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void add_reminder (Objects.Reminder reminder) {
+        add_reminder_internal (reminder, true);
+    }
+
+    private void add_reminder_internal (Objects.Reminder reminder, bool sync_caldav) {
         reminder.item_id = id;
 
         if (project.source_type == SourceType.TODOIST) {
@@ -2599,7 +2604,7 @@ public class Objects.Item : Objects.BaseObject {
             reminder.id = Util.get_default ().generate_id (reminder);
             add_reminder_if_not_exists (reminder);
 
-            if (project.source_type == SourceType.CALDAV && !project.is_deck) {
+            if (sync_caldav && project.source_type == SourceType.CALDAV && !project.is_deck) {
                 update_async ();
             }
         }
