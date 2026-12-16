@@ -115,6 +115,12 @@
                 <property name="title" translatable="yes" context="shortcut window">Quit</property>
               </object>
             </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="close-window">
+                <property name="accelerator">&lt;ctrl&gt;w</property>
+                <property name="title" translatable="yes" context="shortcut window">Close Window</property>
+              </object>
+            </child>
 
             <child>
               <object class="GtkShortcutsShortcut" id="open-preferences">
