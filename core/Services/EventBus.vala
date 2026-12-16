@@ -88,6 +88,31 @@ public class Services.EventBus : Object {
 
     // Notifications
     public signal void send_toast (Adw.Toast toast);
+
+    private Adw.Toast? undo_toast = null;
+
+    public void register_undo_toast (Adw.Toast toast) {
+        undo_toast = toast;
+
+        toast.dismissed.connect ((sender) => {
+            if (undo_toast == sender) {
+                undo_toast = null;
+            }
+        });
+    }
+
+    public bool undo_last () {
+        var toast = undo_toast;
+        if (toast == null) {
+            return false;
+        }
+
+        undo_toast = null;
+        GLib.Signal.emit_by_name (toast, "button-clicked");
+        toast.dismiss ();
+        return true;
+    }
+
     public signal void send_error_toast (int error_code, string error_message);
     public signal void send_conflict_toast (Objects.Source source);
     public signal void send_task_completed_toast (string project_id);

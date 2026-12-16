@@ -447,7 +447,8 @@ public class ViewWindow : Adw.ApplicationWindow {
 
         insert_action_group ("win", actions);
 
-        // Same as the main window: Escape or a click outside the task ends "attention at one".
+        ((Gtk.Widget) this).add_controller (MainWindow.create_undo_shortcut ());
+
         var key_controller = new Gtk.EventControllerKey ();
         ((Gtk.Widget) this).add_controller (key_controller);
         key_controller.key_pressed.connect ((keyval, keycode, state) => {
