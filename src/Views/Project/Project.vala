@@ -35,7 +35,6 @@ public class Views.Project : Adw.Bin {
     private Widgets.ContextMenu.MenuItem calendar_sync_item;
 #endif
     private Widgets.MultiSelectToolbar multiselect_toolbar;
-    // The last task selected, where a Shift+click range starts. Weak: the row can be destroyed.
     private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;

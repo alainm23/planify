@@ -417,9 +417,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.add_controller (detail_gesture_click);
         signals_map[detail_gesture_click.released.connect ((n_press, x, y) => {
             var modifier = detail_gesture_click.get_current_event_state ();
-
-            // Shift+click with multi-select on selects a range; without it, it starts
-            // multi-select like Ctrl+click.
+            
             if ((modifier & Gdk.ModifierType.SHIFT_MASK) != 0 &&
                 Services.EventBus.get_default ().multi_select_active_in (this)) {
                 Services.EventBus.get_default ().select_range (this);
