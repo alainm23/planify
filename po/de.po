@@ -176,6 +176,7 @@ msgstr "Inhalt"
 #: core/Enum.vala:549 src/Layouts/ItemRow.vala:2166
 #: src/Layouts/ItemRow.vala:2165 src/Layouts/ItemRow.vala:2194
 #: src/Layouts/ItemRow.vala:2201 src/Layouts/ItemRow.vala:2207
+#: src/Layouts/ItemRow.vala:2208
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -667,6 +668,7 @@ msgstr "Erinnerungen hinzufügen"
 #: src/Layouts/ItemRow.vala:2271 core/QuickAddCore.vala:299
 #: core/QuickAddCore.vala:974 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2278 src/Layouts/ItemRow.vala:2284
+#: src/Layouts/ItemRow.vala:2285
 msgid "Add Attachments"
 msgstr "Anhang hinzufügen"
 
@@ -728,7 +730,7 @@ msgstr "Öffnen"
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 #: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
-#: core/QuickAddCore.vala:1757
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:879
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkombinationen"
 
@@ -1511,6 +1513,8 @@ msgstr "🏃‍♀️️Nochmal aufgreifen"
 #: core/Utils/Util.vala:857 src/Layouts/ItemRow.vala:1743
 #: src/Layouts/ItemRow.vala:1895 src/Layouts/ItemRow.vala:1749
 #: src/Layouts/ItemRow.vala:1901 src/Widgets/MultiSelectToolbar.vala:559
+#: src/Layouts/ItemBoard.vala:1374 src/Layouts/ItemRow.vala:1750
+#: src/Layouts/ItemRow.vala:1902
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Aufgaben von oder zu Nextcloud Deck zu verschieben wird noch nicht "
@@ -2140,7 +2144,7 @@ msgstr "Drücke Enter, um das Label zu erstellen und zuzuweisen"
 #: src/Layouts/ItemRow.vala:2145 src/Layouts/ItemRow.vala:2162
 #: src/Layouts/ItemRow.vala:2176 src/Layouts/ItemRow.vala:2175
 #: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
-#: src/Layouts/ItemRow.vala:2217
+#: src/Layouts/ItemRow.vala:2217 src/Layouts/ItemRow.vala:2218
 msgid "Task description"
 msgstr "Aufgabenbeschreibung"
 
@@ -2524,6 +2528,7 @@ msgstr "Filter"
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:796
 #: src/MainWindow.vala:817 src/MainWindow.vala:843 src/MainWindow.vala:845
 #: src/MainWindow.vala:888 src/MainWindow.vala:874 src/MainWindow.vala:882
+#: src/MainWindow.vala:884
 msgid "Archived Projects"
 msgstr "Archivierte Projekte"
 
@@ -3659,6 +3664,7 @@ msgstr "Wenn aktiv wird eine Erinnerung zur Fälligkeit hinzugefügt."
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:770
 #: src/MainWindow.vala:791 src/MainWindow.vala:817 src/MainWindow.vala:819
 #: src/MainWindow.vala:862 src/MainWindow.vala:848 src/MainWindow.vala:856
+#: src/MainWindow.vala:858
 msgid "Preferences"
 msgstr "Einstellungen"
 
@@ -3864,7 +3870,7 @@ msgstr[1] "%d Aufgaben"
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
 #: src/MainWindow.vala:773 src/MainWindow.vala:794 src/MainWindow.vala:820
 #: src/MainWindow.vala:822 src/MainWindow.vala:865 src/MainWindow.vala:851
-#: src/MainWindow.vala:859
+#: src/MainWindow.vala:859 src/MainWindow.vala:861
 msgid "Summary & Productivity"
 msgstr "Zusammenfassung & Produktivität"
 
@@ -3921,7 +3927,7 @@ msgstr "Produktivität"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:872 src/MainWindow.vala:893 src/MainWindow.vala:919
 #: src/MainWindow.vala:921 src/MainWindow.vala:964 src/MainWindow.vala:950
-#: src/MainWindow.vala:958
+#: src/MainWindow.vala:958 src/MainWindow.vala:960
 msgid "See More"
 msgstr "Weitere erstellen"
 
@@ -4210,6 +4216,7 @@ msgstr "Aufgabe löschen"
 #: src/Layouts/ItemRow.vala:1990 src/Layouts/ItemRow.vala:1989
 #: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
 #: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
+#: src/Layouts/ItemRow.vala:2032
 msgid "Order changed to 'Custom sort order'"
 msgstr "Reihenfolge wurde in 'Benutzerdefinierte Sortierreihenfolge' geändert"
 
@@ -4324,7 +4331,7 @@ msgstr "Aufgabe abgeschlossen · Nächste: %s"
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
 #: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
-#: src/Layouts/ItemRow.vala:1893
+#: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 "Eine Aufgabe kann nur eine Unteraufgabe einer Aufgabe des selben Accounts "
@@ -4669,38 +4676,38 @@ msgstr "Jetzt synchronisieren"
 
 #: src/MainWindow.vala:794 src/MainWindow.vala:815 src/MainWindow.vala:841
 #: src/MainWindow.vala:843 src/MainWindow.vala:886 src/MainWindow.vala:872
-#: src/MainWindow.vala:880
+#: src/MainWindow.vala:880 src/MainWindow.vala:882
 msgid "About Planify"
 msgstr "Über Planify"
 
 #: src/MainWindow.vala:869 src/MainWindow.vala:890 src/MainWindow.vala:916
 #: src/MainWindow.vala:918 src/MainWindow.vala:961 src/MainWindow.vala:947
-#: src/MainWindow.vala:955
+#: src/MainWindow.vala:955 src/MainWindow.vala:957
 msgid "Oops! Something happened"
 msgstr "Hoppla! Etwas ist passiert"
 
 #: src/MainWindow.vala:888 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:909 src/MainWindow.vala:935 src/MainWindow.vala:937
 #: src/MainWindow.vala:980 src/MainWindow.vala:1002 src/MainWindow.vala:1010
-#: src/MainWindow.vala:1008
+#: src/MainWindow.vala:1008 src/MainWindow.vala:1028
 msgid "Task completed"
 msgstr "Aufgabe erledigt"
 
 #: src/MainWindow.vala:889 src/MainWindow.vala:910 src/MainWindow.vala:936
 #: src/MainWindow.vala:938 src/MainWindow.vala:981 src/MainWindow.vala:1003
-#: src/MainWindow.vala:1011 src/MainWindow.vala:1009
+#: src/MainWindow.vala:1011 src/MainWindow.vala:1009 src/MainWindow.vala:1029
 msgid "View"
 msgstr "Ansicht"
 
 #: src/MainWindow.vala:927 src/MainWindow.vala:948 src/MainWindow.vala:974
 #: src/MainWindow.vala:976 src/MainWindow.vala:1019 src/MainWindow.vala:1041
-#: src/MainWindow.vala:1049 src/MainWindow.vala:1047
+#: src/MainWindow.vala:1049 src/MainWindow.vala:1047 src/MainWindow.vala:1067
 msgid "Database Integrity Check Failed"
 msgstr "Integritätsprüfung der Datenbank fehlgeschlagen"
 
 #: src/MainWindow.vala:928 src/MainWindow.vala:949 src/MainWindow.vala:975
 #: src/MainWindow.vala:977 src/MainWindow.vala:1020 src/MainWindow.vala:1042
-#: src/MainWindow.vala:1050 src/MainWindow.vala:1048
+#: src/MainWindow.vala:1050 src/MainWindow.vala:1048 src/MainWindow.vala:1068
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4726,7 +4733,7 @@ msgstr ""
 
 #: src/MainWindow.vala:930 src/MainWindow.vala:951 src/MainWindow.vala:977
 #: src/MainWindow.vala:979 src/MainWindow.vala:1022 src/MainWindow.vala:1044
-#: src/MainWindow.vala:1052 src/MainWindow.vala:1050
+#: src/MainWindow.vala:1052 src/MainWindow.vala:1050 src/MainWindow.vala:1070
 msgid "Reset Database"
 msgstr "Datenbank zurücksetzen"
 
@@ -5435,103 +5442,103 @@ msgid "Create a New Section in a Project"
 msgstr "Neuen Abschnitt in einem Projekt erstellen"
 
 #: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
-#: data/resources/ui/shortcuts.ui:93
+#: data/resources/ui/shortcuts.ui:93 data/resources/ui/shortcuts.ui:99
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Suchen"
 
 #: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
-#: data/resources/ui/shortcuts.ui:97
+#: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Schnelle Suche öffnen"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
-#: data/resources/ui/shortcuts.ui:105
+#: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:111
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Fenster steuern"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
-#: data/resources/ui/shortcuts.ui:109
+#: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Schließen"
 
 #: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
-#: data/resources/ui/shortcuts.ui:116
+#: data/resources/ui/shortcuts.ui:116 data/resources/ui/shortcuts.ui:122
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Einstellungen öffnen"
 
 #: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
-#: data/resources/ui/shortcuts.ui:123
+#: data/resources/ui/shortcuts.ui:123 data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Seitenleiste umschalten"
 
 #: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
-#: data/resources/ui/shortcuts.ui:130
+#: data/resources/ui/shortcuts.ui:130 data/resources/ui/shortcuts.ui:136
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Tastenkombinationen öffnen"
 
 #: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
-#: data/resources/ui/shortcuts.ui:138
+#: data/resources/ui/shortcuts.ui:138 data/resources/ui/shortcuts.ui:144
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Navigation"
 
 #: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
-#: data/resources/ui/shortcuts.ui:142
+#: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Startseite öffnen"
 
 #: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
-#: data/resources/ui/shortcuts.ui:149
+#: data/resources/ui/shortcuts.ui:149 data/resources/ui/shortcuts.ui:155
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Posteingang öffnen"
 
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
-#: data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "'Heute' öffnen"
 
 #: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
-#: data/resources/ui/shortcuts.ui:163
+#: data/resources/ui/shortcuts.ui:163 data/resources/ui/shortcuts.ui:169
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "'Geplant' öffnen"
 
 #: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
-#: data/resources/ui/shortcuts.ui:170
+#: data/resources/ui/shortcuts.ui:170 data/resources/ui/shortcuts.ui:176
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "'Labels' öffnen"
 
 #: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
-#: data/resources/ui/shortcuts.ui:177
+#: data/resources/ui/shortcuts.ui:177 data/resources/ui/shortcuts.ui:183
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "'Pinnwand' öffnen"
 
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
-#: data/resources/ui/shortcuts.ui:184
+#: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Öffne das Nte Projekt"
 
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
-#: data/resources/ui/shortcuts.ui:191
+#: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Öffne das nächste Projekt"
 
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
-#: data/resources/ui/shortcuts.ui:198
+#: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Öffne das vorherige Projekt"
@@ -5741,43 +5748,49 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
+#: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:43
+#: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:57
+#: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 msgctxt "shortcut window"
 msgid "Selected Tasks"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:61
+#: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Complete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Schedule for Today"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:73
+#: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Set Priority"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:79
+#: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:85
+#: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 msgctxt "shortcut window"
 msgid "Cancel Selection"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:43
+msgctxt "shortcut window"
+msgid "Undo the Last Delete"
 msgstr ""
 
 #~ msgid "Snooze for 10 minutes"

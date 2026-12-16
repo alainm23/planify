@@ -1361,6 +1361,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             main_revealer.reveal_child = true;
         });
 
+        Services.EventBus.get_default ().register_undo_toast (toast);
         Services.EventBus.get_default ().send_toast (toast);
     }
 
