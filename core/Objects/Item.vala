@@ -1946,7 +1946,8 @@ public class Objects.Item : Objects.BaseObject {
 
     public void add_item (Objects.Item item) {
         invalidate_subitems ();
-        _items.add (item);
+        // Invalidation clears the backing list. Rebuild it before appending.
+        items.add (item);
     }
 
     public string to_clipboard_text () {
