@@ -1954,6 +1954,7 @@ public class Services.Database : GLib.Object {
         return_value.reminder_type = stmt.column_text (2) == "absolute" ? ReminderType.ABSOLUTE : ReminderType.RELATIVE;
         return_value.due.update_from_json (get_due_parameter (stmt.column_text (3)));
         return_value.mm_offset = stmt.column_int (4);
+        return_value.saved_time = return_value.due.datetime;
         return_value.fired_at = stmt.column_text (5) ?? "";
         return return_value;
     }
@@ -1974,6 +1975,29 @@ public class Services.Database : GLib.Object {
         }
 
         return return_value;
+    }
+
+    // A timer change and its pending CalDAV edit must survive a restart
+    // together. Do not save unrelated task fields still being edited.
+    internal bool save_reminder_change (Objects.Reminder reminder, bool remove, string? extra_data) {
+        if (extra_data == null) return remove ? delete_reminder (reminder) : update_reminder (reminder);
+
+        const string query = "UPDATE Items SET extra_data=$extra_data WHERE id=$id";
+        Sqlite.Statement stmt;
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return false;
+        set_parameter_str (stmt, "$id", reminder.item_id);
+        set_parameter_str (stmt, "$extra_data", extra_data);
+
+        if (db.exec ("SAVEPOINT alarm_edit") != Sqlite.OK) return false;
+        bool saved = remove ? delete_reminder (reminder) : update_reminder (reminder);
+        if (saved && db.changes () == 1 && stmt.step () == Sqlite.DONE && db.changes () == 1 &&
+            db.exec ("RELEASE alarm_edit") == Sqlite.OK) {
+            return true;
+        }
+
+        db.exec ("ROLLBACK TO alarm_edit");
+        db.exec ("RELEASE alarm_edit");
+        return false;
     }
 
     public bool update_reminder (Objects.Reminder reminder) {

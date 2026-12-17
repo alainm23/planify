@@ -25,6 +25,8 @@ public class Objects.Reminder : Objects.BaseObject {
     public string service { get; set; default = ""; }
     public Objects.DueDate due { get; set; default = new Objects.DueDate (); }
     public int mm_offset { get; set; default = 0; }
+    // Distinguish a reschedule from an update to fired_at.
+    internal GLib.DateTime? saved_time;
     public int is_deleted { get; set; default = 0; }
     public ReminderType reminder_type { get; set; default = ReminderType.ABSOLUTE; }
     // Time of the occurrence that already fired (only kept for recurring tasks).

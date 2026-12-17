@@ -20,7 +20,7 @@
 namespace Planify.Tests.CalDAVRoundtrip {
     private string calendar (string properties) {
         return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\n" +
-            "BEGIN:VTODO\r\nUID:caldav-roundtrip\r\nSUMMARY:Task\r\n" + properties +
+            "BEGIN:VTODO\r\nUID:caldav-roundtrip\r\nDTSTAMP:20300101T000000Z\r\nSUMMARY:Task\r\n" + properties +
             "END:VTODO\r\nEND:VCALENDAR\r\n";
     }
 
@@ -171,6 +171,81 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_null (second.get_next_component (ICal.ComponentKind.VALARM_COMPONENT));
     }
 
+    private void assert_same_alarm_components (ICal.Component expected, ICal.Component actual) {
+        var expected_alarm = expected.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
+        var actual_alarm = actual.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
+        while (expected_alarm != null) {
+            assert_nonnull (actual_alarm);
+            assert_cmpstr (actual_alarm.as_ical_string (), CompareOperator.EQ, expected_alarm.as_ical_string ());
+            expected_alarm = expected.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
+            actual_alarm = actual.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
+        }
+        assert_null (actual_alarm);
+    }
+
+    private void assert_same_instant_alarms_survive_two_saves (bool relative_first, string uid) {
+        string relative = "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT15M\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Relative description\r\nX-RELATIVE-KEEP:one\r\nEND:VALARM\r\n";
+        string absolute_one = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20301030T135001Z\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Absolute description one\r\nX-ABSOLUTE-KEEP:one\r\nEND:VALARM\r\n";
+        string absolute_two = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20301030T135001Z\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Absolute description two\r\nX-ABSOLUTE-KEEP:two\r\nEND:VALARM\r\n";
+        string alarms = relative_first ? relative + absolute_one + absolute_two : absolute_one + absolute_two + relative;
+        string data = with_uid (calendar ("DUE:20301030T140501Z\r\n" + alarms), uid);
+        var item = stored_item (data);
+        var original = ICal.Parser.parse_string (data).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        item.sync_reminders_from_vtodo (original);
+
+        var first = saved_calendar (item);
+        assert_same_alarm_components (original, first.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+        item.extra_data = Util.generate_extra_data (item.ical_url, "", first.as_ical_string ());
+        item.sync_reminders_from_vtodo (first.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+        var second = saved_calendar (item);
+        assert_same_alarm_components (original, second.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+    }
+
+    private void test_same_instant_relative_then_absolute_alarms_survive_two_saves () {
+        assert_same_instant_alarms_survive_two_saves (true, "pristine-relative-first");
+    }
+
+    private void test_same_instant_absolute_then_relative_alarms_survive_two_saves () {
+        assert_same_instant_alarms_survive_two_saves (false, "pristine-absolute-first");
+    }
+
+    private void test_deleting_imported_absolute_preserves_other_server_alarms () {
+        string relative = "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT10M\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Keep relative\r\nX-RELATIVE-KEEP:yes\r\nEND:VALARM\r\n";
+        string keep_absolute = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20301030T130501Z\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Keep absolute\r\nX-KEEP-ABSOLUTE:yes\r\nEND:VALARM\r\n";
+        string delete_absolute = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20301030T120501Z\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Delete absolute\r\nX-DELETE-ABSOLUTE:yes\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar ("DUE:20301030T140501Z\r\n" + relative + keep_absolute + delete_absolute),
+            "pristine-explicit-delete");
+        var item = stored_item (data);
+        var original = ICal.Parser.parse_string (data).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        item.sync_reminders_from_vtodo (original);
+
+        Objects.Reminder ? target = null;
+        foreach (var reminder in item.reminders) {
+            var datetime = reminder.datetime;
+            if (datetime != null && datetime.to_utc ().format ("%Y%m%dT%H%M%SZ") == "20301030T120501Z") {
+                target = reminder;
+                break;
+            }
+        }
+        assert_nonnull (target);
+        Services.Store.instance ().delete_reminder (target);
+
+        var expected_data = calendar ("DUE:20301030T140501Z\r\n" + relative + keep_absolute);
+        var expected = ICal.Parser.parse_string (expected_data).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        var first = saved_calendar (item);
+        assert_same_alarm_components (expected, first.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+        item.extra_data = Util.generate_extra_data (item.ical_url, "", first.as_ical_string ());
+        item.sync_reminders_from_vtodo (first.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+        var second = saved_calendar (item);
+        assert_same_alarm_components (expected, second.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+    }
+
     private void test_absolute_reminder_edits_preserve_relative_reminders () {
         string data = calendar ("DUE:20301030T140501Z\r\n" +
             "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT10M\r\n" +
@@ -312,7 +387,351 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
     }
 
+    private const string DISPLAY = "BEGIN:VALARM\r\nUID:display-id\r\nTRIGGER;VALUE=DATE-TIME:20991030T130501Z\r\n" +
+        "ACTION:DISPLAY\r\nDESCRIPTION:Server message\r\nX-KEEP:original\r\nEND:VALARM\r\n";
+
+    private void test_alarms_without_timers () {
+        string past = DISPLAY.replace ("2099", "2000").replace ("display-id", "past-id");
+        string audio = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20991030T120501Z\r\n" +
+            "ACTION:AUDIO\r\nATTACH:https://example.invalid/sound\r\nEND:VALARM\r\n";
+        string blank = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20991030T110501Z\r\n" +
+            "ACTION:DISPLAY\r\nDESCRIPTION:\r\nEND:VALARM\r\n";
+        string floating = audio.replace ("120501Z", "090501");
+        string alarms = past + audio + blank + floating + DISPLAY;
+        var item = stored_item (with_uid (calendar (alarms), "without-timers"));
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        item.content = "Renamed";
+        var first = item.to_vtodo ();
+        assert_true (first.contains (alarms));
+        item.update_from_vtodo (first, item.ical_url);
+        item.description = "Another edit";
+        var second = item.to_vtodo ();
+        assert_true (second.contains (alarms));
+        assert_cmpint (second.split ("BEGIN:VALARM").length, CompareOperator.EQ, 6);
+    }
+
+    private void test_move_absolute () {
+        var data = with_uid (calendar (DISPLAY), "move-absolute");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, "https://example.invalid/task.ics");
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var timer = item.reminders[0];
+        var store = Services.Store.instance ();
+        timer.due.date = "2099-10-30T12:05:01Z";
+        store.update_reminder (timer);
+        timer.due.date = "2099-10-30T11:05:01Z";
+        store.update_reminder (timer);
+        var moved = item.to_vtodo ();
+        assert_true (moved.contains (DISPLAY.replace ("130501Z", "110501Z")));
+        assert_cmpint (moved.split ("BEGIN:VALARM").length, CompareOperator.EQ, 2);
+        store.delete_reminder (timer);
+        assert_false (item.to_vtodo ().contains ("BEGIN:VALARM"));
+    }
+
+    private void test_native_offset () {
+        var store = Services.Store.instance ();
+        var item = stored_item (with_uid (calendar ("DUE:20991030T140501Z\r\n" + DISPLAY), "native-offset"));
+        var row = new Objects.Reminder () {
+            id = "offset-id", item_id = item.id, reminder_type = ReminderType.RELATIVE, mm_offset = 10
+        };
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        store.insert_reminder (row);
+        var first = item.to_vtodo ();
+        assert_true (first.contains ("TRIGGER;VALUE=DATE-TIME:20991030T135501Z"));
+        item.update_from_vtodo (first, "https://example.invalid/task.ics");
+        item.due.date = item.due.datetime.add_days (1).to_string ();
+        var moved = item.to_vtodo ();
+        assert_false (moved.contains ("20991030T135501Z"));
+        assert_true (moved.contains ("TRIGGER;VALUE=DATE-TIME:20991031T135501Z"));
+        assert_true (moved.contains (DISPLAY));
+        item.update_from_vtodo (moved, "https://example.invalid/task.ics");
+        store.delete_reminder (row);
+        var saved = item.to_vtodo ();
+        assert_true (saved.contains (DISPLAY));
+        assert_cmpint (saved.split ("BEGIN:VALARM").length, CompareOperator.EQ, 2);
+    }
+
+    private void test_stored_offset () {
+        // Older versions upload a native offset as a plain absolute DISPLAY.
+        string alarm = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:20991030T140501Z\r\n" +
+            "ACTION:DISPLAY\r\nDESCRIPTION:Task\r\nEND:VALARM\r\n";
+        string data = calendar ("DUE:20991030T140501Z\r\n" + alarm + DISPLAY);
+        var item = stored_item (with_uid (data, "stored-offset"));
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        Services.Store.instance ().insert_reminder (new Objects.Reminder () {
+            id = "stored-offset-id", item_id = item.id, reminder_type = ReminderType.RELATIVE, mm_offset = 0
+        });
+        item.due.date = item.due.datetime.add_days (1).to_string ();
+        var saved = item.to_vtodo ();
+        assert_false (saved.contains (alarm));
+        assert_true (saved.contains ("TRIGGER;VALUE=DATE-TIME:20991031T140501Z"));
+        assert_true (saved.contains (DISPLAY));
+
+        item.update_from_vtodo (saved, "https://example.invalid/task.ics");
+        item.due.date = item.due.datetime.add_days (1).to_string ();
+        var again = item.to_vtodo ();
+        assert_false (again.contains ("20991031T140501Z"));
+        assert_true (again.contains ("TRIGGER;VALUE=DATE-TIME:20991101T140501Z"));
+
+        // A server can reorder properties without changing the definition.
+        string reordered = "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Task\r\n" +
+            "TRIGGER;VALUE=DATE-TIME:20991030T140501Z\r\nEND:VALARM\r\n";
+        var normalized = stored_item (with_uid (data.replace (alarm, reordered), "normalized-offset"));
+        Services.Store.instance ().insert_reminder (new Objects.Reminder () {
+            id = "normalized-offset-id", item_id = normalized.id, reminder_type = ReminderType.RELATIVE, mm_offset = 0
+        });
+        normalized.due.date = normalized.due.datetime.add_days (1).to_string ();
+        assert_false (normalized.to_vtodo ().contains (reordered));
+
+        var imported = stored_item (with_uid (data, "imported-absolute"));
+        imported.due.date = imported.due.datetime.add_days (1).to_string ();
+        assert_true (imported.to_vtodo ().contains (alarm + DISPLAY));
+    }
+
+    private void test_adjacent_moves () {
+        string next = DISPLAY.replace ("display-id", "second-id").replace ("130501Z", "140501Z");
+        string data = with_uid (calendar (DISPLAY + next), "adjacent-moves");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, "https://example.invalid/task.ics");
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 2);
+        var rows = item.reminders;
+        foreach (var row in rows) {
+            row.due.date = row.datetime.add_hours (1).to_string ();
+            Services.Store.instance ().update_reminder (row);
+        }
+        var saved = item.to_vtodo ();
+        assert_true (saved.contains (DISPLAY.replace ("130501Z", "140501Z")));
+        assert_true (saved.contains (next.replace ("140501Z", "150501Z")));
+        assert_cmpint (saved.split ("BEGIN:VALARM").length, CompareOperator.EQ, 3);
+    }
+
+    private void test_consumed_or_ambiguous () {
+        var store = Services.Store.instance ();
+        string data = with_uid (calendar (DISPLAY), "consumed-alarm");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, "https://example.invalid/task.ics");
+        var timer = item.reminders[0];
+        timer.fired_at = timer.datetime.to_string ();
+        store.update_reminder (timer);
+        store.delete_reminder (timer, false);
+        assert_true (item.to_vtodo ().contains (DISPLAY));
+
+        string both = DISPLAY + DISPLAY.replace ("display-id", "second-id");
+        data = with_uid (calendar (both), "ambiguous-alarm");
+        item = stored_item (data);
+        item.update_from_vtodo (data, "https://example.invalid/task.ics");
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        store.delete_reminder (item.reminders[0]);
+        assert_true (item.to_vtodo ().contains (both));
+    }
+
+    private void test_restore_before_save () {
+        var store = Services.Store.instance ();
+        var data = with_uid (calendar (DISPLAY), "restore-before-save");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, "https://example.invalid/task.ics");
+        store.delete_reminder (item.reminders[0]);
+        assert_false (item.to_vtodo ().contains ("BEGIN:VALARM"));
+        var restored = new Objects.Reminder () { id = "restored", item_id = item.id };
+        restored.due.date = "2099-10-30T13:05:01Z";
+        store.insert_reminder (restored);
+        assert_true (item.to_vtodo ().contains (DISPLAY));
+        restored.due.date = "2099-10-30T11:05:01Z";
+        store.update_reminder (restored);
+        assert_true (item.to_vtodo ().contains (DISPLAY.replace ("130501Z", "110501Z")));
+    }
+
+    // Item.reminders reads from Store. Replace those rows with SQLite's
+    // copies as well as reading a fresh item, without first saving the task.
+    private Objects.Item reload_task (Objects.Item item) {
+        var db = Services.Database.get_default ();
+        var store = Services.Store.instance ();
+        store.reminders.remove_all (item.reminders);
+        store.reminders.add_all (db.get_reminders_by_item_id (item.id));
+        return db.get_item_by_id (item.id);
+    }
+
+    private void check_pending_alarm (string uid, bool remove) {
+        var store = Services.Store.instance ();
+        string data = with_uid (calendar (DISPLAY), uid);
+        var item = stored_item (data);
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var timer = item.reminders[0];
+        item.content = "Unsaved draft";
+        if (remove) {
+            store.delete_reminder (timer);
+        } else {
+            timer.due.date = "2099-10-30T12:05:01Z";
+            store.update_reminder (timer);
+        }
+
+        var reloaded = reload_task (item);
+        assert_cmpstr (reloaded.content, CompareOperator.EQ, "Task");
+        assert_cmpstr (reloaded.calendar_data, CompareOperator.EQ, data);
+        assert_cmpint (reloaded.reminders.size, CompareOperator.EQ, remove ? 0 : 1);
+        if (!remove) {
+            assert_true (timer != reloaded.reminders[0]);
+            assert_cmpstr (reloaded.reminders[0].datetime.to_utc ().format ("%T"), CompareOperator.EQ, "12:05:01");
+        }
+        string body = reloaded.to_vtodo ();
+        assert_false (body.contains ("20991030T130501Z"));
+        assert_cmpint (body.split ("BEGIN:VALARM").length, CompareOperator.EQ, remove ? 1 : 2);
+        if (!remove) assert_true (body.contains (DISPLAY.replace ("130501Z", "120501Z")));
+
+        // A fresh representation may reuse the original instant. Once saved,
+        // the old request must no longer affect that new alarm.
+        string fresh = data.replace ("Server message", "New message");
+        item.update_from_vtodo (fresh, item.ical_url);
+        item.extra_data = Util.generate_extra_data (item.ical_url, "\"fresh\"", fresh);
+        store.update_item (item);
+        reloaded = reload_task (item);
+        assert_cmpstr (reloaded.etag, CompareOperator.EQ, "\"fresh\"");
+        assert_false (reloaded.extra_data.contains ("alarm-changes"));
+        assert_true (reloaded.to_vtodo ().contains (DISPLAY.replace ("Server message", "New message")));
+    }
+
+    private void test_reload_deleted_alarm () {
+        check_pending_alarm ("reload-deleted-alarm", true);
+    }
+
+    private void test_reload_rescheduled_alarm () {
+        check_pending_alarm ("reload-rescheduled-alarm", false);
+    }
+
+    private void test_alarm_edit_rollback () {
+        string data = with_uid (calendar (DISPLAY), "alarm-rollback");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, item.ical_url);
+        string original = item.extra_data;
+        Sqlite.Database db;
+        assert_cmpint (Sqlite.Database.open (ScratchDatabase.path (), out db), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (db.exec ("CREATE TRIGGER reject_alarm BEFORE UPDATE OF extra_data ON Items " +
+            "WHEN OLD.id = 'alarm-rollback' BEGIN SELECT RAISE(IGNORE); END;"), CompareOperator.EQ, Sqlite.OK);
+        Services.Store.instance ().delete_reminder (item.reminders[0]);
+        assert_cmpint (db.exec ("DROP TRIGGER reject_alarm;"), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        assert_cmpstr (item.extra_data, CompareOperator.EQ, original);
+        assert_true (item.to_vtodo ().contains (DISPLAY));
+        assert_cmpint (reload_task (item).reminders.size, CompareOperator.EQ, 1);
+    }
+
+    private void test_timer_cleanup_is_not_an_edit () {
+        string data = with_uid (calendar (DISPLAY), "timer-cleanup");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, item.ical_url);
+        var store = Services.Store.instance ();
+        string original = item.extra_data;
+        var timer = item.reminders[0];
+        timer.fired_at = timer.datetime.to_string ();
+        store.update_reminder (timer);
+        store.delete_reminder (timer, false);
+        var reloaded = reload_task (item);
+        assert_cmpint (reloaded.reminders.size, CompareOperator.EQ, 0);
+        assert_cmpstr (reloaded.extra_data, CompareOperator.EQ, original);
+        assert_true (reloaded.to_vtodo ().contains (DISPLAY));
+
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        item.update_from_vtodo (data.replace (DISPLAY, ""), item.ical_url);
+        reloaded = reload_task (item);
+        assert_cmpint (reloaded.reminders.size, CompareOperator.EQ, 0);
+        assert_cmpstr (reloaded.extra_data, CompareOperator.EQ, original);
+        assert_false (item.extra_data.contains ("alarm-changes"));
+    }
+
+    private void test_folded_alarm_delimiters () {
+        string first = DISPLAY.replace ("BEGIN:VALARM", "BEGI\r\n N:VAL\r\n\tARM");
+        string second = DISPLAY.replace ("display-id", "second-id").replace ("END:VALARM", "END:VAL\r\n ARM");
+        string alarms = first + second;
+        string data = with_uid (calendar (alarms), "folded-alarms");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        item.content = "Renamed";
+        var saved = item.to_vtodo ();
+        assert_true (saved.contains (first));
+        assert_true (saved.contains (second));
+        item.update_from_vtodo (saved, item.ical_url);
+        var again = item.to_vtodo ();
+        assert_true (again.contains (alarms));
+        assert_cmpint (again.split ("TRIGGER;").length, CompareOperator.EQ, 3);
+    }
+
+    private const string OTHER_ALARM = "BEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\n" +
+        "DESCRIPTION:Keep 20991030T\r\n 130501Z\r\nEND:VALARM\r\n";
+
+    private void assert_folded_move (Objects.Item item, string expected, string stamp) {
+        for (int save = 0; save < 2; save++) {
+            string body = item.to_vtodo ();
+            var todo = ICal.Parser.parse_string (body).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            assert_cmpint (todo.count_components (ICal.ComponentKind.VALARM_COMPONENT), CompareOperator.EQ, 2);
+            var alarm = todo.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
+            var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
+            assert_cmpstr (trigger.get_value_as_string (), CompareOperator.EQ, stamp);
+            assert_true (body.contains (expected + OTHER_ALARM));
+            item.update_from_vtodo (body, item.ical_url);
+        }
+    }
+
+    private void test_folded_absolute_move () {
+        string prefix = "BEGIN:VALARM\r\nUID:folded-id\r\nTRIGGER;VALUE=DATE-TIME:20991030T\r\n ";
+        string suffix = "\r\nACTION:DISPLAY\r\nDESCRIPTION:Server message\r\nX-KEEP:20991030T\r\n 130501Z\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar (prefix + "130501Z" + suffix + OTHER_ALARM), "folded-move");
+        var item = stored_item (data);
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var row = item.reminders[0];
+        row.due.date = "2099-10-30T12:05:01Z";
+        Services.Store.instance ().update_reminder (row);
+        assert_folded_move (item, prefix + "120501Z" + suffix, "20991030T120501Z");
+    }
+
+    private void test_folded_offset_move () {
+        string prefix = "BEGIN:VAL\r\n ARM\r\nUID:folded-offset-id\r\nTRIG\r\n\tGER;X-KEEP=orig\r\n inal;VALUE=DATE-\r\n TIME:209910\r\n\t";
+        string suffix = "T13\r\n 0501Z\r\nACTION:DISPLAY\r\nDESCRIPTION:Server message\r\nX-KEEP:20991030T130501Z\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar ("DUE:20991030T131501Z\r\n" + prefix + "30" + suffix + OTHER_ALARM), "folded-offset");
+        var item = stored_item (data);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        Services.Store.instance ().insert_reminder (new Objects.Reminder () {
+            id = "folded-offset-id", item_id = item.id, reminder_type = ReminderType.RELATIVE, mm_offset = 10
+        });
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        item.due.date = item.due.datetime.add_days (1).to_string ();
+        assert_folded_move (item, prefix + "31" + suffix, "20991031T130501Z");
+    }
+
+    private void test_folded_legacy_offset_move () {
+        string begin = "BEGIN:VAL\r\n\tARM\r\n";
+        string trigger = "TRIG\r\n GER;VALUE=DATE-TIME:209910";
+        string suffix = "T\r\n\t130501Z\r\nACTION:DISPLAY\r\nDESCRIPTION:Task\r\nEND:VALARM\r\n";
+        var item = stored_item (with_uid (calendar ("DUE:20991030T130501Z\r\n" + begin + trigger + "30" + suffix + OTHER_ALARM),
+            "folded-legacy"));
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        Services.Store.instance ().insert_reminder (new Objects.Reminder () {
+            id = "legacy-id", item_id = item.id, reminder_type = ReminderType.RELATIVE, mm_offset = 0
+        });
+        item.due.date = item.due.datetime.add_days (1).to_string ();
+        assert_folded_move (item, begin + "UID:legacy-id\r\n" + trigger + "31" + suffix, "20991031T130501Z");
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/folded_absolute_move", test_folded_absolute_move);
+        Test.add_func ("/core/caldav_roundtrip/folded_offset_move", test_folded_offset_move);
+        Test.add_func ("/core/caldav_roundtrip/folded_legacy_offset_move", test_folded_legacy_offset_move);
+        Test.add_func ("/core/caldav_roundtrip/folded_alarm_delimiters", test_folded_alarm_delimiters);
+        Test.add_func ("/core/caldav_roundtrip/alarm_edit_rollback", test_alarm_edit_rollback);
+        Test.add_func ("/core/caldav_roundtrip/timer_cleanup_is_not_an_edit", test_timer_cleanup_is_not_an_edit);
+        Test.add_func ("/core/caldav_roundtrip/reload_deleted_alarm", test_reload_deleted_alarm);
+        Test.add_func ("/core/caldav_roundtrip/reload_rescheduled_alarm", test_reload_rescheduled_alarm);
+        Test.add_func ("/core/caldav_roundtrip/restore_before_save", test_restore_before_save);
+        Test.add_func ("/core/caldav_roundtrip/consumed_or_ambiguous", test_consumed_or_ambiguous);
+        Test.add_func ("/core/caldav_roundtrip/adjacent_moves", test_adjacent_moves);
+        Test.add_func ("/core/caldav_roundtrip/stored_offset", test_stored_offset);
+        Test.add_func ("/core/caldav_roundtrip/native_offset", test_native_offset);
+        Test.add_func ("/core/caldav_roundtrip/move_absolute", test_move_absolute);
+        Test.add_func ("/core/caldav_roundtrip/alarms_without_timers", test_alarms_without_timers);
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",
             test_reads_start_and_due_as_date_and_deadline);
         Test.add_func ("/core/caldav_roundtrip/due_from_other_apps_stays_the_date", test_due_from_other_apps_stays_the_date);
@@ -338,6 +757,12 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/preserves_date_only_and_floating_due", test_preserves_date_only_and_floating_due);
         Test.add_func ("/core/caldav_roundtrip/clearing_due_does_not_restore_it", test_clearing_due_does_not_restore_it);
         Test.add_func ("/core/caldav_roundtrip/relative_reminders_survive_repeated_saves", test_relative_reminders_survive_repeated_saves);
+        Test.add_func ("/core/caldav_roundtrip/same_instant_relative_then_absolute_alarms_survive_two_saves",
+            test_same_instant_relative_then_absolute_alarms_survive_two_saves);
+        Test.add_func ("/core/caldav_roundtrip/same_instant_absolute_then_relative_alarms_survive_two_saves",
+            test_same_instant_absolute_then_relative_alarms_survive_two_saves);
+        Test.add_func ("/core/caldav_roundtrip/deleting_imported_absolute_preserves_other_server_alarms",
+            test_deleting_imported_absolute_preserves_other_server_alarms);
         Test.add_func ("/core/caldav_roundtrip/absolute_reminder_edits_preserve_relative_reminders",
             test_absolute_reminder_edits_preserve_relative_reminders);
     }

@@ -1619,6 +1619,7 @@ public class Services.Store : GLib.Object {
     // Reminders
     public void insert_reminder (Objects.Reminder reminder) {
         if (Services.Database.get_default ().insert_reminder (reminder)) {
+            reminder.saved_time = reminder.datetime;
             reminders.add (reminder);
             reminder_added (reminder);
             reminder.item.reminder_added (reminder);
@@ -1626,11 +1627,19 @@ public class Services.Store : GLib.Object {
     }
 
     public void update_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().update_reminder (reminder)) {
+        var item = reminder.item;
+        var previous = reminder.saved_time;
+        var next = reminder.due.datetime;
+        string? pending = null;
+        if (previous != null && next != null && !previous.equal (next)) {
+            pending = item?.with_alarm_change (reminder, previous, next);
+        }
+        if (Services.Database.get_default ().save_reminder_change (reminder, false, pending)) {
+            if (pending != null) item.extra_data = pending;
+            reminder.saved_time = next;
             reminder_updated (reminder);
 
             // Refresh the task in open views (rows and detail view).
-            var item = reminder.item;
             if (item != null) {
                 item.updated ();
                 item_updated (item, "");
@@ -1638,13 +1647,16 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public void delete_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().delete_reminder (reminder)) {
+    public void delete_reminder (Objects.Reminder reminder, bool remove_alarm = true) {
+        var item = reminder.item;
+        var pending = remove_alarm ? item?.with_alarm_change (reminder, reminder.saved_time ?? reminder.due.datetime, null) : null;
+        if (Services.Database.get_default ().save_reminder_change (reminder, true, pending)) {
+            if (pending != null) item.extra_data = pending;
             reminder.deleted ();
             reminder_deleted (reminder);
             _reminders.remove (reminder);
 
-            reminder.item.reminder_deleted (reminder);
+            item.reminder_deleted (reminder);
         }
     }
 
