@@ -733,7 +733,9 @@ public class Services.Store : GLib.Object {
 
             if (insert) {
                 if (item.parent_id != "") {
-                    item.parent.item_added (item);
+                    // A CalDAV child can arrive before its parent. Keep the
+                    // relation; the parent will discover it via get_subitems.
+                    item.parent?.item_added (item);
                 } else {
                     if (item.section_id == "") {
                         item.project.item_added (item);
