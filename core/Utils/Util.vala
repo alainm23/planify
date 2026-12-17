@@ -418,8 +418,15 @@ public class Util : GLib.Object {
             );
         }
 
-        string scale = (100 * Services.Settings.get_default ().get_double ("font-scale")).to_string ();
-        font_scale_provider.load_from_string (_css.printf (scale));
+        double scale = Services.Settings.get_default ().get_double ("font-scale");
+
+        // On macOS, GTK4 uses a smaller base font size than GNOME/Linux.
+        // Apply 1.1x as default when the user hasn't customized the scale.
+        if (is_macos () && scale == 1.0) {
+            scale = 1.1;
+        }
+
+        font_scale_provider.load_from_string (_css.printf ((100 * scale).to_string ()));
     }
 
     /**
@@ -566,7 +573,15 @@ public class Util : GLib.Object {
     
         return false;
     }
-    
+
+    public bool is_macos () {
+#if __APPLE__
+        return true;
+#else
+        return false;
+#endif
+    }
+
     public List<Gtk.ListBoxRow> get_children (Gtk.ListBox list) {
         List<Gtk.ListBoxRow> response = new List<Gtk.ListBoxRow> ();
 
