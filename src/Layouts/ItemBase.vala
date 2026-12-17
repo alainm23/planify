@@ -34,6 +34,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract void checked_toggled (bool active, uint ? time = null);
     public abstract void clean_up ();
 
+    public abstract void open_details ();
+    public abstract void toggle_selected ();
+    public abstract void toggle_checked ();
+
     public virtual bool is_editing {
         get {
             return false;
@@ -42,6 +46,53 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     construct {
         add_controller (create_shortcuts ());
+        add_controller (create_activate_shortcuts ());
+    }
+
+    private static Gtk.ShortcutController create_activate_shortcuts () {
+        var controller = new Gtk.ShortcutController () {
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+
+        string[] open_keys = { "Return", "KP_Enter" };
+        foreach (string key in open_keys) {
+            controller.add_shortcut (new Gtk.Shortcut (
+                Gtk.ShortcutTrigger.parse_string (key),
+                new Gtk.CallbackAction ((widget, args) => {
+                    return ((Layouts.ItemBase) widget).activate_from_keyboard (true);
+                })
+            ));
+        }
+
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("space"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Layouts.ItemBase) widget).activate_from_keyboard (false);
+            })
+        ));
+
+        return controller;
+    }
+
+    private bool activate_from_keyboard (bool open) {
+        if (!has_keyboard_focus ()) {
+            return false;
+        }
+
+        if (Services.EventBus.get_default ().multi_select_active_in (this)) {
+            toggle_selected ();
+        } else if (open) {
+            open_details ();
+        } else {
+            toggle_checked ();
+        }
+
+        return true;
+    }
+
+    public bool has_keyboard_focus () {
+        var window = get_root () as Gtk.Window;
+        return !is_editing && window != null && window.get_focus () == this;
     }
 
     /*
@@ -82,13 +133,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     private bool move_by (int step) {
-        if (is_editing || !can_reorder || item.checked || item.project == null ||
+        if (!has_keyboard_focus () || !can_reorder || item.checked || item.project == null ||
             Services.EventBus.get_default ().multi_select_enabled) {
-            return false;
-        }
-
-        var window = get_root () as Gtk.Window;
-        if (window == null || window.get_focus () != this) {
             return false;
         }
 

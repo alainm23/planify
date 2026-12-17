@@ -614,6 +614,17 @@ public class Objects.Project : Objects.BaseObject {
         if (!Services.Store.instance ().insert_items_transaction (items)) {
             error ("Failed to insert items in transaction");
         }
+
+        // Individual CalDAV inserts reconcile VALARMs after the task exists.
+        // Subtasks were inserted separately above and are no longer in items.
+        if (source_type == SourceType.CALDAV) {
+            foreach (var item in items) {
+                item.import_batched_reminders ();
+            }
+            foreach (var item in related_items) {
+                item.import_batched_reminders ();
+            }
+        }
     }
 
     public Objects.Item add_item_if_not_exists (Objects.Item new_item, bool insert = true) {
@@ -622,7 +633,10 @@ public class Objects.Project : Objects.BaseObject {
             return_value = get_item (new_item.id);
             if (return_value == null) {
                 new_item.set_project (this);
-                add_item (new_item);
+                // A child waiting for its parent is not a project root.
+                if (!new_item.has_parent) {
+                    add_item (new_item);
+                }
                 Services.Store.instance ().insert_item (new_item, insert);
                 return_value = new_item;
             }

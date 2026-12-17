@@ -68,6 +68,27 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     private Gee.HashSet<string> pending_item_ids = new Gee.HashSet<string> ();
     private Gee.HashSet<string> pending_deleted_ids = new Gee.HashSet<string> ();
 
+    // Account sync visits the lists in sequence. One conflicting UID must not
+    // prevent us from reaching the list that may report its removal.
+    private Gee.HashSet<string> uid_conflicts = new Gee.HashSet<string> ();
+
+    internal SyncStatus? uid_conflict_status () {
+        if (uid_conflicts.is_empty) {
+            return null;
+        }
+        return new SyncStatus (
+            SyncErrorType.SERVER_ERROR,
+            _("Task ID conflict"),
+            _("Some tasks share an identifier with another task. Planify kept the existing tasks and will retry on the next sync.")
+        );
+    }
+
+    private void defer_conflict (Objects.Project project) {
+        if (uid_conflicts.add (project.id)) {
+            Services.LogService.get_default ().warn ("CalDAV", "Deferring tasks with conflicting UIDs");
+        }
+    }
+
     private Gee.HashSet<string> pending_section_ids = new Gee.HashSet<string> ();
     private Gee.HashSet<string> pending_deleted_section_ids = new Gee.HashSet<string> ();
 
@@ -479,6 +500,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
     public async Gee.ArrayList<Objects.Project> fetch_project_list (Objects.Source source, GLib.Cancellable cancellable) throws GLib.Error {
         Services.LogService.get_default ().info ("CalDAV", "Fetching project list");
+        uid_conflicts.clear ();
         var xml = """<?xml version='1.0' encoding='utf-8'?>
                     <d:propfind xmlns:d="DAV:" xmlns:ical="http://apple.com/ns/ical/" xmlns:cal="urn:ietf:params:xml:ns:caldav">
                         <d:prop>
@@ -518,6 +540,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
     public async void sync (Objects.Source source, GLib.Cancellable cancellable) throws GLib.Error {
         Services.LogService.get_default ().info ("CalDAV", "Syncing project list");
+        uid_conflicts.clear ();
         var xml = """<?xml version='1.0' encoding='utf-8'?>
                     <d:propfind xmlns:d="DAV:" xmlns:ical="http://apple.com/ns/ical/" xmlns:cal="urn:ietf:params:xml:ns:caldav" xmlns:nc="http://nextcloud.com/ns">
                         <d:prop>
@@ -636,7 +659,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
     public async void fetch_items_for_project (Objects.Project project, GLib.Cancellable cancellable, owned ProgressCallback? progress_callback = null) throws GLib.Error {
         Services.LogService.get_default ().info ("CalDAV", "Fetching items for project");
-        SourceFunc callback = fetch_items_for_project.callback;
 
         var xml = """<?xml version="1.0" encoding="utf-8"?>
         <cal:calendar-query xmlns:d="DAV:" xmlns:cal="urn:ietf:params:xml:ns:caldav">
@@ -659,6 +681,13 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         """;
 
         var multi_status = yield report (project.calendar_url, xml, "1", cancellable);
+        yield apply_item_report (project, multi_status, (owned) progress_callback);
+    }
+
+    protected async void apply_item_report (Objects.Project project, WebDAVMultiStatus multi_status,
+                                            owned ProgressCallback? progress_callback = null) {
+        uid_conflicts.remove (project.id);
+        SourceFunc callback = apply_item_report.callback;
         var responses = sections_first (multi_status.responses ());
 
         if (progress_callback != null) {
@@ -675,7 +704,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 if (progress_callback != null) {
                     progress_callback (responses.size, responses.size, _ ("Loaded tasks for %s…").printf (project.name));
                 }
-                project.add_items_batched (items_list);
                 Idle.add ((owned) callback);
                 return false;
             }
@@ -701,7 +729,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 if (progress_callback != null) {
                     progress_callback (responses.size, responses.size, _ ("Loaded tasks for %s…").printf (project.name));
                 }
-                project.add_items_batched (items_list);
                 Idle.add ((owned) callback);
                 return false;
             }
@@ -709,6 +736,27 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         });
         yield;
 
+        // Recheck for records staged twice or inserted between idle callbacks.
+        // INSERT OR IGNORE alone still leaves two objects in the Store.
+        var seen = new Gee.HashSet<string> ();
+        foreach (var existing in Services.Store.instance ().items) {
+            seen.add (existing.id);
+        }
+        var batch = new Gee.ArrayList<Objects.Item> ();
+        foreach (var item in items_list) {
+            if (seen.add (item.id)) {
+                batch.add (item);
+            } else {
+                defer_conflict (project);
+            }
+        }
+        project.add_items_batched (batch);
+
+        // The discovery token already covers everything in this initial import.
+        // Force an ETag scan next time rather than losing the deferred resource.
+        if (project.id in uid_conflicts) {
+            project.sync_id = "";
+        }
         project.freeze_update = false;
         project.count_update ();
         Services.Store.instance ().update_project (project);
@@ -732,6 +780,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             return;
         }
 
+        uid_conflicts.remove (project.id);
         Services.LogService.get_default ().info ("CalDAV", "Syncing tasklist");
 
         var xml = """<?xml version='1.0' encoding='utf-8'?>
@@ -789,8 +838,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             }
 
             if (response.status == Soup.Status.NOT_FOUND) {
-                Objects.Item ? item = Services.Store.instance ().get_item_by_ical_url (url);
-                if (item != null) {
+                Objects.Item? item = find_resource (project, url);
+                if (item != null && !(item.id in pending_item_ids)) {
                     Services.Store.instance ().delete_item (item);
                 }
 
@@ -826,7 +875,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
         upsert_deferred_vtodos (project, deferred_tasks);
 
-        var sync_token = multi_status.root.get_child ("sync-token")?.get_text ();
+        // The destination may be synced before the old calendar reports a
+        // deletion. Replay the delta after the owner has been reconciled.
+        var sync_token = project.id in uid_conflicts ? project.sync_id :
+            multi_status.root.get_child ("sync-token")?.get_text ();
         if (sync_token != null && sync_token != project.sync_id) {
             project.sync_id = sync_token;
             project.update_local ();
@@ -851,7 +903,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     * being added directly to the project.
     *
     */
-    private void upsert_vtodo_content (Objects.Project project, string url, string etag, string vtodo_content, Gee.ArrayList<Objects.Item>? batched_items = null) {
+    private void upsert_vtodo_content (Objects.Project project, string url, string etag, string vtodo_content,
+                                       Gee.ArrayList<Objects.Item>? batched_items = null, Gee.Set<string>? server_urls = null) {
         ICal.Component? vcalendar = new ICal.Component.from_string (vtodo_content);
 
         if (vcalendar == null) {
@@ -868,13 +921,20 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 // Check if this VTODO is a section (starts with "List : ")
                 if (Objects.Section.is_vtodo_section (summary)) {
                     upsert_section_from_vtodo (project, url, etag, vtodo_content);
-                } else if (uid in pending_item_ids || uid in pending_deleted_ids) {
-                    // Changed or deleted offline and not sent yet: the local version wins.
-                    Services.LogService.get_default ().debug ("CalDAV", "Skipping '%s', it has offline changes not sent yet".printf (summary));
                 } else {
-                    Objects.Item ? item = Services.Store.instance ().get_item (uid);
+                    Objects.Item? item = Services.Store.instance ().get_item (uid);
 
-                    if (item != null) {
+                    // UID alone cannot distinguish a copy in another calendar
+                    // from a move. Never retarget the incumbent or its ETag.
+                    // A full ETag scan can also prove both URLs still exist.
+                    bool duplicate = item != null && (!owns_item (project, item) ||
+                        (server_urls != null && item.ical_url != url && item.ical_url in server_urls));
+                    if (duplicate || has_foreign_parent (project, vtodo_comp)) {
+                        defer_conflict (project);
+                    } else if (uid in pending_item_ids || uid in pending_deleted_ids) {
+                        // Changed or deleted offline and not sent yet: the local version wins.
+                        Services.LogService.get_default ().debug ("CalDAV", "Skipping a task with offline changes");
+                    } else if (item != null) {
                         string old_project_id = item.project_id;
                         string old_section_id = item.section_id;
                         string old_parent_id = item.parent_id;
@@ -976,9 +1036,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         });
     }
 
-    private void upsert_deferred_vtodos (Objects.Project project, Gee.ArrayList<DeferredVTodo> deferred_tasks) {
+    private void upsert_deferred_vtodos (Objects.Project project, Gee.ArrayList<DeferredVTodo> deferred_tasks,
+                                         Gee.Set<string>? server_urls = null) {
         foreach (var task in deferred_tasks) {
-            upsert_vtodo_content (project, task.url, task.etag, task.data);
+            upsert_vtodo_content (project, task.url, task.etag, task.data, null, server_urls);
         }
     }
 
@@ -1016,6 +1077,46 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         }
     }
 
+
+    // Item.patch_from_vtodo resolves RELATED-TO by UID. A child of a deferred
+    // task must not be attached to its namesake in another list.
+    private bool has_foreign_parent (Objects.Project project, ICal.Component todo) {
+        var relation = todo.get_first_property (ICal.PropertyKind.RELATEDTO_PROPERTY);
+        if (relation == null) {
+            return false;
+        }
+        var id = relation.get_relatedto ();
+        if (id == null || id == "" || id == todo.get_uid ()) {
+            return false;
+        }
+        var section = Services.Store.instance ().get_section (id);
+        if (section != null) {
+            return section.project_id != project.id;
+        }
+        var reltype = relation.get_first_parameter (ICal.ParameterKind.RELTYPE_PARAMETER);
+        if (reltype != null && reltype.get_reltype () != ICal.ParameterReltype.PARENT) {
+            return false;
+        }
+        var parent = Services.Store.instance ().get_item (id);
+        return parent != null && !owns_item (project, parent);
+    }
+
+    private bool owns_item (Objects.Project project, Objects.Item item) {
+        var owner = item.project;
+        return owner != null && owner.id == project.id && owner.source_id == project.source_id &&
+               owner.source_type == SourceType.CALDAV && !owner.is_deck;
+    }
+
+    // Two accounts can subscribe to the same calendar URL. A tombstone or
+    // matching ETag in one list says nothing about another list's cache.
+    private Objects.Item? find_resource (Objects.Project project, string url) {
+        foreach (var item in Services.Store.instance ().get_items_by_project (project)) {
+            if (item.ical_url == url && owns_item (project, item)) {
+                return item;
+            }
+        }
+        return null;
+    }
 
     private async void etag_sync_project (Objects.Project project, GLib.Cancellable cancellable) throws GLib.Error {
         Services.LogService.get_default ().info ("CalDAV", "ETag sync for '%s'".printf (project.name));
@@ -1081,7 +1182,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 string url = entry.key;
                 string server_etag = entry.value;
 
-                Objects.Item? local_item = Services.Store.instance ().get_item_by_ical_url (url);
+                Objects.Item? local_item = find_resource (project, url);
                 if (local_item != null && server_etag != "" && local_item.etag == server_etag) {
                     // ETag matches, skip
                     continue;
@@ -1091,7 +1192,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 upsert_or_defer_vtodo (project, url, server_etag, fetched.data, deferred_tasks);
             }
 
-            upsert_deferred_vtodos (project, deferred_tasks);
+            upsert_deferred_vtodos (project, deferred_tasks, server_map.keys);
         } finally {
             project.freeze_update = false;
             project.count_update ();
