@@ -391,6 +391,11 @@ public class ViewWindow : Adw.ApplicationWindow {
         split_view.notify["show-sidebar"].connect (() => {
             if (!split_view.show_sidebar) {
                 item_sidebar_view.clean_up ();
+
+                var opener = Services.EventBus.get_default ().get_item_opener (this);
+                if (opener != null) {
+                    opener.grab_focus ();
+                }
             }
         });
 

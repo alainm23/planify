@@ -154,6 +154,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     return Source.REMOVE;
                 });
             } else if (!value) {
+                if (was_edit) {
+                    return_focus_to_row ();
+                }
+
                 remove_css_class ("no-selectable");
                 remove_css_class ("task-editing");
                 itemrow_box.remove_css_class ("card");
@@ -1016,6 +1020,34 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public override bool can_reorder {
         get {
             return drag_enabled && reorder_enabled;
+        }
+    }
+
+    public override void open_details () {
+        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") &&
+            Services.EventBus.get_default ().item_edit_active) {
+            Services.EventBus.get_default ().close_item_edit ();
+        }
+
+        show_details ();
+    }
+
+    private void return_focus_to_row () {
+        var window = get_root () as Gtk.Window;
+        var focus = window != null ? window.get_focus () : null;
+        if (get_mapped () && (focus == null || focus.is_ancestor (this))) {
+            grab_focus ();
+        }
+    }
+
+    public override void toggle_selected () {
+        select_checkbutton.active = !select_checkbutton.active;
+        selected_toggled (select_checkbutton.active);
+    }
+
+    public override void toggle_checked () {
+        if (checked_button.sensitive) {
+            checked_button.active = !checked_button.active;
         }
     }
 

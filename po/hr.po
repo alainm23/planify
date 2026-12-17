@@ -40,6 +40,7 @@ msgstr "Zadaci"
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemRow.vala:1297 src/Layouts/ItemBoard.vala:867
 #: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1315
+#: src/Layouts/ItemRow.vala:1347
 msgid "Labels"
 msgstr "Etikete"
 
@@ -128,7 +129,8 @@ msgstr "CalDAV"
 #: src/Views/Project/Project.vala:674 src/Views/Project/Project.vala:657
 #: src/Views/Project/Project.vala:702 src/Views/Project/Project.vala:670
 #: src/Views/Project/Project.vala:715 src/Views/Project/Project.vala:627
-#: src/Views/Project/Project.vala:672
+#: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:626
+#: src/Views/Project/Project.vala:671
 msgid "Priority"
 msgstr "Prioritet"
 
@@ -172,6 +174,7 @@ msgstr "Sadržaj"
 #: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemRow.vala:2201
 #: src/Layouts/ItemRow.vala:2207 src/Layouts/ItemRow.vala:2208
 #: src/Layouts/ItemRow.vala:2220 src/Layouts/ItemRow.vala:2226
+#: src/Layouts/ItemRow.vala:2258
 msgid "Description"
 msgstr "Opis"
 
@@ -191,6 +194,7 @@ msgstr "Zakazano"
 #: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
 #: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1309
+#: src/Layouts/ItemRow.vala:1326 src/Layouts/ItemRow.vala:1341
 msgid "Pin"
 msgstr "Prikvači"
 
@@ -201,7 +205,7 @@ msgstr "Prikvači"
 #: src/Views/Today.vala:858 src/Views/Scheduled/Scheduled.vala:239
 #: src/Views/Project/Project.vala:607 src/Views/Project/Project.vala:626
 #: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
-#: src/Views/Project/Project.vala:624
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:623
 msgid "Deadline"
 msgstr "Rok"
 
@@ -269,6 +273,7 @@ msgstr "knjiga zapisa"
 #: src/Views/Project/Project.vala:214 src/Views/Project/Project.vala:129
 #: src/Views/Project/Project.vala:242 src/Views/Project/Project.vala:130
 #: src/Views/Project/Project.vala:255 src/Views/Project/Project.vala:212
+#: src/Views/Project/Project.vala:211
 msgid "Inbox"
 msgstr "Ulazni sandučić"
 
@@ -351,7 +356,8 @@ msgstr "predstojeći"
 #: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1295
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:875
 #: src/Layouts/ItemRow.vala:1301 src/Views/Project/Project.vala:639
-#: src/Views/Project/Project.vala:832
+#: src/Views/Project/Project.vala:832 src/Layouts/ItemRow.vala:1333
+#: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:831
 msgid "Today"
 msgstr "Danas"
 
@@ -368,7 +374,7 @@ msgstr "danas"
 #: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1298
-#: src/Layouts/ItemRow.vala:1304
+#: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1336
 msgid "Tomorrow"
 msgstr "Sutra"
 
@@ -451,7 +457,7 @@ msgstr "Ovo se ne može poništiti"
 #: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
-#: src/Views/Project/Project.vala:585
+#: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -471,7 +477,7 @@ msgstr "Odustani"
 #: core/QuickAddCore.vala:1051 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
-#: src/Views/Project/Project.vala:586
+#: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 msgid "Delete"
 msgstr "Izbriži"
 
@@ -500,7 +506,7 @@ msgstr "Ovo će arhivirati %s i sve njegove zadatke."
 #: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
 #: src/Views/Project/Project.vala:412 src/Views/Project/Project.vala:431
 #: src/Views/Project/Project.vala:459 src/Views/Project/Project.vala:472
-#: src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:429 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "Arhiva"
 
@@ -536,7 +542,7 @@ msgstr "Zadatak je uspješno dodan!"
 
 #: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
-#: core/QuickAddCore.vala:171
+#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:410
 msgid "To-do name"
 msgstr "Ime zadatka"
 
@@ -579,6 +585,7 @@ msgstr "Dodaj podsjetnike"
 #: core/QuickAddCore.vala:975 src/Layouts/ItemRow.vala:2278
 #: src/Layouts/ItemRow.vala:2284 src/Layouts/ItemRow.vala:2285
 #: src/Layouts/ItemRow.vala:2297 src/Layouts/ItemRow.vala:2303
+#: src/Layouts/ItemRow.vala:2335
 msgid "Add Attachments"
 msgstr "Dodaj priloge"
 
@@ -1325,7 +1332,8 @@ msgstr "🏃‍♀️️Daljnje postupanje"
 #: src/Layouts/ItemRow.vala:1750 src/Layouts/ItemRow.vala:1902
 #: src/Layouts/ItemBoard.vala:1386 src/Layouts/ItemRow.vala:1762
 #: src/Layouts/ItemRow.vala:1914 src/Layouts/ItemRow.vala:1768
-#: src/Layouts/ItemRow.vala:1920
+#: src/Layouts/ItemRow.vala:1920 src/Layouts/ItemRow.vala:1800
+#: src/Layouts/ItemRow.vala:1952
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1527,7 +1535,7 @@ msgstr "Vrijeme"
 #: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
 #: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
-#: src/Layouts/ItemRow.vala:1243
+#: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 msgid "until"
 msgstr "do"
 
@@ -1540,7 +1548,7 @@ msgstr "do"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
-#: src/Layouts/ItemRow.vala:1246
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 msgid "for"
 msgstr "za"
 
@@ -1553,7 +1561,7 @@ msgstr "za"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
-#: src/Layouts/ItemRow.vala:1246
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 msgid "times"
 msgstr "puta"
 
@@ -1566,7 +1574,7 @@ msgstr "puta"
 #: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
-#: src/Layouts/ItemRow.vala:1246
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 msgid "time"
 msgstr "puta"
 
@@ -1687,6 +1695,7 @@ msgstr "Nakon"
 #: src/Layouts/ItemRow.vala:1368 src/Layouts/ItemRow.vala:1375
 #: src/Layouts/ItemRow.vala:1381 src/Layouts/ItemBoard.vala:928
 #: src/Layouts/ItemRow.vala:1393 src/Layouts/ItemRow.vala:1399
+#: src/Layouts/ItemRow.vala:1431
 msgid "Apply"
 msgstr "Primijeni"
 
@@ -1751,6 +1760,7 @@ msgstr[2] "Godina"
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
 #: src/Views/Project/Project.vala:666 src/Views/Project/Project.vala:623
+#: src/Views/Project/Project.vala:622
 msgid "Date"
 msgstr "Datum"
 
@@ -1869,6 +1879,7 @@ msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 #: src/Layouts/ItemRow.vala:2204 src/Layouts/ItemRow.vala:2211
 #: src/Layouts/ItemRow.vala:2217 src/Layouts/ItemRow.vala:2218
 #: src/Layouts/ItemRow.vala:2230 src/Layouts/ItemRow.vala:2236
+#: src/Layouts/ItemRow.vala:2268
 msgid "Task description"
 msgstr ""
 
@@ -2007,6 +2018,7 @@ msgstr "Zadatak"
 #: src/Services/Notification.vala:218 src/Layouts/ItemRow.vala:1294
 #: src/Layouts/ItemRow.vala:1300 src/Layouts/ItemBoard.vala:870
 #: src/Layouts/ItemRow.vala:1312 src/Layouts/ItemRow.vala:1318
+#: src/Layouts/ItemRow.vala:1350
 msgid "Complete"
 msgstr "Završi"
 
@@ -2023,6 +2035,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:492 src/Views/Project/Project.vala:520
 #: src/Views/Project/Project.vala:533 src/Views/Project/Project.vala:490
+#: src/Views/Project/Project.vala:489
 msgid "Calendar Sync"
 msgstr "Sinkronizacija kalendara"
 
@@ -2132,14 +2145,15 @@ msgstr "Još nema završenih zadataka."
 #: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:605
 #: src/Views/Project/Project.vala:727 src/Views/Project/Project.vala:618
 #: src/Views/Project/Project.vala:740 src/Views/Project/Project.vala:575
-#: src/Views/Project/Project.vala:697
+#: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:574
+#: src/Views/Project/Project.vala:696
 msgid "Delete All Completed Tasks"
 msgstr "Izbriši sve završene zadatke"
 
 #: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
 #: src/Views/Project/Project.vala:561 src/Views/Project/Project.vala:580
 #: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:621
-#: src/Views/Project/Project.vala:578
+#: src/Views/Project/Project.vala:578 src/Views/Project/Project.vala:577
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2157,7 +2171,7 @@ msgstr[2] ""
 #: src/Views/Today.vala:925 src/Views/Scheduled/Scheduled.vala:282
 #: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:735
 #: src/Views/Project/Project.vala:763 src/Views/Project/Project.vala:776
-#: src/Views/Project/Project.vala:733
+#: src/Views/Project/Project.vala:733 src/Views/Project/Project.vala:732
 msgid "Filter By"
 msgstr "Filtriraj po"
 
@@ -2174,6 +2188,8 @@ msgstr "Filtriraj po"
 #: src/Layouts/ItemRow.vala:1305 src/Views/Project/Project.vala:687
 #: src/Views/Project/Project.vala:885 src/Layouts/ItemRow.vala:1311
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:842
+#: src/Layouts/ItemRow.vala:1343 src/Views/Project/Project.vala:643
+#: src/Views/Project/Project.vala:841
 msgid "No Date"
 msgstr "Bez datuma"
 
@@ -2191,6 +2207,7 @@ msgstr "Sljedeći tjedan"
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1455
 #: src/Layouts/ItemRow.vala:1467 src/Layouts/ItemRow.vala:1473
+#: src/Layouts/ItemRow.vala:1505
 msgid "Change History"
 msgstr "Povijest promjena"
 
@@ -2251,6 +2268,7 @@ msgstr "Arhivirani projekti"
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
 #: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
 #: src/Views/Project/Project.vala:465 src/Views/Project/Project.vala:422
+#: src/Views/Project/Project.vala:421
 msgid "Manage Sections"
 msgstr "Upravljaj odjeljcima"
 
@@ -2268,6 +2286,7 @@ msgstr "Odjeljke može razvrstati povlačenjem i ispuštanjem"
 #: src/Views/Project/Project.vala:323 src/Views/Project/Project.vala:432
 #: src/Views/Project/Project.vala:463 src/Views/Project/Project.vala:280
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:420
+#: src/Views/Project/Project.vala:279 src/Views/Project/Project.vala:388
 msgid "New Section"
 msgstr "Novi odjeljak"
 
@@ -2918,6 +2937,7 @@ msgstr "Prilagođeni redoslijed razvrstavanja"
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
 #: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:621
 msgid "Alphabetically"
 msgstr "Abecednim redom"
 
@@ -3576,7 +3596,7 @@ msgstr "Novi projekt"
 #: src/Views/Project/Project.vala:395 src/Layouts/ProjectRow.vala:736
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
 #: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
-#: src/Views/Project/Project.vala:417
+#: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:416
 msgid "Edit Project"
 msgstr "Uredi projekt"
 
@@ -3635,6 +3655,7 @@ msgstr "Projekt je uspješno dodan!"
 #: src/Layouts/ItemRow.vala:1448 src/Layouts/ItemBoard.vala:866
 #: src/Layouts/ItemRow.vala:1308 src/Layouts/ItemRow.vala:1460
 #: src/Layouts/ItemRow.vala:1314 src/Layouts/ItemRow.vala:1466
+#: src/Layouts/ItemRow.vala:1346 src/Layouts/ItemRow.vala:1498
 msgid "Move"
 msgstr "Premjesti"
 
@@ -3693,7 +3714,8 @@ msgstr "Otvori/zatvori bočnu traku"
 #: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemBoard.vala:848
 #: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1303 src/Layouts/ItemRow.vala:1294
-#: src/Layouts/ItemRow.vala:1309
+#: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1326
+#: src/Layouts/ItemRow.vala:1341
 msgid "Unpin"
 msgstr "Otkvači"
 
@@ -3708,7 +3730,7 @@ msgstr "Završeno. Sljedeće pojavljivanje: %s"
 #: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
 #: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
-#: src/Layouts/ItemRow.vala:1317
+#: src/Layouts/ItemRow.vala:1317 src/Layouts/ItemRow.vala:1349
 msgid "Add Subtask"
 msgstr "Dodaj podzadatak"
 
@@ -3717,7 +3739,7 @@ msgstr "Dodaj podzadatak"
 #: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
 #: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
-#: src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1319 src/Layouts/ItemRow.vala:1351
 msgid "Edit"
 msgstr "Uredi"
 
@@ -3737,7 +3759,8 @@ msgstr "Uredi"
 #: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1314
 #: src/Layouts/ItemRow.vala:1459 src/Views/Project/Project.vala:461
 #: src/Layouts/ItemRow.vala:1320 src/Layouts/ItemRow.vala:1465
-#: src/Views/Project/Project.vala:418
+#: src/Views/Project/Project.vala:418 src/Layouts/ItemRow.vala:1352
+#: src/Layouts/ItemRow.vala:1497 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
@@ -3751,6 +3774,7 @@ msgstr "Dupliciraj"
 #: src/Layouts/ItemRow.vala:1452 src/Layouts/ItemBoard.vala:874
 #: src/Layouts/ItemRow.vala:1316 src/Layouts/ItemRow.vala:1464
 #: src/Layouts/ItemRow.vala:1322 src/Layouts/ItemRow.vala:1470
+#: src/Layouts/ItemRow.vala:1354 src/Layouts/ItemRow.vala:1502
 msgid "Delete Task"
 msgstr "Izbriši zadatak"
 
@@ -3760,7 +3784,8 @@ msgstr "Izbriši zadatak"
 #: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
 #: src/Layouts/ItemRow.vala:2032 src/Layouts/ItemBoard.vala:1212
 #: src/Layouts/ItemRow.vala:2044 src/Layouts/ItemBase.vala:103
-#: src/Layouts/ItemRow.vala:2050
+#: src/Layouts/ItemRow.vala:2050 src/Layouts/ItemBase.vala:149
+#: src/Layouts/ItemRow.vala:2082
 msgid "Order changed to 'Custom sort order'"
 msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
@@ -3769,7 +3794,7 @@ msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 #: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1721
 #: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
-#: src/Layouts/ItemRow.vala:1739
+#: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
 #, c-format
 msgid "%s was deleted"
 msgstr "%s je izbrisan"
@@ -3779,11 +3804,11 @@ msgstr "%s je izbrisan"
 #: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
 #: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemRow.vala:1722
 #: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
-#: src/Layouts/ItemRow.vala:1740
+#: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
 msgid "Undo"
 msgstr "Poništi"
 
-#: src/Layouts/ItemRow.vala:567
+#: src/Layouts/ItemRow.vala:567 src/Layouts/ItemRow.vala:571
 msgid "Add Subtasks"
 msgstr "Dodaj podzadatke"
 
@@ -3791,6 +3816,7 @@ msgstr "Dodaj podzadatke"
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
 #: src/Layouts/ItemRow.vala:1117 src/Layouts/ItemRow.vala:1123
+#: src/Layouts/ItemRow.vala:1155
 msgid "Hide Sub-tasks"
 msgstr "Sakrij podzadatke"
 
@@ -3798,6 +3824,7 @@ msgstr "Sakrij podzadatke"
 #: src/Layouts/ItemRow.vala:1086 src/Layouts/ItemRow.vala:1092
 #: src/Layouts/ItemRow.vala:1099 src/Layouts/ItemRow.vala:1105
 #: src/Layouts/ItemRow.vala:1117 src/Layouts/ItemRow.vala:1123
+#: src/Layouts/ItemRow.vala:1155
 msgid "Show Sub-tasks"
 msgstr "Prikaži podzadatke"
 
@@ -3809,6 +3836,7 @@ msgstr "Prikaži podzadatke"
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
 #: src/Layouts/ItemRow.vala:1301 src/Layouts/ItemRow.vala:1349
 #: src/Layouts/ItemRow.vala:1307 src/Layouts/ItemRow.vala:1355
+#: src/Layouts/ItemRow.vala:1339 src/Layouts/ItemRow.vala:1387
 msgid "Pick a Date"
 msgstr ""
 
@@ -3816,7 +3844,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1455
-#: src/Layouts/ItemRow.vala:1461
+#: src/Layouts/ItemRow.vala:1461 src/Layouts/ItemRow.vala:1493
 msgid "Use as a Note"
 msgstr "Koristi kao bilješku"
 
@@ -3826,6 +3854,7 @@ msgstr "Koristi kao bilješku"
 #: src/Widgets/MultiSelectToolbar.vala:338 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Widgets/MultiSelectToolbar.vala:344
 #: src/Layouts/ItemRow.vala:1458 src/Layouts/ItemRow.vala:1464
+#: src/Layouts/ItemRow.vala:1496
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u međuspremnik"
 
@@ -3833,7 +3862,7 @@ msgstr "Kopiraj u međuspremnik"
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1461
-#: src/Layouts/ItemRow.vala:1467
+#: src/Layouts/ItemRow.vala:1467 src/Layouts/ItemRow.vala:1499
 msgid "Export as .ics"
 msgstr "Izvezi kao .ics"
 
@@ -3841,7 +3870,7 @@ msgstr "Izvezi kao .ics"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1438
 #: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemRow.vala:1451
 #: src/Layouts/ItemRow.vala:1457 src/Layouts/ItemRow.vala:1469
-#: src/Layouts/ItemRow.vala:1475
+#: src/Layouts/ItemRow.vala:1475 src/Layouts/ItemRow.vala:1507
 #, c-format
 msgid "Updated: %s"
 msgstr ""
@@ -3850,7 +3879,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemRow.vala:1453
 #: src/Layouts/ItemRow.vala:1459 src/Layouts/ItemRow.vala:1471
-#: src/Layouts/ItemRow.vala:1477
+#: src/Layouts/ItemRow.vala:1477 src/Layouts/ItemRow.vala:1509
 #, c-format
 msgid "Created: %s"
 msgstr ""
@@ -3859,6 +3888,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1678 src/Layouts/ItemRow.vala:1684
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemRow.vala:1697
 #: src/Layouts/ItemRow.vala:1709 src/Layouts/ItemRow.vala:1715
+#: src/Layouts/ItemRow.vala:1747
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -3867,7 +3897,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1866 src/Layouts/ItemRow.vala:1880
 #: src/Layouts/ItemRow.vala:1887 src/Layouts/ItemRow.vala:1893
 #: src/Layouts/ItemRow.vala:1894 src/Layouts/ItemRow.vala:1906
-#: src/Layouts/ItemRow.vala:1912
+#: src/Layouts/ItemRow.vala:1912 src/Layouts/ItemRow.vala:1944
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3897,6 +3927,7 @@ msgstr "Stvarno želiš izbrisati?"
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
 #: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:617
 msgid "Sorting"
 msgstr "Razvrstavanje"
 
@@ -3910,6 +3941,7 @@ msgstr ""
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:625
+#: src/Views/Project/Project.vala:624
 msgid "Date Added"
 msgstr "Datum dodavanja"
 
@@ -3919,20 +3951,21 @@ msgstr "Datum dodavanja"
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 #: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:626
+#: src/Views/Project/Project.vala:625
 msgid "Date Modified"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
 #: src/Views/Project/Project.vala:612 src/Views/Project/Project.vala:631
 #: src/Views/Project/Project.vala:659 src/Views/Project/Project.vala:672
-#: src/Views/Project/Project.vala:629
+#: src/Views/Project/Project.vala:629 src/Views/Project/Project.vala:628
 msgid "Ascending Order"
 msgstr "Uzlazni redoslijed"
 
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:637
 #: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:678
-#: src/Views/Project/Project.vala:635
+#: src/Views/Project/Project.vala:635 src/Views/Project/Project.vala:634
 msgid "Duedate"
 msgstr "Datum roka"
 
@@ -3940,6 +3973,7 @@ msgstr "Datum roka"
 #: src/Views/Project/Project.vala:611 src/Views/Project/Project.vala:621
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:668
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:638
+#: src/Views/Project/Project.vala:637
 msgid "All (default)"
 msgstr "Sve (standardno)"
 
@@ -3950,6 +3984,7 @@ msgstr "Sve (standardno)"
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
 #: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:834
+#: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
 msgid "This Week"
 msgstr "Ovaj tjedan"
 
@@ -3960,6 +3995,7 @@ msgstr "Ovaj tjedan"
 #: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
 #: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:836
+#: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
 msgid "Next 7 Days"
 msgstr "Sljedećih 7 dana"
 
@@ -3970,6 +4006,7 @@ msgstr "Sljedećih 7 dana"
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
 #: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:838
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
 msgid "This Month"
 msgstr "Ovaj mjesec"
 
@@ -3980,6 +4017,7 @@ msgstr "Ovaj mjesec"
 #: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
 #: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:840
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
 msgid "Next 30 Days"
 msgstr "Sljedećih 30 dana"
 
@@ -3989,6 +4027,7 @@ msgstr "Sljedećih 30 dana"
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
 #: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:693 src/Views/Project/Project.vala:650
+#: src/Views/Project/Project.vala:649
 msgid "P1"
 msgstr "P1"
 
@@ -3998,6 +4037,7 @@ msgstr "P1"
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
 #: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
 #: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:656
+#: src/Views/Project/Project.vala:655
 msgid "P2"
 msgstr "P2"
 
@@ -4007,6 +4047,7 @@ msgstr "P2"
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
 #: src/Views/Project/Project.vala:705 src/Views/Project/Project.vala:662
+#: src/Views/Project/Project.vala:661
 msgid "P3"
 msgstr "P3"
 
@@ -4016,6 +4057,7 @@ msgstr "P3"
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
 #: src/Views/Project/Project.vala:711 src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:667
 msgid "P4"
 msgstr "P4"
 
@@ -4025,13 +4067,14 @@ msgstr "P4"
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
 #: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
 #: src/Views/Project/Project.vala:718 src/Views/Project/Project.vala:675
+#: src/Views/Project/Project.vala:674
 msgid "Filter by Labels"
 msgstr "Filtriraj po etiketama"
 
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
 #: src/Views/Project/Project.vala:707 src/Views/Project/Project.vala:726
 #: src/Views/Project/Project.vala:754 src/Views/Project/Project.vala:767
-#: src/Views/Project/Project.vala:724
+#: src/Views/Project/Project.vala:724 src/Views/Project/Project.vala:723
 msgid "Sort By"
 msgstr "Razvrstaj po"
 
@@ -4063,7 +4106,7 @@ msgstr "Osvježi"
 #: src/Widgets/ProjectItemRow.vala:154 src/Layouts/ProjectRow.vala:741
 #: src/Views/Project/Project.vala:413 src/Views/Project/Project.vala:432
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
-#: src/Views/Project/Project.vala:430
+#: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:429
 msgid "Delete Project"
 msgstr "Izbriši projekt"
 
@@ -4195,22 +4238,22 @@ msgstr "Ups! Nešto se dogodilo"
 
 #: src/MainWindow.vala:980 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:1002 src/MainWindow.vala:1010 src/MainWindow.vala:1008
-#: src/MainWindow.vala:1028
+#: src/MainWindow.vala:1028 src/MainWindow.vala:1032
 msgid "Task completed"
 msgstr "Zadatak završen"
 
 #: src/MainWindow.vala:981 src/MainWindow.vala:1003 src/MainWindow.vala:1011
-#: src/MainWindow.vala:1009 src/MainWindow.vala:1029
+#: src/MainWindow.vala:1009 src/MainWindow.vala:1029 src/MainWindow.vala:1033
 msgid "View"
 msgstr "Prikaz"
 
 #: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
-#: src/MainWindow.vala:1047 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1047 src/MainWindow.vala:1067 src/MainWindow.vala:1071
 msgid "Database Integrity Check Failed"
 msgstr "Provjera integriteta baze podataka nije uspjela"
 
 #: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
-#: src/MainWindow.vala:1048 src/MainWindow.vala:1068
+#: src/MainWindow.vala:1048 src/MainWindow.vala:1068 src/MainWindow.vala:1072
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4234,7 +4277,7 @@ msgstr ""
 "sigurnosne kopije. Hvala na strpljenju"
 
 #: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
-#: src/MainWindow.vala:1050 src/MainWindow.vala:1070
+#: src/MainWindow.vala:1050 src/MainWindow.vala:1070 src/MainWindow.vala:1074
 msgid "Reset Database"
 msgstr "Resetiraj bazu podataka"
 
@@ -4433,12 +4476,14 @@ msgstr "Radnje projekta"
 #: src/Views/Project/Project.vala:257 src/Views/Project/Project.vala:262
 #: src/Views/Project/Project.vala:281 src/Views/Project/Project.vala:309
 #: src/Views/Project/Project.vala:322 src/Views/Project/Project.vala:279
+#: src/Views/Project/Project.vala:278
 msgid "New Task"
 msgstr "Novi zadatak"
 
 #: src/Views/Project/Project.vala:365 src/Views/Project/Project.vala:370
 #: src/Views/Project/Project.vala:389 src/Views/Project/Project.vala:417
 #: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:387
+#: src/Views/Project/Project.vala:386
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
@@ -4448,18 +4493,21 @@ msgstr ""
 #: src/Views/Project/Project.vala:449 src/Views/Project/Project.vala:481
 #: src/Views/Project/Project.vala:462 src/Views/Project/Project.vala:494
 #: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:451
+#: src/Views/Project/Project.vala:418 src/Views/Project/Project.vala:450
 msgid "Project Deadline"
 msgstr "Rok projekta"
 
 #: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:407
 #: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:454
 #: src/Views/Project/Project.vala:467 src/Views/Project/Project.vala:424
+#: src/Views/Project/Project.vala:423
 msgid "Select"
 msgstr "Odaberi"
 
 #: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:408
 #: src/Views/Project/Project.vala:427 src/Views/Project/Project.vala:455
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:425
+#: src/Views/Project/Project.vala:424
 msgid "Paste"
 msgstr "Umetni"
 
@@ -4469,30 +4517,35 @@ msgstr "Umetni"
 #: src/Views/Project/Project.vala:456 src/Views/Project/Project.vala:575
 #: src/Views/Project/Project.vala:469 src/Views/Project/Project.vala:588
 #: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:545
+#: src/Views/Project/Project.vala:425 src/Views/Project/Project.vala:544
 msgid "Expand All"
 msgstr "Proširi sve"
 
 #: src/Views/Project/Project.vala:527 src/Views/Project/Project.vala:532
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:579
 #: src/Views/Project/Project.vala:592 src/Views/Project/Project.vala:549
+#: src/Views/Project/Project.vala:548
 msgid "Collapse All"
 msgstr "Sažmi sve"
 
 #: src/Views/Project/Project.vala:573 src/Views/Project/Project.vala:583
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:630
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:600
+#: src/Views/Project/Project.vala:599
 msgid "List"
 msgstr "Popis"
 
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:589
 #: src/Views/Project/Project.vala:608 src/Views/Project/Project.vala:636
 #: src/Views/Project/Project.vala:649 src/Views/Project/Project.vala:606
+#: src/Views/Project/Project.vala:605
 msgid "Board"
 msgstr "Ploča"
 
 #: src/Views/Project/Project.vala:594 src/Views/Project/Project.vala:604
 #: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:651
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:621
+#: src/Views/Project/Project.vala:620
 msgid "Custom sort order"
 msgstr "Prilagođeni redoslijed razvrstavanja"
 
@@ -4500,6 +4553,7 @@ msgstr "Prilagođeni redoslijed razvrstavanja"
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
 #: src/Views/Project/Project.vala:722 src/Views/Project/Project.vala:679
+#: src/Views/Project/Project.vala:678
 msgid "Show Completed"
 msgstr "Prikaži završene"
 
@@ -4507,12 +4561,14 @@ msgstr "Prikaži završene"
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
 #: src/Views/Project/Project.vala:723 src/Views/Project/Project.vala:680
+#: src/Views/Project/Project.vala:679
 msgid "Display completed tasks in the list"
 msgstr "Prikaži završene zadatke u popisu"
 
 #: src/Views/Project/Project.vala:659 src/Views/Project/Project.vala:669
 #: src/Views/Project/Project.vala:688 src/Views/Project/Project.vala:716
 #: src/Views/Project/Project.vala:729 src/Views/Project/Project.vala:686
+#: src/Views/Project/Project.vala:685
 msgid "Search completed tasks"
 msgstr "Traži dovršene zadatke"
 
@@ -4929,28 +4985,28 @@ msgstr "Stvori novi odjeljak u projektu"
 
 #: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
 #: data/resources/ui/shortcuts.ui:93 data/resources/ui/shortcuts.ui:99
-#: data/resources/ui/shortcuts.ui:105
+#: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Traži"
 
 #: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:103
-#: data/resources/ui/shortcuts.ui:109
+#: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:133
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Otvori brzo pronalaženje"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:111
-#: data/resources/ui/shortcuts.ui:117
+#: data/resources/ui/shortcuts.ui:117 data/resources/ui/shortcuts.ui:141
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Upravljanje prozorima"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:115
-#: data/resources/ui/shortcuts.ui:121
+#: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:145
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Zatvori aplikaciju"
@@ -4958,6 +5014,7 @@ msgstr "Zatvori aplikaciju"
 #: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
 #: data/resources/ui/shortcuts.ui:116 data/resources/ui/shortcuts.ui:122
 #: data/resources/ui/shortcuts.ui:128 data/resources/ui/shortcuts.ui:134
+#: data/resources/ui/shortcuts.ui:158
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Otvori osobitosti"
@@ -4965,6 +5022,7 @@ msgstr "Otvori osobitosti"
 #: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
 #: data/resources/ui/shortcuts.ui:123 data/resources/ui/shortcuts.ui:129
 #: data/resources/ui/shortcuts.ui:135 data/resources/ui/shortcuts.ui:141
+#: data/resources/ui/shortcuts.ui:165
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Uključi/Isključi bočnu traku"
@@ -4972,6 +5030,7 @@ msgstr "Uključi/Isključi bočnu traku"
 #: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
 #: data/resources/ui/shortcuts.ui:130 data/resources/ui/shortcuts.ui:136
 #: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:172
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Otvori tipkovne prečace"
@@ -4979,6 +5038,7 @@ msgstr "Otvori tipkovne prečace"
 #: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
 #: data/resources/ui/shortcuts.ui:138 data/resources/ui/shortcuts.ui:144
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:180
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Navigacija"
@@ -4986,6 +5046,7 @@ msgstr "Navigacija"
 #: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
 #: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
 #: data/resources/ui/shortcuts.ui:154 data/resources/ui/shortcuts.ui:160
+#: data/resources/ui/shortcuts.ui:184
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Otvori početnu stranicu"
@@ -4993,6 +5054,7 @@ msgstr "Otvori početnu stranicu"
 #: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
 #: data/resources/ui/shortcuts.ui:149 data/resources/ui/shortcuts.ui:155
 #: data/resources/ui/shortcuts.ui:161 data/resources/ui/shortcuts.ui:167
+#: data/resources/ui/shortcuts.ui:191
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Otvori ulazni sandučić"
@@ -5000,6 +5062,7 @@ msgstr "Otvori ulazni sandučić"
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
 #: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
 #: data/resources/ui/shortcuts.ui:168 data/resources/ui/shortcuts.ui:174
+#: data/resources/ui/shortcuts.ui:198
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Otvori danas"
@@ -5007,6 +5070,7 @@ msgstr "Otvori danas"
 #: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
 #: data/resources/ui/shortcuts.ui:163 data/resources/ui/shortcuts.ui:169
 #: data/resources/ui/shortcuts.ui:175 data/resources/ui/shortcuts.ui:181
+#: data/resources/ui/shortcuts.ui:205
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Otvori zakazano"
@@ -5014,6 +5078,7 @@ msgstr "Otvori zakazano"
 #: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
 #: data/resources/ui/shortcuts.ui:170 data/resources/ui/shortcuts.ui:176
 #: data/resources/ui/shortcuts.ui:182 data/resources/ui/shortcuts.ui:188
+#: data/resources/ui/shortcuts.ui:212
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Otvori etikete"
@@ -5021,6 +5086,7 @@ msgstr "Otvori etikete"
 #: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
 #: data/resources/ui/shortcuts.ui:177 data/resources/ui/shortcuts.ui:183
 #: data/resources/ui/shortcuts.ui:189 data/resources/ui/shortcuts.ui:195
+#: data/resources/ui/shortcuts.ui:219
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Otvori oglasnu ploču"
@@ -5028,6 +5094,7 @@ msgstr "Otvori oglasnu ploču"
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 #: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
 #: data/resources/ui/shortcuts.ui:196 data/resources/ui/shortcuts.ui:202
+#: data/resources/ui/shortcuts.ui:226
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
@@ -5035,6 +5102,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 #: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
 #: data/resources/ui/shortcuts.ui:203 data/resources/ui/shortcuts.ui:209
+#: data/resources/ui/shortcuts.ui:233
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
@@ -5042,6 +5110,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 #: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
 #: data/resources/ui/shortcuts.ui:210 data/resources/ui/shortcuts.ui:216
+#: data/resources/ui/shortcuts.ui:240
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
@@ -5142,48 +5211,49 @@ msgstr[2] ""
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
+#: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
-#: data/resources/ui/shortcuts.ui:55
+#: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
-#: data/resources/ui/shortcuts.ui:69
+#: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
-#: data/resources/ui/shortcuts.ui:73
+#: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
-#: data/resources/ui/shortcuts.ui:79
+#: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
-#: data/resources/ui/shortcuts.ui:85
+#: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
-#: data/resources/ui/shortcuts.ui:91
+#: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
-#: data/resources/ui/shortcuts.ui:97
+#: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
@@ -5194,6 +5264,7 @@ msgid "Undo the Last Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
+#: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
 msgstr ""
@@ -5201,6 +5272,26 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:55
+msgctxt "shortcut window"
+msgid "Move Between Tasks in a Project"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:61
+msgctxt "shortcut window"
+msgid "Move Between Board Columns"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:67
+msgctxt "shortcut window"
+msgid "Open the Focused Task"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:73
+msgctxt "shortcut window"
+msgid "Complete the Focused Task"
 msgstr ""
 
 #~ msgid ""

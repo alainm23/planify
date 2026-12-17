@@ -182,6 +182,7 @@ src/Views/Label/Labels.vala
 src/Views/Project/Board.vala
 src/Views/Project/List.vala
 src/Views/Project/Project.vala
+src/Views/Project/ProjectShortcuts.vala
 src/Views/Scheduled/Scheduled.vala
 src/Views/Scheduled/ScheduledDay.vala
 src/Views/Scheduled/ScheduledMonth.vala

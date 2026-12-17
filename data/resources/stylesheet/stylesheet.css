@@ -786,6 +786,15 @@ checkbutton.theme-selector radio:checked {
     border-radius: 12px;
 }
 
+.board-item {
+    border-radius: 12px;
+}
+
+.board-item:focus-visible .task-item {
+    box-shadow: 0 0 0 2px alpha(@accent_color, 0.7);
+    border-radius: 9px;
+}
+
 .task-item.complete {
     background-color: @selected_color;
     animation: complete-pulse 500ms cubic-bezier(0.4, 0.0, 0.2, 1);
