@@ -312,7 +312,41 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
     }
 
+    private void test_batch_imports_absolute_reminders () {
+        ScratchDatabase.open ();
+        var store = Services.Store.instance ();
+        var db = Services.Database.get_default ();
+        var project = new Objects.Project ();
+        project.id = "alarm-batch-project";
+        project.backend_type = SourceType.CALDAV;
+        store.insert_project (project);
+        int queued = db.get_all_queue ().size;
+
+        string alarm = "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Test\r\n" +
+            "TRIGGER;VALUE=DATE-TIME:20990102T100000Z\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar ("DUE:20990102T120000Z\r\n" + alarm + alarm +
+            alarm.replace ("2099", "2000") +
+            "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT5M\r\nACTION:DISPLAY\r\nDESCRIPTION:Test\r\nEND:VALARM\r\n"),
+            "alarm-batch-task");
+        var item = new Objects.Item.from_vtodo (data, "https://example.invalid/alarm.ics", project.id);
+        var batch = new Gee.ArrayList<Objects.Item> ();
+        batch.add (item);
+        project.add_items_batched (batch);
+
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 1);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var reminder = item.reminders[0];
+        assert_true (reminder.reminder_type == ReminderType.ABSOLUTE);
+        assert_cmpstr (reminder.datetime.to_utc ().format ("%Y%m%dT%H%M%SZ"), CompareOperator.EQ, "20990102T100000Z");
+        assert_true (item.calendar_data.contains ("TRIGGER;RELATED=END:-PT5M"));
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 1);
+        assert_cmpstr (item.reminders[0].id, CompareOperator.EQ, reminder.id);
+        assert_cmpint (db.get_all_queue ().size, CompareOperator.EQ, queued);
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/batch_imports_absolute_reminders", test_batch_imports_absolute_reminders);
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",
             test_reads_start_and_due_as_date_and_deadline);
         Test.add_func ("/core/caldav_roundtrip/due_from_other_apps_stays_the_date", test_due_from_other_apps_stays_the_date);
