@@ -39,6 +39,7 @@ int main (string[] args) {
     Planify.Tests.DeleteCompletedTasks.register_tests ();
     Planify.Tests.DeleteAsync.register_tests ();
     Planify.Tests.SectionCache.register_tests ();
+    Planify.Tests.CalDAVCompletion.register_tests ();
     Planify.Tests.CalDAVRoundtrip.register_tests ();
     Planify.Tests.RecurringDeadline.register_tests ();
     Planify.Tests.Store.register_tests ();
