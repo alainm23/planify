@@ -96,7 +96,7 @@ msgstr[1] "Elke %d jaren"
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:477
+#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:498
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:46
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:43
 msgid "CalDAV"
@@ -588,28 +588,38 @@ msgstr "Tip"
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Combineer sneltoetsen in het titelveld om het aanmaken te versnellen"
 
-#: core/Services/CalDAV/CalDAVClient.vala:130
+#: core/Services/CalDAV/CalDAVClient.vala:81
+msgid "Task ID conflict"
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:82
+msgid ""
+"Some tasks share an identifier with another task. Planify kept the existing "
+"tasks and will retry on the next sync."
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
 "Kon de server niet bereiken. Controleer de verbinding en probeer opnieuw."
 
-#: core/Services/CalDAV/CalDAVClient.vala:665
+#: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
 msgid "Loading tasks for %s…"
 msgstr "Taken van %s worden geladen…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:676
-#: core/Services/CalDAV/CalDAVClient.vala:702
+#: core/Services/CalDAV/CalDAVClient.vala:705
+#: core/Services/CalDAV/CalDAVClient.vala:730
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr "Taken geladen voor %s…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:695
+#: core/Services/CalDAV/CalDAVClient.vala:723
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr "Taak %d van de %d synchroniseren"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1224
+#: core/Services/CalDAV/CalDAVClient.vala:1325
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -617,7 +627,7 @@ msgstr ""
 "Deze server staat het aanmaken van projecten via CalDAV niet toe. Om dit te "
 "doen kunt u de website van uw kalender provider gebruiken."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1296
+#: core/Services/CalDAV/CalDAVClient.vala:1397
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -625,7 +635,7 @@ msgstr ""
 "Deze server staat het verwijderen van projected via CalDAV niet toe. Om dit "
 "te doen kunt u de website van uw kalender provider gebruiken."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1300
+#: core/Services/CalDAV/CalDAVClient.vala:1401
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -633,15 +643,15 @@ msgstr ""
 "Deze server ondersteunt het verwijderen van projecten via CalDAV niet. "
 "Verwijder het project handmatig van de server."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1359
-#: core/Services/CalDAV/CalDAVClient.vala:1414
+#: core/Services/CalDAV/CalDAVClient.vala:1460
+#: core/Services/CalDAV/CalDAVClient.vala:1515
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 "De taak is aangepast op een ander apparaat. Synchroniseer voor de nieuwste "
 "versie."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1465
+#: core/Services/CalDAV/CalDAVClient.vala:1566
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
@@ -671,16 +681,16 @@ msgstr "Sync wordt gestart…"
 msgid "Syncing %s…"
 msgstr "%s Synchroniseren…"
 
-#: core/Services/CalDAV/Core.vala:312
+#: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
 msgstr "Synchronisatie voltooid"
 
-#: core/Services/CalDAV/Core.vala:372
+#: core/Services/CalDAV/Core.vala:379
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Aanmelding Verlopen"
 
-#: core/Services/CalDAV/Core.vala:373
+#: core/Services/CalDAV/Core.vala:380
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -688,11 +698,11 @@ msgstr ""
 "Uw sessie is verlopen. Verwijder en voeg uw account opnieuw toe via de "
 "Voorkeuren."
 
-#: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
+#: core/Services/CalDAV/Core.vala:387 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
 msgstr "Te Veel Verzoeken"
 
-#: core/Services/CalDAV/Core.vala:381
+#: core/Services/CalDAV/Core.vala:388
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
