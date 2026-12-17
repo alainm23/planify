@@ -124,6 +124,7 @@ msgstr "Облако Nextcloud"
 #: core/Services/CalDAV/CalDAVClient.vala:309
 #: core/Services/CalDAV/CalDAVClient.vala:392
 #: core/Services/CalDAV/CalDAVClient.vala:477
+#: core/Services/CalDAV/CalDAVClient.vala:498
 msgid "CalDAV"
 msgstr "Протокол CalDAV"
 
@@ -1003,6 +1004,7 @@ msgstr "Комбинируйте ярлыки в поле заголовка д�
 #: core/Services/CalDAV/CalDAVClient.vala:488
 #: core/Services/CalDAV/CalDAVClient.vala:571
 #: core/Services/CalDAV/CalDAVClient.vala:665
+#: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
 msgid "Loading tasks for %s…"
 msgstr "Загрузка задач для %s…"
@@ -1017,6 +1019,8 @@ msgstr "Загрузка задач для %s…"
 #: core/Services/CalDAV/CalDAVClient.vala:608
 #: core/Services/CalDAV/CalDAVClient.vala:676
 #: core/Services/CalDAV/CalDAVClient.vala:702
+#: core/Services/CalDAV/CalDAVClient.vala:705
+#: core/Services/CalDAV/CalDAVClient.vala:730
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr "Загружено задач для %s…"
@@ -1026,6 +1030,7 @@ msgstr "Загружено задач для %s…"
 #: core/Services/CalDAV/CalDAVClient.vala:518
 #: core/Services/CalDAV/CalDAVClient.vala:601
 #: core/Services/CalDAV/CalDAVClient.vala:695
+#: core/Services/CalDAV/CalDAVClient.vala:723
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr "Синхронизировано %d задач из %d"
@@ -1042,6 +1047,7 @@ msgstr "Синхронизировано %d задач из %d"
 #: core/Services/CalDAV/CalDAVClient.vala:1190
 #: core/Services/CalDAV/CalDAVClient.vala:1198
 #: core/Services/CalDAV/CalDAVClient.vala:1224
+#: core/Services/CalDAV/CalDAVClient.vala:1325
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -1062,6 +1068,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1262
 #: core/Services/CalDAV/CalDAVClient.vala:1270
 #: core/Services/CalDAV/CalDAVClient.vala:1296
+#: core/Services/CalDAV/CalDAVClient.vala:1397
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -1082,6 +1089,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1266
 #: core/Services/CalDAV/CalDAVClient.vala:1274
 #: core/Services/CalDAV/CalDAVClient.vala:1300
+#: core/Services/CalDAV/CalDAVClient.vala:1401
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -1115,6 +1123,8 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1388
 #: core/Services/CalDAV/CalDAVClient.vala:1359
 #: core/Services/CalDAV/CalDAVClient.vala:1414
+#: core/Services/CalDAV/CalDAVClient.vala:1460
+#: core/Services/CalDAV/CalDAVClient.vala:1515
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
@@ -1146,6 +1156,7 @@ msgstr "Синхронизация %s…"
 
 #: core/Services/CalDAV/Core.vala:274 core/Services/CalDAV/Core.vala:300
 #: core/Services/CalDAV/Core.vala:302 core/Services/CalDAV/Core.vala:312
+#: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
 msgstr "Синхронизация завершена"
 
@@ -1159,12 +1170,14 @@ msgstr "Синхронизация завершена"
 #: core/Services/GoogleTasks/GoogleTasks.vala:589
 #: core/Services/GoogleTasks/GoogleTasks.vala:647
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
+#: core/Services/CalDAV/Core.vala:379
 msgid "Authentication Expired"
 msgstr "Срок действия аутентификации истёк"
 
 #: core/Services/CalDAV/Core.vala:325 core/Services/CalDAV/Core.vala:351
 #: core/Services/CalDAV/Core.vala:360 core/Services/CalDAV/Core.vala:370
 #: core/Services/CalDAV/Core.vala:374 core/Services/CalDAV/Core.vala:373
+#: core/Services/CalDAV/Core.vala:380
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -1177,13 +1190,14 @@ msgstr ""
 #: core/Services/Todoist/Todoist.vala:152
 #: core/Services/Todoist/Todoist.vala:154
 #: core/Services/Todoist/Todoist.vala:157 core/Services/CalDAV/Core.vala:381
-#: core/Services/CalDAV/Core.vala:380
+#: core/Services/CalDAV/Core.vala:380 core/Services/CalDAV/Core.vala:387
 msgid "Too Many Requests"
 msgstr "Слишком много запросов"
 
 #: core/Services/CalDAV/Core.vala:333 core/Services/CalDAV/Core.vala:359
 #: core/Services/CalDAV/Core.vala:368 core/Services/CalDAV/Core.vala:378
 #: core/Services/CalDAV/Core.vala:382 core/Services/CalDAV/Core.vala:381
+#: core/Services/CalDAV/Core.vala:388
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
@@ -6779,6 +6793,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:72
 #: core/Services/CalDAV/CalDAVClient.vala:89
 #: core/Services/CalDAV/CalDAVClient.vala:130
+#: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
 
@@ -6853,6 +6868,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1431
 #: core/Services/CalDAV/CalDAVClient.vala:1439
 #: core/Services/CalDAV/CalDAVClient.vala:1465
+#: core/Services/CalDAV/CalDAVClient.vala:1566
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
@@ -7072,6 +7088,16 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:81
+msgid "Task ID conflict"
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:82
+msgid ""
+"Some tasks share an identifier with another task. Planify kept the existing "
+"tasks and will retry on the next sync."
 msgstr ""
 
 # # c-format

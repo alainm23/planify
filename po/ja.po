@@ -94,7 +94,7 @@ msgstr[0] "%d 年ごと"
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:477
+#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:498
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:46
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:43
 msgid "CalDAV"
@@ -630,52 +630,62 @@ msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 "素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
 
-#: core/Services/CalDAV/CalDAVClient.vala:130
+#: core/Services/CalDAV/CalDAVClient.vala:81
+msgid "Task ID conflict"
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:82
+msgid ""
+"Some tasks share an identifier with another task. Planify kept the existing "
+"tasks and will retry on the next sync."
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
 "サーバーに到達できませんでした。接続状態を確認したうえで再度お試しください。"
 
-#: core/Services/CalDAV/CalDAVClient.vala:665
+#: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
 msgid "Loading tasks for %s…"
 msgstr "%s のタスクを読み込み中…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:676
-#: core/Services/CalDAV/CalDAVClient.vala:702
+#: core/Services/CalDAV/CalDAVClient.vala:705
+#: core/Services/CalDAV/CalDAVClient.vala:730
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr "%s のタスクを読み込みました…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:695
+#: core/Services/CalDAV/CalDAVClient.vala:723
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr "タスク %d / %d を同期中"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1224
+#: core/Services/CalDAV/CalDAVClient.vala:1325
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:1296
+#: core/Services/CalDAV/CalDAVClient.vala:1397
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:1300
+#: core/Services/CalDAV/CalDAVClient.vala:1401
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:1359
-#: core/Services/CalDAV/CalDAVClient.vala:1414
+#: core/Services/CalDAV/CalDAVClient.vala:1460
+#: core/Services/CalDAV/CalDAVClient.vala:1515
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:1465
+#: core/Services/CalDAV/CalDAVClient.vala:1566
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
@@ -705,16 +715,16 @@ msgstr "同期を開始しています…"
 msgid "Syncing %s…"
 msgstr "%s を同期しています…"
 
-#: core/Services/CalDAV/Core.vala:312
+#: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
 msgstr "同期が完了しました"
 
-#: core/Services/CalDAV/Core.vala:372
+#: core/Services/CalDAV/Core.vala:379
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "認証期限切れ"
 
-#: core/Services/CalDAV/Core.vala:373
+#: core/Services/CalDAV/Core.vala:380
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
@@ -722,11 +732,11 @@ msgstr ""
 "セッションの期限が切れています。“設定”から、アカウントを一度削除して再度追加"
 "してください。"
 
-#: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
+#: core/Services/CalDAV/Core.vala:387 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
 msgstr "リクエストが多すぎます"
 
-#: core/Services/CalDAV/Core.vala:381
+#: core/Services/CalDAV/Core.vala:388
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
