@@ -333,23 +333,23 @@ msgstr "белгі жоқ"
 msgid "unlabeled"
 msgstr "белгісіз"
 
-#: core/Objects/Item.vala:1984 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1985 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2009
+#: core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "Тапсырма буферге көшірілді"
 
-#: core/Objects/Item.vala:2026
+#: core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2503 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2504 core/Utils/Util.vala:937
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "Тапсырма %s дегенге жылжытылды"
@@ -359,7 +359,7 @@ msgstr "Тапсырма %s дегенге жылжытылды"
 msgid "Delete Label %s"
 msgstr "%s белгісін жою"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -367,8 +367,8 @@ msgstr "%s белгісін жою"
 msgid "This can not be undone"
 msgstr "Бұны қайтаруға болмайды"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:930
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -389,7 +389,7 @@ msgstr "Бұны қайтаруға болмайды"
 msgid "Cancel"
 msgstr "Болдырмау"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:931
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -402,25 +402,25 @@ msgstr "Болдырмау"
 msgid "Delete"
 msgstr "Жою"
 
-#: core/Objects/Project.vala:890
+#: core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "Жоба буферге көшірілді."
 
-#: core/Objects/Project.vala:926
+#: core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "%s жобасын жою керек пе?"
 
-#: core/Objects/Project.vala:988 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Мұрағаттау керек пе?"
 
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Бұл %s және оның барлық тапсырмаларын мұрағаттайды."
 
-#: core/Objects/Project.vala:993 core/Objects/Section.vala:501
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"

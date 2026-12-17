@@ -327,24 +327,24 @@ msgstr "라벨 없음"
 msgid "unlabeled"
 msgstr "라벨 없음"
 
-#: core/Objects/Item.vala:1984 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1985 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2009
+#: core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "작업이 클립보드에 복사되었습니다"
 
-#: core/Objects/Item.vala:2026
+#: core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2503 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2504 core/Utils/Util.vala:937
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "작업이 %s(으)로 이동되었습니다"
@@ -355,7 +355,7 @@ msgstr "작업이 %s(으)로 이동되었습니다"
 msgid "Delete Label %s"
 msgstr "라벨 %s 삭제"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -363,8 +363,8 @@ msgstr "라벨 %s 삭제"
 msgid "This can not be undone"
 msgstr "이 작업은 취소할 수 없습니다"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:930
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -385,7 +385,7 @@ msgstr "이 작업은 취소할 수 없습니다"
 msgid "Cancel"
 msgstr "취소"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:931
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -398,27 +398,27 @@ msgstr "취소"
 msgid "Delete"
 msgstr "삭제"
 
-#: core/Objects/Project.vala:890
+#: core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "프로젝트가 클립보드에 복사되었습니다."
 
 # # c-format
-#: core/Objects/Project.vala:926
+#: core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "프로젝트 %s을(를) 삭제하시겠습니까?"
 
-#: core/Objects/Project.vala:988 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "보관하시겠습니까?"
 
 # # c-format
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s 및 모든 작업이 보관됩니다."
 
-#: core/Objects/Project.vala:993 core/Objects/Section.vala:501
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"

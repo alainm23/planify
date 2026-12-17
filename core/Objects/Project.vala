@@ -633,7 +633,10 @@ public class Objects.Project : Objects.BaseObject {
             return_value = get_item (new_item.id);
             if (return_value == null) {
                 new_item.set_project (this);
-                add_item (new_item);
+                // A child waiting for its parent is not a project root.
+                if (!new_item.has_parent) {
+                    add_item (new_item);
+                }
                 Services.Store.instance ().insert_item (new_item, insert);
                 return_value = new_item;
             }

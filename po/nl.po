@@ -421,6 +421,7 @@ msgstr "ongelabeld"
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
 #: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
+#: core/Objects/Item.vala:1985
 msgid "Deadline:"
 msgstr "Deadline:"
 
@@ -428,7 +429,7 @@ msgstr "Deadline:"
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
 #: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
-#: core/Objects/Item.vala:2009
+#: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "Taak gekopieerd naar klembord"
 
@@ -436,7 +437,7 @@ msgstr "Taak gekopieerd naar klembord"
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
 #: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
-#: core/Objects/Item.vala:2026
+#: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr "iCalendar Bestanden"
 
@@ -444,7 +445,7 @@ msgstr "iCalendar Bestanden"
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
 #: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr "Taak succesvol geëxporteerd"
 
@@ -457,6 +458,7 @@ msgstr "Taak succesvol geëxporteerd"
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
 #: core/Objects/Item.vala:2485 core/Objects/Item.vala:2503
+#: core/Objects/Item.vala:2504
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -479,6 +481,7 @@ msgstr "Label %s verwijderen"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
+#: core/Objects/Project.vala:930
 msgid "This can not be undone"
 msgstr "Dit kan niet ongedaan gemaakt worden"
 
@@ -524,6 +527,7 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:933 core/Objects/Project.vala:995
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -554,30 +558,32 @@ msgstr "Annuleren"
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
-#: core/Objects/Project.vala:931
+#: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 msgid "Delete"
 msgstr "Verwijderen"
 
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
+#: core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "Het project werd naar het klembord gekopieerd."
 
 # # c-format
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
+#: core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Project %s verwijderen?"
 
 #: core/Objects/Project.vala:975 core/Objects/Section.vala:477
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
-#: core/Objects/Project.vala:988
+#: core/Objects/Project.vala:988 core/Objects/Project.vala:991
 msgid "Archive?"
 msgstr "Archiveren?"
 
 # # c-format
 #: core/Objects/Project.vala:976 core/Objects/Section.vala:478
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
-#: core/Objects/Project.vala:989
+#: core/Objects/Project.vala:989 core/Objects/Project.vala:992
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dit zal %s en alle bijhorende taken archiveren."
@@ -592,6 +598,7 @@ msgstr "Dit zal %s en alle bijhorende taken archiveren."
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
 #: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:993
+#: core/Objects/Project.vala:996
 msgid "Archive"
 msgstr "Archiveren"
 

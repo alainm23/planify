@@ -435,6 +435,7 @@ msgstr "nicht gelabelt"
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
 #: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
+#: core/Objects/Item.vala:1985
 msgid "Deadline:"
 msgstr "Frist:"
 
@@ -442,7 +443,7 @@ msgstr "Frist:"
 #: core/Objects/Item.vala:1891 core/Objects/Item.vala:1892
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
 #: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
-#: core/Objects/Item.vala:2009
+#: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "Aufgabe in die Zwischenablage kopiert"
 
@@ -450,7 +451,7 @@ msgstr "Aufgabe in die Zwischenablage kopiert"
 #: core/Objects/Item.vala:1908 core/Objects/Item.vala:1909
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
 #: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
-#: core/Objects/Item.vala:2026
+#: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr "iCalendar-Dateien"
 
@@ -458,7 +459,7 @@ msgstr "iCalendar-Dateien"
 #: core/Objects/Item.vala:1924 core/Objects/Item.vala:1925
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
 #: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr "Aufgabe erfolgreich exportiert"
 
@@ -471,6 +472,7 @@ msgstr "Aufgabe erfolgreich exportiert"
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
 #: core/Objects/Item.vala:2485 core/Objects/Item.vala:2503
+#: core/Objects/Item.vala:2504
 #, c-format
 msgid "Moved to %s"
 msgstr "Verschoben nach: %s"
@@ -494,6 +496,7 @@ msgstr "Label %s löschen"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
+#: core/Objects/Project.vala:930
 msgid "This can not be undone"
 msgstr "Dies kann nicht rückgängig gemacht werden"
 
@@ -542,7 +545,7 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
-#: core/Objects/Project.vala:930
+#: core/Objects/Project.vala:930 core/Objects/Project.vala:933
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -576,18 +579,18 @@ msgstr "Abbrechen"
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
-#: core/Objects/Project.vala:931
+#: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 msgid "Delete"
 msgstr "Löschen"
 
 #: core/Objects/Project.vala:875 core/Objects/Project.vala:879
-#: core/Objects/Project.vala:890
+#: core/Objects/Project.vala:890 core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "Das Projekt wurde in die Zwischenablage kopiert."
 
 # # c-format
 #: core/Objects/Project.vala:911 core/Objects/Project.vala:915
-#: core/Objects/Project.vala:926
+#: core/Objects/Project.vala:926 core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Projekt %s löschen?"
