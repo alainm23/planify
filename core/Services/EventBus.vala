@@ -175,9 +175,23 @@ public class Services.EventBus : Object {
     // has its own sidebar; null means the main window.
     public weak Gtk.Window? item_window = null;
 
+    // The task row the details sidebar was opened from; weak, the row can go away meanwhile.
+    private GLib.WeakRef item_opener = GLib.WeakRef (null);
+
     public void open_item_from (Gtk.Widget widget, Objects.Item item) {
         item_window = widget.get_root () as Gtk.Window;
+        item_opener.set (widget);
         open_item (item);
+    }
+
+    // The row that opened the details sidebar, if it's still shown in @window.
+    public Gtk.Widget? get_item_opener (Gtk.Window window) {
+        var opener = item_opener.get () as Gtk.Widget;
+        if (opener == null || opener.get_root () != window || !opener.get_mapped ()) {
+            return null;
+        }
+
+        return opener;
     }
 
     public void close_item_from (Gtk.Widget widget) {
