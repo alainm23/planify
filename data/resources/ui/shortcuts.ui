@@ -50,6 +50,30 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id="move-between-tasks">
+                <property name="accelerator">Up Down</property>
+                <property name="title" translatable="yes" context="shortcut window">Move Between Tasks in a Project</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="move-between-columns">
+                <property name="accelerator">Left Right</property>
+                <property name="title" translatable="yes" context="shortcut window">Move Between Board Columns</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="open-focused-task">
+                <property name="accelerator">Return</property>
+                <property name="title" translatable="yes" context="shortcut window">Open the Focused Task</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="complete-focused-task">
+                <property name="accelerator">space</property>
+                <property name="title" translatable="yes" context="shortcut window">Complete the Focused Task</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id="delete-focused-task">
                 <property name="accelerator">Delete</property>
                 <property name="title" translatable="yes" context="shortcut window">Delete the Focused Task</property>
