@@ -625,12 +625,12 @@ msgid ""
 msgstr "此服务器不支持通过 CalDAV 删除项目。请直接从服务器删除。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1460
-#: core/Services/CalDAV/CalDAVClient.vala:1515
+#: core/Services/CalDAV/CalDAVClient.vala:1526
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr "任务已在其他设备上修改。请同步以获取最新版本。"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1566
+#: core/Services/CalDAV/CalDAVClient.vala:1582
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
