@@ -339,23 +339,23 @@ msgstr "bez etykiety"
 msgid "unlabeled"
 msgstr "nieoznaczone"
 
-#: core/Objects/Item.vala:1966 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1984 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Termin:"
 
-#: core/Objects/Item.vala:1991
+#: core/Objects/Item.vala:2009
 msgid "Task copied to clipboard"
 msgstr "Zadanie skopiowane do schowka"
 
-#: core/Objects/Item.vala:2008
+#: core/Objects/Item.vala:2026
 msgid "iCalendar Files"
 msgstr "Pliki iCalendar"
 
-#: core/Objects/Item.vala:2024
+#: core/Objects/Item.vala:2042
 msgid "Task exported successfully"
 msgstr "Zadanie wyeksportowane pomyślnie"
 
-#: core/Objects/Item.vala:2485 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2503 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Zadanie przeniesione do %s"
@@ -365,7 +365,7 @@ msgstr "Zadanie przeniesione do %s"
 msgid "Delete Label %s"
 msgstr "Usuń etykietę %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:916
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:927
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -373,8 +373,8 @@ msgstr "Usuń etykietę %s"
 msgid "This can not be undone"
 msgstr "Tej czynności nie można cofnąć"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:930
+#: core/Objects/Project.vala:992 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -395,7 +395,7 @@ msgstr "Tej czynności nie można cofnąć"
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:920
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:931
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -408,25 +408,25 @@ msgstr "Anuluj"
 msgid "Delete"
 msgstr "Usuń"
 
-#: core/Objects/Project.vala:879
+#: core/Objects/Project.vala:890
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt został skopiowany do schowka."
 
-#: core/Objects/Project.vala:915
+#: core/Objects/Project.vala:926
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Usunąć projekt %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:988 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Zarchiwizować?"
 
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:989 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "To zarchiwizuje %s i wszystkie jego zadania."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
+#: core/Objects/Project.vala:993 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
