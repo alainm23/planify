@@ -646,12 +646,12 @@ msgid ""
 msgstr ""
 
 #: core/Services/CalDAV/CalDAVClient.vala:1460
-#: core/Services/CalDAV/CalDAVClient.vala:1515
+#: core/Services/CalDAV/CalDAVClient.vala:1526
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:1566
+#: core/Services/CalDAV/CalDAVClient.vala:1582
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "

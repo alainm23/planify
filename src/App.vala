@@ -317,7 +317,7 @@ public class Planify : Adw.Application {
                 item.checked = true;
                 item.completed_at = new GLib.DateTime.now_local ().to_string ();
 
-                item.complete_item.begin (false, (obj, res) => {
+                item.complete_item.begin (false, true, (obj, res) => {
                     HttpResponse response = item.complete_item.end (res);
                     if (!response.status) {
                         item.checked = false;

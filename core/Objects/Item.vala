@@ -2644,7 +2644,7 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    public async HttpResponse complete_item (bool old_checked) {
+    public async HttpResponse complete_item (bool old_checked, bool completion_only = true) {
         HttpResponse response = new HttpResponse ();
 
         if (project.source_type == SourceType.LOCAL) {
@@ -2676,7 +2676,7 @@ public class Objects.Item : Objects.BaseObject {
             response = yield _complete_deck_item ();
         } else {
             var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
-            response = yield caldav_client.complete_item (this);
+            response = yield caldav_client.complete_item (this, completion_only);
         }
 
         loading = false;
