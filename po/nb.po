@@ -332,23 +332,23 @@ msgstr "ingen etikett"
 msgid "unlabeled"
 msgstr "umerket"
 
-#: core/Objects/Item.vala:1984 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1985 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2009
+#: core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "Oppgave kopiert til utklippstavlen"
 
-#: core/Objects/Item.vala:2026
+#: core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2503 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2504 core/Utils/Util.vala:937
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "Oppgave flyttet til %s"
@@ -358,7 +358,7 @@ msgstr "Oppgave flyttet til %s"
 msgid "Delete Label %s"
 msgstr "Slett etikett %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -366,8 +366,8 @@ msgstr "Slett etikett %s"
 msgid "This can not be undone"
 msgstr "Dette kan ikke angres"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:930
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -388,7 +388,7 @@ msgstr "Dette kan ikke angres"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:931
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -401,25 +401,25 @@ msgstr "Avbryt"
 msgid "Delete"
 msgstr "Slett"
 
-#: core/Objects/Project.vala:890
+#: core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "Prosjektet ble kopiert til utklippstavlen."
 
-#: core/Objects/Project.vala:926
+#: core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Slett prosjekt %s?"
 
-#: core/Objects/Project.vala:988 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Arkiver?"
 
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dette vil arkivere %s og alle tilhørende oppgaver."
 
-#: core/Objects/Project.vala:993 core/Objects/Section.vala:501
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
