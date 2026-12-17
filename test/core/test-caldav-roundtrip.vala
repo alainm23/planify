@@ -716,7 +716,90 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_folded_move (item, begin + "UID:legacy-id\r\n" + trigger + "31" + suffix, "20991031T130501Z");
     }
 
+    private void test_batch_save_and_reschedule () {
+        ScratchDatabase.open ();
+        var store = Services.Store.instance ();
+        var project = new Objects.Project ();
+        project.id = "batch-save-project";
+        project.backend_type = SourceType.CALDAV;
+        store.insert_project (project);
+
+        // The two definitions at the same instant share a delivery timer.
+        string same_time = DISPLAY + DISPLAY.replace ("display-id", "second-id").replace ("original", "second");
+        string past = DISPLAY.replace ("display-id", "past-id").replace ("2099", "2000");
+        string keep = same_time + past + OTHER_ALARM;
+        string move = DISPLAY.replace ("display-id", "move-id").replace ("130501Z", "14\r\n\t0501Z");
+        string due = "DUE:20991030T150501Z\r\n";
+        string data = with_uid (calendar (due + keep + move), "batch-save-task");
+        var item = new Objects.Item.from_vtodo (data, "https://example.invalid/batch.ics", project.id);
+        var batch = new Gee.ArrayList<Objects.Item> ();
+        batch.add (item);
+        project.add_items_batched (batch);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 2);
+        item.content = "Renamed";
+        assert_true (item.to_vtodo ().contains (keep + move));
+
+        string? moved_id = null;
+        foreach (var timer in item.reminders) {
+            if (timer.datetime.to_utc ().format ("%T") == "14:05:01") {
+                moved_id = timer.id;
+                // Store the new instant with a different offset than the imported time.
+                timer.due.date = timer.datetime.get_utc_offset () == 0 ?
+                    "2099-10-30T13:05:01+01:00" : "2099-10-30T12:05:01Z";
+                store.update_reminder (timer);
+                break;
+            }
+        }
+        assert_nonnull (moved_id);
+        var reloaded = reload_task (item);
+        string expected = keep + move.replace ("14\r\n", "12\r\n");
+        for (int save = 0; save < 2; save++) {
+            string body = reloaded.to_vtodo ();
+            assert_true (body.contains (due));
+            assert_true (body.contains (expected));
+            assert_cmpint (body.split ("BEGIN:VALARM").length, CompareOperator.EQ, 6);
+            reloaded.update_from_vtodo (body, reloaded.ical_url);
+            assert_cmpint (reloaded.reminders.size, CompareOperator.EQ, 2);
+            assert_nonnull (store.get_reminder (moved_id));
+        }
+    }
+
+    private void test_batch_imports_absolute_reminders () {
+        ScratchDatabase.open ();
+        var store = Services.Store.instance ();
+        var db = Services.Database.get_default ();
+        var project = new Objects.Project ();
+        project.id = "alarm-batch-project";
+        project.backend_type = SourceType.CALDAV;
+        store.insert_project (project);
+        int queued = db.get_all_queue ().size;
+
+        string alarm = "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Test\r\n" +
+            "TRIGGER;VALUE=DATE-TIME:20990102T100000Z\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar ("DUE:20990102T120000Z\r\n" + alarm + alarm +
+            alarm.replace ("2099", "2000") +
+            "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT5M\r\nACTION:DISPLAY\r\nDESCRIPTION:Test\r\nEND:VALARM\r\n"),
+            "alarm-batch-task");
+        var item = new Objects.Item.from_vtodo (data, "https://example.invalid/alarm.ics", project.id);
+        var batch = new Gee.ArrayList<Objects.Item> ();
+        batch.add (item);
+        project.add_items_batched (batch);
+
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 1);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var reminder = item.reminders[0];
+        assert_true (reminder.reminder_type == ReminderType.ABSOLUTE);
+        assert_cmpstr (reminder.datetime.to_utc ().format ("%Y%m%dT%H%M%SZ"), CompareOperator.EQ, "20990102T100000Z");
+        assert_true (item.calendar_data.contains ("TRIGGER;RELATED=END:-PT5M"));
+        item.update_from_vtodo (data, item.ical_url);
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 1);
+        assert_cmpstr (item.reminders[0].id, CompareOperator.EQ, reminder.id);
+        assert_cmpint (db.get_all_queue ().size, CompareOperator.EQ, queued);
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/batch_imports_absolute_reminders", test_batch_imports_absolute_reminders);
+        Test.add_func ("/core/caldav_roundtrip/batch_save_and_reschedule", test_batch_save_and_reschedule);
         Test.add_func ("/core/caldav_roundtrip/folded_absolute_move", test_folded_absolute_move);
         Test.add_func ("/core/caldav_roundtrip/folded_offset_move", test_folded_offset_move);
         Test.add_func ("/core/caldav_roundtrip/folded_legacy_offset_move", test_folded_legacy_offset_move);

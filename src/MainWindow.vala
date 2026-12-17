@@ -430,7 +430,11 @@ public class MainWindow : Adw.ApplicationWindow {
         views_split_view.notify["show-sidebar"].connect (() => {
             if (!views_split_view.show_sidebar) {
                 item_sidebar_view.clean_up ();
-                fake_button.grab_focus ();
+
+                var opener = Services.EventBus.get_default ().get_item_opener (this);
+                if (opener == null || !opener.grab_focus ()) {
+                    fake_button.grab_focus ();
+                }
             }
         });
 
