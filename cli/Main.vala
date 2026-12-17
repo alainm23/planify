@@ -209,16 +209,22 @@ namespace PlanifyCLI {
                     item.completed_at = "";
                 }
                 
-                // Use async completion handler
+                // An already-completed task does not confirm the other edits.
+                bool completion_only = !fields_changed && !project_changed && args.pinned == -1;
                 var loop = new MainLoop ();
-                item.complete_item.begin (old_checked, (obj, res) => {
-                    var response = item.complete_item.end (res);
-                    if (!response.status) {
-                        stderr.printf ("Error: Failed to update task completion status\n");
-                    }
+                HttpResponse completion = null;
+                item.complete_item.begin (old_checked, completion_only, (obj, res) => {
+                    completion = item.complete_item.end (res);
                     loop.quit ();
                 });
                 loop.run ();
+                if (!completion.status) {
+                    if (completion.error_code == 412) {
+                        stderr.printf ("Error: %s\n", completion.error);
+                        return 1;
+                    }
+                    stderr.printf ("Error: Failed to update task completion status\n");
+                }
             }
         }
 

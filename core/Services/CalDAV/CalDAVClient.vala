@@ -1467,13 +1467,38 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         return response;
     }
 
-    public async HttpResponse complete_item (Objects.Item item) {
+    private async bool already_completed (string url, string uid) {
+        try {
+            var fetched = yield get_vtodo_by_url (url, new GLib.Cancellable ());
+            var calendar = ICal.Parser.parse_string (fetched.data);
+            if (calendar == null || calendar.count_components (ICal.ComponentKind.VTODO_COMPONENT) != 1) {
+                return false;
+            }
+
+            var todo = calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            var percent = todo.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY);
+            return todo.count_properties (ICal.PropertyKind.UID_PROPERTY) == 1 && todo.get_uid () == uid &&
+                todo.count_properties (ICal.PropertyKind.RECURRENCEID_PROPERTY) == 0 &&
+                todo.count_properties (ICal.PropertyKind.STATUS_PROPERTY) == 1 &&
+                todo.get_status () == ICal.PropertyStatus.COMPLETED &&
+                todo.count_properties (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY) <= 1 &&
+                (percent == null || percent.get_percentcomplete () == 100);
+        } catch (Error e) {
+            // A failed read cannot turn a rejected write into an offline upload.
+            return false;
+        }
+    }
+
+    public async HttpResponse complete_item (Objects.Item item, bool completion_only = true) {
         if (item.ical_url == "") {
             // Created offline and not uploaded yet: upload it with its new status.
             return yield add_item (item);
         }
 
         Services.LogService.get_default ().info ("CalDAV", "Completing item");
+        string url = item.ical_url;
+        string uid = item.id;
+        bool completing = item.checked;
         var body = item.to_vtodo ();
 
         HttpResponse response = new HttpResponse ();
@@ -1484,36 +1509,27 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 headers = new HashTable<string, string> (str_hash, str_equal);
                 headers.insert ("If-Match", item.etag);
             }
-            var result = yield send_request ("PUT", item.ical_url, "text/calendar", body, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED, Soup.Status.OK }, headers);
-            item.extra_data = Util.generate_extra_data (item.ical_url, result.etag ?? "", body);
+            var result = yield send_request ("PUT", url, "text/calendar", body, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED, Soup.Status.OK }, headers);
+            item.extra_data = Util.generate_extra_data (url, result.etag ?? "", body);
             response.status = true;
         } catch (Error e) {
-            if (is_offline_error (e)) {
+            // The first line is the request failure; the rest is arbitrary server text.
+            if ("HTTP 412" in e.message.split ("\n", 2)[0]) {
+                // A second client may have completed the task already. Check only
+                // that fact; keep the old ETag until sync imports all other changes.
+                // Never retry the old body with the new representation's ETag.
+                if (completion_only && completing && (yield already_completed (url, uid)) &&
+                    item.checked && item.id == uid && item.ical_url == url) {
+                    response.status = true;
+                } else {
+                    response.error_code = 412;
+                    response.error = _("Task was modified on another device. Please sync to get the latest version.");
+                }
+            } else if (is_offline_error (e)) {
                 // Sent later as a normal upload of the task, which includes its status.
                 response.offline = true;
                 queue_put (item);
                 response.status = true;
-            } else if ("HTTP 412" in e.message) {
-                Services.LogService.get_default ().warn ("CalDAV", "Conflict on complete (412), re-fetching ETag and retrying");
-                try {
-                    var retry_cancellable = new GLib.Cancellable ();
-                    var fetched = yield get_vtodo_by_url (item.ical_url, retry_cancellable);
-                    string fresh_etag = fetched.etag ?? "";
-                    item.extra_data = Util.generate_extra_data (item.ical_url, fresh_etag, fetched.data);
-
-                    HashTable<string, string>? retry_headers = null;
-                    if (fresh_etag != "") {
-                        retry_headers = new HashTable<string, string> (str_hash, str_equal);
-                        retry_headers.insert ("If-Match", fresh_etag);
-                    }
-                    var retry_result = yield send_request ("PUT", item.ical_url, "text/calendar", body, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED, Soup.Status.OK }, retry_headers);
-                    item.extra_data = Util.generate_extra_data (item.ical_url, retry_result.etag ?? "", body);
-                    response.status = true;
-                } catch (Error retry_error) {
-                    Services.LogService.get_default ().error ("CalDAV", "Retry complete failed: %s".printf (retry_error.message));
-                    response.error_code = 412;
-                    response.error = _("Task was modified on another device. Please sync to get the latest version.");
-                }
             } else {
                 Services.LogService.get_default ().error ("CalDAV", "Failed to complete item: %s".printf (e.message));
                 set_request_error (response, e);

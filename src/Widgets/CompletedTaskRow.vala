@@ -181,8 +181,12 @@ public class Widgets.CompletedTaskRow : Gtk.ListBoxRow {
 
         HttpResponse response = yield item.complete_item (old_checked);
 
-        if (!response.status) {
-            // _complete_item_error (response, old_checked, old_completed_at);
+        if (!response.status && response.error_code == 412) {
+            // Item already raised the conflict toast. Undo the optimistic toggle.
+            item.checked = old_checked;
+            item.completed_at = old_completed_at;
+            checked_button.active = old_checked;
+            checked_button.sensitive = true;
         }
     }
 
