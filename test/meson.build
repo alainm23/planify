@@ -38,6 +38,7 @@ test_core_sources = [
     'core/test-caldav-completion.vala',
     'core/test-caldav-roundtrip.vala',
     'core/test-caldav-sync-failure.vala',
+    'core/test-caldav-uid.vala',
     'core/test-recurring-deadline.vala',
     'core/test-item-memory.vala',
     'core/test-source-lifecycle.vala',

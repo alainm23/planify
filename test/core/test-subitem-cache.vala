@@ -180,7 +180,74 @@ namespace Planify.Tests.SubitemCache {
         assert_null (released_child.get ());
     }
 
+    private void test_batch_subtasks () {
+        ensure_database ();
+        var store = Services.Store.instance ();
+        var project = store.get_project (PROJECT_ID);
+        for (int i = 0; i < 2; i++) {
+            var parent = make_item ("batch-parent-%d".printf (i));
+            var child = make_item ("batch-child-%d".printf (i), parent.id);
+            var batch = new Gee.ArrayList<Objects.Item> ();
+            batch.add (i == 0 ? child : parent);
+            batch.add (i == 0 ? parent : child);
+            project.add_items_batched (batch);
+
+            assert_true (store.get_item (child.id).parent == parent);
+            assert_cmpint (parent.items.size, CompareOperator.EQ, 1);
+            assert_true (parent.items[0] == child);
+            assert_true (contains_id (parent.items_uncomplete, child.id));
+            assert_false (contains_id (project.items, child.id));
+        }
+    }
+
+    private void test_child_before_parent () {
+        ensure_database ();
+        var store = Services.Store.instance ();
+        var project = store.get_project (PROJECT_ID);
+        var parent = make_item ("delayed-parent");
+        var child = make_item ("early-subtask", parent.id);
+        int root_signals = 0;
+        ulong handler = project.item_added.connect ((item) => {
+            if (item == child) {
+                root_signals++;
+            }
+        });
+
+        // Individual CalDAV imports fall back to the project until the parent exists.
+        project.add_item_if_not_exists (child);
+        project.disconnect (handler);
+        assert_cmpint (root_signals, CompareOperator.EQ, 0);
+        assert_true (store.get_item (child.id) == child);
+        assert_null (child.parent);
+        assert_false (contains_id (project.items, child.id));
+
+        store.insert_item (parent);
+        assert_true (child.parent == parent);
+        assert_cmpint (parent.items.size, CompareOperator.EQ, 1);
+        assert_true (parent.items[0] == child);
+        var saved = Services.Database.get_default ().get_item_by_id (child.id);
+        assert_cmpstr (saved.parent_id, CompareOperator.EQ, parent.id);
+    }
+
+    private void test_child_after_parent () {
+        ensure_database ();
+        var parent = make_item ("existing-parent");
+        Services.Store.instance ().insert_item (parent);
+        assert_true (parent.items.is_empty && parent.items_uncomplete.is_empty);
+        var child = make_item ("new-subtask", parent.id);
+        int added = 0;
+        ulong handler = parent.item_added.connect (() => { added++; });
+        parent.add_item_if_not_exists (child);
+        parent.disconnect (handler);
+        assert_cmpint (added, CompareOperator.EQ, 1);
+        assert_cmpint (parent.items.size, CompareOperator.EQ, 1);
+        assert_true (parent.items[0] == child && parent.items_uncomplete[0] == child);
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/subitem_cache/child_after_parent", test_child_after_parent);
+        Test.add_func ("/core/subitem_cache/child_before_parent", test_child_before_parent);
+        Test.add_func ("/core/subitem_cache/batch_subtasks", test_batch_subtasks);
         Test.add_func ("/core/subitem_cache/delete_releases_cached_child", test_delete_releases_cached_child);
         Test.add_func ("/core/subitem_cache/delete_releases_parent_and_child", test_delete_releases_parent_and_child);
         Test.add_func ("/core/subitem_cache/insert_updates_parent_items", test_insert_updates_parent_items);

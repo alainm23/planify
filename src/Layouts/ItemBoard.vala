@@ -134,9 +134,9 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     }
 
     construct {
-        add_css_class ("br-12");
         add_css_class ("row");
         add_css_class ("no-padding");
+        add_css_class ("board-item");
 
         motion_top_grid = new Gtk.Grid () {
             css_classes = { "drop-area", "drop-target" },
@@ -1407,6 +1407,21 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             Services.EventBus.get_default ().select_item (this);
         } else {
             Services.EventBus.get_default ().unselect_item (this);
+        }
+    }
+
+    public override void open_details () {
+        open_detail ();
+    }
+
+    public override void toggle_selected () {
+        select_checkbutton.active = !select_checkbutton.active;
+        selected_toggled (select_checkbutton.active);
+    }
+
+    public override void toggle_checked () {
+        if (checked_button.sensitive) {
+            checked_button.active = !checked_button.active;
         }
     }
 

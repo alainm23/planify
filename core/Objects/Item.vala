@@ -821,6 +821,24 @@ public class Objects.Item : Objects.BaseObject {
         return null;
     }
 
+    internal void import_batched_reminders () {
+        var data = calendar_data;
+        if (data == "") {
+            return;
+        }
+
+        // A duplicate UID must not apply its alarms to the stored task.
+        if (Services.Store.instance ().get_item (id) != this) {
+            return;
+        }
+        var calendar = ICal.Parser.parse_string (data);
+        var todo = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        if (todo != null && todo.get_uid () == id &&
+            todo.get_first_component (ICal.ComponentKind.VALARM_COMPONENT) != null) {
+            sync_reminders_from_vtodo (todo);
+        }
+    }
+
     public void sync_reminders_from_vtodo (ICal.Component vtodo) {
         var server_datetimes = new Gee.HashSet<string> ();
 
@@ -1946,7 +1964,8 @@ public class Objects.Item : Objects.BaseObject {
 
     public void add_item (Objects.Item item) {
         invalidate_subitems ();
-        _items.add (item);
+        // Invalidation clears the backing list. Rebuild it before appending.
+        items.add (item);
     }
 
     public string to_clipboard_text () {
@@ -2564,7 +2583,8 @@ public class Objects.Item : Objects.BaseObject {
             var reminder = new Objects.Reminder ();
             reminder.mm_offset = Util.get_reminders_mm_offset ();
             reminder.reminder_type = ReminderType.RELATIVE;
-            add_reminder (reminder);
+            // The final update_async below saves both the date and the reminder.
+            add_reminder_internal (reminder, false);
         }
 
         if (due.date == "") {
@@ -2580,6 +2600,10 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void add_reminder (Objects.Reminder reminder) {
+        add_reminder_internal (reminder, true);
+    }
+
+    private void add_reminder_internal (Objects.Reminder reminder, bool sync_caldav) {
         reminder.item_id = id;
 
         if (project.source_type == SourceType.TODOIST) {
@@ -2599,7 +2623,7 @@ public class Objects.Item : Objects.BaseObject {
             reminder.id = Util.get_default ().generate_id (reminder);
             add_reminder_if_not_exists (reminder);
 
-            if (project.source_type == SourceType.CALDAV && !project.is_deck) {
+            if (sync_caldav && project.source_type == SourceType.CALDAV && !project.is_deck) {
                 update_async ();
             }
         }
