@@ -399,24 +399,28 @@ msgid "unlabeled"
 msgstr "bez etikete"
 
 #: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
-#: core/Objects/Item.vala:1966
+#: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
 msgid "Deadline:"
 msgstr "Rok:"
 
 #: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
+#: core/Objects/Item.vala:2009
 msgid "Task copied to clipboard"
 msgstr "Zadatak je kopiran u međuspremnik"
 
 #: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
+#: core/Objects/Item.vala:2026
 msgid "iCalendar Files"
 msgstr "iCalendar datoteke"
 
 #: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
+#: core/Objects/Item.vala:2042
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
+#: core/Objects/Item.vala:2503
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
@@ -431,6 +435,7 @@ msgstr "Izbriši etiketu %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
+#: core/Objects/Project.vala:927
 msgid "This can not be undone"
 msgstr "Ovo se ne može poništiti"
 
@@ -458,6 +463,7 @@ msgstr "Ovo se ne može poništiti"
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
+#: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -478,23 +484,26 @@ msgstr "Odustani"
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
+#: core/Objects/Project.vala:931
 msgid "Delete"
 msgstr "Izbriži"
 
-#: core/Objects/Project.vala:879
+#: core/Objects/Project.vala:879 core/Objects/Project.vala:890
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt je kopiran u međuspremnik."
 
-#: core/Objects/Project.vala:915
+#: core/Objects/Project.vala:915 core/Objects/Project.vala:926
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Izbrisati projekt %s?"
 
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:988
 msgid "Archive?"
 msgstr "Arhivirati?"
 
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:989
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Ovo će arhivirati %s i sve njegove zadatke."
@@ -507,6 +516,7 @@ msgstr "Ovo će arhivirati %s i sve njegove zadatke."
 #: src/Views/Project/Project.vala:412 src/Views/Project/Project.vala:431
 #: src/Views/Project/Project.vala:459 src/Views/Project/Project.vala:472
 #: src/Views/Project/Project.vala:429 src/Views/Project/Project.vala:428
+#: core/Objects/Project.vala:993
 msgid "Archive"
 msgstr "Arhiva"
 

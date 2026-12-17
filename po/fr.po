@@ -415,27 +415,28 @@ msgstr "sans étiquette"
 #: core/Objects/Item.vala:1866 core/Objects/Item.vala:1867
 #: core/Objects/Item.vala:1929 core/Objects/Item.vala:1935
 #: core/Objects/Item.vala:1963 core/Objects/Item.vala:1966
+#: core/Objects/Item.vala:1984
 msgid "Deadline:"
 msgstr "Échéance :"
 
 #: core/Objects/Item.vala:1863 core/Objects/Item.vala:1891
 #: core/Objects/Item.vala:1892 core/Objects/Item.vala:1954
 #: core/Objects/Item.vala:1960 core/Objects/Item.vala:1988
-#: core/Objects/Item.vala:1991
+#: core/Objects/Item.vala:1991 core/Objects/Item.vala:2009
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
 #: core/Objects/Item.vala:1880 core/Objects/Item.vala:1908
 #: core/Objects/Item.vala:1909 core/Objects/Item.vala:1971
 #: core/Objects/Item.vala:1977 core/Objects/Item.vala:2005
-#: core/Objects/Item.vala:2008
+#: core/Objects/Item.vala:2008 core/Objects/Item.vala:2026
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
 #: core/Objects/Item.vala:1896 core/Objects/Item.vala:1924
 #: core/Objects/Item.vala:1925 core/Objects/Item.vala:1987
 #: core/Objects/Item.vala:1993 core/Objects/Item.vala:2021
-#: core/Objects/Item.vala:2024
+#: core/Objects/Item.vala:2024 core/Objects/Item.vala:2042
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
@@ -443,6 +444,7 @@ msgstr "Tâche exportée avec succès"
 #: core/Objects/Item.vala:2321 core/Utils/Util.vala:891
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
+#: core/Objects/Item.vala:2503
 #, c-format
 msgid "Moved to %s"
 msgstr "Déplacé vers %s"
@@ -460,7 +462,7 @@ msgstr "Supprimer l’étiquette %s"
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: core/Objects/Section.vala:446
+#: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 msgid "This can not be undone"
 msgstr "Action irréversible"
 
@@ -495,6 +497,7 @@ msgstr "Action irréversible"
 #: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
+#: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -521,27 +524,30 @@ msgstr "Annuler"
 #: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
+#: core/Objects/Project.vala:931
 msgid "Delete"
 msgstr "Supprimer"
 
-#: core/Objects/Project.vala:879
+#: core/Objects/Project.vala:879 core/Objects/Project.vala:890
 msgid "The project was copied to the Clipboard."
 msgstr "Projet copié vers le presse-papiers."
 
 # # c-format
-#: core/Objects/Project.vala:915
+#: core/Objects/Project.vala:915 core/Objects/Project.vala:926
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Supprimer le projet %s?"
 
 #: core/Objects/Project.vala:975 core/Objects/Section.vala:477
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:988
 msgid "Archive?"
 msgstr "Archiver  ?"
 
 # # c-format
 #: core/Objects/Project.vala:976 core/Objects/Section.vala:478
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:989
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s et toutes ses tâches seront archivés."
@@ -555,7 +561,7 @@ msgstr "%s et toutes ses tâches seront archivés."
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
 #: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
-#: src/Views/Project/Project.vala:428
+#: src/Views/Project/Project.vala:428 core/Objects/Project.vala:993
 msgid "Archive"
 msgstr "Archiver"
 
