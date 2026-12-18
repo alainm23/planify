@@ -792,7 +792,7 @@ public class Objects.Item : Objects.BaseObject {
             pinned = false;
         }
 
-        extra_data = Util.generate_extra_data (_ical_url, "", ical.as_ical_string ());
+        extra_data = Util.generate_extra_data (_ical_url, "", data);
 
         if (is_update) {
             sync_reminders_from_vtodo (ical_vtodo);
@@ -857,7 +857,8 @@ public class Objects.Item : Objects.BaseObject {
                             var dt = Utils.Datetime.ical_to_date_time_local (trigger_time);
                             // Past alarms still count as present on the server, so a
                             // fired reminder kept for a recurring task isn't deleted.
-                            server_datetimes.add (dt.to_string ());
+                            // A rescheduled timer may store the same instant with a different offset.
+                            server_datetimes.add (dt.to_utc ().to_string ());
 
                             if (dt.compare (new GLib.DateTime.now_local ()) > 0) {
                                 var reminder = new Objects.Reminder ();
@@ -880,8 +881,8 @@ public class Objects.Item : Objects.BaseObject {
         current.add_all (reminders);
         foreach (var existing in current) {
             if (existing.reminder_type == ReminderType.ABSOLUTE && existing.datetime != null &&
-                !server_datetimes.contains (existing.datetime.to_string ())) {
-                existing.delete ();
+                !server_datetimes.contains (existing.datetime.to_utc ().to_string ())) {
+                Services.Store.instance ().delete_reminder (existing, false);
             }
         }
     }
@@ -1804,7 +1805,8 @@ public class Objects.Item : Objects.BaseObject {
         var vtodo_string = ical.as_ical_string ();
         var valarms = build_valarm_strings (original);
         if (valarms != "") {
-            vtodo_string = vtodo_string.replace ("END:VTODO", valarms + "END:VTODO");
+            int end = vtodo_string.last_index_of ("END:VTODO");
+            vtodo_string = vtodo_string.splice (end, end, valarms);
         }
 
         var timezones = new StringBuilder ();
@@ -1907,30 +1909,222 @@ public class Objects.Item : Objects.BaseObject {
         return new_caldav_time_property (kind, time);
     }
 
-    private string build_valarm_strings (ICal.Component ? original) {
-        var sb = new StringBuilder ();
-        if (original != null) {
-            var alarm = original.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
-            while (alarm != null) {
-                var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
-                var value = trigger != null ? trigger.get_first_parameter (ICal.ParameterKind.VALUE_PARAMETER) : null;
-                // Relative alarms are not represented by the local reminder model.
-                if (value == null || value.get_value () != ICal.ParameterValue.DATETIME) {
-                    sb.append (alarm.as_ical_string ());
-                }
-                alarm = original.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
+    // Store only explicit edits alongside the cached version. A successful
+    // upload or a fresh import replaces extra_data, retiring these changes.
+    private const string ALARM_CHANGES = "alarm-changes";
+
+    internal string? with_alarm_change (Objects.Reminder reminder, GLib.DateTime? previous, GLib.DateTime? next) {
+        if (calendar_data == "") return null;
+        var old = reminder.reminder_type == ReminderType.RELATIVE ? offset_alarm_time (reminder) : previous;
+        if (old == null) return null;
+        // Do not mutate the cached object before the database commits.
+        var data = Utils.JsonUtils.get_object (extra_data);
+        if (!data.has_member (ALARM_CHANGES)) data.set_object_member (ALARM_CHANGES, new Json.Object ());
+        var changes = data.get_object_member (ALARM_CHANGES);
+        if (!changes.has_member (reminder.id)) {
+            var change = new Json.Object ();
+            change.set_string_member ("from", old.to_utc ().format ("%Y%m%dT%H%M%SZ"));
+            changes.set_object_member (reminder.id, change);
+        }
+        changes.get_object_member (reminder.id).set_string_member ("to", next == null ? "" : next.to_utc ().format ("%Y%m%dT%H%M%SZ"));
+        var root = new Json.Node (Json.NodeType.OBJECT);
+        root.set_object (data);
+        return Json.to_string (root, false);
+    }
+
+    // Advance to the last physical line of an RFC 5545 content line.
+    private static string alarm_line (string[] lines, ref int i) {
+        var logical = new StringBuilder (lines[i]);
+        while (i + 1 < lines.length && (lines[i + 1].has_prefix (" ") || lines[i + 1].has_prefix ("\t"))) {
+            logical.append (lines[++i].substring (1));
+        }
+        return logical.str;
+    }
+
+    // A delivery timer is not an alarm definition. Several definitions can
+    // share one timer, and past alarms may have no timer at all. Keep the
+    // original lines: libical can turn an empty DESCRIPTION into X-LIC-ERROR.
+    private Gee.ArrayList<string> calendar_alarms () {
+        var alarms = new Gee.ArrayList<string> ();
+        bool in_task = false;
+        StringBuilder? alarm = null;
+        var lines = calendar_data.replace ("\r\n", "\n").split ("\n");
+        for (int i = 0; i < lines.length; i++) {
+            // Delimiters can be folded too. Unfold only for comparison;
+            // keep every physical line of the original component for output.
+            int start = i;
+            string line = alarm_line (lines, ref i);
+            if (!in_task) {
+                in_task = line.ascii_casecmp ("BEGIN:VTODO") == 0;
+                continue;
             }
+            if (line.ascii_casecmp ("END:VTODO") == 0) break;
+            if (line.ascii_casecmp ("BEGIN:VALARM") == 0) alarm = new StringBuilder ();
+            if (alarm == null) continue;
+            for (int j = start; j <= i; j++) alarm.append (lines[j]).append ("\r\n");
+            if (line.ascii_casecmp ("END:VALARM") == 0) {
+                alarms.add (alarm.str);
+                alarm = null;
+            }
+        }
+        return alarms;
+    }
+
+    // Planify projects an offset timer as an absolute alarm. Follow its UID,
+    // not an arbitrary alarm that happens to be at the task's due time.
+    private GLib.DateTime? offset_alarm_time (Objects.Reminder reminder) {
+        var calendar = ICal.Parser.parse_string (calendar_data);
+        var todo = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        if (todo == null || todo.get_uid () != id) return null;
+        var alarm = todo.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
+        while (alarm != null) {
+            if (alarm.get_uid () == reminder.id) {
+                var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
+                return trigger == null ? null : new GLib.DateTime.from_iso8601 (trigger.get_value_as_string (), null);
+            }
+            alarm = todo.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
+        }
+
+        // Older versions emitted a plain DISPLAY with no UID. Require the
+        // previous offset and the original timed anchor, not the new date.
+        var kind = todo.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) != null ?
+            ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
+        var anchor = get_caldav_time (calendar, todo, kind);
+        if (anchor == null || anchor.is_date () || anchor.is_null_time ()) return null;
+        var old = Utils.Datetime.ical_to_date_time_local (anchor).add_minutes (-reminder.mm_offset);
+        if (reminder.saved_time != null && !reminder.saved_time.equal (old)) return null;
+        string trigger_line = "TRIGGER;VALUE=DATE-TIME:" + old.to_utc ().format ("%Y%m%dT%H%M%SZ");
+        foreach (var raw in calendar_alarms ()) {
+            var lines = raw.split ("\r\n");
+            var logical = new Gee.ArrayList<string> ();
+            for (int i = 0; i < lines.length - 1; i++) {
+                logical.add (alarm_line (lines, ref i));
+            }
+            if (logical.size == 5 && logical.contains (trigger_line) && logical.contains ("ACTION:DISPLAY") &&
+                logical.any_match ((line) => line.has_prefix ("DESCRIPTION:"))) return old;
+        }
+        return null;
+    }
+
+    // Apply edits to the original set, never to the result of a previous
+    // edit: e.g. two recurring reminders may both move forward by a day.
+    private Gee.HashMap<string, string> alarm_changes (Gee.Map<string, string> offsets) {
+        var edits = new Gee.HashMap<string, string> ();
+        var data = get_extra_data_object ();
+        if (data.has_member (ALARM_CHANGES)) {
+            var changes = data.get_object_member (ALARM_CHANGES);
+            foreach (var key in changes.get_members ()) {
+                var edit = changes.get_object_member (key);
+                edits[edit.get_string_member ("from")] = edit.get_string_member ("to");
+            }
+        }
+        foreach (var row in reminders) {
+            if (row.datetime == null) continue;
+            string stamp = row.datetime.to_utc ().format ("%Y%m%dT%H%M%SZ");
+            if (row.reminder_type == ReminderType.RELATIVE) {
+                var previous = offset_alarm_time (row);
+                if (previous != null && !previous.equal (row.datetime)) {
+                    string from = previous.to_utc ().format ("%Y%m%dT%H%M%SZ");
+                    edits[from] = stamp;
+                    offsets[from] = row.id;
+                }
+            } else if (edits[stamp] == "" && !edits.values.contains (stamp)) {
+                // Deleted and re-added before the next save: keep its metadata.
+                edits.unset (stamp);
+            }
+        }
+        return edits;
+    }
+
+    private static string? move_alarm (string raw, string from, string to, string? uid) {
+        var lines = raw.split ("\r\n");
+        int begin = 0;
+        alarm_line (lines, ref begin);
+        for (int i = begin + 1; i < lines.length; i++) {
+            int start = i;
+            string line = alarm_line (lines, ref i);
+            if (!line.ascii_up ().has_prefix ("TRIGGER;") || !line.has_suffix (":" + from)) continue;
+
+            // Both UTC values have the same width. Walk the suffix backwards
+            // across folds, leaving continuation whitespace and parameters intact.
+            int remaining = to.length;
+            for (int j = i; j >= start && remaining > 0; j--) {
+                int count = int.min (remaining, lines[j].length - (j == start ? 0 : 1));
+                remaining -= count;
+                lines[j] = lines[j].substring (0, lines[j].length - count) + to.substring (remaining, count);
+            }
+            if (uid != null) {
+                // A legacy offset needs its UID after the entire BEGIN line.
+                lines[begin + 1] = new ICal.Property.uid (uid).as_ical_string () + lines[begin + 1];
+            }
+            return string.joinv ("\r\n", lines);
+        }
+        return null;
+    }
+
+    private string build_valarm_strings (ICal.Component? original) {
+        var sb = new StringBuilder ();
+        var represented = new Gee.HashSet<string> ();
+        if (original != null) {
+            var alarms = calendar_alarms ();
+            var offsets = new Gee.HashMap<string, string> ();
+            var edits = alarm_changes (offsets);
+            var editable = new Gee.HashMap<string, int> ();
+            for (int i = 0; i < alarms.size; i++) {
+                var alarm = ICal.Parser.parse_string (alarms[i]);
+                var trigger = alarm?.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
+                var value = trigger?.get_first_parameter (ICal.ParameterKind.VALUE_PARAMETER);
+                if (value == null || value.get_value () != ICal.ParameterValue.DATETIME) continue;
+                var time = trigger.get_trigger ()?.get_time ();
+                if (time == null || time.is_null_time ()) continue;
+                // Match the importer's delivery time even for non-UTC input;
+                // count it as occupied but do not edit the unsupported form.
+                string stamp = Utils.Datetime.ical_to_date_time_local (time).to_utc ().format ("%Y%m%dT%H%M%SZ");
+                // One delivery row cannot identify a particular duplicate.
+                if (!represented.add (stamp)) {
+                    editable.unset (stamp);
+                    continue;
+                }
+                var action = alarm.get_first_property (ICal.PropertyKind.ACTION_PROPERTY);
+                if (edits.has_key (stamp) && trigger.get_value_as_string () == stamp &&
+                    alarm.count_errors () == 0 && action != null &&
+                    action.get_action () == ICal.PropertyAction.DISPLAY &&
+                    alarm.count_properties (ICal.PropertyKind.TRIGGER_PROPERTY) == 1 &&
+                    alarm.count_properties (ICal.PropertyKind.ACTION_PROPERTY) == 1 &&
+                    alarm.count_properties (ICal.PropertyKind.REPEAT_PROPERTY) == 0 &&
+                    alarm.count_properties (ICal.PropertyKind.DURATION_PROPERTY) == 0) {
+                    if (alarm.get_uid () != null) offsets.unset (stamp);
+                    editable[stamp] = i;
+                }
+            }
+            represented.remove_all (editable.keys);
+            foreach (var entry in editable.entries) {
+                int index = entry.value;
+                string to = edits[entry.key];
+                if (to == "") {
+                    alarms[index] = "";
+                } else {
+                    var moved = move_alarm (alarms[index], entry.key, to, offsets[entry.key]);
+                    if (moved == null) continue;
+                    alarms[index] = moved;
+                    represented.add (to);
+                }
+            }
+            foreach (var raw in alarms) sb.append (raw);
         }
         foreach (var reminder in reminders) {
             var dt = reminder.datetime;
             if (dt == null) continue;
-            var utc = dt.to_utc ();
-            string trigger = utc.format ("%Y%m%dT%H%M%SZ");
-            sb.append ("BEGIN:VALARM\n");
-            sb.append ("TRIGGER;VALUE=DATE-TIME:%s\n".printf (trigger));
-            sb.append ("ACTION:DISPLAY\n");
-            sb.append ("DESCRIPTION:%s\n".printf (content));
-            sb.append ("END:VALARM\n");
+            string stamp = dt.to_utc ().format ("%Y%m%dT%H%M%SZ");
+            if (represented.contains (stamp)) continue;
+            sb.append ("BEGIN:VALARM\r\n");
+            if (reminder.reminder_type == ReminderType.RELATIVE) {
+                sb.append (new ICal.Property.uid (reminder.id).as_ical_string ());
+            }
+            sb.append ("TRIGGER;VALUE=DATE-TIME:%s\r\n".printf (stamp));
+            sb.append ("ACTION:DISPLAY\r\n");
+            sb.append (new ICal.Property.description (content).as_ical_string ());
+            sb.append ("END:VALARM\r\n");
         }
         return sb.str;
     }
