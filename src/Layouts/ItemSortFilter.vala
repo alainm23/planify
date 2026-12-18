@@ -170,7 +170,7 @@ public class Layouts.ItemSortFilter : GLib.Object {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            show_labels_filter_dialog ();
+            show_labels_filter_dialog (labels_filter);
         })] = labels_filter;
 
         signal_map[target.filter_added.connect (() => {
@@ -284,8 +284,9 @@ public class Layouts.ItemSortFilter : GLib.Object {
         }
     }
 
-    private void show_labels_filter_dialog () {
-        Dialogs.LabelPicker.present_filter (target);
+    // parent: the menu item, so the dialog opens over the window the menu is in.
+    private void show_labels_filter_dialog (Gtk.Widget parent) {
+        Dialogs.LabelPicker.present_filter (target, null, parent);
     }
 
     // Entries are "filter-type:value"; names are looked up again, so renamed labels stay current.
@@ -396,6 +397,10 @@ public class Layouts.ItemSortFilter : GLib.Object {
 
         if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
             ulong handler_id = Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+                if (active && !Services.EventBus.get_default ().is_dim_target (header_box)) {
+                    return;
+                }
+
                 header_box.sensitive = !active;
             });
 

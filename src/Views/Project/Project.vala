@@ -34,9 +34,11 @@ public class Views.Project : Adw.Bin {
 #if WITH_EVOLUTION
     private Widgets.ContextMenu.MenuItem calendar_sync_item;
 #endif
-    private Widgets.MultiSelectToolbar multiselect_toolbar;
+    internal Widgets.MultiSelectToolbar multiselect_toolbar;
+    private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;
+
 
     public ProjectViewStyle view_style {
         get {
@@ -129,6 +131,7 @@ public class Views.Project : Adw.Bin {
 
         headerbar.pack_end (menu_button);
         headerbar.pack_end (view_setting_overlay);
+        headerbar.open_window_view_id = project.view_id;
 #if WITH_EVOLUTION
         headerbar.pack_end (calendar_sync_revealer);
 #endif
@@ -190,6 +193,20 @@ public class Views.Project : Adw.Bin {
         right_click.pressed.connect (on_right_click);
         add_controller (right_click);
 
+        add_controller (Views.ProjectShortcuts.create_controller ());
+
+        signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
+            if (row is Layouts.ItemBase && row.is_ancestor (this)) {
+                selection_anchor.set (row);
+            }
+        })] = Services.EventBus.get_default ();
+
+        signal_map[Services.EventBus.get_default ().select_range.connect ((row) => {
+            if (row is Layouts.ItemBase && row.is_ancestor (this) && get_mapped ()) {
+                select_range_to ((Layouts.ItemBase) row);
+            }
+        })] = Services.EventBus.get_default ();
+
         signal_map[project.updated.connect (() => {
             headerbar.title = project.is_inbox_project ? _("Inbox") : project.name;
 #if WITH_EVOLUTION
@@ -203,6 +220,10 @@ public class Views.Project : Adw.Bin {
         })] = multiselect_toolbar;
 
         signal_map[project.show_multi_select_change.connect (() => {
+            if (project.show_multi_select && !Services.EventBus.get_default ().is_multi_select_target (this)) {
+                return;
+            }
+
             toolbar_view.reveal_bottom_bars = project.show_multi_select;
             
             if (project.show_multi_select) {
@@ -248,7 +269,7 @@ public class Views.Project : Adw.Bin {
 #if WITH_EVOLUTION
         calendar_sync_button.clicked.connect (() => {
             var dialog = new Dialogs.CalendarSync (project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 #endif
     }
@@ -317,7 +338,7 @@ public class Views.Project : Adw.Bin {
         project_stack.visible_child = loading_spinner;
         project_view_revealer.reveal_child = false;
 
-        if (Services.EventBus.get_default ().multi_select_enabled) {
+        if (Services.EventBus.get_default ().multi_select_active_in (this)) {
             clear_multi_select ();
         }
 
@@ -374,7 +395,7 @@ public class Views.Project : Adw.Bin {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (sections[0]);
             dialog.update_content (content);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
             return;
         }
 
@@ -416,7 +437,7 @@ public class Views.Project : Adw.Bin {
 
             signal_map[edit_item.activate_item.connect (() => {
                 var dialog = new Dialogs.Project (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = edit_item;
         }
 
@@ -439,7 +460,7 @@ public class Views.Project : Adw.Bin {
                     project.update_local ();
                 })] = dialog;
 
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = schedule_item;
 
             signal_map[duplicate_item.clicked.connect (() => {
@@ -460,7 +481,7 @@ public class Views.Project : Adw.Bin {
 
             signal_map[manage_sections.clicked.connect (() => {
                 var dialog = new Dialogs.ManageSectionOrder (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             })] = manage_sections;
         }
 
@@ -475,7 +496,7 @@ public class Views.Project : Adw.Bin {
 
             calendar_sync_item.clicked.connect (() => {
                 var dialog = new Dialogs.CalendarSync (project);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             });
         }
 #endif
@@ -490,11 +511,11 @@ public class Views.Project : Adw.Bin {
             menu_box.append (delete_item);
 
             signal_map[archive_item.clicked.connect (() => {
-                project.archive_project ((Gtk.Window) Planify.instance.main_window);
+                project.archive_project ((Gtk.Window) get_root ());
             })] = archive_item;
 
             signal_map[delete_item.clicked.connect (() => {
-                project.delete_project ((Gtk.Window) Planify.instance.main_window);
+                project.delete_project ((Gtk.Window) get_root ());
             })] = delete_item;
         }
 
@@ -511,7 +532,7 @@ public class Views.Project : Adw.Bin {
             clipboard.read_text_async.begin (null, (obj, res) => {
                 try {
                     string content = clipboard.read_text_async.end (res);
-                    Planify.instance.main_window.add_task_action (content);
+                    prepare_new_item (content);
                 } catch (GLib.Error error) {
                     debug (error.message);
                 }
@@ -531,8 +552,13 @@ public class Views.Project : Adw.Bin {
         })] = expand_all_item;
 
         signal_map[select_item.clicked.connect (() => {
+            Services.EventBus.get_default ().begin_multi_select_from (this);
             project.show_multi_select = true;
         })] = select_item;
+
+        signal_map[popover.show.connect (() => {
+            select_item.visible = !Services.EventBus.get_default ().multi_select_active_elsewhere (this);
+        })] = popover;
 
         return popover;
     }
@@ -558,7 +584,7 @@ public class Views.Project : Adw.Bin {
         dialog.add_response ("cancel", _ ("Cancel"));
         dialog.add_response ("delete", _ ("Delete"));
         dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
 
         dialog.response.connect ((response) => {
             if (response == "delete") {
@@ -769,7 +795,7 @@ public class Views.Project : Adw.Bin {
             popover.popdown ();
 
             var dialog = new Dialogs.CompletedTasks (project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = show_completed_item_button;
 
         signal_map[project.sorted_by_changed.connect (() => {
@@ -846,10 +872,37 @@ public class Views.Project : Adw.Bin {
         }
 
         var dialog = new Dialogs.Section.new (project);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
-    private void clear_multi_select () {
+    internal Gtk.Revealer tasks_container {
+        get {
+            return project_view_revealer;
+        }
+    }
+
+    private void select_range_to (Layouts.ItemBase target) {
+        var rows = Views.ProjectShortcuts.get_visible_tasks (project_view_revealer);
+
+        int end = rows.index_of (target);
+        if (end < 0) {
+            return;
+        }
+
+        var anchor = selection_anchor.get () as Layouts.ItemBase;
+        int start = anchor != null ? rows.index_of (anchor) : -1;
+        if (start < 0) {
+            start = end;
+        }
+
+        for (int i = int.min (start, end); i <= int.max (start, end); i++) {
+            rows[i].select_in_multi_select ();
+        }
+
+        selection_anchor.set (target);
+    }
+
+    internal void clear_multi_select () {
         Services.EventBus.get_default ().multi_select_enabled = false;
         Services.EventBus.get_default ().show_multi_select (false);
         Services.EventBus.get_default ().unselect_all ();

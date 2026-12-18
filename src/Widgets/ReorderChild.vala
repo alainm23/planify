@@ -130,6 +130,10 @@ public class Widgets.ReorderChild : Adw.Bin {
         drop_order_top_target = new Gtk.DropTarget (typeof (Widgets.ReorderChild), Gdk.DragAction.MOVE);
         row.add_controller (drop_order_top_target);
         signal_map[drop_order_top_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             bool bottom = y >= row.get_height () / 2.0;
             return on_drop (value, x, y, bottom);
         })] = drop_order_top_target;

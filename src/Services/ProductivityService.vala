@@ -46,20 +46,34 @@ public class Services.ProductivityService : Object {
     }
 
     construct {
-        Services.Store.instance ().item_added.connect ((item, _) => { recalculate (); });
-        Services.Store.instance ().item_deleted.connect ((item) => { recalculate (); });
-        Services.Store.instance ().item_archived.connect ((item) => { recalculate (); });
-        Services.Store.instance ().item_unarchived.connect ((item) => { recalculate (); });
-        Services.Store.instance ().item_updated.connect ((item, _) => { recalculate (); });
-        Services.Store.instance ().project_updated.connect ((project) => { recalculate (); });
+        Services.Store.instance ().item_added.connect ((item, _) => { recalculate_soon (); });
+        Services.Store.instance ().item_deleted.connect ((item) => { recalculate_soon (); });
+        Services.Store.instance ().item_archived.connect ((item) => { recalculate_soon (); });
+        Services.Store.instance ().item_unarchived.connect ((item) => { recalculate_soon (); });
+        Services.Store.instance ().item_updated.connect ((item, _) => { recalculate_soon (); });
+        Services.Store.instance ().project_updated.connect ((project) => { recalculate_soon (); });
 
-        Services.EventBus.get_default ().checked_toggled.connect ((item, _) => { recalculate (); });
+        Services.EventBus.get_default ().checked_toggled.connect ((item, _) => { recalculate_soon (); });
 
         var settings = Services.Settings.get_default ().settings;
         settings.changed["daily-task-goal"].connect (recalculate);
         settings.changed["weekly-task-goal"].connect (recalculate);
         settings.changed["use-dynamic-goal"].connect (recalculate);
         settings.changed["start-week"].connect (recalculate);
+    }
+
+    private uint recalculate_id = 0;
+
+    private void recalculate_soon () {
+        if (recalculate_id != 0) {
+            return;
+        }
+
+        recalculate_id = GLib.Timeout.add_full (GLib.Priority.DEFAULT_IDLE, 200, () => {
+            recalculate_id = 0;
+            recalculate ();
+            return GLib.Source.REMOVE;
+        });
     }
 
     public void recalculate () {

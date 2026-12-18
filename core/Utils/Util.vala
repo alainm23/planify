@@ -211,23 +211,26 @@ public class Util : GLib.Object {
         return text.replace ("&", "%26").replace ("#", "%23");
     }
 
+    // "Style · Colors", e.g. "System · Planify".
     public string get_theme_name () {
-        string returned = "";
-        int appearance_mode = Services.Settings.get_default ().settings.get_enum ("appearance");
-        
-        switch (appearance_mode) {
-            case 0:
-                returned = _("Light");
-                break;
-            case 1:
-                returned = _("Dark");
-                break;
-            case 2:
-                returned = _("Dark Blue");
-                break;
+        var settings = Services.Settings.get_default ().settings;
+
+        string style = _("Light");
+        if (settings.get_boolean ("system-appearance")) {
+            style = _("System");
+        } else if (settings.get_boolean ("dark-mode")) {
+            style = _("Dark");
         }
 
-        return returned;
+        string colors = "Planify";
+        if (settings.get_boolean ("use-adwaita-colors")) {
+            colors = _("Adwaita");
+        } else if (settings.get_enum ("appearance") == 2 && is_dark_mode_active ()) {
+            // The blue theme is only used in the dark style.
+            colors = _("Planify Blue");
+        }
+
+        return "%s · %s".printf (style, colors);
     }
 
     public static string get_user_language () {
@@ -318,7 +321,8 @@ public class Util : GLib.Object {
             upcoming_fg_color = "@window_fg_color";
             selected_color = "alpha(@window_fg_color, 0.1)";
         } else if (dark_mode) {
-            if (appearance_mode == Appearance.DARK) {
+            // "appearance" only picks the dark palette; an old "Light" value means the regular one.
+            if (appearance_mode != Appearance.DARK_BLUE) {
                 window_bg_color = "#181818";
                 popover_bg_color = "#202020";
                 sidebar_bg_color = "#1f1f1f";
@@ -396,28 +400,26 @@ public class Util : GLib.Object {
         Services.EventBus.get_default ().theme_changed ();
     }
 
+    private Gtk.CssProvider? font_scale_provider = null;
+
     public void update_font_scale () {
+        // Only the window: popovers inherit its size, so scaling them too would apply the scale twice.
         string _css = """
-            popover,
             window {
-                font-size: %s%;
+                font-size: %s%%;
             }
         """;
 
-        var provider = new Gtk.CssProvider ();
-
-        try {
-            string scale = (100 * Services.Settings.get_default ().get_double ("font-scale")).to_string ();
-            var css = _css.printf (scale);
-
-            provider.load_from_string (css);
-            Gtk.StyleContext.add_provider_for_display (
-                Gdk.Display.get_default (), provider,
+        if (font_scale_provider == null) {
+            font_scale_provider = new Gtk.CssProvider ();
+            Gtk.StyleContext.add_provider_for_display ( // vala-lint=deprecated
+                Gdk.Display.get_default (), font_scale_provider,
                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             );
-        } catch (GLib.Error e) {
-            debug (e.message);
         }
+
+        string scale = (100 * Services.Settings.get_default ().get_double ("font-scale")).to_string ();
+        font_scale_provider.load_from_string (_css.printf (scale));
     }
 
     /**
@@ -805,6 +807,23 @@ We hope you’ll enjoy using Planify!""");
         }
 
         return result;
+    }
+
+    public static int compare_versions (string a, string b) {
+        string[] parts_a = a.strip ().replace ("v", "").split (".");
+        string[] parts_b = b.strip ().replace ("v", "").split (".");
+        int length = int.max (parts_a.length, parts_b.length);
+
+        for (int i = 0; i < length; i++) {
+            int value_a = i < parts_a.length ? int.parse (parts_a[i]) : 0;
+            int value_b = i < parts_b.length ? int.parse (parts_b[i]) : 0;
+
+            if (value_a != value_b) {
+                return value_a > value_b ? 1 : -1;
+            }
+        }
+
+        return 0;
     }
 
     public static string generate_extra_data (string ical_url, string etag, string data) {

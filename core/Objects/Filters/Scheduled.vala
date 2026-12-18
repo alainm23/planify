@@ -93,7 +93,7 @@ public class Objects.Filters.Scheduled : Objects.BaseObject {
         return Services.Store.instance ().get_items_by_scheduled (false).size;
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _item_count = update_count ();
         count_updated ();
     }

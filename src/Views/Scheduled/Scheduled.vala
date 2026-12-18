@@ -69,6 +69,7 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             title = Objects.Filters.Scheduled.get_default ().name
         };
         headerbar.pack_end (view_setting_overlay);
+        headerbar.open_window_view_id = Objects.Filters.Scheduled.get_default ().view_id;
 
         listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
@@ -178,6 +179,10 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         })] = Services.EventBus.get_default ();
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             filters.sensitive = !active;
         })] = Services.EventBus.get_default ();
@@ -222,7 +227,7 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         var dialog = new Dialogs.QuickAdd ();
         dialog.update_content (content);
         dialog.set_due (Utils.Datetime.get_date_only (new GLib.DateTime.now_local ().add_days (1)));
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private Gtk.Popover build_view_setting_popover () {
@@ -304,7 +309,7 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         })] = priority_filter;
 
         signal_map[labels_filter.activate_item.connect (() => {
-            Dialogs.LabelPicker.present_filter (Objects.Filters.Scheduled.get_default ());
+            Dialogs.LabelPicker.present_filter (Objects.Filters.Scheduled.get_default (), null, this);
         })] = labels_filter;
 
         return popover;

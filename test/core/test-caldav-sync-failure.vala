@@ -56,7 +56,58 @@ namespace Planify.Tests.CalDAVSyncFailure {
         assert_false (project.freeze_update);
     }
 
+    private void test_due_update_saves_once () {
+        ScratchDatabase.open ();
+        var store = Services.Store.instance ();
+        var source = new Objects.Source ();
+        source.id = "due-update-source";
+        source.source_type = SourceType.CALDAV;
+        source.data = new Objects.SourceCalDAVData () { server_url = "http://127.0.0.1:1/" };
+        store.insert_source (source);
+        var project = new Objects.Project ();
+        project.id = "due-update-project";
+        project.source_id = source.id;
+        project.calendar_url = "http://127.0.0.1:1/calendar/";
+        store.insert_project (project);
+        var item = new Objects.Item ();
+        item.id = "due-update-task";
+        item.project_id = project.id;
+        item.content = "Reschedule";
+        item.due.date = "2099-01-21T09:00:00";
+        store.insert_item (item);
+
+        // Count saves before the offline queue can collapse two PUTs into one row.
+        int saves = 0;
+        ulong handler = item.loading_change.connect (() => {
+            if (item.loading) {
+                saves++;
+            }
+        });
+        var settings = Services.Settings.get_default ().settings;
+        bool previous = settings.get_boolean ("automatic-reminders-enabled");
+        settings.set_boolean ("automatic-reminders-enabled", true);
+        item.update_date (new GLib.DateTime.local (2099, 1, 22, 9, 0, 0));
+        uint timeout = Timeout.add_seconds (10, () => {
+            error ("Timed out waiting for the offline due update");
+        });
+        while (item.loading) {
+            MainContext.default ().iteration (true);
+        }
+        GLib.Source.remove (timeout);
+        item.disconnect (handler);
+        settings.set_boolean ("automatic-reminders-enabled", previous);
+
+        assert_cmpint (saves, CompareOperator.EQ, 1);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        assert_true (item.reminders[0].reminder_type == ReminderType.RELATIVE);
+        var pending = Services.Database.get_default ().get_all_queue (source.id);
+        assert_cmpint (pending.size, CompareOperator.EQ, 1);
+        assert_cmpstr (pending[0].object_id, CompareOperator.EQ, item.id);
+        Services.Database.get_default ().remove_queue (pending[0].uuid);
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_sync_failure/due_update_saves_once", test_due_update_saves_once);
         Test.add_func ("/core/caldav_sync_failure/failed_sync_clears_project_state", test_failed_sync_clears_project_state);
     }
 }

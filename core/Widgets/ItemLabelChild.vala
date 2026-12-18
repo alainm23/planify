@@ -96,6 +96,8 @@ public class Widgets.ItemLabelChild : Gtk.Button {
                 ((Gtk.Box) parent).remove (this);
             } else if (parent is Adw.WrapBox) {
                 ((Adw.WrapBox) parent).remove (this);
+            } else if (parent != null) {
+                unparent ();
             }
 
             return GLib.Source.REMOVE;

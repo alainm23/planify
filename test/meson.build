@@ -35,14 +35,18 @@ test_core_sources = [
     'core/test-item-reparent.vala',
     'core/test-label-unique.vala',
     'core/test-section-cache.vala',
+    'core/test-caldav-completion.vala',
     'core/test-caldav-roundtrip.vala',
     'core/test-caldav-sync-failure.vala',
+    'core/test-caldav-uid.vala',
     'core/test-recurring-deadline.vala',
     'core/test-item-memory.vala',
     'core/test-source-lifecycle.vala',
     'core/test-delete-completed-tasks.vala',
     'core/test-delete-async.vala',
-    'core/test-section-cache.vala'
+    'core/test-section-cache.vala',
+    'core/test-store.vala',
+    'core/test-clock-jump.vala'
 ]
 
 test_core = executable(

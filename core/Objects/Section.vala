@@ -157,9 +157,28 @@ public class Objects.Section : Objects.BaseObject {
         });
     }
 
+    private uint count_id = 0;
+
+    protected override void cancel_pending_timers () {
+        base.cancel_pending_timers ();
+
+        if (count_id != 0) {
+            GLib.Source.remove (count_id);
+            count_id = 0;
+        }
+    }
+
     public new void update_count () {
-        _section_count = update_section_count ();
-        section_count_updated ();
+        if (count_id != 0) {
+            return;
+        }
+
+        count_id = GLib.Timeout.add_full (GLib.Priority.DEFAULT_IDLE, 80, () => {
+            count_id = 0;
+            _section_count = update_section_count ();
+            section_count_updated ();
+            return GLib.Source.REMOVE;
+        });
     }
 
     public Section.from_json (Json.Node node) {

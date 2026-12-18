@@ -21,15 +21,11 @@
 
 public class Widgets.LabelsSummary : Adw.Bin {
     public Objects.Item item { get; construct; }
-    public int max_items { get; construct; }
     public bool is_board { get; construct; }
 
-    private Gtk.Box box_layout;
+    private Widgets.LabelsFlow labels_flow;
     private Gtk.Revealer revealer;
     public Gtk.Box content_box;
-    private Gtk.Label more_label;
-    private Adw.Bin more_label_grid;
-    private Gtk.Revealer more_label_revealer;
 
     Gee.HashMap<string, Widgets.ItemLabelChild> labels = new Gee.HashMap<string, Widgets.ItemLabelChild> ();
 
@@ -55,10 +51,9 @@ public class Widgets.LabelsSummary : Adw.Bin {
         }
     }
 
-    public LabelsSummary (Objects.Item item, int max_items = 2, bool is_board = false) {
+    public LabelsSummary (Objects.Item item, bool is_board = false) {
         Object (
             item: item,
-            max_items: max_items,
             is_board: is_board
         );
     }
@@ -68,31 +63,15 @@ public class Widgets.LabelsSummary : Adw.Bin {
     }
 
     construct {
-        box_layout = new Gtk.Box (HORIZONTAL, 6) {
+        labels_flow = new Widgets.LabelsFlow () {
             halign = START
-        };
-
-        more_label = new Gtk.Label (null) {
-            css_classes = { "caption" }
-        };
-
-        more_label_grid = new Adw.Bin () {
-            css_classes = { "item-label-child" },
-            child = more_label,
-            margin_start = 6,
-        };
-
-        more_label_revealer = new Gtk.Revealer () {
-            transition_type = SLIDE_LEFT,
-            child = more_label_grid
         };
 
         content_box = new Gtk.Box (HORIZONTAL, 0) {
             valign = Gtk.Align.CENTER
         };
 
-        content_box.append (box_layout);
-        content_box.append (more_label_revealer);
+        content_box.append (labels_flow);
 
         revealer = new Gtk.Revealer () {
             transition_type = is_board ? Gtk.RevealerTransitionType.SLIDE_LEFT : Gtk.RevealerTransitionType.SLIDE_UP,
@@ -107,47 +86,16 @@ public class Widgets.LabelsSummary : Adw.Bin {
         });
     }
 
+    // Labels that don't fit are counted in a "+N" chip by LabelsFlow.
     public void update_request () {
-        more_label_revealer.reveal_child = false;
-        
-        var item_labels = item.get_labels_list ();
-        var overflow_labels = new Gee.ArrayList<Objects.Label> ();
-        int current_visible = labels.size;
-        
-        foreach (Objects.Label label in item_labels) {
+        foreach (Objects.Label label in item.get_labels_list ()) {
             if (!labels.has_key (label.id)) {
-                if (current_visible >= max_items) {
-                    overflow_labels.add (label);
-                } else {
-                    labels[label.id] = new Widgets.ItemLabelChild (label) {
-                        clickable = false
-                    };
-                    box_layout.append (labels[label.id]);
-                    current_visible++;
-                }
+                labels[label.id] = new Widgets.ItemLabelChild (label) {
+                    clickable = false
+                };
+                labels_flow.append (labels[label.id]);
             }
         }
-        
-        if (overflow_labels.size > 0) {
-            more_label.label = "+%d".printf (overflow_labels.size);
-            more_label_grid.tooltip_text = create_overflow_tooltip (overflow_labels);
-            
-            Util.get_default ().set_widget_color (
-                Util.get_default ().get_color (overflow_labels[0].color),
-                more_label_grid
-            );
-            
-            more_label_revealer.reveal_child = true;
-        }
-    }
-
-
-    private string create_overflow_tooltip (Gee.ArrayList<Objects.Label> overflow_labels) {
-        var tooltip_parts = new Gee.ArrayList<string> ();
-        foreach (Objects.Label label in overflow_labels) {
-            tooltip_parts.add ("- %s".printf (label.name));
-        }
-        return string.joinv ("\n", tooltip_parts.to_array ());
     }
 
     public void remove_item_label (Objects.Label label) {

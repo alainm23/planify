@@ -56,10 +56,12 @@ core/Services/Todoist/Todoist.vala
 core/Services/Todoist/TodoistAuth.vala
 core/Services/Todoist/TodoistItems.vala
 core/Services/Todoist/TodoistProjects.vala
+core/Utils/ClockJumpDetector.vala
 core/Utils/Datetime.vala
 core/Utils/JsonUtils.vala
 core/Utils/MarkdownProcessor.vala
 core/Utils/Util.vala
+core/Widgets/BounceBin.vala
 core/Widgets/Calendar/Calendar.vala
 core/Widgets/Calendar/CalendarDay.vala
 core/Widgets/Calendar/CalendarHeader.vala
@@ -129,7 +131,6 @@ src/Dialogs/Preferences/Pages/General.vala
 src/Dialogs/Preferences/Pages/HomeView.vala
 src/Dialogs/Preferences/Pages/QuickAdd.vala
 src/Dialogs/Preferences/Pages/Sidebar.vala
-src/Dialogs/Preferences/Pages/TaskSetting.vala
 src/Dialogs/Preferences/PreferencesWindow.vala
 src/Dialogs/ProductivityReport/HeatMap.vala
 src/Dialogs/ProductivityReport/ProductivityReport.vala
@@ -146,6 +147,7 @@ src/Dialogs/QuickFind/QuickFindSectionSorter.vala
 src/Dialogs/QuickFind/Synapse.vala
 src/Dialogs/Section.vala
 src/Layouts/FilterPaneChild.vala
+src/Layouts/FilterPaneModel.vala
 src/Layouts/FilterPaneRow.vala
 src/Layouts/HeaderBar.vala
 src/Layouts/ItemBase.vala
@@ -172,6 +174,7 @@ src/Services/Notification.vala
 src/Services/ProductivityService.vala
 src/Services/TimeMonitor.vala
 src/Utils/TaskUtils.vala
+src/ViewWindow.vala
 src/Views/Filter.vala
 src/Views/Label/Label.vala
 src/Views/Label/LabelSourceRow.vala
@@ -179,6 +182,7 @@ src/Views/Label/Labels.vala
 src/Views/Project/Board.vala
 src/Views/Project/List.vala
 src/Views/Project/Project.vala
+src/Views/Project/ProjectShortcuts.vala
 src/Views/Scheduled/Scheduled.vala
 src/Views/Scheduled/ScheduledDay.vala
 src/Views/Scheduled/ScheduledMonth.vala
@@ -202,6 +206,7 @@ src/Widgets/FilterFlowBoxChild.vala
 src/Widgets/IgnoreSSLSwitchRow.vala
 src/Widgets/ItemChangeHistoryRow.vala
 src/Widgets/ItemDetailCompleted.vala
+src/Widgets/LabelsFlow.vala
 src/Widgets/LabelsSummary.vala
 src/Widgets/MagicButton.vala
 src/Widgets/MultiSelectToolbar.vala

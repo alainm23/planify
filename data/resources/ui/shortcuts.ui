@@ -37,6 +37,90 @@
                 <property name="title" translatable="yes" context="shortcut window">Create a New Section in a Project</property>
               </object>
             </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="undo-delete">
+                <property name="accelerator">&lt;ctrl&gt;z</property>
+                <property name="title" translatable="yes" context="shortcut window">Undo the Last Delete</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="reorder-focused-task">
+                <property name="accelerator">&lt;alt&gt;Up &lt;alt&gt;Down</property>
+                <property name="title" translatable="yes" context="shortcut window">Move the Focused Task Up or Down</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="move-between-tasks">
+                <property name="accelerator">Up Down</property>
+                <property name="title" translatable="yes" context="shortcut window">Move Between Tasks in a Project</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="move-between-columns">
+                <property name="accelerator">Left Right</property>
+                <property name="title" translatable="yes" context="shortcut window">Move Between Board Columns</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="open-focused-task">
+                <property name="accelerator">Return</property>
+                <property name="title" translatable="yes" context="shortcut window">Open the Focused Task</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="complete-focused-task">
+                <property name="accelerator">space</property>
+                <property name="title" translatable="yes" context="shortcut window">Complete the Focused Task</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="delete-focused-task">
+                <property name="accelerator">Delete</property>
+                <property name="title" translatable="yes" context="shortcut window">Delete the Focused Task</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="select-all-tasks">
+                <property name="accelerator">&lt;ctrl&gt;a</property>
+                <property name="title" translatable="yes" context="shortcut window">Select All Tasks in a Project</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkShortcutsGroup" id="selected-tasks">
+            <property name="title" translatable="yes" context="shortcut window">Selected Tasks</property>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="accelerator">&lt;ctrl&gt;Return</property>
+                <property name="title" translatable="yes" context="shortcut window">Complete</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="accelerator">t</property>
+                <property name="title" translatable="yes" context="shortcut window">Schedule for Today</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="accelerator">1 2 3 4</property>
+                <property name="title" translatable="yes" context="shortcut window">Set Priority</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="accelerator">Delete</property>
+                <property name="title" translatable="yes" context="shortcut window">Delete</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="accelerator">Escape</property>
+                <property name="title" translatable="yes" context="shortcut window">Cancel Selection</property>
+              </object>
+            </child>
           </object>
         </child>
 
@@ -59,6 +143,12 @@
               <object class="GtkShortcutsShortcut" id="quit">
                 <property name="accelerator">&lt;ctrl&gt;q</property>
                 <property name="title" translatable="yes" context="shortcut window">Quit</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id="close-window">
+                <property name="accelerator">&lt;ctrl&gt;w</property>
+                <property name="title" translatable="yes" context="shortcut window">Close Window</property>
               </object>
             </child>
 

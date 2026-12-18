@@ -361,6 +361,43 @@ entry.flat:focus-within {
     font-weight: 600;
 }
 
+.reach-us-button {
+    padding: 6px 9px;
+}
+.reach-us-icon {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 9999px;
+    background-color: alpha(@window_fg_color, 0.08);
+}
+/* Appearance: the system accent color, set per widget with Util.set_widget_color */
+.accent-dot {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 9999px;
+    background-color: @accent_color;
+}
+/* Appearance: light and dark preview of each color option */
+.palette-preview {
+    border-radius: 6px;
+    border: 1px solid alpha(@window_fg_color, 0.15);
+}
+.palette-swatch {
+    min-width: 16px;
+    min-height: 28px;
+}
+.palette-planify-light { background-color: #f9f9f9; }
+.palette-planify-dark { background-color: #181818; }
+.palette-blue-dark { background-color: #0C0D12; }
+.palette-adwaita-light { background-color: #fafafb; }
+.palette-adwaita-dark { background-color: #222226; }
+.labels-overflow {
+    background-color: alpha(@window_fg_color, 0.08);
+    border-radius: 6px;
+    padding: 0 6px;
+    color: alpha(@window_fg_color, 0.7);
+}
+
 .description-box {
     background: alpha(@item_border_color, 0.25);
     padding: 0px 6px;
@@ -430,6 +467,14 @@ entry.flat:focus-within {
     padding: 0;
 }
 
+.quick-add-added-check {
+    color: @accent_color;
+}
+
+.check-pop-animation {
+    animation: check-pop 260ms ease-out;
+}
+
 .fancy-turn-animation,
 .fancy-turn-animation image {
     animation: fancy-turn 0.7s ease-in-out;
@@ -443,6 +488,15 @@ entry.flat:focus-within {
 .priority-pulse-animation {
     border-radius: 50%;
     animation: priority-pulse 0.6s ease-out;
+}
+
+.date-pulse-animation {
+    border-radius: 24px;
+    animation: priority-pulse 0.6s ease-out;
+}
+
+.date-pulse-animation image {
+    animation: fancy-turn 0.6s ease-in-out;
 }
 
 .pb-6 {
@@ -677,6 +731,12 @@ checkbutton.theme-selector radio:checked {
     transition: all 150ms ease-out;
 }
 
+.date-flying-label {
+    font-weight: bold;
+    color: @accent_color;
+    transition: all 150ms ease-out;
+}
+
 .shortcut-widget {
     background: @upcoming_bg_color;
     color: @colorAccent;
@@ -724,6 +784,15 @@ checkbutton.theme-selector radio:checked {
     transform: scale(1);
     transform-origin: center center;
     border-radius: 12px;
+}
+
+.board-item {
+    border-radius: 12px;
+}
+
+.board-item:focus-visible .task-item {
+    box-shadow: 0 0 0 2px alpha(@accent_color, 0.7);
+    border-radius: 9px;
 }
 
 .task-item.complete {

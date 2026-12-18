@@ -5,6 +5,7 @@ core_files = files(
 
     'Utils/Util.vala',
     'Utils/Datetime.vala',
+    'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
     'Utils/JsonUtils.vala',
 
@@ -32,6 +33,7 @@ core_files = files(
 
     'Layouts/HeaderItem.vala',
 
+    'Widgets/BounceBin.vala',
     'Widgets/LoadingButton.vala',
     'Widgets/TextView.vala',
     'Widgets/IconColorProject.vala',

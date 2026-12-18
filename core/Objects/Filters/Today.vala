@@ -95,7 +95,7 @@ public class Objects.Filters.Today : Objects.BaseObject {
         ).size;
     }
 
-    public override void count_update () {
+    protected override void recount () {
         _item_count = update_count ();
         _overdeue_count = Services.Store.instance ().get_items_by_overdue_view (false).size;
 

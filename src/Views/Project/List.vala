@@ -254,6 +254,10 @@ public class Views.List : Adw.Bin {
         })] = project.source;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
+            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+                return;
+            }
+
             title_box.sensitive = !active;
             due_revealer.sensitive = !active;
             filters.sensitive = !active;
@@ -307,7 +311,7 @@ public class Views.List : Adw.Bin {
         var dialog = new Dialogs.QuickAdd ();
         dialog.for_base_object (project);
         dialog.update_content (content);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public bool validate_children () {
@@ -411,7 +415,7 @@ public class Views.List : Adw.Bin {
                 project.update_local ();
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = gesture;
 
         return due_revealer;

@@ -75,6 +75,7 @@ public class Widgets.LabelPicker.LabelButton : Adw.Bin {
         if (is_board) {
             var title_label = new Gtk.Label (_("Labels")) {
                 halign = START,
+                ellipsize = Pango.EllipsizeMode.END,
                 css_classes = { "title-4", "caption", "font-bold" }
             };
 

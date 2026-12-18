@@ -99,6 +99,37 @@ public class Dialogs.Preferences.Pages.Sidebar : Dialogs.Preferences.Pages.BaseP
             views_group.add_child (new SidebarRow (view));
         }
 
+        // How projects are sorted in the sidebar
+        var sort_projects_model = new Gtk.StringList (null);
+        sort_projects_model.append (_("Custom Sort Order"));
+        sort_projects_model.append (_("Alphabetically"));
+
+        var sort_projects_row = new Adw.ComboRow () {
+            title = _("Sort by"),
+            model = sort_projects_model,
+            selected = Services.Settings.get_default ().settings.get_enum ("projects-sort-by")
+        };
+
+        var sort_order_projects_model = new Gtk.StringList (null);
+        sort_order_projects_model.append (_("Ascending"));
+        sort_order_projects_model.append (_("Descending"));
+
+        var sort_order_projects_row = new Adw.ComboRow () {
+            title = _("Ordered"),
+            model = sort_order_projects_model,
+            selected = Services.Settings.get_default ().settings.get_enum ("projects-ordered"),
+            sensitive = Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1
+        };
+
+        var projects_group = new Adw.PreferencesGroup () {
+            title = _("Projects"),
+            margin_start = 3,
+            margin_end = 3,
+            margin_top = 24
+        };
+        projects_group.add (sort_projects_row);
+        projects_group.add (sort_order_projects_row);
+
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             margin_start = 12,
             margin_end = 12,
@@ -113,6 +144,7 @@ public class Dialogs.Preferences.Pages.Sidebar : Dialogs.Preferences.Pages.BaseP
             margin_start = 12,
             margin_top = 3
         });
+        content_box.append (projects_group);
 
         var scrolled_window = new Widgets.ScrolledWindow (content_box);
 
@@ -128,6 +160,17 @@ public class Dialogs.Preferences.Pages.Sidebar : Dialogs.Preferences.Pages.BaseP
         signal_map[sidebar_width_row.output.connect (() => {
             Services.Settings.get_default ().settings.set_int ("pane-position", (int) sidebar_width_row.value);
         })] = sidebar_width_row;
+
+        signal_map[sort_projects_row.notify["selected"].connect (() => {
+            Services.Settings.get_default ().settings.set_enum ("projects-sort-by", (int) sort_projects_row.selected);
+            // The order only applies when sorting alphabetically.
+            sort_order_projects_row.sensitive = sort_projects_row.selected == 1;
+        })] = sort_projects_row;
+
+        signal_map[sort_order_projects_row.notify["selected"].connect (() => {
+            Services.Settings.get_default ().settings.set_enum ("projects-ordered",
+                                                                (int) sort_order_projects_row.selected);
+        })] = sort_order_projects_row;
 
         destroy.connect (() => {
             clean_up ();

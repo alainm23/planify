@@ -355,6 +355,12 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             }
         })] = Services.EventBus.get_default ();
 
+        signals_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
+            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
+                update_sort ();
+            }
+        })] = Services.EventBus.get_default ();
+
         signals_map[section.section_count_updated.connect (() => {
             refresh_count_label ();
         })] = section;
@@ -417,7 +423,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         signals_map[edit_gesture.released.connect ((n_press, x, y) => {
             if (n_press == 2) {
                 var dialog = new Dialogs.Section (section);
-                dialog.present (Planify._instance.main_window);
+                dialog.present (this);
             }
         })] = edit_gesture;
 
@@ -665,13 +671,13 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Section (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         move_item.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (section.source);
             dialog.project = section.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -682,21 +688,21 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         manage_item.clicked.connect (() => {
             var dialog = new Dialogs.ManageSectionOrder (section.project);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         archive_item.clicked.connect (() => {
-            section.archive_section ((Gtk.Window) Planify.instance.main_window);
+            section.archive_section ((Gtk.Window) get_root ());
         });
 
         delete_item.clicked.connect (() => {
-            section.delete_section ((Gtk.Window) Planify.instance.main_window);
+            section.delete_section ((Gtk.Window) get_root ());
         });
 
         show_completed_item.clicked.connect (() => {
             var dialog = new Dialogs.CompletedTasks (section.project);
             dialog.add_update_filter (section);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         duplicate_item.clicked.connect (() => {
@@ -711,7 +717,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         dialog.for_base_object (section);
         dialog.update_content (content);
         dialog.set_new_task_position (new_task_position);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     private void move_section (string project_id) {
@@ -741,7 +747,12 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
     private void build_drop_target () {
         var drop_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
         content_box.add_controller (drop_target);
+        ViewWindow.accept_same_window (drop_target);
         signals_map[drop_target.drop.connect ((value, x, y) => {
+            if (!ViewWindow.same_window (this, value)) {
+                return false;
+            }
+
             var picked_widget = (Layouts.ItemBoard) value;
             picked_widget.drag_end ();
 

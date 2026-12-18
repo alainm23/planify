@@ -63,6 +63,7 @@ public class Utils.TaskUtils {
 
             send_google_move.begin (moved_row.item, prev != null ? prev.item.id : "",
                                     old_project_id, old_section_id, old_parent_id);
+            Services.EventBus.get_default ().item_reordered (moved_row, moved_row.item);
             return;
         }
 
@@ -71,6 +72,8 @@ public class Utils.TaskUtils {
         if (prev != null && next != null && moved_row.item.child_order == prev.item.child_order) {
             normalize_orders (rows);
         }
+
+        Services.EventBus.get_default ().item_reordered (moved_row, moved_row.item);
     }
 
     public static void normalize_orders (Gee.ArrayList<Layouts.ItemBase> rows) {

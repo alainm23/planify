@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-30 17:01+0000\n"
+"PO-Revision-Date: 2026-12-13 11:01+0000\n"
 "Last-Translator: Filip <316filip@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/cs/>\n"
@@ -12,12 +12,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
-#: src/Dialogs/Preferences/Pages/General.vala:55
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "Projekty"
 
@@ -26,15 +26,16 @@ msgid "Sections"
 msgstr "Sekce"
 
 #: core/Enum.vala:174 core/Enum.vala:183
+#: src/Dialogs/Preferences/Pages/General.vala:63
 msgid "Tasks"
 msgstr "Úkoly"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:848
-#: src/Layouts/ItemRow.vala:1270
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:867
+#: src/Layouts/ItemRow.vala:1347
 msgid "Labels"
-msgstr "Značky"
+msgstr "Štítky"
 
 #: core/Enum.vala:180 src/Dialogs/Preferences/Pages/HomeView.vala:35
 msgid "Filters"
@@ -101,7 +102,7 @@ msgstr[2] "Každých %d dní"
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:477
+#: core/Enum.vala:279 core/Services/CalDAV/CalDAVClient.vala:498
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:46
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:43
 msgid "CalDAV"
@@ -109,10 +110,10 @@ msgstr "CalDAV"
 
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
-#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:645
-#: src/Views/Scheduled/Scheduled.vala:237
-#: src/Views/Scheduled/Scheduled.vala:266 src/Views/Today.vala:856
-#: src/Views/Today.vala:885 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:671
+#: src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
+#: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
 msgid "Priority"
 msgstr "Priorita"
 
@@ -122,7 +123,7 @@ msgstr "Štítek"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Bez štítku"
 
 #: core/Enum.vala:358
 msgid "Due Date"
@@ -133,7 +134,7 @@ msgstr "Datum do"
 msgid "Section"
 msgstr "Sekce"
 
-#: core/Enum.vala:364 src/Views/Today.vala:909
+#: core/Enum.vala:364 src/Views/Today.vala:914
 msgid "Assignment"
 msgstr "Přiřazení"
 
@@ -150,7 +151,7 @@ msgid "Content"
 msgstr "Obsah"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2152 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2258 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Popis"
@@ -160,15 +161,15 @@ msgid "Scheduled"
 msgstr "Naplánované"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:829 src/Layouts/ItemBoard.vala:842
-#: src/Layouts/ItemRow.vala:1249 src/Layouts/ItemRow.vala:1264
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
+#: src/Layouts/ItemRow.vala:1326 src/Layouts/ItemRow.vala:1341
 msgid "Pin"
 msgstr "Připnout"
 
-#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:158
+#: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:597 src/Views/Scheduled/Scheduled.vala:234
-#: src/Views/Today.vala:853
+#: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Today.vala:858
 msgid "Deadline"
 msgstr "Lhůta"
 
@@ -211,7 +212,7 @@ msgstr "bez data"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
 msgid "Completed"
 msgstr "Dokončené"
 
@@ -223,12 +224,12 @@ msgstr "dokončené"
 msgid "logbook"
 msgstr ""
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
-#: core/Utils/Util.vala:627
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129
-#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:325
-#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:194
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
+#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
+#: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "Schránka"
@@ -245,19 +246,19 @@ msgstr "štítky"
 msgid "Pinboard"
 msgstr "Nástěnka"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 msgid "Priority 1: high"
 msgstr "Priorita 1: vysoká"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 msgid "Priority 2: medium"
 msgstr "Priorita 2: střední"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 msgid "Priority 3: low"
 msgstr "Priorita 3: nízká"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 msgid "Priority 4: none"
 msgstr "Priorita 4: žádná"
 
@@ -295,13 +296,13 @@ msgstr "nadcházející"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
 #: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
-#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:836
-#: src/Layouts/ItemRow.vala:1256 src/Layouts/ItemSortFilter.vala:83
-#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:612
-#: src/Views/Project/Project.vala:805 src/Views/Today.vala:213
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1333 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
+#: src/Views/Project/Project.vala:831 src/Views/Today.vala:214
 msgid "Today"
 msgstr "Dnes"
 
@@ -312,8 +313,8 @@ msgstr "dnes"
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
 #: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
-#: core/Widgets/DeadlineButton.vala:223 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:839 src/Layouts/ItemRow.vala:1259
+#: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1336
 msgid "Tomorrow"
 msgstr "Zítra"
 
@@ -331,29 +332,29 @@ msgstr "Bez štítku"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "no label"
-msgstr "bez štítku"
+msgstr "žádný štítek"
 
 #: core/Objects/Filters/Unlabeled.vala:34
 msgid "unlabeled"
-msgstr "neoštítkované"
+msgstr "bez štítku"
 
-#: core/Objects/Item.vala:1867 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1985 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Lhůta:"
 
-#: core/Objects/Item.vala:1892
+#: core/Objects/Item.vala:2010
 msgid "Task copied to clipboard"
 msgstr "Úkol zkopírován do schránky"
 
-#: core/Objects/Item.vala:1909
+#: core/Objects/Item.vala:2027
 msgid "iCalendar Files"
 msgstr "Soubory iCalendar"
 
-#: core/Objects/Item.vala:1925
+#: core/Objects/Item.vala:2043
 msgid "Task exported successfully"
 msgstr "Úkol byl úspěšně exportován"
 
-#: core/Objects/Item.vala:2386 core/Utils/Util.vala:918
+#: core/Objects/Item.vala:2504 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Přesunuto do %s"
@@ -363,17 +364,17 @@ msgstr "Přesunuto do %s"
 msgid "Delete Label %s"
 msgstr "Smazat štítek %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:916
-#: core/Objects/Section.vala:427
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 msgid "This can not be undone"
 msgstr "Tato akce nelze vzít zpět"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:919
-#: core/Objects/Project.vala:981 core/Objects/Section.vala:430
-#: core/Objects/Section.vala:481 core/Utils/Util.vala:482
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -385,57 +386,57 @@ msgstr "Tato akce nelze vzít zpět"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:815
-#: src/Views/Project/Project.vala:558
+#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:396
+#: src/Widgets/MultiSelectToolbar.vala:461
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:920
-#: core/Objects/Section.vala:431 core/QuickAddCore.vala:1045
-#: core/Widgets/DeadlineButton.vala:248 src/Dialogs/CompletedTasks.vala:173
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
+#: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
-#: src/Views/Filter.vala:816 src/Views/Project/Project.vala:559
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:328
-#: src/Widgets/MultiSelectToolbar.vala:397
+#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:585
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
+#: src/Widgets/MultiSelectToolbar.vala:462
 msgid "Delete"
 msgstr "Smazat"
 
-#: core/Objects/Project.vala:879
+#: core/Objects/Project.vala:893
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt zkopírován do schránky."
 
-#: core/Objects/Project.vala:915
+#: core/Objects/Project.vala:929
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Smazat projekt %s?"
 
-#: core/Objects/Project.vala:977 core/Objects/Section.vala:477
+#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Archivovat?"
 
-#: core/Objects/Project.vala:978 core/Objects/Section.vala:478
+#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Toto archivuje %s a všechny související úkoly."
 
-#: core/Objects/Project.vala:982 core/Objects/Section.vala:482
-#: src/Layouts/ProjectRow.vala:707 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:722 src/Views/Project/Project.vala:407
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "Archiv"
 
-#: core/Objects/Reminder.vala:93
+#: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr "%s · Další výskyt"
 
-#: core/Objects/Section.vala:426
+#: core/Objects/Section.vala:445
 #, c-format
 msgid "Delete Section %s"
 msgstr "Smazat sekci %s"
@@ -456,66 +457,66 @@ msgstr "Todoist"
 msgid "Google Tasks"
 msgstr "Úkoly Google"
 
-#: core/QuickAddCore.vala:154
+#: core/QuickAddCore.vala:155
 msgid "Task added successfully!"
 msgstr "Úkol úspěšně přidán!"
 
-#: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
+#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:410
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "Název úkolu"
 
-#: core/QuickAddCore.vala:200
+#: core/QuickAddCore.vala:201
 msgid "This field is required"
 msgstr "Toto pole je povinné"
 
-#: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:225 src/Dialogs/Project.vala:141
 msgid "Add a description…"
 msgstr "Přidejte popis…"
 
-#: core/QuickAddCore.vala:265
+#: core/QuickAddCore.vala:266
 msgid "Set date"
 msgstr "Nastavit datum"
 
-#: core/QuickAddCore.vala:277 core/Widgets/LabelPicker/LabelButton.vala:57
+#: core/QuickAddCore.vala:278 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64
 msgid "Add Labels"
 msgstr "Přidat štítky"
 
-#: core/QuickAddCore.vala:282 core/Widgets/PriorityButton.vala:40
+#: core/QuickAddCore.vala:283 core/Widgets/PriorityButton.vala:40
 #: core/Widgets/PriorityButton.vala:47
 msgid "Set The Priority"
 msgstr "Nastavit prioritu"
 
-#: core/QuickAddCore.vala:287
+#: core/QuickAddCore.vala:288
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
-#: core/Widgets/ReminderPicker/ReminderButton.vala:67
-#: core/Widgets/ReminderPicker/ReminderButton.vala:168
+#: core/Widgets/ReminderPicker/ReminderButton.vala:68
+#: core/Widgets/ReminderPicker/ReminderButton.vala:169
 msgid "Add Reminders"
 msgstr "Přidat připomenutí"
 
-#: core/QuickAddCore.vala:298 core/QuickAddCore.vala:969
-#: src/Layouts/ItemRow.vala:2229
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
+#: src/Layouts/ItemRow.vala:2335
 msgid "Add Attachments"
 msgstr "Přidat přílohy"
 
-#: core/QuickAddCore.vala:357 src/Layouts/SectionBoard.vala:622
-#: src/Layouts/SectionRow.vala:715 src/Views/Scheduled/ScheduledDay.vala:148
-#: src/Views/Scheduled/ScheduledMonth.vala:137
-#: src/Views/Scheduled/ScheduledRange.vala:147 src/Widgets/MagicButton.vala:50
+#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
+#: src/Views/Scheduled/ScheduledMonth.vala:146
+#: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
 msgstr "Přidat úkol"
 
-#: core/QuickAddCore.vala:363 core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 msgid "Keep adding"
 msgstr "Přidat další"
 
-#: core/QuickAddCore.vala:380
+#: core/QuickAddCore.vala:381
 msgid "Select a Project"
 msgstr "Vyberte Projekt"
 
-#: core/QuickAddCore.vala:407
+#: core/QuickAddCore.vala:408
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -523,93 +524,103 @@ msgstr ""
 "Je mi líto, ale Rychlé přidání nenašlo žádný dostupný projekt, zkuste "
 "vytvořit projekt v Planify."
 
-#: core/QuickAddCore.vala:956 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr ""
 
-#: core/QuickAddCore.vala:988 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr ""
 
-#: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr ""
 
-#: core/QuickAddCore.vala:1705 src/MainWindow.vala:812
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové Zkratky"
 
-#: core/QuickAddCore.vala:1711
+#: core/QuickAddCore.vala:1763
 msgid "Speed up task creation with these shortcuts"
 msgstr "Zrychlete vytváření úkolů s těmito klávesovými zkratkami"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1777
 msgid "Set priority"
 msgstr "Nastavit prioritu"
 
-#: core/QuickAddCore.vala:1725
+#: core/QuickAddCore.vala:1777
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = nejvyšší, p4 = nejnižší"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1778
 msgid "Add labels"
 msgstr "Přidat štítky"
 
-#: core/QuickAddCore.vala:1726
+#: core/QuickAddCore.vala:1778
 msgid "Opens label selector"
 msgstr "Otevřít výběr štítků"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1779
 msgid "Assign project"
 msgstr "Přiřadit projekt"
 
-#: core/QuickAddCore.vala:1727
+#: core/QuickAddCore.vala:1779
 msgid "Opens project selector"
 msgstr "Otevřít výběr projektů"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1780
 msgid "Set reminder"
 msgstr "Nastavit připomenutí"
 
-#: core/QuickAddCore.vala:1728
+#: core/QuickAddCore.vala:1780
 msgid "Opens reminder options"
 msgstr "Otevřít možnosti připomenutí"
 
-#: core/QuickAddCore.vala:1743
+#: core/QuickAddCore.vala:1795
 msgid "Toggle stay open after creating task"
 msgstr ""
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1801
 msgid "Tip"
 msgstr "Tip"
 
-#: core/QuickAddCore.vala:1749
+#: core/QuickAddCore.vala:1801
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 
-#: core/Services/CalDAV/CalDAVClient.vala:130
+#: core/Services/CalDAV/CalDAVClient.vala:81
+msgid "Task ID conflict"
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:82
+msgid ""
+"Some tasks share an identifier with another task. Planify kept the existing "
+"tasks and will retry on the next sync."
+msgstr ""
+
+#: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
 "Nepodařilo se spojit se serverem. Zkontrolujte připojení a zkuste to znovu."
 
-#: core/Services/CalDAV/CalDAVClient.vala:665
+#: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
 msgid "Loading tasks for %s…"
 msgstr "Načítání úkolů pro %s…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:676
-#: core/Services/CalDAV/CalDAVClient.vala:702
+#: core/Services/CalDAV/CalDAVClient.vala:705
+#: core/Services/CalDAV/CalDAVClient.vala:730
 #, c-format
 msgid "Loaded tasks for %s…"
 msgstr "Úkoly pro %s načteny…"
 
-#: core/Services/CalDAV/CalDAVClient.vala:695
+#: core/Services/CalDAV/CalDAVClient.vala:723
 #, c-format
 msgid "Syncing task %d of %d"
 msgstr "Synchronizace úkolu %d z %d"
 
-#: core/Services/CalDAV/CalDAVClient.vala:1190
+#: core/Services/CalDAV/CalDAVClient.vala:1325
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -617,7 +628,7 @@ msgstr ""
 "Tento server nepovoluje tvorbu projektů přes CalDAV. Prosím, vytvořte ho "
 "přímo z webu poskytovatele kalendáře."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1262
+#: core/Services/CalDAV/CalDAVClient.vala:1397
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -625,7 +636,7 @@ msgstr ""
 "Tento server nepovoluje odstraňování projektů přes CalDAV. Prosím, odstraňte "
 "ho přímo z webu poskytovatele kalendáře."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1266
+#: core/Services/CalDAV/CalDAVClient.vala:1401
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -633,20 +644,23 @@ msgstr ""
 "Tento server nepodporuje odstraňování projektů přes CalDAV. Prosím, "
 "odstraňte ho přímo ze serveru."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1325
-#: core/Services/CalDAV/CalDAVClient.vala:1380
+#: core/Services/CalDAV/CalDAVClient.vala:1460
+#: core/Services/CalDAV/CalDAVClient.vala:1526
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
 "Úkol byl upraven na jiném zařízení. Prosím, proveďte synchronizaci pro "
 "získání aktuální verze."
 
-#: core/Services/CalDAV/CalDAVClient.vala:1431
+#: core/Services/CalDAV/CalDAVClient.vala:1582
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"Server nepřijal přesunutí úkolu do jiného seznamu. Pokud se připojujete přes "
+"reverzní proxy, zkontrolujte, zda předává hlavičky Host a X-Forwarded-* a "
+"zda povoluje MOVE."
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -671,26 +685,26 @@ msgstr "Začínám synchronizaci…"
 msgid "Syncing %s…"
 msgstr "Synchronizuji %s…"
 
-#: core/Services/CalDAV/Core.vala:312
+#: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
 msgstr "Synchronizace dokončena"
 
-#: core/Services/CalDAV/Core.vala:372
+#: core/Services/CalDAV/Core.vala:379
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
 msgstr "Platnost autentizace vypršela"
 
-#: core/Services/CalDAV/Core.vala:373
+#: core/Services/CalDAV/Core.vala:380
 msgid ""
 "Your session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr "Vaše relace vypršela. Odeberte a znovu přidejte svůj účet v nastavení."
 
-#: core/Services/CalDAV/Core.vala:380 core/Services/Todoist/Todoist.vala:157
+#: core/Services/CalDAV/Core.vala:387 core/Services/Todoist/Todoist.vala:157
 msgid "Too Many Requests"
 msgstr "Příliš mnoho požadavků"
 
-#: core/Services/CalDAV/Core.vala:381
+#: core/Services/CalDAV/Core.vala:388
 msgid ""
 "The server is rate limiting requests. Please wait a few minutes and try "
 "again."
@@ -708,11 +722,11 @@ msgstr "Tento účet Google již je přidán"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google tento seznam nesmazal. Výchozí seznam nelze smazat."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Žádné připojení. Zkontrolujte síť a zkuste to znovu."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
@@ -919,15 +933,15 @@ msgstr ""
 msgid "Berry Red"
 msgstr "Bobulově červená"
 
-#: core/Utils/Util.vala:44
+#: core/Utils/Util.vala:44 src/Dialogs/Preferences/Pages/Appearance.vala:338
 msgid "Red"
 msgstr "Červená"
 
-#: core/Utils/Util.vala:45
+#: core/Utils/Util.vala:45 src/Dialogs/Preferences/Pages/Appearance.vala:336
 msgid "Orange"
 msgstr "Oranžová"
 
-#: core/Utils/Util.vala:46
+#: core/Utils/Util.vala:46 src/Dialogs/Preferences/Pages/Appearance.vala:334
 msgid "Yellow"
 msgstr "Žlutá"
 
@@ -939,7 +953,7 @@ msgstr "Olivově Zelená"
 msgid "Lime Green"
 msgstr "Limetkově zelená"
 
-#: core/Utils/Util.vala:49
+#: core/Utils/Util.vala:49 src/Dialogs/Preferences/Pages/Appearance.vala:332
 msgid "Green"
 msgstr "Zelená"
 
@@ -947,7 +961,7 @@ msgstr "Zelená"
 msgid "Mint Green"
 msgstr ""
 
-#: core/Utils/Util.vala:51
+#: core/Utils/Util.vala:51 src/Dialogs/Preferences/Pages/Appearance.vala:330
 msgid "Teal"
 msgstr ""
 
@@ -959,7 +973,7 @@ msgstr "Oblačně modrá"
 msgid "Light Blue"
 msgstr "Světle Modrá"
 
-#: core/Utils/Util.vala:54
+#: core/Utils/Util.vala:54 src/Dialogs/Preferences/Pages/Appearance.vala:346
 msgid "Blue"
 msgstr "Modrá"
 
@@ -995,48 +1009,57 @@ msgstr "Šedá"
 msgid "Taupe"
 msgstr ""
 
-#: core/Utils/Util.vala:220
+#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr ""
 
-#: core/Utils/Util.vala:223
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
+msgid "System"
+msgstr "Systém"
+
+#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr ""
 
-#: core/Utils/Util.vala:226
-msgid "Dark Blue"
-msgstr "Tmavě Modrá"
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr "Adwaita"
 
-#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
-#: src/Views/Today.vala:904 src/Widgets/ItemChangeHistoryRow.vala:268
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr ""
+
+#: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
+#: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 msgid "None"
 msgstr "Žádná"
 
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "Dnes + Schránka"
 
-#: core/Utils/Util.vala:483
+#: core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "Smazat Vše"
 
-#: core/Utils/Util.vala:506
+#: core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr ""
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "Ok"
 
-#: core/Utils/Util.vala:618
+#: core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "Na Tomto Počítači"
 
-#: core/Utils/Util.vala:643
+#: core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Poznejte Planify"
 
-#: core/Utils/Util.vala:646
+#: core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
@@ -1046,59 +1069,59 @@ msgstr ""
 "základních funkcí. Neváhejte si s ním pohrát – vždy ho můžete znovu vytvořit "
 "z obrazovky nastavení."
 
-#: core/Utils/Util.vala:653
+#: core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr "Klikněte na tento úkol"
 
-#: core/Utils/Util.vala:654
+#: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 
-#: core/Utils/Util.vala:659
+#: core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr "Vytvořte nový úkol"
 
-#: core/Utils/Util.vala:660
+#: core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
 msgstr ""
 
-#: core/Utils/Util.vala:665
+#: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr "Naplánujte tento úkol na zítra nebo na později"
 
-#: core/Utils/Util.vala:666
+#: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 
-#: core/Utils/Util.vala:671
+#: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr "Změňte pořadí svých úkolů"
 
-#: core/Utils/Util.vala:672
+#: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr ""
 
-#: core/Utils/Util.vala:677
+#: core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr "Vytvořte projekt"
 
-#: core/Utils/Util.vala:678
+#: core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
 msgstr ""
 
-#: core/Utils/Util.vala:683
+#: core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr ""
 
-#: core/Utils/Util.vala:684
+#: core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1107,128 +1130,128 @@ msgid ""
 "We hope you’ll enjoy using Planify!"
 msgstr ""
 
-#: core/Utils/Util.vala:698
+#: core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr ""
 
-#: core/Utils/Util.vala:706
+#: core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr ""
 
-#: core/Utils/Util.vala:707
+#: core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
 msgstr ""
 
-#: core/Utils/Util.vala:713
+#: core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr ""
 
-#: core/Utils/Util.vala:714
+#: core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
 msgstr ""
 
-#: core/Utils/Util.vala:722
+#: core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr ""
 
-#: core/Utils/Util.vala:730
+#: core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr ""
 
-#: core/Utils/Util.vala:731
+#: core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
 msgstr ""
 
-#: core/Utils/Util.vala:737
+#: core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr ""
 
-#: core/Utils/Util.vala:738
+#: core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr ""
 
-#: core/Utils/Util.vala:744
+#: core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr ""
 
-#: core/Utils/Util.vala:745
+#: core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr ""
 
-#: core/Utils/Util.vala:756
+#: core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️Práce"
 
-#: core/Utils/Util.vala:762
+#: core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️Škola"
 
-#: core/Utils/Util.vala:768
+#: core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr ""
 
-#: core/Utils/Util.vala:774
+#: core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️Domov"
 
-#: core/Utils/Util.vala:780
+#: core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr ""
 
-#: core/Utils/Util.vala:838 src/Layouts/ItemBoard.vala:1334
-#: src/Layouts/ItemRow.vala:1717 src/Layouts/ItemRow.vala:1861
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:493
+#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1386
+#: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:559
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Přesouvání úkolů na nástěnku Nextcloud Deck nebo z ní zatím není podporováno"
 
-#: core/Utils/Util.vala:1044
+#: core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "Úkol zduplikován"
 
-#: core/Utils/Util.vala:1080
+#: core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "Sekce zduplikovaná"
 
-#: core/Utils/Util.vala:1106 core/Utils/Util.vala:1132
+#: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "Projekt zduplikovaný"
 
-#: core/Utils/Util.vala:1174 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
+#: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr ""
 
-#: core/Utils/Util.vala:1177 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
+#: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1180 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
+#: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1183 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
+#: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr ""
 
-#: core/Utils/Util.vala:1186 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
+#: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr ""
 
-#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
+#: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr ""
 
-#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
+#: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr ""
 
@@ -1245,7 +1268,7 @@ msgstr ""
 #: core/Widgets/Calendar/CalendarHeader.vala:64
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:730
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:765
-#: src/Layouts/HeaderBar.vala:88
+#: src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "Zpět"
 
@@ -1325,37 +1348,37 @@ msgid "Sa"
 msgstr "So"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:111
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
-#: src/Dialogs/Preferences/Pages/General.vala:114
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:115
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:116
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr ""
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
-#: src/Dialogs/Preferences/Pages/General.vala:117
+#: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr ""
 
@@ -1369,32 +1392,32 @@ msgstr "Čas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:250
-#: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1198
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:265
+#: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1275
 msgid "until"
 msgstr "dokud"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
 msgid "for"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
 msgid "times"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:253
-#: src/Layouts/ItemBoard.vala:754 src/Layouts/ItemRow.vala:1201
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
 msgid "time"
 msgstr "čas"
 
@@ -1410,7 +1433,7 @@ msgid "Type a date…"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:403
-#: core/Widgets/DeadlineButton.vala:225
+#: core/Widgets/DeadlineButton.vala:228
 msgid "Next week"
 msgstr "Následující týden"
 
@@ -1509,8 +1532,8 @@ msgid "After"
 msgstr "Po"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:909
-#: src/Layouts/ItemRow.vala:1354
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:928
+#: src/Layouts/ItemRow.vala:1431
 msgid "Apply"
 msgstr "Použít"
 
@@ -1519,7 +1542,7 @@ msgid "Repeat every"
 msgstr "Opakovat každý"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
+#: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "Konec"
 
@@ -1566,26 +1589,26 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:69
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:78
-#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:596
-#: src/Views/Scheduled/Scheduled.vala:233 src/Views/Today.vala:852
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:76
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:85
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
 msgid "Date"
 msgstr "Datum"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:73
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:81
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:210
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:214
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:80
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:88
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:225
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:229
 msgid "The date you plan to work on this task"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:130
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:144
 msgid "Remove date"
 msgstr "Odstranit datum"
 
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:171
-#: core/Widgets/DateTimePicker/ScheduleButton.vala:209
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:186
+#: core/Widgets/DateTimePicker/ScheduleButton.vala:224
 msgid "When do you plan to work on this?"
 msgstr ""
 
@@ -1595,28 +1618,28 @@ msgstr "Nastavit termín"
 
 #: core/Widgets/DeadlineButton.vala:57 core/Widgets/DeadlineButton.vala:96
 #: core/Widgets/DeadlineButton.vala:103 core/Widgets/DeadlineButton.vala:110
-#: core/Widgets/DeadlineButton.vala:145
+#: core/Widgets/DeadlineButton.vala:146
 msgid "The latest date to complete this task"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:163
+#: core/Widgets/DeadlineButton.vala:59 core/Widgets/DeadlineButton.vala:166
 msgid "What is the latest date to complete this?"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:224
+#: core/Widgets/DeadlineButton.vala:227
 msgid "In 3 days"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:226
+#: core/Widgets/DeadlineButton.vala:229
 msgid "In 2 weeks"
 msgstr ""
 
-#: core/Widgets/DeadlineButton.vala:227
+#: core/Widgets/DeadlineButton.vala:230
 msgid "In a month"
 msgstr ""
 
-#: core/Widgets/LabelPicker/LabelButton.vala:81
-#: core/Widgets/LabelPicker/LabelButton.vala:135
+#: core/Widgets/LabelPicker/LabelButton.vala:82
+#: core/Widgets/LabelPicker/LabelButton.vala:136
 msgid "Select Labels"
 msgstr "Vybrat Štítky"
 
@@ -1627,7 +1650,7 @@ msgstr "Štítek nenalezen: Vytvořit '%s'"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Vyloučeno"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
@@ -1680,7 +1703,7 @@ msgstr "Všechny štítky jsou skryty filtrem. Zakažte filtr, aby se zobrazily.
 msgid "Press Enter to create and assign it"
 msgstr "Klávesou Enter štítek vytvoříte a přiřadíte"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2162
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2268
 msgid "Task description"
 msgstr "Popis úkolu"
 
@@ -1688,28 +1711,28 @@ msgstr "Popis úkolu"
 msgid "Remove link"
 msgstr "Odstranit odkaz"
 
-#: core/Widgets/PriorityButton.vala:95 core/Widgets/PriorityButton.vala:135
-#: core/Widgets/PriorityButton.vala:200
+#: core/Widgets/PriorityButton.vala:96 core/Widgets/PriorityButton.vala:137
+#: core/Widgets/PriorityButton.vala:202
 msgid "Priority 4: None"
 msgstr "Priorita 4: Žádná"
 
-#: core/Widgets/PriorityButton.vala:126 core/Widgets/PriorityButton.vala:182
+#: core/Widgets/PriorityButton.vala:128 core/Widgets/PriorityButton.vala:184
 msgid "Priority 1: High"
 msgstr "Priorita 1: Vysoká"
 
-#: core/Widgets/PriorityButton.vala:129
+#: core/Widgets/PriorityButton.vala:131
 msgid "Priority 2: Medium"
 msgstr "Priorita 2: Střední"
 
-#: core/Widgets/PriorityButton.vala:132
+#: core/Widgets/PriorityButton.vala:134
 msgid "Priority 3: Low"
 msgstr "Priorita 3: Nízká"
 
-#: core/Widgets/PriorityButton.vala:188
+#: core/Widgets/PriorityButton.vala:190
 msgid "Priority 1: Medium"
 msgstr "Priorita 1: Střední"
 
-#: core/Widgets/PriorityButton.vala:194
+#: core/Widgets/PriorityButton.vala:196
 msgid "Priority 1: Low"
 msgstr "Priorita 1: Nízká"
 
@@ -1719,7 +1742,7 @@ msgstr "Váš seznam sekcí se zobrazí zde."
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:88
+#: core/Widgets/SectionPicker/SectionButton.vala:89
 #: core/Widgets/SectionPicker/SectionPicker.vala:96
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
@@ -1733,7 +1756,7 @@ msgstr "Zadejte vyhledávání"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
+#: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "Připomenutí"
 
@@ -1792,7 +1815,7 @@ msgstr "Připomeneme Vám to znovu, až se úkol bude opakovat"
 msgid "Set Section"
 msgstr ""
 
-#: core/Widgets/SectionPicker/SectionButton.vala:40
+#: core/Widgets/SectionPicker/SectionButton.vala:41
 msgid "Select Section"
 msgstr ""
 
@@ -1804,25 +1827,25 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: core/Widgets/StatusButton.vala:44 core/Widgets/StatusButton.vala:76
-#: core/Widgets/StatusButton.vala:114
+#: core/Widgets/StatusButton.vala:45 core/Widgets/StatusButton.vala:78
+#: core/Widgets/StatusButton.vala:116
 msgid "To Do"
 msgstr ""
 
-#: core/Widgets/StatusButton.vala:77 core/Widgets/StatusButton.vala:111
-#: src/Layouts/ItemBoard.vala:851 src/Layouts/ItemRow.vala:1273
-#: src/Services/Notification.vala:199
+#: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
+#: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1350
+#: src/Services/Notification.vala:218
 msgid "Complete"
 msgstr ""
 
-#: src/App.vala:185
+#: src/App.vala:241
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
 msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:489
 msgid "Calendar Sync"
 msgstr ""
 
@@ -1866,7 +1889,7 @@ msgstr ""
 msgid "Calendar sync disabled successfully"
 msgstr ""
 
-#: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
+#: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:64
 msgid "Calendar Sync Active"
 msgstr ""
 
@@ -1912,12 +1935,12 @@ msgid "No completed tasks yet."
 msgstr ""
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:784 src/Views/Project/Project.vala:548
-#: src/Views/Project/Project.vala:670
+#: src/Views/Filter.vala:789 src/Views/Project/Project.vala:574
+#: src/Views/Project/Project.vala:696
 msgid "Delete All Completed Tasks"
 msgstr ""
 
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:551
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:577
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1928,19 +1951,19 @@ msgstr[2] ""
 "Toto odstraní %d dokončených úkolů a jejich dílčí úkoly z projektu %s"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:706 src/Views/Scheduled/Scheduled.vala:277
-#: src/Views/Today.vala:920
+#: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Today.vala:925
 msgid "Filter By"
 msgstr ""
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:844
-#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:617
-#: src/Views/Project/Project.vala:815
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:863
+#: src/Layouts/ItemRow.vala:1343 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
+#: src/Views/Project/Project.vala:841
 msgid "No Date"
 msgstr ""
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:95
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:106
 msgid "Done"
 msgstr "Dokončit"
 
@@ -1948,7 +1971,7 @@ msgstr "Dokončit"
 msgid "Next Week"
 msgstr ""
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1428
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1505
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr ""
@@ -1996,14 +2019,14 @@ msgstr ""
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Pravým tlačítkem myši štítek vyloučíte"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:817
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
 msgstr ""
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:625
-#: src/Layouts/SectionRow.vala:718 src/Views/Project/Project.vala:400
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:421
 msgid "Manage Sections"
 msgstr ""
 
@@ -2012,8 +2035,8 @@ msgid "You can sort your sections by dragging and dropping"
 msgstr ""
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
-#: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:367
-#: src/Views/Project/Project.vala:398
+#: src/Views/Project/Project.vala:279 src/Views/Project/Project.vala:388
+#: src/Views/Project/Project.vala:419
 msgid "New Section"
 msgstr ""
 
@@ -2167,10 +2190,10 @@ msgstr "Přihlásit se v prohlížeči"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "Vaše úkoly jsou uloženy na tomto zařízení a ve vašem účtu Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:302
+#: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr ""
 
@@ -2182,7 +2205,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "Dokončete přihlašování v prohlížeči. Po dokončení můžete kartu zavřít."
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
@@ -2357,74 +2380,69 @@ msgstr ""
 msgid "Synchronizing…"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:111
+#: src/Dialogs/Preferences/Pages/Appearance.vala:47
+#: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:54
-msgid "Use System Settings"
-msgstr ""
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr "Styl"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:69
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr "Barvy"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr "Tmavě šedá"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "Tmavě Modrá"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr "Světlé a tmavé barvy Planify"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr "Standardní barvy GNOME"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:79
-msgid "Select theme"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:89
-msgid "Use Adwaita Colors"
-msgstr "Používat barvy Adwaita"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:90
-msgid "Use the standard GNOME colors in light and dark mode"
-msgstr "Používat standardní barvy GNOME ve světlém a tmavém stylu"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:106
-msgid "Light Style"
-msgstr "Světlý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:107
-msgid "Clean light theme"
-msgstr "Svěží světlý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:123
-msgid "Dark Style"
-msgstr "Tmavý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:124
-msgid "Elegant dark theme"
-msgstr "Elegantní tmavý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:140
-msgid "Dark Blue Style"
-msgstr "Tmavomodrý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:141
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Professional blue theme"
-msgstr "Profesionální tmavě modrý styl"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:157
+#: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "Barevný nádech"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:163
-msgid "Custom themes are not available when using the system light theme"
-msgstr "Vlastní styly nejsou dostupné při použití systémového světlého stylu"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:201
+#: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "Velikost písma"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:297
-msgid "Not available with Adwaita colors"
-msgstr "Není k dispozici s barvami Adwaita"
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr "Růžová"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr "Fialová"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr "Břidlicová"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr "Váš systém používá tmavý styl"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr "Váš systém používá světlý styl"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
-#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "Zálohy"
 
@@ -2547,7 +2565,7 @@ msgid ""
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr ""
 
@@ -2560,7 +2578,7 @@ msgid "Display events from your calendars in Planify"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr ""
 
@@ -2620,102 +2638,190 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
-#: src/Dialogs/Preferences/PreferencesWindow.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:36
-msgid "Custom Sort Order"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "New Task Position"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:37
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:595
-#: src/Views/Scheduled/Scheduled.vala:232 src/Views/Today.vala:851
-msgid "Alphabetically"
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "Start"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:40
-msgid "Sort by"
+#: src/Dialogs/Preferences/Pages/General.vala:43
+msgid "Default Priority"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:45
-msgid "Ascending"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 1"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:46
-msgid "Descending"
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 2"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 3"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:48
+msgid "Complete Instantly"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
-msgid "Ordered"
+msgid "Complete with Undo"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:60
-msgid "DE Integration"
+#: src/Dialogs/Preferences/Pages/General.vala:52
+msgid "Task Completion"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:69
-msgid "Run on Startup"
+#: src/Dialogs/Preferences/Pages/General.vala:53
+msgid "Choose how tasks behave when marked as complete"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:68
+msgid "Cross Out Completed Tasks"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:70
-msgid "Launch Planify automatically when you start your computer"
+msgid "Always Show Completed Sub-Tasks"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:82
-msgid "Run in Background"
+#: src/Dialogs/Preferences/Pages/General.vala:71
+msgid "Keep all completed subtasks visible without collapsing them"
+msgstr "Ponechat všechny dokončené dílčí úkoly viditelné a rozbalené"
+
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Task Complete Tone"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:83
-msgid "Keep Planify running in the system tray when closing the window"
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Play a sound when tasks are completed"
 msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:80
+msgid "Single Task Focus Mode"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:81
+msgid "Allow only one task to be expanded at a time in list view"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr "Detaily úkolu"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
-msgid "GNOME Shell Search"
+msgid "Open Tasks in Sidebar View"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
+msgid ""
+"Always display task details in the sidebar instead of expanding in list view."
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:96
+msgid "Always Show Details Sidebar"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:97
+msgid ""
+"Keep the details sidebar always visible for faster task navigation, without "
+"repeatedly opening and closing it"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Enable Markdown Formatting"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Toggle Markdown support for tasks on or off"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Enable Spell Checking"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Check spelling in task descriptions and notes"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr "Připomeň mi"
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr "Automatická připomenutí"
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr "Přidat výchozí připomenutí před termínem splnění úkolu"
+
+#: src/Dialogs/Preferences/Pages/General.vala:147
+msgid "Date and Time"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "Clock Format"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "24h"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "12h"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:151
+msgid "Start of the Week"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:156
+msgid "Smart Date Recognition"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:157
+msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:168
+msgid "Run on Startup"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:168
+msgid "Launch Planify automatically when you start your computer"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:171
+msgid "Run in Background"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:171
+msgid "Keep Planify running in the system tray when closing the window"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:177
+msgid "GNOME Shell Search"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/General.vala:97
-msgid "Date and Time"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:100
-msgid "24h"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:101
-msgid "12h"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:104
-msgid "Clock Format"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:120
-msgid "Start of the Week"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:132
-msgid "Smart Date Recognition"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:133
-msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr ""
-
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:64
+#: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "Rychlé přidání"
 
@@ -2758,7 +2864,7 @@ msgid "The command was copied to the clipboard"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
-#: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr ""
 
@@ -2782,244 +2888,152 @@ msgstr ""
 msgid "Show in Sidebar"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:110
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+msgid "Custom Sort Order"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
+msgid "Alphabetically"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+msgid "Sort by"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+msgid "Ascending"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+msgid "Descending"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+msgid "Ordered"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:90
-msgid "Task Settings"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
-msgid "Complete Instantly"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
-msgid "Complete with Undo"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
-msgid "Task Completion"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
-msgid "Choose how tasks behave when marked as complete"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
-msgid "Priority 1"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
-msgid "Priority 2"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
-msgid "Priority 3"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
-msgid "Default Priority"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
-msgid "Cross Out Completed Tasks"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
-msgid "Start"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
-msgid "New Task Position"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
-msgid "Always Show Completed Sub-Tasks"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
-msgid "Keep all completed subtasks visible without collapsing them"
-msgstr "Ponechat všechny dokončené dílčí úkoly viditelné a rozbalené"
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
-msgid "Task Complete Tone"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
-msgid "Play a sound when tasks are completed"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
-msgid "Open Tasks in Sidebar View"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
-msgid ""
-"Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
-msgid "Single Task Focus Mode"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
-msgid "Allow only one task to be expanded at a time in list view"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
-msgid "Enable Markdown Formatting"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
-msgid "Toggle Markdown support for tasks on or off"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
-msgid "Always Show Details Sidebar"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
-msgid ""
-"Keep the details sidebar always visible for faster task navigation, without "
-"repeatedly opening and closing it"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
-msgid "Enable Spell Checking"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
-msgid "Check spelling in task descriptions and notes"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
-#: src/Dialogs/Project.vala:237
-msgid "Enabled"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
-msgid "Automatic reminders"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
-msgid ""
-"When enabled, a reminder before the task’s due time will be added by default."
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:791
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
 msgid "Preferences"
 msgstr "Nastavení"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:50
-msgid "Sync your favorite to-do providers"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:65
+#: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:80
-msgid "Customize to your liking"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
+msgid "Tasks, reminders, dates and system"
+msgstr "Úkoly, připomenutí, data a systém"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:137
-msgid "Adding to-do's from anywhere"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:148
-msgid "Backup or migrate from Planner."
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:224
-msgid "Reach Us"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:230
-msgid "Contact Us"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:231
-msgid "Request a feature or ask us anything"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:247
-msgid "Tweet Us"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:248
-#: src/Dialogs/Preferences/PreferencesWindow.vala:278
-msgid "Share some love"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:262
-msgid "Discord"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:263
-msgid "Discuss and share your feedback"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:277
-msgid "Mastodon"
-msgstr ""
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
 msgid "Privacy"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
 msgid "We have nothing on you"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
 msgid "Delete App Data"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Contact Us"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+msgid "Request a feature or ask us anything"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Share some love"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discord"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+msgid "Discuss and share your feedback"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr ""
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -3035,7 +3049,7 @@ msgstr[2] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:794
+#: src/MainWindow.vala:865
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3090,7 +3104,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:964
 msgid "See More"
 msgstr ""
 
@@ -3161,7 +3175,7 @@ msgid "Pending"
 msgstr ""
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
+#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:161
 msgid "Overdue"
 msgstr ""
 
@@ -3173,8 +3187,8 @@ msgstr ""
 msgid "New Project"
 msgstr ""
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:703
-#: src/Views/Project/Project.vala:395
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Views/Project/Project.vala:416
 msgid "Edit Project"
 msgstr ""
 
@@ -3196,6 +3210,10 @@ msgstr ""
 
 #: src/Dialogs/Project.vala:236
 msgid "Global Default"
+msgstr ""
+
+#: src/Dialogs/Project.vala:237
+msgid "Enabled"
 msgstr ""
 
 #: src/Dialogs/Project.vala:238
@@ -3223,8 +3241,8 @@ msgid "Project added successfully!"
 msgstr ""
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:847 src/Layouts/ItemRow.vala:1269
-#: src/Layouts/ItemRow.vala:1421 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:866 src/Layouts/ItemRow.vala:1346
+#: src/Layouts/ItemRow.vala:1498 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr ""
 
@@ -3244,8 +3262,8 @@ msgstr[2] ""
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:623
-#: src/Layouts/SectionRow.vala:716
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr ""
 
@@ -3266,99 +3284,104 @@ msgstr ""
 msgid "Section added"
 msgstr ""
 
-#: src/Layouts/HeaderBar.vala:79
+#: src/Layouts/HeaderBar.vala:94
 msgid "Open/Close Sidebar"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:829
-#: src/Layouts/ItemBoard.vala:842 src/Layouts/ItemRow.vala:1249
-#: src/Layouts/ItemRow.vala:1264
+#: src/Layouts/HeaderBar.vala:149
+msgid "Open in New Window"
+msgstr "Otevřít v novém okně"
+
+#: src/Layouts/ItemBase.vala:149 src/Layouts/ItemBoard.vala:1212
+#: src/Layouts/ItemRow.vala:2082
+msgid "Order changed to 'Custom sort order'"
+msgstr ""
+
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:848
+#: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1326
+#: src/Layouts/ItemRow.vala:1341
 msgid "Unpin"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemSidebarView.vala:697
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:850 src/Layouts/ItemRow.vala:1272
+#: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1349
 msgid "Add Subtask"
 msgstr "Přidat dílčí úkol"
 
-#: src/Layouts/ItemBoard.vala:852 src/Layouts/ItemRow.vala:1274
+#: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1351
 msgid "Edit"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:853 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemRow.vala:1420 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:704 src/Layouts/SectionBoard.vala:626
-#: src/Layouts/SectionRow.vala:719 src/Views/Project/Project.vala:396
+#: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1352
+#: src/Layouts/ItemRow.vala:1497 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:855 src/Layouts/ItemRow.vala:1277
-#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:874 src/Layouts/ItemRow.vala:1354
+#: src/Layouts/ItemRow.vala:1502 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:1166 src/Layouts/ItemRow.vala:1976
-msgid "Order changed to 'Custom sort order'"
-msgstr ""
-
-#: src/Layouts/ItemBoard.vala:1311 src/Layouts/ItemRow.vala:1694
+#: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1771
 #, c-format
 msgid "%s was deleted"
 msgstr ""
 
-#: src/Layouts/ItemBoard.vala:1312 src/Layouts/ItemRow.vala:1695
+#: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1772
 msgid "Undo"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:567
+#: src/Layouts/ItemRow.vala:571
 msgid "Add Subtasks"
 msgstr "Přidat dílčí úkoly"
 
-#: src/Layouts/ItemRow.vala:1078
+#: src/Layouts/ItemRow.vala:1155
 msgid "Hide Sub-tasks"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1078
+#: src/Layouts/ItemRow.vala:1155
 msgid "Show Sub-tasks"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1262 src/Layouts/ItemRow.vala:1310
+#: src/Layouts/ItemRow.vala:1339 src/Layouts/ItemRow.vala:1387
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1493 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1419 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:326
+#: src/Layouts/ItemRow.vala:1496 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:344
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1422 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1499 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1507 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1509 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1670
+#: src/Layouts/ItemRow.vala:1747
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1853
+#: src/Layouts/ItemRow.vala:1944
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Úkol se může stát dílčím úkolem pouze úkolu pod stejným účtem"
 
@@ -3382,8 +3405,8 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:591
-#: src/Views/Scheduled/Scheduled.vala:229 src/Views/Today.vala:848
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
 msgid "Sorting"
 msgstr ""
 
@@ -3391,75 +3414,75 @@ msgstr ""
 msgid "Project"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:598
-#: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:854
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
 msgid "Date Added"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:599
-#: src/Views/Scheduled/Scheduled.vala:236 src/Views/Today.vala:855
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
 msgid "Date Modified"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:602
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:628
 msgid "Ascending Order"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:608
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:634
 msgid "Duedate"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:611
+#: src/Views/Project/Project.vala:637
 msgid "All (default)"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
-#: src/Views/Project/Project.vala:613 src/Views/Project/Project.vala:807
+#: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
 msgid "This Week"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
-#: src/Views/Project/Project.vala:614 src/Views/Project/Project.vala:809
+#: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
 msgid "Next 7 Days"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
-#: src/Views/Project/Project.vala:615 src/Views/Project/Project.vala:811
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
 msgid "This Month"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
-#: src/Views/Project/Project.vala:616 src/Views/Project/Project.vala:813
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
 msgid "Next 30 Days"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:623
-#: src/Views/Scheduled/Scheduled.vala:244 src/Views/Today.vala:863
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
 msgid "P1"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:629
-#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:869
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
 msgid "P2"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:635
-#: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:875
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
 msgid "P3"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:641
-#: src/Views/Scheduled/Scheduled.vala:262 src/Views/Today.vala:881
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
 msgid "P4"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:648
-#: src/Views/Scheduled/Scheduled.vala:269 src/Views/Today.vala:888
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
 msgid "Filter by Labels"
 msgstr ""
 
-#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:697
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:723
 msgid "Sort By"
 msgstr ""
 
@@ -3467,40 +3490,40 @@ msgstr ""
 msgid "Delete Label"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:246
+#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Remove From Favorites"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 msgid "Add to Favorites"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:705
+#: src/Layouts/ProjectRow.vala:738
 msgid "Refresh"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:708 src/Views/Project/Project.vala:408
+#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:429
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:711
+#: src/Layouts/ProjectRow.vala:744
 msgid "Share"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:712
+#: src/Layouts/ProjectRow.vala:745
 msgid "Send by E-Mail"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:713
+#: src/Layouts/ProjectRow.vala:746
 msgid "Export as PDF"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:788
+#: src/Layouts/ProjectRow.vala:821
 msgid "Project exported as PDF"
 msgstr ""
 
@@ -3513,29 +3536,29 @@ msgid "Add tasks"
 msgstr ""
 
 #: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
-#: src/Views/Filter.vala:185
+#: src/Views/Filter.vala:186
 msgid "Load more"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:604 src/Layouts/SectionRow.vala:672
-#: src/Widgets/SubItems.vala:422
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:624 src/Layouts/SectionRow.vala:717
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:720
+#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:723
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
 #: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr ""
 
-#: src/Layouts/SectionRow.vala:675 src/Views/Filter.vala:542
+#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:547
 msgid "No more tasks"
 msgstr ""
 
@@ -3555,19 +3578,19 @@ msgstr ""
 msgid "Customize Sidebar"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Today"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
+#: src/Layouts/Sidebar.vala:326
 msgid "Go to Scheduled"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:328
 msgid "Go to Labels"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
+#: src/Layouts/Sidebar.vala:330
 msgid "Go to Pinboard"
 msgstr ""
 
@@ -3579,43 +3602,43 @@ msgstr ""
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/MainWindow.vala:82
+#: src/MainWindow.vala:84
 msgid "Main Menu"
 msgstr ""
 
-#: src/MainWindow.vala:87
+#: src/MainWindow.vala:89
 msgid "Open Quick Find"
 msgstr ""
 
-#: src/MainWindow.vala:370
+#: src/MainWindow.vala:379
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:372
+#: src/MainWindow.vala:381
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:815
+#: src/MainWindow.vala:886
 msgid "About Planify"
 msgstr ""
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:961
 msgid "Oops! Something happened"
 msgstr ""
 
-#: src/MainWindow.vala:909 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr ""
 
-#: src/MainWindow.vala:910
+#: src/MainWindow.vala:1033
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:948
+#: src/MainWindow.vala:1071
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:949
+#: src/MainWindow.vala:1072
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3628,7 +3651,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:951
+#: src/MainWindow.vala:1074
 msgid "Reset Database"
 msgstr ""
 
@@ -3661,75 +3684,75 @@ msgstr ""
 msgid "Planify Backup Files"
 msgstr ""
 
-#: src/Services/Notification.vala:203
+#: src/Services/Notification.vala:222
 msgid "10m Snooze"
 msgstr "10min odložení"
 
-#: src/Services/Notification.vala:205
+#: src/Services/Notification.vala:224
 msgid "30m Snooze"
 msgstr "30min odložení"
 
-#: src/Services/Notification.vala:207
+#: src/Services/Notification.vala:226
 msgid "1h Snooze"
 msgstr "1h odložení"
 
-#: src/Utils/TaskUtils.vala:146
+#: src/Utils/TaskUtils.vala:149
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Úkol s dílčími úkoly se v Úkolech Google nemůže stát dílčím úkolem"
 
-#: src/Views/Filter.vala:120 src/Views/Filter.vala:772
+#: src/Views/Filter.vala:120 src/Views/Filter.vala:777
 msgid "All Projects"
 msgstr "Všechny projekty"
 
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
-#: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
+#: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:121
 #: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
 msgid "View Option Menu"
 msgstr ""
 
-#: src/Views/Filter.vala:206 src/Views/Filter.vala:763
-#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:270
+#: src/Views/Filter.vala:207 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:280
 #: src/Views/Project/Board.vala:121 src/Views/Project/List.vala:117
-#: src/Views/Today.vala:310
+#: src/Views/Today.vala:311
 msgid "Add Some Tasks"
 msgstr ""
 
-#: src/Views/Filter.vala:207 src/Views/Filter.vala:764
-#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:271
+#: src/Views/Filter.vala:208 src/Views/Filter.vala:769
+#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:281
 #: src/Views/Project/Board.vala:122 src/Views/Project/List.vala:118
-#: src/Views/Today.vala:311
+#: src/Views/Today.vala:312
 msgid "Press 'a' to create a new task"
 msgstr ""
 
-#: src/Views/Filter.vala:539
+#: src/Views/Filter.vala:544
 msgid "tasks"
 msgstr ""
 
-#: src/Views/Filter.vala:754
+#: src/Views/Filter.vala:759
 msgid "No completed tasks"
 msgstr ""
 
-#: src/Views/Filter.vala:755
+#: src/Views/Filter.vala:760
 msgid "No tasks found for the selected projects"
 msgstr ""
 
-#: src/Views/Filter.vala:757
+#: src/Views/Filter.vala:762
 msgid "All tasks completed!"
 msgstr ""
 
-#: src/Views/Filter.vala:758
+#: src/Views/Filter.vala:763
 msgid "Great job, nothing left to do 🎉"
 msgstr ""
 
-#: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
+#: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 msgid "No tasks found"
 msgstr ""
 
-#: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
+#: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 msgid "No tasks match the selected filters"
 msgstr ""
 
-#: src/Views/Filter.vala:774
+#: src/Views/Filter.vala:779
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
@@ -3737,14 +3760,14 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Views/Filter.vala:803
+#: src/Views/Filter.vala:808
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Views/Filter.vala:808
+#: src/Views/Filter.vala:813
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -3761,11 +3784,11 @@ msgstr ""
 msgid "All labels are hidden by the filter"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:148
+#: src/Views/Label/Labels.vala:149
 msgid "Only Active Projects"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:149
+#: src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 
@@ -3785,7 +3808,7 @@ msgstr ""
 msgid "Schedule"
 msgstr ""
 
-#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
+#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:401
 msgid "When?"
 msgstr ""
 
@@ -3793,67 +3816,67 @@ msgstr ""
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr ""
 
-#: src/Views/Project/Project.vala:94
+#: src/Views/Project/Project.vala:96
 msgid "Project Actions"
 msgstr ""
 
-#: src/Views/Project/Project.vala:257
+#: src/Views/Project/Project.vala:278
 msgid "New Task"
 msgstr ""
 
-#: src/Views/Project/Project.vala:365
+#: src/Views/Project/Project.vala:386
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
-#: src/Views/Project/Project.vala:397 src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:418 src/Views/Project/Project.vala:450
 msgid "Project Deadline"
 msgstr ""
 
-#: src/Views/Project/Project.vala:402
+#: src/Views/Project/Project.vala:423
 msgid "Select"
 msgstr ""
 
-#: src/Views/Project/Project.vala:403
+#: src/Views/Project/Project.vala:424
 msgid "Paste"
 msgstr ""
 
-#: src/Views/Project/Project.vala:404 src/Views/Project/Project.vala:523
+#: src/Views/Project/Project.vala:425 src/Views/Project/Project.vala:544
 msgid "Expand All"
 msgstr ""
 
-#: src/Views/Project/Project.vala:527
+#: src/Views/Project/Project.vala:548
 msgid "Collapse All"
 msgstr ""
 
-#: src/Views/Project/Project.vala:573
+#: src/Views/Project/Project.vala:599
 msgid "List"
 msgstr ""
 
-#: src/Views/Project/Project.vala:579
+#: src/Views/Project/Project.vala:605
 msgid "Board"
 msgstr ""
 
-#: src/Views/Project/Project.vala:594
+#: src/Views/Project/Project.vala:620
 msgid "Custom sort order"
 msgstr ""
 
-#: src/Views/Project/Project.vala:652 src/Views/Today.vala:912
+#: src/Views/Project/Project.vala:678 src/Views/Today.vala:917
 msgid "Show Completed"
 msgstr ""
 
-#: src/Views/Project/Project.vala:653 src/Views/Today.vala:913
+#: src/Views/Project/Project.vala:679 src/Views/Today.vala:918
 msgid "Display completed tasks in the list"
 msgstr ""
 
-#: src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:685
 msgid "Search completed tasks"
 msgstr ""
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:169
 msgid "Reschedule"
 msgstr ""
 
-#: src/Views/Today.vala:897
+#: src/Views/Today.vala:902
 msgid "Me"
 msgstr ""
 
@@ -4088,15 +4111,15 @@ msgstr ""
 msgid "Completed At"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:72
+#: src/Widgets/MultiSelectToolbar.vala:80
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:324
+#: src/Widgets/MultiSelectToolbar.vala:342
 msgid "Mark as Completed"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:366
+#: src/Widgets/MultiSelectToolbar.vala:382
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -4104,15 +4127,15 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:377
+#: src/Widgets/MultiSelectToolbar.vala:442
 msgid "Delete To-Do"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:378
+#: src/Widgets/MultiSelectToolbar.vala:443
 msgid "Are you sure you want to delete this to-do?"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:381
+#: src/Widgets/MultiSelectToolbar.vala:446
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -4120,7 +4143,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:387
+#: src/Widgets/MultiSelectToolbar.vala:452
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4128,7 +4151,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:501
+#: src/Widgets/MultiSelectToolbar.vala:567
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4140,7 +4163,7 @@ msgstr[2] "%d úkolů přesunuto do %s"
 msgid "New version available!"
 msgstr "Je dostupná nová verze!"
 
-#: src/Widgets/NewVersionPopup.vala:66
+#: src/Widgets/NewVersionPopup.vala:67
 msgid ""
 "Update now to enjoy the latest improvements, bug fixes, and new features "
 "that make Planify even better"
@@ -4148,11 +4171,11 @@ msgstr ""
 "Proveďte aktualizaci nyní a užijte si nejnovější vylepšení, opravy chyb a "
 "nové funkce, které dělají Planify ještě lepší"
 
-#: src/Widgets/NewVersionPopup.vala:73
+#: src/Widgets/NewVersionPopup.vala:74
 msgid "Update Now"
 msgstr "Aktualizovat nyní"
 
-#: src/Widgets/NewVersionPopup.vala:98
+#: src/Widgets/NewVersionPopup.vala:99
 msgid "Dismiss"
 msgstr ""
 
@@ -4164,7 +4187,7 @@ msgstr ""
 msgid "Unarchive"
 msgstr ""
 
-#: src/Widgets/SubItems.vala:556
+#: src/Widgets/SubItems.vala:562
 msgid "No subtasks added yet. Get started!"
 msgstr "Zatím nebyly přidány dílčí úkoly. Pojďme na to!"
 
@@ -4235,90 +4258,196 @@ msgctxt "shortcut window"
 msgid "Create a New Section in a Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:45
+#: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
-msgid "Search"
+msgid "Undo the Last Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
-msgid "Open Quick Find"
+msgid "Move the Focused Task Up or Down"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:57
+#: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
-msgid "Control Windows"
+msgid "Move Between Tasks in a Project"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
-msgid "Quit"
+msgid "Move Between Board Columns"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:68
+#: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
-msgid "Open Preferences"
-msgstr "Otevřít Nastavení"
-
-#: data/resources/ui/shortcuts.ui:75
-msgctxt "shortcut window"
-msgid "Toggle Sidebar"
+msgid "Open the Focused Task"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:82
+#: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
-msgid "Open Keyboard Shortcuts"
+msgid "Complete the Focused Task"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:90
+#: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
-msgid "Navigate"
+msgid "Delete the Focused Task"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:94
+#: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
-msgid "Open Homepage"
+msgid "Select All Tasks in a Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:101
+#: data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
-msgid "Open Inbox"
+msgid "Selected Tasks"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:108
+#: data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
-msgid "Open Today"
+msgid "Complete"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:103
+msgctxt "shortcut window"
+msgid "Schedule for Today"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:109
+msgctxt "shortcut window"
+msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
-msgid "Open Scheduled"
+msgid "Delete"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
-msgid "Open Labels"
+msgid "Cancel Selection"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
+msgid "Search"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:133
+msgctxt "shortcut window"
+msgid "Open Quick Find"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:141
+msgctxt "shortcut window"
+msgid "Control Windows"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:145
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:151
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:158
+msgctxt "shortcut window"
+msgid "Open Preferences"
+msgstr "Otevřít Nastavení"
+
+#: data/resources/ui/shortcuts.ui:165
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:172
+msgctxt "shortcut window"
+msgid "Open Keyboard Shortcuts"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:180
+msgctxt "shortcut window"
+msgid "Navigate"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:184
+msgctxt "shortcut window"
+msgid "Open Homepage"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:191
+msgctxt "shortcut window"
+msgid "Open Inbox"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:198
+msgctxt "shortcut window"
+msgid "Open Today"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:205
+msgctxt "shortcut window"
+msgid "Open Scheduled"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:212
+msgctxt "shortcut window"
+msgid "Open Labels"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:219
+msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:226
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:143
+#: data/resources/ui/shortcuts.ui:233
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:150
+#: data/resources/ui/shortcuts.ui:240
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Use Adwaita Colors"
+#~ msgstr "Používat barvy Adwaita"
+
+#~ msgid "Use the standard GNOME colors in light and dark mode"
+#~ msgstr "Používat standardní barvy GNOME ve světlém a tmavém stylu"
+
+#~ msgid "Light Style"
+#~ msgstr "Světlý styl"
+
+#~ msgid "Clean light theme"
+#~ msgstr "Svěží světlý styl"
+
+#~ msgid "Dark Style"
+#~ msgstr "Tmavý styl"
+
+#~ msgid "Elegant dark theme"
+#~ msgstr "Elegantní tmavý styl"
+
+#~ msgid "Dark Blue Style"
+#~ msgstr "Tmavomodrý styl"
+
+#~ msgid "Professional blue theme"
+#~ msgstr "Profesionální tmavě modrý styl"
+
+#~ msgid "Custom themes are not available when using the system light theme"
+#~ msgstr ""
+#~ "Vlastní styly nejsou dostupné při použití systémového světlého stylu"
+
+#~ msgid "Not available with Adwaita colors"
+#~ msgstr "Není k dispozici s barvami Adwaita"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Odložit na 10 minut"

@@ -379,7 +379,7 @@ public class Views.Board : Adw.Bin {
                 project.update_local ();
             })] = dialog;
 
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         })] = gesture;
 
         return due_revealer;

@@ -250,7 +250,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         child = toolbar_view;
 
         close_button.clicked.connect (() => {
-            Services.EventBus.get_default ().close_item ();
+            Services.EventBus.get_default ().close_item_from (this);
         });
 
         var content_controller_key = new Gtk.EventControllerKey ();
@@ -317,9 +317,9 @@ public class Layouts.ItemSidebarView : Adw.Bin {
 
         parent_back_button.clicked.connect (() => {
             if (item.has_parent) {
-                Services.EventBus.get_default ().open_item (item.parent);
+                Services.EventBus.get_default ().open_item_from (this, item.parent);
             } else {
-                Services.EventBus.get_default ().close_item ();
+                Services.EventBus.get_default ().close_item_from (this);
             }
         });
 
@@ -565,7 +565,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             }
 
             dialog.project = item.project;
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
@@ -582,11 +582,11 @@ public class Layouts.ItemSidebarView : Adw.Bin {
 
         more_information_item.activate_item.connect (() => {
             var dialog = new Dialogs.ItemChangeHistory (item);
-            dialog.present (Planify._instance.main_window);
+            dialog.present (this);
         });
 
         export_ics_item.clicked.connect (() => {
-            item.export_ics (Planify._instance.main_window);
+            item.export_ics ((Gtk.Window) get_root ());
         });
 
         return popover;
@@ -622,12 +622,12 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         dialog.add_response ("cancel", _("Cancel"));
         dialog.add_response ("delete", _("Delete"));
         dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
 
         dialog.response.connect ((response) => {
             if (response == "delete") {
                 item.delete_item ();
-                Services.EventBus.get_default ().close_item ();
+                Services.EventBus.get_default ().close_item_from (this);
             }
         });
     }
@@ -636,7 +636,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         var dialog = new Dialogs.QuickAdd ();
         dialog.for_base_object (item);
         dialog.update_content (content);
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
     }
 
     public void checked_toggled (bool active) {
@@ -829,7 +829,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             content_height = 500
         };
         dialog.child = toolbar_view;
-        dialog.present (Planify._instance.main_window);
+        dialog.present (this);
 
         editor.escape_pressed.connect (() => {
             dialog.close ();
