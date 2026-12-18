@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-18 16:07+0000\n"
+"PO-Revision-Date: 2026-12-18 16:16+0000\n"
 "Last-Translator: Fraxinus Acer "
 "<fraxinusacer78e5ab13325b4bf0@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/planner/io-"
@@ -6722,75 +6722,75 @@ msgstr "Недействительный сертификат: %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "Сертификат клиента обновлен"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "Сертификат клиента удалён"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
-msgstr ""
+msgstr "Клиентский сертификат (mTLS)"
 
 #: src/Widgets/ClientCertificateRow.vala:50
 msgid "Authenticate to the server with a client certificate"
-msgstr ""
+msgstr "Аутентификация на сервере при помощи клиентского сертификата"
 
 #: src/Widgets/ClientCertificateRow.vala:55
 msgid "Certificate file"
-msgstr ""
+msgstr "Файл сертификата"
 
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "Файл не выбран"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "Выберите…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
-msgstr ""
+msgstr "Пароль сертификата (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr ""
+msgstr "Сертификат PKCS#12 сохранён"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr ""
+msgstr "Сертификат PEM сохранён"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
-msgstr ""
+msgstr "Выберите клиентский сертификат"
 
 #: src/Widgets/ClientCertificateRow.vala:111
 msgid "Certificates (PEM, PKCS#12)"
-msgstr ""
+msgstr "Сертификаты (PEM, PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "Не удалось прочитать файл"
 
 #: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · Следующий результат"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "Напомнит вам снова при повторении задачи"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:477
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
 msgid "Label color"
-msgstr ""
+msgstr "Цвет метки"
 
 #: core/Services/Todoist/Todoist.vala:154
 #: core/Services/Todoist/Todoist.vala:156
@@ -6802,6 +6802,10 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist ограничивает частоту синхронизации Planify\n"
+"Синхронизация продолжится автоматически в %s\n"
+"Вносимые вами в это время изменения сохраняются\n"
+"и будут синхронизированы тогда же."
 
 #: core/Services/CalDAV/CalDAVClient.vala:72
 #: core/Services/CalDAV/CalDAVClient.vala:89
@@ -6809,6 +6813,8 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"Не удалось установить связь с сервером. Проверьте ваше подключение и "
+"попробуйте снова."
 
 #: core/Objects/Source.vala:90
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:47
@@ -6824,7 +6830,7 @@ msgstr "Google Tasks"
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Данный аккаунт Google уже добавлен"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -6837,34 +6843,38 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Ваша сессия Google истекла. Пожалуйста, удалите и добавьте снова ваш аккаунт "
+"в Настройках."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Данная ссылка для входа больше недействительна. Пожалуйста, попробуйте ещё "
+"раз из Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Отказано в доступе"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Вход был отменён. Вы можете закрыть эту вкладку."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Что-то пошло не так. Пожалуйста, попробуйте ещё раз из Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Вы успешно вошли. Можно закрыть эту вкладку и вернуться в Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Вход занял слишком много времени"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Подключиться к Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
