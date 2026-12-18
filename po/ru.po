@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-18 16:16+0000\n"
+"PO-Revision-Date: 2026-12-18 16:17+0000\n"
 "Last-Translator: Fraxinus Acer "
 "<fraxinusacer78e5ab13325b4bf0@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/planner/io-"
@@ -6879,7 +6879,7 @@ msgstr "Подключиться к Google Tasks"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
-msgstr ""
+msgstr "Войдите в ваш аккаунт Google в браузере для синхронизации ваших задач"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
