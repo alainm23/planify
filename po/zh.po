@@ -356,7 +356,7 @@ msgstr "已删除标签%s"
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "无法撤销"
 
@@ -374,7 +374,7 @@ msgstr "无法撤销"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:820
 #: src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
@@ -388,7 +388,7 @@ msgstr "取消"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462
@@ -3618,28 +3618,28 @@ msgstr "重置数据库"
 msgid "Automatic backup failed"
 msgstr "自动备份失败"
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "复制备份到 %s 失败"
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "删除备份"
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "备份导入成功"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "Planify 将重新启动以应用更改"
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "立即重启"
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Planify 备份文件"
 

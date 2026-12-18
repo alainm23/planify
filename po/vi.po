@@ -356,7 +356,7 @@ msgstr "Xóa Nhãn %s"
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Không thể hoàn tác"
 
@@ -374,7 +374,7 @@ msgstr "Không thể hoàn tác"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:820
 #: src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
@@ -388,7 +388,7 @@ msgstr "Hủy"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462
@@ -3675,28 +3675,28 @@ msgstr "Đặt Lại Cơ Sở Dữ Liệu"
 msgid "Automatic backup failed"
 msgstr ""
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr ""
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "Xóa Sao Lưu"
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "Nhập Sao Lưu Thành Công"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "Planify sẽ khởi động lại để áp dụng các thay đổi"
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "Khởi Động Lại Ngay"
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Tệp Sao Lưu Planify"
 

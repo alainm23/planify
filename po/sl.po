@@ -375,7 +375,7 @@ msgstr "Izbriši oznako %s"
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Tega ni mogoče razveljaviti"
 
@@ -393,7 +393,7 @@ msgstr "Tega ni mogoče razveljaviti"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
-#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:820
 #: src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
@@ -407,7 +407,7 @@ msgstr "Prekliči"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:821 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462
@@ -3756,28 +3756,28 @@ msgstr "Ponastavi podatkovno zbirko"
 msgid "Automatic backup failed"
 msgstr "Samodejno varnostno kopiranje ni uspelo"
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "Kopiranje varnostne kopije v %s ni uspelo"
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "Izbriši varnostno kopijo"
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "Varnostna kopija je uspešno uvožena"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "Planify se bo znova zagnal, da uveljavi spremembe"
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "Znova zaženi zdaj"
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Datoteke varnostnih kopij programa Planify"
 
