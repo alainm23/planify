@@ -27,6 +27,7 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     private Gtk.Label count_label;
     private Gtk.Label overdue_label;
     private Gtk.Revealer overdue_revealer;
+    private Gtk.Revealer count_revealer;
     private Adw.Bin handle_grid;
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
@@ -60,12 +61,11 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
 
         overdue_label = new Gtk.Label (null) {
             valign = CENTER,
-            css_classes = { "filter-overdue" },
-            margin_end = 6
+            css_classes = { "filter-overdue" }
         };
 
         overdue_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.CROSSFADE,
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
             valign = CENTER,
             child = overdue_label
         };
@@ -73,11 +73,12 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
         count_label = new Gtk.Label (null) {
             valign = CENTER,
             css_classes = { "caption", "dimmed" },
+            margin_start = 12,
             margin_end = 6
         };
 
-        var count_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.CROSSFADE,
+        count_revealer = new Gtk.Revealer () {
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
             valign = CENTER,
             child = count_label
         };
@@ -108,7 +109,8 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
         };
 
         child = handle_grid;
-        Services.Settings.get_default ().settings.bind ("show-tasks-count", count_revealer, "reveal_child", GLib.SettingsBindFlags.DEFAULT);
+        var settings = Services.Settings.get_default ().settings;
+        signals_map[settings.changed["show-tasks-count"].connect (update_count)] = settings;
 
         Util.get_default ().set_widget_color (filter_type.theme_color (), icon_bin);
         signals_map[Services.EventBus.get_default ().theme_changed.connect (() => {
@@ -124,7 +126,10 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     }
 
     private void update_count () {
-        count_label.label = model.count <= 0 ? "" : model.count.to_string ();
+        count_label.label = model.count.to_string ();
+        count_revealer.reveal_child = model.count > 0 &&
+            Services.Settings.get_default ().settings.get_boolean ("show-tasks-count");
+
         overdue_label.label = model.overdue_count.to_string ();
         overdue_revealer.reveal_child = model.overdue_count > 0;
     }
