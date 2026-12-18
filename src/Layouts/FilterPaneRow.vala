@@ -72,7 +72,8 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
 
         count_label = new Gtk.Label (null) {
             valign = CENTER,
-            css_classes = { "filter-count-pill" },
+            // Same style as the project counts below in the sidebar.
+            css_classes = { "caption", "dimmed" },
             margin_end = 6
         };
 
@@ -124,8 +125,7 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
     }
 
     private void update_count () {
-        count_label.label = model.count.to_string ();
-        count_label.visible = model.count > 0;
+        count_label.label = model.count <= 0 ? "" : model.count.to_string ();
         overdue_label.label = model.overdue_count.to_string ();
         overdue_revealer.reveal_child = model.overdue_count > 0;
     }
