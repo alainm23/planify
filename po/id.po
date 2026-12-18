@@ -589,7 +589,7 @@ msgstr "Hapus label %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:930
+#: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Ini tidak dapat dibatalkan"
 
@@ -660,6 +660,7 @@ msgstr "Ini tidak dapat dibatalkan"
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:933
+#: src/Services/BackupManager.vala:289
 msgid "Cancel"
 msgstr "Batal"
 
@@ -709,6 +710,7 @@ msgstr "Batal"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
+#: src/Services/BackupManager.vala:290
 msgid "Delete"
 msgstr "Hapus"
 
@@ -5268,42 +5270,42 @@ msgstr "Pencadangan otomatis gagal"
 
 #: src/Services/BackupManager.vala:199 src/Services/BackupManager.vala:200
 #: src/Services/BackupManager.vala:204 src/Services/BackupManager.vala:226
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "Gagal menyalin cadangan ke %s"
 
 #: src/Services/BackupManager.vala:223 src/Services/BackupManager.vala:224
 #: src/Services/BackupManager.vala:228 src/Services/BackupManager.vala:250
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "Hapus Cadangan"
 
 #: src/Services/BackupManager.vala:355 src/Services/BackupManager.vala:394
 #: src/Services/BackupManager.vala:398 src/Services/BackupManager.vala:422
 #: src/Services/BackupManager.vala:423 src/Services/BackupManager.vala:457
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:485 src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "Cadangan Berhasil Diimpor"
 
 #: src/Services/BackupManager.vala:356 src/Services/BackupManager.vala:395
 #: src/Services/BackupManager.vala:399 src/Services/BackupManager.vala:423
 #: src/Services/BackupManager.vala:424 src/Services/BackupManager.vala:458
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:486 src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "Planify akan dimulai ulang untuk menerapkan perubahan"
 
 #: src/Services/BackupManager.vala:359 src/Services/BackupManager.vala:398
 #: src/Services/BackupManager.vala:402 src/Services/BackupManager.vala:426
 #: src/Services/BackupManager.vala:427 src/Services/BackupManager.vala:461
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:489 src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "Mulai Ulang Sekarang"
 
 #: src/Services/BackupManager.vala:373 src/Services/BackupManager.vala:412
 #: src/Services/BackupManager.vala:416 src/Services/BackupManager.vala:440
 #: src/Services/BackupManager.vala:441 src/Services/BackupManager.vala:475
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:503 src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Berkas Cadangan Planify"
 

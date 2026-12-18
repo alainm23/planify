@@ -401,6 +401,7 @@ msgstr "ラベル %s を削除"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: core/Objects/Project.vala:927 core/Objects/Project.vala:930
+#: src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "これは元に戻せません"
 
@@ -428,6 +429,7 @@ msgstr "これは元に戻せません"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
+#: src/Services/BackupManager.vala:289
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -445,6 +447,7 @@ msgstr "キャンセル"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
+#: src/Services/BackupManager.vala:290
 msgid "Delete"
 msgstr "削除"
 
@@ -4028,28 +4031,28 @@ msgstr "データベースをリセット"
 msgid "Automatic backup failed"
 msgstr "自動バックアップに失敗しました"
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "バックアップの %s へのコピーに失敗しました"
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "バックアップを削除"
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:485 src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "バックアップのインポートに成功"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:486 src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "変更を反映するために Planify を再起動します"
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:489 src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "今すぐ再起動"
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:503 src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Planify バックアップファイル"
 

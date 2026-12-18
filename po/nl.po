@@ -481,7 +481,7 @@ msgstr "Label %s verwijderen"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:930
+#: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Dit kan niet ongedaan gemaakt worden"
 
@@ -528,6 +528,7 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
+#: src/Services/BackupManager.vala:289
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -559,6 +560,7 @@ msgstr "Annuleren"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
+#: src/Services/BackupManager.vala:290
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -4755,28 +4757,28 @@ msgstr "Database opnieuw instellen"
 msgid "Automatic backup failed"
 msgstr "Automatische back-up mislukt"
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "Kopiëren van back-up naar %s mislukt"
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "Back-up verwijderen"
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:485 src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "Back-up met succes geïmporteerd"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:486 src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "Planify zal nu herstarten om de wijzigingen door te voeren"
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:489 src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "Nu herstarten"
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:503 src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Back-up-bestanden van Planify"
 

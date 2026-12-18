@@ -518,7 +518,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:930
+#: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr ""
 
@@ -570,6 +570,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:933
+#: src/Services/BackupManager.vala:289
 msgid "Cancel"
 msgstr ""
 
@@ -607,6 +608,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
+#: src/Services/BackupManager.vala:290
 msgid "Delete"
 msgstr ""
 
@@ -4860,28 +4862,28 @@ msgstr ""
 msgid "Automatic backup failed"
 msgstr ""
 
-#: src/Services/BackupManager.vala:260
+#: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr ""
 
-#: src/Services/BackupManager.vala:284
+#: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr ""
 
-#: src/Services/BackupManager.vala:485
+#: src/Services/BackupManager.vala:485 src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr ""
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:486 src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr ""
 
-#: src/Services/BackupManager.vala:489
+#: src/Services/BackupManager.vala:489 src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr ""
 
-#: src/Services/BackupManager.vala:503
+#: src/Services/BackupManager.vala:503 src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr ""
 
