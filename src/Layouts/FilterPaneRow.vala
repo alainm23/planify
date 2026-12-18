@@ -72,7 +72,6 @@ public class Layouts.FilterPaneRow : Gtk.ListBoxRow {
 
         count_label = new Gtk.Label (null) {
             valign = CENTER,
-            // Same style as the project counts below in the sidebar.
             css_classes = { "caption", "dimmed" },
             margin_end = 6
         };
