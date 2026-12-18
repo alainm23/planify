@@ -231,8 +231,9 @@ public class Services.BackupManager : Object {
 
             if (file.query_exists ()) {
                 var backup = new Objects.Backup.from_file (file);
-                // Update the list before notifying, so listeners see the new backup.
-                backups.add (backup);
+                if (_backups != null) {
+                    _backups.add (backup);
+                }
                 backup_added (backup);
                 return file;
             }
