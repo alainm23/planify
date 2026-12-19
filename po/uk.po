@@ -360,7 +360,7 @@ msgstr "Переміщено до %s"
 msgid "Delete Label %s"
 msgstr "Видалити мітку %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:933
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -368,8 +368,8 @@ msgstr "Видалити мітку %s"
 msgid "This can not be undone"
 msgstr "Це не можна скасувати"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -390,7 +390,7 @@ msgstr "Це не можна скасувати"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:937
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -403,28 +403,28 @@ msgstr "Скасувати"
 msgid "Delete"
 msgstr "Видалити"
 
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "Проєкт скопійовано до буфера обміну."
 
 # c-format
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Видалити проєкт %s?"
 
-#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Архівувати?"
 
 # # c-format
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s і всі його завдання буде переміщено в архів."
 
-#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "Архівувати"
@@ -531,7 +531,7 @@ msgstr "Вкладення"
 msgid "No attachments found. Add files here."
 msgstr "Вкладень не знайдено. Додайте файли сюди."
 
-#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:830
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Відкрити"
@@ -3249,7 +3249,7 @@ msgstr "Прогрес"
 msgid "New Project"
 msgstr "Новий проєкт"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:743
 #: src/Views/Project/Project.vala:416
 msgid "Edit Project"
 msgstr "Редагувати проєкт"
@@ -3382,7 +3382,7 @@ msgstr "Редагувати"
 
 #: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1352
 #: src/Layouts/ItemRow.vala:1497 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Дублювати"
@@ -3559,36 +3559,36 @@ msgstr "Видалити мітку"
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Сортування проєктів змінено на сортування «Вручну»"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "Видалити з обраного"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "Додати до обраного"
 
-#: src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "Видалити проєкт"
 
-#: src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "Поділитися"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "Надіслати електронною поштою"
 
-#: src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "Експортувати як PDF"
 
-#: src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "Проект експортовано у форматі PDF"
 
