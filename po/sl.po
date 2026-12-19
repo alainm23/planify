@@ -371,7 +371,7 @@ msgstr "Premaknjeno v %s"
 msgid "Delete Label %s"
 msgstr "Izbriši oznako %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:933
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -379,8 +379,8 @@ msgstr "Izbriši oznako %s"
 msgid "This can not be undone"
 msgstr "Tega ni mogoče razveljaviti"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -401,7 +401,7 @@ msgstr "Tega ni mogoče razveljaviti"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:937
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -414,26 +414,26 @@ msgstr "Prekliči"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt je bil kopiran v odložišče."
 
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Izbriši projekt %s?"
 
-#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "Arhiviram?"
 
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
 
-#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "Arhiviraj"
@@ -539,7 +539,7 @@ msgstr "Priponke"
 msgid "No attachments found. Add files here."
 msgstr "Ni priponk. Tukaj dodajte datoteke."
 
-#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:830
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Odpri"
@@ -3272,7 +3272,7 @@ msgstr "Napredek"
 msgid "New Project"
 msgstr "Nov projekt"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:743
 #: src/Views/Project/Project.vala:416
 msgid "Edit Project"
 msgstr "Uredi projekt"
@@ -3406,7 +3406,7 @@ msgstr "Uredi"
 
 #: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1352
 #: src/Layouts/ItemRow.vala:1497 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Podvoji"
@@ -3582,36 +3582,36 @@ msgstr "Izbriši oznako"
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Vrstni red projektov je spremenjen v »Vrstni red po meri«"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "Odstrani iz priljubljenih"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "Dodaj med priljubljene"
 
-#: src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "Osveži"
 
-#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "Izbriši projekt"
 
-#: src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "Deli"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "Pošlji po e-pošti"
 
-#: src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "Izvozi kot PDF"
 
-#: src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "Projekt je izvožen v PDF"
 
