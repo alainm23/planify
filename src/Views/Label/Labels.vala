@@ -185,7 +185,11 @@ public class Views.Labels : Adw.Bin {
         var labels_listbox = new Gtk.ListBox () {
             css_classes = { "boxed-list" },
             selection_mode = NONE,
-            valign = START
+            valign = START,
+            margin_start = 3,
+            margin_end = 3,
+            margin_top = 3,
+            margin_bottom = 3
         };
 
         foreach (Objects.Source source in Services.Store.instance ().sources) {
