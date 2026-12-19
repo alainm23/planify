@@ -645,7 +645,7 @@ msgstr "Bu geri alınamaz"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:933
 #: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
-#: core/Objects/Project.vala:998
+#: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
 msgid "Cancel"
 msgstr "İptal"
 
@@ -2943,6 +2943,7 @@ msgid "New Label"
 msgstr "Yeni Etiket"
 
 #: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
+#: src/Layouts/LabelRow.vala:180
 msgid "Edit Label"
 msgstr "Etiketi Düzenle"
 
@@ -4916,7 +4917,7 @@ msgstr "Açıklamayı Genişlet"
 msgid "Are you sure you want to delete?"
 msgstr "Silmek istediğinizden emin misiniz?"
 
-#: src/Layouts/LabelRow.vala:162
+#: src/Layouts/LabelRow.vala:162 src/Layouts/LabelRow.vala:181
 msgid "Delete Label"
 msgstr "Etiketi sil"
 
@@ -6915,6 +6916,42 @@ msgstr ""
 msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
+msgstr ""
+
+#: src/Views/Label/Labels.vala:154
+msgid "Remove Unused Labels…"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:233
+msgid "No unused labels"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:240
+msgid ""
+"These labels aren't used by any task, including completed tasks. The "
+"selected ones will be deleted. This can not be undone"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:251
+msgid "Remove"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:278
+#, c-format
+msgid "%d label removed"
+msgid_plural "%d labels removed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Views/Label/Labels.vala:298
+#, c-format
+msgid "Remove %d Unused Label?"
+msgid_plural "Remove %d Unused Labels?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Views/Label/Labels.vala:299
+msgid "Remove Unused Labels?"
 msgstr ""
 
 # # c-format
