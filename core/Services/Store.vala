@@ -1415,7 +1415,7 @@ public class Services.Store : GLib.Object {
             return false;
         }
 
-        var now = new GLib.DateTime.now_local ();
+        var now = Utils.Datetime.recent_now ();
         return item.due.datetime.compare (now) < 0 &&
                !Utils.Datetime.is_same_day (item.due.datetime, now) && !item.was_archived ();
     }

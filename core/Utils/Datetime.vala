@@ -22,6 +22,8 @@
 public class Utils.Datetime {
     private static GLib.TimeZone? _zone = null;
     private static int64 _zone_read = 0;
+    private static GLib.DateTime? _now = null;
+    private static int64 _now_read = 0;
 
     public static GLib.TimeZone local_zone () {
         int64 monotonic = GLib.get_monotonic_time ();
@@ -31,6 +33,16 @@ public class Utils.Datetime {
         }
 
         return _zone;
+    }
+
+    public static GLib.DateTime recent_now () {
+        int64 monotonic = GLib.get_monotonic_time ();
+        if (_now == null || monotonic - _now_read > TimeSpan.SECOND) {
+            _now = new GLib.DateTime.now_local ();
+            _now_read = monotonic;
+        }
+
+        return _now;
     }
 
     public static GLib.DateTime ? get_todoist_datetime (string? date) {
