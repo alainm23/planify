@@ -895,11 +895,7 @@ public class Objects.Item : Objects.BaseObject {
 
         return return_value;
     }
-
-    /*
-     * Finds or creates the label for a CalDAV category. When only the case differs, the label
-     * takes the server's spelling, so a rename made in another client isn't written back.
-     */
+    
     private Objects.Label get_caldav_label (string category) {
         Objects.Label? label = Services.Store.instance ().get_label_by_name (category, false, project.source_id);
         if (label != null) {
