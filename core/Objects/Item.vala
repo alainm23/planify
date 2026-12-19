@@ -890,20 +890,37 @@ public class Objects.Item : Objects.BaseObject {
         Gee.ArrayList<Objects.Label> return_value = new Gee.ArrayList<Objects.Label> ();
 
         foreach (string category in categories_list) {
-            Objects.Label label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
-            if (label == null) {
-                label = new Objects.Label ();
-                label.id = Util.get_default ().generate_id (label);
-                label.name = category;
-                label.color = Util.get_default ().get_random_color ();
-                label.source_id = project.source_id;
-                Services.Store.instance ().insert_label (label);
-            }
-
-            return_value.add (label);
+            return_value.add (get_caldav_label (category));
         }
 
         return return_value;
+    }
+
+    /*
+     * Finds or creates the label for a CalDAV category. When only the case differs, the label
+     * takes the server's spelling, so a rename made in another client isn't written back.
+     */
+    private Objects.Label get_caldav_label (string category) {
+        Objects.Label? label = Services.Store.instance ().get_label_by_name (category, false, project.source_id);
+        if (label != null) {
+            return label;
+        }
+
+        label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
+        if (label != null) {
+            label.name = category;
+            Services.Store.instance ().update_label (label);
+            return label;
+        }
+
+        label = new Objects.Label ();
+        label.id = Util.get_default ().generate_id (label);
+        label.name = category;
+        label.color = Util.get_default ().get_random_color ();
+        label.source_id = project.source_id;
+        Services.Store.instance ().insert_label (label);
+
+        return label;
     }
 
     // Takes the fields another process (the CLI) may have saved for this task.
@@ -989,16 +1006,7 @@ public class Objects.Item : Objects.BaseObject {
         Gee.HashMap<string, Objects.Label> return_value = new Gee.HashMap<string, Objects.Label> ();
 
         foreach (string category in categories_list) {
-            Objects.Label label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
-            if (label == null) {
-                label = new Objects.Label ();
-                label.id = Util.get_default ().generate_id (label);
-                label.name = category;
-                label.color = Util.get_default ().get_random_color ();
-                label.source_id = project.source_id;
-                Services.Store.instance ().insert_label (label);
-            }
-
+            var label = get_caldav_label (category);
             return_value[label.id] = label;
         }
 
