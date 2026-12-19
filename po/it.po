@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-11-30 22:33+0000\n"
+"PO-Revision-Date: 2026-12-19 20:18+0000\n"
 "Last-Translator: Stephnie Klim <klidd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/it/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -2051,7 +2051,7 @@ msgstr "Filtra"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Usa click destro su un'etichetta per escluderla"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
 msgid "Archived Projects"
@@ -4143,7 +4143,7 @@ msgstr ""
 
 #: src/Widgets/MultiSelectToolbar.vala:80
 msgid "Move to Project"
-msgstr ""
+msgstr "Sposta nel Progetto"
 
 #: src/Widgets/MultiSelectToolbar.vala:342
 msgid "Mark as Completed"
