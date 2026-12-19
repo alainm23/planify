@@ -594,7 +594,7 @@ msgid "Open"
 msgstr "開く"
 
 #: core/QuickAddCore.vala:1757 src/MainWindow.vala:877 src/MainWindow.vala:879
-#: src/MainWindow.vala:883
+#: src/MainWindow.vala:883 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
@@ -2109,7 +2109,7 @@ msgid "Right-click a label to exclude it"
 msgstr ""
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
-#: src/MainWindow.vala:884 src/MainWindow.vala:888
+#: src/MainWindow.vala:884 src/MainWindow.vala:888 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "アーカイブ済みのプロジェクト"
 
@@ -3115,7 +3115,7 @@ msgstr ""
 "うになります。"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
-#: src/MainWindow.vala:858 src/MainWindow.vala:862
+#: src/MainWindow.vala:858 src/MainWindow.vala:862 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "設定"
 
@@ -3292,6 +3292,7 @@ msgstr[0] "%d 件のタスク"
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
 #: src/MainWindow.vala:859 src/MainWindow.vala:861 src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3347,6 +3348,7 @@ msgstr ""
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
 #: src/MainWindow.vala:958 src/MainWindow.vala:960 src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "もっと見る"
 
@@ -3977,39 +3979,42 @@ msgstr "メインメニュー"
 msgid "Open Quick Find"
 msgstr "クイック検索を開く"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:379 src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "タスクが別のデバイスで変更されました"
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:381 src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "今すぐ同期"
 
 #: src/MainWindow.vala:880 src/MainWindow.vala:882 src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "Planify について"
 
 #: src/MainWindow.vala:955 src/MainWindow.vala:957 src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "おっと! 問題が発生しました"
 
 #: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
 #: src/MainWindow.vala:1008 src/MainWindow.vala:1028 src/MainWindow.vala:1032
+#: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "タスクを完了しました"
 
 #: src/MainWindow.vala:1011 src/MainWindow.vala:1009 src/MainWindow.vala:1029
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1033 src/MainWindow.vala:1042
 msgid "View"
 msgstr "表示"
 
 #: src/MainWindow.vala:1049 src/MainWindow.vala:1047 src/MainWindow.vala:1067
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1071 src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr ""
 
 #: src/MainWindow.vala:1050 src/MainWindow.vala:1048 src/MainWindow.vala:1068
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1072 src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -4023,7 +4028,7 @@ msgid ""
 msgstr ""
 
 #: src/MainWindow.vala:1052 src/MainWindow.vala:1050 src/MainWindow.vala:1070
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1074 src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "データベースをリセット"
 

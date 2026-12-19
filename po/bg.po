@@ -540,7 +540,7 @@ msgstr "Няма намерени прикрепени файлове. Доба�
 msgid "Open"
 msgstr "Отваряне"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "Клавишни комбинации"
 
@@ -2061,7 +2061,7 @@ msgstr "Филтър"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "Архивирани проекти"
 
@@ -2977,7 +2977,7 @@ msgstr "Подредени"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Може да сортирате изгледите си чрез изтегляне и пускане"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "Настройки"
 
@@ -3106,7 +3106,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3161,7 +3161,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "Създаване на повече"
 
@@ -3675,35 +3675,35 @@ msgstr "Основно меню"
 msgid "Open Quick Find"
 msgstr "Отваряне на „Бързо Търсене“"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "Относно „Planify“"
 
-#: src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "Опа! Нещо се случи"
 
-#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Задачата е завършена"
 
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1042
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr "Целостта на базата от данни не може да бъде проверена"
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3723,7 +3723,7 @@ msgstr ""
 "След нулирането ще може да възстановите всички резервни копия, които сте "
 "създали по-рано. Благодарим Ви за търпението"
 
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "Връщане на базата от данни"
 

@@ -911,7 +911,7 @@ msgstr ""
 #: core/QuickAddCore.vala:1705 src/MainWindow.vala:838
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 #: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:879
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:879 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
@@ -3041,7 +3041,7 @@ msgstr "Фильтр"
 #: src/MainWindow.vala:813 src/MainWindow.vala:814 src/MainWindow.vala:796
 #: src/MainWindow.vala:817 src/MainWindow.vala:843 src/MainWindow.vala:845
 #: src/MainWindow.vala:888 src/MainWindow.vala:874 src/MainWindow.vala:882
-#: src/MainWindow.vala:884
+#: src/MainWindow.vala:884 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "Архивированные проекты"
 
@@ -4188,7 +4188,7 @@ msgstr ""
 #: src/MainWindow.vala:787 src/MainWindow.vala:788 src/MainWindow.vala:770
 #: src/MainWindow.vala:791 src/MainWindow.vala:817 src/MainWindow.vala:819
 #: src/MainWindow.vala:862 src/MainWindow.vala:848 src/MainWindow.vala:856
-#: src/MainWindow.vala:858
+#: src/MainWindow.vala:858 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "Параметры"
 
@@ -4365,7 +4365,7 @@ msgstr "Безвозвратно удаляет списки, задачи и н
 #: src/MainWindow.vala:790 src/MainWindow.vala:791 src/MainWindow.vala:773
 #: src/MainWindow.vala:794 src/MainWindow.vala:820 src/MainWindow.vala:822
 #: src/MainWindow.vala:865 src/MainWindow.vala:851 src/MainWindow.vala:859
-#: src/MainWindow.vala:861
+#: src/MainWindow.vala:861 src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr "Сводка и продуктивность"
 
@@ -4421,7 +4421,7 @@ msgstr "Продуктивность"
 #: src/MainWindow.vala:889 src/MainWindow.vala:890 src/MainWindow.vala:872
 #: src/MainWindow.vala:893 src/MainWindow.vala:919 src/MainWindow.vala:921
 #: src/MainWindow.vala:964 src/MainWindow.vala:950 src/MainWindow.vala:958
-#: src/MainWindow.vala:960
+#: src/MainWindow.vala:960 src/MainWindow.vala:973
 msgid "See More"
 msgstr "Подробнее"
 
@@ -5190,12 +5190,14 @@ msgstr "Открыть быстрый поиск"
 #: src/MainWindow.vala:337 src/MainWindow.vala:338 src/MainWindow.vala:340
 #: src/MainWindow.vala:342 src/MainWindow.vala:343 src/MainWindow.vala:349
 #: src/MainWindow.vala:370 src/MainWindow.vala:374 src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "Задача была изменена на другом устройстве"
 
 #: src/MainWindow.vala:339 src/MainWindow.vala:340 src/MainWindow.vala:342
 #: src/MainWindow.vala:344 src/MainWindow.vala:345 src/MainWindow.vala:351
 #: src/MainWindow.vala:372 src/MainWindow.vala:376 src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "Синхронизировать сейчас"
 
@@ -5204,7 +5206,7 @@ msgstr "Синхронизировать сейчас"
 #: src/MainWindow.vala:805 src/MainWindow.vala:811 src/MainWindow.vala:812
 #: src/MainWindow.vala:794 src/MainWindow.vala:815 src/MainWindow.vala:841
 #: src/MainWindow.vala:843 src/MainWindow.vala:886 src/MainWindow.vala:872
-#: src/MainWindow.vala:880 src/MainWindow.vala:882
+#: src/MainWindow.vala:880 src/MainWindow.vala:882 src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "О Planify"
 
@@ -5213,7 +5215,7 @@ msgstr "О Planify"
 #: src/MainWindow.vala:880 src/MainWindow.vala:886 src/MainWindow.vala:887
 #: src/MainWindow.vala:869 src/MainWindow.vala:890 src/MainWindow.vala:916
 #: src/MainWindow.vala:918 src/MainWindow.vala:961 src/MainWindow.vala:947
-#: src/MainWindow.vala:955 src/MainWindow.vala:957
+#: src/MainWindow.vala:955 src/MainWindow.vala:957 src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "Произошла ошибка"
 
@@ -5224,6 +5226,7 @@ msgstr "Произошла ошибка"
 #: src/MainWindow.vala:909 src/MainWindow.vala:935 src/MainWindow.vala:937
 #: src/MainWindow.vala:980 src/MainWindow.vala:1002 src/MainWindow.vala:1010
 #: src/MainWindow.vala:1008 src/MainWindow.vala:1028 src/MainWindow.vala:1032
+#: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "Задача выполнена"
 
@@ -5233,7 +5236,7 @@ msgstr "Задача выполнена"
 #: src/MainWindow.vala:889 src/MainWindow.vala:910 src/MainWindow.vala:936
 #: src/MainWindow.vala:938 src/MainWindow.vala:981 src/MainWindow.vala:1003
 #: src/MainWindow.vala:1011 src/MainWindow.vala:1009 src/MainWindow.vala:1029
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1033 src/MainWindow.vala:1042
 msgid "View"
 msgstr "Обзор"
 
@@ -5243,7 +5246,7 @@ msgstr "Обзор"
 #: src/MainWindow.vala:927 src/MainWindow.vala:948 src/MainWindow.vala:974
 #: src/MainWindow.vala:976 src/MainWindow.vala:1019 src/MainWindow.vala:1041
 #: src/MainWindow.vala:1049 src/MainWindow.vala:1047 src/MainWindow.vala:1067
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1071 src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr "Проверка целостности базы данных не выполнена"
 
@@ -5253,7 +5256,7 @@ msgstr "Проверка целостности базы данных не вы�
 #: src/MainWindow.vala:928 src/MainWindow.vala:949 src/MainWindow.vala:975
 #: src/MainWindow.vala:977 src/MainWindow.vala:1020 src/MainWindow.vala:1042
 #: src/MainWindow.vala:1050 src/MainWindow.vala:1048 src/MainWindow.vala:1068
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1072 src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -5282,7 +5285,7 @@ msgstr ""
 #: src/MainWindow.vala:930 src/MainWindow.vala:951 src/MainWindow.vala:977
 #: src/MainWindow.vala:979 src/MainWindow.vala:1022 src/MainWindow.vala:1044
 #: src/MainWindow.vala:1052 src/MainWindow.vala:1050 src/MainWindow.vala:1070
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1074 src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "Сбросить базу данных"
 
