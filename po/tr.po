@@ -332,24 +332,24 @@ msgstr "etiket yok"
 msgid "unlabeled"
 msgstr "etiketsiz"
 
-#: core/Objects/Item.vala:1985 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1989 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Bitiş tarihi:"
 
-#: core/Objects/Item.vala:2010
+#: core/Objects/Item.vala:2014
 msgid "Task copied to clipboard"
 msgstr "Görev panoya kopyalandı"
 
-#: core/Objects/Item.vala:2027
+#: core/Objects/Item.vala:2031
 msgid "iCalendar Files"
 msgstr "iCalendar dosyaları"
 
-#: core/Objects/Item.vala:2043
+#: core/Objects/Item.vala:2047
 msgid "Task exported successfully"
 msgstr "Görev başarıyla dışa aktarıldı"
 
 # c-format
-#: core/Objects/Item.vala:2504 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2508 core/Utils/Util.vala:937
 #, c-format
 msgid "Moved to %s"
 msgstr "Görev %s projesine taşındı"
