@@ -358,6 +358,8 @@ msgstr "predstojeći"
 #: src/Layouts/ItemRow.vala:1301 src/Views/Project/Project.vala:639
 #: src/Views/Project/Project.vala:832 src/Layouts/ItemRow.vala:1333
 #: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:831
+#: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:799
 msgid "Today"
 msgstr "Danas"
 
@@ -375,6 +377,7 @@ msgstr "danas"
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1298
 #: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1336
+#: core/Utils/Datetime.vala:87 core/Utils/Datetime.vala:801
 msgid "Tomorrow"
 msgstr "Sutra"
 
@@ -437,7 +440,7 @@ msgstr "Izbriši etiketu %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: core/Objects/Project.vala:927 core/Objects/Project.vala:930
-#: src/Services/BackupManager.vala:286
+#: src/Services/BackupManager.vala:286 core/Objects/Project.vala:933
 msgid "This can not be undone"
 msgstr "Ovo se ne može poništiti"
 
@@ -467,7 +470,8 @@ msgstr "Ovo se ne može poništiti"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
-#: src/Services/BackupManager.vala:289
+#: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -489,28 +493,30 @@ msgstr "Odustani"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
-#: src/Services/BackupManager.vala:290
+#: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 msgid "Delete"
 msgstr "Izbriži"
 
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:893 core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt je kopiran u međuspremnik."
 
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:929 core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Izbrisati projekt %s?"
 
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:991
+#: core/Objects/Project.vala:994
 msgid "Archive?"
 msgstr "Arhivirati?"
 
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:995
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Ovo će arhivirati %s i sve njegove zadatke."
@@ -524,6 +530,7 @@ msgstr "Ovo će arhivirati %s i sve njegove zadatke."
 #: src/Views/Project/Project.vala:459 src/Views/Project/Project.vala:472
 #: src/Views/Project/Project.vala:429 src/Views/Project/Project.vala:428
 #: core/Objects/Project.vala:993 core/Objects/Project.vala:996
+#: core/Objects/Project.vala:999 src/Layouts/ProjectRow.vala:747
 msgid "Archive"
 msgstr "Arhiva"
 
@@ -651,6 +658,7 @@ msgstr "Nije pronađen nijedan prilog. Ovdje dodaj datoteke."
 #: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:823
 #: core/QuickAddCore.vala:1094 core/QuickAddCore.vala:1095
+#: src/Layouts/ProjectRow.vala:830
 msgid "Open"
 msgstr "Otvori"
 
@@ -941,81 +949,84 @@ msgstr ""
 "ponovo poveži svoj račun u postavkama."
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "Jučer"
 
-#: core/Utils/Datetime.vala:83
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s prije"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "dana"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "dan"
 
-#: core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s preostalo"
 
-#: core/Utils/Datetime.vala:95
+#: core/Utils/Datetime.vala:95 core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr "%-H:%M:%S"
 
-#: core/Utils/Datetime.vala:98
+#: core/Utils/Datetime.vala:98 core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr "%-H:%M"
 
-#: core/Utils/Datetime.vala:103
+#: core/Utils/Datetime.vala:103 core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr "%H:%M:%S"
 
-#: core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: core/Utils/Datetime.vala:467
+#: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr ""
 
-#: core/Utils/Datetime.vala:468
+#: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr ""
 
-#: core/Utils/Datetime.vala:473
+#: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "Po,"
 
-#: core/Utils/Datetime.vala:477
+#: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "Ut,"
 
-#: core/Utils/Datetime.vala:481
+#: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "Sr,"
 
-#: core/Utils/Datetime.vala:485
+#: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "Če,"
 
-#: core/Utils/Datetime.vala:489
+#: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "Pe,"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "Su,"
 
-#: core/Utils/Datetime.vala:497
+#: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "Ne,"
 
-#: core/Utils/Datetime.vala:782
+#: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
@@ -1023,7 +1034,7 @@ msgstr[0] "za %d dan"
 msgstr[1] "za %d dana"
 msgstr[2] "za %d dana"
 
-#: core/Utils/Datetime.vala:784
+#: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -1032,20 +1043,20 @@ msgstr[1] "prije %d dana"
 msgstr[2] "prije %d dana"
 
 #: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
-#: core/Widgets/Calendar/CalendarHeader.vala:57
+#: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:878
 msgid "%Y"
 msgstr "%Y."
 
-#: core/Utils/Datetime.vala:858
+#: core/Utils/Datetime.vala:858 core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr "%a, %Y."
 
-#: core/Utils/Datetime.vala:861
+#: core/Utils/Datetime.vala:861 core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:866
+#: core/Utils/Datetime.vala:866 core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -2045,7 +2056,7 @@ msgstr "Zadatak"
 #: src/Services/Notification.vala:218 src/Layouts/ItemRow.vala:1294
 #: src/Layouts/ItemRow.vala:1300 src/Layouts/ItemBoard.vala:870
 #: src/Layouts/ItemRow.vala:1312 src/Layouts/ItemRow.vala:1318
-#: src/Layouts/ItemRow.vala:1350
+#: src/Layouts/ItemRow.vala:1350 src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "Završi"
 
@@ -3626,6 +3637,7 @@ msgstr "Novi projekt"
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
 #: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
 #: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:416
+#: src/Layouts/ProjectRow.vala:743
 msgid "Edit Project"
 msgstr "Uredi projekt"
 
@@ -3790,6 +3802,7 @@ msgstr "Uredi"
 #: src/Layouts/ItemRow.vala:1320 src/Layouts/ItemRow.vala:1465
 #: src/Views/Project/Project.vala:418 src/Layouts/ItemRow.vala:1352
 #: src/Layouts/ItemRow.vala:1497 src/Views/Project/Project.vala:417
+#: src/Layouts/ProjectRow.vala:744
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
@@ -4119,15 +4132,18 @@ msgstr ""
 
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "Ukloni iz favorita"
 
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "Dodaj u favorite"
 
 #: src/Layouts/ProjectRow.vala:705 src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "Osvježi"
 
@@ -4136,22 +4152,27 @@ msgstr "Osvježi"
 #: src/Views/Project/Project.vala:413 src/Views/Project/Project.vala:432
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748
 msgid "Delete Project"
 msgstr "Izbriši projekt"
 
 #: src/Layouts/ProjectRow.vala:711 src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "Dijeli"
 
 #: src/Layouts/ProjectRow.vala:712 src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "Pošalji e-poštom"
 
 #: src/Layouts/ProjectRow.vala:713 src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "Izvezi kao PDF"
 
 #: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "Projekt je izvezen kao PDF"
 
@@ -4344,17 +4365,17 @@ msgid "Planify Backup Files"
 msgstr "Datoteke sigurnosnih kopija aplikacije Planify"
 
 #: src/Services/Notification.vala:203 src/Services/Notification.vala:204
-#: src/Services/Notification.vala:222
+#: src/Services/Notification.vala:222 src/Services/Notification.vala:223
 msgid "10m Snooze"
 msgstr "Odgoda alarma za 10 min"
 
 #: src/Services/Notification.vala:205 src/Services/Notification.vala:206
-#: src/Services/Notification.vala:224
+#: src/Services/Notification.vala:224 src/Services/Notification.vala:225
 msgid "30m Snooze"
 msgstr "Odgoda alarma za 30 min"
 
 #: src/Services/Notification.vala:207 src/Services/Notification.vala:208
-#: src/Services/Notification.vala:226
+#: src/Services/Notification.vala:226 src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr "Odgoda alarma za 1 sat"
 

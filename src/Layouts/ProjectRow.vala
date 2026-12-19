@@ -572,11 +572,18 @@ public class Layouts.ProjectRow : Gtk.ListBoxRow {
             picked_project.parent_id = target_project.id;
 
             if (picked_project.source_type == SourceType.TODOIST) {
+                Services.EventBus.get_default ().project_parent_changed (picked_project, old_parent_id, true);
+
                 Services.Todoist.get_default ().move_project_section.begin (picked_project, target_project.id, (obj, res) => {
-                    if (Services.Todoist.get_default ().move_project_section.end (res).status) {
+                    var response = Services.Todoist.get_default ().move_project_section.end (res);
+                    if (response.status) {
                         Services.Store.instance ().update_project (picked_project);
-                        Services.EventBus.get_default ().project_parent_changed (picked_project, old_parent_id, true);
+                        return;
                     }
+
+                    picked_project.parent_id = old_parent_id;
+                    Services.EventBus.get_default ().project_parent_changed (picked_project, target_project.id);
+                    Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
                 });
             } else {
                 Services.Store.instance ().update_project (picked_project);

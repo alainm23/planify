@@ -283,8 +283,8 @@ msgstr "일정"
 msgid "upcoming"
 msgstr "예정된"
 
-#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
-#: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
+#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 #: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
@@ -299,8 +299,8 @@ msgstr "오늘"
 msgid "today"
 msgstr "오늘"
 
-#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
-#: core/Utils/Datetime.vala:776
+#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:87
+#: core/Utils/Datetime.vala:801
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1336
@@ -355,7 +355,7 @@ msgstr "작업이 %s(으)로 이동되었습니다"
 msgid "Delete Label %s"
 msgstr "라벨 %s 삭제"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:930
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:933
 #: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -363,8 +363,8 @@ msgstr "라벨 %s 삭제"
 msgid "This can not be undone"
 msgstr "이 작업은 취소할 수 없습니다"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:933
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:449
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998 core/Objects/Section.vala:449
 #: core/Objects/Section.vala:500 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -385,7 +385,7 @@ msgstr "이 작업은 취소할 수 없습니다"
 msgid "Cancel"
 msgstr "취소"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:934
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:937
 #: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -398,28 +398,28 @@ msgstr "취소"
 msgid "Delete"
 msgstr "삭제"
 
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "프로젝트가 클립보드에 복사되었습니다."
 
 # # c-format
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "프로젝트 %s을(를) 삭제하시겠습니까?"
 
-#: core/Objects/Project.vala:991 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:496
 msgid "Archive?"
 msgstr "보관하시겠습니까?"
 
 # # c-format
-#: core/Objects/Project.vala:992 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:497
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s 및 모든 작업이 보관됩니다."
 
-#: core/Objects/Project.vala:996 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "보관"
@@ -528,7 +528,7 @@ msgstr "첨부 팡리 추가"
 msgid "No attachments found. Add files here."
 msgstr ""
 
-#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:830
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr ""
@@ -801,110 +801,110 @@ msgid ""
 "to continue syncing."
 msgstr ""
 
-#: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "어제"
 
 # # c-format
-#: core/Utils/Datetime.vala:83
+#: core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s 전"
 
-#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "일"
 
-#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "일"
 
 # # c-format
-#: core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s 남음"
 
-#: core/Utils/Datetime.vala:95
+#: core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr ""
 
-#: core/Utils/Datetime.vala:98
+#: core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr ""
 
-#: core/Utils/Datetime.vala:103
+#: core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr ""
 
-#: core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr ""
 
-#: core/Utils/Datetime.vala:467
+#: core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr ""
 
-#: core/Utils/Datetime.vala:468
+#: core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr ""
 
-#: core/Utils/Datetime.vala:473
+#: core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "월,"
 
-#: core/Utils/Datetime.vala:477
+#: core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "화,"
 
-#: core/Utils/Datetime.vala:481
+#: core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "수,"
 
-#: core/Utils/Datetime.vala:485
+#: core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "목,"
 
-#: core/Utils/Datetime.vala:489
+#: core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "금,"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "토,"
 
-#: core/Utils/Datetime.vala:497
+#: core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "일,"
 
-#: core/Utils/Datetime.vala:782
+#: core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] ""
 
-#: core/Utils/Datetime.vala:784
+#: core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 
-#: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
+#: core/Utils/Datetime.vala:878 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57
 msgid "%Y"
 msgstr "%년"
 
-#: core/Utils/Datetime.vala:858
+#: core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr ""
 
-#: core/Utils/Datetime.vala:861
+#: core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr ""
 
-#: core/Utils/Datetime.vala:866
+#: core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr ""
@@ -1842,7 +1842,7 @@ msgstr "할 일"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1350
-#: src/Services/Notification.vala:218
+#: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "완료"
 
@@ -3204,7 +3204,7 @@ msgstr ""
 msgid "New Project"
 msgstr "새 프로젝트"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:743
 #: src/Views/Project/Project.vala:416
 msgid "Edit Project"
 msgstr "프로젝트 편집"
@@ -3335,7 +3335,7 @@ msgstr "편집"
 
 #: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1352
 #: src/Layouts/ItemRow.vala:1497 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "복제"
@@ -3515,36 +3515,36 @@ msgstr "라벨 삭제"
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "프로젝트 정렬이 '사용자 정의 순서'로 변경되었습니다"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "즐겨찾기에서 제거"
 
-#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "즐겨찾기에 추가"
 
-#: src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "새로고침"
 
-#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
 #: src/Widgets/ProjectItemRow.vala:154
 msgid "Delete Project"
 msgstr "프로젝트 삭제"
 
-#: src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "공유"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "이메일로 보내기"
 
-#: src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr ""
 
-#: src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr ""
 
@@ -3711,17 +3711,17 @@ msgstr ""
 msgid "Planify Backup Files"
 msgstr "Planify 백업 파일"
 
-#: src/Services/Notification.vala:222
+#: src/Services/Notification.vala:223
 #, fuzzy
 msgid "10m Snooze"
 msgstr "%d분마다"
 
-#: src/Services/Notification.vala:224
+#: src/Services/Notification.vala:225
 #, fuzzy
 msgid "30m Snooze"
 msgstr "%d분마다"
 
-#: src/Services/Notification.vala:226
+#: src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr ""
 

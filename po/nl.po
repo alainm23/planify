@@ -372,7 +372,8 @@ msgstr "aankomend"
 #: src/Views/Project/Project.vala:875 src/Layouts/ItemRow.vala:1301
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:832
 #: src/Layouts/ItemRow.vala:1333 src/Views/Project/Project.vala:638
-#: src/Views/Project/Project.vala:831
+#: src/Views/Project/Project.vala:831 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 msgid "Today"
 msgstr "Vandaag"
 
@@ -392,7 +393,8 @@ msgstr "vandaag"
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1280
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemBoard.vala:858
 #: src/Layouts/ItemRow.vala:1298 src/Layouts/ItemRow.vala:1304
-#: src/Layouts/ItemRow.vala:1336
+#: src/Layouts/ItemRow.vala:1336 core/Utils/Datetime.vala:87
+#: core/Utils/Datetime.vala:801
 msgid "Tomorrow"
 msgstr "Morgen"
 
@@ -482,6 +484,7 @@ msgstr "Label %s verwijderen"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
+#: core/Objects/Project.vala:933
 msgid "This can not be undone"
 msgstr "Dit kan niet ongedaan gemaakt worden"
 
@@ -528,7 +531,8 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
-#: src/Services/BackupManager.vala:289
+#: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -560,18 +564,18 @@ msgstr "Annuleren"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
-#: src/Services/BackupManager.vala:290
+#: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 msgid "Delete"
 msgstr "Verwijderen"
 
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:893 core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "Het project werd naar het klembord gekopieerd."
 
 # # c-format
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:929 core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Project %s verwijderen?"
@@ -579,6 +583,7 @@ msgstr "Project %s verwijderen?"
 #: core/Objects/Project.vala:975 core/Objects/Section.vala:477
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:991
+#: core/Objects/Project.vala:994
 msgid "Archive?"
 msgstr "Archiveren?"
 
@@ -586,6 +591,7 @@ msgstr "Archiveren?"
 #: core/Objects/Project.vala:976 core/Objects/Section.vala:478
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:995
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dit zal %s en alle bijhorende taken archiveren."
@@ -600,7 +606,8 @@ msgstr "Dit zal %s en alle bijhorende taken archiveren."
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
 #: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:993
-#: core/Objects/Project.vala:996
+#: core/Objects/Project.vala:996 core/Objects/Project.vala:999
+#: src/Layouts/ProjectRow.vala:747
 msgid "Archive"
 msgstr "Archiveren"
 
@@ -734,7 +741,7 @@ msgstr "Nog geen bijlagen. Voeg deze hier toe."
 #: core/QuickAddCore.vala:1073 src/Layouts/ProjectRow.vala:790
 #: src/Widgets/Attachments.vala:144 core/QuickAddCore.vala:1089
 #: src/Layouts/ProjectRow.vala:823 core/QuickAddCore.vala:1094
-#: core/QuickAddCore.vala:1095
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:830
 msgid "Open"
 msgstr "Openen"
 
@@ -1024,90 +1031,93 @@ msgstr ""
 "voorkeuren om te blijven synchroniseren."
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "Gisteren"
 
 # # c-format
-#: core/Utils/Datetime.vala:83
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s geleden"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "dagen"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "dag"
 
 # # c-format
-#: core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s over"
 
-#: core/Utils/Datetime.vala:95
+#: core/Utils/Datetime.vala:95 core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr "%-l:%M:%S %p"
 
-#: core/Utils/Datetime.vala:98
+#: core/Utils/Datetime.vala:98 core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr "%-l:%M %p"
 
-#: core/Utils/Datetime.vala:103
+#: core/Utils/Datetime.vala:103 core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr "%U:%M:%S"
 
-#: core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr "%U:%M"
 
-#: core/Utils/Datetime.vala:467
+#: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr "Elke laatste dag van de maand"
 
-#: core/Utils/Datetime.vala:468
+#: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "Elke %d maanden (laatste dag)"
 
-#: core/Utils/Datetime.vala:473
+#: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "Ma,"
 
-#: core/Utils/Datetime.vala:477
+#: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "Di,"
 
-#: core/Utils/Datetime.vala:481
+#: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "Wo,"
 
-#: core/Utils/Datetime.vala:485
+#: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "Do,"
 
-#: core/Utils/Datetime.vala:489
+#: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "Vr,"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "Za,"
 
-#: core/Utils/Datetime.vala:497
+#: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "Zo,"
 
-#: core/Utils/Datetime.vala:782
+#: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "In %d dag"
 msgstr[1] "In %d dagen"
 
-#: core/Utils/Datetime.vala:784
+#: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -1115,20 +1125,20 @@ msgstr[0] "%d dag geleden"
 msgstr[1] "%d dagen geleden"
 
 #: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
-#: core/Widgets/Calendar/CalendarHeader.vala:57
+#: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:878
 msgid "%Y"
 msgstr "%Y"
 
-#: core/Utils/Datetime.vala:858
+#: core/Utils/Datetime.vala:858 core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr "%a %Y"
 
-#: core/Utils/Datetime.vala:861
+#: core/Utils/Datetime.vala:861 core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:866
+#: core/Utils/Datetime.vala:866 core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -2277,6 +2287,7 @@ msgstr "Open"
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
 #: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
 #: src/Layouts/ItemRow.vala:1318 src/Layouts/ItemRow.vala:1350
+#: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "Afgerond"
 
@@ -4003,7 +4014,7 @@ msgstr "Project aanmaken"
 #: src/Layouts/ProjectRow.vala:736 src/Views/Project/Project.vala:400
 #: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:447
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:417
-#: src/Views/Project/Project.vala:416
+#: src/Views/Project/Project.vala:416 src/Layouts/ProjectRow.vala:743
 msgid "Edit Project"
 msgstr "Project bewerken"
 
@@ -4184,7 +4195,7 @@ msgstr "Bewerken"
 #: src/Views/Project/Project.vala:461 src/Layouts/ItemRow.vala:1320
 #: src/Layouts/ItemRow.vala:1465 src/Views/Project/Project.vala:418
 #: src/Layouts/ItemRow.vala:1352 src/Layouts/ItemRow.vala:1497
-#: src/Views/Project/Project.vala:417
+#: src/Views/Project/Project.vala:417 src/Layouts/ProjectRow.vala:744
 msgid "Duplicate"
 msgstr "Dupliceren"
 
@@ -4555,15 +4566,18 @@ msgstr "Sortering van projecten aangepast naar 'Aangepaste volgorde'"
 
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "Uit favorieten verwijderen"
 
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:702
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "Aan favorieten toevoegen"
 
 #: src/Layouts/ProjectRow.vala:705 src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "Herladen"
 
@@ -4572,23 +4586,27 @@ msgstr "Herladen"
 #: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
 #: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:460
 #: src/Views/Project/Project.vala:473 src/Views/Project/Project.vala:430
-#: src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:429 src/Layouts/ProjectRow.vala:748
 msgid "Delete Project"
 msgstr "Project verwijderen"
 
 #: src/Layouts/ProjectRow.vala:711 src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "Delen"
 
 #: src/Layouts/ProjectRow.vala:712 src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "Per e-mail verzenden"
 
 #: src/Layouts/ProjectRow.vala:713 src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "Exporteren als PDF"
 
 #: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "Project geëxporteerd als PDF"
 
@@ -4792,16 +4810,19 @@ msgstr "Back-up-bestanden van Planify"
 
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
 #: src/Services/Notification.vala:204 src/Services/Notification.vala:222
+#: src/Services/Notification.vala:223
 msgid "10m Snooze"
 msgstr "10m uitstellen"
 
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
 #: src/Services/Notification.vala:206 src/Services/Notification.vala:224
+#: src/Services/Notification.vala:225
 msgid "30m Snooze"
 msgstr "30m uitstellen"
 
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
 #: src/Services/Notification.vala:208 src/Services/Notification.vala:226
+#: src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr "1u uitstellen"
 

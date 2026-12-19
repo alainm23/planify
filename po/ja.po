@@ -323,7 +323,8 @@ msgstr "今後"
 #: src/Views/Project/Project.vala:875 src/Layouts/ItemRow.vala:1301
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:832
 #: src/Layouts/ItemRow.vala:1333 src/Views/Project/Project.vala:638
-#: src/Views/Project/Project.vala:831
+#: src/Views/Project/Project.vala:831 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 msgid "Today"
 msgstr "今日"
 
@@ -339,6 +340,7 @@ msgstr "今日"
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1298
 #: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1336
+#: core/Utils/Datetime.vala:87 core/Utils/Datetime.vala:801
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -401,7 +403,7 @@ msgstr "ラベル %s を削除"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
 #: core/Objects/Project.vala:927 core/Objects/Project.vala:930
-#: src/Services/BackupManager.vala:286
+#: src/Services/BackupManager.vala:286 core/Objects/Project.vala:933
 msgid "This can not be undone"
 msgstr "これは元に戻せません"
 
@@ -429,7 +431,8 @@ msgstr "これは元に戻せません"
 #: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
 #: core/Objects/Project.vala:930 core/Objects/Project.vala:992
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
-#: src/Services/BackupManager.vala:289
+#: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -447,28 +450,30 @@ msgstr "キャンセル"
 #: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
-#: src/Services/BackupManager.vala:290
+#: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 msgid "Delete"
 msgstr "削除"
 
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
-#: core/Objects/Project.vala:893
+#: core/Objects/Project.vala:893 core/Objects/Project.vala:896
 msgid "The project was copied to the Clipboard."
 msgstr "プロジェクトをクリップボードにコピーしました。"
 
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
-#: core/Objects/Project.vala:929
+#: core/Objects/Project.vala:929 core/Objects/Project.vala:932
 #, c-format
 msgid "Delete Project %s?"
 msgstr "プロジェクト %s を削除しますか?"
 
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:991
+#: core/Objects/Project.vala:994
 msgid "Archive?"
 msgstr "アーカイブしますか?"
 
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:995
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s とそのタスクをアーカイブします。"
@@ -479,7 +484,8 @@ msgstr "%s とそのタスクをアーカイブします。"
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
 #: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:993
-#: core/Objects/Project.vala:996
+#: core/Objects/Project.vala:996 core/Objects/Project.vala:999
+#: src/Layouts/ProjectRow.vala:747
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -589,7 +595,7 @@ msgid "No attachments found. Add files here."
 msgstr "添付ファイルが見つかりません。ここにファイルを追加してください。"
 
 #: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
-#: src/Widgets/Attachments.vala:144
+#: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:830
 msgid "Open"
 msgstr "開く"
 
@@ -863,107 +869,110 @@ msgid ""
 msgstr ""
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "昨日"
 
-#: core/Utils/Datetime.vala:83
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s 前"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "日"
 
 #: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "日"
 
-#: core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s 後"
 
-#: core/Utils/Datetime.vala:95
+#: core/Utils/Datetime.vala:95 core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr "%p %-l:%M:%S"
 
-#: core/Utils/Datetime.vala:98
+#: core/Utils/Datetime.vala:98 core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr "%p %-l:%M"
 
-#: core/Utils/Datetime.vala:103
+#: core/Utils/Datetime.vala:103 core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr "%H:%M:%S"
 
-#: core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: core/Utils/Datetime.vala:467
+#: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr "毎月最終日"
 
-#: core/Utils/Datetime.vala:468
+#: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "%d か月ごと (最終日)"
 
-#: core/Utils/Datetime.vala:473
+#: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "月、"
 
-#: core/Utils/Datetime.vala:477
+#: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "火、"
 
-#: core/Utils/Datetime.vala:481
+#: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "水、"
 
-#: core/Utils/Datetime.vala:485
+#: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "木、"
 
-#: core/Utils/Datetime.vala:489
+#: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "金、"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "土、"
 
-#: core/Utils/Datetime.vala:497
+#: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "日、"
 
-#: core/Utils/Datetime.vala:782
+#: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "%d 日後"
 
-#: core/Utils/Datetime.vala:784
+#: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 日前"
 
 #: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
-#: core/Widgets/Calendar/CalendarHeader.vala:57
+#: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:878
 msgid "%Y"
 msgstr "%Y年"
 
-#: core/Utils/Datetime.vala:858
+#: core/Utils/Datetime.vala:858 core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr "%Y年 %a"
 
-#: core/Utils/Datetime.vala:861
+#: core/Utils/Datetime.vala:861 core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:866
+#: core/Utils/Datetime.vala:866 core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -1900,6 +1909,7 @@ msgstr "To Do"
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
 #: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
 #: src/Layouts/ItemRow.vala:1318 src/Layouts/ItemRow.vala:1350
+#: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "完了"
 
@@ -3435,6 +3445,7 @@ msgstr "新しいプロジェクト"
 #: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
 #: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
 #: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:416
+#: src/Layouts/ProjectRow.vala:743
 msgid "Edit Project"
 msgstr "プロジェクトを編集"
 
@@ -3582,6 +3593,7 @@ msgstr "編集"
 #: src/Layouts/ItemRow.vala:1320 src/Layouts/ItemRow.vala:1465
 #: src/Views/Project/Project.vala:418 src/Layouts/ItemRow.vala:1352
 #: src/Layouts/ItemRow.vala:1497 src/Views/Project/Project.vala:417
+#: src/Layouts/ProjectRow.vala:744
 msgid "Duplicate"
 msgstr "複製"
 
@@ -3862,14 +3874,16 @@ msgid "Projects sort changed to 'Custom sort order'"
 msgstr ""
 
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "お気に入りから削除"
 
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
+#: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
 
-#: src/Layouts/ProjectRow.vala:738
+#: src/Layouts/ProjectRow.vala:738 src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "更新"
 
@@ -3877,22 +3891,23 @@ msgstr "更新"
 #: src/Widgets/ProjectItemRow.vala:154 src/Views/Project/Project.vala:432
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748
 msgid "Delete Project"
 msgstr "プロジェクトを削除"
 
-#: src/Layouts/ProjectRow.vala:744
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "共有"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:745 src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "メールで送信"
 
-#: src/Layouts/ProjectRow.vala:746
+#: src/Layouts/ProjectRow.vala:746 src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "PDF としてエクスポート"
 
-#: src/Layouts/ProjectRow.vala:821
+#: src/Layouts/ProjectRow.vala:821 src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "プロジェクトを PDF としてエクスポートしました"
 
@@ -4062,14 +4077,17 @@ msgid "Planify Backup Files"
 msgstr "Planify バックアップファイル"
 
 #: src/Services/Notification.vala:204 src/Services/Notification.vala:222
+#: src/Services/Notification.vala:223
 msgid "10m Snooze"
 msgstr "10 分スヌーズ"
 
 #: src/Services/Notification.vala:206 src/Services/Notification.vala:224
+#: src/Services/Notification.vala:225
 msgid "30m Snooze"
 msgstr "30 分スヌーズ"
 
 #: src/Services/Notification.vala:208 src/Services/Notification.vala:226
+#: src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr "1 時間スヌーズ"
 
