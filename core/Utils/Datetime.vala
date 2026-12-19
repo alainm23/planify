@@ -20,6 +20,31 @@
  */
 
 public class Utils.Datetime {
+    private static GLib.TimeZone? _zone = null;
+    private static int64 _zone_read = 0;
+    private static GLib.DateTime? _now = null;
+    private static int64 _now_read = 0;
+
+    public static GLib.TimeZone local_zone () {
+        int64 monotonic = GLib.get_monotonic_time ();
+        if (_zone == null || monotonic - _zone_read > TimeSpan.SECOND) {
+            _zone = new GLib.TimeZone.local ();
+            _zone_read = monotonic;
+        }
+
+        return _zone;
+    }
+
+    public static GLib.DateTime recent_now () {
+        int64 monotonic = GLib.get_monotonic_time ();
+        if (_now == null || monotonic - _now_read > TimeSpan.SECOND) {
+            _now = new GLib.DateTime.now_local ();
+            _now_read = monotonic;
+        }
+
+        return _now;
+    }
+
     public static GLib.DateTime ? get_todoist_datetime (string? date) {
         if (date == null || date == "") {
             return null;
@@ -36,10 +61,10 @@ public class Utils.Datetime {
                 int year = int.parse (parts[0]);
                 if (year < 1970) return null;
 
-                datetime = new GLib.DateTime.local (year, int.parse (parts[1]), int.parse (parts[2]), 0, 0, 0);
+                datetime = new GLib.DateTime (local_zone (), year, int.parse (parts[1]), int.parse (parts[2]), 0, 0, 0);
             } else {
                 // YYYY-MM-DDTHH:MM:SS[...] — use from_iso8601 for full datetime strings
-                datetime = new GLib.DateTime.from_iso8601 (date, new GLib.TimeZone.local ());
+                datetime = new GLib.DateTime.from_iso8601 (date, local_zone ());
                 if (datetime == null || datetime.get_year () < 1970) return null;
             }
         } catch (Error e) {
