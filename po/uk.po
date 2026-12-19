@@ -536,7 +536,7 @@ msgstr "Вкладень не знайдено. Додайте файли сюд
 msgid "Open"
 msgstr "Відкрити"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "Клавіатурні скорочення"
 
@@ -2056,7 +2056,7 @@ msgstr "Фільтр"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "Архівні проєкти"
 
@@ -2979,7 +2979,7 @@ msgstr "Упорядковано"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Ви можете сортувати подання перетягуванням"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -3109,7 +3109,7 @@ msgstr[1] "%d завдань"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr "Підсумок та продуктивність"
 
@@ -3164,7 +3164,7 @@ msgstr "Продуктивність"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "Дивитися більше"
 
@@ -3675,35 +3675,35 @@ msgstr "Головне меню"
 msgid "Open Quick Find"
 msgstr "Відкрити Швидкий пошук"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "Завдання було змінено на іншому пристрої"
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "Синхронізувати зараз"
 
-#: src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "Про Planify"
 
-#: src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "Ой! Щось трапилося"
 
-#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Завдання виконано"
 
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1042
 msgid "View"
 msgstr "Переглянути"
 
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr "Перевірка цілісності бази даних не вдалася"
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3725,7 +3725,7 @@ msgstr ""
 "Після скидання ви зможете відновити будь-яку резервну копію, яку створили "
 "раніше. Дякуємо за ваше терпіння"
 
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "Скинути базу даних"
 

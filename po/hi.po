@@ -539,7 +539,7 @@ msgstr ""
 msgid "Open"
 msgstr "खोलें"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
@@ -2047,7 +2047,7 @@ msgstr "फिल्टर"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "संग्रहीत परियोजनाएं"
 
@@ -2956,7 +2956,7 @@ msgstr "क्रम"
 msgid "You can sort your views by dragging and dropping"
 msgstr "आप अपने विचारों को खींचकर और छोड़ कर छांट सकते हैं"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "प्राथमिकताएं"
 
@@ -3085,7 +3085,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3140,7 +3140,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "और बनाएं"
 
@@ -3655,36 +3655,36 @@ msgstr "मुख्य मेनू"
 msgid "Open Quick Find"
 msgstr "शीघ्र खोज खोलें"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "प्लॅानिफाई के बारे में"
 
-#: src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "उफ़! कुछ हुआ"
 
-#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
 #, fuzzy
 msgid "Task completed"
 msgstr "पूर्ण"
 
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1042
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3697,7 +3697,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr ""
 
