@@ -533,7 +533,7 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "키보드 단축키"
 
@@ -2032,7 +2032,7 @@ msgstr "필터"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "보관된 프로젝트"
 
@@ -2939,7 +2939,7 @@ msgstr "정렬됨"
 msgid "You can sort your views by dragging and dropping"
 msgstr "끌어다 놓기로 보기를 정렬할 수 있습니다"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "설정"
 
@@ -3066,7 +3066,7 @@ msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3121,7 +3121,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "추가 생성"
 
@@ -3636,36 +3636,36 @@ msgstr "메인 메뉴"
 msgid "Open Quick Find"
 msgstr "빠른 검색 열기"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "Planify 정보"
 
-#: src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr ""
 
-#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
 #, fuzzy
 msgid "Task completed"
 msgstr "완료됨"
 
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1042
 msgid "View"
 msgstr ""
 
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3678,7 +3678,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr ""
 
