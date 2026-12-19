@@ -375,7 +375,7 @@ msgstr "Không thể hoàn tác"
 #: src/Dialogs/Preferences/Pages/Backup.vala:768
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:820
-#: src/Views/Project/Project.vala:584
+#: src/Views/Label/Labels.vala:250 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
 #: src/Widgets/MultiSelectToolbar.vala:461
@@ -1992,7 +1992,7 @@ msgstr ""
 msgid "New Label"
 msgstr "Nhãn Mới"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
 msgid "Edit Label"
 msgstr "Chỉnh Sửa Nhãn"
 
@@ -3493,7 +3493,7 @@ msgstr "Lọc theo Nhãn"
 msgid "Sort By"
 msgstr "Sắp Xếp Theo"
 
-#: src/Layouts/LabelRow.vala:162
+#: src/Layouts/LabelRow.vala:181
 msgid "Delete Label"
 msgstr "Xóa Nhãn"
 
@@ -3804,6 +3804,40 @@ msgstr ""
 
 #: src/Views/Label/Labels.vala:150
 msgid "Only show labels used by tasks in active (non-archived) projects"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:154
+msgid "Remove Unused Labels…"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:233
+msgid "No unused labels"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:240
+msgid ""
+"These labels aren't used by any task, including completed tasks. The "
+"selected ones will be deleted. This can not be undone"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:251
+msgid "Remove"
+msgstr ""
+
+#: src/Views/Label/Labels.vala:278
+#, c-format
+msgid "%d label removed"
+msgid_plural "%d labels removed"
+msgstr[0] ""
+
+#: src/Views/Label/Labels.vala:298
+#, c-format
+msgid "Remove %d Unused Label?"
+msgid_plural "Remove %d Unused Labels?"
+msgstr[0] ""
+
+#: src/Views/Label/Labels.vala:299
+msgid "Remove Unused Labels?"
 msgstr ""
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83

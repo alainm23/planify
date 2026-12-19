@@ -1313,6 +1313,30 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    public Gee.ArrayList<Objects.Label> get_unused_labels (string source_id) {
+        Gee.ArrayList<Objects.Label> return_value = new Gee.ArrayList<Objects.Label> ();
+
+        foreach (Objects.Label label in get_labels_by_source (source_id)) {
+            if (!is_label_used (label)) {
+                return_value.add (label);
+            }
+        }
+
+        return return_value;
+    }
+
+    private bool is_label_used (Objects.Label label) {
+        lock (_items) {
+            foreach (Objects.Item item in items) {
+                if (item != null && item.has_label (label.id)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
     public Gee.ArrayList<Objects.Item> get_items_unlabeled (bool checked = true) {
         Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
