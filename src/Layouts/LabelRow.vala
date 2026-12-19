@@ -28,6 +28,9 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
     private Gtk.Revealer main_revealer;
     private Gtk.Image widget_color;
     private Gtk.Box handle_grid;
+    private Gtk.Stack count_stack;
+    private Adw.Spinner loading_spinner;
+    private Gtk.Popover? menu_popover = null;
     private Widgets.ReorderChild reorder;
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
@@ -56,8 +59,7 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         };
 
         count_label = new Gtk.Label (label.label_count.to_string ()) {
-            hexpand = true,
-            halign = Gtk.Align.END
+            css_classes = { "caption", "dimmed" }
         };
 
         count_revealer = new Gtk.Revealer () {
@@ -66,35 +68,41 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
             child = count_label
         };
 
-        var menu_button = new Gtk.MenuButton () {
-            valign = Gtk.Align.CENTER,
-            halign = Gtk.Align.CENTER,
-            popover = build_context_menu (),
-            icon_name = "view-more-symbolic",
-            css_classes = { "flat", "header-item-button", "dimmed" }
+        loading_spinner = new Adw.Spinner () {
+            valign = Gtk.Align.CENTER
         };
 
-        var loading_button = new Widgets.LoadingButton.with_icon ("go-next-symbolic", 16) {
+        count_stack = new Gtk.Stack () {
+            hexpand = true,
+            halign = Gtk.Align.END,
             valign = Gtk.Align.CENTER,
-            css_classes = { "flat", "dimmed", "no-padding" }
+            transition_type = Gtk.StackTransitionType.CROSSFADE
         };
-
-        var buttons_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        buttons_box.append (menu_button);
-        buttons_box.append (loading_button);
+        count_stack.add_named (count_revealer, "count");
+        count_stack.add_named (loading_spinner, "loading");
 
         handle_grid = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
             margin_start = 6,
             margin_end = 6,
-            margin_top = 3,
-            margin_bottom = 3
+            margin_top = 6,
+            margin_bottom = 6
         };
         handle_grid.append (widget_color);
         handle_grid.append (name_label);
-        handle_grid.append (count_revealer);
-        handle_grid.append (buttons_box);
+        handle_grid.append (count_stack);
 
-        reorder = new Widgets.ReorderChild (handle_grid, this);
+        var hover_bin = new Adw.Bin () {
+            css_classes = { "transition", "selectable-item" },
+            child = handle_grid
+        };
+
+        var menu_gesture = new Gtk.GestureClick () {
+            button = 3
+        };
+        hover_bin.add_controller (menu_gesture);
+        signal_map[menu_gesture.pressed.connect (on_menu_pressed)] = menu_gesture;
+
+        reorder = new Widgets.ReorderChild (hover_bin, this);
 
         main_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
@@ -124,12 +132,8 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         })] = reorder;
 
         signal_map[label.loading_change.connect (() => {
-            loading_button.is_loading = label.loading;
+            count_stack.visible_child_name = label.loading ? "loading" : "count";
         })] = label;
-
-        signal_map[loading_button.clicked.connect (() => {
-            ViewWindow.open_label (this, label.id);
-        })] = loading_button;
 
         signal_map[main_revealer.notify["child-revealed"].connect (() => {
             reorder.draw_motion_widgets ();
@@ -157,6 +161,21 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         } while (label_row != null);
     }
 
+    private void on_menu_pressed (int n_press, double x, double y) {
+        if (menu_popover == null) {
+            menu_popover = build_context_menu ();
+            menu_popover.set_parent (this);
+        }
+
+        Graphene.Point point;
+        if (!handle_grid.parent.compute_point (this, Graphene.Point () { x = (float) x, y = (float) y }, out point)) {
+            point = Graphene.Point () { x = (float) x, y = (float) y };
+        }
+
+        menu_popover.pointing_to = { (int) point.x, (int) point.y, 1, 1 };
+        menu_popover.popup ();
+    }
+
     private Gtk.Popover build_context_menu () {
         var edit_item = new Widgets.ContextMenu.MenuItem (_("Edit Label"), "edit-symbolic");
         var delete_item = new Widgets.ContextMenu.MenuItem (_("Delete Label"), "user-trash-symbolic");
@@ -168,7 +187,7 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
         menu_box.append (delete_item);
 
-        var menu_popover = new Gtk.Popover () {
+        var popover = new Gtk.Popover () {
             has_arrow = false,
             child = menu_box,
             position = Gtk.PositionType.BOTTOM,
@@ -184,7 +203,7 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
             label.delete_label.begin ((Gtk.Window) get_root ());
         })] = delete_item;
 
-        return menu_popover;
+        return popover;
     }
 
     public void hide_destroy () {
@@ -202,6 +221,11 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         }
 
         signal_map.clear ();
+
+        if (menu_popover != null) {
+            menu_popover.unparent ();
+            menu_popover = null;
+        }
 
         if (reorder != null) {
             reorder.clean_up ();
