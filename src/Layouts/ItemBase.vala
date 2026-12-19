@@ -26,12 +26,45 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     public Gee.HashMap<ulong, GLib.Object> signals_map = new Gee.HashMap<ulong, GLib.Object> ();
 
+    protected Gtk.CheckButton checked_button;
+    protected Gtk.Label content_label;
+    protected Gtk.Revealer main_revealer;
+    protected Gtk.CheckButton select_checkbutton;
+    protected Gtk.Revealer select_revealer;
+
+    // The widget that carries the state of the whole row or card ("complete", "duplicated").
+    protected abstract Gtk.Widget frame { get; }
+
+    public uint complete_timeout { get; set; default = 0; }
+    protected bool _recurrency_reset = false;
+
+    // What a row does before it completes its task, and when the task goes or moves away.
+    protected virtual void before_complete () { }
+    protected virtual void release_attention () { }
+    protected virtual void set_children_sensitive (bool sensitive) { }
+    protected abstract void recurrency_update_complete (GLib.DateTime next_recurrency);
+
+    protected Gtk.Label due_label;
+    protected Gtk.Box due_box;
+    protected Gtk.Revealer repeat_revealer;
+    protected Gtk.Revealer due_box_revealer;
+
+    // Whether the row is open for editing (a card never is), and how a completion date is shown.
+    protected virtual bool editing {
+        get {
+            return false;
+        }
+    }
+
+    protected virtual GLib.DateTime completed_shown (GLib.DateTime completed) {
+        return completed;
+    }
+
+    public abstract bool is_loading { get; set; }
+
     public abstract void update_request ();
     public abstract void hide_destroy ();
-    public abstract void delete_request (bool undo = true);
-    public abstract void select_row (bool active);
     public abstract void select_in_multi_select ();
-    public abstract void checked_toggled (bool active, uint ? time = null);
     public abstract void clean_up ();
 
     public abstract void open_details ();
@@ -195,5 +228,270 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         }
 
         Services.EventBus.get_default ().send_task_completed_toast (item.project_id);
+    }
+
+    public void checked_toggled (bool active, uint ? time = null) {
+        bool old_checked = item.checked;
+
+        if (active) {
+            before_complete ();
+            complete_item (old_checked, time);
+        } else {
+            if (complete_timeout != 0) {
+                GLib.Source.remove (complete_timeout);
+                complete_timeout = 0;
+                frame.remove_css_class ("complete");
+                content_label.remove_css_class ("dimmed");
+                content_label.remove_css_class ("line-through");
+            } else {
+                var old_completed_at = item.completed_at;
+
+                item.checked = false;
+                item.completed_at = "";
+                _complete_item.begin (old_checked, old_completed_at);
+            }
+        }
+    }
+
+    private void complete_item (bool old_checked, uint ? time = null) {
+        if (Services.Settings.get_default ().settings.get_boolean ("task-complete-tone")) {
+            Util.get_default ().play_audio ();
+        }
+
+        uint timeout = 3000;
+        if (Services.Settings.get_default ().settings.get_enum ("complete-task") == 0) {
+            timeout = 0;
+        }
+
+        if (time != null) {
+            timeout = time;
+        }
+
+        content_label.add_css_class ("dimmed");
+        frame.add_css_class ("complete");
+        if (Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
+            content_label.add_css_class ("line-through");
+        }
+
+        complete_timeout = Timeout.add (timeout, () => {
+            complete_timeout = 0;
+
+            if (item.due.is_recurring && !item.due.is_recurrency_end) {
+                _recurrency_reset = true;
+                update_next_recurrency ();
+            } else {
+                var old_completed_at = item.completed_at;
+
+                item.checked = true;
+                item.completed_at = new GLib.DateTime.now_local ().to_string ();
+                _complete_item.begin (old_checked, old_completed_at);
+            }
+
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    private async void _complete_item (bool old_checked, string old_completed_at) {
+        checked_button.sensitive = false;
+        set_children_sensitive (false);
+
+        HttpResponse response = yield item.complete_item (old_checked);
+
+        if (response.status) {
+            _show_task_completed_toast ();
+        } else {
+            _complete_item_error (response, old_checked, old_completed_at);
+        }
+    }
+
+    private void _complete_item_error (HttpResponse response, bool old_checked, string old_completed_at) {
+        item.checked = old_checked;
+        item.completed_at = old_completed_at;
+
+        is_loading = false;
+        checked_button.sensitive = true;
+        checked_button.active = false;
+        set_children_sensitive (true);
+
+        frame.remove_css_class ("complete");
+        content_label.remove_css_class ("dimmed");
+        content_label.remove_css_class ("line-through");
+
+        if (response.error_code != 412) {
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+        }
+    }
+
+    private void update_next_recurrency () {
+        item.update_next_recurrency.begin ((obj, res) => {
+            var next_recurrency = item.update_next_recurrency.end (res);
+            _recurrency_reset = false;
+            if (next_recurrency != null) {
+                recurrency_update_complete (next_recurrency);
+            }
+        });
+    }
+
+    // The part of recurrency_update_complete that is the same for a row and a card.
+    protected void reset_after_recurrence () {
+        _recurrency_reset = true;
+        checked_button.active = false;
+        _recurrency_reset = false;
+        complete_timeout = 0;
+        frame.remove_css_class ("complete");
+        content_label.remove_css_class ("dimmed");
+        content_label.remove_css_class ("line-through");
+    }
+
+    public void select_row (bool active) {
+        if (active) {
+            frame.add_css_class ("complete");
+        } else {
+            frame.remove_css_class ("complete");
+        }
+    }
+
+    protected void selected_toggled (bool active) {
+        if (select_checkbutton.active) {
+            Services.EventBus.get_default ().select_item (this);
+        } else {
+            Services.EventBus.get_default ().unselect_item (this);
+        }
+    }
+
+    protected void flash_if_duplicated () {
+        if (!item.just_duplicated) {
+            return;
+        }
+
+        item.just_duplicated = false;
+        frame.add_css_class ("duplicated");
+        grab_focus ();
+
+        Timeout.add (1500, () => {
+            frame.remove_css_class ("duplicated");
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    public void move (Objects.Project project, string section_id) {
+        string project_id = project.id;
+
+        if (item.project.is_deck != project.is_deck) {
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (
+                    _("Moving tasks to or from a Nextcloud Deck board isn't supported yet"), 3
+                )
+            );
+            return;
+        }
+
+        if (item.project.source_id != project.source_id) {
+            Util.get_default ().move_backend_type_item.begin (item, project);
+        } else {
+            if (item.project_id != project_id || item.section_id != section_id) {
+                item.move (project, section_id);
+            }
+        }
+
+        release_attention ();
+    }
+
+    public void delete_request (bool undo = true) {
+        main_revealer.reveal_child = false;
+        release_attention ();
+
+        if (undo) {
+            delete_undo ();
+        } else {
+            item.delete_item ();
+        }
+    }
+
+    private void delete_undo () {
+        Services.Store.instance ().set_item_trash (item, true);
+
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
+        toast.button_label = _("Undo");
+        toast.priority = HIGH;
+        toast.timeout = 3;
+
+        bool undone = false;
+
+        toast.dismissed.connect (() => {
+            if (!undone) {
+                item.delete_item ();
+            }
+        });
+
+        toast.button_clicked.connect (() => {
+            undone = true;
+            Services.Store.instance ().set_item_trash (item, false);
+            main_revealer.reveal_child = true;
+        });
+
+        Services.EventBus.get_default ().register_undo_toast (toast);
+        Services.EventBus.get_default ().send_toast (toast);
+    }
+
+    protected void check_due () {
+        due_box.remove_css_class ("overdue-grid");
+        due_box.remove_css_class ("today-grid");
+        due_box.remove_css_class ("upcoming-grid");
+
+        if (item.completed) {
+            due_label.label = Utils.Datetime.get_relative_date_from_date (
+                completed_shown (Utils.Datetime.get_date_from_string (item.completed_at))
+            );
+            due_box.add_css_class ("completed-grid");
+            due_box_revealer.reveal_child = true;
+            return;
+        }
+
+        if (item.has_due) {
+            due_label.label = Utils.Datetime.get_relative_date_from_date (item.due.datetime);
+
+            if (!editing) {
+                due_box_revealer.reveal_child = true;
+            }
+
+            repeat_revealer.reveal_child = item.due.is_recurring;
+            if (item.due.is_recurring) {
+                var end_label = "";
+                if (item.due.end_type == RecurrencyEndType.ON_DATE) {
+                    var date_label = Utils.Datetime.get_default_date_format_from_date (
+                        Utils.Datetime.get_date_only (
+                            Utils.Datetime.get_date_from_string (item.due.recurrency_end)
+                        )
+                    );
+                    end_label = _("until") + " " + date_label;
+                } else if (item.due.end_type == RecurrencyEndType.AFTER) {
+                    int count = item.due.recurrency_count;
+                    end_label = _("for") + " " + "%d %s".printf (count, count > 1 ? _("times") : _("time"));
+                }
+
+                due_box.tooltip_text = Utils.Datetime.get_recurrency_weeks (
+                    item.due.recurrency_type,
+                    item.due.recurrency_interval,
+                    item.due.recurrency_weeks,
+                    end_label,
+                    item.due.recurrency_last_day_of_month
+                ).down ();
+            }
+
+            if (Utils.Datetime.is_today (item.due.datetime)) {
+                due_box.add_css_class ("today-grid");
+            } else if (Utils.Datetime.is_overdue (item.due.datetime)) {
+                due_box.add_css_class ("overdue-grid");
+            } else {
+                due_box.add_css_class ("upcoming-grid");
+            }
+        } else {
+            due_label.label = "";
+            due_box.tooltip_text = "";
+
+            due_box_revealer.reveal_child = false;
+            repeat_revealer.reveal_child = false;
+        }
     }
 }
