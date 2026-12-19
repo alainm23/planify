@@ -191,6 +191,7 @@ public class Services.Database : GLib.Object {
         create_tables ();
         create_triggers ();
         patch_database ();
+        create_indexes ();
         restore_missing_item_labels ();
         opened ();
         is_opened = true;
@@ -607,6 +608,19 @@ public class Services.Database : GLib.Object {
                 VALUES ('update', NEW.id, 'item', 'parent', OLD.parent_id,
                     NEW.parent_id, NEW.project_id);
             END;
+        """;
+
+        if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+        }
+    }
+
+    // Deleting a task makes SQLite look up its reminders and attachments. Without these it reads
+    // both tables through for every task deleted.
+    private void create_indexes () {
+        sql = """
+            CREATE INDEX IF NOT EXISTS idx_reminders_item_id ON Reminders (item_id);
+            CREATE INDEX IF NOT EXISTS idx_attachments_item_id ON Attachments (item_id);
         """;
 
         if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
