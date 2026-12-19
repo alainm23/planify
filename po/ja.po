@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-05 06:50+0000\n"
+"PO-Revision-Date: 2026-12-19 20:18+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -120,7 +120,7 @@ msgstr "ラベル"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "ラベルなし"
 
 #: core/Enum.vala:358
 msgid "Due Date"
@@ -4801,160 +4801,160 @@ msgstr ""
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "システム"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
-msgstr ""
+msgstr "Planify ブルー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "スタイル"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "カラー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "ダークグレー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Planify 独自のライト/ダークカラー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "標準的な GNOME カラー"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "桃"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "紫"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "青灰"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "お使いのシステムはダークスタイルを使用しています"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "お使いのシステムはライトスタイルを使用しています"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "タスクの詳細"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "リマインド時刻"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "自動リマインド"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
-msgstr ""
+msgstr "デフォルトでタスクの期限が来る前にリマインダーを追加します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "タスク、リマインダー、日付、およびシステム"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "タスクを思い付いた時に追加します"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "バックアップしたり、Planner から移行したりします"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
+msgstr[0] "%d 件のアカウントが接続済み"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "プロジェクト内のすべてのタスクを選択する"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "フォーカスしたタスクを削除する"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "選択したタスク"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "実行済みにする"
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "今日のタスクにする"
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "優先度を設定する"
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 #: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "削除する"
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "選択をキャンセルする"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "最後の削除を元に戻す"
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
 #: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "ウィンドウを閉じる"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "フォーカスしたタスクを上または下に移動する"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "プロジェクト内でタスク間を移動する"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
@@ -4964,9 +4964,9 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "フォーカスしたタスクを開く"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "フォーカスしたタスクを実行済みにする"
