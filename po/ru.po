@@ -289,8 +289,8 @@ msgstr "предстоящее"
 msgid "upcoming"
 msgstr "запланировано"
 
-#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
-#: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
+#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 #: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
@@ -305,8 +305,8 @@ msgstr "Сегодня"
 msgid "today"
 msgstr "сегодня"
 
-#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
-#: core/Utils/Datetime.vala:776
+#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:87
+#: core/Utils/Datetime.vala:801
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1336
@@ -815,112 +815,112 @@ msgstr ""
 "Todoist обновил свой API. Чтобы продолжить синхронизацию, переподключите "
 "свою учётную запись в настройках."
 
-#: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "Вчера"
 
 # # c-format
-#: core/Utils/Datetime.vala:83
+#: core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s назад"
 
-#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "д."
 
-#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "день"
 
 # # c-format
-#: core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s осталось"
 
-#: core/Utils/Datetime.vala:95
+#: core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr "%-l:%M:%S %p"
 
-#: core/Utils/Datetime.vala:98
+#: core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr "%-l:%M %p"
 
-#: core/Utils/Datetime.vala:103
+#: core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr "%H:%M:%S"
 
-#: core/Utils/Datetime.vala:106
+#: core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: core/Utils/Datetime.vala:467
+#: core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr "Каждый последний день месяца"
 
-#: core/Utils/Datetime.vala:468
+#: core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "Каждые %d месяцев (последний день)"
 
-#: core/Utils/Datetime.vala:473
+#: core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "Пн,"
 
-#: core/Utils/Datetime.vala:477
+#: core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "Вт,"
 
-#: core/Utils/Datetime.vala:481
+#: core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "Ср,"
 
-#: core/Utils/Datetime.vala:485
+#: core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "Чт,"
 
-#: core/Utils/Datetime.vala:489
+#: core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "Пт,"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "Сб,"
 
-#: core/Utils/Datetime.vala:497
+#: core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "Вс,"
 
-#: core/Utils/Datetime.vala:782
+#: core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "через %d день"
 msgstr[1] "через %d дн."
 
-#: core/Utils/Datetime.vala:784
+#: core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d день назад"
 msgstr[1] "%d дн. назад"
 
-#: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
+#: core/Utils/Datetime.vala:878 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57
 msgid "%Y"
 msgstr "%Y"
 
-#: core/Utils/Datetime.vala:858
+#: core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr "%a %Y"
 
-#: core/Utils/Datetime.vala:861
+#: core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:866
+#: core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -1853,7 +1853,7 @@ msgstr "Задание"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1350
-#: src/Services/Notification.vala:218
+#: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "Выполнить"
 
@@ -3765,15 +3765,15 @@ msgstr "Перезапустить сейчас"
 msgid "Planify Backup Files"
 msgstr "Резервные копии Planify"
 
-#: src/Services/Notification.vala:222
+#: src/Services/Notification.vala:223
 msgid "10m Snooze"
 msgstr "Отложить на 10 минут"
 
-#: src/Services/Notification.vala:224
+#: src/Services/Notification.vala:225
 msgid "30m Snooze"
 msgstr "Отложить на 30 минут"
 
-#: src/Services/Notification.vala:226
+#: src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr "Отложить на 1 час"
 
