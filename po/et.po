@@ -448,7 +448,7 @@ msgstr "ilma sildita"
 #: core/Objects/Item.vala:1867 core/Objects/Item.vala:1929
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
 #: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
-#: core/Objects/Item.vala:1985
+#: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 msgid "Deadline:"
 msgstr "Tähtaeg:"
 
@@ -457,6 +457,7 @@ msgstr "Tähtaeg:"
 #: core/Objects/Item.vala:1954 core/Objects/Item.vala:1960
 #: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 #: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
+#: core/Objects/Item.vala:2014
 msgid "Task copied to clipboard"
 msgstr "Ülesanne on kopeeritud lõikelauale"
 
@@ -465,6 +466,7 @@ msgstr "Ülesanne on kopeeritud lõikelauale"
 #: core/Objects/Item.vala:1971 core/Objects/Item.vala:1977
 #: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 #: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
+#: core/Objects/Item.vala:2031
 msgid "iCalendar Files"
 msgstr "iCalendari failid"
 
@@ -473,6 +475,7 @@ msgstr "iCalendari failid"
 #: core/Objects/Item.vala:1987 core/Objects/Item.vala:1993
 #: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
+#: core/Objects/Item.vala:2047
 msgid "Task exported successfully"
 msgstr "Ülesande eksportimine õnnestus"
 
@@ -485,7 +488,7 @@ msgstr "Ülesande eksportimine õnnestus"
 #: core/Objects/Item.vala:2454 core/Objects/Item.vala:2482
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
 #: core/Objects/Item.vala:2485 core/Objects/Item.vala:2503
-#: core/Objects/Item.vala:2504
+#: core/Objects/Item.vala:2504 core/Objects/Item.vala:2508
 #, c-format
 msgid "Moved to %s"
 msgstr "Ümbertõstetud: %s"
