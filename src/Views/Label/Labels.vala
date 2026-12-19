@@ -48,27 +48,16 @@ public class Views.Labels : Adw.Bin {
         headerbar.pack_end (view_setting_button);
         headerbar.open_window_view_id = Objects.Filters.Labels.get_default ().view_id;
 
-        var title_icon = new Gtk.Image.from_icon_name (Objects.Filters.Labels.get_default ().icon_name) {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
-        };
+        var title_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Labels.get_default ().icon_name);
 
         Util.get_default ().set_widget_color (Objects.Filters.Labels.get_default ().theme_color (), title_icon);
         signal_map[Services.EventBus.get_default ().theme_changed.connect (() => {
             Util.get_default ().set_widget_color (Objects.Filters.Labels.get_default ().theme_color (), title_icon);
         })] = Services.EventBus.get_default ();
 
-        var title_label = new Gtk.Label (Objects.Filters.Labels.get_default ().name) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START
+        var title_box = new Widgets.ViewTitle (title_icon, Objects.Filters.Labels.get_default ().name) {
+            margin_start = Widgets.ViewTitle.INDENT - 24
         };
-
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        title_box.append (title_icon);
-        title_box.append (title_label);
 
         sources_listbox = new Gtk.ListBox () {
             hexpand = true,

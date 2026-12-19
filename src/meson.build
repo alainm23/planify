@@ -94,6 +94,7 @@ sources = files(
   'Widgets/ProjectItemRow.vala',
   'Widgets/SectionItemRow.vala',
   'Widgets/ComboWrapRow.vala',
+  'Widgets/ViewTitle.vala',
 
   'Views/Project/Project.vala',
   'Views/Project/ProjectShortcuts.vala',

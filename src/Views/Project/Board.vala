@@ -59,19 +59,10 @@ public class Views.Board : Adw.Bin {
             Util.get_default ().set_widget_color (Objects.Filters.Inbox.get_default ().color, icon_project.inbox_icon);
         })] = Services.EventBus.get_default ();
 
-        title_label = new Gtk.Label (null) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = Pango.EllipsizeMode.END,
-            halign = START
+        var title_box = new Widgets.ViewTitle (icon_project) {
+            margin_start = 22
         };
-
-        var title_box = new Gtk.Box (HORIZONTAL, 6) {
-            valign = CENTER,
-            margin_start = 22,
-        };
-
-        title_box.append (icon_project);
-        title_box.append (title_label);
+        title_label = title_box.label;
 
         description_widget = new Widgets.EditableTextView (_("Note")) {
             text = project.description,
