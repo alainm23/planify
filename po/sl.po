@@ -544,7 +544,7 @@ msgstr "Ni priponk. Tukaj dodajte datoteke."
 msgid "Open"
 msgstr "Odpri"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:883
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovne bližnjice"
 
@@ -2073,7 +2073,7 @@ msgstr "Filter"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:888
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "Arhivirani projekti"
 
@@ -3000,7 +3000,7 @@ msgstr "Razvrščeno"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Poglede lahko razvrstite z vlečenjem in spuščanjem"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:862
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "Nastavitve"
 
@@ -3133,7 +3133,7 @@ msgstr[3] "%d nalog"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:865
+#: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr "Povzetek in produktivnost"
 
@@ -3188,7 +3188,7 @@ msgstr "Produktivnost"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:964
+#: src/MainWindow.vala:973
 msgid "See More"
 msgstr "Prikaži več"
 
@@ -3698,35 +3698,35 @@ msgstr "Glavni meni"
 msgid "Open Quick Find"
 msgstr "Odpri hitro iskanje"
 
-#: src/MainWindow.vala:379
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "Naloga je bila spremenjena v drugi napravi"
 
-#: src/MainWindow.vala:381
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "Sinhroniziraj zdaj"
 
-#: src/MainWindow.vala:886
+#: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "O programu Planify"
 
-#: src/MainWindow.vala:961
+#: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "Ojoj! Prišlo je do težave"
 
-#: src/MainWindow.vala:1032 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
 msgid "Task completed"
 msgstr "Naloga je dokončana"
 
-#: src/MainWindow.vala:1033
+#: src/MainWindow.vala:1042
 msgid "View"
 msgstr "Pogled"
 
-#: src/MainWindow.vala:1071
+#: src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr "Preverjanje celovitosti podatkovne zbirke ni uspelo"
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3748,7 +3748,7 @@ msgstr ""
 "Po ponastavitvi boste lahko obnovili katero koli predhodno ustvarjeno "
 "varnostno kopijo. Hvala za potrpežljivost"
 
-#: src/MainWindow.vala:1074
+#: src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "Ponastavi podatkovno zbirko"
 
