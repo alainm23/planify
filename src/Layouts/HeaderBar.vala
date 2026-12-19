@@ -127,7 +127,8 @@ public class Layouts.HeaderBar : Adw.Bin {
 
         var title_box = new Gtk.Box (VERTICAL, 0) {
             valign = CENTER,
-            halign = CENTER
+            halign = CENTER,
+            css_classes = { "header-title-box" }
         };
 
         title_box.append (title_label);
