@@ -85,28 +85,13 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             child = listbox
         };
 
-        var title_icon = new Gtk.Image.from_icon_name (Objects.Filters.Scheduled.get_default ().icon_name) {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
-        };
+        var title_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Scheduled.get_default ().icon_name);
 
         Util.get_default ().set_widget_color (Objects.Filters.Scheduled.get_default ().theme_color (), title_icon);
 
-        var title_label = new Gtk.Label (Objects.Filters.Scheduled.get_default ().name) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START
-        };
-
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            margin_start = 30,
+        var title_box = new Widgets.ViewTitle (title_icon, Objects.Filters.Scheduled.get_default ().name) {
             margin_bottom = 6
         };
-
-        title_box.append (title_icon);
-        title_box.append (title_label);
 
         var filters = new Widgets.FilterFlowBox () {
             valign = Gtk.Align.START,

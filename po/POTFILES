@@ -221,6 +221,7 @@ src/Widgets/SectionsOrderPopover.vala
 src/Widgets/SubItems.vala
 src/Widgets/SyncButton.vala
 src/Widgets/TranslationRow.vala
+src/Widgets/ViewTitle.vala
 
 quick-add/App.vala
 quick-add/MainWindow.vala

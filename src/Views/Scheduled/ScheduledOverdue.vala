@@ -54,6 +54,7 @@ public class Views.Scheduled.ScheduledOverdue : Views.Scheduled.ScheduledSection
         title_box.append (reschedule_button);
 
         header_content = create_header (title_box);
+        header_menu_button.visible = false;
         #if WITH_EVOLUTION
         setup_events (header_content);
         #endif

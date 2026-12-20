@@ -83,25 +83,9 @@ public class Views.Filter : Adw.Bin {
             sort_filter = new Layouts.ItemSortFilter (filter, "all-items");
         }
 
-        title_icon = new Gtk.Image () {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-        };
-        title_icon.add_css_class ("view-icon");
-        
-        title_label = new Gtk.Label (null) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START
-        };
-
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            margin_start = 30
-        };
-
-        title_box.append (title_icon);
-        title_box.append (title_label);
+        title_icon = Widgets.ViewTitle.create_icon ();
+        var title_box = new Widgets.ViewTitle (title_icon);
+        title_label = title_box.label;
 
         var project_picker_core = new Widgets.ProjectPickerCore.with_multiselect () {
             margin_top = 12

@@ -103,20 +103,9 @@ public class Views.Today : Adw.Bin {
         headerbar.pack_end (view_setting_overlay);
         headerbar.open_window_view_id = Objects.Filters.Today.get_default ().view_id;
 
-        var today_icon = new Gtk.Image.from_icon_name (Objects.Filters.Today.get_default ().icon_name) {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
-        };
+        var today_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Today.get_default ().icon_name);
 
         Util.get_default ().set_widget_color (Objects.Filters.Today.get_default ().theme_color (), today_icon);
-
-        title_label = new Gtk.Label (Objects.Filters.Today.get_default ().name) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START,
-        };
 
         date_label = new Gtk.Label (null) {
             css_classes = { "caption" },
@@ -124,12 +113,8 @@ public class Views.Today : Adw.Bin {
             margin_top = 3
         };
 
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            margin_start = 30,
-        };
-
-        title_box.append (today_icon);
-        title_box.append (title_label);
+        var title_box = new Widgets.ViewTitle (today_icon, Objects.Filters.Today.get_default ().name);
+        title_label = title_box.label;
         title_box.append (date_label);
 
         #if WITH_EVOLUTION
@@ -175,13 +160,7 @@ public class Views.Today : Adw.Bin {
         overdue_header.append (overdue_label);
         overdue_header.append (reschedule_button);
 
-        var overdue_header_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            margin_start = 33,
-            margin_end = 24
-        };
-
-        overdue_header_box.append (overdue_header);
-        overdue_header_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
+        var overdue_header_box = new Widgets.ViewTitle.section (overdue_header);
 
         overdue_listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
@@ -219,13 +198,9 @@ public class Views.Today : Adw.Bin {
 
         today_label.add_css_class ("font-bold");
 
-        var today_header_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
-            margin_start = 33,
-            margin_end = 24,
+        var today_header_box = new Widgets.ViewTitle.section (today_label, 6) {
             margin_top = 24
         };
-        today_header_box.append (today_label);
-        today_header_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
 
         today_revealer = new Gtk.Revealer () {
             transition_type = SLIDE_DOWN,
@@ -265,13 +240,9 @@ public class Views.Today : Adw.Bin {
             css_classes = { "font-bold" }
         };
 
-        var completed_header_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            margin_start = 33,
-            margin_end = 24,
+        var completed_header_box = new Widgets.ViewTitle.section (completed_title, 6) {
             margin_top = 24
         };
-
-        completed_header_box.append (completed_title);
 
         completed_listbox = new Gtk.ListBox () {
             valign = START,
@@ -290,11 +261,6 @@ public class Views.Today : Adw.Bin {
 
         var completed_content = new Gtk.Box (VERTICAL, 0);
         completed_content.append (completed_header_box);
-        completed_content.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL) {
-            margin_start = 33,
-            margin_end = 24,
-            margin_top = 6
-        });
         completed_content.append (completed_listbox_grid);
 
         completed_revealer = new Gtk.Revealer () {

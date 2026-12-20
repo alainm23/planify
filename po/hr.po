@@ -131,7 +131,8 @@ msgstr "CalDAV"
 #: src/Views/Project/Project.vala:702 src/Views/Project/Project.vala:670
 #: src/Views/Project/Project.vala:715 src/Views/Project/Project.vala:627
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:626
-#: src/Views/Project/Project.vala:671
+#: src/Views/Project/Project.vala:671 src/Views/Scheduled/Scheduled.vala:227
+#: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:827
 msgid "Priority"
 msgstr "Prioritet"
 
@@ -153,6 +154,7 @@ msgid "Section"
 msgstr "Odjeljak"
 
 #: core/Enum.vala:364 src/Views/Today.vala:909 src/Views/Today.vala:914
+#: src/Views/Today.vala:880
 msgid "Assignment"
 msgstr "Zadatak"
 
@@ -209,6 +211,7 @@ msgstr "Prikvači"
 #: src/Views/Project/Project.vala:607 src/Views/Project/Project.vala:626
 #: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:623
+#: src/Views/Scheduled/Scheduled.vala:224 src/Views/Today.vala:824
 msgid "Deadline"
 msgstr "Rok"
 
@@ -252,7 +255,7 @@ msgstr "bez datuma"
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:260
-#: src/Views/Today.vala:261
+#: src/Views/Today.vala:261 src/Views/Today.vala:236
 msgid "Completed"
 msgstr "Završeno"
 
@@ -276,7 +279,8 @@ msgstr "knjiga zapisa"
 #: src/Views/Project/Project.vala:214 src/Views/Project/Project.vala:129
 #: src/Views/Project/Project.vala:242 src/Views/Project/Project.vala:130
 #: src/Views/Project/Project.vala:255 src/Views/Project/Project.vala:212
-#: src/Views/Project/Project.vala:211
+#: src/Views/Project/Project.vala:211 src/Views/Project/Board.vala:243
+#: src/Views/Project/List.vala:318
 msgid "Inbox"
 msgstr "Ulazni sandučić"
 
@@ -363,7 +367,7 @@ msgstr "predstojeći"
 #: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:831
 #: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:106
 #: core/Utils/Datetime.vala:799 src/Layouts/ItemBoard.vala:678
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1273 src/Views/Today.vala:193
 msgid "Today"
 msgstr "Danas"
 
@@ -481,6 +485,7 @@ msgstr "Ovo se ne može poništiti"
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:995
 #: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
 #: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
+#: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -503,6 +508,7 @@ msgstr "Odustani"
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
+#: src/Views/Filter.vala:805
 msgid "Delete"
 msgstr "Izbriži"
 
@@ -1168,7 +1174,7 @@ msgstr "Tamnoplava"
 #: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:904 src/Widgets/ItemChangeHistoryRow.vala:268
 #: src/Views/Today.vala:909 core/Utils/Util.vala:260
-#: src/Dialogs/Preferences/Pages/General.vala:44
+#: src/Dialogs/Preferences/Pages/General.vala:44 src/Views/Today.vala:875
 msgid "None"
 msgstr "Ništa"
 
@@ -1814,7 +1820,8 @@ msgstr[2] "Godina"
 #: src/Views/Scheduled/Scheduled.vala:238 src/Views/Project/Project.vala:606
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
 #: src/Views/Project/Project.vala:666 src/Views/Project/Project.vala:623
-#: src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:622 src/Views/Scheduled/Scheduled.vala:223
+#: src/Views/Today.vala:823
 msgid "Date"
 msgstr "Datum"
 
@@ -2201,7 +2208,7 @@ msgstr "Još nema završenih zadataka."
 #: src/Views/Project/Project.vala:727 src/Views/Project/Project.vala:618
 #: src/Views/Project/Project.vala:740 src/Views/Project/Project.vala:575
 #: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:574
-#: src/Views/Project/Project.vala:696
+#: src/Views/Project/Project.vala:696 src/Views/Filter.vala:773
 msgid "Delete All Completed Tasks"
 msgstr "Izbriši sve završene zadatke"
 
@@ -2227,6 +2234,7 @@ msgstr[2] ""
 #: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:735
 #: src/Views/Project/Project.vala:763 src/Views/Project/Project.vala:776
 #: src/Views/Project/Project.vala:733 src/Views/Project/Project.vala:732
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:891
 msgid "Filter By"
 msgstr "Filtriraj po"
 
@@ -2995,7 +3003,8 @@ msgstr "Prilagođeni redoslijed razvrstavanja"
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
 #: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:622
-#: src/Views/Project/Project.vala:621
+#: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:222
+#: src/Views/Today.vala:822
 msgid "Alphabetically"
 msgstr "Abecednim redom"
 
@@ -3639,7 +3648,7 @@ msgstr "Na čekanju"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
-#: src/Views/Today.vala:161
+#: src/Views/Today.vala:161 src/Views/Today.vala:146
 msgid "Overdue"
 msgstr "Prekoračen rok"
 
@@ -4008,7 +4017,8 @@ msgstr "Stvarno želiš izbrisati?"
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Project/Project.vala:601
 #: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
 #: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:618
-#: src/Views/Project/Project.vala:617
+#: src/Views/Project/Project.vala:617 src/Views/Scheduled/Scheduled.vala:219
+#: src/Views/Today.vala:819
 msgid "Sorting"
 msgstr "Razvrstavanje"
 
@@ -4022,7 +4032,8 @@ msgstr ""
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:625
-#: src/Views/Project/Project.vala:624
+#: src/Views/Project/Project.vala:624 src/Views/Scheduled/Scheduled.vala:225
+#: src/Views/Today.vala:825
 msgid "Date Added"
 msgstr "Datum dodavanja"
 
@@ -4032,7 +4043,8 @@ msgstr "Datum dodavanja"
 #: src/Views/Scheduled/Scheduled.vala:241 src/Views/Project/Project.vala:609
 #: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
 #: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:626
-#: src/Views/Project/Project.vala:625
+#: src/Views/Project/Project.vala:625 src/Views/Scheduled/Scheduled.vala:226
+#: src/Views/Today.vala:826
 msgid "Date Modified"
 msgstr ""
 
@@ -4108,7 +4120,8 @@ msgstr "Sljedećih 30 dana"
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Project/Project.vala:633
 #: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:693 src/Views/Project/Project.vala:650
-#: src/Views/Project/Project.vala:649
+#: src/Views/Project/Project.vala:649 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Today.vala:834
 msgid "P1"
 msgstr "P1"
 
@@ -4118,7 +4131,8 @@ msgstr "P1"
 #: src/Views/Scheduled/Scheduled.vala:255 src/Views/Project/Project.vala:639
 #: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
 #: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:656
-#: src/Views/Project/Project.vala:655
+#: src/Views/Project/Project.vala:655 src/Views/Scheduled/Scheduled.vala:240
+#: src/Views/Today.vala:840
 msgid "P2"
 msgstr "P2"
 
@@ -4128,7 +4142,8 @@ msgstr "P2"
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Project/Project.vala:645
 #: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
 #: src/Views/Project/Project.vala:705 src/Views/Project/Project.vala:662
-#: src/Views/Project/Project.vala:661
+#: src/Views/Project/Project.vala:661 src/Views/Scheduled/Scheduled.vala:246
+#: src/Views/Today.vala:846
 msgid "P3"
 msgstr "P3"
 
@@ -4138,7 +4153,8 @@ msgstr "P3"
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Project/Project.vala:651
 #: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
 #: src/Views/Project/Project.vala:711 src/Views/Project/Project.vala:668
-#: src/Views/Project/Project.vala:667
+#: src/Views/Project/Project.vala:667 src/Views/Scheduled/Scheduled.vala:252
+#: src/Views/Today.vala:852
 msgid "P4"
 msgstr "P4"
 
@@ -4148,7 +4164,8 @@ msgstr "P4"
 #: src/Views/Scheduled/Scheduled.vala:274 src/Views/Project/Project.vala:658
 #: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
 #: src/Views/Project/Project.vala:718 src/Views/Project/Project.vala:675
-#: src/Views/Project/Project.vala:674
+#: src/Views/Project/Project.vala:674 src/Views/Scheduled/Scheduled.vala:259
+#: src/Views/Today.vala:859
 msgid "Filter by Labels"
 msgstr "Filtriraj po etiketama"
 
@@ -4225,6 +4242,7 @@ msgstr "Dodaj zadatke"
 
 #: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
 #: src/Views/Filter.vala:185 src/Views/Filter.vala:186
+#: src/Views/Filter.vala:170
 msgid "Load more"
 msgstr "Učitaj više"
 
@@ -4256,6 +4274,7 @@ msgstr "Izbriši odjeljak"
 #: src/Layouts/SectionRow.vala:675 src/Views/Filter.vala:542
 #: src/Layouts/SectionRow.vala:679 src/Views/Filter.vala:546
 #: src/Views/Filter.vala:547 src/Layouts/SectionRow.vala:689
+#: src/Views/Filter.vala:531
 msgid "No more tasks"
 msgstr ""
 
@@ -4424,6 +4443,7 @@ msgstr ""
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 #: src/Views/Filter.vala:776 src/Views/Filter.vala:777
+#: src/Views/Filter.vala:104 src/Views/Filter.vala:761
 msgid "All Projects"
 msgstr "Svi projekti"
 
@@ -4431,6 +4451,7 @@ msgstr "Svi projekti"
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
 #: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
 #: src/Views/Project/Project.vala:121 src/Views/Project/Project.vala:122
+#: src/Views/Filter.vala:130
 msgid "View Option Menu"
 msgstr "Prikaz izbornika opcija"
 
@@ -4440,7 +4461,10 @@ msgstr "Prikaz izbornika opcija"
 #: src/Views/Today.vala:310 src/Views/Filter.vala:767
 #: src/Views/Label/Label.vala:274 src/Views/Today.vala:311
 #: src/Views/Filter.vala:207 src/Views/Filter.vala:768
-#: src/Views/Label/Label.vala:280
+#: src/Views/Label/Label.vala:280 src/Views/Filter.vala:191
+#: src/Views/Filter.vala:752 src/Views/Label/Label.vala:136
+#: src/Views/Label/Label.vala:264 src/Views/Project/Board.vala:114
+#: src/Views/Project/List.vala:106 src/Views/Today.vala:277
 msgid "Add Some Tasks"
 msgstr "Dodaj neke zadatke"
 
@@ -4450,49 +4474,54 @@ msgstr "Dodaj neke zadatke"
 #: src/Views/Today.vala:311 src/Views/Filter.vala:768
 #: src/Views/Label/Label.vala:275 src/Views/Today.vala:312
 #: src/Views/Filter.vala:208 src/Views/Filter.vala:769
-#: src/Views/Label/Label.vala:281
+#: src/Views/Label/Label.vala:281 src/Views/Filter.vala:192
+#: src/Views/Filter.vala:753 src/Views/Label/Label.vala:137
+#: src/Views/Label/Label.vala:265 src/Views/Project/Board.vala:115
+#: src/Views/Project/List.vala:107 src/Views/Today.vala:278
 msgid "Press 'a' to create a new task"
 msgstr "Pritisni 'a' za stvaranje novog zadatka"
 
 #: src/Views/Filter.vala:539 src/Views/Filter.vala:543
-#: src/Views/Filter.vala:544
+#: src/Views/Filter.vala:544 src/Views/Filter.vala:528
 msgid "tasks"
 msgstr "zadaci"
 
 #: src/Views/Filter.vala:754 src/Views/Filter.vala:758
-#: src/Views/Filter.vala:759
+#: src/Views/Filter.vala:759 src/Views/Filter.vala:743
 msgid "No completed tasks"
 msgstr "Nema završenih zadataka"
 
 #: src/Views/Filter.vala:755 src/Views/Filter.vala:759
-#: src/Views/Filter.vala:760
+#: src/Views/Filter.vala:760 src/Views/Filter.vala:744
 msgid "No tasks found for the selected projects"
 msgstr "Nije pronađen nijedan zadatak za odabrane projekte"
 
 #: src/Views/Filter.vala:757 src/Views/Filter.vala:761
-#: src/Views/Filter.vala:762
+#: src/Views/Filter.vala:762 src/Views/Filter.vala:746
 msgid "All tasks completed!"
 msgstr "Svi zadaci su završeni!"
 
 #: src/Views/Filter.vala:758 src/Views/Filter.vala:762
-#: src/Views/Filter.vala:763
+#: src/Views/Filter.vala:763 src/Views/Filter.vala:747
 msgid "Great job, nothing left to do 🎉"
 msgstr "Odličan posao, nema ničega za obaviti 🎉"
 
 #: src/Views/Filter.vala:760 src/Views/Label/Label.vala:267
 #: src/Views/Filter.vala:764 src/Views/Label/Label.vala:271
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
+#: src/Views/Filter.vala:749 src/Views/Label/Label.vala:261
 msgid "No tasks found"
 msgstr "Nije pronađen nijedan zadatak"
 
 #: src/Views/Filter.vala:761 src/Views/Label/Label.vala:268
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:272
 #: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
+#: src/Views/Filter.vala:750 src/Views/Label/Label.vala:262
 msgid "No tasks match the selected filters"
 msgstr "Nijedan zadatak ne odgovara odabranim filtrima"
 
 #: src/Views/Filter.vala:774 src/Views/Filter.vala:778
-#: src/Views/Filter.vala:779
+#: src/Views/Filter.vala:779 src/Views/Filter.vala:763
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
@@ -4501,7 +4530,7 @@ msgstr[1] "%d projekta"
 msgstr[2] "%d projekata"
 
 #: src/Views/Filter.vala:803 src/Views/Filter.vala:807
-#: src/Views/Filter.vala:808
+#: src/Views/Filter.vala:808 src/Views/Filter.vala:792
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "Izbriši završeni zadatak"
@@ -4509,7 +4538,7 @@ msgstr[1] "Izbriši završene zadatke"
 msgstr[2] "Izbriši završene zadatke"
 
 #: src/Views/Filter.vala:808 src/Views/Filter.vala:812
-#: src/Views/Filter.vala:813
+#: src/Views/Filter.vala:813 src/Views/Filter.vala:797
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -4527,37 +4556,41 @@ msgid "All labels are hidden by the filter"
 msgstr "Sve etikete su skrivene filterom"
 
 #: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
+#: src/Views/Label/Labels.vala:136
 msgid "Only Active Projects"
 msgstr "Samo aktivni projekti"
 
 #: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:150
+#: src/Views/Label/Labels.vala:137
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 "Prikaži samo etikete koje koriste zadaci u aktivnim (nearhiviranim) "
 "projektima"
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
+#: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:72
 msgid "Note"
 msgstr "Bilješka"
 
-#: src/Views/Project/Board.vala:121
+#: src/Views/Project/Board.vala:121 src/Views/Project/Board.vala:114
 msgid "No Sections Yet"
 msgstr ""
 
-#: src/Views/Project/Board.vala:122
+#: src/Views/Project/Board.vala:122 src/Views/Project/Board.vala:115
 msgid "Create a section to start adding tasks to this board"
 msgstr ""
 
-#: src/Views/Project/Board.vala:327
+#: src/Views/Project/Board.vala:327 src/Views/Project/Board.vala:320
 msgid "Schedule"
 msgstr "Termin"
 
 #: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
-#: src/Views/Project/List.vala:401
+#: src/Views/Project/List.vala:401 src/Views/Project/Board.vala:358
+#: src/Views/Project/List.vala:390
 msgid "When?"
 msgstr "Kada?"
 
-#: src/Views/Project/List.vala:122
+#: src/Views/Project/List.vala:122 src/Views/Project/List.vala:111
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr "Dodaj neke zadatke. Pritisni 'a' za stvaranje novog zadatka"
 
@@ -4646,7 +4679,7 @@ msgstr "Prilagođeni redoslijed razvrstavanja"
 #: src/Views/Today.vala:917 src/Views/Project/Project.vala:662
 #: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
 #: src/Views/Project/Project.vala:722 src/Views/Project/Project.vala:679
-#: src/Views/Project/Project.vala:678
+#: src/Views/Project/Project.vala:678 src/Views/Today.vala:883
 msgid "Show Completed"
 msgstr "Prikaži završene"
 
@@ -4654,7 +4687,7 @@ msgstr "Prikaži završene"
 #: src/Views/Today.vala:918 src/Views/Project/Project.vala:663
 #: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
 #: src/Views/Project/Project.vala:723 src/Views/Project/Project.vala:680
-#: src/Views/Project/Project.vala:679
+#: src/Views/Project/Project.vala:679 src/Views/Today.vala:884
 msgid "Display completed tasks in the list"
 msgstr "Prikaži završene zadatke u popisu"
 
@@ -4666,11 +4699,11 @@ msgid "Search completed tasks"
 msgstr "Traži dovršene zadatke"
 
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:168
-#: src/Views/Today.vala:169
+#: src/Views/Today.vala:169 src/Views/Today.vala:154
 msgid "Reschedule"
 msgstr "Promijeni termin"
 
-#: src/Views/Today.vala:897 src/Views/Today.vala:902
+#: src/Views/Today.vala:897 src/Views/Today.vala:902 src/Views/Today.vala:868
 msgid "Me"
 msgstr "Ja"
 
@@ -5208,7 +5241,7 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
 
-#: src/Layouts/HeaderBar.vala:149
+#: src/Layouts/HeaderBar.vala:149 src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
 msgstr ""
 
@@ -5387,25 +5420,25 @@ msgctxt "shortcut window"
 msgid "Complete the Focused Task"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:154
+#: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
 msgid "Remove Unused Labels…"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:233
+#: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
 msgid "No unused labels"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:240
+#: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:251
+#: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
 msgid "Remove"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:278
+#: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
@@ -5413,7 +5446,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Views/Label/Labels.vala:298
+#: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
@@ -5421,7 +5454,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Views/Label/Labels.vala:299
+#: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 msgid "Remove Unused Labels?"
 msgstr ""
 
