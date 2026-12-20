@@ -824,6 +824,10 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    public void save_item_collapsed (Objects.Item item) {
+        Services.Database.get_default ().update_item_collapsed (item);
+    }
+
     public void update_item_pin (Objects.Item item) {
         if (Services.Database.get_default ().update_item (item)) {
             item_pin_change (item);

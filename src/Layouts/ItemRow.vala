@@ -900,12 +900,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
-            item.update_local ();
+            Services.Store.instance ().save_item_collapsed (item);
         })] = hide_subtask_button;
 
         signals_map[show_subtasks_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
-            item.update_local ();
+            Services.Store.instance ().save_item_collapsed (item);
         })] = show_subtasks_button;
 
         signals_map[subitems.children_changes.connect (() => {
@@ -914,6 +914,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[item.collapsed_change.connect (() => {
             subitems.reveal_child = item.collapsed;
+            show_subtasks_label.label = item.collapsed ? _ ("Hide Sub-tasks") : _ ("Show Sub-tasks");
 
             if (item.collapsed) {
                 hide_subtask_button.add_css_class ("opened");

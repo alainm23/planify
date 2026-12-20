@@ -1787,6 +1787,22 @@ public class Services.Database : GLib.Object {
         return true;
     }
 
+    public bool update_item_collapsed (Objects.Item item) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET collapsed=$collapsed WHERE id=$id;";
+
+        db.prepare_v2 (query, query.length, out stmt);
+        set_parameter_bool (stmt, "$collapsed", item.collapsed);
+        set_parameter_str (stmt, "$id", item.id);
+
+        if (stmt.step () != Sqlite.DONE) {
+            warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+            return false;
+        }
+
+        return true;
+    }
+
     public bool update_item (Objects.Item item, string update_id = "") {
         item.updated_at = new GLib.DateTime.now_local ().to_string ();
         Sqlite.Statement stmt;
