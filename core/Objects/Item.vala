@@ -22,7 +22,13 @@
 public class Objects.Item : Objects.BaseObject {
     public string content { get; set; default = ""; }
     public string description { get; set; default = ""; }
-    public string added_at { get; set; default = new GLib.DateTime.now_local ().to_string (); }
+
+    string? _added_at = null;
+    public string added_at {
+        get { return _added_at ?? (_added_at = new GLib.DateTime.now_local ().to_string ()); }
+        set { _added_at = value ?? ""; }
+    }
+
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
