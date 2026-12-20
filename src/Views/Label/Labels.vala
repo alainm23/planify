@@ -55,20 +55,18 @@ public class Views.Labels : Adw.Bin {
             Util.get_default ().set_widget_color (Objects.Filters.Labels.get_default ().theme_color (), title_icon);
         })] = Services.EventBus.get_default ();
 
-        var title_box = new Widgets.ViewTitle (title_icon, Objects.Filters.Labels.get_default ().name) {
-            margin_start = Widgets.ViewTitle.INDENT - 24
-        };
+        var title_box = new Widgets.ViewTitle (title_icon, Objects.Filters.Labels.get_default ().name);
 
         sources_listbox = new Gtk.ListBox () {
             hexpand = true,
             valign = Gtk.Align.START,
+            margin_start = 24,
             css_classes = { "listbox-background" }
         };
 
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12) {
             hexpand = true,
             vexpand = true,
-            margin_start = 24,
             margin_end = 24
         };
 
