@@ -23,9 +23,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private Gtk.Grid motion_top_grid;
     private Gtk.Revealer motion_top_revealer;
 
-    private Gtk.CheckButton checked_button;
     private Gtk.Revealer checked_button_revealer;
-    private Gtk.Label content_label;
     private Gtk.Box content_box;
 
     private Widgets.LoadingButton hide_loading_button;
@@ -38,10 +36,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private Gtk.Revealer deadline_revealer;
     private Gtk.Box deadline_box;
 
-    private Gtk.Label due_label;
-    private Gtk.Box due_box;
-    private Gtk.Revealer repeat_revealer;
-    private Gtk.Revealer due_box_revealer;
     private Widgets.LabelsSummary labels_summary;
     private Gtk.Revealer reminder_revealer;
     private Gtk.Label reminder_count;
@@ -55,17 +49,11 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private Gtk.Popover menu_handle_popover = null;
     private Widgets.ContextMenu.MenuItem no_date_item;
     private Widgets.ContextMenu.MenuItem pinboard_item;
-    private Gtk.Revealer main_revealer;
 
-    private Gtk.CheckButton select_checkbutton;
-    private Gtk.Revealer select_revealer;
-
-    public uint complete_timeout { get; set; default = 0; }
-    private bool _recurrency_reset = false;
     private bool _syncing_checked = false;
 
     private bool _is_loading;
-    public bool is_loading {
+    public override bool is_loading {
         set {
             _is_loading = value;
 
@@ -563,118 +551,13 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         })] = this;
     }
 
-    private void update_next_recurrency () {
-        item.update_next_recurrency.begin ((obj, res) => {
-            var next_recurrency = item.update_next_recurrency.end (res);
-            _recurrency_reset = false;
-            if (next_recurrency != null) {
-                recurrency_update_complete (next_recurrency);
-            }
-        });
-    }
-
     private void open_detail () {
         Services.EventBus.get_default ().open_item_from (this, item);
     }
-
-    public override void checked_toggled (bool active, uint ? time = null) {
-        bool old_checked = item.checked;
-
-        if (active) {
-            complete_item (old_checked, time);
-        } else {
-            if (complete_timeout != 0) {
-                GLib.Source.remove (complete_timeout);
-                complete_timeout = 0;
-                card_widget.remove_css_class ("complete");
-                content_label.remove_css_class ("dimmed");
-                content_label.remove_css_class ("line-through");
-            } else {
-                var old_completed_at = item.completed_at;
-
-                item.checked = false;
-                item.completed_at = "";
-                _complete_item.begin (old_checked, old_completed_at);
-            }
-        }
-    }
-
-    private void complete_item (bool old_checked, uint ? time = null) {
-        if (Services.Settings.get_default ().settings.get_boolean ("task-complete-tone")) {
-            Util.get_default ().play_audio ();
-        }
-
-        uint timeout = 3000;
-        if (Services.Settings.get_default ().settings.get_enum ("complete-task") == 0) {
-            timeout = 0;
-        }
-
-        if (time != null) {
-            timeout = time;
-        }
-
-        content_label.add_css_class ("dimmed");
-        card_widget.add_css_class ("complete");
-        if (Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
-            content_label.add_css_class ("line-through");
-        }
-
-        complete_timeout = Timeout.add (timeout, () => {
-            complete_timeout = 0;
-
-            if (item.due.is_recurring && !item.due.is_recurrency_end) {
-                _recurrency_reset = true;
-                update_next_recurrency ();
-            } else {
-                var old_completed_at = item.completed_at;
-
-                item.checked = true;
-                item.completed_at = new GLib.DateTime.now_local ().to_string ();
-                _complete_item.begin (old_checked, old_completed_at);
-            }
-
-            return GLib.Source.REMOVE;
-        });
-    }
-
-    private async void _complete_item (bool old_checked, string old_completed_at) {
-        checked_button.sensitive = false;
-
-        HttpResponse response = yield item.complete_item (old_checked);
-
-        if (response.status) {
-            _show_task_completed_toast ();
-        } else {
-            _complete_item_error (response, old_checked, old_completed_at);
-        }
-    }
-
-    private void _complete_item_error (HttpResponse response, bool old_checked, string old_completed_at) {
-        item.checked = old_checked;
-        item.completed_at = old_completed_at;
-
-        is_loading = false;
-        checked_button.sensitive = true;
-        checked_button.active = false;
-
-        card_widget.remove_css_class ("complete");
-        content_label.remove_css_class ("dimmed");
-        content_label.remove_css_class ("line-through");
-
-        if (response.error_code != 412) {
-            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
-        }
-    }
     
-    private void recurrency_update_complete (GLib.DateTime next_recurrency) {
-        _recurrency_reset = true;
-        checked_button.active = false;
-        _recurrency_reset = false;
-        complete_timeout = 0;
-        card_widget.remove_css_class ("complete");
-        content_label.remove_css_class ("line-through");
-        content_label.remove_css_class ("dimmed");
-        update_due_label ();
+    protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
+        reset_after_recurrence ();
+        check_due ();
         update_deadline ();
 
         due_label.add_css_class ("date-updated");
@@ -712,7 +595,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         description_revealer.reveal_child = description_label.label.length > 0;
 
         update_deadline ();
-        update_due_label ();
+        check_due ();
         labels_summary.update_request ();
         labels_summary.check_revealer ();
         reminder_count.label = item.reminders.size.to_string ();
@@ -735,66 +618,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             description_label.margin_start = 9;
             footer_box.margin_start = 9;
             content_box.margin_start = 3;
-        }
-    }
-
-    public void update_due_label () {
-        due_box.remove_css_class ("overdue-grid");
-        due_box.remove_css_class ("today-grid");
-        due_box.remove_css_class ("upcoming-grid");
-
-        if (item.completed) {
-            due_label.label = Utils.Datetime.get_relative_date_from_date (
-                Utils.Datetime.get_date_only (
-                    Utils.Datetime.get_date_from_string (item.completed_at)
-                )
-            );
-            due_box.add_css_class ("completed-grid");
-            due_box_revealer.reveal_child = true;
-            return;
-        }
-
-        if (item.has_due) {
-            due_label.label = Utils.Datetime.get_relative_date_from_date (item.due.datetime);
-            due_box_revealer.reveal_child = true;
-
-            repeat_revealer.reveal_child = item.due.is_recurring;
-            if (item.due.is_recurring) {
-                var end_label = "";
-                if (item.due.end_type == RecurrencyEndType.ON_DATE) {
-                    var date_label = Utils.Datetime.get_default_date_format_from_date (
-                        Utils.Datetime.get_date_only (
-                            Utils.Datetime.get_date_from_string (item.due.recurrency_end)
-                        )
-                    );
-                    end_label = _("until") + " " + date_label;
-                } else if (item.due.end_type == RecurrencyEndType.AFTER) {
-                    int count = item.due.recurrency_count;
-                    end_label = _("for") + " " + "%d %s".printf (count, count > 1 ? _("times") : _("time"));
-                }
-
-                due_box.tooltip_text = Utils.Datetime.get_recurrency_weeks (
-                    item.due.recurrency_type,
-                    item.due.recurrency_interval,
-                    item.due.recurrency_weeks,
-                    end_label,
-                    item.due.recurrency_last_day_of_month
-                ).down ();
-            }
-
-            if (Utils.Datetime.is_today (item.due.datetime)) {
-                due_box.add_css_class ("today-grid");
-            } else if (Utils.Datetime.is_overdue (item.due.datetime)) {
-                due_box.add_css_class ("overdue-grid");
-            } else {
-                due_box.add_css_class ("upcoming-grid");
-            }
-        } else {
-            due_label.label = "";
-            due_box.tooltip_text = "";
-
-            due_box_revealer.reveal_child = false;
-            repeat_revealer.reveal_child = false;
         }
     }
 
@@ -1314,19 +1137,14 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         })] = drop_order_target;
     }
 
-    private void flash_if_duplicated () {
-        if (!item.just_duplicated) {
-            return;
+    protected override GLib.DateTime completed_shown (GLib.DateTime completed) {
+        return Utils.Datetime.get_date_only (completed);
+    }
+
+    protected override Gtk.Widget frame {
+        get {
+            return card_widget;
         }
-
-        item.just_duplicated = false;
-        card_widget.add_css_class ("duplicated");
-        grab_focus ();
-
-        Timeout.add (1500, () => {
-            card_widget.remove_css_class ("duplicated");
-            return GLib.Source.REMOVE;
-        });
     }
 
     public void drag_begin () {
@@ -1341,73 +1159,8 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         main_revealer.reveal_child = item.show_item;
     }
 
-    public override void delete_request (bool undo = true) {
-        main_revealer.reveal_child = false;
-
-        if (undo) {
-            delete_undo ();
-        } else {
-            item.delete_item ();
-        }
-    }
-
-    private void delete_undo () {
-        Services.Store.instance ().set_item_trash (item, true);
-
-        var toast = new Adw.Toast (_ ("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
-        toast.button_label = _ ("Undo");
-        toast.priority = Adw.ToastPriority.HIGH;
-        toast.timeout = 3;
-
-        bool undone = false;
-
-        toast.dismissed.connect (() => {
-            if (!undone) {
-                item.delete_item ();
-            }
-        });
-
-        toast.button_clicked.connect (() => {
-            undone = true;
-            Services.Store.instance ().set_item_trash (item, false);
-            main_revealer.reveal_child = true;
-        });
-
-        Services.EventBus.get_default ().register_undo_toast (toast);
-        Services.EventBus.get_default ().send_toast (toast);
-    }
-
-    public void move (Objects.Project project, string section_id) {
-        string project_id = project.id;
-
-        if (item.project.is_deck != project.is_deck) {
-            Services.EventBus.get_default ().send_toast (
-                Util.get_default ().create_toast (
-                    _("Moving tasks to or from a Nextcloud Deck board isn't supported yet"), 3
-                )
-            );
-            return;
-        }
-
-        if (item.project.source_id != project.source_id) {
-            Util.get_default ().move_backend_type_item.begin (item, project);
-        } else {
-            if (item.project_id != project_id || item.section_id != section_id) {
-                item.move (project, section_id);
-            }
-        }
-    }
-
     public void update_date (GLib.DateTime ? date) {
         item.update_date (date);
-    }
-
-    private void selected_toggled (bool active) {
-        if (select_checkbutton.active) {
-            Services.EventBus.get_default ().select_item (this);
-        } else {
-            Services.EventBus.get_default ().unselect_item (this);
-        }
     }
 
     public override void open_details () {
@@ -1429,14 +1182,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         if (!select_checkbutton.active) {
             select_checkbutton.active = true;
             selected_toggled (true);
-        }
-    }
-
-    public override void select_row (bool active) {
-        if (active) {
-            card_widget.add_css_class ("complete");
-        } else {
-            card_widget.remove_css_class ("complete");
         }
     }
 
