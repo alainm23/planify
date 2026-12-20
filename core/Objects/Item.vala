@@ -33,7 +33,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _section_id; }
         set {
             _section_id = value;
-            _section.set (null);
+            _section = null;
         }
     }
 
@@ -42,7 +42,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _project_id; }
         set {
             _project_id = value;
-            _project.set (null);
+            _project = null;
         }
     }
 
@@ -57,7 +57,7 @@ public class Objects.Item : Objects.BaseObject {
             }
 
             _parent_id = value;
-            _parent.set (null);
+            _parent = null;
         }
     }
     private string? _extra_data = "";
@@ -356,37 +356,37 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // The Store owns related models; a back-reference must not retain their child caches.
-    GLib.WeakRef _parent = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _parent = null;
     public Objects.Item parent {
         owned get {
-            var related = (Objects.Item) _parent.get ();
+            var related = _parent != null ? (Objects.Item) _parent.get () : null;
             if (related == null && _parent_id != null && _parent_id != "") {
                 related = Services.Store.instance ().get_item (_parent_id);
-                _parent.set (related);
+                _parent = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _project = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _project = null;
     public Objects.Project project {
         owned get {
-            var related = (Objects.Project) _project.get ();
+            var related = _project != null ? (Objects.Project) _project.get () : null;
             if (related == null && _project_id != null && _project_id != "") {
                 related = Services.Store.instance ().get_project (_project_id);
-                _project.set (related);
+                _project = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _section = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _section = null;
     public Objects.Section section {
         owned get {
-            var related = (Objects.Section) _section.get ();
+            var related = _section != null ? (Objects.Section) _section.get () : null;
             if (related == null && _section_id != null && _section_id != "") {
                 related = Services.Store.instance ().get_section (_section_id);
-                _section.set (related);
+                _section = related != null ? related.get_weak () : null;
             }
             return related;
         }
@@ -1041,11 +1041,11 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_section (Objects.Section section) {
-        _section.set (section);
+        _section = section.get_weak ();
     }
 
     public void set_parent (Objects.Item item) {
-        _parent.set (item);
+        _parent = item.get_weak ();
     }
 
     /**
@@ -1074,7 +1074,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_project (Objects.Project project) {
-        _project.set (project);
+        _project = project.get_weak ();
     }
 
     public override string get_add_json (string temp_id, string uuid) {
