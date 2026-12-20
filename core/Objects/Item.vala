@@ -431,11 +431,9 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    Gee.ArrayList<Objects.Reminder> _reminders;
     public Gee.ArrayList<Objects.Reminder> reminders {
-        get {
-            _reminders = Services.Store.instance ().get_reminders_by_item (this);
-            return _reminders;
+        owned get {
+            return Services.Store.instance ().get_reminders_by_item (this);
         }
     }
 
@@ -872,7 +870,7 @@ public class Objects.Item : Objects.BaseObject {
                                 reminder.id = Util.get_default ().generate_id (reminder);
                                 reminder.reminder_type = ReminderType.ABSOLUTE;
                                 reminder.due.date = dt.to_string ();
-                                add_reminder_if_not_exists (reminder, id != "");
+                                add_reminder_if_not_exists (reminder);
                             }
                         }
                     }
@@ -1235,47 +1233,26 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder, bool insert_db = true) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            return_value = get_reminder (reminder);
-            if (return_value == null) {
-                if (insert_db) {
-                    Services.Store.instance ().insert_reminder (reminder);
-                } else {
-                    reminder_added (reminder);
-                }
-
-                _add_reminder (reminder);
-            }
-            return return_value;
+    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder) {
+        var return_value = get_reminder (reminder);
+        if (return_value == null) {
+            Services.Store.instance ().insert_reminder (reminder);
         }
-    }
 
-    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            // Use the getter: _reminders is null until the list is loaded (e.g. a task
-            // that was never shown gets a new reminder during sync).
-            // A null date compares equal to any other; a reminder without a time matches none.
-            var reminder_datetime = reminder.datetime;
-            foreach (var _reminder in reminders) {
-                var other = _reminder.datetime;
-                if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
-                    return_value = _reminder;
-                    break;
-                }
-            }
-        }
         return return_value;
     }
 
-    private void _add_reminder (Objects.Reminder reminder) {
-        if (_reminders == null) {
-            _reminders = new Gee.ArrayList<Objects.Reminder> ();
+    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
+        // A null date compares equal to any other; a reminder without a time matches none.
+        var reminder_datetime = reminder.datetime;
+        foreach (var _reminder in reminders) {
+            var other = _reminder.datetime;
+            if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
+                return _reminder;
+            }
         }
 
-        _reminders.add (reminder);
+        return null;
     }
 
     public Objects.Attachment ? add_attachment_if_not_exists (Objects.Attachment attachment) {
@@ -2635,13 +2612,6 @@ public class Objects.Item : Objects.BaseObject {
                 update_async ();
             }
         }
-    }
-
-    public void add_reminder_events (Objects.Reminder reminder) {
-        Services.Store.instance ().reminder_added (reminder);
-        Services.Store.instance ().add_reminder_to_list (reminder);
-        reminder.item.reminder_added (reminder);
-        _add_reminder (reminder);
     }
 
     private void remove_all_relative_reminders () {

@@ -1652,16 +1652,17 @@ public class Services.Store : GLib.Object {
     // Reminders
     public void insert_reminder (Objects.Reminder reminder) {
         if (Services.Database.get_default ().insert_reminder (reminder)) {
-            add_reminder_to_list (reminder);
-            reminder_added (reminder);
-            reminder.item.reminder_added (reminder);
+            register_reminder (reminder);
         }
     }
 
-    // The one way into the list, so the index by task is dropped with every addition.
-    public void add_reminder_to_list (Objects.Reminder reminder) {
+    // Lists and announces a reminder whose row is already saved. The one way into the list, so
+    // the index by task is dropped with every addition.
+    public void register_reminder (Objects.Reminder reminder) {
         reminders.add (reminder);
         _reminders_by_item = null;
+        reminder_added (reminder);
+        reminder.item.reminder_added (reminder);
     }
 
     public void update_reminder (Objects.Reminder reminder) {

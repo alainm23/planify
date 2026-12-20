@@ -226,7 +226,7 @@ public class MainWindow : Adw.ApplicationWindow {
                 Services.Store.instance ().insert_item (item, true, false);
 
                 foreach (Objects.Reminder reminder in reminders) {
-                    item.add_reminder_events (reminder);
+                    Services.Store.instance ().register_reminder (reminder);
                 }
             })] = Services.DBusServer.get_default ();
 
