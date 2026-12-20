@@ -1743,12 +1743,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (picked_item.project.source_type == SourceType.LOCAL) {
             target_item.collapsed = true;
+            Services.Store.instance ().save_item_collapsed (target_item);
             Services.Store.instance ().update_item (picked_item);
             Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
         } else if (picked_item.project.source_type == SourceType.TODOIST) {
             Services.Todoist.get_default ().move_item.begin (picked_item, "parent_id", picked_item.parent_id, (obj, res) => {
                 if (Services.Todoist.get_default ().move_item.end (res).status) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
@@ -1757,6 +1759,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
                 if (Utils.TaskUtils.google_make_subtask.end (res)) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
@@ -1766,6 +1769,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             caldav_client.add_item.begin (picked_item, true, (obj, res) => {
                 if (caldav_client.add_item.end (res).status) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
