@@ -48,6 +48,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     protected Gtk.Box due_box;
     protected Gtk.Revealer repeat_revealer;
     protected Gtk.Revealer due_box_revealer;
+    protected Gtk.Revealer reminder_revealer;
+    protected Gtk.Label reminder_count;
 
     // Whether the row is open for editing (a card never is), and how a completion date is shown.
     protected virtual bool editing {
@@ -432,6 +434,12 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
         Services.EventBus.get_default ().register_undo_toast (toast);
         Services.EventBus.get_default ().send_toast (toast);
+    }
+
+    protected void check_reminders () {
+        int count = item.reminders.size;
+        reminder_count.label = count.to_string ();
+        reminder_revealer.reveal_child = !editing && count > 0;
     }
 
     protected void check_due () {

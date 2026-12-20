@@ -45,8 +45,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     #endif
 
     private Gtk.Revealer description_image_revealer;
-    private Gtk.Revealer reminder_revealer;
-    private Gtk.Label reminder_count;
     private Gtk.Label deadline_label;
     private Gtk.Box deadline_box;
     private Gtk.Revealer deadline_revealer;
@@ -1213,11 +1211,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     private void check_description () {
         description_image_revealer.reveal_child = !edit && item.description != null && Util.get_default ().line_break_to_space (item.description).length > 0;
-    }
-
-    private void check_reminders () {
-        reminder_count.label = item.reminders.size.to_string ();
-        reminder_revealer.reveal_child = !edit && item.reminders.size > 0;
     }
 
     private void check_deadline () {

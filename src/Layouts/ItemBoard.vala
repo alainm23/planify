@@ -37,8 +37,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private Gtk.Box deadline_box;
 
     private Widgets.LabelsSummary labels_summary;
-    private Gtk.Revealer reminder_revealer;
-    private Gtk.Label reminder_count;
     private Gtk.Label subtaks_label;
     private Gtk.Revealer subtaks_revealer;
     private Gtk.Revealer footer_revealer;
@@ -598,8 +596,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         check_due ();
         labels_summary.update_request ();
         labels_summary.check_revealer ();
-        reminder_count.label = item.reminders.size.to_string ();
-        reminder_revealer.reveal_child = item.reminders.size > 0;
+        check_reminders ();
         update_subtasks ();
         footer_revealer.reveal_child = due_box_revealer.reveal_child || labels_summary.reveal_child ||
                                        reminder_revealer.reveal_child || subtaks_revealer.reveal_child || deadline_revealer.reveal_child;
