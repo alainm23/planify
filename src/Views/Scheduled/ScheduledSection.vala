@@ -117,6 +117,8 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
         title_row.append (title_widget);
         title_row.append (header_menu_button);
 
+        // Each section's header_content_wraper (ScheduledDay, ScheduledMonth, ScheduledRange,
+        // ScheduledOverdue) is indented 18 px already.
         return new Widgets.ViewTitle.section (title_row) {
             hexpand = true,
             valign = Gtk.Align.START,

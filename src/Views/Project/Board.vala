@@ -59,6 +59,8 @@ public class Views.Board : Adw.Bin {
             Util.get_default ().set_widget_color (Objects.Filters.Inbox.get_default ().color, icon_project.inbox_icon);
         })] = Services.EventBus.get_default ();
 
+        // Not clamped like the other views: line up with the first column, 19 px in from flowbox_grid
+        // plus the 3 px padding libadwaita gives a flowboxchild.
         var title_box = new Widgets.ViewTitle (icon_project) {
             margin_start = 22
         };
