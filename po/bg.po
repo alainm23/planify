@@ -32,8 +32,8 @@ msgstr "Задачи"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:867
-#: src/Layouts/ItemRow.vala:1347
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:690
+#: src/Layouts/ItemRow.vala:1287
 msgid "Labels"
 msgstr "Етикети"
 
@@ -145,7 +145,7 @@ msgid "Content"
 msgstr "Съдържание"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2258 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Описание"
@@ -156,8 +156,8 @@ msgstr "Насрочени"
 
 # This word is being used as a verb but also as an indicator that a task is pinned, they should be two different fields like "Pin" and "Pinned".
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
-#: src/Layouts/ItemRow.vala:1326 src/Layouts/ItemRow.vala:1341
+#: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
 msgid "Pin"
 msgstr "Закачване"
 
@@ -295,8 +295,8 @@ msgstr "предстоящи"
 #: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:855
-#: src/Layouts/ItemRow.vala:1333 src/Layouts/ItemSortFilter.vala:83
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:678
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:214
 msgid "Today"
@@ -310,7 +310,7 @@ msgstr "днес"
 #: core/Utils/Datetime.vala:801
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1336
+#: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
 msgid "Tomorrow"
 msgstr "Утре"
 
@@ -464,7 +464,7 @@ msgstr ""
 msgid "Task added successfully!"
 msgstr "Проектът е добавен успешно!"
 
-#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:410
+#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:398
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "Име на задачата"
@@ -500,7 +500,7 @@ msgid "Add Reminders"
 msgstr "Добавяне на напомняния"
 
 #: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
-#: src/Layouts/ItemRow.vala:2335
+#: src/Layouts/ItemRow.vala:2084
 msgid "Add Attachments"
 msgstr "Добавяне на прикрепени файлове"
 
@@ -1236,9 +1236,9 @@ msgstr "🏡️Вкъщи"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Следващо"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemBoard.vala:1386
-#: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
-#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:559
+#: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:383
+#: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemSidebarView.vala:601
+#: src/Widgets/MultiSelectToolbar.vala:559
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1420,7 +1420,7 @@ msgstr "Време"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemBase.vala:467
 msgid "until"
 msgstr "до"
 
@@ -1428,7 +1428,7 @@ msgstr "до"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470
 msgid "for"
 msgstr "за"
 
@@ -1436,7 +1436,7 @@ msgstr "за"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470
 msgid "times"
 msgstr "времена"
 
@@ -1444,7 +1444,7 @@ msgstr "времена"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470
 msgid "time"
 msgstr "време"
 
@@ -1562,8 +1562,8 @@ msgid "After"
 msgstr "След"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:928
-#: src/Layouts/ItemRow.vala:1431
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:751
+#: src/Layouts/ItemRow.vala:1371
 msgid "Apply"
 msgstr ""
 
@@ -1732,7 +1732,7 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2268
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2017
 msgid "Task description"
 msgstr ""
 
@@ -1867,7 +1867,7 @@ msgid "To Do"
 msgstr "Задача"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1350
+#: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
 #: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "Завършено"
@@ -1994,8 +1994,8 @@ msgstr[1] ""
 msgid "Filter By"
 msgstr "Филтриране по"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:863
-#: src/Layouts/ItemRow.vala:1343 src/Layouts/ItemSortFilter.vala:88
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:686
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
 #: src/Views/Project/Project.vala:841
 msgid "No Date"
@@ -2009,7 +2009,7 @@ msgstr "Приключили, Готово"
 msgid "Next Week"
 msgstr "Следващата седмица"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1505
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1445
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Променяне на историята"
@@ -3298,8 +3298,8 @@ msgid "Project added successfully!"
 msgstr "Проектът е добавен успешно!"
 
 #: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:866 src/Layouts/ItemRow.vala:1346
-#: src/Layouts/ItemRow.vala:1498 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "Преместване"
 
@@ -3350,98 +3350,98 @@ msgstr "Превключване на страничната лента"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:149 src/Layouts/ItemBoard.vala:1212
-#: src/Layouts/ItemRow.vala:2082
+#: src/Layouts/ItemBase.vala:182 src/Layouts/ItemBoard.vala:1035
+#: src/Layouts/ItemRow.vala:1846
 msgid "Order changed to 'Custom sort order'"
 msgstr "Редът е променен на „Друг ред на подредба“"
 
-#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:848
-#: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1326
-#: src/Layouts/ItemRow.vala:1341
+# # c-format
+#: src/Layouts/ItemBase.vala:414
+#, c-format
+msgid "%s was deleted"
+msgstr "%s е премахнато"
+
+#: src/Layouts/ItemBase.vala:415
+msgid "Undo"
+msgstr "Отмяна"
+
+#: src/Layouts/ItemBoard.vala:162 src/Layouts/ItemBoard.vala:671
+#: src/Layouts/ItemBoard.vala:684 src/Layouts/ItemRow.vala:1266
+#: src/Layouts/ItemRow.vala:1281
 msgid "Unpin"
 msgstr "Откачване"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemSidebarView.vala:697
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Завършено. Следващо съвпадение: %s"
 
-#: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1349
+#: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 msgid "Add Subtask"
 msgstr "Добавяне на подзадача"
 
-#: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1351
+#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
 msgid "Edit"
 msgstr "Редактиране"
 
-#: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1352
-#: src/Layouts/ItemRow.vala:1497 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1292
+#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Дублиране"
 
-#: src/Layouts/ItemBoard.vala:874 src/Layouts/ItemRow.vala:1354
-#: src/Layouts/ItemRow.vala:1502 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1294
+#: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "Премахване на задачата"
 
-# # c-format
-#: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1771
-#, c-format
-msgid "%s was deleted"
-msgstr "%s е премахнато"
-
-#: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1772
-msgid "Undo"
-msgstr "Отмяна"
-
-#: src/Layouts/ItemRow.vala:571
+#: src/Layouts/ItemRow.vala:559
 msgid "Add Subtasks"
 msgstr "Добавяне на подзадачи"
 
-#: src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1156
 msgid "Hide Sub-tasks"
 msgstr "Скриване на подзадачите"
 
-#: src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1156
 msgid "Show Sub-tasks"
 msgstr "Показване на подзадачите"
 
-#: src/Layouts/ItemRow.vala:1339 src/Layouts/ItemRow.vala:1387
+#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1493 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "Избиране на дата"
 
-#: src/Layouts/ItemRow.vala:1496 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:344
 msgid "Copy to Clipboard"
 msgstr "Копиране в буфера за обмен"
 
-#: src/Layouts/ItemRow.vala:1499 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1507 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1509 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1747
+#: src/Layouts/ItemRow.vala:1577
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1944
+#: src/Layouts/ItemRow.vala:1708
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
