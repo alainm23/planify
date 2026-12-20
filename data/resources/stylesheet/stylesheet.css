@@ -158,6 +158,11 @@ entry.flat:focus-within {
     background-color: alpha(#e01b24, 0.25);
 }
 
+.header-title-box {
+    margin-top: -2px;
+    margin-bottom: -2px;
+}
+
 .header-title {
     font-weight: bold;
     letter-spacing: -0.05em;
