@@ -829,6 +829,14 @@ public class Services.Store : GLib.Object {
         Services.Database.get_default ().update_item_collapsed (item);
     }
 
+    public void save_items_order (Gee.Collection<Objects.Item> items) {
+        if (items.is_empty) {
+            return;
+        }
+
+        Services.Database.get_default ().update_items_order (items);
+    }
+
     public void update_item_pin (Objects.Item item) {
         if (Services.Database.get_default ().update_item (item)) {
             item_pin_change (item);
