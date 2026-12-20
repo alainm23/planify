@@ -2510,35 +2510,33 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // A parent chain this long is a loop, not a tree.
+    private const int MAX_PARENT_DEPTH = 1000;
+
     public bool was_archived () {
-        return was_archived_internal (null);
-    }
-
-    private bool was_archived_internal (Gee.Set<string>? visited) {
-        if (has_parent && _parent_id != id) { // Check for direct self-reference
-            var parent_item = parent;
-            if (parent_item != null) {
-                // Prevent infinite recursion with circular references; only tasks with a
-                // parent need to keep track of where they have been.
-                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
-                if (seen.contains (id)) {
-                    warning ("Item/Task %s has a circular reference", id);
-                    return false;
-                }
-
-                seen.add (id);
-                return parent_item.was_archived_internal (seen);
+        var item = this;
+        for (int depth = 0; item.has_parent && item._parent_id != item.id; depth++) { // Check for direct self-reference
+            if (depth >= MAX_PARENT_DEPTH) {
+                warning ("Item/Task %s has a circular reference", id);
+                return false;
             }
+
+            var parent_item = item.parent;
+            if (parent_item == null) {
+                break;
+            }
+
+            item = parent_item;
         }
 
-        if (has_section) {
-            var section_item = section;
+        if (item.has_section) {
+            var section_item = item.section;
             if (section_item != null) {
                 return section_item.was_archived ();
             }
         }
 
-        var project_item = project;
+        var project_item = item.project;
         if (project_item != null) {
             return project_item.is_archived;
         }
