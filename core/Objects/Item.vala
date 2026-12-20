@@ -2639,7 +2639,7 @@ public class Objects.Item : Objects.BaseObject {
 
     public void add_reminder_events (Objects.Reminder reminder) {
         Services.Store.instance ().reminder_added (reminder);
-        Services.Store.instance ().reminders.add (reminder);
+        Services.Store.instance ().add_reminder_to_list (reminder);
         reminder.item.reminder_added (reminder);
         _add_reminder (reminder);
     }
