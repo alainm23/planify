@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-04-07 12:09+0000\n"
+"PO-Revision-Date: 2026-12-21 05:51+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Kabyle <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/kab/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -985,7 +985,7 @@ msgstr "Aceɛlal"
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "Anagraw"
 
 #: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
@@ -1235,7 +1235,7 @@ msgstr ""
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:765
 #: src/Layouts/HeaderBar.vala:103
 msgid "Back"
-msgstr ""
+msgstr "Tuɣalin"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:66
 msgid "Previous month"
@@ -1621,7 +1621,7 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:64
 #, c-format
 msgid "Create '%s'"
-msgstr ""
+msgstr "Snulfu-d '%s'"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:125
 msgid "Your list of filters will show up here."
@@ -2016,7 +2016,7 @@ msgstr "Imiḍanen"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:69
 msgid "Add Source"
-msgstr ""
+msgstr "Rnu aɣbalu"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
@@ -2126,7 +2126,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
 msgid "Log In"
-msgstr ""
+msgstr "Qqen"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
@@ -2186,7 +2186,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:83
 msgid "https://example.com/nextcloud"
-msgstr ""
+msgstr "https://example.com/nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:100
 msgid "URL examples"
@@ -2253,7 +2253,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:242
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:328
 msgid "Delete Source?"
-msgstr ""
+msgstr "Tebɣiḍ ad tekkseḍ aɣbalu-a?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
@@ -2308,7 +2308,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:180
 msgid "Connect"
-msgstr ""
+msgstr "Qqen"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:187
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
@@ -2333,7 +2333,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
 #: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
-msgstr ""
+msgstr "Udem"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
@@ -3188,7 +3188,7 @@ msgstr ""
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
-msgstr ""
+msgstr "Smutti"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:51
 msgid "Quick Find"
@@ -3355,7 +3355,7 @@ msgstr "Asmizzwer"
 
 #: src/Layouts/ItemSortFilter.vala:67
 msgid "Project"
-msgstr ""
+msgstr "Asenfar"
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
 #: src/Views/Scheduled/Scheduled.vala:225 src/Views/Today.vala:825
@@ -3794,7 +3794,7 @@ msgstr ""
 
 #: src/Views/Project/Project.vala:96
 msgid "Project Actions"
-msgstr ""
+msgstr "Tigawtin n usenfar"
 
 #: src/Views/Project/Project.vala:278
 msgid "New Task"
@@ -3901,7 +3901,7 @@ msgstr ""
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "Fren…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
@@ -4289,7 +4289,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "Kkes"
 
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
@@ -4344,7 +4344,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:184
 msgctxt "shortcut window"
 msgid "Open Homepage"
-msgstr ""
+msgstr "Ldi asebter agejdan"
 
 #: data/resources/ui/shortcuts.ui:191
 msgctxt "shortcut window"
