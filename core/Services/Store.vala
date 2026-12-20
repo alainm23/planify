@@ -421,6 +421,24 @@ public class Services.Store : GLib.Object {
         return return_value;
     }
 
+    private void forget_items (Gee.Collection<Objects.Item> removed) {
+        var gone = new Gee.HashSet<Objects.Item> ();
+        gone.add_all (removed);
+
+        lock (_items) {
+            var kept = new Gee.ArrayList<Objects.Item> ();
+            foreach (var item in items) {
+                if (!gone.contains (item)) {
+                    kept.add (item);
+                }
+            }
+
+            items.clear ();
+            items.add_all (kept);
+            invalidate_item_indexes ();
+        }
+    }
+
     public async void delete_project (Objects.Project project) {
         var sections = get_sections_by_project (project);
         var items = get_items_by_project (project);
@@ -439,12 +457,10 @@ public class Services.Store : GLib.Object {
         #endif
         
         Services.Database.get_default ().delete_all_items_by_project (project);
+        forget_items (items);
         foreach (Objects.Item item in items) {
-            _items_by_project_cache.unset (item.project_id);
-            item.deleted ();
-            _items.remove (item);
-            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
+            item.deleted ();
             item_deleted (item);
         }
         
