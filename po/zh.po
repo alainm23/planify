@@ -566,6 +566,7 @@ msgstr "已删除标签%s"
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
+#: core/Objects/Project.vala:934
 msgid "This can not be undone"
 msgstr "无法撤销"
 
@@ -633,7 +634,8 @@ msgstr "无法撤销"
 #: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 #: core/Objects/Section.vala:459 core/Objects/Section.vala:510
-#: src/Dialogs/Preferences/Pages/Backup.vala:769
+#: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
+#: core/Objects/Project.vala:999
 msgid "Cancel"
 msgstr "取消"
 
@@ -681,6 +683,7 @@ msgstr "取消"
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
+#: core/Objects/Project.vala:938
 msgid "Delete"
 msgstr "删除"
 
@@ -689,6 +692,7 @@ msgstr "删除"
 #: core/Objects/Project.vala:870 core/Objects/Project.vala:875
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
 #: core/Objects/Project.vala:893 core/Objects/Project.vala:896
+#: core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "该项目已复制到剪贴板。"
 
@@ -697,6 +701,7 @@ msgstr "该项目已复制到剪贴板。"
 #: core/Objects/Project.vala:906 core/Objects/Project.vala:911
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
 #: core/Objects/Project.vala:929 core/Objects/Project.vala:932
+#: core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "删除项目%s？"
@@ -708,7 +713,7 @@ msgstr "删除项目%s？"
 #: core/Objects/Section.vala:467 core/Objects/Project.vala:988
 #: core/Objects/Project.vala:975 core/Objects/Project.vala:977
 #: core/Objects/Section.vala:496 core/Objects/Project.vala:994
-#: core/Objects/Section.vala:506
+#: core/Objects/Section.vala:506 core/Objects/Project.vala:995
 msgid "Archive?"
 msgstr "归档？"
 
@@ -719,7 +724,7 @@ msgstr "归档？"
 #: core/Objects/Section.vala:468 core/Objects/Project.vala:989
 #: core/Objects/Project.vala:976 core/Objects/Project.vala:978
 #: core/Objects/Section.vala:497 core/Objects/Project.vala:995
-#: core/Objects/Section.vala:507
+#: core/Objects/Section.vala:507 core/Objects/Project.vala:996
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "将会归档%s及其所有任务。"
@@ -743,7 +748,7 @@ msgstr "将会归档%s及其所有任务。"
 #: src/Views/Project/Project.vala:429 src/Views/Project/Project.vala:428
 #: core/Objects/Project.vala:999 src/Layouts/ProjectRow.vala:747
 #: core/Objects/Section.vala:511 src/Layouts/SectionBoard.vala:634
-#: src/Layouts/SectionRow.vala:735
+#: src/Layouts/SectionRow.vala:735 core/Objects/Project.vala:1000
 msgid "Archive"
 msgstr "归档"
 

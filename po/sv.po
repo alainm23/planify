@@ -376,7 +376,7 @@ msgstr "Ta bort etikett %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
-#: core/Objects/Section.vala:456
+#: core/Objects/Section.vala:456 core/Objects/Project.vala:934
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
@@ -400,6 +400,7 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
 #: src/Widgets/MultiSelectToolbar.vala:461 core/Objects/Section.vala:459
 #: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
+#: core/Objects/Project.vala:937 core/Objects/Project.vala:999
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -414,25 +415,26 @@ msgstr "Avbryt"
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
+#: core/Objects/Project.vala:938
 msgid "Delete"
 msgstr "Ta bort"
 
-#: core/Objects/Project.vala:896
+#: core/Objects/Project.vala:896 core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "Projektet kopierades till Anslagstavlan."
 
-#: core/Objects/Project.vala:932
+#: core/Objects/Project.vala:932 core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Ta bort Projekt %s?"
 
 #: core/Objects/Project.vala:994 core/Objects/Section.vala:496
-#: core/Objects/Section.vala:506
+#: core/Objects/Section.vala:506 core/Objects/Project.vala:995
 msgid "Archive?"
 msgstr "Arkiv?"
 
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:497
-#: core/Objects/Section.vala:507
+#: core/Objects/Section.vala:507 core/Objects/Project.vala:996
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Detta arkiverar %s och alla dess uppgifter."
@@ -441,7 +443,7 @@ msgstr "Detta arkiverar %s och alla dess uppgifter."
 #: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 #: core/Objects/Section.vala:511 src/Layouts/SectionBoard.vala:634
-#: src/Layouts/SectionRow.vala:735
+#: src/Layouts/SectionRow.vala:735 core/Objects/Project.vala:1000
 msgid "Archive"
 msgstr "Arkiv"
 

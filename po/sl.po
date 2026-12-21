@@ -582,6 +582,7 @@ msgstr "Izbriši oznako %s"
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
+#: core/Objects/Project.vala:934
 msgid "This can not be undone"
 msgstr "Tega ni mogoče razveljaviti"
 
@@ -649,7 +650,8 @@ msgstr "Tega ni mogoče razveljaviti"
 #: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 #: core/Objects/Section.vala:459 core/Objects/Section.vala:510
-#: src/Dialogs/Preferences/Pages/Backup.vala:769
+#: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
+#: core/Objects/Project.vala:999
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -697,6 +699,7 @@ msgstr "Prekliči"
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
+#: core/Objects/Project.vala:938
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -705,14 +708,14 @@ msgstr "Izbriši"
 #: core/Objects/Project.vala:865 core/Objects/Project.vala:870
 #: core/Objects/Project.vala:875 core/Objects/Project.vala:879
 #: core/Objects/Project.vala:890 core/Objects/Project.vala:893
-#: core/Objects/Project.vala:896
+#: core/Objects/Project.vala:896 core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt je bil kopiran v odložišče."
 
 #: core/Objects/Project.vala:890 core/Objects/Project.vala:906
 #: core/Objects/Project.vala:911 core/Objects/Project.vala:915
 #: core/Objects/Project.vala:926 core/Objects/Project.vala:929
-#: core/Objects/Project.vala:932
+#: core/Objects/Project.vala:932 core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Izbriši projekt %s?"
@@ -723,6 +726,7 @@ msgstr "Izbriši projekt %s?"
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:975
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 #: core/Objects/Project.vala:994 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:995
 msgid "Archive?"
 msgstr "Arhiviram?"
 
@@ -732,6 +736,7 @@ msgstr "Arhiviram?"
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:976
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:507
+#: core/Objects/Project.vala:996
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
@@ -754,6 +759,7 @@ msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:999
 #: src/Layouts/ProjectRow.vala:747 core/Objects/Section.vala:511
 #: src/Layouts/SectionBoard.vala:634 src/Layouts/SectionRow.vala:735
+#: core/Objects/Project.vala:1000
 msgid "Archive"
 msgstr "Arhiviraj"
 
