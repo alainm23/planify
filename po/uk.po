@@ -14,8 +14,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Weblate 2026.10.dev0\n"
 
-#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
+#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 #: src/Dialogs/Preferences/Pages/Backup.vala:686
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
@@ -145,7 +145,7 @@ msgid "Content"
 msgstr "Зміст"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2005 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2001 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "Опис"
@@ -221,7 +221,8 @@ msgstr "журнал"
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
 #: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
 #: src/Widgets/ProjectItemRow.vala:139
@@ -364,7 +365,7 @@ msgstr "Видалити мітку %s"
 #: core/Objects/Section.vala:456
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Це не можна скасувати"
 
@@ -381,12 +382,12 @@ msgstr "Це не можна скасувати"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:769
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:620
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:804
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:461
+#: src/Widgets/MultiSelectToolbar.vala:462
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -396,10 +397,10 @@ msgstr "Скасувати"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:621 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:349
+#: src/Widgets/MultiSelectToolbar.vala:463
 msgid "Delete"
 msgstr "Видалити"
 
@@ -438,7 +439,8 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
 #: core/Widgets/SectionPicker/SectionButton.vala:89
-#: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
+#: src/Dialogs/ProjectPicker.vala:291 src/Widgets/CompletedTaskRow.vala:77
+#: src/Widgets/ItemDetailCompleted.vala:80
 msgid "No Section"
 msgstr "Без розділу"
 
@@ -504,7 +506,7 @@ msgid "Add Reminders"
 msgstr "Додати нагадування"
 
 #: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
-#: src/Layouts/ItemRow.vala:2082
+#: src/Layouts/ItemRow.vala:2078
 msgid "Add Attachments"
 msgstr "Додати вкладення"
 
@@ -1229,8 +1231,8 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Відстежити"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
-#: src/Layouts/ItemRow.vala:1710 src/Layouts/ItemSidebarView.vala:601
-#: src/Widgets/MultiSelectToolbar.vala:559
+#: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
+#: src/Widgets/MultiSelectToolbar.vala:561
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1553,8 +1555,8 @@ msgid "After"
 msgstr "Після"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:748
-#: src/Layouts/ItemRow.vala:1365
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:746
+#: src/Layouts/ItemRow.vala:1363
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -1726,7 +1728,7 @@ msgstr "Всі мітки приховані фільтром. Вимкніть 
 msgid "Press Enter to create and assign it"
 msgstr "Натисніть Enter, щоб створити та призначити його"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2015
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2011
 msgid "Task description"
 msgstr "Опис завдання"
 
@@ -1763,9 +1765,14 @@ msgstr "Пріоритет 1: Низький"
 msgid "Your list of section will show up here."
 msgstr "Ваш список розділів відображатиметься тут."
 
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
 msgstr "Введіть пошуковий запит"
+
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
+msgstr ""
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
@@ -2004,7 +2011,7 @@ msgstr "Готово"
 msgid "Next Week"
 msgstr "Наступного тижня"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1439
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Історія змін"
@@ -3301,11 +3308,19 @@ msgstr "Створити дошку Nextcloud Deck замість списку �
 msgid "Project added successfully!"
 msgstr "Проєкт успішно додано!"
 
-#: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1280
-#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:517
+#: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:686
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemSidebarView.vala:517
 msgid "Move"
 msgstr "Перенести"
+
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Dialogs/QuickFind/QuickFind.vala:51
 msgid "Quick Find"
@@ -3354,8 +3369,8 @@ msgstr "Відкрити/Закрити бічну панель"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1032
-#: src/Layouts/ItemRow.vala:1844
+#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1030
+#: src/Layouts/ItemRow.vala:1840
 msgid "Order changed to 'Custom sort order'"
 msgstr "Порядок змінено на «Власний порядок сортування»"
 
@@ -3376,7 +3391,7 @@ msgid "Unpin"
 msgstr "Відкріпити"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Завершено. Наступний повтор: %s"
@@ -3390,14 +3405,14 @@ msgid "Edit"
 msgstr "Редагувати"
 
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Дублювати"
 
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:520
 msgid "Delete Task"
 msgstr "Видалити завдання"
 
@@ -3417,35 +3432,35 @@ msgstr "Показати підзавдання"
 msgid "Pick a Date"
 msgstr "Вибрати дату"
 
-#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:513
 msgid "Use as a Note"
 msgstr "Використати як нотатку"
 
-#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:344
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Copy to Clipboard"
 msgstr "Копіювати в буфер обміну"
 
-#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemSidebarView.vala:518
 msgid "Export as .ics"
 msgstr "Експортувати як .ics"
 
-#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Updated: %s"
 msgstr "Оновлено: %s"
 
-#: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemSidebarView.vala:472
 #, c-format
 msgid "Created: %s"
 msgstr "Створено: %s"
 
-#: src/Layouts/ItemRow.vala:1571
+#: src/Layouts/ItemRow.vala:1567
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Завершено · Наступне: %s"
 
-#: src/Layouts/ItemRow.vala:1702
+#: src/Layouts/ItemRow.vala:1698
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3465,7 +3480,7 @@ msgstr "Властивості"
 msgid "Expand Description"
 msgstr "Розгорнути опис"
 
-#: src/Layouts/ItemSidebarView.vala:618
+#: src/Layouts/ItemSidebarView.vala:616
 msgid "Are you sure you want to delete?"
 msgstr "Ви впевнені, що хочете видалити?"
 
@@ -4234,34 +4249,34 @@ msgstr "Завершено"
 msgid "Move to Project"
 msgstr "Перемістити до проєкту"
 
-#: src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:343
 msgid "Mark as Completed"
 msgstr "Позначити як завершене"
 
-#: src/Widgets/MultiSelectToolbar.vala:382
+#: src/Widgets/MultiSelectToolbar.vala:383
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d завдання скопійовано"
 msgstr[1] "%d завдань скопійовано"
 
-#: src/Widgets/MultiSelectToolbar.vala:442
+#: src/Widgets/MultiSelectToolbar.vala:443
 msgid "Delete To-Do"
 msgstr "Видалити завдання"
 
-#: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:444
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ви впевнені, що хочете видалити це завдання?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:447
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "Видалити %d завдання"
 msgstr[1] "Видалити %d завдань"
 
-#: src/Widgets/MultiSelectToolbar.vala:452
+#: src/Widgets/MultiSelectToolbar.vala:453
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4269,7 +4284,7 @@ msgstr[0] "Ви впевнені, що хочете видалити це %d з�
 msgstr[1] "Ви впевнені, що хочете видалити ці %d завданнь?"
 
 # c-format
-#: src/Widgets/MultiSelectToolbar.vala:567
+#: src/Widgets/MultiSelectToolbar.vala:569
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
