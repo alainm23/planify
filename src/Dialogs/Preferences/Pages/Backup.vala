@@ -412,6 +412,7 @@ public class Dialogs.Preferences.Pages.Backup : Dialogs.Preferences.Pages.BasePa
     }
 
     private void view_backup (Objects.Backup backup) {
+        backup.load ();
         if (backup.valid ()) {
             preferences_dialog.push_subpage (new ImportView (preferences_dialog, backup));
         } else {

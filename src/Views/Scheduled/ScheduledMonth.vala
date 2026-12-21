@@ -172,12 +172,24 @@ public class Views.Scheduled.ScheduledMonth : Views.Scheduled.ScheduledSection {
         add_deadline_only_items (month_start (), month_end ());
     }
 
+    // A month's bounds "never" change. The view builds new sections on day_changed.
+    private GLib.DateTime? _month_start = null;
+    private GLib.DateTime? _month_end = null;
+
     private GLib.DateTime month_start () {
-        return new GLib.DateTime.local (date.get_year (), date.get_month (), 1, 0, 0, 0);
+        if (_month_start == null) {
+            _month_start = new GLib.DateTime.local (date.get_year (), date.get_month (), 1, 0, 0, 0);
+        }
+
+        return _month_start;
     }
 
     private GLib.DateTime month_end () {
-        return month_start ().add_months (1).add_days (-1);
+        if (_month_end == null) {
+            _month_end = month_start ().add_months (1).add_days (-1);
+        }
+
+        return _month_end;
     }
 
     protected override bool valid_item_predicate (Objects.Item item) {

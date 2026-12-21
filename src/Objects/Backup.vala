@@ -54,7 +54,55 @@ public class Objects.Backup : Object {
 
     public signal void deleted ();
 
+    private bool loaded = true;
+
     public Backup.from_file (File file) {
+        read_file (file);
+    }
+
+    public Backup.from_header (File file) {
+        // The exporter writes "version" and "date" first; a file that differs is read in full instead.
+        if (!read_header (file)) {
+            read_file (file);
+        }
+    }
+
+    private static Regex? header_regex = null;
+
+    private bool read_header (File file) {
+        try {
+            if (header_regex == null) {
+                header_regex = new Regex ("^\\s*\\{\\s*\"version\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"date\"\\s*:\\s*\"([^\"\\\\]*)\"");
+            }
+
+            var stream = file.read ();
+            var bytes = stream.read_bytes (1024);
+            stream.close ();
+
+            MatchInfo match;
+            string head = bytes.get_size () > 0 ? ((string) bytes.get_data ()).make_valid ((ssize_t) bytes.get_size ()) : "";
+            if (header_regex.match (head, 0, out match)) {
+                path = file.get_path ();
+                version = match.fetch (1);
+                date = match.fetch (2);
+                loaded = false;
+                return true;
+            }
+        } catch (Error e) {
+            debug (e.message);
+        }
+
+        return false;
+    }
+
+    public void load () {
+        if (!loaded) {
+            read_file (File.new_for_path (path));
+        }
+    }
+
+    private void read_file (File file) {
+        loaded = true;
         var parser = new Json.Parser ();
 
         try {

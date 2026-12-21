@@ -177,6 +177,7 @@ public class Services.Store : GLib.Object {
         _items = new Gee.ArrayList<Objects.Item> ();
         _labels = new Gee.ArrayList<Objects.Label> ();
         _reminders = new Gee.ArrayList<Objects.Reminder> ();
+        _reminders_by_item = null;
         _attachments = new Gee.ArrayList<Objects.Attachment> ();
         invalidate_item_indexes ();
         _items_by_project_cache.clear ();
@@ -420,6 +421,24 @@ public class Services.Store : GLib.Object {
         return return_value;
     }
 
+    private void forget_items (Gee.Collection<Objects.Item> removed) {
+        var gone = new Gee.HashSet<Objects.Item> ();
+        gone.add_all (removed);
+
+        lock (_items) {
+            var kept = new Gee.ArrayList<Objects.Item> ();
+            foreach (var item in items) {
+                if (!gone.contains (item)) {
+                    kept.add (item);
+                }
+            }
+
+            items.clear ();
+            items.add_all (kept);
+            invalidate_item_indexes ();
+        }
+    }
+
     public async void delete_project (Objects.Project project) {
         var sections = get_sections_by_project (project);
         var items = get_items_by_project (project);
@@ -438,12 +457,10 @@ public class Services.Store : GLib.Object {
         #endif
         
         Services.Database.get_default ().delete_all_items_by_project (project);
+        forget_items (items);
         foreach (Objects.Item item in items) {
-            _items_by_project_cache.unset (item.project_id);
-            item.deleted ();
-            _items.remove (item);
-            invalidate_item_indexes ();
             clear_project_cache (item.project_id);
+            item.deleted ();
             item_deleted (item);
         }
         
@@ -822,6 +839,18 @@ public class Services.Store : GLib.Object {
             item.updated (update_id);
             item_updated (item, update_id);
         }
+    }
+
+    public void save_item_collapsed (Objects.Item item) {
+        Services.Database.get_default ().update_item_collapsed (item);
+    }
+
+    public void save_items_order (Gee.Collection<Objects.Item> items) {
+        if (items.is_empty) {
+            return;
+        }
+
+        Services.Database.get_default ().update_items_order (items);
     }
 
     public void update_item_pin (Objects.Item item) {
@@ -1647,10 +1676,17 @@ public class Services.Store : GLib.Object {
     // Reminders
     public void insert_reminder (Objects.Reminder reminder) {
         if (Services.Database.get_default ().insert_reminder (reminder)) {
-            reminders.add (reminder);
-            reminder_added (reminder);
-            reminder.item.reminder_added (reminder);
+            register_reminder (reminder);
         }
+    }
+
+    // Lists and announces a reminder whose row is already saved. The one way into the list, so
+    // the index by task is dropped with every addition.
+    public void register_reminder (Objects.Reminder reminder) {
+        reminders.add (reminder);
+        _reminders_by_item = null;
+        reminder_added (reminder);
+        reminder.item.reminder_added (reminder);
     }
 
     public void update_reminder (Objects.Reminder reminder) {
@@ -1671,18 +1707,36 @@ public class Services.Store : GLib.Object {
             reminder.deleted ();
             reminder_deleted (reminder);
             _reminders.remove (reminder);
+            _reminders_by_item = null;
 
             reminder.item.reminder_deleted (reminder);
         }
     }
 
+    // Every task row asks for its reminders, so they are indexed rather than searched each time.
+    // Dropped whenever a reminder is added or removed; a reminder's task is never changed.
+    private Gee.HashMap<string, Gee.ArrayList<Objects.Reminder> >? _reminders_by_item = null;
+
     public Gee.ArrayList<Objects.Reminder> get_reminders_by_item (Objects.Item item) {
         Gee.ArrayList<Objects.Reminder> return_value = new Gee.ArrayList<Objects.Reminder> ();
         lock (_reminders) {
-            foreach (var reminder in reminders) {
-                if (reminder.item_id == item.id) {
-                    return_value.add (reminder);
+            if (_reminders_by_item == null) {
+                _reminders_by_item = new Gee.HashMap<string, Gee.ArrayList<Objects.Reminder> > ();
+                foreach (var reminder in reminders) {
+                    var list = _reminders_by_item[reminder.item_id];
+                    if (list == null) {
+                        list = new Gee.ArrayList<Objects.Reminder> ();
+                        _reminders_by_item[reminder.item_id] = list;
+                    }
+
+                    list.add (reminder);
                 }
+            }
+
+            // A copy: callers may change the list they get.
+            var found = _reminders_by_item[item.id];
+            if (found != null) {
+                return_value.add_all (found);
             }
 
             return return_value;

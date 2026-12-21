@@ -45,8 +45,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     #endif
 
     private Gtk.Revealer description_image_revealer;
-    private Gtk.Revealer reminder_revealer;
-    private Gtk.Label reminder_count;
     private Gtk.Label deadline_label;
     private Gtk.Box deadline_box;
     private Gtk.Revealer deadline_revealer;
@@ -900,12 +898,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
-            item.update_local ();
+            Services.Store.instance ().save_item_collapsed (item);
         })] = hide_subtask_button;
 
         signals_map[show_subtasks_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
-            item.update_local ();
+            Services.Store.instance ().save_item_collapsed (item);
         })] = show_subtasks_button;
 
         signals_map[subitems.children_changes.connect (() => {
@@ -914,6 +912,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         signals_map[item.collapsed_change.connect (() => {
             subitems.reveal_child = item.collapsed;
+            show_subtasks_label.label = item.collapsed ? _ ("Hide Sub-tasks") : _ ("Show Sub-tasks");
 
             if (item.collapsed) {
                 hide_subtask_button.add_css_class ("opened");
@@ -1212,11 +1211,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     private void check_description () {
         description_image_revealer.reveal_child = !edit && item.description != null && Util.get_default ().line_break_to_space (item.description).length > 0;
-    }
-
-    private void check_reminders () {
-        reminder_count.label = item.reminders.size.to_string ();
-        reminder_revealer.reveal_child = !edit && item.reminders.size > 0;
     }
 
     private void check_deadline () {
@@ -1742,12 +1736,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (picked_item.project.source_type == SourceType.LOCAL) {
             target_item.collapsed = true;
+            Services.Store.instance ().save_item_collapsed (target_item);
             Services.Store.instance ().update_item (picked_item);
             Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
         } else if (picked_item.project.source_type == SourceType.TODOIST) {
             Services.Todoist.get_default ().move_item.begin (picked_item, "parent_id", picked_item.parent_id, (obj, res) => {
                 if (Services.Todoist.get_default ().move_item.end (res).status) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
@@ -1756,6 +1752,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
                 if (Utils.TaskUtils.google_make_subtask.end (res)) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }
@@ -1765,6 +1762,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             caldav_client.add_item.begin (picked_item, true, (obj, res) => {
                 if (caldav_client.add_item.end (res).status) {
                     target_item.collapsed = true;
+                    Services.Store.instance ().save_item_collapsed (target_item);
                     Services.Store.instance ().update_item (picked_item);
                     Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
                 }

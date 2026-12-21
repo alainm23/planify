@@ -24,6 +24,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
     protected Gtk.Revealer listbox_revealer;
     protected Gee.HashMap<string, Layouts.ItemRow> items = new Gee.HashMap<string, Layouts.ItemRow> ();
     protected Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
+    private SortedByType sorted_by;
 
     protected bool has_items {
         get {
@@ -35,11 +36,10 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
     protected abstract bool valid_item_predicate (Objects.Item item);
 
     protected void setup_listbox () {
+        read_sort_order ();
         listbox.set_sort_func ((lbrow, lbbefore) => {
             Objects.Item item1 = ((Layouts.ItemRow) lbrow).item;
             Objects.Item item2 = ((Layouts.ItemRow) lbbefore).item;
-
-            SortedByType sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
 
             return Util.get_default ().set_item_sort_func (
                     item1,
@@ -67,8 +67,13 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
         })] = Objects.Filters.Scheduled.get_default ();
 
         signal_map[Services.Settings.get_default ().settings.changed["scheduled-sort-order"].connect (() => {
+            read_sort_order ();
             listbox.invalidate_sort ();
         })] = Services.Settings.get_default ().settings;
+    }
+
+    private void read_sort_order () {
+        sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
     }
 
 #if WITH_EVOLUTION
