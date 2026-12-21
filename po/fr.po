@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
 "PO-Revision-Date: 2026-12-21 15:27+0000\n"
-"Last-Translator: bepolymathe <bepolymathe@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Babrou <barnabrou@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/fr/>\n"
 "Language: fr\n"
@@ -2663,7 +2663,7 @@ msgstr "Vérification SSL désactivée"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr ""
+msgstr "Authentification expirée"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
@@ -2724,7 +2724,7 @@ msgstr "URL d'accueil du calendrier"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:106
 msgid "Advanced"
-msgstr ""
+msgstr "Avancé"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
