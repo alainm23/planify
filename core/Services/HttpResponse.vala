@@ -27,6 +27,8 @@ public class HttpResponse {
     public string? etag { get; set; default = null; }
     // The server couldn't be reached (no network, timeout, 502/503/504).
     public bool offline { get; set; default = false; }
+    // A successful network write can still leave newer intent or an uncommitted cache.
+    internal bool keep_pending { get; set; default = false; }
     public string data { get; set; }
     public GLib.Value data_object { get; set; }
 }

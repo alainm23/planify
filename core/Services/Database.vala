@@ -1971,6 +1971,10 @@ public class Services.Database : GLib.Object {
      */
 
     public bool insert_reminder (Objects.Reminder reminder) {
+        return insert_reminder_with_restore (reminder, null);
+    }
+
+    internal bool insert_reminder_with_restore (Objects.Reminder reminder, string? restored_cache) {
         Sqlite.Statement stmt;
         string sql;
 
@@ -1979,7 +1983,7 @@ public class Services.Database : GLib.Object {
             VALUES ($id, $item_id, $type, $due, $mm_offset, $fired_at);
         """;
 
-        db.prepare_v2 (sql, sql.length, out stmt);
+        if (db.prepare_v2 (sql, sql.length, out stmt) != Sqlite.OK) return false;
         set_parameter_str (stmt, "$id", reminder.id);
         set_parameter_str (stmt, "$item_id", reminder.item_id);
         set_parameter_str (stmt, "$type", reminder.reminder_type.to_string ());
@@ -1987,13 +1991,24 @@ public class Services.Database : GLib.Object {
         set_parameter_int (stmt, "$mm_offset", reminder.mm_offset);
         set_parameter_str (stmt, "$fired_at", reminder.fired_at);
 
+        if (restored_cache != null && db.exec ("SAVEPOINT alarm_restore") != Sqlite.OK) return false;
         int result = stmt.step ();
+        bool inserted = result == Sqlite.DONE && db.changes () == 1;
+        if (restored_cache != null && (!inserted || !save_alarm_cache (reminder.item_id, restored_cache) ||
+            db.exec ("RELEASE alarm_restore") != Sqlite.OK)) {
+            db.exec ("ROLLBACK TO alarm_restore");
+            db.exec ("RELEASE alarm_restore");
+            return false;
+        }
         if (result != Sqlite.DONE) {
             warning ("Error: %d: %s", db.errcode (), db.errmsg ());
             return false;
         }
 
-        return true;
+        // Quick Add attaches to delivery before uploading, then persists this
+        // same object directly instead of inserting through Store.
+        if (inserted) reminder.saved_time = reminder.due.datetime;
+        return inserted;
     }
 
     public Gee.ArrayList<Objects.Reminder> get_reminders_collection () {
@@ -2020,6 +2035,7 @@ public class Services.Database : GLib.Object {
         return_value.reminder_type = stmt.column_text (2) == "absolute" ? ReminderType.ABSOLUTE : ReminderType.RELATIVE;
         return_value.due.update_from_json (get_due_parameter (stmt.column_text (3)));
         return_value.mm_offset = stmt.column_int (4);
+        return_value.saved_time = return_value.due.datetime;
         return_value.fired_at = stmt.column_text (5) ?? "";
         return return_value;
     }
@@ -2040,6 +2056,37 @@ public class Services.Database : GLib.Object {
         }
 
         return return_value;
+    }
+
+    private bool prepare_alarm_cache_update (string item_id, string extra_data, out Sqlite.Statement stmt) {
+        const string query = "UPDATE Items SET extra_data=$extra_data WHERE id=$id";
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return false;
+        set_parameter_str (stmt, "$id", item_id);
+        set_parameter_str (stmt, "$extra_data", extra_data);
+        return true;
+    }
+
+    internal bool save_alarm_cache (string item_id, string extra_data) {
+        Sqlite.Statement stmt;
+        return prepare_alarm_cache_update (item_id, extra_data, out stmt) &&
+            stmt.step () == Sqlite.DONE && db.changes () == 1;
+    }
+
+    // Persist the timer and its CalDAV edit together, without saving draft task fields.
+    internal bool save_reminder_change (Objects.Reminder reminder, bool remove, string? extra_data) {
+        if (extra_data == null) return remove ? delete_reminder (reminder) : update_reminder (reminder);
+
+        Sqlite.Statement stmt;
+        if (!prepare_alarm_cache_update (reminder.item_id, extra_data, out stmt)) return false;
+        if (db.exec ("SAVEPOINT alarm_edit") != Sqlite.OK) return false;
+
+        bool saved = remove ? delete_reminder (reminder) : update_reminder (reminder);
+        if (saved && db.changes () == 1 && stmt.step () == Sqlite.DONE && db.changes () == 1 &&
+            db.exec ("RELEASE alarm_edit") == Sqlite.OK) return true;
+
+        db.exec ("ROLLBACK TO alarm_edit");
+        db.exec ("RELEASE alarm_edit");
+        return false;
     }
 
     public bool update_reminder (Objects.Reminder reminder) {

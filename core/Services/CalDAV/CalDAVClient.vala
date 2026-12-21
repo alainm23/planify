@@ -289,7 +289,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         foreach (Objects.Queue q in pending) {
             bool sent = yield flush_pending_row (q);
             if (!sent) {
-                Services.LogService.get_default ().warn ("CalDAV", "Server still unreachable, keeping the remaining offline changes");
+                Services.LogService.get_default ().warn ("CalDAV", "Keeping pending changes for the next sync");
                 break;
             }
 
@@ -396,7 +396,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             response = yield put_item (item, true, false);
         }
 
-        if (response.offline) {
+        if (response.offline || response.keep_pending) {
             return false;
         }
 
@@ -940,8 +940,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                         string old_parent_id = item.parent_id;
                         bool old_checked = item.checked;
 
-                        item.update_from_vtodo (vtodo_content, url);
-                        item.extra_data = Util.generate_extra_data (url, etag, vtodo_content);
+                        item.update_from_vtodo (vtodo_content, url, etag);
                         item.project_id = project.id;
                         Services.Store.instance ().update_item (item);
 
@@ -1417,15 +1416,47 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         return yield put_item (item, update, true);
     }
 
+    private Objects.Item put_owner (Objects.Item item) {
+        var stored = Services.Store.instance ().get_item (item.id);
+        return stored != null && stored.project_id == item.project_id ? stored : item;
+    }
+
+    private bool acknowledge_item_put (Objects.Item item, Objects.Item owner, uint64 version,
+                                       string url, string etag, string body, Json.Object? sent) {
+        var current = Utils.CalDAVAlarms.owns_alarms (owner) ? Utils.CalDAVAlarms.changes (owner.extra_data) : null;
+        // A REPORT observed while this PUT was in flight owns the newer cache.
+        if (owner.caldav_cache_version != version) {
+            if (item != owner) item.extra_data = owner.extra_data;
+            return current == null;
+        }
+        var extra = Utils.CalDAVAlarms.acknowledge (url, etag, body, sent, current);
+        if ((sent != null || current != null) && !Services.Database.get_default ().save_alarm_cache (item.id, extra)) {
+            warning ("Could not persist the acknowledged CalDAV alarm cache for task %s", item.id);
+            return false;
+        }
+        owner.extra_data = extra;
+        owner.caldav_cache_version++;
+        item.extra_data = extra;
+        return Utils.CalDAVAlarms.changes (extra) == null;
+    }
+
     // allow_offline lives here and not in add_item: an extra default parameter there
     // would take the callback of add_item.begin (item, true, callback) calls.
     private async HttpResponse put_item (Objects.Item item, bool update, bool allow_offline) {
+        var owner = put_owner (item);
+        uint64 before_wait = owner.caldav_cache_version;
+        yield owner.acquire_caldav_put ();
+        uint64 version = owner.caldav_cache_version;
+        if (item != owner && version != before_wait) item.extra_data = owner.extra_data;
         // A task created offline has no url yet: its first upload is a creation.
         update = update && item.ical_url != "";
 
         Services.LogService.get_default ().info ("CalDAV", update ? "Updating item" : "Adding item");
         var url = update ? item.ical_url : GLib.Path.build_path ("/", item.project.calendar_url, "%s.ics".printf (item.id));
+        bool scoped = Utils.CalDAVAlarms.owns_alarms (owner);
+        var sent_alarms = scoped ? Utils.CalDAVAlarms.changes (item.extra_data) : null;
         var body = item.to_vtodo ();
+        if (scoped) owner.alarm_put_sources = Utils.CalDAVAlarms.written_sources (item, body, sent_alarms);
 
         // NO_CONTENT on a creation too: a retry of an upload the server got, but whose
         // answer was lost (timeout), overwrites the same resource.
@@ -1441,9 +1472,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 headers.insert ("If-Match", item.etag);
             }
             var result = yield send_request ("PUT", url, "text/calendar", body, null, null, expected, headers);
-            item.extra_data = Util.generate_extra_data (url, result.etag ?? "", body);
-            // The current state is on the server: an upload kept from before isn't needed.
-            Services.Database.get_default ().remove_queue ("%s-%s".printf (PENDING_PUT, item.id));
+            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms);
+            if (!response.keep_pending) Services.Database.get_default ().remove_queue ("%s-%s".printf (PENDING_PUT, item.id));
             response.status = true;
         } catch (Error e) {
             if (is_offline_error (e)) {
@@ -1462,6 +1492,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 Services.LogService.get_default ().error ("CalDAV", "Failed to %s item: %s".printf (update ? "update" : "add", e.message));
                 set_request_error (response, e);
             }
+        } finally {
+            owner.release_caldav_put ();
         }
 
         return response;
@@ -1495,11 +1527,19 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             return yield add_item (item);
         }
 
+        var owner = put_owner (item);
+        uint64 before_wait = owner.caldav_cache_version;
+        yield owner.acquire_caldav_put ();
+        uint64 version = owner.caldav_cache_version;
+        if (item != owner && version != before_wait) item.extra_data = owner.extra_data;
         Services.LogService.get_default ().info ("CalDAV", "Completing item");
         string url = item.ical_url;
         string uid = item.id;
         bool completing = item.checked;
+        bool scoped = Utils.CalDAVAlarms.owns_alarms (owner);
+        var sent_alarms = scoped ? Utils.CalDAVAlarms.changes (item.extra_data) : null;
         var body = item.to_vtodo ();
+        if (scoped) owner.alarm_put_sources = Utils.CalDAVAlarms.written_sources (item, body, sent_alarms);
 
         HttpResponse response = new HttpResponse ();
 
@@ -1510,7 +1550,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 headers.insert ("If-Match", item.etag);
             }
             var result = yield send_request ("PUT", url, "text/calendar", body, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED, Soup.Status.OK }, headers);
-            item.extra_data = Util.generate_extra_data (url, result.etag ?? "", body);
+            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms);
             response.status = true;
         } catch (Error e) {
             // The first line is the request failure; the rest is arbitrary server text.
@@ -1534,6 +1574,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 Services.LogService.get_default ().error ("CalDAV", "Failed to complete item: %s".printf (e.message));
                 set_request_error (response, e);
             }
+        } finally {
+            owner.release_caldav_put ();
         }
 
         return response;
@@ -1563,7 +1605,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
 
         try {
             yield send_request ("MOVE", item.ical_url, "", null, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED }, headers);
-            item.extra_data = Util.generate_extra_data (destination, "", item.calendar_data);
+            item.extra_data = Utils.CalDAVAlarms.recache (destination, "", item.calendar_data,
+                Utils.CalDAVAlarms.changes (item.extra_data));
+            item.caldav_cache_version++;
             response.status = true;
         } catch (Error e) {
             if (e is GLib.IOError.NOT_CONNECTED) {

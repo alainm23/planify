@@ -221,6 +221,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
         if (Services.Store.instance ().get_project (item.project_id) == null) {
             var project = new Objects.Project ();
             project.id = item.project_id;
+            project.backend_type = SourceType.CALDAV;
             Services.Store.instance ().insert_project (project);
         }
         Services.Store.instance ().insert_item (item);
@@ -369,7 +370,725 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpstr (persisted[0].id, CompareOperator.EQ, reminder.id);
     }
 
+    private const string REPORT_URL = "https://example.invalid/alarm-report/";
+    private const string REPORT_ETAG = "\"report\"";
+
+    // Replace only the transport: fetch parses the multistatus and performs the
+    // production upsert; add_item generates the real outgoing PUT body.
+    private class AlarmReportClient : Services.CalDAV.CalDAVClient {
+        private string response_xml = "";
+        private string put_body = "";
+        private int reports;
+        private int puts;
+        private string expected_match = REPORT_ETAG;
+        public delegate void DuringPut ();
+        public DuringPut? during_put;
+        public string last_put { get { return put_body; } }
+        public int put_count { get { return puts; } }
+        private bool creating;
+
+        public string uid;
+
+        public AlarmReportClient (string uid) {
+            base (new Soup.Session (), "https://example.invalid/", "", "");
+            this.uid = uid;
+        }
+
+        protected override async HttpResponse send_request (string method, string url, string content_type,
+                string? body, string? depth, GLib.Cancellable? cancellable, Soup.Status[] expected_statuses,
+                HashTable<string,string>? extra_headers = null) throws Error {
+            if (method == "REPORT") {
+                assert_cmpstr (url, CompareOperator.EQ, REPORT_URL);
+                assert_cmpstr (depth, CompareOperator.EQ, "1");
+                assert_true (body.contains ("calendar-query"));
+                assert_cmpint (expected_statuses[0], CompareOperator.EQ, Soup.Status.MULTI_STATUS);
+                reports++;
+                return new HttpResponse () { status = true, http_code = 207, data = response_xml };
+            }
+            assert_cmpstr (method, CompareOperator.EQ, "PUT");
+            assert_true (url == REPORT_URL + uid + ".ics" || (!creating && url == REPORT_URL + "task.ics"));
+            assert_cmpstr (content_type, CompareOperator.EQ, "text/calendar");
+            if (creating) assert_null (extra_headers);
+            else {
+                assert_nonnull (extra_headers);
+                assert_cmpstr (extra_headers.lookup ("If-Match"), CompareOperator.EQ, expected_match);
+            }
+            assert_true (body.contains ("SUMMARY:Edited task"));
+            puts++;
+            put_body = body;
+            if (during_put != null) during_put ();
+            return new HttpResponse () { status = true, http_code = 204, etag = "\"saved\"" };
+        }
+
+        public void receive (Objects.Project project, string payload, string etag = REPORT_ETAG) {
+            // XML character references preserve calendar-data CRLF through XML decoding.
+            string escaped = Markup.escape_text (payload).replace ("\r", "&#13;");
+            response_xml = "<d:multistatus xmlns:d='DAV:' xmlns:c='urn:ietf:params:xml:ns:caldav'><d:response>" +
+                "<d:href>/alarm-report/task.ics</d:href><d:propstat><d:prop><d:getetag>" + etag +
+                "</d:getetag><c:calendar-data>" + escaped + "</c:calendar-data></d:prop>" +
+                "<d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>";
+            int before = reports;
+            bool done = false;
+            fetch_items_for_project.begin (project, new Cancellable (), null, (obj, res) => {
+                try {
+                    fetch_items_for_project.end (res);
+                } catch (Error e) {
+                    error ("Fake REPORT failed: %s", e.message);
+                }
+                done = true;
+            });
+            while (!done) MainContext.default ().iteration (true);
+            assert_cmpint (reports, CompareOperator.EQ, before + 1);
+        }
+
+        public string save (Objects.Item persisted, bool create = false) {
+            creating = create;
+            int before = puts;
+            HttpResponse? response = null;
+            expected_match = persisted.etag;
+            persisted.content = "Edited task";
+            add_item.begin (persisted, !create, (obj, res) => { response = add_item.end (res); });
+            while (response == null) MainContext.default ().iteration (true);
+            assert_true (response.status && !response.offline);
+            assert_cmpint (puts, CompareOperator.EQ, before + 1);
+            expected_match = persisted.etag;
+            creating = false;
+            return put_body;
+        }
+    }
+
+    private Objects.Project report_project () {
+        ScratchDatabase.open ();
+        var store = Services.Store.instance ();
+        var project = store.get_project ("alarm-report-project");
+        if (project == null) {
+            var source = new Objects.Source () { id = "alarm-report-source", source_type = SourceType.CALDAV };
+            source.data = new Objects.SourceCalDAVData () { server_url = "https://example.invalid/" };
+            store.insert_source (source);
+            project = new Objects.Project () { id = "alarm-report-project", source_id = source.id,
+                backend_type = SourceType.CALDAV, calendar_url = REPORT_URL };
+            store.insert_project (project);
+        }
+        return project;
+    }
+
+    private Objects.Item reload_report_item (AlarmReportClient client, string payload, int timers) {
+        var db = Services.Database.get_default ();
+        var item = db.get_item_by_id (client.uid);
+        assert_cmpstr (item.id, CompareOperator.EQ, client.uid);
+        assert_true (item != Services.Store.instance ().get_item (client.uid));
+        assert_cmpstr (item.calendar_data, CompareOperator.EQ, payload);
+        assert_cmpstr (item.etag, CompareOperator.EQ, REPORT_ETAG);
+        assert_cmpint (db.get_reminders_by_item_id (client.uid).size, CompareOperator.EQ, timers);
+        return item;
+    }
+
+    private string report_calendar (AlarmReportClient client, string alarms) {
+        return with_uid (calendar (alarms), client.uid);
+    }
+
+    private string report_alarm (string stamp, string description, string metadata = "") {
+        return "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:" + description + "\r\n" + metadata +
+            "TRIGGER;VALUE=DATE-TIME:" + stamp + "\r\nEND:VALARM\r\n";
+    }
+
+    private int outgoing_alarm_count (string body) {
+        var todo = ICal.Parser.parse_string (body).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        return (int) todo.count_components (ICal.ComponentKind.VALARM_COMPONENT);
+    }
+
+    private void test_report_fold_survives_outgoing_save () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-fold-survives-outgoing-save");
+        // A relative alarm is already serialized: changing its fold here is a
+        // byte-fidelity failure independent of dropping an absolute component.
+        string alarm = "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Pa\r\n st\r\n" +
+            "TRIGGER:-PT15M\r\nEND:VALARM\r\n";
+        string payload = report_calendar (client, "DTSTART:20990102T120000Z\r\n" + alarm);
+        client.receive (project, payload);
+        string first = client.save (reload_report_item (client, payload, 0));
+        string update = payload.replace ("SUMMARY:Task", "SUMMARY:Server update");
+        client.receive (project, update);
+        string second = client.save (reload_report_item (client, update, 0));
+        assert_cmpint (outgoing_alarm_count (first), CompareOperator.EQ, 1);
+        assert_cmpint (outgoing_alarm_count (second), CompareOperator.EQ, 1);
+        Test.message ("REPORT insert and update retain exact decoded payload in SQLite; PUT fold: insert=%s; update=%s; unfolded insert=%s; unfolded update=%s",
+            first.contains ("DESCRIPTION:Pa\r\n st\r\n").to_string (),
+            second.contains ("DESCRIPTION:Pa\r\n st\r\n").to_string (),
+            first.contains ("DESCRIPTION:Past\r\n").to_string (),
+            second.contains ("DESCRIPTION:Past\r\n").to_string ());
+        assert_true (first.contains ("DESCRIPTION:Pa\r\n st\r\n"));
+        assert_true (second.contains ("DESCRIPTION:Pa\r\n st\r\n"));
+    }
+
+    private void test_report_duplicate_metadata_survives_outgoing_save () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-duplicate-metadata-survives-outgoing-save");
+        string first = report_alarm ("20990102T100000Z", "First alarm", "X-SPLIT-META:first\r\n");
+        string second = report_alarm ("20990102T100000Z", "Second alarm", "X-SPLIT-META:second\r\n");
+        string payload = report_calendar (client, first + second);
+        client.receive (project, payload);
+        string body = client.save (reload_report_item (client, payload, 1));
+        Test.message ("2 definitions in SQLite cache, 1 delivery row; outgoing components=%d; first metadata=%s; second metadata=%s",
+            outgoing_alarm_count (body), body.contains ("X-SPLIT-META:first").to_string (),
+            body.contains ("X-SPLIT-META:second").to_string ());
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+        assert_true (body.contains (first));
+        assert_true (body.contains (second));
+        client.receive (project, body);
+        string repeated = client.save (reload_alarm_rows (client, body, 1));
+        assert_true (repeated.contains (first + second));
+        assert_cmpint (outgoing_alarm_count (repeated), CompareOperator.EQ, 2);
+    }
+
+    private void test_report_past_alarm_survives_outgoing_save () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-past-alarm-survives-outgoing-save");
+        string alarm = report_alarm ("20000102T100000Z", "Past alarm");
+        string payload = report_calendar (client, alarm);
+        client.receive (project, payload);
+        string body = client.save (reload_report_item (client, payload, 0));
+        Test.message ("Past alarm bytes in SQLite cache with 0 timers; outgoing components=%d", outgoing_alarm_count (body));
+        assert_true (body.contains (alarm));
+    }
+
+    private void test_report_past_alarm_distinguishes_explicit_deletion () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-past-alarm-distinguishes-explicit-deletion");
+        var store = Services.Store.instance ();
+        var trigger = new GLib.DateTime.now_utc ().add_seconds (4);
+        string payload = report_calendar (client, report_alarm (trigger.format ("%Y%m%dT%H%M%SZ"), "Alarm"));
+        client.receive (project, payload);
+        reload_report_item (client, payload, 1);
+        store.get_item (client.uid).reminders[0].delete ();
+        while (new GLib.DateTime.now_utc ().compare (trigger) <= 0) GLib.Thread.usleep (20 * 1000);
+        var deleted = reload_report_item (client, payload, 0);
+        string deleted_cache = deleted.extra_data;
+        string deleted_body = client.save (deleted);
+
+        // Start the alternate history with an empty task slot and the same wire
+        // resource, now past. No prior deletion history is present in this import.
+        store.delete_item (store.get_item (client.uid));
+        assert_null (store.get_item (client.uid));
+        client.receive (project, payload);
+        var untouched = reload_report_item (client, payload, 0);
+        string untouched_body = client.save (untouched);
+        Test.message ("Same raw calendar_data and 0 timers; outgoing alarms: deleted=%d; imported past=%d; delete journal=%s",
+            outgoing_alarm_count (deleted_body), outgoing_alarm_count (untouched_body),
+            deleted_cache.contains ("alarm-changes").to_string ());
+        assert_cmpint (outgoing_alarm_count (deleted_body), CompareOperator.EQ, 0);
+        assert_cmpint (outgoing_alarm_count (untouched_body), CompareOperator.EQ, 1);
+        assert_true (deleted_cache.contains ("alarm-changes"));
+        assert_false (untouched.extra_data.contains ("alarm-changes"));
+    }
+
+    private Objects.Item reload_alarm_rows (AlarmReportClient client, string payload, int count) {
+        var store = Services.Store.instance ();
+        var db = Services.Database.get_default ();
+        var saved = db.get_reminders_by_item_id (client.uid);
+        var current = store.get_item (client.uid).reminders;
+        assert_cmpint (current.size, CompareOperator.EQ, saved.size);
+        // Evict the in-memory instances in this fixture only. Register the
+        // SQLite instances through Store so its reminder index is invalidated.
+        store.reminders.remove_all (current);
+        foreach (var timer in saved) store.register_reminder (timer);
+        return reload_report_item (client, payload, count);
+    }
+
+    private void test_report_folded_reschedule_survives_reload_and_two_saves () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-folded-reschedule");
+        string alarm = "BEGIN:VALARM\r\nUID:folded-alarm\r\n" +
+            "TRIG\r\n\tGER;X-KEEP=example;VALUE=DATE-\r\n TIME:20990102T\r\n 100000Z\r\n" +
+            "ACTION:DISPLAY\r\nDESCRIPTION:Server message\r\nX-KEEP:20990102T100000Z\r\nEND:VALARM\r\n";
+        string other = report_alarm ("20000102T070000Z", "Past", "X-KEEP:past\r\n");
+        string payload = report_calendar (client, alarm + other);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var timer = item.reminders[0];
+        item.content = "Unsaved draft";
+        timer.due.date = "2099-01-02T13:00:00Z";
+        store.update_reminder (timer);
+        timer.due.date = "2099-01-02T14:00:00Z";
+        store.update_reminder (timer);
+        var reloaded = reload_alarm_rows (client, payload, 1);
+        assert_cmpstr (reloaded.content, CompareOperator.EQ, "Task");
+        assert_true (timer != reloaded.reminders[0]);
+        assert_cmpstr (reloaded.reminders[0].datetime.to_utc ().format ("%T"), CompareOperator.EQ, "14:00:00");
+        client.receive (project, payload);
+        reloaded = reload_alarm_rows (client, payload, 1);
+        string expected = alarm.replace (" 100000Z\r\n", " 140000Z\r\n") + other;
+        for (int save = 0; save < 2; save++) {
+            string body = client.save (reloaded);
+            assert_true (body.contains (expected));
+            assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+            client.receive (project, body);
+            assert_cmpint (store.get_item (client.uid).reminders.size, CompareOperator.EQ, 1);
+            assert_cmpstr (store.get_item (client.uid).reminders[0].id, CompareOperator.EQ, timer.id);
+            reloaded = reload_alarm_rows (client, body, 1);
+        }
+        assert_false (reloaded.extra_data.contains ("alarm-changes"));
+    }
+
+    private void test_report_pending_delete_survives_old_report () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-delete-replay");
+        string alarm = report_alarm ("20990102T100000Z", "Delete me", "UID:tracked\r\n");
+        string survivor = report_alarm ("20990102T150000Z", "Keep me", "UID:survivor\r\n");
+        string payload = report_calendar (client, alarm + survivor);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 2);
+        foreach (var timer in item.reminders) {
+            if (timer.datetime.to_utc ().get_hour () == 10) timer.delete ();
+        }
+        reload_alarm_rows (client, payload, 1);
+        // Old server data may be read before a PUT has published the removal.
+        // The server may reorder properties without changing the definition.
+        string reordered = alarm.replace ("DESCRIPTION:Delete me\r\nUID:tracked\r\n",
+            "UID:tracked\r\nDESCRIPTION:Delete me\r\n");
+        assert_cmpstr (reordered, CompareOperator.NE, alarm);
+        string replay = report_calendar (client, reordered + survivor);
+        client.receive (project, replay);
+        var reloaded = reload_alarm_rows (client, replay, 1);
+        for (int save = 0; save < 2; save++) {
+            string body = client.save (reloaded);
+            assert_true (body.contains (survivor));
+            assert_false (body.contains (alarm));
+            assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+            client.receive (project, body);
+            reloaded = reload_alarm_rows (client, body, 1);
+        }
+        // The acknowledged prior delete must not affect a later fresh definition.
+        string fresh = report_calendar (client, alarm.replace ("Delete me", "New definition") + survivor);
+        client.receive (project, fresh);
+        assert_true (client.save (reload_alarm_rows (client, fresh, 2)).contains ("DESCRIPTION:New definition"));
+    }
+
+    private void test_report_timer_cleanup_is_not_an_alarm_edit () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-cleanup");
+        string alarm = report_alarm ("20990102T100000Z", "Keep its definition", "X-KEEP:yes\r\n");
+        string payload = report_calendar (client, alarm);
+        client.receive (project, payload);
+        var item = Services.Store.instance ().get_item (client.uid);
+        var timer = item.reminders[0];
+        timer.fired_at = timer.datetime.to_string ();
+        Services.Store.instance ().update_reminder (timer);
+        assert_true (reload_alarm_rows (client, payload, 1).reminders[0].has_fired);
+        var empty = ICal.Parser.parse_string (report_calendar (client, ""));
+        item.sync_reminders_from_vtodo (empty.get_first_component (ICal.ComponentKind.VTODO_COMPONENT));
+        var reloaded = reload_alarm_rows (client, payload, 0);
+        assert_false (reloaded.extra_data.contains ("alarm-changes"));
+        assert_true (client.save (reloaded).contains (alarm));
+        // A genuine removal by the server, unlike timer cleanup, removes the definition.
+        string without_alarm = report_calendar (client, "");
+        client.receive (project, without_alarm);
+        assert_cmpint (outgoing_alarm_count (client.save (reload_alarm_rows (client, without_alarm, 0))), CompareOperator.EQ, 0);
+    }
+
+    private void test_report_ambiguous_timer_does_not_remove_duplicates () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-ambiguous-delete");
+        string first = report_alarm ("20990102T100000Z", "One", "UID:one\r\n");
+        string second = report_alarm ("20990102T100000Z", "Two", "UID:two\r\n");
+        string payload = report_calendar (client, first + second);
+        client.receive (project, payload);
+        reload_report_item (client, payload, 1);
+        Services.Store.instance ().get_item (client.uid).reminders[0].delete ();
+        string body = client.save (reload_alarm_rows (client, payload, 0));
+        assert_true (body.contains (first + second));
+    }
+
+    private void test_report_alarm_edit_rolls_back_if_task_write_fails () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-alarm-rollback");
+        string payload = report_calendar (client, report_alarm ("20990102T100000Z", "Rollback"));
+        client.receive (project, payload);
+        var item = Services.Store.instance ().get_item (client.uid);
+        string original = item.extra_data;
+        Sqlite.Database db;
+        assert_cmpint (Sqlite.Database.open (ScratchDatabase.path (), out db), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (db.exec ("CREATE TRIGGER reject_alarm_edit BEFORE UPDATE OF extra_data ON Items " +
+            "WHEN OLD.id = 'report-alarm-rollback' BEGIN SELECT RAISE(IGNORE); END;"), CompareOperator.EQ, Sqlite.OK);
+        var timer = item.reminders[0];
+        timer.due.date = "2099-01-02T14:00:00Z";
+        Services.Store.instance ().update_reminder (timer);
+        assert_cmpstr (timer.datetime.to_utc ().format ("%T"), CompareOperator.EQ, "10:00:00");
+        timer.delete ();
+        assert_cmpint (db.exec ("DROP TRIGGER reject_alarm_edit"), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        assert_cmpstr (reload_alarm_rows (client, payload, 1).extra_data, CompareOperator.EQ, original);
+    }
+
+    private void test_report_delete_during_put_survives_acknowledgment () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-delete-during-put");
+        string original = report_alarm ("20990102T100000Z", "Move then delete", "UID:tracked\r\n");
+        string payload = report_calendar (client, original);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var db = Services.Database.get_default ();
+        var item = store.get_item (client.uid);
+        var timer = item.reminders[0];
+        timer.due.date = "2099-01-02T14:00:00Z";
+        store.update_reminder (timer);
+        client.during_put = () => { timer.delete (); };
+        string first = client.save (item);
+        client.during_put = null;
+        assert_true (first.contains (original.replace ("100000Z", "140000Z")));
+
+        // Read back before the ordinary task-save callback could run.
+        var reloaded = db.get_item_by_id (client.uid);
+        assert_cmpint (db.get_reminders_by_item_id (client.uid).size, CompareOperator.EQ, 0);
+        assert_cmpint (outgoing_alarm_count (client.save (item)), CompareOperator.EQ, 0);
+        assert_cmpstr (reloaded.calendar_data, CompareOperator.EQ, first);
+        assert_cmpint (outgoing_alarm_count (client.save (reloaded)), CompareOperator.EQ, 0);
+    }
+
+    private void test_report_owned_offset_moves_without_editing_legacy_alarm () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-owned-offset");
+        string legacy = report_alarm ("20990102T100000Z", "UID-less server alarm");
+        string payload = report_calendar (client, "DUE:20990102T120000Z\r\n" + legacy);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var offset = new Objects.Reminder () { id = "report-owned-offset-row", item_id = item.id,
+            reminder_type = ReminderType.RELATIVE, mm_offset = 10 };
+        store.insert_reminder (offset);
+        string first = client.save (reload_alarm_rows (client, payload, 2));
+        assert_true (first.contains ("UID:report-owned-offset-row\r\n"));
+        assert_true (first.contains ("TRIGGER;VALUE=DATE-TIME:20990102T115000Z\r\n"));
+        client.receive (project, first);
+        var reloaded = reload_alarm_rows (client, first, 2);
+        reloaded.due.date = "2099-01-03T12:00:00Z";
+        string moved = client.save (reloaded);
+        assert_true (moved.contains (legacy));
+        assert_true (moved.contains ("TRIGGER;VALUE=DATE-TIME:20990103T115000Z\r\n"));
+        assert_false (moved.contains ("20990102T115000Z"));
+        client.receive (project, moved);
+        store.get_reminder (offset.id).delete ();
+        string final_body = client.save (reload_alarm_rows (client, moved, 1));
+        assert_true (final_body.contains (legacy));
+        assert_cmpint (outgoing_alarm_count (final_body), CompareOperator.EQ, 1);
+    }
+
+    private Objects.Reminder new_report_timer (AlarmReportClient client, string label = "new-timer") {
+        var timer = new Objects.Reminder () { id = client.uid + "-" + label, item_id = client.uid };
+        timer.due.date = "2099-01-02T10:00:00Z";
+        return timer;
+    }
+
+    private void test_delete_survives_report_echo_before_put_ack () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-echo-before-ack");
+        client.receive (project, report_calendar (client, report_alarm ("20990102T100000Z", "Move then delete")));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var timer = item.reminders[0];
+        timer.due.date = "2099-01-02T14:00:00Z";
+        store.update_reminder (timer);
+        int echo_timers = -1;
+        string? echo = null;
+        client.during_put = () => {
+            timer.delete ();
+            echo = client.last_put.replace ("SUMMARY:Edited task", "SUMMARY:Newer report");
+            client.receive (project, echo, "\"echo\"");
+            echo_timers = item.reminders.size;
+        };
+        string sent = client.save (item);
+        client.during_put = null;
+        assert_true (sent.contains ("20990102T140000Z"));
+        assert_cmpint (echo_timers, CompareOperator.EQ, 0);
+        var db = Services.Database.get_default ();
+        var reloaded = db.get_item_by_id (client.uid);
+        assert_cmpstr (reloaded.calendar_data, CompareOperator.EQ, echo);
+        assert_cmpstr (reloaded.etag, CompareOperator.EQ, "\"echo\"");
+        assert_cmpstr (item.etag, CompareOperator.EQ, "\"echo\"");
+        assert_cmpint (outgoing_alarm_count (client.save (reloaded)), CompareOperator.EQ, 0);
+    }
+
+    private void test_put_ack_does_not_replace_newer_report () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-newer-than-ack");
+        client.receive (project, report_calendar (client, ""));
+        var item = Services.Store.instance ().get_item (client.uid);
+        string newer = report_calendar (client, report_alarm ("20990102T150000Z", "Server added"));
+        client.during_put = () => { client.receive (project, newer, "\"newer\""); };
+        client.save (item);
+        client.during_put = null;
+        assert_cmpstr (item.calendar_data, CompareOperator.EQ, newer);
+        assert_cmpstr (item.etag, CompareOperator.EQ, "\"newer\"");
+        var db = Services.Database.get_default ();
+        assert_cmpstr (db.get_item_by_id (client.uid).etag, CompareOperator.EQ, "\"newer\"");
+        assert_true (client.save (item).contains ("DESCRIPTION:Server added"));
+    }
+
+    private void test_put_waits_for_previous_upload () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-serialized-put");
+        client.receive (project, report_calendar (client, ""));
+        var item = Services.Store.instance ().get_item (client.uid);
+        int during_first = -1;
+        bool second_done = false;
+        client.during_put = () => {
+            client.during_put = null;
+            client.add_item.begin (item, true, (obj, res) => {
+                assert_true (client.add_item.end (res).status);
+                second_done = true;
+            });
+            during_first = client.put_count;
+        };
+        client.save (item);
+        assert_cmpint (during_first, CompareOperator.EQ, 1);
+        while (!second_done) MainContext.default ().iteration (true);
+        assert_cmpint (client.put_count, CompareOperator.EQ, 2);
+    }
+
+    private void test_failed_ack_cache_write_keeps_edit () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-ack-cache-failure");
+        client.receive (project, report_calendar (client, report_alarm ("20990102T100000Z", "Pending removal")));
+        var item = Services.Store.instance ().get_item (client.uid);
+        item.reminders[0].delete ();
+        string pending = item.extra_data;
+        var storage = Services.Database.get_default ();
+        var queued = new Objects.Queue () { uuid = "caldav_put-" + item.id, query = "caldav_put",
+            object_id = item.id, source_id = project.source_id, args = "" };
+        storage.insert_queue (queued);
+        Sqlite.Database db;
+        assert_cmpint (Sqlite.Database.open (ScratchDatabase.path (), out db), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (db.exec ("CREATE TRIGGER reject_alarm_ack BEFORE UPDATE OF extra_data ON Items " +
+            "WHEN OLD.id = 'report-ack-cache-failure' BEGIN SELECT RAISE(IGNORE); END;"), CompareOperator.EQ, Sqlite.OK);
+        Test.expect_message (null, LogLevelFlags.LEVEL_WARNING, "*acknowledged CalDAV alarm cache*");
+        item.content = "Edited task";
+        bool done = false;
+        client.flush_pending.begin (project.source, (obj, res) => {
+            client.flush_pending.end (res);
+            done = true;
+        });
+        while (!done) MainContext.default ().iteration (true);
+        Test.assert_expected_messages ();
+        assert_cmpint (db.exec ("DROP TRIGGER reject_alarm_ack"), CompareOperator.EQ, Sqlite.OK);
+        assert_cmpint (client.put_count, CompareOperator.EQ, 1);
+        assert_cmpint (outgoing_alarm_count (client.last_put), CompareOperator.EQ, 0);
+        assert_cmpstr (item.extra_data, CompareOperator.EQ, pending);
+        assert_cmpstr (storage.get_item_by_id (item.id).extra_data, CompareOperator.EQ, pending);
+        assert_true (storage.get_all_queue (project.source_id).any_match ((row) => row.uuid == queued.uuid));
+        storage.remove_queue (queued.uuid);
+    }
+
+    private void check_first_emission_edit (bool remove) {
+        var project = report_project ();
+        var client = new AlarmReportClient (remove ? "first-emission-delete" : "first-emission-move");
+        client.receive (project, report_calendar (client, ""));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var timer = new_report_timer (client);
+        store.insert_reminder (timer);
+        client.during_put = () => {
+            if (remove) {
+                timer.delete ();
+                client.receive (project, client.last_put, "\"first-echo\"");
+            } else {
+                timer.due.date = "2099-01-02T14:00:00Z";
+                store.update_reminder (timer);
+            }
+        };
+        string first = client.save (item);
+        client.during_put = null;
+        assert_true (first.contains ("20990102T100000Z"));
+        var reloaded = Services.Database.get_default ().get_item_by_id (item.id);
+        string second = client.save (reloaded);
+        assert_false (second.contains ("20990102T100000Z"));
+        assert_cmpint (outgoing_alarm_count (second), CompareOperator.EQ, remove ? 0 : 1);
+        if (!remove) assert_true (second.contains ("20990102T140000Z"));
+        assert_true (first.contains ("UID:" + timer.id + "\r\n"));
+    }
+
+    private void test_first_emission_deleted_before_ack () { check_first_emission_edit (true); }
+    private void test_first_emission_moved_before_ack () { check_first_emission_edit (false); }
+
+    private class QuickAddReportItem : Objects.Item {
+        private AlarmReportClient client;
+
+        public QuickAddReportItem (AlarmReportClient client) {
+            this.client = client;
+        }
+
+        protected override Services.CalDAV.CalDAVClient recurring_caldav_client () {
+            return client;
+        }
+    }
+
+    private void check_direct_insert_edit (bool remove) {
+        var project = report_project ();
+        var client = new AlarmReportClient (remove ? "quick-add-direct-delete" : "quick-add-direct-shift");
+        var item = new QuickAddReportItem (client) { id = client.uid, project_id = project.id, content = "Task" };
+        // The real picker hands Quick Add local times, not UTC wall times.
+        item.due.date = new GLib.DateTime.utc (2099, 1, 2, 12, 0, 0).to_local ().to_string ();
+        item.due.is_recurring = true;
+        item.due.recurrency_type = RecurrencyType.EVERY_DAY;
+        item.due.recurrency_interval = 1;
+        var store = Services.Store.instance ();
+        var db = Services.Database.get_default ();
+        var timer = new_report_timer (client);
+        timer.due.date = timer.datetime.to_local ().to_string ();
+        // Quick Add attaches the row to delivery before the first upload and
+        // only afterward inserts the item and persists the same row directly.
+        store.register_reminder (timer);
+        string sent = client.save (item, true);
+        assert_true (sent.contains ("20990102T100000Z"));
+        store.insert_item (item);
+        assert_true (db.insert_reminder (timer));
+        string body;
+        if (remove) {
+            timer.delete ();
+            body = client.save (item);
+        } else {
+            bool done = false;
+            item.update_next_recurrency.begin ((obj, res) => {
+                assert_nonnull (item.update_next_recurrency.end (res));
+                done = true;
+            });
+            while (!done) MainContext.default ().iteration (true);
+            body = client.last_put;
+        }
+        assert_false (body.contains ("20990102T100000Z"));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, remove ? 0 : 1);
+        if (!remove) assert_true (body.contains ("20990103T100000Z"));
+    }
+
+    private void test_quick_add_direct_delete_before_reload () { check_direct_insert_edit (true); }
+    private void test_quick_add_direct_shift_before_reload () { check_direct_insert_edit (false); }
+
+    private void test_report_reordered_parameters_keep_pending_delete () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-reordered-param-delete");
+        string alarm = report_alarm ("20990102T100000Z", "Metadata").replace ("DESCRIPTION:",
+            "DESCRIPTION;LANGUAGE=en;X-MODE=test:");
+        string data = report_calendar (client, alarm);
+        client.receive (project, data);
+        Services.Store.instance ().get_item (client.uid).reminders[0].delete ();
+        string newer = data.replace ("LANGUAGE=en;X-MODE=test", "X-MODE=test;LANGUAGE=en");
+        client.receive (project, newer);
+        var reloaded = reload_report_item (client, newer, 0);
+        assert_cmpint (outgoing_alarm_count (client.save (reloaded)), CompareOperator.EQ, 0);
+    }
+
+    private void test_report_delete_readd_restores_original_definition () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-delete-readd");
+        string original = report_alarm ("20990102T100000Z", "Keep original", "UID:server-alarm\r\nX-KEEP:original\r\n");
+        string payload = report_calendar (client, original);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        item.reminders[0].delete ();
+        assert_cmpint (outgoing_alarm_count (item.to_vtodo ()), CompareOperator.EQ, 0);
+        var restored = new_report_timer (client);
+        store.insert_reminder (restored);
+        assert_false (reload_alarm_rows (client, payload, 1).extra_data.contains ("alarm-changes"));
+        assert_true (item.to_vtodo ().contains (original));
+        restored.due.date = "2099-01-02T14:00:00Z";
+        store.update_reminder (restored);
+        assert_true (client.save (item).contains (original.replace ("100000Z", "140000Z")));
+    }
+
+    private void test_adjacent_report_moves_preserve_definition_identity () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-adjacent-moves");
+        string first = report_alarm ("20990102T100000Z", "One", "UID:one\r\nX-KEEP:first\r\n");
+        string second = report_alarm ("20990102T110000Z", "Two", "UID:two\r\nX-KEEP:second\r\n");
+        string payload = report_calendar (client, first + second);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        foreach (var timer in store.get_item (client.uid).reminders) {
+            timer.due.date = timer.datetime.add_hours (1).to_string ();
+            store.update_reminder (timer);
+        }
+        string body = client.save (reload_alarm_rows (client, payload, 2));
+        assert_true (body.contains (first.replace ("100000Z", "110000Z") + second.replace ("110000Z", "120000Z")));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+    }
+
+    private void test_batch_report_reimport_reschedule_preserves_other_alarms () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-batch-reimport-move");
+        string same_time = report_alarm ("20990102T100000Z", "Duplicate A", "UID:a\r\n") +
+            report_alarm ("20990102T100000Z", "Duplicate B", "UID:b\r\n");
+        string past = report_alarm ("20000102T100000Z", "Past", "UID:past\r\n");
+        string relative = "BEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Relative\r\nEND:VALARM\r\n";
+        string moving = report_alarm ("20990102T110000Z", "Moving", "UID:move\r\n").replace ("110000Z", "11\r\n\t0000Z");
+        string payload = report_calendar (client, same_time + past + relative + moving);
+        client.receive (project, payload);
+        var store = Services.Store.instance ();
+        var timer = store.get_item (client.uid).reminders[1];
+        assert_cmpint (timer.datetime.to_utc ().get_hour (), CompareOperator.EQ, 11);
+        timer.due.date = "2099-01-02T12:00:00Z";
+        store.update_reminder (timer);
+        string body = client.save (reload_alarm_rows (client, payload, 2));
+        assert_true (body.contains (same_time + past + relative + moving.replace ("11\r\n", "12\r\n")));
+        client.receive (project, body);
+        assert_nonnull (store.get_reminder (timer.id));
+        string twice = client.save (reload_alarm_rows (client, body, 2));
+        assert_cmpint (outgoing_alarm_count (twice), CompareOperator.EQ, 5);
+    }
+
+    private void test_no_alarm_edit_journal_outside_caldav () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-no-local-journal");
+        string data = report_calendar (client, report_alarm ("20990102T100000Z", "not DAV"));
+        client.receive (project, data);
+        var item = Services.Store.instance ().get_item (client.uid);
+        string url = project.calendar_url;
+        project.calendar_url = url + "deck--board-1/";
+        item.reminders[0].delete ();
+        project.calendar_url = url;
+        assert_false (item.extra_data.contains ("alarm-changes"));
+        client.receive (project, data);
+        project.source.source_type = SourceType.LOCAL;
+        item.reminders[0].delete ();
+        project.source.source_type = SourceType.CALDAV;
+        assert_false (item.extra_data.contains ("alarm-changes"));
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/delete_survives_report_echo_before_put_ack", test_delete_survives_report_echo_before_put_ack);
+        Test.add_func ("/core/caldav_roundtrip/put_ack_does_not_replace_newer_report", test_put_ack_does_not_replace_newer_report);
+        Test.add_func ("/core/caldav_roundtrip/put_waits_for_previous_upload", test_put_waits_for_previous_upload);
+        Test.add_func ("/core/caldav_roundtrip/failed_ack_cache_write_keeps_edit", test_failed_ack_cache_write_keeps_edit);
+        Test.add_func ("/core/caldav_roundtrip/first_emission_deleted_before_ack", test_first_emission_deleted_before_ack);
+        Test.add_func ("/core/caldav_roundtrip/first_emission_moved_before_ack", test_first_emission_moved_before_ack);
+        Test.add_func ("/core/caldav_roundtrip/quick_add_direct_delete_before_reload", test_quick_add_direct_delete_before_reload);
+        Test.add_func ("/core/caldav_roundtrip/quick_add_direct_shift_before_reload", test_quick_add_direct_shift_before_reload);
+        Test.add_func ("/core/caldav_roundtrip/report_reordered_parameters_keep_pending_delete", test_report_reordered_parameters_keep_pending_delete);
+        Test.add_func ("/core/caldav_roundtrip/report_delete_readd_restores_original_definition", test_report_delete_readd_restores_original_definition);
+        Test.add_func ("/core/caldav_roundtrip/adjacent_report_moves_preserve_definition_identity", test_adjacent_report_moves_preserve_definition_identity);
+        Test.add_func ("/core/caldav_roundtrip/batch_report_reimport_reschedule_preserves_other_alarms", test_batch_report_reimport_reschedule_preserves_other_alarms);
+        Test.add_func ("/core/caldav_roundtrip/no_alarm_edit_journal_outside_caldav", test_no_alarm_edit_journal_outside_caldav);
+        Test.add_func ("/core/caldav_roundtrip/report_owned_offset_moves_without_editing_legacy_alarm",
+            test_report_owned_offset_moves_without_editing_legacy_alarm);
+        Test.add_func ("/core/caldav_roundtrip/report_delete_during_put_survives_acknowledgment",
+            test_report_delete_during_put_survives_acknowledgment);
+        Test.add_func ("/core/caldav_roundtrip/report_folded_reschedule_survives_reload_and_two_saves",
+            test_report_folded_reschedule_survives_reload_and_two_saves);
+        Test.add_func ("/core/caldav_roundtrip/report_pending_delete_survives_old_report",
+            test_report_pending_delete_survives_old_report);
+        Test.add_func ("/core/caldav_roundtrip/report_timer_cleanup_is_not_an_alarm_edit",
+            test_report_timer_cleanup_is_not_an_alarm_edit);
+        Test.add_func ("/core/caldav_roundtrip/report_ambiguous_timer_does_not_remove_duplicates",
+            test_report_ambiguous_timer_does_not_remove_duplicates);
+        Test.add_func ("/core/caldav_roundtrip/report_alarm_edit_rolls_back_if_task_write_fails",
+            test_report_alarm_edit_rolls_back_if_task_write_fails);
+        Test.add_func ("/core/caldav_roundtrip/report_fold_survives_outgoing_save", test_report_fold_survives_outgoing_save);
+        Test.add_func ("/core/caldav_roundtrip/report_duplicate_metadata_survives_outgoing_save", test_report_duplicate_metadata_survives_outgoing_save);
+        Test.add_func ("/core/caldav_roundtrip/report_past_alarm_survives_outgoing_save", test_report_past_alarm_survives_outgoing_save);
+        Test.add_func ("/core/caldav_roundtrip/report_past_alarm_distinguishes_explicit_deletion", test_report_past_alarm_distinguishes_explicit_deletion);
         Test.add_func ("/core/caldav_roundtrip/alarm_sync_matches_the_instant", test_alarm_sync_matches_the_instant);
         Test.add_func ("/core/caldav_roundtrip/batch_imports_absolute_reminders", test_batch_imports_absolute_reminders);
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",

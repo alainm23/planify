@@ -67,6 +67,32 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
     private string? _extra_data = "";
+    // Transport state lives on the Store item so a REPORT and a PUT in different
+    // asynchronous callers observe the same cache generation.
+    internal uint64 caldav_cache_version;
+    internal Gee.HashMap<string, string>? alarm_put_sources;
+    private bool caldav_put_active;
+    private signal void caldav_put_finished ();
+
+    internal async void acquire_caldav_put () {
+        while (caldav_put_active) {
+            SourceFunc resume = acquire_caldav_put.callback;
+            ulong handler = 0;
+            handler = caldav_put_finished.connect (() => {
+                disconnect (handler);
+                Idle.add ((owned) resume);
+            });
+            yield;
+        }
+        caldav_put_active = true;
+    }
+
+    internal void release_caldav_put () {
+        alarm_put_sources = null;
+        caldav_put_active = false;
+        caldav_put_finished ();
+    }
+
     public string extra_data {
         get {
             if (_extra_data == null) {
@@ -653,11 +679,11 @@ public class Objects.Item : Objects.BaseObject {
         patch_from_vtodo (data, _ical_url);
     }
 
-    public void update_from_vtodo (string data, string _ical_url) {
-        patch_from_vtodo (data, _ical_url, true);
+    public void update_from_vtodo (string data, string _ical_url, string? server_etag = null) {
+        patch_from_vtodo (data, _ical_url, true, server_etag);
     }
 
-    private void patch_from_vtodo (string data, string _ical_url, bool is_update = false) {
+    private void patch_from_vtodo (string data, string _ical_url, bool is_update = false, string? server_etag = null) {
         ICal.Component ical = ICal.Parser.parse_string (data);
         ICal.Component ? ical_vtodo = ical.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
 
@@ -796,7 +822,12 @@ public class Objects.Item : Objects.BaseObject {
             pinned = false;
         }
 
-        extra_data = Util.generate_extra_data (_ical_url, "", ical.as_ical_string ());
+        // Keep the existing cache convention: CalDAV supplies decoded wire text
+        // with its ETag, while model-only imports use libical's serialization.
+        var pending = is_update && Utils.CalDAVAlarms.owns_alarms (this) ? Utils.CalDAVAlarms.changes (extra_data) : null;
+        extra_data = Utils.CalDAVAlarms.recache (_ical_url, server_etag ?? "",
+            server_etag == null ? ical.as_ical_string () : data, pending);
+        if (server_etag != null) caldav_cache_version++;
 
         if (is_update) {
             sync_reminders_from_vtodo (ical_vtodo);
@@ -844,9 +875,11 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void sync_reminders_from_vtodo (ICal.Component vtodo) {
+        var delivery = Utils.CalDAVAlarms.owns_alarms (this) ?
+            Utils.CalDAVAlarms.for_delivery (vtodo, Utils.CalDAVAlarms.changes (extra_data)) : vtodo;
         var server_datetimes = new Gee.HashSet<string> ();
 
-        ICal.Component ? valarm = vtodo.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
+        ICal.Component ? valarm = delivery.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
         while (valarm != null) {
             ICal.Property ? trigger_prop = valarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
             if (trigger_prop != null) {
@@ -857,13 +890,17 @@ public class Objects.Item : Objects.BaseObject {
                     var trigger = trigger_prop.get_trigger ();
                     if (trigger != null) {
                         var trigger_time = trigger.get_time ();
-                        if (!trigger_time.is_null_time ()) {
+                        if (trigger_time != null && !trigger_time.is_null_time ()) {
                             var dt = Utils.Datetime.ical_to_date_time_local (trigger_time);
                             // Past alarms still count as present on the server, so a
                             // fired reminder kept for a recurring task isn't deleted.
                             server_datetimes.add (dt.to_utc ().to_string ());
 
-                            if (dt.compare (new GLib.DateTime.now_local ()) > 0) {
+                            var alarm_uid = valarm.get_uid ();
+                            var owned_timer = alarm_uid == null ? null : Services.Store.instance ().get_reminder (alarm_uid);
+                            bool owned_offset = owned_timer != null && owned_timer.item_id == id &&
+                                owned_timer.reminder_type == ReminderType.RELATIVE;
+                            if (!owned_offset && dt.compare (new GLib.DateTime.now_local ()) > 0) {
                                 var reminder = new Objects.Reminder ();
                                 reminder.item_id = id;
                                 // Without an id, every imported reminder shared the same "" key.
@@ -876,7 +913,7 @@ public class Objects.Item : Objects.BaseObject {
                     }
                 }
             }
-            valarm = vtodo.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
+            valarm = delivery.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
         }
 
         // Iterate over a copy: deleting a reminder emits signals that rebuild the list.
@@ -885,7 +922,7 @@ public class Objects.Item : Objects.BaseObject {
         foreach (var existing in current) {
             if (existing.reminder_type == ReminderType.ABSOLUTE && existing.datetime != null &&
                 !server_datetimes.contains (existing.datetime.to_utc ().to_string ())) {
-                existing.delete ();
+                Services.Store.instance ().remove_delivery_timer (existing);
             }
         }
     }
@@ -1789,9 +1826,10 @@ public class Objects.Item : Objects.BaseObject {
         ical.add_property (child_order_property);
 
         var vtodo_string = ical.as_ical_string ();
-        var valarms = build_valarm_strings (original);
+        var valarms = Utils.CalDAVAlarms.render (this, reminders);
         if (valarms != "") {
-            vtodo_string = vtodo_string.replace ("END:VTODO", valarms + "END:VTODO");
+            int end = vtodo_string.last_index_of ("END:VTODO");
+            vtodo_string = vtodo_string.splice (end, end, valarms);
         }
 
         var timezones = new StringBuilder ();
@@ -1892,34 +1930,6 @@ public class Objects.Item : Objects.BaseObject {
             }
         }
         return new_caldav_time_property (kind, time);
-    }
-
-    private string build_valarm_strings (ICal.Component ? original) {
-        var sb = new StringBuilder ();
-        if (original != null) {
-            var alarm = original.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
-            while (alarm != null) {
-                var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
-                var value = trigger != null ? trigger.get_first_parameter (ICal.ParameterKind.VALUE_PARAMETER) : null;
-                // Relative alarms are not represented by the local reminder model.
-                if (value == null || value.get_value () != ICal.ParameterValue.DATETIME) {
-                    sb.append (alarm.as_ical_string ());
-                }
-                alarm = original.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
-            }
-        }
-        foreach (var reminder in reminders) {
-            var dt = reminder.datetime;
-            if (dt == null) continue;
-            var utc = dt.to_utc ();
-            string trigger = utc.format ("%Y%m%dT%H%M%SZ");
-            sb.append ("BEGIN:VALARM\n");
-            sb.append ("TRIGGER;VALUE=DATE-TIME:%s\n".printf (trigger));
-            sb.append ("ACTION:DISPLAY\n");
-            sb.append ("DESCRIPTION:%s\n".printf (content));
-            sb.append ("END:VALARM\n");
-        }
-        return sb.str;
     }
 
     public Objects.Item add_item_if_not_exists (Objects.Item new_item, bool insert = true) {
@@ -2195,6 +2205,10 @@ public class Objects.Item : Objects.BaseObject {
         update_async ("");
     }
 
+    protected virtual Services.CalDAV.CalDAVClient recurring_caldav_client () {
+        return Services.CalDAV.Core.get_default ().get_client (project.source);
+    }
+
     public async GLib.DateTime? update_next_recurrency () {
         GLib.DateTime base_datetime = due.datetime;
 
@@ -2251,7 +2265,7 @@ public class Objects.Item : Objects.BaseObject {
                 yield _update_deck ();
                 Services.Store.instance ().update_item (this);
             } else {
-                var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
+                var caldav_client = recurring_caldav_client ();
                 var response = yield caldav_client.add_item (this, true);
                 if (response.status) {
                     Services.Store.instance ().update_item (this);

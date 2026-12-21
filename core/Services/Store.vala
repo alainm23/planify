@@ -1675,7 +1675,10 @@ public class Services.Store : GLib.Object {
 
     // Reminders
     public void insert_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().insert_reminder (reminder)) {
+        var item = reminder.item;
+        var restored = item == null ? null : Utils.CalDAVAlarms.restore (item, reminder);
+        if (Services.Database.get_default ().insert_reminder_with_restore (reminder, restored)) {
+            if (restored != null) item.extra_data = restored;
             register_reminder (reminder);
         }
     }
@@ -1686,30 +1689,53 @@ public class Services.Store : GLib.Object {
         reminders.add (reminder);
         _reminders_by_item = null;
         reminder_added (reminder);
-        reminder.item.reminder_added (reminder);
+        reminder.item?.reminder_added (reminder);
     }
 
     public void update_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().update_reminder (reminder)) {
+        var item = reminder.item;
+        var previous = reminder.saved_time;
+        var next = reminder.due.datetime;
+        string? pending = null;
+        if (item != null && reminder.reminder_type == ReminderType.ABSOLUTE && previous != null &&
+            (next == null || !previous.equal (next))) {
+            pending = Utils.CalDAVAlarms.record (item, reminder, next);
+        }
+        if (Services.Database.get_default ().save_reminder_change (reminder, false, pending)) {
+            if (pending != null) item.extra_data = pending;
+            reminder.saved_time = next;
             reminder_updated (reminder);
 
             // Refresh the task in open views (rows and detail view).
-            var item = reminder.item;
             if (item != null) {
                 item.updated ();
                 item_updated (item, "");
             }
+        } else if (pending != null && previous != null) {
+            reminder.due.date = previous.to_string ();
         }
     }
 
     public void delete_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().delete_reminder (reminder)) {
+        var item = reminder.item;
+        var pending = item == null ? null : Utils.CalDAVAlarms.record (item, reminder, null);
+        delete_reminder_internal (reminder, item, pending);
+    }
+
+    // Firing and synchronization remove delivery state, not the alarm definition.
+    public void remove_delivery_timer (Objects.Reminder reminder) {
+        delete_reminder_internal (reminder, reminder.item, null);
+    }
+
+    private void delete_reminder_internal (Objects.Reminder reminder, Objects.Item? item, string? pending) {
+        if (Services.Database.get_default ().save_reminder_change (reminder, true, pending)) {
+            if (pending != null) item.extra_data = pending;
             reminder.deleted ();
             reminder_deleted (reminder);
             _reminders.remove (reminder);
             _reminders_by_item = null;
 
-            reminder.item.reminder_deleted (reminder);
+            if (item != null) item.reminder_deleted (reminder);
         }
     }
 
