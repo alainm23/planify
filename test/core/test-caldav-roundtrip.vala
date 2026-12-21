@@ -1100,6 +1100,120 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
     }
 
+    private void check_same_instant_alarm_delete (bool ambiguous) {
+        var project = report_project ();
+        var client = new AlarmReportClient (ambiguous ? "report-identical-duplicates" : "report-sequential-delete");
+        client.model_preconditions = true;
+        const string STAMP = "20990102T100000Z";
+        string a = ambiguous ? report_alarm (STAMP, "Indistinguishable duplicate") :
+            report_alarm (STAMP, "Remove A", "UID:server-A\r\n");
+        string b = ambiguous ? a : report_alarm (STAMP, "Remove B", "UID:server-B\r\n");
+        string payload = report_calendar (client, a + b);
+        var db = Services.Database.get_default ();
+        var store = Services.Store.instance ();
+        string? deleted_a = null;
+        if (!ambiguous) {
+            client.receive (project, report_calendar (client, a), "\"initial\"");
+            var first = store.get_item (client.uid);
+            assert_cmpint (first.reminders.size, CompareOperator.EQ, 1);
+            var timer = first.reminders[0];
+            deleted_a = timer.id;
+            timer.delete ();
+            assert_cmpint (db.get_reminders_by_item_id (client.uid).size, CompareOperator.EQ, 0);
+            assert_true (db.get_item_by_id (client.uid).extra_data.contains ("alarm-changes"));
+        }
+
+        client.receive (project, payload);
+        reload_report_item (client, payload, 1);
+        var owner = store.get_item (client.uid);
+        assert_cmpint (owner.reminders.size, CompareOperator.EQ, 1);
+        var visible = owner.reminders[0];
+        assert_cmpstr (visible.datetime.to_utc ().format ("%Y%m%dT%H%M%SZ"), CompareOperator.EQ, STAMP);
+        assert_cmpint (client.put_count, CompareOperator.EQ, 0);
+
+        if (!ambiguous) assert_cmpstr (visible.id, CompareOperator.NE, deleted_a);
+        string deleted = visible.id;
+        visible.delete ();
+        assert_cmpint (owner.reminders.size, CompareOperator.EQ, 0);
+        var snapshot = reload_report_item (client, payload, 0);
+        var extra = Utils.JsonUtils.get_object (snapshot.extra_data);
+        var journal = extra.has_member ("alarm-changes") ? extra.get_object_member ("alarm-changes") : null;
+        int pending = journal == null ? 0 : (int) journal.get_size ();
+        bool a_pending = !ambiguous && journal != null && journal.has_member (deleted_a);
+        bool visible_pending = journal != null && journal.has_member (deleted);
+        string body = client.save (snapshot);
+        assert_cmpint (client.put_count, CompareOperator.EQ, 1);
+        assert_cmpstr (client.last_if_match, CompareOperator.EQ, REPORT_ETAG);
+        assert_cmpstr (client.server_body, CompareOperator.EQ, body);
+        client.receive (project, body, "\"saved\"");
+        var reimport = db.get_item_by_id (client.uid);
+        assert_cmpstr (reimport.etag, CompareOperator.EQ, "\"saved\"");
+        assert_cmpstr (reimport.calendar_data, CompareOperator.EQ, body);
+        assert_false (reimport.extra_data.contains ("alarm-changes"));
+        var timers = db.get_reminders_by_item_id (client.uid);
+        assert_cmpint (owner.reminders.size, CompareOperator.EQ, timers.size);
+        Test.message ("pending=%d (A=%s last-deleted=%s); PUT alarms=%d; timers after reimport=%d",
+            pending, a_pending.to_string (), visible_pending.to_string (), outgoing_alarm_count (body), timers.size);
+        if (ambiguous) {
+            assert_cmpint (pending, CompareOperator.EQ, 0);
+            assert_true (body.contains (a + b));
+            assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+            assert_cmpint (timers.size, CompareOperator.EQ, 1);
+            assert_cmpstr (timers[0].id, CompareOperator.NE, deleted);
+            assert_cmpstr (timers[0].datetime.to_utc ().format ("%Y%m%dT%H%M%SZ"), CompareOperator.EQ, STAMP);
+        } else {
+            assert_true (a_pending);
+            assert_false (body.contains (a));
+            assert_cmpstr (body.contains (b) ? "B survived conditional PUT" : "B removed",
+                CompareOperator.EQ, "B removed");
+            assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 0);
+            assert_cmpint (timers.size, CompareOperator.EQ, 0);
+            assert_true (visible_pending);
+            assert_cmpint (pending, CompareOperator.EQ, 2);
+        }
+    }
+
+    private void test_report_sequential_same_instant_delete () {
+        check_same_instant_alarm_delete (false);
+    }
+
+    private void test_report_identical_duplicates_survive_ambiguous_delete () {
+        check_same_instant_alarm_delete (true);
+    }
+
+    private void test_report_delete_does_not_claim_coalesced_pending_move () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-delete-coalesced-move");
+        string a = report_alarm ("20990102T100000Z", "Remove A");
+        string b = report_alarm ("20990102T100000Z", "Unedited B");
+        string moving = report_alarm ("20990102T110000Z", "Moving C", "UID:moving\r\n");
+        client.receive (project, report_calendar (client, a + moving));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var timers = item.reminders;
+        assert_cmpint (timers.size, CompareOperator.EQ, 2);
+        foreach (var timer in timers) {
+            if (timer.datetime.to_utc ().get_hour () == 10) timer.delete ();
+        }
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        var moved_timer = item.reminders[0];
+        moved_timer.due.date = "2099-01-02T10:00:00Z";
+        store.update_reminder (moved_timer);
+        store.remove_delivery_timer (moved_timer);
+
+        string payload = report_calendar (client, a + b + moving);
+        client.receive (project, payload);
+        reload_report_item (client, payload, 1);
+        // The freshly imported row represents B and the pending C move together.
+        assert_cmpstr (item.reminders[0].id, CompareOperator.NE, moved_timer.id);
+        item.reminders[0].delete ();
+        string body = client.save (reload_report_item (client, payload, 0));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+        assert_false (body.contains (a));
+        assert_true (body.contains (b));
+        assert_true (body.contains (moving.replace ("110000Z", "100000Z")));
+    }
+
     private void test_report_delete_readd_restores_original_definition () {
         var project = report_project ();
         var client = new AlarmReportClient ("report-delete-readd");
@@ -1191,6 +1305,11 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/quick_add_direct_shift_before_reload", test_quick_add_direct_shift_before_reload);
         Test.add_func ("/core/caldav_roundtrip/report_reordered_parameters_keep_pending_delete", test_report_reordered_parameters_keep_pending_delete);
         Test.add_func ("/core/caldav_roundtrip/report_import_same_instant_does_not_restore_pending_delete", test_report_import_same_instant_does_not_restore_pending_delete);
+        Test.add_func ("/core/caldav_roundtrip/report_sequential_same_instant_delete", test_report_sequential_same_instant_delete);
+        Test.add_func ("/core/caldav_roundtrip/report_identical_duplicates_survive_ambiguous_delete",
+            test_report_identical_duplicates_survive_ambiguous_delete);
+        Test.add_func ("/core/caldav_roundtrip/report_delete_does_not_claim_coalesced_pending_move",
+            test_report_delete_does_not_claim_coalesced_pending_move);
         Test.add_func ("/core/caldav_roundtrip/report_delete_readd_restores_original_definition", test_report_delete_readd_restores_original_definition);
         Test.add_func ("/core/caldav_roundtrip/adjacent_report_moves_preserve_definition_identity", test_adjacent_report_moves_preserve_definition_identity);
         Test.add_func ("/core/caldav_roundtrip/batch_report_reimport_reschedule_preserves_other_alarms", test_batch_report_reimport_reschedule_preserves_other_alarms);

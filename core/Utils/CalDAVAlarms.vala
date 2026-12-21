@@ -205,8 +205,13 @@ namespace Utils.CalDAVAlarms {
             bool provisional = selected == null && emitted != null && emitted.uid == reminder.id;
             if (provisional) selected = emitted;
             if (selected == null && reminder.reminder_type == ReminderType.ABSOLUTE) {
+                var edits = to == null && pending.get_size () > 0 ? targets (pending, counts (definitions)) : null;
+                // REPORT has already hidden uniquely matched removals. A move
+                // into this instant can still share the visible delivery row.
+                bool skip_removals = edits != null && !edits.values.contains (from);
                 foreach (var alarm in definitions) {
                     if (from == "" || from != alarm.stamp) continue;
+                    if (skip_removals && edits[alarm.source] == "") continue;
                     // A coalesced delivery row does not identify a definition.
                     if (selected != null) return null;
                     selected = alarm;
