@@ -23,12 +23,20 @@ public class Widgets.ProjectPicker.ProjectPickerRow : Gtk.ListBoxRow {
     public Objects.Project project { get; construct; }
     public bool show_checkbox { get; construct; default = false; }
     public bool is_selected { get; set; default = false; }
+    public int depth { get; set; default = 0; }
+    public int position { get; set; default = 0; }
+    public bool has_next_step { get; set; default = false; }
 
     private Gtk.Label name_label;
+    private Gtk.Box content_box;
+    private Gtk.Revealer count_revealer;
+    private Gtk.Revealer current_revealer;
+    private Gtk.Revealer next_revealer;
     private Gtk.Revealer main_revealer;
-    private Gtk.Revealer selected_revealer;
     private Widgets.IconColorProject icon_project;
     private Gtk.CheckButton checkbox;
+
+    private const int DEPTH_INDENT = 12;
 
     public signal void selected ();
 
@@ -62,22 +70,43 @@ public class Widgets.ProjectPicker.ProjectPickerRow : Gtk.ListBoxRow {
             can_target = false
         };
 
-        var selected_icon = new Gtk.Image.from_icon_name ("checkmark-small-symbolic") {
-            pixel_size = 16,
-            hexpand = true,
+        var count_label = new Gtk.Label (project.item_count.to_string ()) {
+            css_classes = { "caption", "dimmed" },
+            valign = Gtk.Align.CENTER
+        };
+
+        count_revealer = new Gtk.Revealer () {
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
+            child = count_label,
+            reveal_child = project.item_count > 0
+        };
+
+        current_revealer = new Gtk.Revealer () {
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
             valign = Gtk.Align.CENTER,
+            child = new Gtk.Label (_("Current")) {
+                css_classes = { "caption", "badge-success" }
+            }
+        };
+
+        next_revealer = new Gtk.Revealer () {
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
+            child = new Gtk.Image.from_icon_name ("go-next-symbolic") {
+                pixel_size = 16,
+                css_classes = { "dimmed" },
+                valign = Gtk.Align.CENTER
+            }
+        };
+
+        var end_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
+            hexpand = true,
             halign = Gtk.Align.END,
-            margin_end = 3,
-            css_classes = { "color-primary" }
+            valign = Gtk.Align.CENTER
         };
+        end_box.append (count_revealer);
+        end_box.append (next_revealer);
 
-        selected_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.CROSSFADE,
-            child = selected_icon,
-            reveal_child = false
-        };
-
-        var content_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
+        content_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
             margin_start = 3,
             margin_end = 3,
             margin_top = 6,
@@ -89,9 +118,8 @@ public class Widgets.ProjectPicker.ProjectPickerRow : Gtk.ListBoxRow {
         }
         content_box.append (icon_project);
         content_box.append (name_label);
-        if (!show_checkbox) {
-            content_box.append (selected_revealer);
-        }
+        content_box.append (current_revealer);
+        content_box.append (end_box);
 
         main_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
@@ -116,13 +144,30 @@ public class Widgets.ProjectPicker.ProjectPickerRow : Gtk.ListBoxRow {
             selected ();
         })] = this;
 
-        notify["is-selected"].connect (() => {
-            if (show_checkbox) {
-                checkbox.active = is_selected;
-            } else {
-                selected_revealer.reveal_child = is_selected;
-            }
+        notify["is-selected"].connect (update_selected_state);
+
+        notify["depth"].connect (() => {
+            content_box.margin_start = 3 + depth * DEPTH_INDENT;
         });
+
+        notify["has-next-step"].connect (() => {
+            next_revealer.reveal_child = has_next_step;
+        });
+    }
+
+    private void update_selected_state () {
+        if (show_checkbox) {
+            checkbox.active = is_selected;
+            return;
+        }
+
+        current_revealer.reveal_child = is_selected;
+
+        if (is_selected) {
+            name_label.add_css_class ("font-bold");
+        } else {
+            name_label.remove_css_class ("font-bold");
+        }
     }
 
     public void update_request () {
