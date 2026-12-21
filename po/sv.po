@@ -358,7 +358,7 @@ msgstr "Uppgift flyttad till %s"
 msgid "Delete Label %s"
 msgstr "Ta bort etikett %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:933
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:934
 #: core/Objects/Section.vala:456
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -366,8 +366,8 @@ msgstr "Ta bort etikett %s"
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:936
-#: core/Objects/Project.vala:998 core/Objects/Section.vala:459
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:937
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:459
 #: core/Objects/Section.vala:510 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
@@ -388,7 +388,7 @@ msgstr "Detta kan ej göras ogjort"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:937
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:938
 #: core/Objects/Section.vala:460 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -401,25 +401,25 @@ msgstr "Avbryt"
 msgid "Delete"
 msgstr "Ta bort"
 
-#: core/Objects/Project.vala:896
+#: core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "Projektet kopierades till Anslagstavlan."
 
-#: core/Objects/Project.vala:932
+#: core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Ta bort Projekt %s?"
 
-#: core/Objects/Project.vala:994 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:506
 msgid "Archive?"
 msgstr "Arkiv?"
 
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:507
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:507
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Detta arkiverar %s och alla dess uppgifter."
 
-#: core/Objects/Project.vala:999 core/Objects/Section.vala:511
+#: core/Objects/Project.vala:1000 core/Objects/Section.vala:511
 #: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:634
 #: src/Layouts/SectionRow.vala:735 src/Views/Project/Project.vala:428
 msgid "Archive"
