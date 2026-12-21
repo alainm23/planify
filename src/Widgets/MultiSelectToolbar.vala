@@ -39,6 +39,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gee.HashMap<string, Objects.Label> _initial_labels = new Gee.HashMap<string, Objects.Label> ();
     public signal void closed ();
     
+    private const int MAX_PARENT_DEPTH = 1000;
+
     public bool has_selection {
         get {
             return items_selected.size > 0;
@@ -527,6 +529,19 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         label_button.labels = _labels;
     }
 
+    private bool has_selected_ancestor (Objects.Item item) {
+        var parent = item.parent;
+        for (int depth = 0; parent != null && depth < MAX_PARENT_DEPTH; depth++) {
+            if (items_selected.has_key (parent.id)) {
+                return true;
+            }
+
+            parent = parent.parent;
+        }
+
+        return false;
+    }
+
     // section_id only applies to tasks of the same account; others move without a section.
     public void move (Objects.Project project, string section_id = "") {
         int count = items_selected.size;
@@ -534,6 +549,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         foreach (string key in items_selected.keys) {
             var item = items_selected[key].item;
+
+            if (has_selected_ancestor (item)) {
+                continue;
+            }
 
             string project_id = project.id;
 
