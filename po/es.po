@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-14 16:37+0000\n"
-"Last-Translator: Andres Blasco Arnáiz "
-"<andresbarnaiz@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 05:51+0000\n"
+"Last-Translator: WortN <wortn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/es/>\n"
 "Language: es\n"
@@ -816,7 +815,7 @@ msgstr "Añadir etiquetas"
 #: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:282
 #: core/QuickAddCore.vala:283
 msgid "Set The Priority"
-msgstr "Establecer prioridad"
+msgstr "Establecer La Prioridad"
 
 #: core/QuickAddCore.vala:282
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
@@ -1541,7 +1540,7 @@ msgstr ""
 #: core/Utils/Util.vala:625 core/Utils/Util.vala:647 core/Utils/Util.vala:659
 #: core/Utils/Util.vala:657 core/Utils/Util.vala:661
 msgid "Create a new task"
-msgstr "Crear nueva tarea"
+msgstr "Crear una Nueva Tarea"
 
 #: core/Utils/Util.vala:626 core/Utils/Util.vala:648 core/Utils/Util.vala:660
 #: core/Utils/Util.vala:658 core/Utils/Util.vala:662
@@ -2417,7 +2416,7 @@ msgstr "Sin etiquetas"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
 msgid "Label color"
-msgstr ""
+msgstr "Color de la etiqueta"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:599
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
@@ -2521,7 +2520,7 @@ msgid ""
 "Your list of reminders will show up here. Add one by clicking the '+' button."
 msgstr ""
 "Aquí aparecerá su lista de recordatorios. Añada uno haciendo clic en el "
-"botón '+'"
+"botón '+'."
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:145
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:191
@@ -2565,7 +2564,7 @@ msgstr "En 6 horas"
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:241
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
-msgstr ""
+msgstr "Sugerencias"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:257
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
@@ -6011,8 +6010,8 @@ msgstr[1] "Eliminar %d tareas pendientes"
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
-msgstr[0] "¿Estás seguro de que deseas eliminar esta tarea pendiente?"
-msgstr[1] "¿Estás seguro de que deseas eliminar estas tareas pendientes?"
+msgstr[0] "¿Estás seguro de que deseas eliminar esta %d tarea pendiente?"
+msgstr[1] "¿Estás seguro de que deseas eliminar estas %d tareas pendientes?"
 
 # # c-format
 #: src/Widgets/MultiSelectToolbar.vala:447
@@ -6109,7 +6108,7 @@ msgstr "Usado en cualquier parte"
 #: data/resources/ui/shortcuts.ui:16
 msgctxt "shortcut window"
 msgid "Create a New Task"
-msgstr "Crear nueva tarea"
+msgstr "Crear Nueva Tarea"
 
 #: data/resources/ui/shortcuts.ui:23
 msgctxt "shortcut window"
@@ -6271,39 +6270,36 @@ msgstr "Una tarea solo puede pasar a subtarea de una tarea de la misma cuenta"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:89
 msgid "Use Adwaita Colors"
-msgstr ""
+msgstr "Usa los colores de Adwaita"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:90
 msgid "Use the standard GNOME colors in light and dark mode"
-msgstr ""
+msgstr "Usa los colores estándar de GNOME en los modos claro y oscuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:297
 msgid "Not available with Adwaita colors"
-msgstr ""
+msgstr "No disponible en colores Adwaita"
 
 #: src/Services/Notification.vala:100 src/Services/Notification.vala:142
 #: src/Services/Notification.vala:196 src/Services/Notification.vala:203
 #: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 #: src/Services/Notification.vala:223
-#, fuzzy
 msgid "10m Snooze"
-msgstr "Posponer la alarma durante 10 minutos"
+msgstr "Posponer 10 minutos"
 
 #: src/Services/Notification.vala:102 src/Services/Notification.vala:144
 #: src/Services/Notification.vala:198 src/Services/Notification.vala:205
 #: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 #: src/Services/Notification.vala:225
-#, fuzzy
 msgid "30m Snooze"
-msgstr "Posponer la alarma durante 30 minutos"
+msgstr "Posponer 30 minutos"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
 #: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 #: src/Services/Notification.vala:227
-#, fuzzy
 msgid "1h Snooze"
-msgstr "Posponer la alarma durante 1 hora"
+msgstr "Posponer 1 hora"
 
 # # c-format
 #: src/Widgets/MultiSelectToolbar.vala:447
@@ -6312,11 +6308,11 @@ msgstr "Posponer la alarma durante 1 hora"
 #: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
 #: src/Widgets/MultiSelectToolbar.vala:567
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Tarea movida a %s"
-msgstr[1] "%d areas movidas a %s"
+msgstr[0] "%d Tarea movida a %s"
+msgstr[1] "%d Tareas movidas a %s"
 
 #: core/Services/CalDAV/Core.vala:193
 #: core/Services/CalDAV/Providers/Nextcloud.vala:67
@@ -6324,23 +6320,25 @@ msgstr[1] "%d areas movidas a %s"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "No se pudo cargar el certificado de cliente: %s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:358
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:364
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
-msgstr ""
+msgstr "Aplicar Certificado"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:338
 msgid "Client Certificate (mTLS)"
-msgstr ""
+msgstr "Certificado de Cliente (mTLS)"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:339
 msgid ""
 "Use a client certificate to authenticate with servers that require mutual TLS"
 msgstr ""
+"Usa un certificado de cliente para autenticarte en servidores que requieren "
+"TLS mutuo"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:354
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:387
@@ -6348,75 +6346,75 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
-msgstr ""
+msgstr "Certificado inválido: %s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "Certificado de cliente actualizado"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "Certificado de cliente eliminado"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
-msgstr ""
+msgstr "Certificado de cliente (mTLS)"
 
 #: src/Widgets/ClientCertificateRow.vala:50
 msgid "Authenticate to the server with a client certificate"
-msgstr ""
+msgstr "Autentícate en el servidor con un certificado de cliente"
 
 #: src/Widgets/ClientCertificateRow.vala:55
 msgid "Certificate file"
-msgstr ""
+msgstr "Archivo de certificado"
 
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "Ningún archivo seleccionado"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "Elige…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
-msgstr ""
+msgstr "Contraseña del certificado (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr ""
+msgstr "Certificado PKCS#12 almacenado"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr ""
+msgstr "Certificado PEM almacenado"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
-msgstr ""
+msgstr "Seleccionar certificado de cliente"
 
 #: src/Widgets/ClientCertificateRow.vala:111
 msgid "Certificates (PEM, PKCS#12)"
-msgstr ""
+msgstr "Certificados (PEM, PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "No se pudo leer el archivo"
 
 #: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · Siguiente ocurrencia"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "Te lo recordará de nuevo cuando se repita la tarea"
 
 #: core/Services/Todoist/Todoist.vala:154
 #: core/Services/Todoist/Todoist.vala:156
@@ -6428,6 +6426,11 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist está limitando la frecuencia con la que Planify puede "
+"sincronizarse.\n"
+"La sincronización se reanudará automáticamente a las %s.\n"
+"Los cambios que realices mientras tanto se guardarán\n"
+"y se sincronizarán en ese momento."
 
 #: core/Services/CalDAV/CalDAVClient.vala:72
 #: core/Services/CalDAV/CalDAVClient.vala:89
@@ -6435,6 +6438,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
 
 #: core/Objects/Source.vala:90
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:47
@@ -6444,13 +6448,13 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google Tasks"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:71
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Esta cuenta de Google ya está agregada"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -6463,45 +6467,53 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Tu sesión de Google ha caducado. Por favor, elimina tu cuenta y vuelve a "
+"agregarla en Preferencias."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Este enlace de inicio de sesión ya no es válido. Inténtalo de nuevo desde "
+"Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Se denegó el acceso"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Se canceló el inicio de sesión. Puedes cerrar esta pestaña."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Algo salió mal. Inténtalo de nuevo desde Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Iniciaste sesión. Puedes cerrar esta pestaña y regresar a Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "El inicio de sesión tardó demasiado"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Conectarse a Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Inicia sesión con tu cuenta de Google en el navegador para sincronizar tus "
+"tareas"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Activa esta configuración para que Planify se sincronice automáticamente con "
+"tu cuenta cada 15 minutos"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
 #: core/Services/CalDAV/CalDAVClient.vala:1431
@@ -6514,267 +6526,277 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"El servidor no aceptó mover la tarea a otra lista. Si te conectas a través "
+"de un proxy inverso, verifica que este transmita los encabezados Host y X-"
+"Forwarded-* y que permita la operación MOVE."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "No hay conexión. Revisa tu red e inténtalo de nuevo."
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
+"Una tarea con subtareas no puede convertirse en una subtarea en Google Tasks"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google no borró esta lista. La lista predeterminada no se puede borrar."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "Tus tareas se guardan en este dispositivo y en tu cuenta de Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
 msgstr ""
+"Termina de iniciar sesión en tu navegador. Puedes cerrar la pestaña cuando "
+"hayas terminado."
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Sin etiqueta"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Excluido"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Clic derecho en una etiqueta para excluirla"
 
 #: src/Layouts/HeaderBar.vala:149 src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
-msgstr ""
+msgstr "Abrir en una ventana nueva"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
-msgstr ""
+msgstr "Planify Azul"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "Estilo"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "Colores"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "Gris Oscuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Los colores claros y oscuros de Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "Colores estándar de GNOME"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "Rosa"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "Morado"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "Pizarra"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "Tu sistema está usando el estilo oscuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "Tu sistema está usando el estilo claro"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "Detalles de la Tarea"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "Recuérdamelo"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "Recordatorios Automáticos"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
-msgstr ""
+msgstr "Agregar un recordatorio antes del vencimiento de la tarea por defecto"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "Tareas, recordatorios, fechas y sistema"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "Agrega tareas desde cualquier lugar"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "Hacer una copia de seguridad o migrar desde Planner"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d cuenta conectada"
+msgstr[1] "%d cuentas conectadas"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "Seleccionar todas las tareas en un proyecto"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "Eliminar la tarea enfocada"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "Tareas Seleccionadas"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "Completar"
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "Agendar para hoy"
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "Establecer Prioridad"
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 #: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "Cancelar Selección"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "Deshacer la Última Eliminación"
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
 #: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "Cerrar Ventana"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "Mover la Tarea en Foco Hacia Arriba o Hacia Abajo"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "Pasar De Una Tarea a Otra En Un Proyecto"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
-msgstr ""
+msgstr "Moverse Entre Columnas De La Tabla"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "Abrir La Tarea En Foco"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "Completar La Tarea En Foco"
 
 #: core/Services/CalDAV/CalDAVClient.vala:81
 msgid "Task ID conflict"
-msgstr ""
+msgstr "Conflicto de ID de tarea"
 
 #: core/Services/CalDAV/CalDAVClient.vala:82
 msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
 msgstr ""
+"Algunas tareas comparten un identificador con otra tarea. Planify conservó "
+"las tareas existentes y volverá a intentarlo en la próxima sincronización."
 
 #: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
 msgid "Remove Unused Labels…"
-msgstr ""
+msgstr "Quitar Etiquetas Sin Usar…"
 
 #: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
 msgid "No unused labels"
-msgstr ""
+msgstr "No hay etiquetas sin usar"
 
 #: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
 msgstr ""
+"Ninguna tarea utiliza estas etiquetas, incluyendo las tareas completadas. "
+"Las seleccionadas se eliminarán. Esta acción no se puede deshacer"
 
 #: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
 msgid "Remove"
-msgstr ""
+msgstr "Remover"
 
 #: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Etiqueta eliminada"
+msgstr[1] "%d Etiquetas eliminadas"
 
 #: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "¿Desea eliminar %d etiqueta sin usar?"
+msgstr[1] "¿Desea eliminar %d etiquetas sin usar?"
 
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 msgid "Remove Unused Labels?"
-msgstr ""
+msgstr "¿Remover Etiquetas Sin Usar?"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
