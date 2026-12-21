@@ -1787,6 +1787,58 @@ public class Services.Database : GLib.Object {
         return true;
     }
 
+    public bool update_item_collapsed (Objects.Item item) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET collapsed=$collapsed WHERE id=$id;";
+
+        db.prepare_v2 (query, query.length, out stmt);
+        set_parameter_bool (stmt, "$collapsed", item.collapsed);
+        set_parameter_str (stmt, "$id", item.id);
+
+        if (stmt.step () != Sqlite.DONE) {
+            warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+            return false;
+        }
+
+        return true;
+    }
+
+    public bool update_items_order (Gee.Collection<Objects.Item> items) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET child_order=$child_order, updated_at=$updated_at WHERE id=$id;";
+
+        if (db.exec ("BEGIN TRANSACTION;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            return false;
+        }
+
+        db.prepare_v2 (query, query.length, out stmt);
+        string now = new GLib.DateTime.now_local ().to_string ();
+
+        foreach (Objects.Item item in items) {
+            item.updated_at = now;
+            set_parameter_int (stmt, "$child_order", item.child_order);
+            set_parameter_str (stmt, "$updated_at", item.updated_at);
+            set_parameter_str (stmt, "$id", item.id);
+
+            if (stmt.step () != Sqlite.DONE) {
+                warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+                db.exec ("ROLLBACK;");
+                return false;
+            }
+
+            stmt.reset ();
+        }
+
+        if (db.exec ("COMMIT;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            db.exec ("ROLLBACK;");
+            return false;
+        }
+
+        return true;
+    }
+
     public bool update_item (Objects.Item item, string update_id = "") {
         item.updated_at = new GLib.DateTime.now_local ().to_string ();
         Sqlite.Statement stmt;

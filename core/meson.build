@@ -8,6 +8,7 @@ core_files = files(
     'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
     'Utils/JsonUtils.vala',
+    'Utils/Weak.vala',
 
     'Services/Settings.vala',
     'Services/EventBus.vala',

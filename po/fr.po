@@ -19,10 +19,12 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/General.vala:55
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
+#: src/Dialogs/Preferences/Pages/Backup.vala:686
 msgid "Projects"
 msgstr "Projets"
 
 #: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:689
+#: src/Dialogs/Preferences/Pages/Backup.vala:690
 msgid "Sections"
 msgstr "Sections"
 
@@ -42,7 +44,8 @@ msgstr "Tâches"
 #: src/Layouts/ItemRow.vala:1297 src/Layouts/ItemBoard.vala:867
 #: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1315
 #: src/Layouts/ItemRow.vala:1347 src/Layouts/ItemBoard.vala:690
-#: src/Layouts/ItemRow.vala:1287
+#: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
+#: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
 msgid "Labels"
 msgstr "Étiquettes"
 
@@ -175,6 +178,7 @@ msgstr "Contenu"
 #: src/Layouts/ItemRow.vala:2207 src/Layouts/ItemRow.vala:2208
 #: src/Layouts/ItemRow.vala:2220 src/Layouts/ItemRow.vala:2226
 #: src/Layouts/ItemRow.vala:2258 src/Layouts/ItemRow.vala:2007
+#: src/Layouts/ItemRow.vala:2005
 msgid "Description"
 msgstr "Description"
 
@@ -199,7 +203,9 @@ msgstr "Prévu"
 #: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1326
 #: src/Layouts/ItemRow.vala:1341 src/Layouts/ItemBoard.vala:671
 #: src/Layouts/ItemBoard.vala:684 src/Layouts/ItemRow.vala:1266
-#: src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:668
+#: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1260
+#: src/Layouts/ItemRow.vala:1275
 msgid "Pin"
 msgstr "Épingler"
 
@@ -300,22 +306,22 @@ msgid "Pinboard"
 msgstr "Épinglé"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
-#: core/Objects/Item.vala:145
+#: core/Objects/Item.vala:145 core/Objects/Item.vala:151
 msgid "Priority 1: high"
 msgstr "Priorité 1 : Élevée"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
-#: core/Objects/Item.vala:147
+#: core/Objects/Item.vala:147 core/Objects/Item.vala:153
 msgid "Priority 2: medium"
 msgstr "Priorité 2 : Moyenne"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
-#: core/Objects/Item.vala:149
+#: core/Objects/Item.vala:149 core/Objects/Item.vala:155
 msgid "Priority 3: low"
 msgstr "Priorité 3 : Basse"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
-#: core/Objects/Item.vala:151
+#: core/Objects/Item.vala:151 core/Objects/Item.vala:157
 msgid "Priority 4: none"
 msgstr "Priorité 4 : Aucune"
 
@@ -377,7 +383,8 @@ msgstr "à venir"
 #: src/Views/Project/Project.vala:831 core/Utils/Datetime.vala:85
 #: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1273
-#: src/Views/Today.vala:193
+#: src/Views/Today.vala:193 src/Layouts/ItemBoard.vala:675
+#: src/Layouts/ItemRow.vala:1267
 msgid "Today"
 msgstr "Aujourd’hui"
 
@@ -398,7 +405,8 @@ msgstr "aujourd’hui"
 #: src/Layouts/ItemRow.vala:1298 src/Layouts/ItemRow.vala:1304
 #: src/Layouts/ItemRow.vala:1336 core/Utils/Datetime.vala:87
 #: core/Utils/Datetime.vala:801 src/Layouts/ItemBoard.vala:681
-#: src/Layouts/ItemRow.vala:1276
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemBoard.vala:678
+#: src/Layouts/ItemRow.vala:1270
 msgid "Tomorrow"
 msgstr "Demain"
 
@@ -427,7 +435,7 @@ msgstr "sans étiquette"
 #: core/Objects/Item.vala:1929 core/Objects/Item.vala:1935
 #: core/Objects/Item.vala:1963 core/Objects/Item.vala:1966
 #: core/Objects/Item.vala:1984 core/Objects/Item.vala:1985
-#: core/Objects/Item.vala:1989
+#: core/Objects/Item.vala:1989 core/Objects/Item.vala:1972
 msgid "Deadline:"
 msgstr "Échéance :"
 
@@ -436,6 +444,7 @@ msgstr "Échéance :"
 #: core/Objects/Item.vala:1960 core/Objects/Item.vala:1988
 #: core/Objects/Item.vala:1991 core/Objects/Item.vala:2009
 #: core/Objects/Item.vala:2010 core/Objects/Item.vala:2014
+#: core/Objects/Item.vala:1997
 msgid "Task copied to clipboard"
 msgstr "Tâche copiée dans le presse-papiers"
 
@@ -444,6 +453,7 @@ msgstr "Tâche copiée dans le presse-papiers"
 #: core/Objects/Item.vala:1977 core/Objects/Item.vala:2005
 #: core/Objects/Item.vala:2008 core/Objects/Item.vala:2026
 #: core/Objects/Item.vala:2027 core/Objects/Item.vala:2031
+#: core/Objects/Item.vala:2014
 msgid "iCalendar Files"
 msgstr "Fichiers iCalendar"
 
@@ -452,6 +462,7 @@ msgstr "Fichiers iCalendar"
 #: core/Objects/Item.vala:1993 core/Objects/Item.vala:2021
 #: core/Objects/Item.vala:2024 core/Objects/Item.vala:2042
 #: core/Objects/Item.vala:2043 core/Objects/Item.vala:2047
+#: core/Objects/Item.vala:2030
 msgid "Task exported successfully"
 msgstr "Tâche exportée avec succès"
 
@@ -460,7 +471,7 @@ msgstr "Tâche exportée avec succès"
 #: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
 #: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #: core/Objects/Item.vala:2503 core/Objects/Item.vala:2504
-#: core/Objects/Item.vala:2508
+#: core/Objects/Item.vala:2508 core/Objects/Item.vala:2491
 #, c-format
 msgid "Moved to %s"
 msgstr "Déplacé vers %s"
@@ -521,6 +532,7 @@ msgstr "Action irréversible"
 #: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 #: core/Objects/Section.vala:459 core/Objects/Section.vala:510
+#: src/Dialogs/Preferences/Pages/Backup.vala:769
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -550,6 +562,7 @@ msgstr "Annuler"
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
+#: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -632,7 +645,7 @@ msgstr "Projet ajouté avec succès !"
 #: core/QuickAddCore.vala:170 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 #: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:410
-#: src/Layouts/ItemRow.vala:398
+#: src/Layouts/ItemRow.vala:398 src/Layouts/ItemRow.vala:396
 msgid "To-do name"
 msgstr "Nom de la tâche"
 
@@ -680,6 +693,7 @@ msgstr "Ajouter des rappels"
 #: src/Layouts/ItemRow.vala:2284 src/Layouts/ItemRow.vala:2285
 #: src/Layouts/ItemRow.vala:2297 src/Layouts/ItemRow.vala:2303
 #: src/Layouts/ItemRow.vala:2335 src/Layouts/ItemRow.vala:2084
+#: src/Layouts/ItemRow.vala:2082
 msgid "Add Attachments"
 msgstr "Ajouter des pièces-jointes"
 
@@ -993,7 +1007,7 @@ msgid "Sign-in took too long"
 msgstr "La connexion a pris trop de temps"
 
 #: core/Services/Todoist/Todoist.vala:159
-#, c-format, fuzzy
+#, fuzzy, c-format
 msgid ""
 "Todoist is limiting how often Planify can sync.\n"
 "Syncing will resume automatically at %s.\n"
@@ -1531,6 +1545,7 @@ msgstr "🏃‍♀️️ À suivre"
 #: src/Layouts/ItemRow.vala:1768 src/Layouts/ItemRow.vala:1920
 #: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
 #: src/Layouts/ItemBase.vala:383 src/Layouts/ItemRow.vala:1716
+#: src/Layouts/ItemBase.vala:385 src/Layouts/ItemRow.vala:1710
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Transférer des tâches depuis ou vers un tableau Nextcloud Deck n'est pas "
@@ -1772,6 +1787,7 @@ msgstr "Heure"
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
+#: src/Layouts/ItemBase.vala:480
 msgid "until"
 msgstr "jusqu’à"
 
@@ -1789,6 +1805,7 @@ msgstr "jusqu’à"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
+#: src/Layouts/ItemBase.vala:483
 msgid "for"
 msgstr "pour"
 
@@ -1806,6 +1823,7 @@ msgstr "pour"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
+#: src/Layouts/ItemBase.vala:483
 msgid "times"
 msgstr "fois"
 
@@ -1823,6 +1841,7 @@ msgstr "fois"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
+#: src/Layouts/ItemBase.vala:483
 msgid "time"
 msgstr "fois"
 
@@ -1948,7 +1967,8 @@ msgstr "Après"
 #: src/Layouts/ItemRow.vala:1381 src/Layouts/ItemBoard.vala:928
 #: src/Layouts/ItemRow.vala:1393 src/Layouts/ItemRow.vala:1399
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemBoard.vala:751
-#: src/Layouts/ItemRow.vala:1371
+#: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
+#: src/Layouts/ItemRow.vala:1365
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -2163,7 +2183,7 @@ msgstr "Appuyez sur Entrée pour la créer et l'assigner"
 #: src/Layouts/ItemRow.vala:2211 src/Layouts/ItemRow.vala:2217
 #: src/Layouts/ItemRow.vala:2218 src/Layouts/ItemRow.vala:2230
 #: src/Layouts/ItemRow.vala:2236 src/Layouts/ItemRow.vala:2268
-#: src/Layouts/ItemRow.vala:2017
+#: src/Layouts/ItemRow.vala:2017 src/Layouts/ItemRow.vala:2015
 msgid "Task description"
 msgstr "Description de la tâche"
 
@@ -2316,6 +2336,7 @@ msgstr "À faire"
 #: src/Layouts/ItemRow.vala:1312 src/Layouts/ItemRow.vala:1318
 #: src/Layouts/ItemRow.vala:1350 src/Services/Notification.vala:219
 #: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
+#: src/Layouts/ItemBoard.vala:690 src/Layouts/ItemRow.vala:1284
 msgid "Complete"
 msgstr "Compléter"
 
@@ -2495,7 +2516,8 @@ msgstr "Filtrer par"
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:842
 #: src/Layouts/ItemRow.vala:1343 src/Views/Project/Project.vala:643
 #: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:683
+#: src/Layouts/ItemRow.vala:1277
 msgid "No Date"
 msgstr "Aucune date"
 
@@ -2515,7 +2537,7 @@ msgstr "Semaine suivante"
 #: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemRow.vala:1449
 #: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1467
 #: src/Layouts/ItemRow.vala:1473 src/Layouts/ItemRow.vala:1505
-#: src/Layouts/ItemRow.vala:1445
+#: src/Layouts/ItemRow.vala:1445 src/Layouts/ItemRow.vala:1439
 msgid "Change History"
 msgstr "Historique des modifications"
 
@@ -2641,10 +2663,11 @@ msgid "Accounts configured in GNOME Online Accounts"
 msgstr "Comptes configurés dans GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
-#, c-format, fuzzy
+#, fuzzy, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] "%d compte disponible pour importation depuis les comptes en ligne GNOME"
+msgstr[0] ""
+"%d compte disponible pour importation depuis les comptes en ligne GNOME"
 msgstr[1] ""
 "%d comptes disponibles pour importation depuis les comptes en ligne GNOME"
 
@@ -3139,36 +3162,46 @@ msgid "The database file does not exist."
 msgstr "Le fichier de la base de données n’existe pas."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:419
+#: src/Dialogs/Preferences/Pages/Backup.vala:420
 msgid "Selected file is invalid"
 msgstr "Fichier sélectionné invalide"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:524
+#: src/Dialogs/Preferences/Pages/Backup.vala:525
 msgid "Download"
 msgstr "Télécharger"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:669
 #: src/Dialogs/Preferences/Pages/Backup.vala:710
 #: src/Dialogs/Preferences/Pages/Backup.vala:769
+#: src/Dialogs/Preferences/Pages/Backup.vala:670
+#: src/Dialogs/Preferences/Pages/Backup.vala:711
+#: src/Dialogs/Preferences/Pages/Backup.vala:770
 msgid "Restore Backup"
 msgstr "Restaurer la sauvegarde"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
+#: src/Dialogs/Preferences/Pages/Backup.vala:682
 msgid "Sources"
 msgstr "Sources"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:693
+#: src/Dialogs/Preferences/Pages/Backup.vala:694
 msgid "To-Dos"
 msgstr "Tâches"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:754
+#: src/Dialogs/Preferences/Pages/Backup.vala:755
 msgid "This will replace all your current data"
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:763
+#: src/Dialogs/Preferences/Pages/Backup.vala:764
 msgid "Restore backup"
 msgstr "Restaurer la sauvegarde"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:764
+#: src/Dialogs/Preferences/Pages/Backup.vala:765
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
@@ -4008,6 +4041,8 @@ msgstr "Projet ajouté avec succès !"
 #: src/Layouts/ItemRow.vala:1466 src/Layouts/ItemRow.vala:1346
 #: src/Layouts/ItemRow.vala:1498 src/Layouts/ItemBoard.vala:689
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1438
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemRow.vala:1432
 msgid "Move"
 msgstr "Déplacer"
 
@@ -4073,6 +4108,9 @@ msgstr "Ouvrir/Fermer la barre latérale"
 #: src/Layouts/ItemRow.vala:1341 src/Layouts/ItemBoard.vala:162
 #: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:160 src/Layouts/ItemBoard.vala:668
+#: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1260
+#: src/Layouts/ItemRow.vala:1275
 msgid "Unpin"
 msgstr "Désépingler"
 
@@ -4080,6 +4118,7 @@ msgstr "Désépingler"
 #: src/Layouts/ItemBoard.vala:665 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemBoard.vala:674
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemBoard.vala:569
+#: src/Layouts/ItemBoard.vala:567
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Terminé. Prochaine occurrence : %s"
@@ -4092,6 +4131,7 @@ msgstr "Terminé. Prochaine occurrence : %s"
 #: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
 #: src/Layouts/ItemRow.vala:1317 src/Layouts/ItemRow.vala:1349
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
+#: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
 msgid "Add Subtask"
 msgstr "Ajouter une sous-tâche"
 
@@ -4103,6 +4143,7 @@ msgstr "Ajouter une sous-tâche"
 #: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
 #: src/Layouts/ItemRow.vala:1319 src/Layouts/ItemRow.vala:1351
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
 msgid "Edit"
 msgstr "Éditer"
 
@@ -4129,6 +4170,8 @@ msgstr "Éditer"
 #: src/Layouts/ProjectRow.vala:744 src/Layouts/ItemBoard.vala:695
 #: src/Layouts/ItemRow.vala:1292 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/SectionBoard.vala:631 src/Layouts/SectionRow.vala:732
+#: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1431
 msgid "Duplicate"
 msgstr "Dupliquer"
 
@@ -4146,6 +4189,8 @@ msgstr "Dupliquer"
 #: src/Layouts/ItemRow.vala:1470 src/Layouts/ItemRow.vala:1354
 #: src/Layouts/ItemRow.vala:1502 src/Layouts/ItemBoard.vala:697
 #: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1442
+#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
+#: src/Layouts/ItemRow.vala:1436
 msgid "Delete Task"
 msgstr "Supprimer la tâche"
 
@@ -4160,6 +4205,8 @@ msgstr "Supprimer la tâche"
 #: src/Layouts/ItemRow.vala:2050 src/Layouts/ItemBase.vala:149
 #: src/Layouts/ItemRow.vala:2082 src/Layouts/ItemBase.vala:182
 #: src/Layouts/ItemBoard.vala:1035 src/Layouts/ItemRow.vala:1846
+#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1032
+#: src/Layouts/ItemRow.vala:1844
 msgid "Order changed to 'Custom sort order'"
 msgstr "L’ordre a été modifié pour 'Ordre de tri personnalisé'"
 
@@ -4172,6 +4219,7 @@ msgstr "L’ordre a été modifié pour 'Ordre de tri personnalisé'"
 #: src/Layouts/ItemRow.vala:1721 src/Layouts/ItemBoard.vala:1357
 #: src/Layouts/ItemRow.vala:1733 src/Layouts/ItemRow.vala:1739
 #: src/Layouts/ItemRow.vala:1771 src/Layouts/ItemBase.vala:414
+#: src/Layouts/ItemBase.vala:416
 #, c-format
 msgid "%s was deleted"
 msgstr "%s a été supprimé"
@@ -4184,11 +4232,12 @@ msgstr "%s a été supprimé"
 #: src/Layouts/ItemRow.vala:1722 src/Layouts/ItemBoard.vala:1358
 #: src/Layouts/ItemRow.vala:1734 src/Layouts/ItemRow.vala:1740
 #: src/Layouts/ItemRow.vala:1772 src/Layouts/ItemBase.vala:415
+#: src/Layouts/ItemBase.vala:417
 msgid "Undo"
 msgstr "Annuler"
 
 #: src/Layouts/ItemRow.vala:567 src/Layouts/ItemRow.vala:571
-#: src/Layouts/ItemRow.vala:559
+#: src/Layouts/ItemRow.vala:559 src/Layouts/ItemRow.vala:557
 msgid "Add Subtasks"
 msgstr "Ajouter des sous-tâches"
 
@@ -4197,7 +4246,7 @@ msgstr "Ajouter des sous-tâches"
 #: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
 #: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
 #: src/Layouts/ItemRow.vala:1123 src/Layouts/ItemRow.vala:1155
-#: src/Layouts/ItemRow.vala:1156
+#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
 msgid "Hide Sub-tasks"
 msgstr "Cacher les sous-tâches"
 
@@ -4206,7 +4255,7 @@ msgstr "Cacher les sous-tâches"
 #: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
 #: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
 #: src/Layouts/ItemRow.vala:1123 src/Layouts/ItemRow.vala:1155
-#: src/Layouts/ItemRow.vala:1156
+#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
 msgid "Show Sub-tasks"
 msgstr "Montrer les sous-tâches"
 
@@ -4221,6 +4270,7 @@ msgstr "Montrer les sous-tâches"
 #: src/Layouts/ItemRow.vala:1307 src/Layouts/ItemRow.vala:1355
 #: src/Layouts/ItemRow.vala:1339 src/Layouts/ItemRow.vala:1387
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
+#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1321
 msgid "Pick a Date"
 msgstr ""
 
@@ -4230,6 +4280,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1461
 #: src/Layouts/ItemRow.vala:1493 src/Layouts/ItemRow.vala:1433
+#: src/Layouts/ItemRow.vala:1427
 msgid "Use as a Note"
 msgstr "Utiliser comme note"
 
@@ -4241,6 +4292,7 @@ msgstr "Utiliser comme note"
 #: src/Layouts/ItemRow.vala:1446 src/Widgets/MultiSelectToolbar.vala:344
 #: src/Layouts/ItemRow.vala:1458 src/Layouts/ItemRow.vala:1464
 #: src/Layouts/ItemRow.vala:1496 src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemRow.vala:1430
 msgid "Copy to Clipboard"
 msgstr "Copier vers le presse-papiers"
 
@@ -4250,6 +4302,7 @@ msgstr "Copier vers le presse-papiers"
 #: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1449
 #: src/Layouts/ItemRow.vala:1461 src/Layouts/ItemRow.vala:1467
 #: src/Layouts/ItemRow.vala:1499 src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1433
 msgid "Export as .ics"
 msgstr ""
 
@@ -4259,6 +4312,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1451 src/Layouts/ItemRow.vala:1457
 #: src/Layouts/ItemRow.vala:1469 src/Layouts/ItemRow.vala:1475
 #: src/Layouts/ItemRow.vala:1507 src/Layouts/ItemRow.vala:1447
+#: src/Layouts/ItemRow.vala:1441
 #, c-format
 msgid "Updated: %s"
 msgstr ""
@@ -4269,6 +4323,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1453 src/Layouts/ItemRow.vala:1459
 #: src/Layouts/ItemRow.vala:1471 src/Layouts/ItemRow.vala:1477
 #: src/Layouts/ItemRow.vala:1509 src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1443
 #, c-format
 msgid "Created: %s"
 msgstr ""
@@ -4278,7 +4333,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1684 src/Layouts/ItemRow.vala:1691
 #: src/Layouts/ItemRow.vala:1697 src/Layouts/ItemRow.vala:1709
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1747
-#: src/Layouts/ItemRow.vala:1577
+#: src/Layouts/ItemRow.vala:1577 src/Layouts/ItemRow.vala:1571
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -4289,6 +4344,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
 #: src/Layouts/ItemRow.vala:1906 src/Layouts/ItemRow.vala:1912
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
+#: src/Layouts/ItemRow.vala:1702
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -5592,6 +5648,7 @@ msgid "No connection. Check your network and try again."
 msgstr ""
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
+#: src/Utils/TaskUtils.vala:153
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 

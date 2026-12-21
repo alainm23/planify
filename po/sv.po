@@ -19,10 +19,12 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
+#: src/Dialogs/Preferences/Pages/Backup.vala:686
 msgid "Projects"
 msgstr "Projekt"
 
 #: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:689
+#: src/Dialogs/Preferences/Pages/Backup.vala:690
 msgid "Sections"
 msgstr "Sektioner"
 
@@ -34,7 +36,8 @@ msgstr "Uppgift"
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:690
-#: src/Layouts/ItemRow.vala:1287
+#: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
+#: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
 msgid "Labels"
 msgstr "Etiketter"
 
@@ -148,6 +151,7 @@ msgstr "Innehåll"
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
 #: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
+#: src/Layouts/ItemRow.vala:2005
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -158,6 +162,8 @@ msgstr "Schemalagd"
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
 #: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
+#: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
 msgid "Pin"
 msgstr "Nål"
 
@@ -242,18 +248,22 @@ msgid "Pinboard"
 msgstr "Anslagstavla"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
+#: core/Objects/Item.vala:151
 msgid "Priority 1: high"
 msgstr "Prioritet 1: hög"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
+#: core/Objects/Item.vala:153
 msgid "Priority 2: medium"
 msgstr "Prioritet 2: medium"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
+#: core/Objects/Item.vala:155
 msgid "Priority 3: low"
 msgstr "Prioritet 3: låg"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
+#: core/Objects/Item.vala:157
 msgid "Priority 4: none"
 msgstr "Prioritet 4: ingen"
 
@@ -298,6 +308,7 @@ msgstr "uppkommande"
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
+#: src/Layouts/ItemBoard.vala:675 src/Layouts/ItemRow.vala:1267
 msgid "Today"
 msgstr "Idag"
 
@@ -310,6 +321,7 @@ msgstr "idag"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
+#: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1270
 msgid "Tomorrow"
 msgstr "Imorgon"
 
@@ -337,7 +349,7 @@ msgstr "omärkt"
 msgid "Deadline:"
 msgstr "Sista datum:"
 
-#: core/Objects/Item.vala:2014
+#: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 msgid "Task copied to clipboard"
 msgstr "Uppgift kopierad till anslagstavla"
 
@@ -387,7 +399,7 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
 #: src/Widgets/MultiSelectToolbar.vala:461 core/Objects/Section.vala:459
-#: core/Objects/Section.vala:510
+#: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -401,6 +413,7 @@ msgstr "Avbryt"
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 core/Objects/Section.vala:460
+#: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -464,6 +477,7 @@ msgstr "Uppgiften har lagts till!"
 
 #: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:398
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
+#: src/Layouts/ItemRow.vala:396
 msgid "To-do name"
 msgstr "Att-göra namn"
 

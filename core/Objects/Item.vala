@@ -22,7 +22,13 @@
 public class Objects.Item : Objects.BaseObject {
     public string content { get; set; default = ""; }
     public string description { get; set; default = ""; }
-    public string added_at { get; set; default = new GLib.DateTime.now_local ().to_string (); }
+
+    string? _added_at = null;
+    public string added_at {
+        get { return _added_at ?? (_added_at = new GLib.DateTime.now_local ().to_string ()); }
+        set { _added_at = value ?? ""; }
+    }
+
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
@@ -33,7 +39,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _section_id; }
         set {
             _section_id = value;
-            _section.set (null);
+            _section = null;
         }
     }
 
@@ -42,7 +48,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _project_id; }
         set {
             _project_id = value;
-            _project.set (null);
+            _project = null;
         }
     }
 
@@ -57,7 +63,7 @@ public class Objects.Item : Objects.BaseObject {
             }
 
             _parent_id = value;
-            _parent.set (null);
+            _parent = null;
         }
     }
     private string? _extra_data = "";
@@ -356,37 +362,37 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // The Store owns related models; a back-reference must not retain their child caches.
-    GLib.WeakRef _parent = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _parent = null;
     public Objects.Item parent {
         owned get {
-            var related = (Objects.Item) _parent.get ();
+            var related = _parent != null ? (Objects.Item) _parent.get () : null;
             if (related == null && _parent_id != null && _parent_id != "") {
                 related = Services.Store.instance ().get_item (_parent_id);
-                _parent.set (related);
+                _parent = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _project = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _project = null;
     public Objects.Project project {
         owned get {
-            var related = (Objects.Project) _project.get ();
+            var related = _project != null ? (Objects.Project) _project.get () : null;
             if (related == null && _project_id != null && _project_id != "") {
                 related = Services.Store.instance ().get_project (_project_id);
-                _project.set (related);
+                _project = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _section = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _section = null;
     public Objects.Section section {
         owned get {
-            var related = (Objects.Section) _section.get ();
+            var related = _section != null ? (Objects.Section) _section.get () : null;
             if (related == null && _section_id != null && _section_id != "") {
                 related = Services.Store.instance ().get_section (_section_id);
-                _section.set (related);
+                _section = related != null ? related.get_weak () : null;
             }
             return related;
         }
@@ -425,11 +431,9 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    Gee.ArrayList<Objects.Reminder> _reminders;
     public Gee.ArrayList<Objects.Reminder> reminders {
-        get {
-            _reminders = Services.Store.instance ().get_reminders_by_item (this);
-            return _reminders;
+        owned get {
+            return Services.Store.instance ().get_reminders_by_item (this);
         }
     }
 
@@ -866,7 +870,7 @@ public class Objects.Item : Objects.BaseObject {
                                 reminder.id = Util.get_default ().generate_id (reminder);
                                 reminder.reminder_type = ReminderType.ABSOLUTE;
                                 reminder.due.date = dt.to_string ();
-                                add_reminder_if_not_exists (reminder, id != "");
+                                add_reminder_if_not_exists (reminder);
                             }
                         }
                     }
@@ -1041,11 +1045,11 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_section (Objects.Section section) {
-        _section.set (section);
+        _section = section.get_weak ();
     }
 
     public void set_parent (Objects.Item item) {
-        _parent.set (item);
+        _parent = item.get_weak ();
     }
 
     /**
@@ -1074,7 +1078,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_project (Objects.Project project) {
-        _project.set (project);
+        _project = project.get_weak ();
     }
 
     public override string get_add_json (string temp_id, string uuid) {
@@ -1229,47 +1233,26 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder, bool insert_db = true) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            return_value = get_reminder (reminder);
-            if (return_value == null) {
-                if (insert_db) {
-                    Services.Store.instance ().insert_reminder (reminder);
-                } else {
-                    reminder_added (reminder);
-                }
-
-                _add_reminder (reminder);
-            }
-            return return_value;
+    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder) {
+        var return_value = get_reminder (reminder);
+        if (return_value == null) {
+            Services.Store.instance ().insert_reminder (reminder);
         }
-    }
 
-    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            // Use the getter: _reminders is null until the list is loaded (e.g. a task
-            // that was never shown gets a new reminder during sync).
-            // A null date compares equal to any other; a reminder without a time matches none.
-            var reminder_datetime = reminder.datetime;
-            foreach (var _reminder in reminders) {
-                var other = _reminder.datetime;
-                if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
-                    return_value = _reminder;
-                    break;
-                }
-            }
-        }
         return return_value;
     }
 
-    private void _add_reminder (Objects.Reminder reminder) {
-        if (_reminders == null) {
-            _reminders = new Gee.ArrayList<Objects.Reminder> ();
+    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
+        // A null date compares equal to any other; a reminder without a time matches none.
+        var reminder_datetime = reminder.datetime;
+        foreach (var _reminder in reminders) {
+            var other = _reminder.datetime;
+            if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
+                return _reminder;
+            }
         }
 
-        _reminders.add (reminder);
+        return null;
     }
 
     public Objects.Attachment ? add_attachment_if_not_exists (Objects.Attachment attachment) {
@@ -2510,35 +2493,33 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // A parent chain this long is a loop, not a tree.
+    private const int MAX_PARENT_DEPTH = 1000;
+
     public bool was_archived () {
-        return was_archived_internal (null);
-    }
-
-    private bool was_archived_internal (Gee.Set<string>? visited) {
-        if (has_parent && _parent_id != id) { // Check for direct self-reference
-            var parent_item = parent;
-            if (parent_item != null) {
-                // Prevent infinite recursion with circular references; only tasks with a
-                // parent need to keep track of where they have been.
-                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
-                if (seen.contains (id)) {
-                    warning ("Item/Task %s has a circular reference", id);
-                    return false;
-                }
-
-                seen.add (id);
-                return parent_item.was_archived_internal (seen);
+        var item = this;
+        for (int depth = 0; item.has_parent && item._parent_id != item.id; depth++) { // Check for direct self-reference
+            if (depth >= MAX_PARENT_DEPTH) {
+                warning ("Item/Task %s has a circular reference", id);
+                return false;
             }
+
+            var parent_item = item.parent;
+            if (parent_item == null) {
+                break;
+            }
+
+            item = parent_item;
         }
 
-        if (has_section) {
-            var section_item = section;
+        if (item.has_section) {
+            var section_item = item.section;
             if (section_item != null) {
                 return section_item.was_archived ();
             }
         }
 
-        var project_item = project;
+        var project_item = item.project;
         if (project_item != null) {
             return project_item.is_archived;
         }
@@ -2631,13 +2612,6 @@ public class Objects.Item : Objects.BaseObject {
                 update_async ();
             }
         }
-    }
-
-    public void add_reminder_events (Objects.Reminder reminder) {
-        Services.Store.instance ().reminder_added (reminder);
-        Services.Store.instance ().reminders.add (reminder);
-        reminder.item.reminder_added (reminder);
-        _add_reminder (reminder);
     }
 
     private void remove_all_relative_reminders () {

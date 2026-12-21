@@ -922,7 +922,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
                 foreach (var r in pending_reminders) {
                     r.item_id = item.id;
                     r.id = Util.get_default ().generate_id (r);
-                    item.add_reminder_events (r);
+                    Services.Store.instance ().register_reminder (r);
                 }
                 caldav_client.add_item.begin (item, false, (obj, res) => {
                     HttpResponse response = caldav_client.add_item.end (res);
