@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
 "PO-Revision-Date: 2026-12-21 15:27+0000\n"
-"Last-Translator: higio <andfsc@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: bepolymathe <bepolymathe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/fr/>\n"
 "Language: fr\n"
@@ -1924,6 +1924,8 @@ msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
 msgstr ""
+"Calculez l'événement suivant à partir du jour où vous terminez la tâche au "
+"lieu de sa date d'échéance"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -2623,6 +2625,8 @@ msgstr "Ajouter une source"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
 msgstr ""
+"Sources de tâches avec lesquelles vous synchronisez. Faites glisser pour "
+"réorganiser."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
@@ -2630,7 +2634,7 @@ msgstr "Boîte de réception"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "Comptes détectés"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
