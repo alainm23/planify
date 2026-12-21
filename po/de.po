@@ -614,7 +614,7 @@ msgstr "Abbrechen"
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
-#: src/Dialogs/Preferences/Pages/Backup.vala:526
+#: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
 msgid "Delete"
 msgstr "Löschen"
 
@@ -693,6 +693,7 @@ msgid "Todoist"
 msgstr "Todoist"
 
 #: core/QuickAddCore.vala:154 core/QuickAddCore.vala:155
+#: core/QuickAddCore.vala:156
 msgid "Task added successfully!"
 msgstr "Aufgabe erfolgreich hinzugefügt!"
 
@@ -700,30 +701,34 @@ msgstr "Aufgabe erfolgreich hinzugefügt!"
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
 #: src/Layouts/ItemRow.vala:406 core/QuickAddCore.vala:171
 #: src/Layouts/ItemRow.vala:410 src/Layouts/ItemRow.vala:398
-#: src/Layouts/ItemRow.vala:396
+#: src/Layouts/ItemRow.vala:396 core/QuickAddCore.vala:172
 msgid "To-do name"
 msgstr "Aufgabenname"
 
 #: core/QuickAddCore.vala:200 core/QuickAddCore.vala:201
+#: core/QuickAddCore.vala:202
 msgid "This field is required"
 msgstr "Dieses Feld ist notwendig"
 
 #: core/QuickAddCore.vala:224 src/Dialogs/Project.vala:141
-#: core/QuickAddCore.vala:225
+#: core/QuickAddCore.vala:225 core/QuickAddCore.vala:226
 msgid "Add a description…"
 msgstr "Beschreibung hinzufügen…"
 
 #: core/QuickAddCore.vala:265 core/QuickAddCore.vala:266
+#: core/QuickAddCore.vala:267
 msgid "Set date"
 msgstr "Datum festlegen"
 
 #: core/QuickAddCore.vala:277 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64 core/QuickAddCore.vala:278
+#: core/QuickAddCore.vala:279
 msgid "Add Labels"
 msgstr "Labels hinzufügen"
 
 #: core/QuickAddCore.vala:282 core/Widgets/PriorityButton.vala:40
 #: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:283
+#: core/QuickAddCore.vala:284
 msgid "Set The Priority"
 msgstr "Priorität setzen"
 
@@ -734,7 +739,7 @@ msgstr "Priorität setzen"
 #: core/Widgets/ReminderPicker/ReminderButton.vala:168
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
 #: core/Widgets/ReminderPicker/ReminderButton.vala:169
-#: core/QuickAddCore.vala:288
+#: core/QuickAddCore.vala:288 core/QuickAddCore.vala:289
 msgid "Add Reminders"
 msgstr "Erinnerungen hinzufügen"
 
@@ -750,6 +755,7 @@ msgstr "Erinnerungen hinzufügen"
 #: src/Layouts/ItemRow.vala:2285 src/Layouts/ItemRow.vala:2297
 #: src/Layouts/ItemRow.vala:2303 src/Layouts/ItemRow.vala:2335
 #: src/Layouts/ItemRow.vala:2084 src/Layouts/ItemRow.vala:2082
+#: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
 msgid "Add Attachments"
 msgstr "Anhang hinzufügen"
 
@@ -766,6 +772,7 @@ msgstr "Anhang hinzufügen"
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 core/QuickAddCore.vala:358
 #: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
+#: core/QuickAddCore.vala:359
 msgid "Add Task"
 msgstr "Aufgabe hinzufügen"
 
@@ -773,14 +780,17 @@ msgstr "Aufgabe hinzufügen"
 #: core/QuickAddCore.vala:1721 core/QuickAddCore.vala:1743
 #: core/QuickAddCore.vala:1782 core/QuickAddCore.vala:364
 #: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:365 core/QuickAddCore.vala:1812
 msgid "Keep adding"
 msgstr "Weitere hinzufügen"
 
 #: core/QuickAddCore.vala:380 core/QuickAddCore.vala:381
+#: core/QuickAddCore.vala:382
 msgid "Select a Project"
 msgstr "Projekt auswählen"
 
 #: core/QuickAddCore.vala:407 core/QuickAddCore.vala:408
+#: core/QuickAddCore.vala:409
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -791,12 +801,14 @@ msgstr ""
 #: core/QuickAddCore.vala:949 src/Widgets/Attachments.vala:58
 #: core/QuickAddCore.vala:940 core/QuickAddCore.vala:956
 #: core/QuickAddCore.vala:961 core/QuickAddCore.vala:962
+#: core/QuickAddCore.vala:963
 msgid "Attachments"
 msgstr "Anlagen"
 
 #: core/QuickAddCore.vala:981 src/Widgets/Attachments.vala:231
 #: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
 #: core/QuickAddCore.vala:993 core/QuickAddCore.vala:994
+#: core/QuickAddCore.vala:995
 msgid "No attachments found. Add files here."
 msgstr "Keine Anhänge gefunden. Füge Dateien hier hinzu."
 
@@ -804,7 +816,7 @@ msgstr "Keine Anhänge gefunden. Füge Dateien hier hinzu."
 #: src/Widgets/Attachments.vala:144 core/QuickAddCore.vala:1073
 #: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
 #: core/QuickAddCore.vala:1094 core/QuickAddCore.vala:1095
-#: src/Layouts/ProjectRow.vala:830
+#: src/Layouts/ProjectRow.vala:830 core/QuickAddCore.vala:1096
 msgid "Open"
 msgstr "Öffnen"
 
@@ -814,78 +826,91 @@ msgstr "Öffnen"
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 #: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
 #: core/QuickAddCore.vala:1757 src/MainWindow.vala:879 src/MainWindow.vala:892
+#: core/QuickAddCore.vala:1774
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkombinationen"
 
 #: core/QuickAddCore.vala:1698 core/QuickAddCore.vala:1689
 #: core/QuickAddCore.vala:1711 core/QuickAddCore.vala:1750
 #: core/QuickAddCore.vala:1756 core/QuickAddCore.vala:1763
+#: core/QuickAddCore.vala:1780
 msgid "Speed up task creation with these shortcuts"
 msgstr "Beschleunige die Aufgabenerstellung mit diesen Tastenkürzel"
 
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 #: core/QuickAddCore.vala:1770 core/QuickAddCore.vala:1777
+#: core/QuickAddCore.vala:1794
 msgid "Set priority"
 msgstr "Priorität setzen"
 
 #: core/QuickAddCore.vala:1712 core/QuickAddCore.vala:1703
 #: core/QuickAddCore.vala:1725 core/QuickAddCore.vala:1764
 #: core/QuickAddCore.vala:1770 core/QuickAddCore.vala:1777
+#: core/QuickAddCore.vala:1794
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = höchste, p4 = niedrigste"
 
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 #: core/QuickAddCore.vala:1771 core/QuickAddCore.vala:1778
+#: core/QuickAddCore.vala:1795
 msgid "Add labels"
 msgstr "Label(s) hinzufügen"
 
 #: core/QuickAddCore.vala:1713 core/QuickAddCore.vala:1704
 #: core/QuickAddCore.vala:1726 core/QuickAddCore.vala:1765
 #: core/QuickAddCore.vala:1771 core/QuickAddCore.vala:1778
+#: core/QuickAddCore.vala:1795
 msgid "Opens label selector"
 msgstr "Labels öffnen"
 
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 #: core/QuickAddCore.vala:1772 core/QuickAddCore.vala:1779
+#: core/QuickAddCore.vala:1796
 msgid "Assign project"
 msgstr "Projekt zuweisen"
 
 #: core/QuickAddCore.vala:1714 core/QuickAddCore.vala:1705
 #: core/QuickAddCore.vala:1727 core/QuickAddCore.vala:1766
 #: core/QuickAddCore.vala:1772 core/QuickAddCore.vala:1779
+#: core/QuickAddCore.vala:1796
 msgid "Opens project selector"
 msgstr "Öffnet Projektauswahl"
 
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
 #: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 #: core/QuickAddCore.vala:1773 core/QuickAddCore.vala:1780
+#: core/QuickAddCore.vala:1797
 msgid "Set reminder"
 msgstr "Erinnerungen einstellen"
 
 #: core/QuickAddCore.vala:1715 core/QuickAddCore.vala:1706
 #: core/QuickAddCore.vala:1728 core/QuickAddCore.vala:1767
 #: core/QuickAddCore.vala:1773 core/QuickAddCore.vala:1780
+#: core/QuickAddCore.vala:1797
 msgid "Opens reminder options"
 msgstr "Erinnerungseinstellungen öffnen"
 
 #: core/QuickAddCore.vala:1730 core/QuickAddCore.vala:1721
 #: core/QuickAddCore.vala:1743 core/QuickAddCore.vala:1782
 #: core/QuickAddCore.vala:1788 core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:1812
 msgid "Toggle stay open after creating task"
 msgstr "Weiterhin geöffnet bleiben, nachdem Aufgabe erstellt wurde"
 
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
 #: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 #: core/QuickAddCore.vala:1794 core/QuickAddCore.vala:1801
+#: core/QuickAddCore.vala:1818
 msgid "Tip"
 msgstr "Tipp"
 
 #: core/QuickAddCore.vala:1736 core/QuickAddCore.vala:1727
 #: core/QuickAddCore.vala:1749 core/QuickAddCore.vala:1788
 #: core/QuickAddCore.vala:1794 core/QuickAddCore.vala:1801
+#: core/QuickAddCore.vala:1818
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Kombiniere Tastenkürzel im Titelfeld für eine schnellere Erstellung"
 
