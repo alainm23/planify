@@ -1426,7 +1426,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         var current = Utils.CalDAVAlarms.owns_alarms (owner) ? Utils.CalDAVAlarms.changes (owner.extra_data) : null;
         // A REPORT observed while this PUT was in flight owns the newer cache.
         if (owner.caldav_cache_version != version) {
-            if (item != owner) item.extra_data = owner.extra_data;
+            // A detached caller still has the task fields it sent. Do not copy
+            // the newer cache and validator onto that older representation.
             return current == null;
         }
         var extra = Utils.CalDAVAlarms.acknowledge (url, etag, body, sent, current);
@@ -1440,6 +1441,14 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         return Utils.CalDAVAlarms.changes (extra) == null;
     }
 
+    private HttpResponse reject_stale_put (Objects.Item owner) {
+        owner.release_caldav_put ();
+        return new HttpResponse () {
+            error_code = 412,
+            error = _("Task was modified on another device. Please sync to get the latest version.")
+        };
+    }
+
     // allow_offline lives here and not in add_item: an extra default parameter there
     // would take the callback of add_item.begin (item, true, callback) calls.
     private async HttpResponse put_item (Objects.Item item, bool update, bool allow_offline) {
@@ -1447,7 +1456,9 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         uint64 before_wait = owner.caldav_cache_version;
         yield owner.acquire_caldav_put ();
         uint64 version = owner.caldav_cache_version;
-        if (item != owner && version != before_wait) item.extra_data = owner.extra_data;
+        // The Store object has the new task fields as well as the new ETag.
+        // A detached snapshot has neither; never revalidate only its cache.
+        if (item != owner && version != before_wait) return reject_stale_put (owner);
         // A task created offline has no url yet: its first upload is a creation.
         update = update && item.ical_url != "";
 
@@ -1531,7 +1542,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         uint64 before_wait = owner.caldav_cache_version;
         yield owner.acquire_caldav_put ();
         uint64 version = owner.caldav_cache_version;
-        if (item != owner && version != before_wait) item.extra_data = owner.extra_data;
+        if (item != owner && version != before_wait) return reject_stale_put (owner);
         Services.LogService.get_default ().info ("CalDAV", "Completing item");
         string url = item.ical_url;
         string uid = item.id;

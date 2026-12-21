@@ -1675,6 +1675,14 @@ public class Services.Store : GLib.Object {
 
     // Reminders
     public void insert_reminder (Objects.Reminder reminder) {
+        if (Services.Database.get_default ().insert_reminder (reminder)) {
+            register_reminder (reminder);
+        }
+    }
+
+    // A user adding a reminder back can undo a pending deletion. Delivery
+    // timers created from REPORT must not cancel it, even at the same instant.
+    internal void insert_user_reminder (Objects.Reminder reminder) {
         var item = reminder.item;
         var restored = item == null ? null : Utils.CalDAVAlarms.restore (item, reminder);
         if (Services.Database.get_default ().insert_reminder_with_restore (reminder, restored)) {

@@ -385,6 +385,10 @@ namespace Planify.Tests.CalDAVRoundtrip {
         public DuringPut? during_put;
         public string last_put { get { return put_body; } }
         public int put_count { get { return puts; } }
+        public bool model_preconditions;
+        public string server_body = "";
+        private string server_etag = "";
+        public string? last_if_match;
         private bool creating;
 
         public string uid;
@@ -408,19 +412,28 @@ namespace Planify.Tests.CalDAVRoundtrip {
             assert_cmpstr (method, CompareOperator.EQ, "PUT");
             assert_true (url == REPORT_URL + uid + ".ics" || (!creating && url == REPORT_URL + "task.ics"));
             assert_cmpstr (content_type, CompareOperator.EQ, "text/calendar");
-            if (creating) assert_null (extra_headers);
-            else {
-                assert_nonnull (extra_headers);
-                assert_cmpstr (extra_headers.lookup ("If-Match"), CompareOperator.EQ, expected_match);
-            }
-            assert_true (body.contains ("SUMMARY:Edited task"));
+            last_if_match = extra_headers != null ? extra_headers.lookup ("If-Match") : null;
             puts++;
             put_body = body;
+            if (model_preconditions) {
+                if (last_if_match != server_etag) throw new IOError.FAILED ("HTTP 412 precondition failed");
+                server_body = body;
+                server_etag = "\"saved\"";
+            } else if (creating) assert_null (extra_headers);
+            else {
+                assert_nonnull (extra_headers);
+                assert_cmpstr (last_if_match, CompareOperator.EQ, expected_match);
+            }
+            assert_true (body.contains ("SUMMARY:Edited task"));
             if (during_put != null) during_put ();
             return new HttpResponse () { status = true, http_code = 204, etag = "\"saved\"" };
         }
 
         public void receive (Objects.Project project, string payload, string etag = REPORT_ETAG) {
+            if (model_preconditions) {
+                server_body = payload;
+                server_etag = etag;
+            }
             // XML character references preserve calendar-data CRLF through XML decoding.
             string escaped = Markup.escape_text (payload).replace ("\r", "&#13;");
             response_xml = "<d:multistatus xmlns:d='DAV:' xmlns:c='urn:ietf:params:xml:ns:caldav'><d:response>" +
@@ -849,6 +862,85 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpint (client.put_count, CompareOperator.EQ, 2);
     }
 
+    private void check_waiting_detached_put_does_not_adopt_report_validator (bool complete) {
+        var project = report_project ();
+        var client = new AlarmReportClient (complete ? "stale-waiting-completion" : "stale-waiting-put");
+        client.model_preconditions = true;
+        string original = report_calendar (client, "").replace ("SUMMARY:Task",
+            "SUMMARY:Edited task\r\nDESCRIPTION:Original description");
+        string ETAG_A = "\"A\"", ETAG_B = "\"B\"";
+        client.receive (project, original, ETAG_A);
+        var db = Services.Database.get_default ();
+        var owner = Services.Store.instance ().get_item (client.uid);
+        var detached = db.get_item_by_id (client.uid);
+        assert_true (detached != owner);
+        assert_cmpstr (detached.etag, CompareOperator.EQ, ETAG_A);
+        assert_cmpstr (detached.description, CompareOperator.EQ, "Original description");
+        detached.checked = complete;
+        if (!complete) detached.priority = 1;
+
+        HttpResponse? first = null;
+        HttpResponse? second = null;
+        string newer = original.replace ("Original description", "New server description");
+        client.during_put = () => {
+            client.during_put = null;
+            if (complete) {
+                client.complete_item.begin (detached, false, (obj, res) => {
+                    second = client.complete_item.end (res);
+                });
+            } else {
+                client.add_item.begin (detached, true, (obj, res) => {
+                    second = client.add_item.end (res);
+                });
+            }
+            assert_cmpint (client.put_count, CompareOperator.EQ, 1);
+            client.receive (project, newer, ETAG_B);
+            assert_cmpstr (owner.etag, CompareOperator.EQ, ETAG_B);
+            assert_cmpstr (db.get_item_by_id (client.uid).description, CompareOperator.EQ, "New server description");
+        };
+        client.add_item.begin (owner, true, (obj, res) => { first = client.add_item.end (res); });
+        while (first == null || second == null) MainContext.default ().iteration (true);
+        assert_true (first.status);
+        Test.message ("writes=%d last If-Match=%s description from REPORT survived=%s",
+            client.put_count, client.last_if_match, client.server_body.contains ("New server description").to_string ());
+        assert_true (client.server_body.contains ("DESCRIPTION:New server description\r\n"));
+        assert_cmpstr (client.server_body, CompareOperator.EQ, newer);
+        assert_false (second.status);
+        assert_cmpint (second.error_code, CompareOperator.EQ, 412);
+        assert_cmpstr (detached.etag, CompareOperator.EQ, ETAG_A);
+        assert_cmpstr (owner.etag, CompareOperator.EQ, ETAG_B);
+        if (client.put_count > 1) assert_cmpstr (client.last_if_match, CompareOperator.EQ, ETAG_A);
+    }
+
+    private void test_waiting_detached_edit_does_not_adopt_report_validator () {
+        check_waiting_detached_put_does_not_adopt_report_validator (false);
+    }
+
+    private void test_waiting_detached_completion_does_not_adopt_report_validator () {
+        check_waiting_detached_put_does_not_adopt_report_validator (true);
+    }
+
+    private void test_detached_ack_does_not_adopt_report_validator () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("stale-detached-ack");
+        client.model_preconditions = true;
+        string original = report_calendar (client, "").replace ("SUMMARY:Task",
+            "SUMMARY:Edited task\r\nDESCRIPTION:Original description");
+        string newer = original.replace ("Original description", "New server description");
+        string etag_a = "\"A\"", etag_b = "\"B\"";
+        client.receive (project, original, etag_a);
+        var owner = Services.Store.instance ().get_item (client.uid);
+        var detached = Services.Database.get_default ().get_item_by_id (client.uid);
+        assert_true (owner != detached);
+        client.during_put = () => { client.receive (project, newer, etag_b); };
+        client.save (detached);
+        client.during_put = null;
+        assert_cmpstr (owner.etag, CompareOperator.EQ, etag_b);
+        assert_cmpstr (detached.description, CompareOperator.EQ, "Original description");
+        assert_cmpstr (detached.etag, CompareOperator.EQ, etag_a);
+        assert_cmpstr (client.server_body, CompareOperator.EQ, newer);
+    }
+
     private void test_failed_ack_cache_write_keeps_edit () {
         var project = report_project ();
         var client = new AlarmReportClient ("report-ack-cache-failure");
@@ -980,6 +1072,34 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpint (outgoing_alarm_count (client.save (reloaded)), CompareOperator.EQ, 0);
     }
 
+    private void test_report_import_same_instant_does_not_restore_pending_delete () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-same-instant-while-delete-pending");
+        string removed = report_alarm ("20990102T100000Z", "Remove A", "UID:server-A\r\n");
+        string added = report_alarm ("20990102T100000Z", "Keep B", "UID:server-B\r\n");
+        var db = Services.Database.get_default ();
+        client.receive (project, report_calendar (client, removed));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var original_timer = item.reminders[0];
+        original_timer.delete ();
+        assert_true (db.get_item_by_id (client.uid).extra_data.contains ("alarm-changes"));
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+        string newer = report_calendar (client, removed + added);
+        client.receive (project, newer);
+        var reloaded = reload_report_item (client, newer, 1);
+        var timers = db.get_reminders_by_item_id (client.uid);
+        assert_cmpstr (timers[0].datetime.to_utc ().format ("%T"), CompareOperator.EQ, "10:00:00");
+        assert_cmpstr (timers[0].id, CompareOperator.NE, original_timer.id);
+        bool still_pending = reloaded.extra_data.contains ("alarm-changes");
+        string body = client.save (reloaded);
+        Test.message ("new timer persisted; A pending after REPORT=%s; outgoing alarms=%d",
+            still_pending.to_string (), outgoing_alarm_count (body));
+        assert_true (body.contains (added));
+        assert_false (body.contains (removed));
+        assert_true (still_pending);
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+    }
+
     private void test_report_delete_readd_restores_original_definition () {
         var project = report_project ();
         var client = new AlarmReportClient ("report-delete-readd");
@@ -991,7 +1111,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
         item.reminders[0].delete ();
         assert_cmpint (outgoing_alarm_count (item.to_vtodo ()), CompareOperator.EQ, 0);
         var restored = new_report_timer (client);
-        store.insert_reminder (restored);
+        item.add_reminder_if_not_exists (restored, true);
         assert_false (reload_alarm_rows (client, payload, 1).extra_data.contains ("alarm-changes"));
         assert_true (item.to_vtodo ().contains (original));
         restored.due.date = "2099-01-02T14:00:00Z";
@@ -1061,12 +1181,16 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/delete_survives_report_echo_before_put_ack", test_delete_survives_report_echo_before_put_ack);
         Test.add_func ("/core/caldav_roundtrip/put_ack_does_not_replace_newer_report", test_put_ack_does_not_replace_newer_report);
         Test.add_func ("/core/caldav_roundtrip/put_waits_for_previous_upload", test_put_waits_for_previous_upload);
+        Test.add_func ("/core/caldav_roundtrip/waiting_detached_edit_does_not_adopt_report_validator", test_waiting_detached_edit_does_not_adopt_report_validator);
+        Test.add_func ("/core/caldav_roundtrip/waiting_detached_completion_does_not_adopt_report_validator", test_waiting_detached_completion_does_not_adopt_report_validator);
+        Test.add_func ("/core/caldav_roundtrip/detached_ack_does_not_adopt_report_validator", test_detached_ack_does_not_adopt_report_validator);
         Test.add_func ("/core/caldav_roundtrip/failed_ack_cache_write_keeps_edit", test_failed_ack_cache_write_keeps_edit);
         Test.add_func ("/core/caldav_roundtrip/first_emission_deleted_before_ack", test_first_emission_deleted_before_ack);
         Test.add_func ("/core/caldav_roundtrip/first_emission_moved_before_ack", test_first_emission_moved_before_ack);
         Test.add_func ("/core/caldav_roundtrip/quick_add_direct_delete_before_reload", test_quick_add_direct_delete_before_reload);
         Test.add_func ("/core/caldav_roundtrip/quick_add_direct_shift_before_reload", test_quick_add_direct_shift_before_reload);
         Test.add_func ("/core/caldav_roundtrip/report_reordered_parameters_keep_pending_delete", test_report_reordered_parameters_keep_pending_delete);
+        Test.add_func ("/core/caldav_roundtrip/report_import_same_instant_does_not_restore_pending_delete", test_report_import_same_instant_does_not_restore_pending_delete);
         Test.add_func ("/core/caldav_roundtrip/report_delete_readd_restores_original_definition", test_report_delete_readd_restores_original_definition);
         Test.add_func ("/core/caldav_roundtrip/adjacent_report_moves_preserve_definition_identity", test_adjacent_report_moves_preserve_definition_identity);
         Test.add_func ("/core/caldav_roundtrip/batch_report_reimport_reschedule_preserves_other_alarms", test_batch_report_reimport_reschedule_preserves_other_alarms);

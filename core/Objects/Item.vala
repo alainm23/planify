@@ -1270,10 +1270,12 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder) {
+    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder, bool user_add = false) {
         var return_value = get_reminder (reminder);
         if (return_value == null) {
-            Services.Store.instance ().insert_reminder (reminder);
+            var store = Services.Store.instance ();
+            if (user_add) store.insert_user_reminder (reminder);
+            else store.insert_reminder (reminder);
         }
 
         return return_value;
@@ -2620,7 +2622,7 @@ public class Objects.Item : Objects.BaseObject {
             });
         } else {
             reminder.id = Util.get_default ().generate_id (reminder);
-            add_reminder_if_not_exists (reminder);
+            add_reminder_if_not_exists (reminder, sync_caldav);
 
             if (sync_caldav && project.source_type == SourceType.CALDAV && !project.is_deck) {
                 update_async ();

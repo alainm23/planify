@@ -307,7 +307,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
                 });
             } else {
                 reminder.id = Util.get_default ().generate_id (reminder);
-                item.add_reminder_if_not_exists (reminder);
+                item.add_reminder_if_not_exists (reminder, true);
             }
         });
 
