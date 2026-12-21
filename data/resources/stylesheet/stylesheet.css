@@ -711,6 +711,15 @@ checkbutton.theme-selector radio:checked {
     padding: 0 3px;
 }
 
+/* Tinted label next to a name, such as "Current" in the Move dialog. */
+.badge-success {
+    background-color: alpha(@success_color, 0.15);
+    color: @success_color;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-weight: bold;
+}
+
 .view-icon {
     padding: 3px;
     border-radius: 6px;

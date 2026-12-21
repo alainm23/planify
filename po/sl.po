@@ -22,6 +22,8 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 #: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 msgid "Projects"
 msgstr "Projekti"
 
@@ -218,7 +220,7 @@ msgstr "Vsebina"
 #: src/Layouts/ItemRow.vala:2207 src/Layouts/ItemRow.vala:2208
 #: src/Layouts/ItemRow.vala:2220 src/Layouts/ItemRow.vala:2226
 #: src/Layouts/ItemRow.vala:2258 src/Layouts/ItemRow.vala:2007
-#: src/Layouts/ItemRow.vala:2005
+#: src/Layouts/ItemRow.vala:2005 src/Layouts/ItemRow.vala:2001
 msgid "Description"
 msgstr "Opis"
 
@@ -336,6 +338,8 @@ msgstr "dnevnik"
 #: src/Views/Project/Project.vala:130 src/Views/Project/Project.vala:255
 #: src/Views/Project/Project.vala:212 src/Views/Project/Project.vala:211
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219
 msgid "Inbox"
 msgstr "Prejeto"
 
@@ -582,7 +586,7 @@ msgstr "Izbriši oznako %s"
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
-#: core/Objects/Project.vala:934
+#: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 msgid "This can not be undone"
 msgstr "Tega ni mogoče razveljaviti"
 
@@ -651,7 +655,8 @@ msgstr "Tega ni mogoče razveljaviti"
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 #: core/Objects/Section.vala:459 core/Objects/Section.vala:510
 #: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
-#: core/Objects/Project.vala:999
+#: core/Objects/Project.vala:999 src/Layouts/ItemSidebarView.vala:620
+#: src/Widgets/MultiSelectToolbar.vala:462
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -699,7 +704,9 @@ msgstr "Prekliči"
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
-#: core/Objects/Project.vala:938
+#: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
+#: src/Widgets/MultiSelectToolbar.vala:349
+#: src/Widgets/MultiSelectToolbar.vala:463
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -1768,6 +1775,8 @@ msgstr "🏃‍♀️️Nadaljnji koraki"
 #: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
 #: src/Layouts/ItemBase.vala:383 src/Layouts/ItemRow.vala:1716
 #: src/Layouts/ItemBase.vala:385 src/Layouts/ItemRow.vala:1710
+#: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
+#: src/Widgets/MultiSelectToolbar.vala:561
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
@@ -2231,7 +2240,7 @@ msgstr "Po"
 #: src/Layouts/ItemRow.vala:1393 src/Layouts/ItemRow.vala:1399
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemBoard.vala:751
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
-#: src/Layouts/ItemRow.vala:1365
+#: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 msgid "Apply"
 msgstr "Uveljavi"
 
@@ -2474,7 +2483,7 @@ msgstr "Pritisnite Enter, da jo ustvarite in dodelite"
 #: src/Layouts/ItemRow.vala:2217 src/Layouts/ItemRow.vala:2218
 #: src/Layouts/ItemRow.vala:2230 src/Layouts/ItemRow.vala:2236
 #: src/Layouts/ItemRow.vala:2268 src/Layouts/ItemRow.vala:2017
-#: src/Layouts/ItemRow.vala:2015
+#: src/Layouts/ItemRow.vala:2015 src/Layouts/ItemRow.vala:2011
 msgid "Task description"
 msgstr "Opis naloge"
 
@@ -2520,11 +2529,12 @@ msgstr "Tukaj bo prikazan seznam vaših razdelkov."
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 #: core/Widgets/SectionPicker/SectionButton.vala:89
-#: core/Objects/Section.vala:186
+#: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
 msgid "No Section"
 msgstr "Brez razdelka"
 
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
 msgstr "Vnesite iskalni niz"
 
@@ -4498,6 +4508,8 @@ msgstr "Projekt je bil uspešno dodan!"
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1432
+#: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
+#: src/Dialogs/ProjectPicker.vala:95
 msgid "Move"
 msgstr "Premakni"
 
@@ -4589,6 +4601,7 @@ msgstr "Odpni"
 #: src/Layouts/ItemBoard.vala:665 src/Layouts/ItemBoard.vala:667
 #: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemBoard.vala:567
+#: src/Layouts/ItemSidebarView.vala:695
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Dokončano. Naslednja ponovitev: %s"
@@ -4695,6 +4708,7 @@ msgstr "Izbriši nalogo"
 #: src/Layouts/ItemBase.vala:182 src/Layouts/ItemBoard.vala:1035
 #: src/Layouts/ItemRow.vala:1846 src/Layouts/ItemBase.vala:184
 #: src/Layouts/ItemBoard.vala:1032 src/Layouts/ItemRow.vala:1844
+#: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
 msgid "Order changed to 'Custom sort order'"
 msgstr "Vrstni red je spremenjen v »Vrstni red po meri«"
 
@@ -4794,6 +4808,7 @@ msgstr "Uporabi kot zapisek"
 #: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1458
 #: src/Layouts/ItemRow.vala:1464 src/Layouts/ItemRow.vala:1496
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1430
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Copy to Clipboard"
 msgstr "Kopiraj v odložišče"
 
@@ -4840,6 +4855,7 @@ msgstr "Ustvarjeno: %s"
 #: src/Layouts/ItemRow.vala:1697 src/Layouts/ItemRow.vala:1709
 #: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1747
 #: src/Layouts/ItemRow.vala:1577 src/Layouts/ItemRow.vala:1571
+#: src/Layouts/ItemRow.vala:1567
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Naloga je dokončana · Naslednja ponovitev: %s"
@@ -4852,7 +4868,7 @@ msgstr "Naloga je dokončana · Naslednja ponovitev: %s"
 #: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
 #: src/Layouts/ItemRow.vala:1906 src/Layouts/ItemRow.vala:1912
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
-#: src/Layouts/ItemRow.vala:1702
+#: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Naloga lahko postane podnaloga samo naloge v istem računu"
 
@@ -4871,6 +4887,7 @@ msgstr "Naloga lahko postane podnaloga samo naloge v istem računu"
 #: src/Layouts/ItemRow.vala:2303 src/Layouts/ItemRow.vala:2335
 #: src/Layouts/ItemRow.vala:2084 src/Layouts/ItemRow.vala:2082
 #: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
+#: src/Layouts/ItemRow.vala:2078
 msgid "Add Attachments"
 msgstr "Dodaj priponke"
 
@@ -4890,7 +4907,7 @@ msgstr "Lastnosti"
 msgid "Expand Description"
 msgstr "Razširi opis"
 
-#: src/Layouts/ItemSidebarView.vala:618
+#: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 msgid "Are you sure you want to delete?"
 msgstr "Ali ste prepričani, da želite izbrisati?"
 
@@ -5971,6 +5988,7 @@ msgstr "Premakni v projekt"
 #: src/Widgets/MultiSelectToolbar.vala:328
 #: src/Widgets/MultiSelectToolbar.vala:336
 #: src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:343
 msgid "Mark as Completed"
 msgstr "Označi kot dokončano"
 
@@ -5979,6 +5997,7 @@ msgstr "Označi kot dokončano"
 #: src/Widgets/MultiSelectToolbar.vala:366
 #: src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:382
+#: src/Widgets/MultiSelectToolbar.vala:383
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -5993,6 +6012,7 @@ msgstr[3] "%d nalog je kopiranih v odložišče"
 #: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:393
 #: src/Widgets/MultiSelectToolbar.vala:442
+#: src/Widgets/MultiSelectToolbar.vala:443
 msgid "Delete To-Do"
 msgstr "Izbriši opravilo"
 
@@ -6002,6 +6022,7 @@ msgstr "Izbriši opravilo"
 #: src/Widgets/MultiSelectToolbar.vala:386
 #: src/Widgets/MultiSelectToolbar.vala:394
 #: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:444
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ali ste prepričani, da želite izbrisati to opravilo?"
 
@@ -6011,6 +6032,7 @@ msgstr "Ali ste prepričani, da želite izbrisati to opravilo?"
 #: src/Widgets/MultiSelectToolbar.vala:389
 #: src/Widgets/MultiSelectToolbar.vala:397
 #: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:447
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -6025,6 +6047,7 @@ msgstr[3] "Izbriši %d opravil"
 #: src/Widgets/MultiSelectToolbar.vala:395
 #: src/Widgets/MultiSelectToolbar.vala:403
 #: src/Widgets/MultiSelectToolbar.vala:452
+#: src/Widgets/MultiSelectToolbar.vala:453
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -6039,6 +6062,7 @@ msgstr[3] "Ali ste prepričani, da želite izbrisati teh %d opravil?"
 #: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
 #: src/Widgets/MultiSelectToolbar.vala:567
+#: src/Widgets/MultiSelectToolbar.vala:569
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -6747,6 +6771,20 @@ msgstr[3] ""
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 msgid "Remove Unused Labels?"
 msgstr ""
+
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
+msgstr ""
+
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"

@@ -23,6 +23,8 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 #: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 msgid "Projects"
 msgstr "Проекты"
 
@@ -226,6 +228,7 @@ msgstr "Содержимое"
 #: src/Layouts/ItemRow.vala:2208 src/Layouts/ItemRow.vala:2220
 #: src/Layouts/ItemRow.vala:2226 src/Layouts/ItemRow.vala:2258
 #: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemRow.vala:2005
+#: src/Layouts/ItemRow.vala:2001
 msgid "Description"
 msgstr "Описание"
 
@@ -347,6 +350,8 @@ msgstr "журнал действий"
 #: src/Views/Project/Project.vala:255 src/Views/Project/Project.vala:212
 #: src/Views/Project/Project.vala:211 src/Views/Project/Board.vala:243
 #: src/Views/Project/List.vala:318
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219
 msgid "Inbox"
 msgstr "Входящие"
 
@@ -631,7 +636,7 @@ msgstr "Удалить метку %s"
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
-#: core/Objects/Project.vala:934
+#: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 msgid "This can not be undone"
 msgstr "Это действие не может быть отменено"
 
@@ -707,7 +712,8 @@ msgstr "Это действие не может быть отменено"
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
 #: core/Objects/Section.vala:459 core/Objects/Section.vala:510
 #: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
-#: core/Objects/Project.vala:999
+#: core/Objects/Project.vala:999 src/Layouts/ItemSidebarView.vala:620
+#: src/Widgets/MultiSelectToolbar.vala:462
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -760,7 +766,9 @@ msgstr "Отмена"
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
 #: src/Views/Filter.vala:805 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
-#: core/Objects/Project.vala:938
+#: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
+#: src/Widgets/MultiSelectToolbar.vala:349
+#: src/Widgets/MultiSelectToolbar.vala:463
 msgid "Delete"
 msgstr "Удалить"
 
@@ -2419,6 +2427,7 @@ msgstr "После"
 #: src/Layouts/ItemRow.vala:1399 src/Layouts/ItemRow.vala:1431
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1371
 #: src/Layouts/ItemBoard.vala:748 src/Layouts/ItemRow.vala:1365
+#: src/Layouts/ItemBoard.vala:746
 msgid "Apply"
 msgstr "Применить"
 
@@ -2671,7 +2680,7 @@ msgstr "Нажмите Enter, чтобы создать и назначить е
 #: src/Layouts/ItemRow.vala:2217 src/Layouts/ItemRow.vala:2218
 #: src/Layouts/ItemRow.vala:2230 src/Layouts/ItemRow.vala:2236
 #: src/Layouts/ItemRow.vala:2268 src/Layouts/ItemRow.vala:2017
-#: src/Layouts/ItemRow.vala:2015
+#: src/Layouts/ItemRow.vala:2015 src/Layouts/ItemRow.vala:2011
 msgid "Task description"
 msgstr "Описание задачи"
 
@@ -2718,12 +2727,13 @@ msgstr "Здесь появится ваш список разделов."
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 #: core/Widgets/SectionPicker/SectionButton.vala:89
-#: core/Objects/Section.vala:186
+#: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
 msgid "No Section"
 msgstr "Нет раздела"
 
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:46
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
 msgstr "Введите запрос"
 
@@ -4739,6 +4749,8 @@ msgstr "Проект успешно добавлен!"
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1432
+#: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
+#: src/Dialogs/ProjectPicker.vala:95
 msgid "Move"
 msgstr "Переместить"
 
@@ -4849,7 +4861,7 @@ msgstr "Открепить"
 #: src/Layouts/ItemBoard.vala:664 src/Layouts/ItemBoard.vala:665
 #: src/Layouts/ItemBoard.vala:667 src/Layouts/ItemBoard.vala:674
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemBoard.vala:569
-#: src/Layouts/ItemBoard.vala:567
+#: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Выполнено. Следующий раз: %s"
@@ -4967,6 +4979,7 @@ msgstr "Удалить задачу"
 #: src/Layouts/ItemBase.vala:182 src/Layouts/ItemBoard.vala:1035
 #: src/Layouts/ItemRow.vala:1846 src/Layouts/ItemBase.vala:184
 #: src/Layouts/ItemBoard.vala:1032 src/Layouts/ItemRow.vala:1844
+#: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
 msgid "Order changed to 'Custom sort order'"
 msgstr "Сортировка изменена на сортировку «Вручную»"
 
@@ -5063,6 +5076,7 @@ msgstr "Использовать как заметку"
 #: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1458
 #: src/Layouts/ItemRow.vala:1464 src/Layouts/ItemRow.vala:1496
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1430
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Copy to Clipboard"
 msgstr "Скопировать в буфер обмена"
 
@@ -5121,7 +5135,7 @@ msgstr "Создано: %s"
 #: src/Layouts/ItemRow.vala:2285 src/Layouts/ItemRow.vala:2297
 #: src/Layouts/ItemRow.vala:2303 src/Layouts/ItemRow.vala:2335
 #: src/Layouts/ItemRow.vala:2082 core/QuickAddCore.vala:300
-#: core/QuickAddCore.vala:976
+#: core/QuickAddCore.vala:976 src/Layouts/ItemRow.vala:2078
 msgid "Add Attachments"
 msgstr "Добавить вложения"
 
@@ -5142,6 +5156,7 @@ msgid "Expand Description"
 msgstr "Развернуть описание"
 
 #: src/Layouts/ItemSidebarView.vala:603 src/Layouts/ItemSidebarView.vala:618
+#: src/Layouts/ItemSidebarView.vala:616
 msgid "Are you sure you want to delete?"
 msgstr "Удалить?"
 
@@ -6254,6 +6269,7 @@ msgstr "Переместить в проект"
 #: src/Widgets/MultiSelectToolbar.vala:328
 #: src/Widgets/MultiSelectToolbar.vala:336
 #: src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:343
 msgid "Mark as Completed"
 msgstr "Отметить как выполненные"
 
@@ -6262,6 +6278,7 @@ msgstr "Отметить как выполненные"
 #: src/Widgets/MultiSelectToolbar.vala:366
 #: src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:382
+#: src/Widgets/MultiSelectToolbar.vala:383
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -6274,6 +6291,7 @@ msgstr[1] "Задачи (%d) скопированы в буфер обмена"
 #: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:393
 #: src/Widgets/MultiSelectToolbar.vala:442
+#: src/Widgets/MultiSelectToolbar.vala:443
 msgid "Delete To-Do"
 msgstr "Удалить задание"
 
@@ -6283,6 +6301,7 @@ msgstr "Удалить задание"
 #: src/Widgets/MultiSelectToolbar.vala:386
 #: src/Widgets/MultiSelectToolbar.vala:394
 #: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:444
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Вы уверены, что хотите удалить это задание?"
 
@@ -6293,6 +6312,7 @@ msgstr "Вы уверены, что хотите удалить это зада�
 #: src/Widgets/MultiSelectToolbar.vala:389
 #: src/Widgets/MultiSelectToolbar.vala:397
 #: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:447
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -6305,6 +6325,7 @@ msgstr[1] "Удалить задания (%d)"
 #: src/Widgets/MultiSelectToolbar.vala:395
 #: src/Widgets/MultiSelectToolbar.vala:403
 #: src/Widgets/MultiSelectToolbar.vala:452
+#: src/Widgets/MultiSelectToolbar.vala:453
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -6716,7 +6737,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1691 src/Layouts/ItemRow.vala:1697
 #: src/Layouts/ItemRow.vala:1709 src/Layouts/ItemRow.vala:1715
 #: src/Layouts/ItemRow.vala:1747 src/Layouts/ItemRow.vala:1577
-#: src/Layouts/ItemRow.vala:1571
+#: src/Layouts/ItemRow.vala:1571 src/Layouts/ItemRow.vala:1567
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Задача выполнена · Следующая: %s"
@@ -6806,6 +6827,8 @@ msgstr "Местоположение резервных копий"
 #: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
 #: src/Layouts/ItemBase.vala:383 src/Layouts/ItemRow.vala:1716
 #: src/Layouts/ItemBase.vala:385 src/Layouts/ItemRow.vala:1710
+#: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
+#: src/Widgets/MultiSelectToolbar.vala:561
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Перемещение задач на доску Nextcloud Deck или с неё пока не поддерживается"
@@ -6818,7 +6841,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
 #: src/Layouts/ItemRow.vala:1906 src/Layouts/ItemRow.vala:1912
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
-#: src/Layouts/ItemRow.vala:1702
+#: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 "Задача может стать подзадачей только той задачи, которая находится в той же "
@@ -6869,6 +6892,7 @@ msgstr "Предложения"
 #: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
 #: src/Widgets/MultiSelectToolbar.vala:567
+#: src/Widgets/MultiSelectToolbar.vala:569
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -7354,6 +7378,18 @@ msgstr[1] ""
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 msgid "Remove Unused Labels?"
 msgstr ""
+
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
+msgstr ""
+
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+msgstr[1] ""
 
 # # c-format
 #, c-format

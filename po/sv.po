@@ -20,6 +20,8 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Backup.vala:685
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 #: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 msgid "Projects"
 msgstr "Projekt"
 
@@ -151,7 +153,7 @@ msgstr "Innehåll"
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
 #: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
-#: src/Layouts/ItemRow.vala:2005
+#: src/Layouts/ItemRow.vala:2005 src/Layouts/ItemRow.vala:2001
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -232,6 +234,8 @@ msgstr "logbok"
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
 #: src/Widgets/ProjectItemRow.vala:139
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219
 msgid "Inbox"
 msgstr "Inkorg"
 
@@ -377,6 +381,7 @@ msgstr "Ta bort etikett %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
 #: core/Objects/Section.vala:456 core/Objects/Project.vala:934
+#: src/Layouts/ItemSidebarView.vala:617
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
@@ -401,6 +406,7 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Widgets/MultiSelectToolbar.vala:461 core/Objects/Section.vala:459
 #: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
 #: core/Objects/Project.vala:937 core/Objects/Project.vala:999
+#: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:462
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -415,7 +421,9 @@ msgstr "Avbryt"
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:462 core/Objects/Section.vala:460
 #: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
-#: core/Objects/Project.vala:938
+#: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
+#: src/Widgets/MultiSelectToolbar.vala:349
+#: src/Widgets/MultiSelectToolbar.vala:463
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -4553,6 +4561,18 @@ msgstr "Öppna nästa projekt"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Öppna föregående projekt"
+
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
+msgstr ""
+
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+msgstr[1] ""
 
 #, c-format
 #~ msgid "Processing task %d of %d"
