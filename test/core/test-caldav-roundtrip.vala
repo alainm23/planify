@@ -345,7 +345,32 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_cmpint (db.get_all_queue ().size, CompareOperator.EQ, queued);
     }
 
+    private void test_alarm_sync_matches_the_instant () {
+        string data = with_uid (calendar ("BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Server alarm\r\n" +
+            "TRIGGER;VALUE=DATE-TIME:20990102T100000Z\r\nEND:VALARM\r\n"), "alarm-same-instant");
+        var item = stored_item (data);
+        var reminder = new Objects.Reminder ();
+        reminder.id = "alarm-same-instant-timer";
+        reminder.item_id = item.id;
+        var instant = new GLib.DateTime.utc (2099, 1, 2, 10, 0, 0);
+        var local = instant.to_local ();
+        // A fixed non-UTC offset can coincide with the host's local offset.
+        var stored = local.get_utc_offset () == 0 ?
+            instant.to_timezone (new GLib.TimeZone.offset (9 * 3600)) : instant;
+        reminder.due.date = stored.to_string ();
+        assert_true (reminder.datetime.equal (instant));
+        assert_true (reminder.datetime.get_utc_offset () != local.get_utc_offset ());
+        Services.Store.instance ().insert_reminder (reminder);
+
+        item.update_from_vtodo (data, item.ical_url);
+
+        var persisted = Services.Database.get_default ().get_reminders_by_item_id (item.id);
+        assert_cmpint (persisted.size, CompareOperator.EQ, 1);
+        assert_cmpstr (persisted[0].id, CompareOperator.EQ, reminder.id);
+    }
+
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/alarm_sync_matches_the_instant", test_alarm_sync_matches_the_instant);
         Test.add_func ("/core/caldav_roundtrip/batch_imports_absolute_reminders", test_batch_imports_absolute_reminders);
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",
             test_reads_start_and_due_as_date_and_deadline);
