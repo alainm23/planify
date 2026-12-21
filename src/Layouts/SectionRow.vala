@@ -85,8 +85,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
     }
 
     public SectionRow.for_project (Objects.Project project) {
-        var section = new Objects.Section ();
-        section.id = "";
+        var section = new Objects.Section.no_section ();
         section.project_id = project.id;
         section.name = _ ("(No Section)");
 
