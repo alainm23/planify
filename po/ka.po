@@ -596,7 +596,7 @@ msgstr "%s ჭდის წაშლა"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: core/Objects/Section.vala:446 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:930 src/Services/BackupManager.vala:286
-#: core/Objects/Project.vala:933
+#: core/Objects/Project.vala:933 core/Objects/Section.vala:456
 msgid "This can not be undone"
 msgstr "ეს ქმედება შეუქცევადია"
 
@@ -670,6 +670,7 @@ msgstr "ეს ქმედება შეუქცევადია"
 #: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
 #: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
 #: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
+#: core/Objects/Section.vala:459 core/Objects/Section.vala:510
 msgid "Cancel"
 msgstr "გაუქმება"
 
@@ -720,7 +721,7 @@ msgstr "გაუქმება"
 #: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
 #: core/Objects/Project.vala:931 core/Objects/Project.vala:934
 #: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
-#: src/Views/Filter.vala:805
+#: src/Views/Filter.vala:805 core/Objects/Section.vala:460
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -750,7 +751,7 @@ msgstr "წავშალო პროექტი %s?"
 #: core/Objects/Project.vala:991 core/Objects/Section.vala:467
 #: core/Objects/Project.vala:988 core/Objects/Project.vala:975
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
-#: core/Objects/Project.vala:994
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:506
 msgid "Archive?"
 msgstr "დავაარქივო?"
 
@@ -761,7 +762,7 @@ msgstr "დავაარქივო?"
 #: core/Objects/Project.vala:992 core/Objects/Section.vala:468
 #: core/Objects/Project.vala:989 core/Objects/Project.vala:976
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
-#: core/Objects/Project.vala:995
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:507
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "ეს დააარქივებს %s-ს და მის ყველა ამოცანას."
@@ -785,12 +786,13 @@ msgstr "ეს დააარქივებს %s-ს და მის ყვ�
 #: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
 #: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:999
-#: src/Layouts/ProjectRow.vala:747
+#: src/Layouts/ProjectRow.vala:747 core/Objects/Section.vala:511
+#: src/Layouts/SectionBoard.vala:634 src/Layouts/SectionRow.vala:735
 msgid "Archive"
 msgstr "არქივი"
 
 #: core/Objects/Section.vala:426 core/Objects/Section.vala:431
-#: core/Objects/Section.vala:445
+#: core/Objects/Section.vala:445 core/Objects/Section.vala:455
 #, c-format
 msgid "Delete Section %s"
 msgstr "%s სექციის წაშლა"
@@ -876,6 +878,7 @@ msgstr "შემხსნებლების დამატება"
 #: src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 core/QuickAddCore.vala:358
+#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
 msgid "Add Task"
 msgstr "ამოცანის დამატება"
 
@@ -2057,7 +2060,7 @@ msgstr "დრო"
 #: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemBase.vala:467
+#: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 msgid "until"
 msgstr "დასასრულის დრო"
 
@@ -2084,7 +2087,7 @@ msgstr "დასასრულის დრო"
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 msgid "for"
 msgstr "ვისთვის"
 
@@ -2111,7 +2114,7 @@ msgstr "ვისთვის"
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 msgid "times"
 msgstr "რამდენჯერ"
 
@@ -2138,7 +2141,7 @@ msgstr "რამდენჯერ"
 #: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 msgid "time"
 msgstr "დრო"
 
@@ -2595,6 +2598,7 @@ msgstr "თქვენი სექციების სია აქ გა�
 #: core/Widgets/SectionPicker/SectionPickerRow.vala:38
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 #: core/Widgets/SectionPicker/SectionButton.vala:89
+#: core/Objects/Section.vala:186
 msgid "No Section"
 msgstr "სექციის გარეშე"
 
@@ -2992,6 +2996,7 @@ msgstr "დაარქივებული პროექტები"
 #: src/Views/Project/Project.vala:405 src/Views/Project/Project.vala:424
 #: src/Views/Project/Project.vala:452 src/Views/Project/Project.vala:465
 #: src/Views/Project/Project.vala:422 src/Views/Project/Project.vala:421
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Manage Sections"
 msgstr "სექციების მართვა"
 
@@ -4535,6 +4540,7 @@ msgstr ""
 #: src/Layouts/SectionRow.vala:717 src/Dialogs/Section.vala:55
 #: src/Layouts/SectionRow.vala:716 src/Layouts/SectionRow.vala:720
 #: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
+#: src/Layouts/SectionBoard.vala:628 src/Layouts/SectionRow.vala:729
 msgid "Edit Section"
 msgstr "სექციის ჩასწორება"
 
@@ -4659,7 +4665,8 @@ msgstr "ჩასწორება"
 #: src/Layouts/ItemRow.vala:1352 src/Layouts/ItemRow.vala:1497
 #: src/Views/Project/Project.vala:417 src/Layouts/ProjectRow.vala:744
 #: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1292
-#: src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1437 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732
 msgid "Duplicate"
 msgstr "დუბლირება"
 
@@ -4950,12 +4957,14 @@ msgid "Project exported as PDF"
 msgstr ""
 
 #: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:89
-#: src/Layouts/SectionRow.vala:91
+#: src/Layouts/SectionRow.vala:91 src/Layouts/SectionBoard.vala:76
+#: src/Layouts/SectionRow.vala:90
 msgid "(No Section)"
 msgstr "(სექციის გარეშე)"
 
 #: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:250
-#: src/Layouts/SectionRow.vala:252
+#: src/Layouts/SectionRow.vala:252 src/Layouts/SectionBoard.vala:156
+#: src/Layouts/SectionRow.vala:251
 msgid "Add tasks"
 msgstr "ამოცანების დამატება"
 
@@ -4963,7 +4972,8 @@ msgstr "ამოცანების დამატება"
 #: src/Views/Filter.vala:104 src/Views/Filter.vala:147
 #: src/Views/Filter.vala:197 src/Views/Filter.vala:185
 #: src/Layouts/SectionRow.vala:219 src/Views/Filter.vala:186
-#: src/Views/Filter.vala:170
+#: src/Views/Filter.vala:170 src/Layouts/SectionBoard.vala:174
+#: src/Layouts/SectionRow.vala:218
 msgid "Load more"
 msgstr ""
 
@@ -4973,7 +4983,8 @@ msgstr ""
 #: src/Layouts/SectionRow.vala:666 src/Layouts/SectionRow.vala:673
 #: src/Layouts/SectionRow.vala:672 src/Layouts/SectionRow.vala:676
 #: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
-#: src/Widgets/SubItems.vala:428
+#: src/Widgets/SubItems.vala:428 src/Layouts/SectionBoard.vala:609
+#: src/Layouts/SectionRow.vala:685
 msgid "completed tasks"
 msgstr "დასრულებული ამოცანები"
 
@@ -4982,6 +4993,7 @@ msgstr "დასრულებული ამოცანები"
 #: src/Layouts/SectionRow.vala:711 src/Layouts/SectionRow.vala:718
 #: src/Layouts/SectionRow.vala:717 src/Layouts/SectionRow.vala:721
 #: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
+#: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
 msgid "Move Section"
 msgstr "სექციის გადატანა"
 
@@ -4990,6 +5002,7 @@ msgstr "სექციის გადატანა"
 #: src/Layouts/SectionRow.vala:714 src/Layouts/SectionRow.vala:721
 #: src/Layouts/SectionRow.vala:720 src/Layouts/SectionRow.vala:724
 #: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
+#: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
 msgid "Show Completed Tasks"
 msgstr "დასრულებული ამოცანების ჩვენება"
 
@@ -4998,7 +5011,8 @@ msgstr "დასრულებული ამოცანების ჩვ�
 #: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:717
 #: src/Layouts/SectionRow.vala:724 src/Layouts/SectionRow.vala:723
 #: src/Layouts/SectionRow.vala:727 src/Layouts/SectionBoard.vala:636
-#: src/Layouts/SectionRow.vala:737
+#: src/Layouts/SectionRow.vala:737 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736
 msgid "Delete Section"
 msgstr "განყოფილების წაშლა"
 
@@ -5009,6 +5023,7 @@ msgstr "განყოფილების წაშლა"
 #: src/Layouts/SectionRow.vala:675 src/Layouts/SectionRow.vala:679
 #: src/Views/Filter.vala:546 src/Views/Filter.vala:547
 #: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:531
+#: src/Layouts/SectionRow.vala:688
 msgid "No more tasks"
 msgstr ""
 

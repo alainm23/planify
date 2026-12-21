@@ -33,12 +33,8 @@ public class Widgets.SectionPicker.SectionPickerRow : Gtk.ListBoxRow {
     }
 
     public SectionPickerRow.for_no_section () {
-        var no_section = new Objects.Section ();
-        no_section.id = "";
-        no_section.name = _("No Section");
-        
         Object (
-            section: no_section
+            section: new Objects.Section.no_section ()
         );
     }
 

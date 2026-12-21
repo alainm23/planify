@@ -440,9 +440,14 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         due_box.remove_css_class ("upcoming-grid");
 
         if (item.completed) {
-            due_label.label = Utils.Datetime.get_relative_date_from_date (
-                completed_shown (Utils.Datetime.get_date_from_string (item.completed_at))
-            );
+            // Tasks from Caldav can be completed without saying when.
+            var completed = item.completed_at == "" ? null : Utils.Datetime.get_date_from_string (item.completed_at);
+            if (completed == null) {
+                due_box_revealer.reveal_child = false;
+                return;
+            }
+
+            due_label.label = Utils.Datetime.get_relative_date_from_date (completed_shown (completed));
             due_box.add_css_class ("completed-grid");
             due_box_revealer.reveal_child = true;
             return;

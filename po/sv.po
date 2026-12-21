@@ -364,6 +364,7 @@ msgstr "Ta bort etikett %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
+#: core/Objects/Section.vala:456
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
@@ -385,7 +386,8 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:461
+#: src/Widgets/MultiSelectToolbar.vala:461 core/Objects/Section.vala:459
+#: core/Objects/Section.vala:510
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -398,7 +400,7 @@ msgstr "Avbryt"
 #: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:462 core/Objects/Section.vala:460
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -412,10 +414,12 @@ msgid "Delete Project %s?"
 msgstr "Ta bort Projekt %s?"
 
 #: core/Objects/Project.vala:994 core/Objects/Section.vala:496
+#: core/Objects/Section.vala:506
 msgid "Archive?"
 msgstr "Arkiv?"
 
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:497
+#: core/Objects/Section.vala:507
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Detta arkiverar %s och alla dess uppgifter."
@@ -423,6 +427,8 @@ msgstr "Detta arkiverar %s och alla dess uppgifter."
 #: core/Objects/Project.vala:999 core/Objects/Section.vala:501
 #: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
+#: core/Objects/Section.vala:511 src/Layouts/SectionBoard.vala:634
+#: src/Layouts/SectionRow.vala:735
 msgid "Archive"
 msgstr "Arkiv"
 
@@ -431,7 +437,7 @@ msgstr "Arkiv"
 msgid "%s · Next occurrence"
 msgstr "%s · Nästa tillfälle"
 
-#: core/Objects/Section.vala:445
+#: core/Objects/Section.vala:445 core/Objects/Section.vala:455
 #, c-format
 msgid "Delete Section %s"
 msgstr "Ta bort Sektion %s"
@@ -500,6 +506,7 @@ msgstr "Lägg till bilagor"
 #: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
+#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
 msgid "Add Task"
 msgstr "Lägg till Uppgift"
 

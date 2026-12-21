@@ -359,7 +359,7 @@ msgid "Delete Label %s"
 msgstr "Slet label %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:933
-#: core/Objects/Section.vala:446
+#: core/Objects/Section.vala:456
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
@@ -367,8 +367,8 @@ msgid "This can not be undone"
 msgstr "Dette kan ikke fortrydes"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:936
-#: core/Objects/Project.vala:998 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
+#: core/Objects/Project.vala:998 core/Objects/Section.vala:459
+#: core/Objects/Section.vala:510 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -389,7 +389,7 @@ msgid "Cancel"
 msgstr "Annuller"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:937
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
+#: core/Objects/Section.vala:460 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -410,18 +410,18 @@ msgstr "Projektet er kopieret til dit clipboard."
 msgid "Delete Project %s?"
 msgstr "Slet projekt %s?"
 
-#: core/Objects/Project.vala:994 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:506
 msgid "Archive?"
 msgstr "Arkiver?"
 
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:507
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dette arkiverer %s og tilhørende opgaver."
 
-#: core/Objects/Project.vala:999 core/Objects/Section.vala:501
-#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
-#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:511
+#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:634
+#: src/Layouts/SectionRow.vala:735 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "Arkiv"
 
@@ -430,7 +430,15 @@ msgstr "Arkiv"
 msgid "%s · Next occurrence"
 msgstr ""
 
-#: core/Objects/Section.vala:445
+#: core/Objects/Section.vala:186
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
+#: core/Widgets/SectionPicker/SectionButton.vala:89
+#: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
+msgid "No Section"
+msgstr "Ingen sektion"
+
+#: core/Objects/Section.vala:455
 #, c-format
 msgid "Delete Section %s"
 msgstr "Slet sektion %s"
@@ -495,8 +503,8 @@ msgstr "Tilføj Påmindelser"
 msgid "Add Attachments"
 msgstr "Upload tilføjelser"
 
-#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:628
-#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
+#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:627
+#: src/Layouts/SectionRow.vala:728 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
@@ -1402,7 +1410,7 @@ msgstr "Tid"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:467
+#: src/Layouts/ItemBase.vala:472
 msgid "until"
 msgstr "indtil"
 
@@ -1410,7 +1418,7 @@ msgstr "indtil"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:475
 msgid "for"
 msgstr "i"
 
@@ -1418,7 +1426,7 @@ msgstr "i"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:475
 msgid "times"
 msgstr "gange"
 
@@ -1426,7 +1434,7 @@ msgstr "gange"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470
+#: src/Layouts/ItemBase.vala:475
 msgid "time"
 msgstr "gang"
 
@@ -1745,15 +1753,6 @@ msgstr "Prioritet 1: Lav"
 msgid "Your list of section will show up here."
 msgstr "Din sektionsliste vises her."
 
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:89
-#: core/Widgets/SectionPicker/SectionPicker.vala:96
-#: core/Widgets/SectionPicker/SectionPickerRow.vala:38
-#: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
-msgid "No Section"
-msgstr "Ingen sektion"
-
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
 msgid "Type a search"
 msgstr "Indtast søgning"
@@ -2044,8 +2043,8 @@ msgstr ""
 msgid "Archived Projects"
 msgstr "Arkiverede projekter"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
-#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:421
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:630
+#: src/Layouts/SectionRow.vala:731 src/Views/Project/Project.vala:421
 msgid "Manage Sections"
 msgstr "Indstil sektioner"
 
@@ -3301,8 +3300,8 @@ msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "Skift hurtigt mellem projekter og visninger, find opgaver, søg efter label(s)"
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:730
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729
 msgid "Edit Section"
 msgstr "Rediger sektion"
 
@@ -3366,8 +3365,8 @@ msgstr "Rediger"
 
 #: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1292
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
-#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Dupliker"
 
@@ -3566,38 +3565,38 @@ msgstr "Eksporter som PDF"
 msgid "Project exported as PDF"
 msgstr "Projekt eksporteret som PDF"
 
-#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
+#: src/Layouts/SectionBoard.vala:76 src/Layouts/SectionRow.vala:90
 msgid "(No Section)"
 msgstr "(Ingen sektion)"
 
-#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
+#: src/Layouts/SectionBoard.vala:156 src/Layouts/SectionRow.vala:251
 msgid "Add tasks"
 msgstr "Tilføj opgaver"
 
-#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
+#: src/Layouts/SectionBoard.vala:174 src/Layouts/SectionRow.vala:218
 #: src/Views/Filter.vala:170
 msgid "Load more"
 msgstr "Indlæs flere"
 
-#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:685
 #: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "færdiggjorte opgaver"
 
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
+#: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
 msgid "Move Section"
 msgstr "Flyt sektion"
 
-#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
+#: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
 msgid "Show Completed Tasks"
 msgstr "Vis færdiggjorte opgaver"
 
-#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
+#: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
 #: src/Widgets/SectionItemRow.vala:186
 msgid "Delete Section"
 msgstr "Slet sektion"
 
-#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:531
+#: src/Layouts/SectionRow.vala:688 src/Views/Filter.vala:531
 msgid "No more tasks"
 msgstr ""
 
