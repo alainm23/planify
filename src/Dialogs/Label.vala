@@ -124,6 +124,7 @@ public class Dialogs.Label : Adw.Dialog {
         Timeout.add (225, () => {
             name_entry.grab_focus ();
             color_picker_row.color = label.color;
+            color_picker_row.allow_custom = label.source_type != SourceType.TODOIST;
             return GLib.Source.REMOVE;
         });
 

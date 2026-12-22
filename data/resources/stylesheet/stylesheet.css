@@ -93,6 +93,19 @@ entry.flat:focus-within {
     padding: 1px;
 }
 
+button.color-radio-custom {
+    min-width: 20px;
+    min-height: 20px;
+    background: alpha(@window_fg_color, 0.1);
+    color: @window_fg_color;
+    box-shadow: inset 0 0 0 1px alpha(@window_fg_color, 0.15);
+}
+
+button.color-radio-custom.selected {
+    background: @colorAccent;
+    color: #fff;
+}
+
 .color-radio.small radio {
     min-width: 12px;
     min-height: 12px;
