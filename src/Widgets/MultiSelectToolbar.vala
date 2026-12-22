@@ -255,11 +255,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
     private void set_deadline (GLib.DateTime? date) {
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
-        string deadline_date = date == null ? "" : date.to_string ();
 
         foreach (string key in items_selected.keys) {
             var item = items_selected[key].item;
-            item.deadline_date = deadline_date;
+            item.set_deadline_from_picker (date);
             objects.add (item);
         }
 

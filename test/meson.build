@@ -74,6 +74,11 @@ test('ui-memory', test_ui_memory, timeout: 90, suite: ['widgets'], depends: test
           'GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
           'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
 
+test('ui-deadline-picker', test_ui_memory, timeout: 40, suite: ['widgets'], depends: test_schemas,
+    env: ['XDG_DATA_HOME=' + meson.current_build_dir() / 'ui-deadline-picker/test-core-data',
+          'GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(), 'PLANIFY_UI_SCENARIO=deadline-picker',
+          'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
+
 # Run under a display (for example xvfb-run); return 77 when GTK is unavailable.
 test_calendar_memory = executable(
     'test-calendar-memory',

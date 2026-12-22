@@ -341,7 +341,7 @@ public class Widgets.ItemChangeHistoryRow : Gtk.ListBoxRow {
     }
 
     private static string deadline_text (string value) {
-        var datetime = value != "" ? Utils.Datetime.get_date_from_string (value) : null;
+        var datetime = Utils.Datetime.parse_deadline (value);
         return datetime != null ? Utils.Datetime.get_relative_date_from_date (datetime) : _("No deadline");
     }
 

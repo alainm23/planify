@@ -244,6 +244,21 @@ public class Utils.Datetime {
         return new GLib.DateTime.from_iso8601 (date, new GLib.TimeZone.local ());
     }
 
+    public static GLib.DateTime? parse_deadline (string? date) {
+        if (date == null || date == "") {
+            return null;
+        }
+        if (date.length != 10) {
+            return get_date_from_string (date);
+        }
+
+        string midnight = date + "T00:00:00";
+        var local = get_date_from_string (midnight);
+        // Keep the intended components for display even if the whole day was skipped locally.
+        return local != null && local.format ("%F") == date ? local :
+            new GLib.DateTime.from_iso8601 (midnight, new GLib.TimeZone.utc ());
+    }
+
     public static void recurrence_to_due (ICal.Recurrence recurrence, Objects.DueDate due) {
         due.is_recurring = true;
 
