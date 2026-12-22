@@ -140,7 +140,7 @@ msgstr "Tâche dupliquée"
 msgid "Task Updated"
 msgstr "Tâche mise à jour"
 
-#: core/Enum.vala:546
+#: core/Enum.vala:546 src/Dialogs/ItemChangeHistory.vala:161
 msgid "Content"
 msgstr "Contenu"
 
@@ -207,6 +207,7 @@ msgstr "Pas de date"
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:236
+#: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Terminé"
 
@@ -225,6 +226,7 @@ msgstr "journal de bord"
 #: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
+#: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "Boîte de réception"
@@ -234,6 +236,7 @@ msgid "inbox"
 msgstr "Boîte de réception"
 
 #: core/Objects/Filters/Labels.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:192
 msgid "labels"
 msgstr "Étiquettes"
 
@@ -278,6 +281,7 @@ msgid "Repeating"
 msgstr "Répétition"
 
 #: core/Objects/Filters/Repeating.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
 msgstr "répétition"
 
@@ -351,6 +355,9 @@ msgstr "Tâche exportée avec succès"
 
 # # c-format
 #: core/Objects/Item.vala:2491 core/Utils/Util.vala:937
+#: src/Widgets/ItemChangeHistoryRow.vala:226
+#: src/Widgets/ItemChangeHistoryRow.vala:234
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "Déplacé vers %s"
@@ -1040,7 +1047,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:268
+#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Aucun"
 
@@ -1431,7 +1438,7 @@ msgstr "Heure"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:480
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "jusqu’à"
 
@@ -1439,7 +1446,7 @@ msgstr "jusqu’à"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "pour"
 
@@ -1447,7 +1454,7 @@ msgstr "pour"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "fois"
 
@@ -1455,7 +1462,7 @@ msgstr "fois"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "fois"
 
@@ -1509,7 +1516,8 @@ msgid "Custom"
 msgstr "Personnalisé"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
-#: src/Widgets/ItemChangeHistoryRow.vala:281
+#: src/Widgets/ItemChangeHistoryRow.vala:285
+#: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
 msgstr "Pas de date"
 
@@ -1860,7 +1868,7 @@ msgstr "Sélectionner une section"
 msgid "Set The Status"
 msgstr "Définir le statut"
 
-#: core/Widgets/StatusButton.vala:39
+#: core/Widgets/StatusButton.vala:39 src/Dialogs/ItemChangeHistory.vala:160
 msgid "Status"
 msgstr "État"
 
@@ -2027,29 +2035,42 @@ msgstr "Fait"
 msgid "Next Week"
 msgstr "Semaine suivante"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1437
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Historique des modifications"
 
-#: src/Dialogs/ItemChangeHistory.vala:56
-msgid "Added at"
-msgstr "Ajoutée le"
-
-#: src/Dialogs/ItemChangeHistory.vala:58
-msgid "Not available"
-msgstr "Indisponible"
-
-#: src/Dialogs/ItemChangeHistory.vala:62
-msgid "Updated at"
-msgstr "Mise à jour le"
-
-#: src/Dialogs/ItemChangeHistory.vala:71
+#: src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr ""
 "Votre historique des modifications apparaîtra ici une fois que vous aurez "
 "commencé à faire des changements."
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr "Tout"
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -3718,7 +3739,7 @@ msgstr "À propos de Planify"
 msgid "Oops! Something happened"
 msgstr "Oups ! Il s’est passé quelque chose"
 
-#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "Tache accomplie"
 
@@ -4188,78 +4209,133 @@ msgstr ""
 "Cela désactivera la validation SSL et vous exposera à des attaques.\n"
 "À effectuer à vos risques et périls"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:48
-msgid "Task uncompleted"
-msgstr "Tâche non accomplie"
-
-# # c-format
-#: src/Widgets/ItemChangeHistoryRow.vala:52
-msgid "Task moved to project"
-msgstr "Tâche déplacée vers le projet"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:53
+#: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:56
-msgid "Unknown"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr "Épingler"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr ""
 
-# # c-format
-#: src/Widgets/ItemChangeHistoryRow.vala:63
-msgid "Task moved to"
-msgstr "Tâche déplacée vers"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See more"
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See less"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:276
-msgid "Empty"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+msgid "Unknown task"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:290
-msgid "No priority"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:298
-msgid "No labels"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:303
-msgid "Not pinned"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Active"
-msgstr "Épingler : Actif"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Inactive"
-msgstr "Épingler : Inactif"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:319
-msgid "No parent"
+#: src/Widgets/ItemChangeHistoryRow.vala:359
+msgid "No labels"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:322
-#: src/Widgets/ItemChangeHistoryRow.vala:326
-msgid "Unknown task"
+#: src/Widgets/ItemChangeHistoryRow.vala:406
+#: src/Widgets/ItemChangeHistoryRow.vala:416
+msgid "Empty"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
 msgstr ""
 
 #: src/Widgets/ItemDetailCompleted.vala:74
@@ -4576,6 +4652,32 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Added at"
+#~ msgstr "Ajoutée le"
+
+#~ msgid "Not available"
+#~ msgstr "Indisponible"
+
+#~ msgid "Updated at"
+#~ msgstr "Mise à jour le"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Tâche non accomplie"
+
+# # c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Tâche déplacée vers le projet"
+
+# # c-format
+#~ msgid "Task moved to"
+#~ msgstr "Tâche déplacée vers"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Épingler : Actif"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Épingler : Inactif"
 
 #~ msgid "Use System Settings"
 #~ msgstr "Utiliser les paramètres système"
@@ -5072,14 +5174,8 @@ msgstr ""
 #~ msgid "Provider"
 #~ msgstr "Fournisseur"
 
-#~ msgid "Pinned"
-#~ msgstr "Épingler"
-
 #~ msgid "View Details"
 #~ msgstr "Afficher les détails"
-
-#~ msgid "All"
-#~ msgstr "Tout"
 
 #~ msgid "Attach File"
 #~ msgstr "Fichiers de sauvegarde"

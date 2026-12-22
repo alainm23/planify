@@ -134,7 +134,7 @@ msgstr "已建立任务"
 msgid "Task Updated"
 msgstr "任务已经更新"
 
-#: core/Enum.vala:546
+#: core/Enum.vala:546 src/Dialogs/ItemChangeHistory.vala:161
 msgid "Content"
 msgstr "目录"
 
@@ -201,6 +201,7 @@ msgstr "日期未设定"
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:236
+#: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "已完成"
 
@@ -219,6 +220,7 @@ msgstr "记录在册"
 #: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
+#: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "收集箱"
@@ -228,6 +230,7 @@ msgid "inbox"
 msgstr "收件箱"
 
 #: core/Objects/Filters/Labels.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:192
 msgid "labels"
 msgstr "标签"
 
@@ -272,6 +275,7 @@ msgid "Repeating"
 msgstr "重复"
 
 #: core/Objects/Filters/Repeating.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
 msgstr "重复"
 
@@ -344,6 +348,9 @@ msgid "Task exported successfully"
 msgstr "任务导出成功"
 
 #: core/Objects/Item.vala:2491 core/Utils/Util.vala:937
+#: src/Widgets/ItemChangeHistoryRow.vala:226
+#: src/Widgets/ItemChangeHistoryRow.vala:234
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "任务已移动到%s"
@@ -1003,7 +1010,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:268
+#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "无"
 
@@ -1375,7 +1382,7 @@ msgstr "时间"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:480
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "直到"
 
@@ -1383,7 +1390,7 @@ msgstr "直到"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "持续"
 
@@ -1391,7 +1398,7 @@ msgstr "持续"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "次"
 
@@ -1399,7 +1406,7 @@ msgstr "次"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "次"
 
@@ -1453,7 +1460,8 @@ msgid "Custom"
 msgstr "自定义"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
-#: src/Widgets/ItemChangeHistoryRow.vala:281
+#: src/Widgets/ItemChangeHistoryRow.vala:285
+#: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
 msgstr "无日期"
 
@@ -1788,7 +1796,7 @@ msgstr "选择分区"
 msgid "Set The Status"
 msgstr "设置状态"
 
-#: core/Widgets/StatusButton.vala:39
+#: core/Widgets/StatusButton.vala:39 src/Dialogs/ItemChangeHistory.vala:160
 msgid "Status"
 msgstr "状态"
 
@@ -1937,27 +1945,39 @@ msgstr "完成"
 msgid "Next Week"
 msgstr "下周"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1437
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "变更历史"
 
-#: src/Dialogs/ItemChangeHistory.vala:56
-msgid "Added at"
-msgstr "添加于"
-
-#: src/Dialogs/ItemChangeHistory.vala:58
-msgid "Not available"
-msgstr "不可用"
-
-#: src/Dialogs/ItemChangeHistory.vala:62
-msgid "Updated at"
-msgstr "更新于"
-
-#: src/Dialogs/ItemChangeHistory.vala:71
+#: src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr "当您开始进行更改后，变更历史将显示在此处。"
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -3592,7 +3612,7 @@ msgstr "关于 Planify"
 msgid "Oops! Something happened"
 msgstr "糟糕！出了点问题"
 
-#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "任务已完成"
 
@@ -4043,77 +4063,134 @@ msgstr ""
 "这将禁用 SSL 验证并使您面临攻击风险。\n"
 "继续操作的风险由您自行承担"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:48
-msgid "Task uncompleted"
-msgstr "任务已取消完成"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:52
-msgid "Task moved to project"
-msgstr "任务已移至项目"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:53
+#: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "未知项目"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:56
-msgid "Unknown"
-msgstr "未知"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "未知分区"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:63
-msgid "Task moved to"
-msgstr "任务已移至"
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See more"
-msgstr "查看更多"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See less"
-msgstr "收起"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+msgid "Unknown task"
+msgstr "未知任务"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:276
-msgid "Empty"
-msgstr "空"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:290
-msgid "No priority"
-msgstr "无优先级"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:298
-msgid "No labels"
-msgstr "无标签"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:303
-msgid "Not pinned"
-msgstr "未置顶"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Active"
-msgstr "置顶：已激活"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Inactive"
-msgstr "置顶：未激活"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
 msgstr "无截止日期"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:319
-msgid "No parent"
-msgstr "无父任务"
+#: src/Widgets/ItemChangeHistoryRow.vala:359
+msgid "No labels"
+msgstr "无标签"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:322
-#: src/Widgets/ItemChangeHistoryRow.vala:326
-msgid "Unknown task"
-msgstr "未知任务"
+#: src/Widgets/ItemChangeHistoryRow.vala:406
+#: src/Widgets/ItemChangeHistoryRow.vala:416
+msgid "Empty"
+msgstr "空"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
+msgstr ""
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
@@ -4419,6 +4496,48 @@ msgstr "打开下一个项目"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
+
+#~ msgid "Added at"
+#~ msgstr "添加于"
+
+#~ msgid "Not available"
+#~ msgstr "不可用"
+
+#~ msgid "Updated at"
+#~ msgstr "更新于"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "任务已取消完成"
+
+#~ msgid "Task moved to project"
+#~ msgstr "任务已移至项目"
+
+#~ msgid "Unknown"
+#~ msgstr "未知"
+
+#~ msgid "Task moved to"
+#~ msgstr "任务已移至"
+
+#~ msgid "See more"
+#~ msgstr "查看更多"
+
+#~ msgid "See less"
+#~ msgstr "收起"
+
+#~ msgid "No priority"
+#~ msgstr "无优先级"
+
+#~ msgid "Not pinned"
+#~ msgstr "未置顶"
+
+#~ msgid "Pin: Active"
+#~ msgstr "置顶：已激活"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "置顶：未激活"
+
+#~ msgid "No parent"
+#~ msgstr "无父任务"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "

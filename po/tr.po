@@ -140,7 +140,7 @@ msgstr "Görev oluşturuldu"
 msgid "Task Updated"
 msgstr "Görev güncellendi"
 
-#: core/Enum.vala:546
+#: core/Enum.vala:546 src/Dialogs/ItemChangeHistory.vala:161
 msgid "Content"
 msgstr "İçerik"
 
@@ -207,6 +207,7 @@ msgstr "tarih yok"
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:236
+#: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Tamamlandı"
 
@@ -225,6 +226,7 @@ msgstr "kayıt defteri"
 #: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
+#: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:139
 msgid "Inbox"
 msgstr "Gelen Kutusu"
@@ -234,6 +236,7 @@ msgid "inbox"
 msgstr "gelen kutusu"
 
 #: core/Objects/Filters/Labels.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:192
 msgid "labels"
 msgstr "etiketler"
 
@@ -278,6 +281,7 @@ msgid "Repeating"
 msgstr "Tekrarlanan"
 
 #: core/Objects/Filters/Repeating.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
 msgstr "tekrarlanan"
 
@@ -351,6 +355,9 @@ msgstr "Görev başarıyla dışa aktarıldı"
 
 # c-format
 #: core/Objects/Item.vala:2491 core/Utils/Util.vala:937
+#: src/Widgets/ItemChangeHistoryRow.vala:226
+#: src/Widgets/ItemChangeHistoryRow.vala:234
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "Görev %s projesine taşındı"
@@ -1033,7 +1040,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:268
+#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Hiçbiri"
 
@@ -1421,7 +1428,7 @@ msgstr "Zaman"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:480
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "şu zamana kadar"
 
@@ -1429,7 +1436,7 @@ msgstr "şu zamana kadar"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "için"
 
@@ -1437,7 +1444,7 @@ msgstr "için"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "kere"
 
@@ -1445,7 +1452,7 @@ msgstr "kere"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "kere"
 
@@ -1499,7 +1506,8 @@ msgid "Custom"
 msgstr "Özel"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
-#: src/Widgets/ItemChangeHistoryRow.vala:281
+#: src/Widgets/ItemChangeHistoryRow.vala:285
+#: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
 msgstr "Tarih yok"
 
@@ -1852,7 +1860,7 @@ msgstr "Bölümü Seç"
 msgid "Set The Status"
 msgstr "Durumu Belirle"
 
-#: core/Widgets/StatusButton.vala:39
+#: core/Widgets/StatusButton.vala:39 src/Dialogs/ItemChangeHistory.vala:160
 msgid "Status"
 msgstr "Durum"
 
@@ -2015,29 +2023,42 @@ msgstr "Halloldu"
 msgid "Next Week"
 msgstr "Sonraki Hafta"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1437
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemSidebarView.vala:523
 msgid "Change History"
 msgstr "Değişiklik Geçmişi"
 
-#: src/Dialogs/ItemChangeHistory.vala:56
-msgid "Added at"
-msgstr "Eklenme tarihi"
-
-#: src/Dialogs/ItemChangeHistory.vala:58
-msgid "Not available"
-msgstr "Kullanılamıyor"
-
-#: src/Dialogs/ItemChangeHistory.vala:62
-msgid "Updated at"
-msgstr "Güncellenme tarihi"
-
-#: src/Dialogs/ItemChangeHistory.vala:71
+#: src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr ""
 "Değişiklik yapmaya başladığınızda değişiklik geçmişiniz burada "
 "görüntülenecek."
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr "Tüm"
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -3717,7 +3738,7 @@ msgstr "Planify Hakkında"
 msgid "Oops! Something happened"
 msgstr "Amanın! Bir şeyler oldu"
 
-#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "Görev tamamlandı"
 
@@ -4184,79 +4205,134 @@ msgstr ""
 "bırakacaktır.\n"
 "Bu işlemi kendi sorumluluğunuzda gerçekleştirin"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:48
-msgid "Task uncompleted"
-msgstr "Görev Tamamlanmadı"
-
-# c-format
-#: src/Widgets/ItemChangeHistoryRow.vala:52
-msgid "Task moved to project"
-msgstr "Görev projeye taşındı"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:53
+#: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "Bilinmeyen proje"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:56
-msgid "Unknown"
-msgstr "Bilinmeyen"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr "İğnelenmiş"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "Bilinmeyen Bölüm"
 
-# c-format
-#: src/Widgets/ItemChangeHistoryRow.vala:63
-msgid "Task moved to"
-msgstr "Görev taşındı"
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See more"
-msgstr "Daha fazla gör"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See less"
-msgstr "Daha az gör"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+msgid "Unknown task"
+msgstr "Bilinmeyen görev"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:276
-msgid "Empty"
-msgstr "Boş"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:290
-msgid "No priority"
-msgstr "Öncelik yok"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:298
-msgid "No labels"
-msgstr "Etiket yok"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:303
-msgid "Not pinned"
-msgstr "Sabitlenmemiş"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Active"
-msgstr "Sabitleme: Aktif"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Inactive"
-msgstr "Sabitleme: Pasif"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
 msgstr "Son tarih yok"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:319
-msgid "No parent"
-msgstr "Ana görev yok"
+#: src/Widgets/ItemChangeHistoryRow.vala:359
+msgid "No labels"
+msgstr "Etiket yok"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:322
-#: src/Widgets/ItemChangeHistoryRow.vala:326
-msgid "Unknown task"
-msgstr "Bilinmeyen görev"
+#: src/Widgets/ItemChangeHistoryRow.vala:406
+#: src/Widgets/ItemChangeHistoryRow.vala:416
+msgid "Empty"
+msgstr "Boş"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
+msgstr ""
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
@@ -4570,6 +4646,50 @@ msgstr "Sonraki Projeyi Aç"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Önceki Projeyi Aç"
+
+#~ msgid "Added at"
+#~ msgstr "Eklenme tarihi"
+
+#~ msgid "Not available"
+#~ msgstr "Kullanılamıyor"
+
+#~ msgid "Updated at"
+#~ msgstr "Güncellenme tarihi"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Görev Tamamlanmadı"
+
+# c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Görev projeye taşındı"
+
+#~ msgid "Unknown"
+#~ msgstr "Bilinmeyen"
+
+# c-format
+#~ msgid "Task moved to"
+#~ msgstr "Görev taşındı"
+
+#~ msgid "See more"
+#~ msgstr "Daha fazla gör"
+
+#~ msgid "See less"
+#~ msgstr "Daha az gör"
+
+#~ msgid "No priority"
+#~ msgstr "Öncelik yok"
+
+#~ msgid "Not pinned"
+#~ msgstr "Sabitlenmemiş"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Sabitleme: Aktif"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Sabitleme: Pasif"
+
+#~ msgid "No parent"
+#~ msgstr "Ana görev yok"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
@@ -4997,14 +5117,8 @@ msgstr "Önceki Projeyi Aç"
 #~ msgid "Provider"
 #~ msgstr "Sağlayıcı"
 
-#~ msgid "Pinned"
-#~ msgstr "İğnelenmiş"
-
 #~ msgid "View Details"
 #~ msgstr "Ayrıntıları Göster"
-
-#~ msgid "All"
-#~ msgstr "Tüm"
 
 #~ msgid "Attach File"
 #~ msgstr "Yedek Dosyaları"
