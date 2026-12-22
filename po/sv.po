@@ -4577,6 +4577,14 @@ msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
+msgstr ""
+
 #, c-format
 #~ msgid "Processing task %d of %d"
 #~ msgstr "Bearbetar uppgifter %d av %d"

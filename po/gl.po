@@ -3567,7 +3567,7 @@ msgstr "Restaurar copia de seguranza"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:615 src/Dialogs/Project.vala:450
 #: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
-#: src/Dialogs/Preferences/Pages/Backup.vala:682
+#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "Fontes"
 
@@ -4431,7 +4431,7 @@ msgstr "Crear un panel de Nextcloud no canto dunha lista de tarefas"
 
 #: src/Dialogs/Project.vala:576 src/Dialogs/Project.vala:581
 #: src/Dialogs/Project.vala:585 src/Dialogs/Project.vala:575
-#: src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:592 src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "Proxecto engadido correctamente!"
 
@@ -6761,3 +6761,11 @@ msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
+msgstr ""

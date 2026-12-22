@@ -2576,7 +2576,7 @@ msgstr "डाउनलोड"
 msgid "Restore Backup"
 msgstr "बैकअप बहाल"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:452
+#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "स्रोत"
 
@@ -2883,7 +2883,7 @@ msgstr ""
 "सिस्टम सेटिंग → कीबोर्ड → शॉर्टकट → तदनुकूल पर जाएं, फिर निम्नलिखित के साथ एक नया "
 "शॉर्टकट जोड़ें:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
 msgid "Settings"
 msgstr "सेटिंग"
 
@@ -3250,35 +3250,35 @@ msgstr "परियोजना जोड़ें"
 msgid "Update Project"
 msgstr "परियोजना अद्यतन"
 
-#: src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:234
 msgid "Global Default"
 msgstr ""
 
-#: src/Dialogs/Project.vala:237
+#: src/Dialogs/Project.vala:235
 msgid "Enabled"
 msgstr "सक्रिय"
 
-#: src/Dialogs/Project.vala:238
+#: src/Dialogs/Project.vala:236
 msgid "Disabled"
 msgstr ""
 
-#: src/Dialogs/Project.vala:241
+#: src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
 msgstr ""
 
-#: src/Dialogs/Project.vala:242
+#: src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
 msgstr ""
 
-#: src/Dialogs/Project.vala:266
+#: src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
 msgstr ""
 
-#: src/Dialogs/Project.vala:267
+#: src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr ""
 
-#: src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "परियोजना सफलतापूर्वक जोड़ी गई!"
 
@@ -4050,6 +4050,14 @@ msgstr ""
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
 msgstr ""
 
 #: src/Widgets/CompletedTaskRow.vala:95

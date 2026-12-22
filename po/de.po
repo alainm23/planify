@@ -3408,7 +3408,7 @@ msgid "Restore Backup"
 msgstr "Sicherung wiederherstellen"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
-#: src/Dialogs/Preferences/Pages/Backup.vala:682
+#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "Quellen"
 
@@ -3670,6 +3670,7 @@ msgstr ""
 "Tastenkombinationen und füge dann eine neue Kombination mit folgendem hinzu:"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
+#: src/Dialogs/Project.vala:249
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -3872,7 +3873,7 @@ msgid "Check spelling in task descriptions and notes"
 msgstr "Rechtschreibung in Aufgabenbeschreibungen und Notizen überprüfen"
 
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
-#: src/Dialogs/Project.vala:237
+#: src/Dialogs/Project.vala:237 src/Dialogs/Project.vala:235
 msgid "Enabled"
 msgstr "Aktiv"
 
@@ -4260,32 +4261,33 @@ msgstr "Projekt hinzufügen"
 msgid "Update Project"
 msgstr "Projekt aktualisieren"
 
-#: src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:234
 msgid "Global Default"
 msgstr "Übergreifender Standard"
 
-#: src/Dialogs/Project.vala:238
+#: src/Dialogs/Project.vala:238 src/Dialogs/Project.vala:236
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: src/Dialogs/Project.vala:241
+#: src/Dialogs/Project.vala:241 src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
 msgstr "Markdown-Formatierung"
 
-#: src/Dialogs/Project.vala:242
+#: src/Dialogs/Project.vala:242 src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
 msgstr "Überschreibe für dieses Projekt die Markdown-Standardeinstellungen"
 
-#: src/Dialogs/Project.vala:266
+#: src/Dialogs/Project.vala:266 src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
 msgstr "Als Deck-Board erstellen"
 
-#: src/Dialogs/Project.vala:267
+#: src/Dialogs/Project.vala:267 src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr "Erstelle ein Nextcloud Deck Board anstatt einer Aufgabenliste"
 
 #: src/Dialogs/Project.vala:581 src/Dialogs/Project.vala:585
 #: src/Dialogs/Project.vala:575 src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "Projekt erfolgreich hinzugefügt!"
 
@@ -6354,6 +6356,14 @@ msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
+msgstr ""
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Für 10 Minuten schlummern"

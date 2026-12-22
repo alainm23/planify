@@ -3605,7 +3605,7 @@ msgstr "Obnovi varnostno kopijo"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:615 src/Dialogs/Project.vala:450
 #: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
-#: src/Dialogs/Preferences/Pages/Backup.vala:682
+#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "Viri"
 
@@ -4489,7 +4489,7 @@ msgstr "Ustvari tablo Nextcloud Deck namesto seznama nalog"
 
 #: src/Dialogs/Project.vala:576 src/Dialogs/Project.vala:581
 #: src/Dialogs/Project.vala:585 src/Dialogs/Project.vala:575
-#: src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:592 src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "Projekt je bil uspešno dodan!"
 
@@ -6799,6 +6799,14 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
+msgstr ""
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"
