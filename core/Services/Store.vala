@@ -1680,13 +1680,46 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    // Lists and announces a reminder whose row is already saved. The one way into the list, so
-    // the index by task is dropped with every addition.
+    // Register a single reminder after insertion, or before persistence in Quick Add.
     public void register_reminder (Objects.Reminder reminder) {
+        // A cold load after SQLite insertion may already include this row.
+        // Keep the caller's live object instead of adding a second instance.
+        if (_reminders == null) {
+            var loaded = get_reminder (reminder.id);
+            if (loaded != null) reminders.remove (loaded);
+        }
         reminders.add (reminder);
         _reminders_by_item = null;
+        announce_reminder (reminder);
+    }
+
+    // Register rows read together from SQLite, such as a D-Bus item_added batch.
+    // A cold load (or an item-added observer) may have already cached any of them.
+    public void register_persisted_reminders (Gee.List<Objects.Reminder> batch) {
+        if (batch.is_empty) return;
+
+        var missing = new Gee.HashMap<string, Objects.Reminder> ();
+        foreach (var reminder in batch) missing[reminder.id] = reminder;
+        var cached = reminders;
+        for (int i = 0; i < cached.size && !missing.is_empty; i++) {
+            var incoming = missing[cached[i].id];
+            if (incoming != null) {
+                cached[i] = incoming;
+                missing.unset (incoming.id);
+            }
+        }
+        foreach (var reminder in batch) {
+            if (missing.unset (reminder.id)) cached.add (reminder);
+        }
+
+        // The entire batch must be visible to observers of the first signal.
+        _reminders_by_item = null;
+        foreach (var reminder in batch) announce_reminder (reminder);
+    }
+
+    private void announce_reminder (Objects.Reminder reminder) {
         reminder_added (reminder);
-        reminder.item.reminder_added (reminder);
+        reminder.item?.reminder_added (reminder);
     }
 
     public void update_reminder (Objects.Reminder reminder) {
