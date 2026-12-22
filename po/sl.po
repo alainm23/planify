@@ -2614,7 +2614,7 @@ msgstr "Prenesi"
 msgid "Restore Backup"
 msgstr "Obnovi varnostno kopijo"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:452
+#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "Viri"
 
@@ -2925,7 +2925,7 @@ msgstr ""
 "Odprite Sistemske nastavitve → Tipkovnica → Bližnjice → Po meri in dodajte "
 "novo bližnjico z naslednjimi podatki:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
 msgid "Settings"
 msgstr "Nastavitve"
 
@@ -3299,35 +3299,35 @@ msgstr "Dodaj projekt"
 msgid "Update Project"
 msgstr "Posodobi projekt"
 
-#: src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:234
 msgid "Global Default"
 msgstr "Splošna privzeta nastavitev"
 
-#: src/Dialogs/Project.vala:237
+#: src/Dialogs/Project.vala:235
 msgid "Enabled"
 msgstr "Omogočeno"
 
-#: src/Dialogs/Project.vala:238
+#: src/Dialogs/Project.vala:236
 msgid "Disabled"
 msgstr "Onemogočeno"
 
-#: src/Dialogs/Project.vala:241
+#: src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
 msgstr "Oblikovanje Markdown"
 
-#: src/Dialogs/Project.vala:242
+#: src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
 msgstr "Za ta projekt preglasi splošno nastavitev oblikovanja Markdown"
 
-#: src/Dialogs/Project.vala:266
+#: src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
 msgstr "Ustvari kot tablo Deck"
 
-#: src/Dialogs/Project.vala:267
+#: src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr "Ustvari tablo Nextcloud Deck namesto seznama nalog"
 
-#: src/Dialogs/Project.vala:592
+#: src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "Projekt je bil uspešno dodan!"
 
@@ -4111,6 +4111,14 @@ msgstr ""
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr ""
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
 msgstr ""
 
 #: src/Widgets/CompletedTaskRow.vala:95
