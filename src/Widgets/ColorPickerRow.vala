@@ -28,7 +28,6 @@ public class Widgets.ColorPickerRow : Adw.Bin {
     private Gee.HashMap<string, Gtk.CheckButton> colors_hashmap;
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
-    // Group leader, never shown: activating it leaves every preset unchecked.
     private Gtk.CheckButton none_radio;
     private Gtk.Button custom_button;
     private Gtk.Image custom_icon;
