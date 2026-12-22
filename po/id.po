@@ -200,7 +200,7 @@ msgstr "Tugas dibuat"
 msgid "Task Updated"
 msgstr "Tugas diperbarui"
 
-#: core/Enum.vala:536 core/Enum.vala:546
+#: core/Enum.vala:536 core/Enum.vala:546 src/Dialogs/ItemChangeHistory.vala:161
 msgid "Content"
 msgstr "Konten"
 
@@ -314,7 +314,7 @@ msgstr "tanpa tanggal"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Views/Today.vala:259 src/Views/Today.vala:260
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
-#: src/Views/Today.vala:236
+#: src/Views/Today.vala:236 src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Selesai"
 
@@ -344,7 +344,7 @@ msgstr "buku log"
 #: src/Views/Project/Project.vala:211 src/Views/Project/Board.vala:243
 #: src/Views/Project/List.vala:318
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
-#: src/Dialogs/ProjectPicker.vala:219
+#: src/Dialogs/ProjectPicker.vala:219 src/Widgets/ItemChangeHistoryRow.vala:159
 msgid "Inbox"
 msgstr "Kotak masuk"
 
@@ -353,6 +353,7 @@ msgid "inbox"
 msgstr "kotak masuk"
 
 #: core/Objects/Filters/Labels.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:192
 msgid "labels"
 msgstr "label"
 
@@ -405,6 +406,7 @@ msgid "Repeating"
 msgstr "Berulang"
 
 #: core/Objects/Filters/Repeating.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
 msgstr "berulang"
 
@@ -594,7 +596,9 @@ msgstr "Tugas berhasil diekspor"
 #: core/Utils/Util.vala:933 core/Utils/Util.vala:937
 #: core/Objects/Item.vala:2485 core/Objects/Item.vala:2503
 #: core/Objects/Item.vala:2504 core/Objects/Item.vala:2508
-#: core/Objects/Item.vala:2491
+#: core/Objects/Item.vala:2491 src/Widgets/ItemChangeHistoryRow.vala:226
+#: src/Widgets/ItemChangeHistoryRow.vala:234
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "Dipindahkan ke %s"
@@ -1634,6 +1638,7 @@ msgstr "Biru tua"
 #: src/Views/Today.vala:896 core/Utils/Util.vala:257 src/Views/Today.vala:904
 #: src/Views/Today.vala:909 core/Utils/Util.vala:260
 #: src/Dialogs/Preferences/Pages/General.vala:44 src/Views/Today.vala:875
+#: src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Tidak ada"
 
@@ -2152,7 +2157,7 @@ msgstr "Waktu"
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
-#: src/Layouts/ItemBase.vala:480
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "sampai"
 
@@ -2181,7 +2186,7 @@ msgstr "sampai"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "selama"
 
@@ -2210,7 +2215,7 @@ msgstr "selama"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "kali"
 
@@ -2239,7 +2244,7 @@ msgstr "kali"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "kali"
 
@@ -2334,6 +2339,8 @@ msgstr "Kustom"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:884
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:885
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
+#: src/Widgets/ItemChangeHistoryRow.vala:285
+#: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
 msgstr "Tanpa tanggal"
 
@@ -2809,7 +2816,7 @@ msgstr "Pilih Bagian"
 msgid "Set The Status"
 msgstr "Atur Status"
 
-#: core/Widgets/StatusButton.vala:39
+#: core/Widgets/StatusButton.vala:39 src/Dialogs/ItemChangeHistory.vala:160
 msgid "Status"
 msgstr "Status"
 
@@ -3063,6 +3070,7 @@ msgstr "Selesai"
 #: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1467
 #: src/Layouts/ItemRow.vala:1473 src/Layouts/ItemRow.vala:1505
 #: src/Layouts/ItemRow.vala:1445 src/Layouts/ItemRow.vala:1439
+#: src/Dialogs/ItemChangeHistory.vala:41
 msgid "Change History"
 msgstr "Riwayat Perubahan"
 
@@ -3078,7 +3086,7 @@ msgstr "Tidak tersedia"
 msgid "Updated at"
 msgstr "Diperbarui pada"
 
-#: src/Dialogs/ItemChangeHistory.vala:71
+#: src/Dialogs/ItemChangeHistory.vala:71 src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr ""
@@ -6164,6 +6172,7 @@ msgid "Task moved to project"
 msgstr "Tugas dipindahkan ke proyek"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:53
+#: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "Proyek tidak dikenal"
 
@@ -6172,6 +6181,7 @@ msgid "Unknown"
 msgstr "Tidak dikenal"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "Bagian tidak dikenal"
 
@@ -6189,6 +6199,8 @@ msgid "See less"
 msgstr "Lihat lebih sedikit"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:276
+#: src/Widgets/ItemChangeHistoryRow.vala:406
+#: src/Widgets/ItemChangeHistoryRow.vala:416
 msgid "Empty"
 msgstr "Kosong"
 
@@ -6197,6 +6209,7 @@ msgid "No priority"
 msgstr "Tidak ada prioritas"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:298
+#: src/Widgets/ItemChangeHistoryRow.vala:359
 msgid "No labels"
 msgstr "Tidak ada label"
 
@@ -6215,6 +6228,7 @@ msgid "Pin: Inactive"
 msgstr "Sematkan: Tidak Aktif"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
 msgstr "Tidak ada tenggat"
 
@@ -6224,6 +6238,7 @@ msgstr "Tanpa induk"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:322
 #: src/Widgets/ItemChangeHistoryRow.vala:326
+#: src/Widgets/ItemChangeHistoryRow.vala:249
 msgid "Unknown task"
 msgstr "Tugas tidak dikenal"
 
@@ -7348,6 +7363,134 @@ msgstr ""
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
 msgstr ""
 
 #, c-format

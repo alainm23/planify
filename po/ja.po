@@ -152,7 +152,7 @@ msgstr "タスクを作成しました"
 msgid "Task Updated"
 msgstr "タスクを更新しました"
 
-#: core/Enum.vala:546
+#: core/Enum.vala:546 src/Dialogs/ItemChangeHistory.vala:161
 msgid "Content"
 msgstr "内容"
 
@@ -237,7 +237,7 @@ msgstr "日付なし"
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
-#: src/Views/Today.vala:236
+#: src/Views/Today.vala:236 src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "実行済み"
 
@@ -262,7 +262,7 @@ msgstr "日誌"
 #: src/Views/Project/Project.vala:212 src/Views/Project/Project.vala:211
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
-#: src/Dialogs/ProjectPicker.vala:219
+#: src/Dialogs/ProjectPicker.vala:219 src/Widgets/ItemChangeHistoryRow.vala:159
 msgid "Inbox"
 msgstr "受信ボックス"
 
@@ -271,6 +271,7 @@ msgid "inbox"
 msgstr "受信ボックス"
 
 #: core/Objects/Filters/Labels.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:192
 msgid "labels"
 msgstr "ラベル"
 
@@ -319,6 +320,7 @@ msgid "Repeating"
 msgstr "繰り返し"
 
 #: core/Objects/Filters/Repeating.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
 msgstr "繰り返し"
 
@@ -422,6 +424,9 @@ msgstr "タスクをエクスポートしました"
 #: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
 #: core/Objects/Item.vala:2503 core/Objects/Item.vala:2504
 #: core/Objects/Item.vala:2508 core/Objects/Item.vala:2491
+#: src/Widgets/ItemChangeHistoryRow.vala:226
+#: src/Widgets/ItemChangeHistoryRow.vala:234
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "%s に移動しました"
@@ -1140,7 +1145,7 @@ msgstr "ダークブルー"
 #: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
 #: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:875
+#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "なし"
 
@@ -1531,7 +1536,7 @@ msgstr "時刻"
 #: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
-#: src/Layouts/ItemBase.vala:480
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "を次の日まで"
 
@@ -1544,7 +1549,7 @@ msgstr "を次の日まで"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "を"
 
@@ -1557,7 +1562,7 @@ msgstr "を"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "回"
 
@@ -1570,7 +1575,7 @@ msgstr "回"
 #: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
-#: src/Layouts/ItemBase.vala:483
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "回"
 
@@ -1625,6 +1630,8 @@ msgstr "カスタム"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
 #: src/Widgets/ItemChangeHistoryRow.vala:281
+#: src/Widgets/ItemChangeHistoryRow.vala:285
+#: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
 msgstr "日付なし"
 
@@ -1982,7 +1989,7 @@ msgstr "セクションを選択"
 msgid "Set The Status"
 msgstr "ステータスを設定"
 
-#: core/Widgets/StatusButton.vala:39
+#: core/Widgets/StatusButton.vala:39 src/Dialogs/ItemChangeHistory.vala:160
 msgid "Status"
 msgstr "ステータス"
 
@@ -2165,7 +2172,7 @@ msgstr "来週"
 #: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1467
 #: src/Layouts/ItemRow.vala:1473 src/Layouts/ItemRow.vala:1505
 #: src/Layouts/ItemRow.vala:1445 src/Layouts/ItemRow.vala:1439
-#: src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1437 src/Dialogs/ItemChangeHistory.vala:41
 msgid "Change History"
 msgstr "変更履歴"
 
@@ -2181,7 +2188,7 @@ msgstr "利用不可"
 msgid "Updated at"
 msgstr "更新日時"
 
-#: src/Dialogs/ItemChangeHistory.vala:71
+#: src/Dialogs/ItemChangeHistory.vala:71 src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr "何か変更を加えると、ここに変更履歴が表示されるようになります。"
@@ -4649,6 +4656,7 @@ msgid "Task moved to project"
 msgstr "タスクをプロジェクトに移動しました"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:53
+#: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "不明なプロジェクト"
 
@@ -4657,6 +4665,7 @@ msgid "Unknown"
 msgstr "不明"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "不明なセクション"
 
@@ -4674,6 +4683,8 @@ msgid "See less"
 msgstr "少なく表示"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:276
+#: src/Widgets/ItemChangeHistoryRow.vala:406
+#: src/Widgets/ItemChangeHistoryRow.vala:416
 msgid "Empty"
 msgstr "空"
 
@@ -4682,6 +4693,7 @@ msgid "No priority"
 msgstr "優先度なし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:298
+#: src/Widgets/ItemChangeHistoryRow.vala:359
 msgid "No labels"
 msgstr "ラベルなし"
 
@@ -4700,6 +4712,7 @@ msgid "Pin: Inactive"
 msgstr ""
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
 msgstr "期日なし"
 
@@ -4709,6 +4722,7 @@ msgstr "親タスクなし"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:322
 #: src/Widgets/ItemChangeHistoryRow.vala:326
+#: src/Widgets/ItemChangeHistoryRow.vala:249
 msgid "Unknown task"
 msgstr "不明なタスク"
 
@@ -5244,4 +5258,132 @@ msgstr ""
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
 msgstr ""
