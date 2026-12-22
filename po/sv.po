@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-21 11:29+0000\n"
-"Last-Translator: Daniel Nylander "
-"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 11:29+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/sv/>\n"
 "Language: sv\n"
@@ -4568,22 +4568,22 @@ msgstr "Öppna föregående projekt"
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "Nuvarande"
 
 #: src/Dialogs/ProjectPicker.vala:235
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d sektion"
+msgstr[1] "%d sektioner"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "Anpassad färg…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "Anpassad färg"
 
 #, c-format
 #~ msgid "Processing task %d of %d"
