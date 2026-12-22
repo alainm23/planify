@@ -317,6 +317,7 @@ public class Dialogs.Project : Adw.Dialog {
         Timeout.add (emoji_color_stack.transition_duration, () => {
             progress_bar.color = project.color;
             color_picker_row.color = project.color;
+            update_custom_color_allowed ();
 
             if (is_creating) {
                 name_entry.grab_focus ();
@@ -406,6 +407,7 @@ public class Dialogs.Project : Adw.Dialog {
 
                 signal_map[source_row.activated.connect (() => {
                     project.source_id = source.id;
+                    update_custom_color_allowed ();
 
                     source_selected_label.label = source.display_name;
                     source_selected_label.tooltip_text = source.subheader_text;
@@ -420,6 +422,7 @@ public class Dialogs.Project : Adw.Dialog {
 
                 signal_map[radio_button.toggled.connect (() => {
                     project.source_id = source.id;
+                    update_custom_color_allowed ();
 
                     source_selected_label.label = source.display_name;
                     source_selected_label.tooltip_text = source.subheader_text;
@@ -452,6 +455,12 @@ public class Dialogs.Project : Adw.Dialog {
         var navigation_page = new Adw.NavigationPage (toolbar_view, _("Sources"));
 
         return navigation_page;
+    }
+
+    private void update_custom_color_allowed () {
+        if (color_picker_row != null) {
+            color_picker_row.allow_custom = project.source_type != SourceType.TODOIST;
+        }
     }
 
     private void add_update_project () {
