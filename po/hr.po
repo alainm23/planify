@@ -3,8 +3,9 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-05 18:03+0000\n"
-"Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 10:09+0000\n"
+"Last-Translator: Vedran Ivančević <vivancev@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/hr/>\n"
 "Language: hr\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
@@ -147,7 +148,7 @@ msgstr "Etiketa"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Bez etikete"
 
 #: core/Enum.vala:358
 msgid "Due Date"
