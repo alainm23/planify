@@ -407,6 +407,7 @@ msgstr "Detta kan ej göras ogjort"
 #: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
 #: core/Objects/Project.vala:937 core/Objects/Project.vala:999
 #: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -424,6 +425,8 @@ msgstr "Avbryt"
 #: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
 #: src/Widgets/MultiSelectToolbar.vala:349
 #: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "Ta bort"
 

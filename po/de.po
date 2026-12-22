@@ -586,6 +586,7 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 #: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
 #: core/Objects/Project.vala:999 src/Layouts/ItemSidebarView.vala:620
 #: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -626,6 +627,8 @@ msgstr "Abbrechen"
 #: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
 #: src/Widgets/MultiSelectToolbar.vala:349
 #: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1662,6 +1665,7 @@ msgstr "🏃‍♀️️Nochmal aufgreifen"
 #: src/Layouts/ItemBase.vala:385 src/Layouts/ItemRow.vala:1710
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
 #: src/Widgets/MultiSelectToolbar.vala:561
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Aufgaben von oder zu Nextcloud Deck zu verschieben wird noch nicht "
@@ -2664,6 +2668,7 @@ msgstr "Kein Datum"
 #: src/Widgets/MultiSelectToolbar.vala:95
 #: src/Widgets/MultiSelectToolbar.vala:100
 #: src/Widgets/MultiSelectToolbar.vala:106
+#: src/Widgets/MultiSelectToolbar.vala:108
 msgid "Done"
 msgstr "Fertig"
 
@@ -4584,6 +4589,7 @@ msgstr "Als Notiz verwenden"
 #: src/Layouts/ItemRow.vala:1464 src/Layouts/ItemRow.vala:1496
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1430
 #: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "In die Zwischenablage kopieren"
 
@@ -5678,6 +5684,7 @@ msgstr "Abgeschlossen am"
 #: src/Widgets/MultiSelectToolbar.vala:72
 #: src/Widgets/MultiSelectToolbar.vala:74
 #: src/Widgets/MultiSelectToolbar.vala:80
+#: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr "Bewege zu Projekt"
 
@@ -5688,6 +5695,7 @@ msgstr "Bewege zu Projekt"
 #: src/Widgets/MultiSelectToolbar.vala:336
 #: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:343
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr "Als Erledigt markieren"
 
@@ -5696,6 +5704,7 @@ msgstr "Als Erledigt markieren"
 #: src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:382
 #: src/Widgets/MultiSelectToolbar.vala:383
+#: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -5708,6 +5717,7 @@ msgstr[1] "%d Aufgaben in Zwischenablage kopiert"
 #: src/Widgets/MultiSelectToolbar.vala:393
 #: src/Widgets/MultiSelectToolbar.vala:442
 #: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr "Aufgabe löschen"
 
@@ -5717,6 +5727,7 @@ msgstr "Aufgabe löschen"
 #: src/Widgets/MultiSelectToolbar.vala:394
 #: src/Widgets/MultiSelectToolbar.vala:443
 #: src/Widgets/MultiSelectToolbar.vala:444
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Bist du sicher, dass du diese Aufgabe löschen möchtest?"
 
@@ -5727,6 +5738,7 @@ msgstr "Bist du sicher, dass du diese Aufgabe löschen möchtest?"
 #: src/Widgets/MultiSelectToolbar.vala:397
 #: src/Widgets/MultiSelectToolbar.vala:446
 #: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:449
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -5739,6 +5751,7 @@ msgstr[1] "Lösche %d Aufgaben"
 #: src/Widgets/MultiSelectToolbar.vala:403
 #: src/Widgets/MultiSelectToolbar.vala:452
 #: src/Widgets/MultiSelectToolbar.vala:453
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -5751,6 +5764,7 @@ msgstr[1] "Bist du sicher, dass du %d Aufgaben löschen möchtest?"
 #: src/Widgets/MultiSelectToolbar.vala:521
 #: src/Widgets/MultiSelectToolbar.vala:567
 #: src/Widgets/MultiSelectToolbar.vala:569
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
