@@ -16,6 +16,7 @@ The implementation must provide:
 - Project and task views, quick entry, search, filtering, sorting, reminders, and productivity summaries.
 - Backup, restore, migration, localization, command-line, and desktop integration.
 - User-configurable appearance, window layout, notification behavior, and task-editing preferences.
+- User CSV export for Stylesheets
 
 The target implementation may replace GTK/Vala, GSettings, D-Bus, and GNOME libraries, but it must preserve the product behavior, SQLite compatibility, backup compatibility, and integration semantics described below.
 
