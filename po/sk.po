@@ -392,7 +392,7 @@ msgstr "Toto nie je možné zrušiť"
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -404,8 +404,8 @@ msgstr "Zrušiť"
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 #: src/Layouts/ItemSidebarView.vala:621 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:349
-#: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "Odstrániť"
 
@@ -1245,7 +1245,7 @@ msgstr "🏃‍♀️️Sledovať"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
-#: src/Widgets/MultiSelectToolbar.vala:561
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -2005,7 +2005,7 @@ msgstr "Filtrovať podľa"
 msgid "No Date"
 msgstr "Žiadny dátum"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:106
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:108
 msgid "Done"
 msgstr "Hotovo"
 
@@ -3428,7 +3428,7 @@ msgid "Use as a Note"
 msgstr "Použiť ako poznámku"
 
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "Kopírovať do schránky"
 
@@ -4243,15 +4243,15 @@ msgstr ""
 msgid "Completed At"
 msgstr "Dokončené dňa"
 
-#: src/Widgets/MultiSelectToolbar.vala:80
+#: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:343
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr "Označiť ako dokončené"
 
-#: src/Widgets/MultiSelectToolbar.vala:383
+#: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -4259,15 +4259,15 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr "Odstrániť úlohu"
 
-#: src/Widgets/MultiSelectToolbar.vala:444
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ste si istí, že chcete odstrániť túto úlohu?"
 
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:449
 #, fuzzy, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -4275,7 +4275,7 @@ msgstr[0] "Odstrániť %d úloh"
 msgstr[1] "Odstrániť %d úloh"
 msgstr[2] "Odstrániť %d úloh"
 
-#: src/Widgets/MultiSelectToolbar.vala:453
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, fuzzy, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4283,7 +4283,7 @@ msgstr[0] "Ste si istí, že chcete odstrániť túto úlohu?"
 msgstr[1] "Ste si istí, že chcete odstrániť túto úlohu?"
 msgstr[2] "Ste si istí, že chcete odstrániť túto úlohu?"
 
-#: src/Widgets/MultiSelectToolbar.vala:569
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"

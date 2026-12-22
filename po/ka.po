@@ -385,7 +385,7 @@ msgstr "ეს ქმედება შეუქცევადია"
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "გაუქმება"
 
@@ -397,8 +397,8 @@ msgstr "გაუქმება"
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 #: src/Layouts/ItemSidebarView.vala:621 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:349
-#: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -1194,7 +1194,7 @@ msgstr "🏃‍️️გაგრძელების მოლოდინშ�
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
-#: src/Widgets/MultiSelectToolbar.vala:561
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1935,7 +1935,7 @@ msgstr "ფილტრი"
 msgid "No Date"
 msgstr "თარიღის გარეშე"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:106
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:108
 msgid "Done"
 msgstr "დასრულებული"
 
@@ -3328,7 +3328,7 @@ msgid "Use as a Note"
 msgstr "შენიშვნის სახით გამოყენება"
 
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "ბუფერში კოპირება"
 
@@ -4115,44 +4115,44 @@ msgstr ""
 msgid "Completed At"
 msgstr "დასრულების დროა"
 
-#: src/Widgets/MultiSelectToolbar.vala:80
+#: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:343
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr "დასრულებულად მონიშვნა"
 
-#: src/Widgets/MultiSelectToolbar.vala:383
+#: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr "განრიგის წაშლა"
 
-#: src/Widgets/MultiSelectToolbar.vala:444
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr "მართლა გნებავთ ამ გეგმის წაშლა?"
 
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:449
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d გეგმის წაშლა"
 msgstr[1] "%d გეგმის წაშლა"
 
-#: src/Widgets/MultiSelectToolbar.vala:453
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "მართლა გნებავთ ამ %d გეგმის წაშლა?"
 msgstr[1] "მართლა გნებავთ ამ %d გეგმის წაშლა?"
 
-#: src/Widgets/MultiSelectToolbar.vala:569
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"

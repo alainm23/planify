@@ -392,7 +392,7 @@ msgstr "Ovo se ne može poništiti"
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:462
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -404,8 +404,8 @@ msgstr "Odustani"
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 #: src/Layouts/ItemSidebarView.vala:621 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:349
-#: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "Izbriži"
 
@@ -1232,7 +1232,7 @@ msgstr "🏃‍♀️️Daljnje postupanje"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
-#: src/Widgets/MultiSelectToolbar.vala:561
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -2001,7 +2001,7 @@ msgstr "Filtriraj po"
 msgid "No Date"
 msgstr "Bez datuma"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:106
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:108
 msgid "Done"
 msgstr "Gotovo"
 
@@ -3429,7 +3429,7 @@ msgid "Use as a Note"
 msgstr "Koristi kao bilješku"
 
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u međuspremnik"
 
@@ -4239,15 +4239,15 @@ msgstr ""
 msgid "Completed At"
 msgstr "Završeno"
 
-#: src/Widgets/MultiSelectToolbar.vala:80
+#: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr "Premjesti u projekt"
 
-#: src/Widgets/MultiSelectToolbar.vala:343
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr "Označi kao završeno"
 
-#: src/Widgets/MultiSelectToolbar.vala:383
+#: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -4255,15 +4255,15 @@ msgstr[0] "%d zadatak je kopiran u međuspremnik"
 msgstr[1] "%d zadatka su kopirana u međuspremnik"
 msgstr[2] "%d zadataka je kopirano u međuspremnik"
 
-#: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr "Izbriši zadatak"
 
-#: src/Widgets/MultiSelectToolbar.vala:444
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Stvarno želiš izbrisati ovaj zadatak?"
 
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:449
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -4271,7 +4271,7 @@ msgstr[0] "Izbriši %d zadatak"
 msgstr[1] "Izbriši %d zadatka"
 msgstr[2] "Izbriši %d zadataka"
 
-#: src/Widgets/MultiSelectToolbar.vala:453
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4279,7 +4279,7 @@ msgstr[0] "Stvarno želiš izbrisati ovaj %d zadatak?"
 msgstr[1] "Stvarno želiš izbrisati ova %d zadatka?"
 msgstr[2] "Stvarno želiš izbrisati ovih %d zadataka?"
 
-#: src/Widgets/MultiSelectToolbar.vala:569
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
