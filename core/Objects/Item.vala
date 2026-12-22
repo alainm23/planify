@@ -861,7 +861,7 @@ public class Objects.Item : Objects.BaseObject {
                             var dt = Utils.Datetime.ical_to_date_time_local (trigger_time);
                             // Past alarms still count as present on the server, so a
                             // fired reminder kept for a recurring task isn't deleted.
-                            server_datetimes.add (dt.to_string ());
+                            server_datetimes.add (dt.to_utc ().to_string ());
 
                             if (dt.compare (new GLib.DateTime.now_local ()) > 0) {
                                 var reminder = new Objects.Reminder ();
@@ -884,7 +884,7 @@ public class Objects.Item : Objects.BaseObject {
         current.add_all (reminders);
         foreach (var existing in current) {
             if (existing.reminder_type == ReminderType.ABSOLUTE && existing.datetime != null &&
-                !server_datetimes.contains (existing.datetime.to_string ())) {
+                !server_datetimes.contains (existing.datetime.to_utc ().to_string ())) {
                 existing.delete ();
             }
         }
