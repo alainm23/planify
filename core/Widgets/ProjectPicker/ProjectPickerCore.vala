@@ -23,6 +23,9 @@ public class Widgets.ProjectPickerCore : Adw.Bin {
     public Objects.Source ? source { get; construct; }
     public bool multiselect { get; construct; default = false; }
 
+    private const int MAX_DEPTH = 10;
+    private int next_position = 0;
+
     private Gtk.ListBox listbox;
     private Gtk.Revealer search_entry_revealer;
     private Objects.Project _selected_project;
@@ -193,20 +196,43 @@ public class Widgets.ProjectPickerCore : Adw.Bin {
         }
 
         foreach (Objects.Project project in Services.Store.instance ().projects) {
-            if (source != null && source.id != project.source.id) {
-                continue;
+            if (is_listed (project, inbox_project) && !is_listed (project.parent, inbox_project)) {
+                add_project_tree (project, inbox_project, 0);
             }
-
-            if (!project.source.is_visible || project.is_archived || project.id == inbox_project.id) {
-                continue;
-            }
-
-            listbox.append (build_project_row (project));
         }
     }
 
-    private Gtk.Widget build_project_row (Objects.Project project) {
-        var row = new Widgets.ProjectPicker.ProjectPickerRow (project, multiselect);
+    private bool is_listed (Objects.Project? project, Objects.Project inbox_project) {
+        if (project == null || project.id == inbox_project.id) {
+            return false;
+        }
+
+        if (source != null && source.id != project.source.id) {
+            return false;
+        }
+
+        return project.source.is_visible && !project.is_archived;
+    }
+
+    private void add_project_tree (Objects.Project project, Objects.Project inbox_project, int depth) {
+        listbox.append (build_project_row (project, depth));
+
+        if (depth >= MAX_DEPTH) {
+            return;
+        }
+
+        foreach (Objects.Project subproject in Services.Store.instance ().get_subprojects (project)) {
+            if (is_listed (subproject, inbox_project)) {
+                add_project_tree (subproject, inbox_project, depth + 1);
+            }
+        }
+    }
+
+    private Gtk.Widget build_project_row (Objects.Project project, int depth = 0) {
+        var row = new Widgets.ProjectPicker.ProjectPickerRow (project, multiselect) {
+            depth = depth,
+            position = next_position++
+        };
 
         signal_map[row.selected.connect (() => {
             if (multiselect) {
@@ -239,7 +265,13 @@ public class Widgets.ProjectPickerCore : Adw.Bin {
             return 1;
         }
         
-        return project2.source.id.collate (project1.source.id);
+        int by_source = project2.source.id.collate (project1.source.id);
+        if (by_source != 0) {
+            return by_source;
+        }
+
+        return ((Widgets.ProjectPicker.ProjectPickerRow) row1).position -
+               ((Widgets.ProjectPicker.ProjectPickerRow) row2).position;
     }
 
     private void header_project_function (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow ? lbbefore) {
@@ -314,6 +346,13 @@ public class Widgets.ProjectPickerCore : Adw.Bin {
 
     public void set_selected_project (Objects.Project project) {
         update_selected_project (project);
+    }
+
+    public void set_next_step_projects (Gee.Collection<string> ids) {
+        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
+            var row = (Widgets.ProjectPicker.ProjectPickerRow) child;
+            row.has_next_step = ids.contains (row.project.id);
+        }
     }
 
     public void set_selected_ids (Gee.ArrayList<string> ids) {

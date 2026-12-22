@@ -93,6 +93,19 @@ entry.flat:focus-within {
     padding: 1px;
 }
 
+button.color-radio-custom {
+    min-width: 20px;
+    min-height: 20px;
+    background: alpha(@window_fg_color, 0.1);
+    color: @window_fg_color;
+    box-shadow: inset 0 0 0 1px alpha(@window_fg_color, 0.15);
+}
+
+button.color-radio-custom.selected {
+    background: @colorAccent;
+    color: #fff;
+}
+
 .color-radio.small radio {
     min-width: 12px;
     min-height: 12px;
@@ -359,7 +372,7 @@ entry.flat:focus-within {
     background-color: alpha(@colorAccent, 0.125);
     border-radius: 6px;
     padding: 0 6px;
-    color: @colorAccent;
+    color: mix(@colorAccent, @window_fg_color, 0.6);
 }
 
 .item-label-child label {
@@ -711,6 +724,15 @@ checkbutton.theme-selector radio:checked {
     padding: 0 3px;
 }
 
+/* Tinted label next to a name, such as "Current" in the Move dialog. */
+.badge-success {
+    background-color: alpha(@success_color, 0.15);
+    color: @success_color;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-weight: bold;
+}
+
 .view-icon {
     padding: 3px;
     border-radius: 6px;
@@ -915,4 +937,90 @@ checkbutton.theme-selector radio:checked {
 
 .suggestion-chip:hover {
     background-color: mix(@item_border_color, @popover_bg_color, 0.4);
+}
+
+/* Change history timeline: colored icon per kind of change, line between steps of a day. */
+.history-line {
+    min-width: 2px;
+    background-color: alpha(@window_fg_color, 0.12);
+}
+
+.history-icon {
+    border-radius: 9999px;
+    background-color: alpha(@window_fg_color, 0.08);
+    color: alpha(@window_fg_color, 0.7);
+}
+
+.history-chip {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background-color: alpha(@window_fg_color, 0.08);
+}
+
+.history-chip.old {
+    color: alpha(@window_fg_color, 0.55);
+    text-decoration-line: line-through;
+}
+
+.history-diff {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: @view_bg_color;
+    box-shadow: inset 0 0 0 1px alpha(@window_fg_color, 0.08);
+}
+
+.history-show-all {
+    padding: 0 6px;
+    min-height: 20px;
+    color: @accent_color;
+}
+
+/* Widgets.FilterChips: pill options, one selected. */
+.filter-chip {
+    padding: 2px 12px;
+    min-height: 24px;
+    border-radius: 9999px;
+    background-color: alpha(@window_fg_color, 0.08);
+}
+
+.filter-chip:checked {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+/* Keyboard focus ring, visible on both the plain and the checked pill. */
+.filter-chip:focus-visible {
+    outline: 2px solid alpha(@accent_color, 0.6);
+    outline-offset: 2px;
+}
+
+/* Text is mixed with the theme's foreground so it stays readable in light and dark mode. */
+.history-tone-success .history-icon,
+.history-tone-success .history-chip.new {
+    background-color: alpha(@success_color, 0.15);
+    color: mix(@success_color, @window_fg_color, 0.3);
+}
+
+.history-tone-warning .history-icon,
+.history-tone-warning .history-chip.new {
+    background-color: alpha(@warning_color, 0.18);
+    color: mix(@warning_color, @window_fg_color, 0.35);
+}
+
+.history-tone-error .history-icon,
+.history-tone-error .history-chip.new {
+    background-color: alpha(@error_color, 0.15);
+    color: mix(@error_color, @window_fg_color, 0.3);
+}
+
+.history-tone-accent .history-icon,
+.history-tone-accent .history-chip.new {
+    background-color: alpha(@blue_3, 0.15);
+    color: mix(@blue_3, @window_fg_color, 0.3);
+}
+
+.history-tone-purple .history-icon,
+.history-tone-purple .history-chip.new {
+    background-color: alpha(@purple_3, 0.15);
+    color: mix(@purple_3, @window_fg_color, 0.3);
 }

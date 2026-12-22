@@ -36,6 +36,7 @@ core_files = files(
 
     'Widgets/BounceBin.vala',
     'Widgets/LoadingButton.vala',
+    'Widgets/FilterChips.vala',
     'Widgets/TextView.vala',
     'Widgets/IconColorProject.vala',
     'Widgets/PinButton.vala',
