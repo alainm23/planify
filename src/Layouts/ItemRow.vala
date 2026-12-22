@@ -1348,13 +1348,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
 
             dialog.project = item.project;
+            dialog.show_sections = true;
+            dialog.current_section_id = item.section_id;
 
-            signals_map[dialog.changed.connect ((type, id) => {
-                if (type == "project") {
-                    move (Services.Store.instance ().get_project (id), "");
-                } else {
-                    move (item.project, id);
-                }
+            signals_map[dialog.destination_selected.connect ((project, section_id) => {
+                move (project, section_id);
             })] = dialog;
 
             dialog.present (this);
@@ -1479,13 +1477,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
             signals_map[move_item.clicked.connect (() => {
                 var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
+                dialog.show_sections = true;
+                dialog.current_section_id = item.section_id;
 
-                signals_map[dialog.changed.connect ((type, id) => {
-                    if (type == "project") {
-                        move (Services.Store.instance ().get_project (id), "");
-                    } else {
-                        move (item.project, id);
-                    }
+                signals_map[dialog.destination_selected.connect ((project, section_id) => {
+                    move (project, section_id);
                 })] = dialog;
 
                 dialog.project = item.project;

@@ -546,6 +546,10 @@ public class Services.Database : GLib.Object {
             END;
         """;
 
+        if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+        }
+
         sql = """
             CREATE TRIGGER IF NOT EXISTS after_update_section_item
             AFTER UPDATE ON Items
@@ -2555,27 +2559,41 @@ public class Services.Database : GLib.Object {
      * ObjectsEvent
      */
 
-    public Gee.ArrayList<Objects.ObjectEvent> get_events_by_item (string id, int start_week, int end_week) {
+    public Gee.ArrayList<Objects.ObjectEvent> get_events_page_by_item (string id, int limit, int offset) {
         Gee.ArrayList<Objects.ObjectEvent> return_value = new Gee.ArrayList<Objects.ObjectEvent> ();
 
         Sqlite.Statement stmt;
-
-        sql = """
+        const string query = """
             SELECT * FROM OEvents
                 WHERE object_id = $object_id
-                AND (event_date >= DATETIME('now', '-%d days')
-                AND event_date <= DATETIME('now', '-%d days'))
-            ORDER BY event_date DESC
-        """.printf (end_week, start_week);
+            ORDER BY event_date DESC, id DESC
+            LIMIT $limit OFFSET $offset;
+        """;
 
-        db.prepare_v2 (sql, sql.length, out stmt);
+        db.prepare_v2 (query, query.length, out stmt);
         set_parameter_str (stmt, "$object_id", id);
+        set_parameter_int (stmt, "$limit", limit);
+        set_parameter_int (stmt, "$offset", offset);
 
         while (stmt.step () == Sqlite.ROW) {
             return_value.add (_fill_object_event (stmt));
         }
 
         return return_value;
+    }
+
+    public int count_events_by_item (string id) {
+        Sqlite.Statement stmt;
+        const string query = "SELECT COUNT (*) FROM OEvents WHERE object_id = $object_id;";
+
+        db.prepare_v2 (query, query.length, out stmt);
+        set_parameter_str (stmt, "$object_id", id);
+
+        if (stmt.step () == Sqlite.ROW) {
+            return stmt.column_int (0);
+        }
+
+        return 0;
     }
 
     public Objects.ObjectEvent _fill_object_event (Sqlite.Statement stmt) {
