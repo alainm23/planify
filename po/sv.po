@@ -40,6 +40,7 @@ msgstr "Uppgift"
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:690
 #: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
 #: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemRow.vala:1279
 msgid "Labels"
 msgstr "Etiketter"
 
@@ -154,6 +155,7 @@ msgstr "Innehåll"
 #: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 #: src/Layouts/ItemRow.vala:2005 src/Layouts/ItemRow.vala:2001
+#: src/Layouts/ItemRow.vala:1999
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -166,6 +168,7 @@ msgstr "Schemalagd"
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
 msgid "Pin"
 msgstr "Nål"
 
@@ -316,6 +319,7 @@ msgstr "uppkommande"
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
 #: src/Layouts/ItemBoard.vala:675 src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemRow.vala:1265
 msgid "Today"
 msgstr "Idag"
 
@@ -329,6 +333,7 @@ msgstr "idag"
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1270
+#: src/Layouts/ItemRow.vala:1268
 msgid "Tomorrow"
 msgstr "Imorgon"
 
@@ -388,7 +393,7 @@ msgstr "Ta bort etikett %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
 #: core/Objects/Section.vala:456 core/Objects/Project.vala:934
-#: src/Layouts/ItemSidebarView.vala:617
+#: src/Layouts/ItemSidebarView.vala:617 src/Layouts/ItemSidebarView.vala:615
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
@@ -414,7 +419,7 @@ msgstr "Detta kan ej göras ogjort"
 #: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
 #: core/Objects/Project.vala:937 core/Objects/Project.vala:999
 #: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:462
-#: src/Widgets/MultiSelectToolbar.vala:464
+#: src/Widgets/MultiSelectToolbar.vala:464 src/Layouts/ItemSidebarView.vala:618
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -433,7 +438,7 @@ msgstr "Avbryt"
 #: src/Widgets/MultiSelectToolbar.vala:349
 #: src/Widgets/MultiSelectToolbar.vala:463
 #: src/Widgets/MultiSelectToolbar.vala:351
-#: src/Widgets/MultiSelectToolbar.vala:465
+#: src/Widgets/MultiSelectToolbar.vala:465 src/Layouts/ItemSidebarView.vala:619
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -536,6 +541,7 @@ msgstr "Lägg till Påminnelser"
 #: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
 #: src/Layouts/ItemRow.vala:2084 core/QuickAddCore.vala:300
 #: core/QuickAddCore.vala:976 src/Layouts/ItemRow.vala:2078
+#: src/Layouts/ItemRow.vala:2076
 msgid "Add Attachments"
 msgstr "Lägg till bilagor"
 
@@ -1284,7 +1290,8 @@ msgstr "🏃‍♀️️Uppföljning"
 #: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemSidebarView.vala:601
 #: src/Widgets/MultiSelectToolbar.vala:559 src/Layouts/ItemBase.vala:385
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
-#: src/Widgets/MultiSelectToolbar.vala:580
+#: src/Widgets/MultiSelectToolbar.vala:580 src/Layouts/ItemRow.vala:1704
+#: src/Layouts/ItemSidebarView.vala:597
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Det går ännu inte att flytta uppgifter till eller från en Nextcloud Deck-"
@@ -1617,7 +1624,7 @@ msgstr "Efter"
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:751
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:746
-#: src/Layouts/ItemRow.vala:1363
+#: src/Layouts/ItemRow.vala:1363 src/Layouts/ItemRow.vala:1361
 msgid "Apply"
 msgstr "Tillämpa"
 
@@ -1783,7 +1790,7 @@ msgid "Press Enter to create and assign it"
 msgstr "Tryck på Enter för att skapa och tilldela den"
 
 #: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2017
-#: src/Layouts/ItemRow.vala:2011
+#: src/Layouts/ItemRow.vala:2011 src/Layouts/ItemRow.vala:2009
 msgid "Task description"
 msgstr "Uppgiftsbeskrivning"
 
@@ -1916,7 +1923,7 @@ msgstr "Att göra"
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
 #: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
 #: src/Services/Notification.vala:219 src/Layouts/ItemBoard.vala:690
-#: src/Layouts/ItemRow.vala:1284
+#: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1282
 msgid "Complete"
 msgstr "Slutför"
 
@@ -2057,7 +2064,7 @@ msgstr "Filtrera efter"
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
 #: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:683
-#: src/Layouts/ItemRow.vala:1277
+#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1275
 msgid "No Date"
 msgstr "Inget datum"
 
@@ -2072,7 +2079,8 @@ msgstr "Nästa vecka"
 
 #: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1445
 #: src/Layouts/ItemSidebarView.vala:523 src/Dialogs/ItemChangeHistory.vala:41
-#: src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1435
+#: src/Layouts/ItemSidebarView.vala:521
 msgid "Change History"
 msgstr "Ändringshistorik"
 
@@ -3383,6 +3391,8 @@ msgstr "Projektet har lagts till!"
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
 #: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1430
+#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1428
+#: src/Layouts/ItemSidebarView.vala:515
 msgid "Move"
 msgstr "Flytta"
 
@@ -3436,6 +3446,7 @@ msgstr "Öppna i nytt fönster"
 #: src/Layouts/ItemBase.vala:182 src/Layouts/ItemBoard.vala:1035
 #: src/Layouts/ItemRow.vala:1846 src/Layouts/ItemBase.vala:184
 #: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
+#: src/Layouts/ItemRow.vala:1838
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordningen har ändrats till ”Anpassad sorteringsordning”"
 
@@ -3453,22 +3464,26 @@ msgstr "Ångra"
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:160
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
 msgid "Unpin"
 msgstr "Lossa nål"
 
 #: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
+#: src/Layouts/ItemSidebarView.vala:693
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Slutförd. Nästa gång: %s"
 
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1281
 msgid "Add Subtask"
 msgstr "Lägg till deluppgift"
 
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1283
 msgid "Edit"
 msgstr "Redigera"
 
@@ -3478,14 +3493,16 @@ msgstr "Redigera"
 #: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/SectionBoard.vala:631
-#: src/Layouts/SectionRow.vala:732
+#: src/Layouts/SectionRow.vala:732 src/Layouts/ItemRow.vala:1284
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
 msgid "Duplicate"
 msgstr "Duplicera"
 
 #: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1294
 #: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemSidebarView.vala:520
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1434
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
 msgid "Delete Task"
 msgstr "Ta bort uppgift"
 
@@ -3494,54 +3511,62 @@ msgid "Add Subtasks"
 msgstr "Lägg till deluppgifter"
 
 #: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
-#: src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1153
 msgid "Hide Sub-tasks"
 msgstr "Dölj deluppgifter"
 
 #: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
-#: src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1153
 msgid "Show Sub-tasks"
 msgstr "Visa deluppgifter"
 
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1321
+#: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
 msgid "Pick a Date"
 msgstr "Välj ett datum"
 
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:513
-#: src/Layouts/ItemRow.vala:1425
+#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1423
+#: src/Layouts/ItemSidebarView.vala:511
 msgid "Use as a Note"
 msgstr "Använd som anteckning"
 
 #: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:515
 #: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1428
-#: src/Widgets/MultiSelectToolbar.vala:347
+#: src/Widgets/MultiSelectToolbar.vala:347 src/Layouts/ItemRow.vala:1426
+#: src/Layouts/ItemSidebarView.vala:513
 msgid "Copy to Clipboard"
 msgstr "Kopiera till urklipp"
 
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:518
-#: src/Layouts/ItemRow.vala:1431
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1429
+#: src/Layouts/ItemSidebarView.vala:516
 msgid "Export as .ics"
 msgstr "Exportera som .ics"
 
 #: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemSidebarView.vala:470
-#: src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1437
+#: src/Layouts/ItemSidebarView.vala:468
 #, c-format
 msgid "Updated: %s"
 msgstr "Uppdaterad: %s"
 
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemSidebarView.vala:472
-#: src/Layouts/ItemRow.vala:1441
+#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemSidebarView.vala:470
 #, c-format
 msgid "Created: %s"
 msgstr "Skapad: %s"
 
 #: src/Layouts/ItemRow.vala:1577 src/Layouts/ItemRow.vala:1567
+#: src/Layouts/ItemRow.vala:1565
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Uppgiften slutförd · Nästa: %s"
 
 #: src/Layouts/ItemRow.vala:1708 src/Layouts/ItemRow.vala:1698
+#: src/Layouts/ItemRow.vala:1696
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 
@@ -3562,6 +3587,7 @@ msgid "Expand Description"
 msgstr "Expandera beskrivningen"
 
 #: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
+#: src/Layouts/ItemSidebarView.vala:614
 msgid "Are you sure you want to delete?"
 msgstr "Är du säker på att du vill ta bort?"
 
