@@ -226,9 +226,7 @@ public class MainWindow : Adw.ApplicationWindow {
 
                 Services.Store.instance ().insert_item (item, true, false);
 
-                foreach (Objects.Reminder reminder in reminders) {
-                    Services.Store.instance ().register_reminder (reminder);
-                }
+                Services.Store.instance ().register_persisted_reminders (reminders);
             })] = Services.DBusServer.get_default ();
 
             global_signals[Services.DBusServer.get_default ().item_deleted.connect ((id) => {
