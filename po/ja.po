@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-05 06:50+0000\n"
+"PO-Revision-Date: 2026-12-19 20:18+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ja/>\n"
@@ -12,16 +12,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
-#: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
+#: src/Dialogs/Preferences/Pages/Backup.vala:685
+#: src/Dialogs/Preferences/Pages/General.vala:55
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
+#: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 msgid "Projects"
 msgstr "プロジェクト"
 
-#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:690
+#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:689
+#: src/Dialogs/Preferences/Pages/Backup.vala:690
 msgid "Sections"
 msgstr "セクション"
 
@@ -32,8 +37,13 @@ msgstr "タスク"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:698 src/Layouts/ItemBoard.vala:687
-#: src/Layouts/ItemRow.vala:1281
+#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1297 src/Layouts/ItemBoard.vala:867
+#: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1315
+#: src/Layouts/ItemRow.vala:1347 src/Layouts/ItemBoard.vala:690
+#: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
+#: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
 msgid "Labels"
 msgstr "ラベル"
 
@@ -98,10 +108,18 @@ msgstr "CalDAV"
 
 #: core/Enum.vala:349 core/Enum.vala:555 core/Widgets/PriorityButton.vala:90
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
+#: src/Views/Project/Project.vala:610 src/Views/Project/Project.vala:655
+#: src/Views/Scheduled/Scheduled.vala:242
+#: src/Views/Scheduled/Scheduled.vala:271 src/Views/Today.vala:861
+#: src/Views/Today.vala:890 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Project/Project.vala:629 src/Views/Project/Project.vala:674
+#: src/Views/Project/Project.vala:657 src/Views/Project/Project.vala:702
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:715
+#: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:672
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:671
 #: src/Views/Scheduled/Scheduled.vala:227
 #: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:827
-#: src/Views/Today.vala:856 src/Widgets/ItemDetailCompleted.vala:82
+#: src/Views/Today.vala:856
 msgid "Priority"
 msgstr "優先度"
 
@@ -111,7 +129,7 @@ msgstr "ラベル"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "ラベルなし"
 
 #: core/Enum.vala:358
 msgid "Due Date"
@@ -122,7 +140,7 @@ msgstr "期日"
 msgid "Section"
 msgstr "セクション"
 
-#: core/Enum.vala:364 src/Views/Today.vala:880
+#: core/Enum.vala:364 src/Views/Today.vala:914 src/Views/Today.vala:880
 msgid "Assignment"
 msgstr "担当"
 
@@ -139,8 +157,13 @@ msgid "Content"
 msgstr "内容"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2001 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2194 src/Layouts/ItemSidebarView.vala:184
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
+#: src/Layouts/ItemRow.vala:2201 src/Layouts/ItemRow.vala:2207
+#: src/Layouts/ItemRow.vala:2208 src/Layouts/ItemRow.vala:2220
+#: src/Layouts/ItemRow.vala:2226 src/Layouts/ItemRow.vala:2258
+#: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemRow.vala:2005
+#: src/Layouts/ItemRow.vala:2001
 msgid "Description"
 msgstr "説明"
 
@@ -149,6 +172,16 @@ msgid "Scheduled"
 msgstr "日時設定あり"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
+#: src/Layouts/ItemBoard.vala:836 src/Layouts/ItemBoard.vala:849
+#: src/Layouts/ItemRow.vala:1263 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemBoard.vala:848 src/Layouts/ItemBoard.vala:861
+#: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1303
+#: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1309
+#: src/Layouts/ItemRow.vala:1326 src/Layouts/ItemRow.vala:1341
+#: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
 msgid "Pin"
@@ -156,8 +189,11 @@ msgstr "ピン止め"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
-#: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:224
-#: src/Views/Today.vala:824
+#: src/Views/Project/Project.vala:607 src/Views/Scheduled/Scheduled.vala:239
+#: src/Views/Today.vala:858 src/Views/Project/Project.vala:626
+#: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:623
+#: src/Views/Scheduled/Scheduled.vala:224 src/Views/Today.vala:824
 msgid "Deadline"
 msgstr "期限"
 
@@ -200,8 +236,8 @@ msgstr "日付なし"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:236
-#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
+#: src/Views/Today.vala:236 src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "実行済み"
 
@@ -213,15 +249,20 @@ msgstr "実行済み"
 msgid "logbook"
 msgstr "日誌"
 
-#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
-#: core/Utils/Util.vala:629
+#: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:260
+#: core/Utils/Util.vala:625
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
-#: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
+#: src/Views/Project/Board.vala:250 src/Views/Project/List.vala:329
+#: src/Views/Project/Project.vala:127 src/Views/Project/Project.vala:195
+#: src/Widgets/ProjectItemRow.vala:139 core/Utils/Util.vala:263
+#: core/Utils/Util.vala:629 src/Views/Project/Project.vala:214
+#: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:242
+#: src/Views/Project/Project.vala:130 src/Views/Project/Project.vala:255
+#: src/Views/Project/Project.vala:212 src/Views/Project/Project.vala:211
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
-#: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
-#: src/Widgets/ItemChangeHistoryRow.vala:159
-#: src/Widgets/ProjectItemRow.vala:139
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219 src/Widgets/ItemChangeHistoryRow.vala:159
 msgid "Inbox"
 msgstr "受信ボックス"
 
@@ -238,19 +279,23 @@ msgstr "ラベル"
 msgid "Pinboard"
 msgstr "ピン止め"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:151
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
+#: core/Objects/Item.vala:151
 msgid "Priority 1: high"
 msgstr "優先度 1: 高"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:153
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
+#: core/Objects/Item.vala:153
 msgid "Priority 2: medium"
 msgstr "優先度 2: 中"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:155
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
+#: core/Objects/Item.vala:155
 msgid "Priority 3: low"
 msgstr "優先度 3: 低"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:157
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
+#: core/Objects/Item.vala:157
 msgid "Priority 4: none"
 msgstr "優先度 4: なし"
 
@@ -287,15 +332,28 @@ msgstr "日時設定あり"
 msgid "upcoming"
 msgstr "今後"
 
-#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:85
-#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
-#: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
+#: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:60
+#: core/Utils/Datetime.vala:81 core/Utils/Datetime.vala:774
+#: core/Utils/Util.vala:263 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:675
-#: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemSortFilter.vala:83
-#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
-#: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:843
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:815 src/Views/Today.vala:214
+#: core/Utils/Util.vala:266 src/Layouts/ItemRow.vala:1277
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:834
+#: src/Layouts/ItemRow.vala:1283 src/Views/Project/Project.vala:669
+#: src/Views/Project/Project.vala:862 src/Layouts/ItemBoard.vala:855
+#: src/Layouts/ItemRow.vala:1295 src/Views/Project/Project.vala:682
+#: src/Views/Project/Project.vala:875 src/Layouts/ItemRow.vala:1301
+#: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:832
+#: src/Layouts/ItemRow.vala:1333 src/Views/Project/Project.vala:638
+#: src/Views/Project/Project.vala:831 core/Utils/Datetime.vala:85
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
+#: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1273
+#: src/Views/Today.vala:193 src/Layouts/ItemBoard.vala:675
+#: src/Layouts/ItemRow.vala:1267
 msgid "Today"
 msgstr "今日"
 
@@ -303,10 +361,16 @@ msgstr "今日"
 msgid "today"
 msgstr "今日"
 
-#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:87
-#: core/Utils/Datetime.vala:801
+#: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:62
+#: core/Utils/Datetime.vala:776
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
+#: src/Layouts/ItemBoard.vala:846 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1298
+#: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1336
+#: core/Utils/Datetime.vala:87 core/Utils/Datetime.vala:801
+#: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1270
 msgid "Tomorrow"
 msgstr "明日"
@@ -331,23 +395,35 @@ msgstr "ラベルなし"
 msgid "unlabeled"
 msgstr "ラベルなし"
 
-#: core/Objects/Item.vala:1972 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1963 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
+#: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
+#: core/Objects/Item.vala:1972
 msgid "Deadline:"
 msgstr "期限:"
 
-#: core/Objects/Item.vala:1997
+#: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
+#: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
+#: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 msgid "Task copied to clipboard"
 msgstr "タスクをクリップボードにコピーしました"
 
-#: core/Objects/Item.vala:2014
+#: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
+#: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
+#: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
 msgid "iCalendar Files"
 msgstr "iCalendar ファイル"
 
-#: core/Objects/Item.vala:2030
+#: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
+#: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
+#: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
 msgid "Task exported successfully"
 msgstr "タスクをエクスポートしました"
 
-#: core/Objects/Item.vala:2491 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2482 core/Utils/Util.vala:933
+#: core/Utils/Util.vala:937 core/Objects/Item.vala:2485
+#: core/Objects/Item.vala:2503 core/Objects/Item.vala:2504
+#: core/Objects/Item.vala:2508 core/Objects/Item.vala:2491
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -360,17 +436,21 @@ msgstr "%s に移動しました"
 msgid "Delete Label %s"
 msgstr "ラベル %s を削除"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:934
-#: core/Objects/Section.vala:456
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:916
+#: core/Objects/Section.vala:446
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:285
+#: core/Objects/Project.vala:927 core/Objects/Project.vala:930
+#: src/Services/BackupManager.vala:286 core/Objects/Project.vala:933
+#: core/Objects/Section.vala:456 core/Objects/Project.vala:934
+#: src/Layouts/ItemSidebarView.vala:617
 msgid "This can not be undone"
 msgstr "これは元に戻せません"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:937
-#: core/Objects/Project.vala:999 core/Objects/Section.vala:459
-#: core/Objects/Section.vala:510 core/Utils/Util.vala:484
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:919
+#: core/Objects/Project.vala:981 core/Objects/Section.vala:449
+#: core/Objects/Section.vala:500 core/Utils/Util.vala:480
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -380,68 +460,101 @@ msgstr "これは元に戻せません"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
-#: src/Dialogs/Preferences/Pages/Backup.vala:769
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:620
-#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:804
-#: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
+#: src/Dialogs/Preferences/Pages/Backup.vala:768
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
+#: src/Services/BackupManager.vala:288 src/Views/Filter.vala:820
+#: src/Views/Project/Project.vala:568
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
+#: src/Widgets/MultiSelectToolbar.vala:412 core/Utils/Util.vala:484
+#: src/Views/Project/Project.vala:587 src/Views/Project/Project.vala:615
+#: src/Widgets/MultiSelectToolbar.vala:461 src/Views/Project/Project.vala:628
+#: src/Views/Project/Project.vala:585 src/Views/Project/Project.vala:584
+#: core/Objects/Project.vala:930 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:933 core/Objects/Project.vala:995
+#: src/Services/BackupManager.vala:289 core/Objects/Project.vala:936
+#: core/Objects/Project.vala:998 src/Views/Label/Labels.vala:250
+#: src/Views/Filter.vala:804 src/Views/Label/Labels.vala:237
+#: core/Objects/Section.vala:459 core/Objects/Section.vala:510
+#: src/Dialogs/Preferences/Pages/Backup.vala:769 core/Objects/Project.vala:937
+#: core/Objects/Project.vala:999 src/Layouts/ItemSidebarView.vala:620
+#: src/Widgets/MultiSelectToolbar.vala:462
 #: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:938
-#: core/Objects/Section.vala:460 core/QuickAddCore.vala:1052
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:920
+#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
-#: src/Dialogs/Preferences/Pages/Backup.vala:526
-#: src/Layouts/ItemSidebarView.vala:621 src/Services/BackupManager.vala:290
-#: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Dialogs/Preferences/Pages/Backup.vala:525
+#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:289
+#: src/Views/Filter.vala:821 src/Views/Project/Project.vala:569
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:413 src/Views/Project/Project.vala:588
+#: src/Views/Project/Project.vala:616 src/Widgets/MultiSelectToolbar.vala:348
+#: src/Widgets/MultiSelectToolbar.vala:462 src/Views/Project/Project.vala:629
+#: src/Views/Project/Project.vala:586 src/Views/Project/Project.vala:585
+#: core/Objects/Project.vala:931 core/Objects/Project.vala:934
+#: src/Services/BackupManager.vala:290 core/Objects/Project.vala:937
+#: src/Views/Filter.vala:805 core/Objects/Section.vala:460
+#: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
+#: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
+#: src/Widgets/MultiSelectToolbar.vala:349
+#: src/Widgets/MultiSelectToolbar.vala:463
+#: src/Widgets/MultiSelectToolbar.vala:351
 #: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "削除"
 
+#: core/Objects/Project.vala:879 core/Objects/Project.vala:890
+#: core/Objects/Project.vala:893 core/Objects/Project.vala:896
 #: core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "プロジェクトをクリップボードにコピーしました。"
 
+#: core/Objects/Project.vala:915 core/Objects/Project.vala:926
+#: core/Objects/Project.vala:929 core/Objects/Project.vala:932
 #: core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "プロジェクト %s を削除しますか?"
 
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:977 core/Objects/Section.vala:496
+#: core/Objects/Project.vala:988 core/Objects/Project.vala:991
+#: core/Objects/Project.vala:994 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:995
 msgid "Archive?"
 msgstr "アーカイブしますか?"
 
-#: core/Objects/Project.vala:996 core/Objects/Section.vala:507
+#: core/Objects/Project.vala:978 core/Objects/Section.vala:497
+#: core/Objects/Project.vala:989 core/Objects/Project.vala:992
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:507
+#: core/Objects/Project.vala:996
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "%s とそのタスクをアーカイブします。"
 
-#: core/Objects/Project.vala:1000 core/Objects/Section.vala:511
-#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:634
-#: src/Layouts/SectionRow.vala:735 src/Views/Project/Project.vala:428
+#: core/Objects/Project.vala:982 core/Objects/Section.vala:501
+#: src/Layouts/ProjectRow.vala:740 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:412
+#: src/Views/Project/Project.vala:431 src/Views/Project/Project.vala:459
+#: src/Views/Project/Project.vala:472 src/Views/Project/Project.vala:429
+#: src/Views/Project/Project.vala:428 core/Objects/Project.vala:993
+#: core/Objects/Project.vala:996 core/Objects/Project.vala:999
+#: src/Layouts/ProjectRow.vala:747 core/Objects/Section.vala:511
+#: src/Layouts/SectionBoard.vala:634 src/Layouts/SectionRow.vala:735
+#: core/Objects/Project.vala:1000
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: core/Objects/Reminder.vala:97
+#: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
 msgstr ""
 
-#: core/Objects/Section.vala:186
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:89
-#: src/Dialogs/ProjectPicker.vala:291 src/Widgets/CompletedTaskRow.vala:77
-#: src/Widgets/ItemDetailCompleted.vala:80
-msgid "No Section"
-msgstr "セクションなし"
-
-#: core/Objects/Section.vala:455
+#: core/Objects/Section.vala:445 core/Objects/Section.vala:455
 #, c-format
 msgid "Delete Section %s"
 msgstr "セクション %s を削除"
@@ -462,66 +575,78 @@ msgstr "Todoist"
 msgid "Google Tasks"
 msgstr "Google ToDo リスト"
 
-#: core/QuickAddCore.vala:156
+#: core/QuickAddCore.vala:155 core/QuickAddCore.vala:156
 msgid "Task added successfully!"
 msgstr "タスクを追加しました!"
 
-#: core/QuickAddCore.vala:172 src/Layouts/ItemRow.vala:396
+#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:406
 #: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
+#: src/Layouts/ItemRow.vala:410 src/Layouts/ItemRow.vala:398
+#: src/Layouts/ItemRow.vala:396 core/QuickAddCore.vala:172
 msgid "To-do name"
 msgstr "ToDo 名"
 
-#: core/QuickAddCore.vala:202
+#: core/QuickAddCore.vala:201 core/QuickAddCore.vala:202
 msgid "This field is required"
 msgstr "この項目は必須です"
 
-#: core/QuickAddCore.vala:226 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:225 src/Dialogs/Project.vala:141
+#: core/QuickAddCore.vala:226
 msgid "Add a description…"
 msgstr "説明を追加…"
 
-#: core/QuickAddCore.vala:267
+#: core/QuickAddCore.vala:266 core/QuickAddCore.vala:267
 msgid "Set date"
 msgstr "日付を設定"
 
-#: core/QuickAddCore.vala:279 core/Widgets/LabelPicker/LabelButton.vala:57
-#: core/Widgets/LabelPicker/LabelButton.vala:64
+#: core/QuickAddCore.vala:278 core/Widgets/LabelPicker/LabelButton.vala:57
+#: core/Widgets/LabelPicker/LabelButton.vala:64 core/QuickAddCore.vala:279
 msgid "Add Labels"
 msgstr "ラベルを追加"
 
-#: core/QuickAddCore.vala:284 core/Widgets/PriorityButton.vala:40
-#: core/Widgets/PriorityButton.vala:47
+#: core/QuickAddCore.vala:283 core/Widgets/PriorityButton.vala:40
+#: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:284
 msgid "Set The Priority"
 msgstr "優先度を設定"
 
-#: core/QuickAddCore.vala:289
+#: core/QuickAddCore.vala:288
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
 #: core/Widgets/ReminderPicker/ReminderButton.vala:169
+#: core/QuickAddCore.vala:289
 msgid "Add Reminders"
 msgstr "リマインダーを追加"
 
-#: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
-#: src/Layouts/ItemRow.vala:2078
+#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
+#: src/Layouts/ItemRow.vala:2271 src/Layouts/ItemRow.vala:2278
+#: src/Layouts/ItemRow.vala:2284 src/Layouts/ItemRow.vala:2285
+#: src/Layouts/ItemRow.vala:2297 src/Layouts/ItemRow.vala:2303
+#: src/Layouts/ItemRow.vala:2335 src/Layouts/ItemRow.vala:2084
+#: src/Layouts/ItemRow.vala:2082 core/QuickAddCore.vala:300
+#: core/QuickAddCore.vala:976 src/Layouts/ItemRow.vala:2078
 msgid "Add Attachments"
 msgstr "添付ファイルを追加"
 
-#: core/QuickAddCore.vala:359 src/Layouts/SectionBoard.vala:627
-#: src/Layouts/SectionRow.vala:728 src/Views/Scheduled/ScheduledDay.vala:157
+#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
+#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
+#: core/QuickAddCore.vala:359
 msgid "Add Task"
 msgstr "タスクを追加"
 
+#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 #: core/QuickAddCore.vala:365 core/QuickAddCore.vala:1812
 msgid "Keep adding"
 msgstr "続けて追加"
 
-#: core/QuickAddCore.vala:382
+#: core/QuickAddCore.vala:381 core/QuickAddCore.vala:382
 msgid "Select a Project"
 msgstr "プロジェクトを選択"
 
-#: core/QuickAddCore.vala:409
+#: core/QuickAddCore.vala:408 core/QuickAddCore.vala:409
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -529,68 +654,72 @@ msgstr ""
 "申し訳ありません。クイック追加で利用可能なプロジェクトが見つかりません。"
 "Planify からプロジェクトを作成してみてください。"
 
-#: core/QuickAddCore.vala:963 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
+#: core/QuickAddCore.vala:963
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: core/QuickAddCore.vala:995 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
+#: core/QuickAddCore.vala:995
 msgid "No attachments found. Add files here."
 msgstr "添付ファイルが見つかりません。ここにファイルを追加してください。"
 
-#: core/QuickAddCore.vala:1096 src/Layouts/ProjectRow.vala:830
-#: src/Widgets/Attachments.vala:144
+#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:823
+#: src/Widgets/Attachments.vala:144 src/Layouts/ProjectRow.vala:830
+#: core/QuickAddCore.vala:1096
 msgid "Open"
 msgstr "開く"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:892
+#: core/QuickAddCore.vala:1757 src/MainWindow.vala:877 src/MainWindow.vala:879
+#: src/MainWindow.vala:883 src/MainWindow.vala:892 core/QuickAddCore.vala:1774
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: core/QuickAddCore.vala:1780
+#: core/QuickAddCore.vala:1763 core/QuickAddCore.vala:1780
 msgid "Speed up task creation with these shortcuts"
 msgstr "これらのショートカットを使用してタスク作成を高速化できます"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1777 core/QuickAddCore.vala:1794
 msgid "Set priority"
 msgstr "優先度を設定"
 
-#: core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1777 core/QuickAddCore.vala:1794
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = 最高、p4 = 最低"
 
-#: core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:1778 core/QuickAddCore.vala:1795
 msgid "Add labels"
 msgstr "ラベルを追加"
 
-#: core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:1778 core/QuickAddCore.vala:1795
 msgid "Opens label selector"
 msgstr "ラベルの一覧を表示します"
 
-#: core/QuickAddCore.vala:1796
+#: core/QuickAddCore.vala:1779 core/QuickAddCore.vala:1796
 msgid "Assign project"
 msgstr "プロジェクトに割り当て"
 
-#: core/QuickAddCore.vala:1796
+#: core/QuickAddCore.vala:1779 core/QuickAddCore.vala:1796
 msgid "Opens project selector"
 msgstr "プロジェクトの一覧を表示します"
 
-#: core/QuickAddCore.vala:1797
+#: core/QuickAddCore.vala:1780 core/QuickAddCore.vala:1797
 msgid "Set reminder"
 msgstr "リマインダーを設定"
 
-#: core/QuickAddCore.vala:1797
+#: core/QuickAddCore.vala:1780 core/QuickAddCore.vala:1797
 msgid "Opens reminder options"
 msgstr "リマインダーオプションを開きます"
 
-#: core/QuickAddCore.vala:1812
+#: core/QuickAddCore.vala:1795 core/QuickAddCore.vala:1812
 msgid "Toggle stay open after creating task"
 msgstr "タスク作成後に続けて追加するかどうかを切り替えます"
 
-#: core/QuickAddCore.vala:1818
+#: core/QuickAddCore.vala:1801 core/QuickAddCore.vala:1818
 msgid "Tip"
 msgstr "ヒント"
 
-#: core/QuickAddCore.vala:1818
+#: core/QuickAddCore.vala:1801 core/QuickAddCore.vala:1818
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr ""
 "素早く作成するには、タイトル欄でショートカットを組み合わせてみてください"
@@ -810,108 +939,111 @@ msgid ""
 "to continue syncing."
 msgstr ""
 
+#: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
 #: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
 msgid "Yesterday"
 msgstr "昨日"
 
-#: core/Utils/Datetime.vala:108
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:108
 #, c-format
 msgid "%s %s ago"
 msgstr "%s %s 前"
 
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 #: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "days"
 msgstr "日"
 
+#: core/Utils/Datetime.vala:83 core/Utils/Datetime.vala:85
 #: core/Utils/Datetime.vala:108 core/Utils/Datetime.vala:110
 msgid "day"
 msgstr "日"
 
-#: core/Utils/Datetime.vala:110
+#: core/Utils/Datetime.vala:85 core/Utils/Datetime.vala:110
 #, c-format
 msgid "%s %s left"
 msgstr "%s %s 後"
 
-#: core/Utils/Datetime.vala:120
+#: core/Utils/Datetime.vala:95 core/Utils/Datetime.vala:120
 msgid "%-l:%M:%S %p"
 msgstr "%p %-l:%M:%S"
 
-#: core/Utils/Datetime.vala:123
+#: core/Utils/Datetime.vala:98 core/Utils/Datetime.vala:123
 msgid "%-l:%M %p"
 msgstr "%p %-l:%M"
 
-#: core/Utils/Datetime.vala:128
+#: core/Utils/Datetime.vala:103 core/Utils/Datetime.vala:128
 msgid "%H:%M:%S"
 msgstr "%H:%M:%S"
 
-#: core/Utils/Datetime.vala:131
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:131
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: core/Utils/Datetime.vala:492
+#: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
 msgid "Every last day of month"
 msgstr "毎月最終日"
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "%d か月ごと (最終日)"
 
-#: core/Utils/Datetime.vala:498
+#: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
 msgid "Mo,"
 msgstr "月、"
 
-#: core/Utils/Datetime.vala:502
+#: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
 msgid "Tu,"
 msgstr "火、"
 
-#: core/Utils/Datetime.vala:506
+#: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
 msgid "We,"
 msgstr "水、"
 
-#: core/Utils/Datetime.vala:510
+#: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
 msgid "Th,"
 msgstr "木、"
 
-#: core/Utils/Datetime.vala:514
+#: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
 msgid "Fr,"
 msgstr "金、"
 
-#: core/Utils/Datetime.vala:518
+#: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
 msgid "Sa,"
 msgstr "土、"
 
-#: core/Utils/Datetime.vala:522
+#: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
 msgid "Su,"
 msgstr "日、"
 
-#: core/Utils/Datetime.vala:807
+#: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "%d 日後"
 
-#: core/Utils/Datetime.vala:809
+#: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 日前"
 
-#: core/Utils/Datetime.vala:878 core/Widgets/Calendar/CalendarHeader.vala:36
-#: core/Widgets/Calendar/CalendarHeader.vala:57
+#: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
+#: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:878
 msgid "%Y"
 msgstr "%Y年"
 
-#: core/Utils/Datetime.vala:883
+#: core/Utils/Datetime.vala:858 core/Utils/Datetime.vala:883
 msgid "%a %Y"
 msgstr "%Y年 %a"
 
-#: core/Utils/Datetime.vala:886
+#: core/Utils/Datetime.vala:861 core/Utils/Datetime.vala:886
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:891
+#: core/Utils/Datetime.vala:866 core/Utils/Datetime.vala:891
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -996,116 +1128,111 @@ msgstr "灰"
 msgid "Taupe"
 msgstr "トープ"
 
-#: core/Utils/Util.vala:218 src/Dialogs/Preferences/Pages/Appearance.vala:66
+#: core/Utils/Util.vala:220 core/Utils/Util.vala:218
+#: src/Dialogs/Preferences/Pages/Appearance.vala:66
 msgid "Light"
 msgstr "ライト"
 
-#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
-#: src/Dialogs/Preferences/Pages/General.vala:163
-msgid "System"
-msgstr ""
-
-#: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
+#: core/Utils/Util.vala:223 core/Utils/Util.vala:222
+#: src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
 msgstr "ダーク"
 
-#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
-msgid "Adwaita"
-msgstr ""
+#: core/Utils/Util.vala:226 src/Dialogs/Preferences/Pages/Appearance.vala:98
+msgid "Dark Blue"
+msgstr "ダークブルー"
 
-#: core/Utils/Util.vala:230
-msgid "Planify Blue"
-msgstr ""
-
+#: core/Utils/Util.vala:257 src/Dialogs/Preferences/Pages/TaskSetting.vala:55
+#: src/Views/Today.vala:909 src/Widgets/ItemChangeHistoryRow.vala:268
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "なし"
 
-#: core/Utils/Util.vala:269
+#: core/Utils/Util.vala:266 core/Utils/Util.vala:269
 msgid "Today + Inbox"
 msgstr "今日 + 受信ボックス"
 
-#: core/Utils/Util.vala:485
+#: core/Utils/Util.vala:481 core/Utils/Util.vala:485
 msgid "Delete All"
 msgstr "すべて削除"
 
-#: core/Utils/Util.vala:508
+#: core/Utils/Util.vala:504 core/Utils/Util.vala:508
 msgid "Process completed, you need to start Planify again."
 msgstr "処理が完了しました。Planify を再起動してください。"
 
-#: core/Utils/Util.vala:510
+#: core/Utils/Util.vala:506 core/Utils/Util.vala:510
 msgid "Ok"
 msgstr "OK"
 
-#: core/Utils/Util.vala:620
+#: core/Utils/Util.vala:616 core/Utils/Util.vala:620
 msgid "On This Computer"
 msgstr "このコンピューター"
 
-#: core/Utils/Util.vala:645
+#: core/Utils/Util.vala:641 core/Utils/Util.vala:645
 msgid "Meet Planify"
 msgstr "Planify について学ぶ"
 
-#: core/Utils/Util.vala:648
+#: core/Utils/Util.vala:644 core/Utils/Util.vala:648
 msgid ""
 "This project shows you everything you need to know to hit the ground "
 "running. Don’t hesitate to play around with it – you can always recreate it "
 "from Preferences."
 msgstr ""
 
-#: core/Utils/Util.vala:655
+#: core/Utils/Util.vala:651 core/Utils/Util.vala:655
 msgid "Tap this task"
 msgstr ""
 
-#: core/Utils/Util.vala:656
+#: core/Utils/Util.vala:652 core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
 msgstr ""
 
-#: core/Utils/Util.vala:661
+#: core/Utils/Util.vala:657 core/Utils/Util.vala:661
 msgid "Create a new task"
 msgstr ""
 
-#: core/Utils/Util.vala:662
+#: core/Utils/Util.vala:658 core/Utils/Util.vala:662
 msgid ""
 "Now it's your turn! Tap the '+' button at the bottom of your project, enter "
 "a task description, and tap the 'Add Task' button."
 msgstr ""
 
-#: core/Utils/Util.vala:667
+#: core/Utils/Util.vala:663 core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
 msgstr ""
 
-#: core/Utils/Util.vala:668
+#: core/Utils/Util.vala:664 core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
 msgstr ""
 
-#: core/Utils/Util.vala:673
+#: core/Utils/Util.vala:669 core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
 msgstr ""
 
-#: core/Utils/Util.vala:674
+#: core/Utils/Util.vala:670 core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
 msgstr ""
 
-#: core/Utils/Util.vala:679
+#: core/Utils/Util.vala:675 core/Utils/Util.vala:679
 msgid "Create a project"
 msgstr ""
 
-#: core/Utils/Util.vala:680
+#: core/Utils/Util.vala:676 core/Utils/Util.vala:680
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
 msgstr ""
 
-#: core/Utils/Util.vala:685
+#: core/Utils/Util.vala:681 core/Utils/Util.vala:685
 msgid "You’re done!"
 msgstr ""
 
-#: core/Utils/Util.vala:686
+#: core/Utils/Util.vala:682 core/Utils/Util.vala:686
 msgid ""
 "That’s all you really need to know. Feel free to start adding your own "
 "projects and to-dos.\n"
@@ -1114,126 +1241,147 @@ msgid ""
 "We hope you’ll enjoy using Planify!"
 msgstr ""
 
-#: core/Utils/Util.vala:700
+#: core/Utils/Util.vala:696 core/Utils/Util.vala:700
 msgid "Tune your setup"
 msgstr ""
 
-#: core/Utils/Util.vala:708
+#: core/Utils/Util.vala:704 core/Utils/Util.vala:708
 msgid "Show your calendar events"
 msgstr ""
 
-#: core/Utils/Util.vala:709
+#: core/Utils/Util.vala:705 core/Utils/Util.vala:709
 msgid ""
 "You can display your system's calendar events in Planify. Go to "
 "'Preferences' 🡒 General 🡒 Calendar Events to turn it on."
 msgstr ""
 
-#: core/Utils/Util.vala:715
+#: core/Utils/Util.vala:711 core/Utils/Util.vala:715
 msgid "Enable synchronization with third-party services"
 msgstr ""
 
-#: core/Utils/Util.vala:716
+#: core/Utils/Util.vala:712 core/Utils/Util.vala:716
 msgid ""
 "Planify not only creates tasks locally, but can also synchronize with your "
 "Todoist account. Go to 'Preferences' 🡒 'Accounts'."
 msgstr ""
 
-#: core/Utils/Util.vala:724
+#: core/Utils/Util.vala:720 core/Utils/Util.vala:724
 msgid "Boost your productivity"
 msgstr ""
 
-#: core/Utils/Util.vala:732
+#: core/Utils/Util.vala:728 core/Utils/Util.vala:732
 msgid "Drag the plus button!"
 msgstr ""
 
-#: core/Utils/Util.vala:733
+#: core/Utils/Util.vala:729 core/Utils/Util.vala:733
 msgid ""
 "That blue button you see at the bottom of each screen is more powerful than "
 "it looks: it's made to move! Drag it up to create a task wherever you want."
 msgstr ""
 
-#: core/Utils/Util.vala:739
+#: core/Utils/Util.vala:735 core/Utils/Util.vala:739
 msgid "Add labels to your tasks!"
 msgstr ""
 
-#: core/Utils/Util.vala:740
+#: core/Utils/Util.vala:736 core/Utils/Util.vala:740
 msgid ""
 "Labels help you organize and categorize your tasks. To add a label, click "
 "the label button at the bottom."
 msgstr ""
 
-#: core/Utils/Util.vala:746
+#: core/Utils/Util.vala:742 core/Utils/Util.vala:746
 msgid "Set timely reminders!"
 msgstr ""
 
-#: core/Utils/Util.vala:747
+#: core/Utils/Util.vala:743 core/Utils/Util.vala:747
 msgid ""
 "Get notified about important tasks or events. Tap the clock button below to "
 "add a reminder."
 msgstr ""
 
-#: core/Utils/Util.vala:758
+#: core/Utils/Util.vala:754 core/Utils/Util.vala:758
 msgid "💼️Work"
 msgstr "💼️仕事"
 
-#: core/Utils/Util.vala:764
+#: core/Utils/Util.vala:760 core/Utils/Util.vala:764
 msgid "🎒️School"
 msgstr "🎒️学校"
 
-#: core/Utils/Util.vala:770
+#: core/Utils/Util.vala:766 core/Utils/Util.vala:770
 msgid "👉️Delegated"
 msgstr "👉️委譲"
 
-#: core/Utils/Util.vala:776
+#: core/Utils/Util.vala:772 core/Utils/Util.vala:776
 msgid "🏡️Home"
 msgstr "🏡️自宅"
 
-#: core/Utils/Util.vala:782
+#: core/Utils/Util.vala:778 core/Utils/Util.vala:782
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️フォローアップ"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
+#: core/Utils/Util.vala:853 src/Layouts/ItemBoard.vala:1373
+#: src/Layouts/ItemRow.vala:1736 src/Layouts/ItemRow.vala:1888
+#: src/Layouts/ItemSidebarView.vala:601 src/Widgets/MultiSelectToolbar.vala:513
+#: core/Utils/Util.vala:857 src/Layouts/ItemRow.vala:1743
+#: src/Layouts/ItemRow.vala:1895 src/Layouts/ItemRow.vala:1749
+#: src/Layouts/ItemRow.vala:1901 src/Widgets/MultiSelectToolbar.vala:559
+#: src/Layouts/ItemBoard.vala:1374 src/Layouts/ItemRow.vala:1750
+#: src/Layouts/ItemRow.vala:1902 src/Layouts/ItemBoard.vala:1386
+#: src/Layouts/ItemRow.vala:1762 src/Layouts/ItemRow.vala:1914
+#: src/Layouts/ItemRow.vala:1768 src/Layouts/ItemRow.vala:1920
+#: src/Layouts/ItemRow.vala:1800 src/Layouts/ItemRow.vala:1952
+#: src/Layouts/ItemBase.vala:383 src/Layouts/ItemRow.vala:1716
+#: src/Layouts/ItemBase.vala:385 src/Layouts/ItemRow.vala:1710
 #: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
+#: src/Widgets/MultiSelectToolbar.vala:561
 #: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
-#: core/Utils/Util.vala:1063
+#: core/Utils/Util.vala:1059 core/Utils/Util.vala:1063
 msgid "Task duplicated"
 msgstr "タスクを複製しました"
 
-#: core/Utils/Util.vala:1099
+#: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 msgid "Section duplicated"
 msgstr "セクションを複製しました"
 
+#: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 #: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 msgid "Project duplicated"
 msgstr "プロジェクトを複製しました"
 
+#: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "期限時刻"
 
+#: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 分前"
 
+#: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 分前"
 
+#: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 分前"
 
+#: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 時間前"
 
+#: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 時間前"
 
+#: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 時間前"
@@ -1331,36 +1479,43 @@ msgid "Sa"
 msgstr "土"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:111
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Sunday"
 msgstr "日曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:112
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Monday"
 msgstr "月曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:113
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Tuesday"
 msgstr "火曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:56
+#: src/Dialogs/Preferences/Pages/General.vala:114
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Wednesday"
 msgstr "水曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:115
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Thursday"
 msgstr "木曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:116
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Friday"
 msgstr "金曜日"
 
 #: core/Widgets/Calendar/CalendarWeek.vala:57
+#: src/Dialogs/Preferences/Pages/General.vala:117
 #: src/Dialogs/Preferences/Pages/General.vala:152
 msgid "Saturday"
 msgstr "土曜日"
@@ -1376,6 +1531,11 @@ msgstr "時刻"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
+#: src/Layouts/ItemBoard.vala:758 src/Layouts/ItemRow.vala:1212
+#: src/Layouts/ItemRow.vala:1219 src/Layouts/ItemRow.vala:1225
+#: src/Layouts/ItemBoard.vala:770 src/Layouts/ItemRow.vala:1237
+#: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "を次の日まで"
@@ -1384,6 +1544,11 @@ msgstr "を次の日まで"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "を"
@@ -1392,6 +1557,11 @@ msgstr "を"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "回"
@@ -1400,6 +1570,11 @@ msgstr "回"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
+#: src/Layouts/ItemBoard.vala:761 src/Layouts/ItemRow.vala:1215
+#: src/Layouts/ItemRow.vala:1222 src/Layouts/ItemRow.vala:1228
+#: src/Layouts/ItemBoard.vala:773 src/Layouts/ItemRow.vala:1240
+#: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
+#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "回"
@@ -1454,6 +1629,7 @@ msgid "Custom"
 msgstr "カスタム"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
+#: src/Widgets/ItemChangeHistoryRow.vala:281
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
@@ -1516,7 +1692,13 @@ msgid "After"
 msgstr "特定の回数"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:746
+#: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:916
+#: src/Layouts/ItemRow.vala:1368 src/Layouts/ItemRow.vala:1375
+#: src/Layouts/ItemRow.vala:1381 src/Layouts/ItemBoard.vala:928
+#: src/Layouts/ItemRow.vala:1393 src/Layouts/ItemRow.vala:1399
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemBoard.vala:751
+#: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
+#: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1363
 msgid "Apply"
 msgstr "適用"
@@ -1526,6 +1708,7 @@ msgid "Repeat every"
 msgstr "次の期間ごとに繰り返す"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:408
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:78
 #: src/Dialogs/Preferences/Pages/General.vala:39
 msgid "End"
 msgstr "終了"
@@ -1563,8 +1746,12 @@ msgstr[0] "年"
 
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
-#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
-#: src/Views/Scheduled/Scheduled.vala:223 src/Views/Today.vala:823
+#: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:606
+#: src/Views/Scheduled/Scheduled.vala:238 src/Views/Today.vala:857
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
+#: src/Views/Project/Project.vala:666 src/Views/Project/Project.vala:623
+#: src/Views/Project/Project.vala:622 src/Views/Scheduled/Scheduled.vala:223
+#: src/Views/Today.vala:823
 msgid "Date"
 msgstr "日付"
 
@@ -1675,7 +1862,12 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2011
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2204
+#: src/Layouts/ItemRow.vala:2211 src/Layouts/ItemRow.vala:2217
+#: src/Layouts/ItemRow.vala:2218 src/Layouts/ItemRow.vala:2230
+#: src/Layouts/ItemRow.vala:2236 src/Layouts/ItemRow.vala:2268
+#: src/Layouts/ItemRow.vala:2017 src/Layouts/ItemRow.vala:2015
+#: src/Layouts/ItemRow.vala:2011
 msgid "Task description"
 msgstr "タスクの説明"
 
@@ -1712,18 +1904,25 @@ msgstr "優先度 1: 低"
 msgid "Your list of section will show up here."
 msgstr ""
 
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
+#: core/Widgets/SectionPicker/SectionButton.vala:89
+#: core/Widgets/SectionPicker/SectionPicker.vala:96
+#: core/Widgets/SectionPicker/SectionPickerRow.vala:38
+#: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
+#: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
+msgid "No Section"
+msgstr "セクションなし"
+
+#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
 msgstr "検索ワードを入力"
 
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
-#: src/Dialogs/ProjectPicker.vala:307
-msgid "Current"
-msgstr ""
-
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:126
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:146
 #: src/Dialogs/Preferences/Pages/General.vala:141
 msgid "Reminders"
 msgstr "リマインダー"
@@ -1800,8 +1999,14 @@ msgid "To Do"
 msgstr "To Do"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:690 src/Layouts/ItemRow.vala:1284
-#: src/Services/Notification.vala:219
+#: src/Layouts/ItemBoard.vala:858 src/Layouts/ItemRow.vala:1287
+#: src/Services/Notification.vala:200 src/Services/Notification.vala:218
+#: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1300
+#: src/Layouts/ItemBoard.vala:870 src/Layouts/ItemRow.vala:1312
+#: src/Layouts/ItemRow.vala:1318 src/Layouts/ItemRow.vala:1350
+#: src/Services/Notification.vala:219 src/Layouts/ItemBoard.vala:693
+#: src/Layouts/ItemRow.vala:1290 src/Layouts/ItemBoard.vala:690
+#: src/Layouts/ItemRow.vala:1284
 msgid "Complete"
 msgstr "完了"
 
@@ -1812,7 +2017,9 @@ msgid ""
 msgstr ""
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
-#: src/Views/Project/Project.vala:489
+#: src/Views/Project/Project.vala:473 src/Views/Project/Project.vala:492
+#: src/Views/Project/Project.vala:520 src/Views/Project/Project.vala:533
+#: src/Views/Project/Project.vala:490 src/Views/Project/Project.vala:489
 msgid "Calendar Sync"
 msgstr "カレンダー同期"
 
@@ -1856,7 +2063,8 @@ msgstr "同期を有効にする"
 msgid "Calendar sync disabled successfully"
 msgstr ""
 
-#: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:64
+#: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
+#: src/Views/Project/Project.vala:64 src/Views/Project/Project.vala:65
 msgid "Calendar Sync Active"
 msgstr "カレンダー同期が有効"
 
@@ -1902,12 +2110,20 @@ msgid "No completed tasks yet."
 msgstr "実行済みのタスクはまだありません。"
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
-#: src/Views/Filter.vala:773 src/Views/Project/Project.vala:574
-#: src/Views/Project/Project.vala:696
+#: src/Views/Filter.vala:789 src/Views/Project/Project.vala:558
+#: src/Views/Project/Project.vala:680 src/Views/Project/Project.vala:577
+#: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:605
+#: src/Views/Project/Project.vala:727 src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:740 src/Views/Project/Project.vala:575
+#: src/Views/Project/Project.vala:697 src/Views/Project/Project.vala:574
+#: src/Views/Project/Project.vala:696 src/Views/Filter.vala:773
 msgid "Delete All Completed Tasks"
 msgstr "実行済みのタスクをすべて削除"
 
-#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:577
+#: src/Dialogs/CompletedTasks.vala:165 src/Views/Project/Project.vala:561
+#: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:578
+#: src/Views/Project/Project.vala:577
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -1916,19 +2132,34 @@ msgstr[0] ""
 "%d 項目の実行済みのタスクとそのサブタスクをプロジェクト %s から削除します"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Layouts/ItemSortFilter.vala:131
-#: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:267
-#: src/Views/Today.vala:891
+#: src/Views/Project/Project.vala:716 src/Views/Scheduled/Scheduled.vala:282
+#: src/Views/Today.vala:925 src/Views/Project/Project.vala:735
+#: src/Views/Project/Project.vala:763 src/Views/Project/Project.vala:776
+#: src/Views/Project/Project.vala:733 src/Views/Project/Project.vala:732
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:891
 msgid "Filter By"
 msgstr "フィルター"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:683
-#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
-#: src/Views/Project/Project.vala:841
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:851
+#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:627
+#: src/Views/Project/Project.vala:825 src/Layouts/ItemRow.vala:1287
+#: src/Views/Project/Project.vala:646 src/Views/Project/Project.vala:844
+#: src/Layouts/ItemRow.vala:1293 src/Views/Project/Project.vala:674
+#: src/Views/Project/Project.vala:872 src/Layouts/ItemBoard.vala:863
+#: src/Layouts/ItemRow.vala:1305 src/Views/Project/Project.vala:687
+#: src/Views/Project/Project.vala:885 src/Layouts/ItemRow.vala:1311
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:842
+#: src/Layouts/ItemRow.vala:1343 src/Views/Project/Project.vala:643
+#: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:686
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:683
+#: src/Layouts/ItemRow.vala:1277
 msgid "No Date"
 msgstr "日付なし"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:108
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:100
+#: src/Widgets/MultiSelectToolbar.vala:106
+#: src/Widgets/MultiSelectToolbar.vala:108
 msgid "Done"
 msgstr "完了"
 
@@ -1936,45 +2167,38 @@ msgstr "完了"
 msgid "Next Week"
 msgstr "来週"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1437
-#: src/Layouts/ItemSidebarView.vala:523
+#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1442
+#: src/Layouts/ItemSidebarView.vala:523 src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1467
+#: src/Layouts/ItemRow.vala:1473 src/Layouts/ItemRow.vala:1505
+#: src/Layouts/ItemRow.vala:1445 src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1437 src/Dialogs/ItemChangeHistory.vala:41
 msgid "Change History"
 msgstr "変更履歴"
 
-#: src/Dialogs/ItemChangeHistory.vala:66
+#: src/Dialogs/ItemChangeHistory.vala:56
+msgid "Added at"
+msgstr "追加日時"
+
+#: src/Dialogs/ItemChangeHistory.vala:58
+msgid "Not available"
+msgstr "利用不可"
+
+#: src/Dialogs/ItemChangeHistory.vala:62
+msgid "Updated at"
+msgstr "更新日時"
+
+#: src/Dialogs/ItemChangeHistory.vala:71 src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr "何か変更を加えると、ここに変更履歴が表示されるようになります。"
-
-#: src/Dialogs/ItemChangeHistory.vala:127
-#, c-format
-msgid "Created %s"
-msgstr ""
-
-#: src/Dialogs/ItemChangeHistory.vala:130
-#, c-format
-msgid "Updated %s"
-msgstr ""
-
-#: src/Dialogs/ItemChangeHistory.vala:133
-#, c-format
-msgid "%d change"
-msgid_plural "%d changes"
-msgstr[0] ""
-
-#: src/Dialogs/ItemChangeHistory.vala:158
-msgid "All"
-msgstr ""
-
-#: src/Dialogs/ItemChangeHistory.vala:159
-msgid "Dates"
-msgstr ""
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
 msgstr "新しいラベル"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
+#: src/Layouts/LabelRow.vala:180
 msgid "Edit Label"
 msgstr "ラベルを編集"
 
@@ -1998,12 +2222,17 @@ msgstr "フィルター"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:882
+#: src/MainWindow.vala:884 src/MainWindow.vala:888 src/MainWindow.vala:897
 msgid "Archived Projects"
 msgstr "アーカイブ済みのプロジェクト"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:630
-#: src/Layouts/SectionRow.vala:731 src/Views/Project/Project.vala:421
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:405
+#: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
+#: src/Views/Project/Project.vala:465 src/Views/Project/Project.vala:422
+#: src/Views/Project/Project.vala:421 src/Layouts/SectionBoard.vala:630
+#: src/Layouts/SectionRow.vala:731
 msgid "Manage Sections"
 msgstr "セクションを管理"
 
@@ -2012,8 +2241,15 @@ msgid "You can sort your sections by dragging and dropping"
 msgstr ""
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:48
-#: src/Views/Project/Project.vala:279 src/Views/Project/Project.vala:388
-#: src/Views/Project/Project.vala:419
+#: src/Views/Project/Project.vala:263 src/Views/Project/Project.vala:372
+#: src/Views/Project/Project.vala:403 src/Views/Project/Project.vala:282
+#: src/Views/Project/Project.vala:391 src/Views/Project/Project.vala:422
+#: src/Views/Project/Project.vala:310 src/Views/Project/Project.vala:419
+#: src/Views/Project/Project.vala:450 src/Views/Project/Project.vala:323
+#: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:463
+#: src/Views/Project/Project.vala:280 src/Views/Project/Project.vala:389
+#: src/Views/Project/Project.vala:420 src/Views/Project/Project.vala:279
+#: src/Views/Project/Project.vala:388
 msgid "New Section"
 msgstr "新しいセクション"
 
@@ -2171,6 +2407,8 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
+#: src/Dialogs/Preferences/PreferencesWindow.vala:302
+#: src/Dialogs/Preferences/PreferencesWindow.vala:292
 #: src/Dialogs/Preferences/PreferencesWindow.vala:226
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
@@ -2250,7 +2488,7 @@ msgstr "サーバーと同期"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
-"account every 15 minutes"
+"account account every 15 minutes"
 msgstr ""
 "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
 
@@ -2355,68 +2593,81 @@ msgstr "トークンを取得する方法"
 msgid "Synchronizing…"
 msgstr "同期しています…"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:111
 #: src/Dialogs/Preferences/Pages/Appearance.vala:47
+#: src/Dialogs/Preferences/PreferencesWindow.vala:102
 #: src/Dialogs/Preferences/PreferencesWindow.vala:110
 msgid "Appearance"
 msgstr "外観"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:74
-msgid "Style"
-msgstr ""
+#: src/Dialogs/Preferences/Pages/Appearance.vala:54
+msgid "Use System Settings"
+msgstr "システム設定を使う"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:94
-msgid "Colors"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:97
-msgid "Dark Gray"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:98
-msgid "Dark Blue"
-msgstr "ダークブルー"
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:114
-msgid "Planify's light and dark colors"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:120
-msgid "Standard GNOME colors"
-msgstr ""
-
+#: src/Dialogs/Preferences/Pages/Appearance.vala:69
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
 msgstr "システムのアクセントカラーを使う"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:79
+msgid "Select theme"
+msgstr "テーマを選択"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:89
+msgid "Use Adwaita Colors"
+msgstr "Adwaita カラーを使う"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:90
+msgid "Use the standard GNOME colors in light and dark mode"
+msgstr "ライトモードとダークモードにおいて、GNOME の標準色を使用します"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:106
+msgid "Light Style"
+msgstr "ライトスタイル"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:107
+msgid "Clean light theme"
+msgstr "クリーンな明るいテーマ"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:123
+msgid "Dark Style"
+msgstr "ダークスタイル"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:124
+msgid "Elegant dark theme"
+msgstr "エレガントな暗いテーマ"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:140
+msgid "Dark Blue Style"
+msgstr "ダークブルースタイル"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:141
+#: src/Dialogs/Preferences/Pages/Appearance.vala:297
+msgid "Professional blue theme"
+msgstr "プロフェッショナルなブルーのテーマ"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:157
 #: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
 msgstr "アクセントカラー"
 
+#: src/Dialogs/Preferences/Pages/Appearance.vala:163
+msgid "Custom themes are not available when using the system light theme"
+msgstr "システムのライトテーマ使用時、カスタムテーマは利用できません"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:201
 #: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
 msgstr "フォントサイズ"
 
-#: src/Dialogs/Preferences/Pages/Appearance.vala:340
-msgid "Pink"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:342
-msgid "Purple"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:344
-msgid "Slate"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:383
-msgid "Your system is using the dark style"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Appearance.vala:384
-msgid "Your system is using the light style"
-msgstr ""
+#: src/Dialogs/Preferences/Pages/Appearance.vala:297
+msgid "Not available with Adwaita colors"
+msgstr "Adwaita カラーでは利用できません"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+#: src/Dialogs/Preferences/PreferencesWindow.vala:138
 #: src/Dialogs/Preferences/PreferencesWindow.vala:146
 msgid "Backups"
 msgstr "バックアップ"
@@ -2507,36 +2758,46 @@ msgstr "タスクの移行に成功しました"
 msgid "The database file does not exist."
 msgstr "データベースファイルが存在しません。"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:419
 #: src/Dialogs/Preferences/Pages/Backup.vala:420
 msgid "Selected file is invalid"
 msgstr "選択されたファイルは無効です"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:524
 #: src/Dialogs/Preferences/Pages/Backup.vala:525
 msgid "Download"
 msgstr "ダウンロード"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:669
+#: src/Dialogs/Preferences/Pages/Backup.vala:710
+#: src/Dialogs/Preferences/Pages/Backup.vala:769
 #: src/Dialogs/Preferences/Pages/Backup.vala:670
 #: src/Dialogs/Preferences/Pages/Backup.vala:711
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
 msgid "Restore Backup"
 msgstr "バックアップを復元"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
 #: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr ""
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:693
 #: src/Dialogs/Preferences/Pages/Backup.vala:694
 msgid "To-Dos"
 msgstr "To Do"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:754
 #: src/Dialogs/Preferences/Pages/Backup.vala:755
 msgid "This will replace all your current data"
 msgstr "この操作は現在のすべてのデータを置き換えます"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:763
 #: src/Dialogs/Preferences/Pages/Backup.vala:764
 msgid "Restore backup"
 msgstr "バックアップを復元"
 
+#: src/Dialogs/Preferences/Pages/Backup.vala:764
 #: src/Dialogs/Preferences/Pages/Backup.vala:765
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
@@ -2546,6 +2807,8 @@ msgstr ""
 "プデータで置き換えます。"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:121
+#: src/Dialogs/Preferences/PreferencesWindow.vala:112
 #: src/Dialogs/Preferences/PreferencesWindow.vala:120
 msgid "Calendar Events"
 msgstr "カレンダーの予定"
@@ -2559,6 +2822,8 @@ msgid "Display events from your calendars in Planify"
 msgstr "カレンダーの予定を Planify に表示します"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:176
+#: src/Dialogs/Preferences/PreferencesWindow.vala:166
 #: src/Dialogs/Preferences/PreferencesWindow.vala:173
 msgid "Donate"
 msgstr "寄付"
@@ -2622,180 +2887,78 @@ msgid "Your contribution helps keep Planify alive and growing."
 msgstr "皆様のご支援が、Planify の持続と成長を支えています。"
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
+#: src/Dialogs/Preferences/PreferencesWindow.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
 msgstr "一般"
 
-#: src/Dialogs/Preferences/Pages/General.vala:39
-msgid "New Task Position"
-msgstr "新しいタスクの位置"
+#: src/Dialogs/Preferences/Pages/General.vala:36
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+msgid "Custom Sort Order"
+msgstr "カスタマイズした並び順"
 
-#: src/Dialogs/Preferences/Pages/General.vala:39
-msgid "Start"
-msgstr "先頭"
+#: src/Dialogs/Preferences/Pages/General.vala:37
+#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:605
+#: src/Views/Scheduled/Scheduled.vala:237 src/Views/Today.vala:856
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
+#: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:622
+#: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:222
+#: src/Views/Today.vala:822
+msgid "Alphabetically"
+msgstr "アルファベット順"
 
-#: src/Dialogs/Preferences/Pages/General.vala:43
-msgid "Default Priority"
-msgstr "デフォルトの優先度"
+#: src/Dialogs/Preferences/Pages/General.vala:40
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+msgid "Sort by"
+msgstr "並べ替え"
 
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 1"
-msgstr "優先度 1"
+#: src/Dialogs/Preferences/Pages/General.vala:45
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+msgid "Ascending"
+msgstr "昇順"
 
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 2"
-msgstr "優先度 2"
-
-#: src/Dialogs/Preferences/Pages/General.vala:44
-msgid "Priority 3"
-msgstr "優先度 3"
-
-#: src/Dialogs/Preferences/Pages/General.vala:48
-msgid "Complete Instantly"
-msgstr "すぐに実行済みにする"
+#: src/Dialogs/Preferences/Pages/General.vala:46
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+msgid "Descending"
+msgstr "降順"
 
 #: src/Dialogs/Preferences/Pages/General.vala:49
-msgid "Complete with Undo"
-msgstr "元に戻せるようにする"
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+msgid "Ordered"
+msgstr "順番"
 
-#: src/Dialogs/Preferences/Pages/General.vala:52
-msgid "Task Completion"
-msgstr "タスクを実行済みにした際の挙動"
+#: src/Dialogs/Preferences/Pages/General.vala:60
+msgid "DE Integration"
+msgstr "デスクトップ環境との統合"
 
-#: src/Dialogs/Preferences/Pages/General.vala:53
-msgid "Choose how tasks behave when marked as complete"
-msgstr "タスクを実行済みにした際の挙動を選択してください"
-
-#: src/Dialogs/Preferences/Pages/General.vala:68
-msgid "Cross Out Completed Tasks"
-msgstr "実行済みタスクに取り消し線を引く"
-
-#: src/Dialogs/Preferences/Pages/General.vala:70
-msgid "Always Show Completed Sub-Tasks"
-msgstr "実行済みのサブタスクを常に表示"
-
-#: src/Dialogs/Preferences/Pages/General.vala:71
-msgid "Keep all completed subtasks visible without collapsing them"
-msgstr "すべての実行済みサブタスクを折り畳まずに表示します"
-
-#: src/Dialogs/Preferences/Pages/General.vala:75
-msgid "Task Complete Tone"
-msgstr "音を鳴らす"
-
-#: src/Dialogs/Preferences/Pages/General.vala:75
-msgid "Play a sound when tasks are completed"
-msgstr "タスクを実行済みにした際に音を再生します"
-
-#: src/Dialogs/Preferences/Pages/General.vala:80
-msgid "Single Task Focus Mode"
-msgstr "単一タスク集中モード"
-
-#: src/Dialogs/Preferences/Pages/General.vala:81
-msgid "Allow only one task to be expanded at a time in list view"
-msgstr "リストビューで同時に 1 つのタスクだけが展開できるようにします"
-
-#: src/Dialogs/Preferences/Pages/General.vala:88
-msgid "Task Details"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:91
-msgid "Open Tasks in Sidebar View"
-msgstr "タスクをサイドバー表示で開く"
-
-#: src/Dialogs/Preferences/Pages/General.vala:92
-msgid ""
-"Always display task details in the sidebar instead of expanding in list view."
-msgstr ""
-"タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
-
-#: src/Dialogs/Preferences/Pages/General.vala:96
-msgid "Always Show Details Sidebar"
-msgstr "詳細サイドバーを常に表示"
-
-#: src/Dialogs/Preferences/Pages/General.vala:97
-msgid ""
-"Keep the details sidebar always visible for faster task navigation, without "
-"repeatedly opening and closing it"
-msgstr ""
-"詳細サイドバーを何度も開いたり閉じたりせずに素早くタスクを閲覧できるよう、常"
-"に表示したままにします"
-
-#: src/Dialogs/Preferences/Pages/General.vala:102
-msgid "Enable Markdown Formatting"
-msgstr "Markdown での書式設定を有効にする"
-
-#: src/Dialogs/Preferences/Pages/General.vala:102
-msgid "Toggle Markdown support for tasks on or off"
-msgstr "タスクでの Markdown サポートをオン/オフにします"
-
-#: src/Dialogs/Preferences/Pages/General.vala:106
-msgid "Enable Spell Checking"
-msgstr "スペルチェックを有効にする"
-
-#: src/Dialogs/Preferences/Pages/General.vala:106
-msgid "Check spelling in task descriptions and notes"
-msgstr "タスクの説明とメモでスペルをチェックします"
-
-#: src/Dialogs/Preferences/Pages/General.vala:121
-msgid "Remind Me"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:132
-msgid "Automatic Reminders"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:133
-msgid "Add a reminder before the task’s due time by default"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/General.vala:147
-msgid "Date and Time"
-msgstr "日付と時刻"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "Clock Format"
-msgstr "時刻の書式"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "24h"
-msgstr "24 時制"
-
-#: src/Dialogs/Preferences/Pages/General.vala:149
-msgid "12h"
-msgstr "12 時制"
-
-#: src/Dialogs/Preferences/Pages/General.vala:151
-msgid "Start of the Week"
-msgstr "週の開始日"
-
-#: src/Dialogs/Preferences/Pages/General.vala:156
-msgid "Smart Date Recognition"
-msgstr "自動日付検出"
-
-#: src/Dialogs/Preferences/Pages/General.vala:157
-msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
-msgstr "\"明日\" や \"来週\" といった日付を自動的に検出します"
-
+#: src/Dialogs/Preferences/Pages/General.vala:69
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Run on Startup"
 msgstr "起動時に実行"
 
+#: src/Dialogs/Preferences/Pages/General.vala:70
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
 msgstr "コンピューターの起動時に Planify を自動起動します"
 
+#: src/Dialogs/Preferences/Pages/General.vala:82
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Run in Background"
 msgstr "バックグラウンドで実行"
 
+#: src/Dialogs/Preferences/Pages/General.vala:83
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr "Planify のウィンドウを閉じてもシステムトレイで実行し続けます"
 
+#: src/Dialogs/Preferences/Pages/General.vala:91
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
 msgstr "GNOME Shell の検索機能"
 
+#: src/Dialogs/Preferences/Pages/General.vala:92
 #: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
@@ -2804,12 +2967,50 @@ msgstr ""
 "GNOME Shell から直接タスクとプロジェクトを検索できます。設定 → 検索 で有効に"
 "してください"
 
+#: src/Dialogs/Preferences/Pages/General.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:147
+msgid "Date and Time"
+msgstr "日付と時刻"
+
+#: src/Dialogs/Preferences/Pages/General.vala:100
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "24h"
+msgstr "24 時制"
+
+#: src/Dialogs/Preferences/Pages/General.vala:101
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "12h"
+msgstr "12 時制"
+
+#: src/Dialogs/Preferences/Pages/General.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:149
+msgid "Clock Format"
+msgstr "時刻の書式"
+
+#: src/Dialogs/Preferences/Pages/General.vala:120
+#: src/Dialogs/Preferences/Pages/General.vala:151
+msgid "Start of the Week"
+msgstr "週の開始日"
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+#: src/Dialogs/Preferences/Pages/General.vala:156
+msgid "Smart Date Recognition"
+msgstr "自動日付検出"
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+#: src/Dialogs/Preferences/Pages/General.vala:157
+msgid "Automatically detect dates like \"tomorrow\" or \"next week\""
+msgstr "\"明日\" や \"来週\" といった日付を自動的に検出します"
+
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:64
 #: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
 msgstr "ホーム画面"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+#: src/Dialogs/Preferences/PreferencesWindow.vala:127
 #: src/Dialogs/Preferences/PreferencesWindow.vala:135
 msgid "Quick Add"
 msgstr "クイック追加"
@@ -2830,7 +3031,8 @@ msgstr ""
 "“システム設定” → “キーボード” → “ショートカット” → “カスタム”に移動し、以下の"
 "内容で新しいショートカットを追加してください:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
+#: src/Dialogs/Project.vala:249
 msgid "Settings"
 msgstr "設定"
 
@@ -2856,6 +3058,8 @@ msgid "The command was copied to the clipboard"
 msgstr "コマンドをクリップボードにコピーしました"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:28
+#: src/Dialogs/Preferences/PreferencesWindow.vala:100
+#: src/Dialogs/Preferences/PreferencesWindow.vala:91
 #: src/Dialogs/Preferences/PreferencesWindow.vala:99
 msgid "Sidebar"
 msgstr "サイドバー"
@@ -2880,152 +3084,327 @@ msgstr "フィルターをグリッドではなくシンプルなリストで表
 msgid "Show in Sidebar"
 msgstr "サイドバーに表示"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
-msgid "Custom Sort Order"
-msgstr "カスタマイズした並び順"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
-#: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
-#: src/Views/Scheduled/Scheduled.vala:222 src/Views/Today.vala:822
-msgid "Alphabetically"
-msgstr "アルファベット順"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
-msgid "Sort by"
-msgstr "並べ替え"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
-msgid "Ascending"
-msgstr "昇順"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
-msgid "Descending"
-msgstr "降順"
-
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
-msgid "Ordered"
-msgstr "順番"
-
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:110
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:141
 msgid "You can sort your views by dragging and dropping"
 msgstr "ドラッグ & ドロップでビューを並べ替えできます"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:26
+#: src/Dialogs/Preferences/PreferencesWindow.vala:90
+msgid "Task Settings"
+msgstr "タスク設定"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:40
+#: src/Dialogs/Preferences/Pages/General.vala:48
+msgid "Complete Instantly"
+msgstr "すぐに実行済みにする"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:41
+#: src/Dialogs/Preferences/Pages/General.vala:49
+msgid "Complete with Undo"
+msgstr "元に戻せるようにする"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:44
+#: src/Dialogs/Preferences/Pages/General.vala:52
+msgid "Task Completion"
+msgstr "タスクを実行済みにした際の挙動"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:45
+#: src/Dialogs/Preferences/Pages/General.vala:53
+msgid "Choose how tasks behave when marked as complete"
+msgstr "タスクを実行済みにした際の挙動を選択してください"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:52
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 1"
+msgstr "優先度 1"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:53
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 2"
+msgstr "優先度 2"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:54
+#: src/Dialogs/Preferences/Pages/General.vala:44
+msgid "Priority 3"
+msgstr "優先度 3"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:58
+#: src/Dialogs/Preferences/Pages/General.vala:43
+msgid "Default Priority"
+msgstr "デフォルトの優先度"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:70
+#: src/Dialogs/Preferences/Pages/General.vala:68
+msgid "Cross Out Completed Tasks"
+msgstr "実行済みタスクに取り消し線を引く"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:77
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "Start"
+msgstr "先頭"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:81
+#: src/Dialogs/Preferences/Pages/General.vala:39
+msgid "New Task Position"
+msgstr "新しいタスクの位置"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:88
+#: src/Dialogs/Preferences/Pages/General.vala:70
+msgid "Always Show Completed Sub-Tasks"
+msgstr "実行済みのサブタスクを常に表示"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:89
+#: src/Dialogs/Preferences/Pages/General.vala:71
+msgid "Keep all completed subtasks visible without collapsing them"
+msgstr "すべての実行済みサブタスクを折り畳まずに表示します"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:96
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Task Complete Tone"
+msgstr "音を鳴らす"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:97
+#: src/Dialogs/Preferences/Pages/General.vala:75
+msgid "Play a sound when tasks are completed"
+msgstr "タスクを実行済みにした際に音を再生します"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:104
+#: src/Dialogs/Preferences/Pages/General.vala:91
+msgid "Open Tasks in Sidebar View"
+msgstr "タスクをサイドバー表示で開く"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:105
+#: src/Dialogs/Preferences/Pages/General.vala:92
+msgid ""
+"Always display task details in the sidebar instead of expanding in list view."
+msgstr ""
+"タスクの詳細をリストビューで展開するのではなく常にサイドバーで表示します。"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:112
+#: src/Dialogs/Preferences/Pages/General.vala:80
+msgid "Single Task Focus Mode"
+msgstr "単一タスク集中モード"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:113
+#: src/Dialogs/Preferences/Pages/General.vala:81
+msgid "Allow only one task to be expanded at a time in list view"
+msgstr "リストビューで同時に 1 つのタスクだけが展開できるようにします"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:122
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Enable Markdown Formatting"
+msgstr "Markdown での書式設定を有効にする"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:123
+#: src/Dialogs/Preferences/Pages/General.vala:102
+msgid "Toggle Markdown support for tasks on or off"
+msgstr "タスクでの Markdown サポートをオン/オフにします"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:130
+#: src/Dialogs/Preferences/Pages/General.vala:96
+msgid "Always Show Details Sidebar"
+msgstr "詳細サイドバーを常に表示"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:131
+#: src/Dialogs/Preferences/Pages/General.vala:97
+msgid ""
+"Keep the details sidebar always visible for faster task navigation, without "
+"repeatedly opening and closing it"
+msgstr ""
+"詳細サイドバーを何度も開いたり閉じたりせずに素早くタスクを閲覧できるよう、常"
+"に表示したままにします"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:138
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Enable Spell Checking"
+msgstr "スペルチェックを有効にする"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:139
+#: src/Dialogs/Preferences/Pages/General.vala:106
+msgid "Check spelling in task descriptions and notes"
+msgstr "タスクの説明とメモでスペルをチェックします"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:150
+#: src/Dialogs/Project.vala:237 src/Dialogs/Project.vala:235
+msgid "Enabled"
+msgstr "有効"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:164
+msgid "Automatic reminders"
+msgstr "自動リマインダー"
+
+#: src/Dialogs/Preferences/Pages/TaskSetting.vala:166
+msgid ""
+"When enabled, a reminder before the task’s due time will be added by default."
+msgstr ""
+"有効にすると、デフォルトでタスクの期限時刻になる前にリマンダーが追加されるよ"
+"うになります。"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:856
+#: src/MainWindow.vala:858 src/MainWindow.vala:862 src/MainWindow.vala:871
 msgid "Preferences"
 msgstr "設定"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:50
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+msgid "Sync your favorite to-do providers"
+msgstr "お使いの ToDo 管理サービスと同期します"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:65
 #: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
 msgstr "起動時に表示される画面を設定します"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:88
-msgid "Tasks, reminders, dates and system"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+msgid "Customize to your liking"
+msgstr "好みに合わせてカスタマイズします"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:101
+#: src/Dialogs/Preferences/PreferencesWindow.vala:92
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
 msgstr "サイドバーをカスタマイズします"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:122
+#: src/Dialogs/Preferences/PreferencesWindow.vala:113
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
 msgstr "表示するカレンダーを管理します"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:136
-msgid "Add tasks from anywhere"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:137
+#: src/Dialogs/Preferences/PreferencesWindow.vala:128
+msgid "Adding to-do's from anywhere"
+msgstr "思いついたその場で ToDo を追加できます"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:147
-msgid "Back up or migrate from Planner"
-msgstr ""
+#: src/Dialogs/Preferences/PreferencesWindow.vala:148
+#: src/Dialogs/Preferences/PreferencesWindow.vala:139
+msgid "Backup or migrate from Planner."
+msgstr "バックアップしたり、Planner から移行したりします。"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:154
+#: src/Dialogs/Preferences/PreferencesWindow.vala:145
 #: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
 msgstr "チュートリアルプロジェクトを作成"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:155
+#: src/Dialogs/Preferences/PreferencesWindow.vala:146
 #: src/Dialogs/Preferences/PreferencesWindow.vala:153
 msgid "Learn the app step by step with a short tutorial project"
 msgstr ""
 "簡単なチュートリアルプロジェクトを使って、アプリの操作方法を段階的に学びま"
 "しょう"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
+#: src/Dialogs/Preferences/PreferencesWindow.vala:167
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "飲み物をご馳走してくださいませんか?"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:187
+#: src/Dialogs/Preferences/PreferencesWindow.vala:177
 #: src/Dialogs/Preferences/PreferencesWindow.vala:184
 msgid "Report Issue or Request Feature"
 msgstr "不具合の報告/追加機能のリクエスト"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
+#: src/Dialogs/Preferences/PreferencesWindow.vala:178
 #: src/Dialogs/Preferences/PreferencesWindow.vala:185
 msgid "Share bugs or ideas on GitHub"
 msgstr "バグやアイデアを GitHub で共有しましょう"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
+#: src/Dialogs/Preferences/PreferencesWindow.vala:204
 #: src/Dialogs/Preferences/PreferencesWindow.vala:211
 msgid "Get Involved"
 msgstr "開発に参加"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
+#: src/Dialogs/Preferences/PreferencesWindow.vala:214
+msgid "Reach Us"
+msgstr "お問い合わせ"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
-msgid "Privacy"
-msgstr "プライバシー"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
-msgid "We have nothing on you"
-msgstr "あなたに関する情報は一切収集しません"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
-msgid "Delete App Data"
-msgstr "アプリのデータを削除"
-
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
 msgid "Contact Us"
 msgstr "メール"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
+#: src/Dialogs/Preferences/PreferencesWindow.vala:221
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
 msgid "Request a feature or ask us anything"
 msgstr "追加機能のリクエストなど、何でもお問い合わせください"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-msgid "Mastodon"
-msgstr "Mastodon"
+#: src/Dialogs/Preferences/PreferencesWindow.vala:247
+#: src/Dialogs/Preferences/PreferencesWindow.vala:237
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+msgid "Tweet Us"
+msgstr "ポストする"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:248
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
+#: src/Dialogs/Preferences/PreferencesWindow.vala:238
+#: src/Dialogs/Preferences/PreferencesWindow.vala:268
 #: src/Dialogs/Preferences/PreferencesWindow.vala:250
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
 msgid "Share some love"
 msgstr "好意的な意見をぜひ共有してください"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
-msgid "Tweet Us"
-msgstr "ポストする"
-
+#: src/Dialogs/Preferences/PreferencesWindow.vala:262
+#: src/Dialogs/Preferences/PreferencesWindow.vala:252
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
 msgid "Discord"
 msgstr "Discord"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:263
+#: src/Dialogs/Preferences/PreferencesWindow.vala:253
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
 msgid "Discuss and share your feedback"
 msgstr "議論したりフィードバックを共有したりしましょう"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:277
+#: src/Dialogs/Preferences/PreferencesWindow.vala:267
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:296
+#: src/Dialogs/Preferences/PreferencesWindow.vala:286
+#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+msgid "Privacy"
+msgstr "プライバシー"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:303
+#: src/Dialogs/Preferences/PreferencesWindow.vala:293
+#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+msgid "We have nothing on you"
+msgstr "あなたに関する情報は一切収集しません"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:309
+#: src/Dialogs/Preferences/PreferencesWindow.vala:299
+#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+msgid "Delete App Data"
+msgstr "アプリのデータを削除"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:318
+#: src/Dialogs/Preferences/PreferencesWindow.vala:308
 #: src/Dialogs/Preferences/PreferencesWindow.vala:274
 msgid "A tutorial project has been created"
 msgstr "チュートリアルプロジェクトを作成しました"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:334
+#: src/Dialogs/Preferences/PreferencesWindow.vala:324
 #: src/Dialogs/Preferences/PreferencesWindow.vala:290
 msgid "Delete All Data?"
 msgstr "すべてのデータを削除しますか?"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:335
+#: src/Dialogs/Preferences/PreferencesWindow.vala:325
 #: src/Dialogs/Preferences/PreferencesWindow.vala:291
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "すべてのリスト、タスク、リマインダーを完全に削除します"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
-msgid "Sync your favorite to-do providers"
-msgstr "お使いの ToDo 管理サービスと同期します"
-
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
-#, c-format
-msgid "%d account connected"
-msgid_plural "%d accounts connected"
-msgstr[0] ""
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -3039,6 +3418,7 @@ msgstr[0] "%d 件のタスク"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
+#: src/MainWindow.vala:859 src/MainWindow.vala:861 src/MainWindow.vala:865
 #: src/MainWindow.vala:874
 msgid "Summary & Productivity"
 msgstr ""
@@ -3094,6 +3474,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
+#: src/MainWindow.vala:958 src/MainWindow.vala:960 src/MainWindow.vala:964
 #: src/MainWindow.vala:973
 msgid "See More"
 msgstr "もっと見る"
@@ -3165,7 +3546,8 @@ msgid "Pending"
 msgstr "保留中"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:146
+#: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:161
+#: src/Views/Today.vala:146
 msgid "Overdue"
 msgstr "期限切れ"
 
@@ -3177,8 +3559,11 @@ msgstr "進行中"
 msgid "New Project"
 msgstr "新しいプロジェクト"
 
-#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:743
-#: src/Views/Project/Project.vala:416
+#: src/Dialogs/Project.vala:72 src/Layouts/ProjectRow.vala:736
+#: src/Views/Project/Project.vala:400 src/Views/Project/Project.vala:419
+#: src/Views/Project/Project.vala:447 src/Views/Project/Project.vala:460
+#: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:416
+#: src/Layouts/ProjectRow.vala:743
 msgid "Edit Project"
 msgstr "プロジェクトを編集"
 
@@ -3198,50 +3583,50 @@ msgstr "プロジェクトを追加"
 msgid "Update Project"
 msgstr "プロジェクトを更新"
 
-#: src/Dialogs/Project.vala:234
+#: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:234
 msgid "Global Default"
 msgstr ""
 
-#: src/Dialogs/Project.vala:235
-msgid "Enabled"
-msgstr "有効"
-
-#: src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:238 src/Dialogs/Project.vala:236
 msgid "Disabled"
 msgstr "無効"
 
-#: src/Dialogs/Project.vala:239
+#: src/Dialogs/Project.vala:241 src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
 msgstr ""
 
-#: src/Dialogs/Project.vala:240
+#: src/Dialogs/Project.vala:242 src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
 msgstr ""
 
-#: src/Dialogs/Project.vala:264
+#: src/Dialogs/Project.vala:266 src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
 msgstr ""
 
-#: src/Dialogs/Project.vala:265
+#: src/Dialogs/Project.vala:267 src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr ""
 
-#: src/Dialogs/Project.vala:601
+#: src/Dialogs/Project.vala:592 src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "プロジェクトの追加に成功しました!"
 
-#: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1430
-#: src/Layouts/ItemSidebarView.vala:517
+#: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
+#: src/Layouts/ItemBoard.vala:854 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemRow.vala:1290 src/Layouts/ItemRow.vala:1442
+#: src/Layouts/ItemRow.vala:1296 src/Layouts/ItemRow.vala:1448
+#: src/Layouts/ItemBoard.vala:866 src/Layouts/ItemRow.vala:1308
+#: src/Layouts/ItemRow.vala:1460 src/Layouts/ItemRow.vala:1314
+#: src/Layouts/ItemRow.vala:1466 src/Layouts/ItemRow.vala:1346
+#: src/Layouts/ItemRow.vala:1498 src/Layouts/ItemBoard.vala:689
+#: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1438
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemRow.vala:1432 src/Dialogs/ProjectPicker.vala:67
+#: src/Dialogs/ProjectPicker.vala:76 src/Dialogs/ProjectPicker.vala:95
+#: src/Layouts/ItemRow.vala:1430
 msgid "Move"
 msgstr "移動"
-
-#: src/Dialogs/ProjectPicker.vala:235
-#, c-format
-msgid "%d section"
-msgid_plural "%d sections"
-msgstr[0] ""
 
 #: src/Dialogs/QuickFind/QuickFind.vala:51
 msgid "Quick Find"
@@ -3257,7 +3642,8 @@ msgstr[0] "%u 件の結果"
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:628
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730 src/Layouts/SectionBoard.vala:628
 #: src/Layouts/SectionRow.vala:729
 msgid "Edit Section"
 msgstr "セクションを編集"
@@ -3283,100 +3669,205 @@ msgstr "セクションを追加しました"
 msgid "Open/Close Sidebar"
 msgstr "サイドバーを開く/閉じる"
 
-#: src/Layouts/HeaderBar.vala:150
+#: src/Layouts/HeaderBar.vala:149 src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1030
-#: src/Layouts/ItemRow.vala:1840
-msgid "Order changed to 'Custom sort order'"
-msgstr ""
-
-#: src/Layouts/ItemBase.vala:416
-#, c-format
-msgid "%s was deleted"
-msgstr "%s を削除しました"
-
-#: src/Layouts/ItemBase.vala:417
-msgid "Undo"
-msgstr "元に戻す"
-
+#: src/Layouts/ItemBoard.vala:174 src/Layouts/ItemBoard.vala:836
+#: src/Layouts/ItemBoard.vala:849 src/Layouts/ItemRow.vala:1263
+#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1270
+#: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemRow.vala:1276
+#: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemBoard.vala:848
+#: src/Layouts/ItemBoard.vala:861 src/Layouts/ItemRow.vala:1288
+#: src/Layouts/ItemRow.vala:1303 src/Layouts/ItemRow.vala:1294
+#: src/Layouts/ItemRow.vala:1309 src/Layouts/ItemRow.vala:1326
+#: src/Layouts/ItemRow.vala:1341 src/Layouts/ItemBoard.vala:162
+#: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:160 src/Layouts/ItemBoard.vala:668
 #: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1260
 #: src/Layouts/ItemRow.vala:1275
 msgid "Unpin"
 msgstr "ピン止めを解除"
 
+#: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemSidebarView.vala:697
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemBoard.vala:569
 #: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr ""
 
+#: src/Layouts/ItemBoard.vala:857 src/Layouts/ItemRow.vala:1286
+#: src/Layouts/ItemRow.vala:1293 src/Layouts/ItemRow.vala:1299
+#: src/Layouts/ItemBoard.vala:869 src/Layouts/ItemRow.vala:1311
+#: src/Layouts/ItemRow.vala:1317 src/Layouts/ItemRow.vala:1349
+#: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
 msgid "Add Subtask"
 msgstr "サブタスクを追加"
 
+#: src/Layouts/ItemBoard.vala:859 src/Layouts/ItemRow.vala:1288
+#: src/Layouts/ItemRow.vala:1295 src/Layouts/ItemRow.vala:1301
+#: src/Layouts/ItemBoard.vala:871 src/Layouts/ItemRow.vala:1313
+#: src/Layouts/ItemRow.vala:1319 src/Layouts/ItemRow.vala:1351
+#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
 msgid "Edit"
 msgstr "編集"
 
+#: src/Layouts/ItemBoard.vala:860 src/Layouts/ItemRow.vala:1289
+#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ProjectRow.vala:737 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:401
+#: src/Layouts/ItemRow.vala:1296 src/Layouts/ItemRow.vala:1441
+#: src/Views/Project/Project.vala:420 src/Layouts/ItemRow.vala:1302
+#: src/Layouts/ItemRow.vala:1447 src/Views/Project/Project.vala:448
+#: src/Layouts/ItemBoard.vala:872 src/Layouts/ItemRow.vala:1314
+#: src/Layouts/ItemRow.vala:1459 src/Views/Project/Project.vala:461
+#: src/Layouts/ItemRow.vala:1320 src/Layouts/ItemRow.vala:1465
+#: src/Views/Project/Project.vala:418 src/Layouts/ItemRow.vala:1352
+#: src/Layouts/ItemRow.vala:1497 src/Views/Project/Project.vala:417
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/ItemBoard.vala:695
+#: src/Layouts/ItemRow.vala:1292 src/Layouts/ItemRow.vala:1437
+#: src/Layouts/SectionBoard.vala:631 src/Layouts/SectionRow.vala:732
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:631
-#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:417
+#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1429
 msgid "Duplicate"
 msgstr "複製"
 
+#: src/Layouts/ItemBoard.vala:862 src/Layouts/ItemRow.vala:1291
+#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1298 src/Layouts/ItemRow.vala:1446
+#: src/Layouts/ItemRow.vala:1304 src/Layouts/ItemRow.vala:1452
+#: src/Layouts/ItemBoard.vala:874 src/Layouts/ItemRow.vala:1316
+#: src/Layouts/ItemRow.vala:1464 src/Layouts/ItemRow.vala:1322
+#: src/Layouts/ItemRow.vala:1470 src/Layouts/ItemRow.vala:1354
+#: src/Layouts/ItemRow.vala:1502 src/Layouts/ItemBoard.vala:697
+#: src/Layouts/ItemRow.vala:1294 src/Layouts/ItemRow.vala:1442
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemSidebarView.vala:520
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemRow.vala:1434
 msgid "Delete Task"
 msgstr "タスクを削除"
 
-#: src/Layouts/ItemRow.vala:557
+#: src/Layouts/ItemBoard.vala:1200 src/Layouts/ItemRow.vala:2018
+#: src/Layouts/ItemRow.vala:2025 src/Layouts/ItemRow.vala:2031
+#: src/Layouts/ItemRow.vala:2032 src/Layouts/ItemBoard.vala:1212
+#: src/Layouts/ItemRow.vala:2044 src/Layouts/ItemBase.vala:103
+#: src/Layouts/ItemRow.vala:2050 src/Layouts/ItemBase.vala:149
+#: src/Layouts/ItemRow.vala:2082 src/Layouts/ItemBase.vala:182
+#: src/Layouts/ItemBoard.vala:1035 src/Layouts/ItemRow.vala:1846
+#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1032
+#: src/Layouts/ItemRow.vala:1844 src/Layouts/ItemBoard.vala:1030
+#: src/Layouts/ItemRow.vala:1840
+msgid "Order changed to 'Custom sort order'"
+msgstr ""
+
+#: src/Layouts/ItemBoard.vala:1345 src/Layouts/ItemRow.vala:1708
+#: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1721
+#: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
+#: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
+#: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
+#, c-format
+msgid "%s was deleted"
+msgstr "%s を削除しました"
+
+#: src/Layouts/ItemBoard.vala:1346 src/Layouts/ItemRow.vala:1709
+#: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemRow.vala:1722
+#: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
+#: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
+#: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
+msgid "Undo"
+msgstr "元に戻す"
+
+#: src/Layouts/ItemRow.vala:567 src/Layouts/ItemRow.vala:571
+#: src/Layouts/ItemRow.vala:559 src/Layouts/ItemRow.vala:557
 msgid "Add Subtasks"
 msgstr "サブタスクを追加"
 
-#: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
+#: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
+#: src/Layouts/ItemRow.vala:1123 src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
 msgid "Hide Sub-tasks"
 msgstr "サブタスクを非表示"
 
-#: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1092 src/Layouts/ItemRow.vala:1099
+#: src/Layouts/ItemRow.vala:1105 src/Layouts/ItemRow.vala:1117
+#: src/Layouts/ItemRow.vala:1123 src/Layouts/ItemRow.vala:1155
+#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
 msgid "Show Sub-tasks"
 msgstr "サブタスクを表示"
 
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemRow.vala:1324
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemRow.vala:1331
+#: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemRow.vala:1337
+#: src/Layouts/ItemRow.vala:1301 src/Layouts/ItemRow.vala:1349
+#: src/Layouts/ItemRow.vala:1307 src/Layouts/ItemRow.vala:1355
+#: src/Layouts/ItemRow.vala:1339 src/Layouts/ItemRow.vala:1387
+#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1321
 msgid "Pick a Date"
 msgstr "日付を選択"
 
-#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1443
+#: src/Layouts/ItemRow.vala:1455 src/Layouts/ItemRow.vala:1461
+#: src/Layouts/ItemRow.vala:1493 src/Layouts/ItemRow.vala:1433
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemRow.vala:1425
 msgid "Use as a Note"
 msgstr "メモとして使う"
 
-#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:515
+#: src/Widgets/MultiSelectToolbar.vala:338 src/Layouts/ItemRow.vala:1440
+#: src/Layouts/ItemRow.vala:1446 src/Widgets/MultiSelectToolbar.vala:344
+#: src/Layouts/ItemRow.vala:1458 src/Layouts/ItemRow.vala:1464
+#: src/Layouts/ItemRow.vala:1496 src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1428
+#: src/Widgets/MultiSelectToolbar.vala:345
 #: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "クリップボードにコピー"
 
-#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1461 src/Layouts/ItemRow.vala:1467
+#: src/Layouts/ItemRow.vala:1499 src/Layouts/ItemRow.vala:1439
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemRow.vala:1431
 msgid "Export as .ics"
 msgstr ".ics 形式でエクスポート"
 
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1444 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1451 src/Layouts/ItemRow.vala:1457
+#: src/Layouts/ItemRow.vala:1469 src/Layouts/ItemRow.vala:1475
+#: src/Layouts/ItemRow.vala:1507 src/Layouts/ItemRow.vala:1447
+#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1439
 #, c-format
 msgid "Updated: %s"
 msgstr "更新: %s"
 
-#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1446 src/Layouts/ItemSidebarView.vala:472
+#: src/Layouts/ItemRow.vala:1453 src/Layouts/ItemRow.vala:1459
+#: src/Layouts/ItemRow.vala:1471 src/Layouts/ItemRow.vala:1477
+#: src/Layouts/ItemRow.vala:1509 src/Layouts/ItemRow.vala:1449
+#: src/Layouts/ItemRow.vala:1443 src/Layouts/ItemRow.vala:1441
 #, c-format
 msgid "Created: %s"
 msgstr "作成: %s"
 
+#: src/Layouts/ItemRow.vala:1684 src/Layouts/ItemRow.vala:1691
+#: src/Layouts/ItemRow.vala:1697 src/Layouts/ItemRow.vala:1709
+#: src/Layouts/ItemRow.vala:1715 src/Layouts/ItemRow.vala:1747
+#: src/Layouts/ItemRow.vala:1577 src/Layouts/ItemRow.vala:1571
 #: src/Layouts/ItemRow.vala:1567
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1698
+#: src/Layouts/ItemRow.vala:1880 src/Layouts/ItemRow.vala:1887
+#: src/Layouts/ItemRow.vala:1893 src/Layouts/ItemRow.vala:1894
+#: src/Layouts/ItemRow.vala:1906 src/Layouts/ItemRow.vala:1912
+#: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
+#: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3396,12 +3887,16 @@ msgstr "プロパティ"
 msgid "Expand Description"
 msgstr "説明を展開"
 
-#: src/Layouts/ItemSidebarView.vala:616
+#: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 msgid "Are you sure you want to delete?"
 msgstr "削除してもよろしいですか?"
 
-#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
-#: src/Views/Scheduled/Scheduled.vala:219 src/Views/Today.vala:819
+#: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:601
+#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:853
+#: src/Views/Project/Project.vala:620 src/Views/Project/Project.vala:648
+#: src/Views/Project/Project.vala:661 src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:617 src/Views/Scheduled/Scheduled.vala:219
+#: src/Views/Today.vala:819
 msgid "Sorting"
 msgstr "並べ替え"
 
@@ -3409,79 +3904,138 @@ msgstr "並べ替え"
 msgid "Project"
 msgstr "プロジェクト"
 
-#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
-#: src/Views/Scheduled/Scheduled.vala:225 src/Views/Today.vala:825
+#: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:608
+#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:859
+#: src/Views/Project/Project.vala:627 src/Views/Project/Project.vala:655
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:625
+#: src/Views/Project/Project.vala:624 src/Views/Scheduled/Scheduled.vala:225
+#: src/Views/Today.vala:825
 msgid "Date Added"
 msgstr "追加日"
 
-#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
-#: src/Views/Scheduled/Scheduled.vala:226 src/Views/Today.vala:826
+#: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:609
+#: src/Views/Scheduled/Scheduled.vala:241 src/Views/Today.vala:860
+#: src/Views/Project/Project.vala:628 src/Views/Project/Project.vala:656
+#: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:626
+#: src/Views/Project/Project.vala:625 src/Views/Scheduled/Scheduled.vala:226
+#: src/Views/Today.vala:826
 msgid "Date Modified"
 msgstr "変更日"
 
-#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:628
+#: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:612
+#: src/Views/Project/Project.vala:631 src/Views/Project/Project.vala:659
+#: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:629
+#: src/Views/Project/Project.vala:628
 msgid "Ascending Order"
 msgstr "昇順"
 
-#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:634
+#: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:618
+#: src/Views/Project/Project.vala:637 src/Views/Project/Project.vala:665
+#: src/Views/Project/Project.vala:678 src/Views/Project/Project.vala:635
+#: src/Views/Project/Project.vala:634
 msgid "Duedate"
 msgstr "期日"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
-#: src/Views/Project/Project.vala:637
+#: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
+#: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
+#: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:637
 msgid "All (default)"
 msgstr "すべて (デフォルト)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:623 src/Views/Project/Project.vala:817
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:836
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:864
+#: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
+#: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:834
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
 msgid "This Week"
 msgstr "今週"
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:819
+#: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:838
+#: src/Views/Project/Project.vala:671 src/Views/Project/Project.vala:866
+#: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
+#: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
 msgid "Next 7 Days"
 msgstr "今後 7 日間"
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:821
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:840
+#: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:868
+#: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
+#: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
 msgid "This Month"
 msgstr "今月"
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:823
+#: src/Views/Project/Project.vala:645 src/Views/Project/Project.vala:842
+#: src/Views/Project/Project.vala:673 src/Views/Project/Project.vala:870
+#: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
+#: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
 msgid "Next 30 Days"
 msgstr "今後 30 日間"
 
-#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
-#: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:834
+#: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:633
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:868
+#: src/Views/Project/Project.vala:652 src/Views/Project/Project.vala:680
+#: src/Views/Project/Project.vala:693 src/Views/Project/Project.vala:650
+#: src/Views/Project/Project.vala:649 src/Views/Scheduled/Scheduled.vala:234
+#: src/Views/Today.vala:834
 msgid "P1"
 msgstr "P1"
 
-#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
-#: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:840
+#: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:639
+#: src/Views/Scheduled/Scheduled.vala:255 src/Views/Today.vala:874
+#: src/Views/Project/Project.vala:658 src/Views/Project/Project.vala:686
+#: src/Views/Project/Project.vala:699 src/Views/Project/Project.vala:656
+#: src/Views/Project/Project.vala:655 src/Views/Scheduled/Scheduled.vala:240
+#: src/Views/Today.vala:840
 msgid "P2"
 msgstr "P2"
 
-#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
-#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:846
+#: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:645
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:880
+#: src/Views/Project/Project.vala:664 src/Views/Project/Project.vala:692
+#: src/Views/Project/Project.vala:705 src/Views/Project/Project.vala:662
+#: src/Views/Project/Project.vala:661 src/Views/Scheduled/Scheduled.vala:246
+#: src/Views/Today.vala:846
 msgid "P3"
 msgstr "P3"
 
-#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
-#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:852
+#: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:651
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:886
+#: src/Views/Project/Project.vala:670 src/Views/Project/Project.vala:698
+#: src/Views/Project/Project.vala:711 src/Views/Project/Project.vala:668
+#: src/Views/Project/Project.vala:667 src/Views/Scheduled/Scheduled.vala:252
+#: src/Views/Today.vala:852
 msgid "P4"
 msgstr "P4"
 
-#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
-#: src/Views/Scheduled/Scheduled.vala:259 src/Views/Today.vala:859
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:658
+#: src/Views/Scheduled/Scheduled.vala:274 src/Views/Today.vala:893
+#: src/Views/Project/Project.vala:677 src/Views/Project/Project.vala:705
+#: src/Views/Project/Project.vala:718 src/Views/Project/Project.vala:675
+#: src/Views/Project/Project.vala:674 src/Views/Scheduled/Scheduled.vala:259
+#: src/Views/Today.vala:859
 msgid "Filter by Labels"
 msgstr "ラベルでフィルター"
 
-#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:723
+#: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:707
+#: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
+#: src/Views/Project/Project.vala:767 src/Views/Project/Project.vala:724
+#: src/Views/Project/Project.vala:723
 msgid "Sort By"
 msgstr "並べ替え"
 
-#: src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:162 src/Layouts/LabelRow.vala:181
 msgid "Delete Label"
 msgstr "ラベルを削除"
 
@@ -3489,71 +4043,84 @@ msgstr "ラベルを削除"
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr ""
 
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 #: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Remove From Favorites"
 msgstr "お気に入りから削除"
 
+#: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 #: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
 
-#: src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:738 src/Layouts/ProjectRow.vala:745
 msgid "Refresh"
 msgstr "更新"
 
-#: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
-#: src/Widgets/ProjectItemRow.vala:154
+#: src/Layouts/ProjectRow.vala:741 src/Views/Project/Project.vala:413
+#: src/Widgets/ProjectItemRow.vala:154 src/Views/Project/Project.vala:432
+#: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
+#: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:429
+#: src/Layouts/ProjectRow.vala:748
 msgid "Delete Project"
 msgstr "プロジェクトを削除"
 
-#: src/Layouts/ProjectRow.vala:751
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/ProjectRow.vala:751
 msgid "Share"
 msgstr "共有"
 
-#: src/Layouts/ProjectRow.vala:752
+#: src/Layouts/ProjectRow.vala:745 src/Layouts/ProjectRow.vala:752
 msgid "Send by E-Mail"
 msgstr "メールで送信"
 
-#: src/Layouts/ProjectRow.vala:753
+#: src/Layouts/ProjectRow.vala:746 src/Layouts/ProjectRow.vala:753
 msgid "Export as PDF"
 msgstr "PDF としてエクスポート"
 
-#: src/Layouts/ProjectRow.vala:828
+#: src/Layouts/ProjectRow.vala:821 src/Layouts/ProjectRow.vala:828
 msgid "Project exported as PDF"
 msgstr "プロジェクトを PDF としてエクスポートしました"
 
+#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
 #: src/Layouts/SectionBoard.vala:76 src/Layouts/SectionRow.vala:90
 msgid "(No Section)"
 msgstr "(セクションなし)"
 
+#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
 #: src/Layouts/SectionBoard.vala:156 src/Layouts/SectionRow.vala:251
 msgid "Add tasks"
 msgstr "タスクを追加"
 
+#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
+#: src/Views/Filter.vala:186 src/Views/Filter.vala:170
 #: src/Layouts/SectionBoard.vala:174 src/Layouts/SectionRow.vala:218
-#: src/Views/Filter.vala:170
 msgid "Load more"
 msgstr "さらに読み込む"
 
-#: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:685
-#: src/Widgets/SubItems.vala:428
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
+#: src/Widgets/SubItems.vala:428 src/Layouts/SectionBoard.vala:609
+#: src/Layouts/SectionRow.vala:685
 msgid "completed tasks"
 msgstr "実行済みのタスク"
 
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 #: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
 msgid "Move Section"
 msgstr "セクションを移動"
 
+#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
 #: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
 msgid "Show Completed Tasks"
 msgstr "実行済みのタスクを表示"
 
-#: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
-#: src/Widgets/SectionItemRow.vala:186
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
+#: src/Widgets/SectionItemRow.vala:186 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736
 msgid "Delete Section"
 msgstr "セクションを削除"
 
-#: src/Layouts/SectionRow.vala:688 src/Views/Filter.vala:531
+#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:547
+#: src/Views/Filter.vala:531 src/Layouts/SectionRow.vala:688
 msgid "No more tasks"
 msgstr "追加のタスクなし"
 
@@ -3605,35 +4172,42 @@ msgstr "メインメニュー"
 msgid "Open Quick Find"
 msgstr "クイック検索を開く"
 
-#: src/MainWindow.vala:388
+#: src/MainWindow.vala:379 src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "タスクが別のデバイスで変更されました"
 
-#: src/MainWindow.vala:390
+#: src/MainWindow.vala:381 src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "今すぐ同期"
 
+#: src/MainWindow.vala:880 src/MainWindow.vala:882 src/MainWindow.vala:886
 #: src/MainWindow.vala:895
 msgid "About Planify"
 msgstr "Planify について"
 
+#: src/MainWindow.vala:955 src/MainWindow.vala:957 src/MainWindow.vala:961
 #: src/MainWindow.vala:970
 msgid "Oops! Something happened"
 msgstr "おっと! 問題が発生しました"
 
+#: src/MainWindow.vala:1010 src/Widgets/ItemChangeHistoryRow.vala:48
+#: src/MainWindow.vala:1008 src/MainWindow.vala:1028 src/MainWindow.vala:1032
 #: src/MainWindow.vala:1041
 msgid "Task completed"
 msgstr "タスクを完了しました"
 
-#: src/MainWindow.vala:1042
+#: src/MainWindow.vala:1011 src/MainWindow.vala:1009 src/MainWindow.vala:1029
+#: src/MainWindow.vala:1033 src/MainWindow.vala:1042
 msgid "View"
 msgstr "表示"
 
-#: src/MainWindow.vala:1080
+#: src/MainWindow.vala:1049 src/MainWindow.vala:1047 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1071 src/MainWindow.vala:1080
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:1081
+#: src/MainWindow.vala:1050 src/MainWindow.vala:1048 src/MainWindow.vala:1068
+#: src/MainWindow.vala:1072 src/MainWindow.vala:1081
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3646,7 +4220,8 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:1083
+#: src/MainWindow.vala:1052 src/MainWindow.vala:1050 src/MainWindow.vala:1070
+#: src/MainWindow.vala:1074 src/MainWindow.vala:1083
 msgid "Reset Database"
 msgstr "データベースをリセット"
 
@@ -3654,111 +4229,125 @@ msgstr "データベースをリセット"
 msgid "Automatic backup failed"
 msgstr "自動バックアップに失敗しました"
 
-#: src/Services/BackupManager.vala:261
+#: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
 msgstr "バックアップの %s へのコピーに失敗しました"
 
-#: src/Services/BackupManager.vala:285
+#: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
 msgstr "バックアップを削除"
 
-#: src/Services/BackupManager.vala:486
+#: src/Services/BackupManager.vala:485 src/Services/BackupManager.vala:486
 msgid "Backup Successfully Imported"
 msgstr "バックアップのインポートに成功"
 
-#: src/Services/BackupManager.vala:487
+#: src/Services/BackupManager.vala:486 src/Services/BackupManager.vala:487
 msgid "Planify will restart to apply the changes"
 msgstr "変更を反映するために Planify を再起動します"
 
-#: src/Services/BackupManager.vala:490
+#: src/Services/BackupManager.vala:489 src/Services/BackupManager.vala:490
 msgid "Restart Now"
 msgstr "今すぐ再起動"
 
-#: src/Services/BackupManager.vala:504
+#: src/Services/BackupManager.vala:503 src/Services/BackupManager.vala:504
 msgid "Planify Backup Files"
 msgstr "Planify バックアップファイル"
 
+#: src/Services/Notification.vala:204 src/Services/Notification.vala:222
 #: src/Services/Notification.vala:223
 msgid "10m Snooze"
 msgstr "10 分スヌーズ"
 
+#: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 #: src/Services/Notification.vala:225
 msgid "30m Snooze"
 msgstr "30 分スヌーズ"
 
+#: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 #: src/Services/Notification.vala:227
 msgid "1h Snooze"
 msgstr "1 時間スヌーズ"
 
-#: src/Utils/TaskUtils.vala:153
+#: src/Utils/TaskUtils.vala:149 src/Utils/TaskUtils.vala:153
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
+#: src/Views/Filter.vala:120 src/Views/Filter.vala:777
 #: src/Views/Filter.vala:104 src/Views/Filter.vala:761
 msgid "All Projects"
 msgstr "すべてのプロジェクト"
 
-#: src/Views/Filter.vala:130 src/Views/Label/Label.vala:78
-#: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:121
+#: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
+#: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
 #: src/Views/Scheduled/Scheduled.vala:61 src/Views/Today.vala:93
+#: src/Views/Project/Project.vala:121 src/Views/Project/Project.vala:122
+#: src/Views/Filter.vala:130
 msgid "View Option Menu"
 msgstr "表示オプションメニュー"
 
-#: src/Views/Filter.vala:191 src/Views/Filter.vala:752
+#: src/Views/Filter.vala:207 src/Views/Filter.vala:768
+#: src/Views/Label/Label.vala:152 src/Views/Label/Label.vala:280
+#: src/Views/Project/Board.vala:121 src/Views/Project/List.vala:117
+#: src/Views/Today.vala:311 src/Views/Filter.vala:191 src/Views/Filter.vala:752
 #: src/Views/Label/Label.vala:136 src/Views/Label/Label.vala:264
 #: src/Views/Project/Board.vala:114 src/Views/Project/List.vala:106
 #: src/Views/Today.vala:277
 msgid "Add Some Tasks"
 msgstr "何かタスクを追加しましょう"
 
-#: src/Views/Filter.vala:192 src/Views/Filter.vala:753
+#: src/Views/Filter.vala:208 src/Views/Filter.vala:769
+#: src/Views/Label/Label.vala:153 src/Views/Label/Label.vala:281
+#: src/Views/Project/Board.vala:122 src/Views/Project/List.vala:118
+#: src/Views/Today.vala:312 src/Views/Filter.vala:192 src/Views/Filter.vala:753
 #: src/Views/Label/Label.vala:137 src/Views/Label/Label.vala:265
 #: src/Views/Project/Board.vala:115 src/Views/Project/List.vala:107
 #: src/Views/Today.vala:278
 msgid "Press 'a' to create a new task"
 msgstr "新しいタスクを作成するには 'a' を押してください"
 
-#: src/Views/Filter.vala:528
+#: src/Views/Filter.vala:544 src/Views/Filter.vala:528
 msgid "tasks"
 msgstr "タスク"
 
-#: src/Views/Filter.vala:743
+#: src/Views/Filter.vala:759 src/Views/Filter.vala:743
 msgid "No completed tasks"
 msgstr "実行済みのタスクなし"
 
-#: src/Views/Filter.vala:744
+#: src/Views/Filter.vala:760 src/Views/Filter.vala:744
 msgid "No tasks found for the selected projects"
 msgstr "選択されたプロジェクトにタスクが見つかりませんでした"
 
-#: src/Views/Filter.vala:746
+#: src/Views/Filter.vala:762 src/Views/Filter.vala:746
 msgid "All tasks completed!"
 msgstr "すべてのタスクを完了しました!"
 
-#: src/Views/Filter.vala:747
+#: src/Views/Filter.vala:763 src/Views/Filter.vala:747
 msgid "Great job, nothing left to do 🎉"
 msgstr "おめでとうございます、残タスクはありません 🎉"
 
+#: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 #: src/Views/Filter.vala:749 src/Views/Label/Label.vala:261
 msgid "No tasks found"
 msgstr "タスクが見つかりませんでした"
 
+#: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 #: src/Views/Filter.vala:750 src/Views/Label/Label.vala:262
 msgid "No tasks match the selected filters"
 msgstr "選択されたフィルターに一致するタスクがありません"
 
-#: src/Views/Filter.vala:763
+#: src/Views/Filter.vala:779 src/Views/Filter.vala:763
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
 msgstr[0] "%d 個のプロジェクト"
 
-#: src/Views/Filter.vala:792
+#: src/Views/Filter.vala:808 src/Views/Filter.vala:792
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "実行済みタスクを削除"
 
-#: src/Views/Filter.vala:797
+#: src/Views/Filter.vala:813 src/Views/Filter.vala:797
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -3773,133 +4362,137 @@ msgstr ""
 msgid "All labels are hidden by the filter"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:136
+#: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:136
 msgid "Only Active Projects"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:137
+#: src/Views/Label/Labels.vala:150 src/Views/Label/Labels.vala:137
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 
-#: src/Views/Label/Labels.vala:141
-msgid "Remove Unused Labels…"
-msgstr ""
-
-#: src/Views/Label/Labels.vala:220
-msgid "No unused labels"
-msgstr ""
-
-#: src/Views/Label/Labels.vala:227
-msgid ""
-"These labels aren't used by any task, including completed tasks. The "
-"selected ones will be deleted. This can not be undone"
-msgstr ""
-
-#: src/Views/Label/Labels.vala:238
-msgid "Remove"
-msgstr ""
-
-#: src/Views/Label/Labels.vala:265
-#, c-format
-msgid "%d label removed"
-msgid_plural "%d labels removed"
-msgstr[0] ""
-
-#: src/Views/Label/Labels.vala:285
-#, c-format
-msgid "Remove %d Unused Label?"
-msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
-
-#: src/Views/Label/Labels.vala:286
-msgid "Remove Unused Labels?"
-msgstr ""
-
+#: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 #: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:72
 msgid "Note"
 msgstr "メモ"
 
-#: src/Views/Project/Board.vala:114
+#: src/Views/Project/Board.vala:121 src/Views/Project/Board.vala:114
 msgid "No Sections Yet"
 msgstr "まだセクションはありません"
 
-#: src/Views/Project/Board.vala:115
+#: src/Views/Project/Board.vala:122 src/Views/Project/Board.vala:115
 msgid "Create a section to start adding tasks to this board"
 msgstr ""
 
-#: src/Views/Project/Board.vala:320
+#: src/Views/Project/Board.vala:327 src/Views/Project/Board.vala:320
 msgid "Schedule"
 msgstr "スケジュール"
 
+#: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:401
 #: src/Views/Project/Board.vala:358 src/Views/Project/List.vala:390
 msgid "When?"
 msgstr "いつ?"
 
-#: src/Views/Project/List.vala:111
+#: src/Views/Project/List.vala:122 src/Views/Project/List.vala:111
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr ""
 
-#: src/Views/Project/Project.vala:96
+#: src/Views/Project/Project.vala:94 src/Views/Project/Project.vala:96
+#: src/Views/Project/Project.vala:97
 msgid "Project Actions"
 msgstr "プロジェクトのアクション"
 
-#: src/Views/Project/Project.vala:278
+#: src/Views/Project/Project.vala:262 src/Views/Project/Project.vala:281
+#: src/Views/Project/Project.vala:309 src/Views/Project/Project.vala:322
+#: src/Views/Project/Project.vala:279 src/Views/Project/Project.vala:278
 msgid "New Task"
 msgstr "新しいタスク"
 
-#: src/Views/Project/Project.vala:386
+#: src/Views/Project/Project.vala:370 src/Views/Project/Project.vala:389
+#: src/Views/Project/Project.vala:417 src/Views/Project/Project.vala:430
+#: src/Views/Project/Project.vala:387 src/Views/Project/Project.vala:386
 msgid "Add a section first to create tasks in this board"
 msgstr ""
 
+#: src/Views/Project/Project.vala:402 src/Views/Project/Project.vala:434
+#: src/Views/Project/Project.vala:421 src/Views/Project/Project.vala:453
+#: src/Views/Project/Project.vala:449 src/Views/Project/Project.vala:481
+#: src/Views/Project/Project.vala:462 src/Views/Project/Project.vala:494
+#: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:451
 #: src/Views/Project/Project.vala:418 src/Views/Project/Project.vala:450
 msgid "Project Deadline"
 msgstr "プロジェクトの期日"
 
-#: src/Views/Project/Project.vala:423
+#: src/Views/Project/Project.vala:407 src/Views/Project/Project.vala:426
+#: src/Views/Project/Project.vala:454 src/Views/Project/Project.vala:467
+#: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:423
 msgid "Select"
 msgstr "選択"
 
-#: src/Views/Project/Project.vala:424
+#: src/Views/Project/Project.vala:408 src/Views/Project/Project.vala:427
+#: src/Views/Project/Project.vala:455 src/Views/Project/Project.vala:468
+#: src/Views/Project/Project.vala:425 src/Views/Project/Project.vala:424
 msgid "Paste"
 msgstr "貼り付け"
 
+#: src/Views/Project/Project.vala:409 src/Views/Project/Project.vala:528
+#: src/Views/Project/Project.vala:428 src/Views/Project/Project.vala:547
+#: src/Views/Project/Project.vala:456 src/Views/Project/Project.vala:575
+#: src/Views/Project/Project.vala:469 src/Views/Project/Project.vala:588
+#: src/Views/Project/Project.vala:426 src/Views/Project/Project.vala:545
 #: src/Views/Project/Project.vala:425 src/Views/Project/Project.vala:544
 msgid "Expand All"
 msgstr "すべて展開"
 
-#: src/Views/Project/Project.vala:548
+#: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
+#: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:592
+#: src/Views/Project/Project.vala:549 src/Views/Project/Project.vala:548
 msgid "Collapse All"
 msgstr "すべてしまう"
 
-#: src/Views/Project/Project.vala:599
+#: src/Views/Project/Project.vala:583 src/Views/Project/Project.vala:602
+#: src/Views/Project/Project.vala:630 src/Views/Project/Project.vala:643
+#: src/Views/Project/Project.vala:600 src/Views/Project/Project.vala:599
 msgid "List"
 msgstr "リスト"
 
-#: src/Views/Project/Project.vala:605
+#: src/Views/Project/Project.vala:589 src/Views/Project/Project.vala:608
+#: src/Views/Project/Project.vala:636 src/Views/Project/Project.vala:649
+#: src/Views/Project/Project.vala:606 src/Views/Project/Project.vala:605
 msgid "Board"
 msgstr "ボード"
 
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:604 src/Views/Project/Project.vala:623
+#: src/Views/Project/Project.vala:651 src/Views/Project/Project.vala:664
+#: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:620
 msgid "Custom sort order"
 msgstr "カスタマイズした並び順"
 
+#: src/Views/Project/Project.vala:662 src/Views/Today.vala:917
+#: src/Views/Project/Project.vala:681 src/Views/Project/Project.vala:709
+#: src/Views/Project/Project.vala:722 src/Views/Project/Project.vala:679
 #: src/Views/Project/Project.vala:678 src/Views/Today.vala:883
 msgid "Show Completed"
 msgstr "実行済みを表示"
 
+#: src/Views/Project/Project.vala:663 src/Views/Today.vala:918
+#: src/Views/Project/Project.vala:682 src/Views/Project/Project.vala:710
+#: src/Views/Project/Project.vala:723 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:679 src/Views/Today.vala:884
 msgid "Display completed tasks in the list"
 msgstr "リストに実行済みのタスクを表示します"
 
-#: src/Views/Project/Project.vala:685
+#: src/Views/Project/Project.vala:669 src/Views/Project/Project.vala:688
+#: src/Views/Project/Project.vala:716 src/Views/Project/Project.vala:729
+#: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:685
 msgid "Search completed tasks"
 msgstr "実行済みのタスクを検索"
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:154
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:169
+#: src/Views/Today.vala:154
 msgid "Reschedule"
 msgstr "再スケジュール"
 
-#: src/Views/Today.vala:868
+#: src/Views/Today.vala:902 src/Views/Today.vala:868
 msgid "Me"
 msgstr "自分"
 
@@ -3973,14 +4566,6 @@ msgstr ""
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
 msgstr "ファイルを読み出せません"
-
-#: src/Widgets/ColorPickerRow.vala:108
-msgid "Custom Color…"
-msgstr ""
-
-#: src/Widgets/ColorPickerRow.vala:178
-msgid "Custom Color"
-msgstr ""
 
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:130 src/Widgets/SubItems.vala:94
@@ -4062,173 +4647,145 @@ msgid ""
 "Proceed at your own risk"
 msgstr ""
 
+#: src/Widgets/ItemChangeHistoryRow.vala:48
+msgid "Task uncompleted"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:52
+msgid "Task moved to project"
+msgstr "タスクをプロジェクトに移動しました"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:53
 #: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "不明なプロジェクト"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#, c-format
-msgid "Created in %s"
-msgstr ""
+#: src/Widgets/ItemChangeHistoryRow.vala:56
+msgid "Unknown"
+msgstr "不明"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-msgid "Created"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:176
-#: src/Widgets/ItemChangeHistoryRow.vala:177
-#: src/Widgets/ItemChangeHistoryRow.vala:221
-#: src/Widgets/ItemChangeHistoryRow.vala:222
-#, c-format
-msgid "%s the task"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:177
-msgid "Reopened"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:182
-#: src/Widgets/ItemChangeHistoryRow.vala:187
-#, c-format
-msgid "Edited the %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:182
-msgid "title"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:187
-msgid "description"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:192
-#: src/Widgets/ItemChangeHistoryRow.vala:208
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-#: src/Widgets/ItemChangeHistoryRow.vala:217
-#, c-format
-msgid "Changed the %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:201
-#, c-format
-msgid "Made the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:201
-msgid "repeat"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:203
-#, c-format
-msgid "Stopped the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:205
-#, c-format
-msgid "Changed how the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:205
-msgid "repeats"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:208
-msgid "due date"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-msgid "deadline"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:217
-msgid "priority"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:221
-msgid "Pinned"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:222
-msgid "Unpinned"
-msgstr ""
-
+#: src/Widgets/ItemChangeHistoryRow.vala:59
 #: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "不明なセクション"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:245
-msgid "No longer a subtask"
-msgstr ""
+#: src/Widgets/ItemChangeHistoryRow.vala:63
+msgid "Task moved to"
+msgstr "タスクを次に移動しました"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:249
-#, c-format
-msgid "Made a subtask of %s"
-msgstr ""
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#: src/Widgets/ItemChangeHistoryRow.vala:199
+msgid "See more"
+msgstr "もっと見る"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:249
-msgid "Unknown task"
-msgstr "不明なタスク"
+#: src/Widgets/ItemChangeHistoryRow.vala:199
+msgid "See less"
+msgstr "少なく表示"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:345
-msgid "No deadline"
-msgstr "期日なし"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:359
-msgid "No labels"
-msgstr "ラベルなし"
-
+#: src/Widgets/ItemChangeHistoryRow.vala:276
 #: src/Widgets/ItemChangeHistoryRow.vala:406
 #: src/Widgets/ItemChangeHistoryRow.vala:416
 msgid "Empty"
 msgstr "空"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:426
-#: src/Widgets/ItemChangeHistoryRow.vala:453
-msgid "Show All"
+#: src/Widgets/ItemChangeHistoryRow.vala:290
+msgid "No priority"
+msgstr "優先度なし"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:298
+#: src/Widgets/ItemChangeHistoryRow.vala:359
+msgid "No labels"
+msgstr "ラベルなし"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:303
+msgid "Not pinned"
+msgstr "ピン止めされていません"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:304
+#: src/Widgets/ItemChangeHistoryRow.vala:305
+msgid "Pin: Active"
 msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:453
-msgid "Show Less"
+#: src/Widgets/ItemChangeHistoryRow.vala:304
+#: src/Widgets/ItemChangeHistoryRow.vala:305
+msgid "Pin: Inactive"
 msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:308
+#: src/Widgets/ItemChangeHistoryRow.vala:345
+msgid "No deadline"
+msgstr "期日なし"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:319
+msgid "No parent"
+msgstr "親タスクなし"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:322
+#: src/Widgets/ItemChangeHistoryRow.vala:326
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+msgid "Unknown task"
+msgstr "不明なタスク"
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
 msgstr ""
 
+#: src/Widgets/MultiSelectToolbar.vala:74
+#: src/Widgets/MultiSelectToolbar.vala:80
 #: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr "プロジェクトに移動"
 
+#: src/Widgets/MultiSelectToolbar.vala:336
+#: src/Widgets/MultiSelectToolbar.vala:342
+#: src/Widgets/MultiSelectToolbar.vala:343
 #: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr "実行済みとしてマーク"
 
+#: src/Widgets/MultiSelectToolbar.vala:382
+#: src/Widgets/MultiSelectToolbar.vala:383
 #: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d 項目のタスクをクリップボードにコピーしました"
 
+#: src/Widgets/MultiSelectToolbar.vala:393
+#: src/Widgets/MultiSelectToolbar.vala:442
+#: src/Widgets/MultiSelectToolbar.vala:443
 #: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr "ToDo を削除"
 
+#: src/Widgets/MultiSelectToolbar.vala:394
+#: src/Widgets/MultiSelectToolbar.vala:443
+#: src/Widgets/MultiSelectToolbar.vala:444
 #: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr "この ToDo を削除してもよろしいですか?"
 
+#: src/Widgets/MultiSelectToolbar.vala:397
+#: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:447
 #: src/Widgets/MultiSelectToolbar.vala:449
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d 項目の ToDo を削除"
 
+#: src/Widgets/MultiSelectToolbar.vala:403
+#: src/Widgets/MultiSelectToolbar.vala:452
+#: src/Widgets/MultiSelectToolbar.vala:453
 #: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "%d 項目の ToDo を削除してもよろしいですか?"
 
+#: src/Widgets/MultiSelectToolbar.vala:521
+#: src/Widgets/MultiSelectToolbar.vala:567
+#: src/Widgets/MultiSelectToolbar.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:588
 #, c-format
 msgid "%d task moved to %s"
@@ -4338,20 +4895,302 @@ msgctxt "shortcut window"
 msgid "Create a New Section in a Project"
 msgstr "プロジェクトに新しいセクションを作成する"
 
+#: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
+#: data/resources/ui/shortcuts.ui:93 data/resources/ui/shortcuts.ui:99
+#: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:129
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "検索"
+
+#: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
+#: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:103
+#: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:133
+msgctxt "shortcut window"
+msgid "Open Quick Find"
+msgstr "クイック検索を開く"
+
+#: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
+#: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:111
+#: data/resources/ui/shortcuts.ui:117 data/resources/ui/shortcuts.ui:141
+msgctxt "shortcut window"
+msgid "Control Windows"
+msgstr "ウィンドウの管理"
+
+#: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:115
+#: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:145
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "終了する"
+
+#: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
+#: data/resources/ui/shortcuts.ui:116 data/resources/ui/shortcuts.ui:122
+#: data/resources/ui/shortcuts.ui:128 data/resources/ui/shortcuts.ui:134
+#: data/resources/ui/shortcuts.ui:158
+msgctxt "shortcut window"
+msgid "Open Preferences"
+msgstr "設定を開く"
+
+#: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
+#: data/resources/ui/shortcuts.ui:123 data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135 data/resources/ui/shortcuts.ui:141
+#: data/resources/ui/shortcuts.ui:165
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr "サイドバーを表示/非表示"
+
+#: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
+#: data/resources/ui/shortcuts.ui:130 data/resources/ui/shortcuts.ui:136
+#: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:172
+msgctxt "shortcut window"
+msgid "Open Keyboard Shortcuts"
+msgstr "キーボードショートカットを開く"
+
+#: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
+#: data/resources/ui/shortcuts.ui:138 data/resources/ui/shortcuts.ui:144
+#: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:180
+msgctxt "shortcut window"
+msgid "Navigate"
+msgstr "表示"
+
+#: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
+#: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
+#: data/resources/ui/shortcuts.ui:154 data/resources/ui/shortcuts.ui:160
+#: data/resources/ui/shortcuts.ui:184
+msgctxt "shortcut window"
+msgid "Open Homepage"
+msgstr "ホーム画面を開く"
+
+#: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
+#: data/resources/ui/shortcuts.ui:149 data/resources/ui/shortcuts.ui:155
+#: data/resources/ui/shortcuts.ui:161 data/resources/ui/shortcuts.ui:167
+#: data/resources/ui/shortcuts.ui:191
+msgctxt "shortcut window"
+msgid "Open Inbox"
+msgstr "受信ボックスを開く"
+
+#: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
+#: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
+#: data/resources/ui/shortcuts.ui:168 data/resources/ui/shortcuts.ui:174
+#: data/resources/ui/shortcuts.ui:198
+msgctxt "shortcut window"
+msgid "Open Today"
+msgstr "“今日”を開く"
+
+#: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
+#: data/resources/ui/shortcuts.ui:163 data/resources/ui/shortcuts.ui:169
+#: data/resources/ui/shortcuts.ui:175 data/resources/ui/shortcuts.ui:181
+#: data/resources/ui/shortcuts.ui:205
+msgctxt "shortcut window"
+msgid "Open Scheduled"
+msgstr "“日時設定あり”を開く"
+
+#: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
+#: data/resources/ui/shortcuts.ui:170 data/resources/ui/shortcuts.ui:176
+#: data/resources/ui/shortcuts.ui:182 data/resources/ui/shortcuts.ui:188
+#: data/resources/ui/shortcuts.ui:212
+msgctxt "shortcut window"
+msgid "Open Labels"
+msgstr "“ラベル”を開く"
+
+#: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
+#: data/resources/ui/shortcuts.ui:177 data/resources/ui/shortcuts.ui:183
+#: data/resources/ui/shortcuts.ui:189 data/resources/ui/shortcuts.ui:195
+#: data/resources/ui/shortcuts.ui:219
+msgctxt "shortcut window"
+msgid "Open Pinboard"
+msgstr "ピン止めを開く"
+
+#: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
+#: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
+#: data/resources/ui/shortcuts.ui:196 data/resources/ui/shortcuts.ui:202
+#: data/resources/ui/shortcuts.ui:226
+msgctxt "shortcut window"
+msgid "Open the Nth Project"
+msgstr "n 番目のプロジェクトを開く"
+
+#: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
+#: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
+#: data/resources/ui/shortcuts.ui:203 data/resources/ui/shortcuts.ui:209
+#: data/resources/ui/shortcuts.ui:233
+msgctxt "shortcut window"
+msgid "Open Next Project"
+msgstr "次のプロジェクトを開く"
+
+#: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
+#: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
+#: data/resources/ui/shortcuts.ui:210 data/resources/ui/shortcuts.ui:216
+#: data/resources/ui/shortcuts.ui:240
+msgctxt "shortcut window"
+msgid "Open Previous Project"
+msgstr "前のプロジェクトを開く"
+
+#: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
+msgid ""
+"Activate this setting so that Planify automatically synchronizes with your "
+"account every 15 minutes"
+msgstr ""
+"この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期します"
+
+#: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
+#: src/Dialogs/Preferences/Pages/General.vala:163
+msgid "System"
+msgstr "システム"
+
+#: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Adwaita"
+msgstr "Adwaita"
+
+#: core/Utils/Util.vala:230
+msgid "Planify Blue"
+msgstr "Planify ブルー"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:74
+msgid "Style"
+msgstr "スタイル"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:94
+msgid "Colors"
+msgstr "カラー"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:97
+msgid "Dark Gray"
+msgstr "ダークグレー"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:114
+msgid "Planify's light and dark colors"
+msgstr "Planify 独自のライト/ダークカラー"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:120
+msgid "Standard GNOME colors"
+msgstr "標準的な GNOME カラー"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:340
+msgid "Pink"
+msgstr "桃"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:342
+msgid "Purple"
+msgstr "紫"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:344
+msgid "Slate"
+msgstr "青灰"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:383
+msgid "Your system is using the dark style"
+msgstr "お使いのシステムはダークスタイルを使用しています"
+
+#: src/Dialogs/Preferences/Pages/Appearance.vala:384
+msgid "Your system is using the light style"
+msgstr "お使いのシステムはライトスタイルを使用しています"
+
+#: src/Dialogs/Preferences/Pages/General.vala:88
+msgid "Task Details"
+msgstr "タスクの詳細"
+
+#: src/Dialogs/Preferences/Pages/General.vala:121
+msgid "Remind Me"
+msgstr "リマインド時刻"
+
+#: src/Dialogs/Preferences/Pages/General.vala:132
+msgid "Automatic Reminders"
+msgstr "自動リマインド"
+
+#: src/Dialogs/Preferences/Pages/General.vala:133
+msgid "Add a reminder before the task’s due time by default"
+msgstr "デフォルトでタスクの期限が来る前にリマインダーを追加します"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:80
+#: src/Dialogs/Preferences/PreferencesWindow.vala:88
+msgid "Tasks, reminders, dates and system"
+msgstr "タスク、リマインダー、日付、およびシステム"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:136
+msgid "Add tasks from anywhere"
+msgstr "タスクを思い付いた時に追加します"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:147
+msgid "Back up or migrate from Planner"
+msgstr "バックアップしたり、Planner から移行したりします"
+
+#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#, c-format
+msgid "%d account connected"
+msgid_plural "%d accounts connected"
+msgstr[0] "%d 件のアカウントが接続済み"
+
+#: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
+#: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
+#: data/resources/ui/shortcuts.ui:85
+msgctxt "shortcut window"
+msgid "Select All Tasks in a Project"
+msgstr "プロジェクト内のすべてのタスクを選択する"
+
+#: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
+#: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
+msgctxt "shortcut window"
+msgid "Delete the Focused Task"
+msgstr "フォーカスしたタスクを削除する"
+
+#: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
+#: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
+msgctxt "shortcut window"
+msgid "Selected Tasks"
+msgstr "選択したタスク"
+
+#: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
+#: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
+msgctxt "shortcut window"
+msgid "Complete"
+msgstr "実行済みにする"
+
+#: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
+#: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
+msgctxt "shortcut window"
+msgid "Schedule for Today"
+msgstr "今日のタスクにする"
+
+#: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
+#: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
+msgctxt "shortcut window"
+msgid "Set Priority"
+msgstr "優先度を設定する"
+
+#: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
+#: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
+msgctxt "shortcut window"
+msgid "Delete"
+msgstr "削除する"
+
+#: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
+#: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
+msgctxt "shortcut window"
+msgid "Cancel Selection"
+msgstr "選択をキャンセルする"
+
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "最後の削除を元に戻す"
+
+#: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
+#: data/resources/ui/shortcuts.ui:151
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "ウィンドウを閉じる"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "フォーカスしたタスクを上または下に移動する"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "プロジェクト内でタスク間を移動する"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
@@ -4361,243 +5200,190 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "フォーカスしたタスクを開く"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
+msgstr "フォーカスしたタスクを実行済みにする"
+
+#: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
+msgid "Remove Unused Labels…"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:79
-msgctxt "shortcut window"
-msgid "Delete the Focused Task"
+#: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
+msgid "No unused labels"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:85
-msgctxt "shortcut window"
-msgid "Select All Tasks in a Project"
+#: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
+msgid ""
+"These labels aren't used by any task, including completed tasks. The "
+"selected ones will be deleted. This can not be undone"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:93
-msgctxt "shortcut window"
-msgid "Selected Tasks"
+#: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
+msgid "Remove"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:97
-msgctxt "shortcut window"
-msgid "Complete"
+#: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
+#, c-format
+msgid "%d label removed"
+msgid_plural "%d labels removed"
+msgstr[0] ""
+
+#: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
+#, c-format
+msgid "Remove %d Unused Label?"
+msgid_plural "Remove %d Unused Labels?"
+msgstr[0] ""
+
+#: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
+msgid "Remove Unused Labels?"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:103
-msgctxt "shortcut window"
-msgid "Schedule for Today"
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:109
-msgctxt "shortcut window"
-msgid "Set Priority"
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:115
-msgctxt "shortcut window"
-msgid "Delete"
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:121
-msgctxt "shortcut window"
-msgid "Cancel Selection"
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:129
-msgctxt "shortcut window"
-msgid "Search"
-msgstr "検索"
-
-#: data/resources/ui/shortcuts.ui:133
-msgctxt "shortcut window"
-msgid "Open Quick Find"
-msgstr "クイック検索を開く"
-
-#: data/resources/ui/shortcuts.ui:141
-msgctxt "shortcut window"
-msgid "Control Windows"
-msgstr "ウィンドウの管理"
-
-#: data/resources/ui/shortcuts.ui:145
-msgctxt "shortcut window"
-msgid "Quit"
-msgstr "終了する"
-
-#: data/resources/ui/shortcuts.ui:151
-msgctxt "shortcut window"
-msgid "Close Window"
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:158
-msgctxt "shortcut window"
-msgid "Open Preferences"
-msgstr "設定を開く"
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
 
-#: data/resources/ui/shortcuts.ui:165
-msgctxt "shortcut window"
-msgid "Toggle Sidebar"
-msgstr "サイドバーを表示/非表示"
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:172
-msgctxt "shortcut window"
-msgid "Open Keyboard Shortcuts"
-msgstr "キーボードショートカットを開く"
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:180
-msgctxt "shortcut window"
-msgid "Navigate"
-msgstr "表示"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:184
-msgctxt "shortcut window"
-msgid "Open Homepage"
-msgstr "ホーム画面を開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:191
-msgctxt "shortcut window"
-msgid "Open Inbox"
-msgstr "受信ボックスを開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:198
-msgctxt "shortcut window"
-msgid "Open Today"
-msgstr "“今日”を開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:205
-msgctxt "shortcut window"
-msgid "Open Scheduled"
-msgstr "“日時設定あり”を開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:212
-msgctxt "shortcut window"
-msgid "Open Labels"
-msgstr "“ラベル”を開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:219
-msgctxt "shortcut window"
-msgid "Open Pinboard"
-msgstr "ピン止めを開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:226
-msgctxt "shortcut window"
-msgid "Open the Nth Project"
-msgstr "n 番目のプロジェクトを開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:233
-msgctxt "shortcut window"
-msgid "Open Next Project"
-msgstr "次のプロジェクトを開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
 
-#: data/resources/ui/shortcuts.ui:240
-msgctxt "shortcut window"
-msgid "Open Previous Project"
-msgstr "前のプロジェクトを開く"
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
 
-#~ msgid "Added at"
-#~ msgstr "追加日時"
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
 
-#~ msgid "Not available"
-#~ msgstr "利用不可"
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
 
-#~ msgid "Updated at"
-#~ msgstr "更新日時"
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
 
-#~ msgid "Task moved to project"
-#~ msgstr "タスクをプロジェクトに移動しました"
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
 
-#~ msgid "Unknown"
-#~ msgstr "不明"
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
 
-#~ msgid "Task moved to"
-#~ msgstr "タスクを次に移動しました"
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
 
-#~ msgid "See more"
-#~ msgstr "もっと見る"
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr ""
 
-#~ msgid "See less"
-#~ msgstr "少なく表示"
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
 
-#~ msgid "No priority"
-#~ msgstr "優先度なし"
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
 
-#~ msgid "Not pinned"
-#~ msgstr "ピン止めされていません"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
 
-#~ msgid "No parent"
-#~ msgstr "親タスクなし"
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
 
-#~ msgid ""
-#~ "Activate this setting so that Planify automatically synchronizes with "
-#~ "your account account every 15 minutes"
-#~ msgstr ""
-#~ "この設定を有効にすると、Planify は15 分ごとに自動的にアカウントと同期しま"
-#~ "す"
-
-#~ msgid "Use System Settings"
-#~ msgstr "システム設定を使う"
-
-#~ msgid "Select theme"
-#~ msgstr "テーマを選択"
-
-#~ msgid "Use Adwaita Colors"
-#~ msgstr "Adwaita カラーを使う"
-
-#~ msgid "Use the standard GNOME colors in light and dark mode"
-#~ msgstr "ライトモードとダークモードにおいて、GNOME の標準色を使用します"
-
-#~ msgid "Light Style"
-#~ msgstr "ライトスタイル"
-
-#~ msgid "Clean light theme"
-#~ msgstr "クリーンな明るいテーマ"
-
-#~ msgid "Dark Style"
-#~ msgstr "ダークスタイル"
-
-#~ msgid "Elegant dark theme"
-#~ msgstr "エレガントな暗いテーマ"
-
-#~ msgid "Dark Blue Style"
-#~ msgstr "ダークブルースタイル"
-
-#~ msgid "Professional blue theme"
-#~ msgstr "プロフェッショナルなブルーのテーマ"
-
-#~ msgid "Custom themes are not available when using the system light theme"
-#~ msgstr "システムのライトテーマ使用時、カスタムテーマは利用できません"
-
-#~ msgid "Not available with Adwaita colors"
-#~ msgstr "Adwaita カラーでは利用できません"
-
-#~ msgid "DE Integration"
-#~ msgstr "デスクトップ環境との統合"
-
-#~ msgid "Task Settings"
-#~ msgstr "タスク設定"
-
-#~ msgid "Automatic reminders"
-#~ msgstr "自動リマインダー"
-
-#~ msgid ""
-#~ "When enabled, a reminder before the task’s due time will be added by "
-#~ "default."
-#~ msgstr ""
-#~ "有効にすると、デフォルトでタスクの期限時刻になる前にリマンダーが追加される"
-#~ "ようになります。"
-
-#~ msgid "Customize to your liking"
-#~ msgstr "好みに合わせてカスタマイズします"
-
-#~ msgid "Adding to-do's from anywhere"
-#~ msgstr "思いついたその場で ToDo を追加できます"
-
-#~ msgid "Backup or migrate from Planner."
-#~ msgstr "バックアップしたり、Planner から移行したりします。"
-
-#~ msgid "Reach Us"
-#~ msgstr "お問い合わせ"
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
+msgstr ""
