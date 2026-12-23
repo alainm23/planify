@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-23 11:52+0000\n"
+"PO-Revision-Date: 2026-12-23 12:30+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -394,7 +394,7 @@ msgstr "Repetindo"
 #: core/Objects/Filters/Repeating.vala:34
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
-msgstr "repetindo"
+msgstr "recorrência"
 
 #: core/Objects/Filters/Scheduled.vala:49
 msgid "scheduled"
@@ -6767,7 +6767,6 @@ msgstr "Tarefas selecionadas"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Complete"
 msgstr "Marcar como concluídas"
@@ -6813,13 +6812,11 @@ msgid "Move the Focused Task Up or Down"
 msgstr "Mover a tarefa em foco para cima ou para baixo"
 
 #: data/resources/ui/shortcuts.ui:55
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
 msgstr "Navegar entre as tarefas de um projeto"
 
 #: data/resources/ui/shortcuts.ui:61
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
 msgstr "Navegar entre as colunas do quadro"
@@ -6843,6 +6840,8 @@ msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
 msgstr ""
+"Algumas tarefas possuem IDs duplicados. O Planify manteve as tarefas "
+"existentes e tentará novamente na próxima sincronização."
 
 #: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
 msgid "Remove Unused Labels…"
@@ -7000,37 +6999,37 @@ msgstr "recorrência"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "data de vencimento"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "prazo"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "prioridade"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "Desafixou"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "Deixou de ser uma subtarefa"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "Tornou-se uma subtarefa de %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "Mostrar tudo"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "Mostrar menos"
 
 #, c-format
 #~ msgid "Backup files are stored in: %s"
