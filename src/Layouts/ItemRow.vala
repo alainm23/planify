@@ -2182,14 +2182,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         // Cleared now, not after the transition: an update meanwhile would rebuild signals on
         // an editor that is about to be freed.
-        var closing_editor = markdown_editor;
         markdown_editor = null;
         markdown_revealer.reveal_child = false;
 
         if (markdown_revealer.transition_duration > 0) {
+            // The old editor isn't captured, so it's still freed with the row. If the task was
+            // reopened meanwhile, the revealer already holds the new editor.
             Timeout.add (markdown_revealer.transition_duration, () => {
-                // Reopened during the transition: the revealer already holds the new editor.
-                if (markdown_revealer.child == closing_editor) {
+                if (markdown_editor == null) {
                     markdown_revealer.child = null;
                 }
 
