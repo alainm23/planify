@@ -72,6 +72,7 @@ public class Widgets.ProjectItemRow : Gtk.ListBoxRow {
             halign = END,
             popover = build_context_menu (),
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Project Actions"),
             css_classes = { "flat" }
         };
 

@@ -99,6 +99,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
             icon_name = "view-more-symbolic",
+            tooltip_text = _("More Actions"),
             popover = build_menu_popover ()
         };
 

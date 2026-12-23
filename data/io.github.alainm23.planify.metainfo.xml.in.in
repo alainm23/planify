@@ -61,6 +61,51 @@
   <url type="donation">https://useplanify.com/donate</url>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <releases>
+    <release version="4.22.0" date="2026-12-23" urgency="medium">
+      <description translate="no">
+        <p>Planify 4.22.0 lets you open views in their own windows, adds many keyboard shortcuts, redesigns the sidebar filters, the preferences and the change history, and syncs deadlines with CalDAV and Nextcloud.</p>
+        <p>Merry Christmas and happy holidays to everyone who uses and supports Planify! 🎄</p>
+        <p>New Features:</p>
+        <ul>
+          <li>Today, Scheduled, filters, labels and projects can be opened in their own window. Ctrl+W closes them.</li>
+          <li>New keyboard shortcuts: Ctrl+A selects all tasks in a project, Shift+click selects a range, Ctrl+Z undoes deleting a task, Alt+Up and Alt+Down move the focused task, and the arrow keys move between tasks.</li>
+          <li>Moving a task lets you pick a section of the destination project, also with several tasks selected.</li>
+          <li>Projects, labels and sections can use any custom color, except on Todoist.</li>
+          <li>Deadlines on CalDAV and Nextcloud tasks now sync with the server.</li>
+          <li>Tasks added or edited with planify-cli are sent to the server and show up in the open window right away.</li>
+          <li>Quick Add removes a detected date from the task title, so "Buy milk tomorrow" becomes "Buy milk", and now recognizes weekdays such as "next monday at 3pm".</li>
+          <li>New "Remove Unused Labels" action in the Labels view.</li>
+          <li>Clicking a reminder notification opens its task.</li>
+        </ul>
+        <p>Improvements:</p>
+        <ul>
+          <li>Redesigned sidebar filters. Overdue tasks are shown apart from Today's count.</li>
+          <li>Redesigned change history, shown as a timeline with filters and the words that changed in titles and descriptions.</li>
+          <li>Redesigned Appearance page, with style and colors as separate choices.</li>
+          <li>General and Task Settings are merged into one General page.</li>
+          <li>Simpler Labels view, with the menu on right-click.</li>
+          <li>Task rows show as many labels as fit, and label text is easier to read in both light and dark mode.</li>
+          <li>The Move dialog shows task counts, indents subprojects and marks where the task is now.</li>
+          <li>Quick Add gives a short bounce when a task is added and it stays open.</li>
+          <li>Better layout in narrow windows.</li>
+          <li>Faster loading and less memory use with many tasks.</li>
+        </ul>
+        <p>Fixes:</p>
+        <ul>
+          <li>Fixed notes on local projects not being saved after restarting Planify.</li>
+          <li>Fixed a crash when a task was updated while its description was closing.</li>
+          <li>Fixed nesting a project as a subproject on Todoist.</li>
+          <li>Fixed menus growing faster than the rest of the window with a custom font size.</li>
+          <li>Fixed label capitalization changes made in another CalDAV client being ignored.</li>
+          <li>Fixed selected subtasks being detached from their parent when moved together.</li>
+          <li>Fixed the selection circle on board cards not toggling in multi-select.</li>
+          <li>Fixed completing a task not being recorded in its change history.</li>
+          <li>Fixed an automatic backup being listed twice.</li>
+          <li>Several CalDAV sync fixes for subtasks, reminders and conflicting tasks.</li>
+          <li>Updated translations.</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.21.3" date="2026-12-08" urgency="high">
       <description translate="no">
         <p>Planify 4.21.3 fixes data loss when restoring a backup, a crash after deleting all data, and reminders that didn't show up after the computer woke up.</p>
@@ -1179,6 +1224,14 @@
   <content_rating type="oars-1.1">
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
   <custom>
     <value key="x-appcenter-color-primary">#ffffff</value>
     <value key="x-appcenter-color-primary-text">#000000</value>

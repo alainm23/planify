@@ -93,7 +93,8 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
 
         var add_button = new Gtk.Button.from_icon_name ("plus-large-symbolic") {
             valign = Gtk.Align.CENTER,
-            css_classes = { "flat", "header-item-button" }
+            css_classes = { "flat", "header-item-button" },
+            tooltip_text = _("Add Project")
         };
 
         group.add_widget_end (add_button);
