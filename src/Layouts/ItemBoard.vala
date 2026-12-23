@@ -168,8 +168,13 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             valign = Gtk.Align.START,
             halign = Gtk.Align.END,
             vexpand = true,
+            can_target = false,
             child = hide_loading_button
         };
+        
+        signals_map[hide_loading_revealer.notify["reveal-child"].connect (() => {
+            hide_loading_revealer.can_target = hide_loading_revealer.reveal_child;
+        })] = hide_loading_revealer;
 
         select_checkbutton = new Gtk.CheckButton () {
             valign = Gtk.Align.CENTER,
