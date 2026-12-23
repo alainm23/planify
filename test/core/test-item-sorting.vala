@@ -172,6 +172,17 @@ namespace Planify.Tests.ItemSorting {
         }
     }
 
+    void test_sorts_numbers_in_names_by_value () {
+        var task_2 = make_item (null, 1, "", "Task 2");
+        var task_10 = make_item (null, 1, "", "Task 10");
+        assert_cmpint (Util.get_default ().set_item_sort_func (task_2, task_10, SortedByType.NAME, SortOrderType.ASC),
+                       CompareOperator.LT, 0);
+
+        task_2.content = "Task 20";
+        assert_cmpint (Util.get_default ().set_item_sort_func (task_2, task_10, SortedByType.NAME, SortOrderType.ASC),
+                       CompareOperator.GT, 0);
+    }
+
     public void register_tests () {
         Test.add_func ("/item-sorting/orders-by-priority-within-the-same-project",
                        test_orders_by_priority_within_the_same_project);
@@ -189,5 +200,7 @@ namespace Planify.Tests.ItemSorting {
                        test_sorts_an_orphaned_task_against_one_with_a_project);
         Test.add_func ("/item-sorting/returns-zero-only-when-comparing-an-item-with-itself",
                        test_returns_zero_only_when_comparing_an_item_with_itself);
+        Test.add_func ("/item-sorting/sorts-numbers-in-names-by-value",
+                       test_sorts_numbers_in_names_by_value);
     }
 }
