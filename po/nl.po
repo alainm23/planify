@@ -324,21 +324,25 @@ msgstr "Prikbord"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
 #: core/Objects/Item.vala:145 core/Objects/Item.vala:151
+#: core/Objects/Item.vala:152
 msgid "Priority 1: high"
 msgstr "Prioriteit 1: hoog"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
 #: core/Objects/Item.vala:147 core/Objects/Item.vala:153
+#: core/Objects/Item.vala:154
 msgid "Priority 2: medium"
 msgstr "Prioriteit 2: gemiddeld"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
 #: core/Objects/Item.vala:149 core/Objects/Item.vala:155
+#: core/Objects/Item.vala:156
 msgid "Priority 3: low"
 msgstr "Prioriteit 3: laag"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
 #: core/Objects/Item.vala:151 core/Objects/Item.vala:157
+#: core/Objects/Item.vala:158
 msgid "Priority 4: none"
 msgstr "Prioriteit 4: geen"
 
@@ -404,7 +408,7 @@ msgstr "aankomend"
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1273
 #: src/Views/Today.vala:193 src/Layouts/ItemBoard.vala:675
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:680
-#: src/Layouts/ItemRow.vala:1266
+#: src/Layouts/ItemRow.vala:1266 core/Utils/Datetime.vala:814
 msgid "Today"
 msgstr "Vandaag"
 
@@ -428,7 +432,7 @@ msgstr "vandaag"
 #: core/Utils/Datetime.vala:801 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemBoard.vala:678
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:683
-#: src/Layouts/ItemRow.vala:1269
+#: src/Layouts/ItemRow.vala:1269 core/Utils/Datetime.vala:816
 msgid "Tomorrow"
 msgstr "Morgen"
 
@@ -458,7 +462,7 @@ msgstr "ongelabeld"
 #: core/Objects/Item.vala:1935 core/Objects/Item.vala:1963
 #: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
-#: core/Objects/Item.vala:1972
+#: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 msgid "Deadline:"
 msgstr "Deadline:"
 
@@ -468,6 +472,7 @@ msgstr "Deadline:"
 #: core/Objects/Item.vala:1988 core/Objects/Item.vala:1991
 #: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
+#: core/Objects/Item.vala:2042
 msgid "Task copied to clipboard"
 msgstr "Taak gekopieerd naar klembord"
 
@@ -477,6 +482,7 @@ msgstr "Taak gekopieerd naar klembord"
 #: core/Objects/Item.vala:2005 core/Objects/Item.vala:2008
 #: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
 #: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
+#: core/Objects/Item.vala:2059
 msgid "iCalendar Files"
 msgstr "iCalendar Bestanden"
 
@@ -486,6 +492,7 @@ msgstr "iCalendar Bestanden"
 #: core/Objects/Item.vala:2021 core/Objects/Item.vala:2024
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
 #: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
+#: core/Objects/Item.vala:2075
 msgid "Task exported successfully"
 msgstr "Taak succesvol geëxporteerd"
 
@@ -501,7 +508,7 @@ msgstr "Taak succesvol geëxporteerd"
 #: core/Objects/Item.vala:2504 core/Objects/Item.vala:2508
 #: core/Objects/Item.vala:2491 src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
-#: src/Widgets/ItemChangeHistoryRow.vala:238
+#: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -1118,6 +1125,7 @@ msgstr ""
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
 #: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
+#: core/Utils/Datetime.vala:818
 msgid "Yesterday"
 msgstr "Gisteren"
 
@@ -1160,43 +1168,53 @@ msgid "%H:%M"
 msgstr "%U:%M"
 
 #: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
+#: core/Utils/Datetime.vala:507
 msgid "Every last day of month"
 msgstr "Elke laatste dag van de maand"
 
 #: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:508
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "Elke %d maanden (laatste dag)"
 
 #: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
+#: core/Utils/Datetime.vala:513
 msgid "Mo,"
 msgstr "Ma,"
 
 #: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
+#: core/Utils/Datetime.vala:517
 msgid "Tu,"
 msgstr "Di,"
 
 #: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
+#: core/Utils/Datetime.vala:521
 msgid "We,"
 msgstr "Wo,"
 
 #: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
+#: core/Utils/Datetime.vala:525
 msgid "Th,"
 msgstr "Do,"
 
 #: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
+#: core/Utils/Datetime.vala:529
 msgid "Fr,"
 msgstr "Vr,"
 
 #: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
+#: core/Utils/Datetime.vala:533
 msgid "Sa,"
 msgstr "Za,"
 
 #: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
+#: core/Utils/Datetime.vala:537
 msgid "Su,"
 msgstr "Zo,"
 
 #: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
+#: core/Utils/Datetime.vala:822
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
@@ -1204,6 +1222,7 @@ msgstr[0] "In %d dag"
 msgstr[1] "In %d dagen"
 
 #: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
+#: core/Utils/Datetime.vala:824
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -1212,19 +1231,23 @@ msgstr[1] "%d dagen geleden"
 
 #: core/Utils/Datetime.vala:853 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:878
+#: core/Utils/Datetime.vala:893
 msgid "%Y"
 msgstr "%Y"
 
 #: core/Utils/Datetime.vala:858 core/Utils/Datetime.vala:883
+#: core/Utils/Datetime.vala:898
 msgid "%a %Y"
 msgstr "%a %Y"
 
 #: core/Utils/Datetime.vala:861 core/Utils/Datetime.vala:886
+#: core/Utils/Datetime.vala:901
 #, c-format
 msgid "%a"
 msgstr "%a"
 
 #: core/Utils/Datetime.vala:866 core/Utils/Datetime.vala:891
+#: core/Utils/Datetime.vala:906
 #, c-format
 msgid "%b"
 msgstr "%b"

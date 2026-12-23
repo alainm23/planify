@@ -1524,7 +1524,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     public void update_deadline (GLib.DateTime ? date) {
-        item.deadline_date = date == null ? "" : date.to_string ();
+        item.set_deadline_from_picker (date);
         item.update_async ();
     }
 
