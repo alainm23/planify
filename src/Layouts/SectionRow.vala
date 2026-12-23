@@ -138,6 +138,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             halign = Gtk.Align.CENTER,
             popover = build_context_menu (),
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Section Actions"),
             css_classes = { "flat" }
         };
 

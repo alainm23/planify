@@ -83,6 +83,7 @@ public class Widgets.SectionItemRow : Gtk.ListBoxRow {
             halign = END,
             popover = build_context_menu (),
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Section Actions"),
             css_classes = { "flat" }
         };
 
