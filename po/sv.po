@@ -549,7 +549,7 @@ msgstr "Inga bilagor hittades. Lägg till filer här."
 msgid "Open"
 msgstr "Öppna"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:892
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
 msgid "Keyboard Shortcuts"
 msgstr "Kortkommandon"
 
@@ -2082,7 +2082,7 @@ msgstr "Filter"
 msgid "Right-click a label to exclude it"
 msgstr "Högerklicka på en etikett för att utesluta den"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:609
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:607
 msgid "Archived Projects"
 msgstr "Arkiverade projekt"
 
@@ -3009,7 +3009,7 @@ msgstr "Ordnad"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Du kan sortera vyerna genom att dra och släppa dem"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:891
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:889
 msgid "Preferences"
 msgstr "Inställningar"
 
@@ -3138,7 +3138,7 @@ msgstr[1] "%d uppgifter"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:880
+#: src/MainWindow.vala:878
 msgid "Summary & Productivity"
 msgstr "Sammanfattning och produktivitet"
 
@@ -3193,7 +3193,7 @@ msgstr "Produktivitet"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:959
+#: src/MainWindow.vala:957
 msgid "See More"
 msgstr "Visa mer"
 
@@ -3718,35 +3718,35 @@ msgstr "Huvudmeny"
 msgid "Open Quick Find"
 msgstr "Öppna snabbsökning"
 
-#: src/MainWindow.vala:389
+#: src/MainWindow.vala:387
 msgid "Task was modified on another device"
 msgstr "Uppgiften ändrades på en annan enhet"
 
-#: src/MainWindow.vala:391
+#: src/MainWindow.vala:389
 msgid "Sync Now"
 msgstr "Synkronisera nu"
 
-#: src/MainWindow.vala:893
+#: src/MainWindow.vala:891
 msgid "About Planify"
 msgstr "Om Planify"
 
-#: src/MainWindow.vala:956
+#: src/MainWindow.vala:954
 msgid "Oops! Something happened"
 msgstr "Hoppsan! Något hände"
 
-#: src/MainWindow.vala:1027
+#: src/MainWindow.vala:1025
 msgid "Task completed"
 msgstr "Uppgiften har slutförts"
 
-#: src/MainWindow.vala:1028
+#: src/MainWindow.vala:1026
 msgid "View"
 msgstr "Visa"
 
-#: src/MainWindow.vala:1066
+#: src/MainWindow.vala:1064
 msgid "Database Integrity Check Failed"
 msgstr "Databasens integritetskontroll misslyckades"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1065
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3768,7 +3768,7 @@ msgstr ""
 "Efter återställningen kan du läsa in en tidigare säkerhetskopia. Tack för "
 "ditt tålamod"
 
-#: src/MainWindow.vala:1069
+#: src/MainWindow.vala:1067
 msgid "Reset Database"
 msgstr "Återställ databas"
 
