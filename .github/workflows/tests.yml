@@ -36,7 +36,7 @@ jobs:
             libadwaita-devel json-glib-devel libical-devel libsecret-devel libspelling-devel \
             gtksourceview5-devel libicu-devel libportal-devel libportal-gtk4-devel \
             evolution-data-server-devel gnome-online-accounts-devel \
-            /usr/bin/dbus-run-session /usr/bin/xvfb-run /usr/bin/xauth /usr/bin/htpasswd \
+            /usr/bin/dbus-run-session /usr/bin/xvfb-run /usr/bin/xauth /usr/bin/htpasswd /usr/bin/curl \
             dejavu-sans-fonts pipx
 
       - name: Configure and build
@@ -62,6 +62,18 @@ jobs:
           filesystem_folder = /tmp/radicale/collections
           EOF
           nohup "$HOME/.local/bin/radicale" --config /tmp/radicale/config > /tmp/radicale/log 2>&1 &
+
+          # Radicale needs a moment to listen; any HTTP answer (401 without credentials) means it's up.
+          for attempt in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:5232/; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Radicale did not start:"
+          cat /tmp/radicale/log
+          exit 1
 
       - name: Run CalDAV integration tests
         env:
