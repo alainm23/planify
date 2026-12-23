@@ -276,7 +276,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
             if (first == null) {
                 first = item;
-            } else if (first.deadline_date != item.deadline_date) {
+            } else if (!first.same_deadline_day (item)) {
                 same = false;
             }
         }

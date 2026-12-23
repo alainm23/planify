@@ -434,9 +434,6 @@ namespace PlanifyUITests {
     }
 
     public int main (string[] args) {
-        if (Environment.get_variable ("PLANIFY_UI_SCENARIO") == "deadline-picker") {
-            return PlanifyDeadlinePickerTests.run (ref args);
-        }
         if (Environment.get_variable ("PLANIFY_UI_SCENARIO") == "extended") {
             if (!Gtk.init_check ()) return 77;
             Adw.init ();

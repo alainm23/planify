@@ -32,6 +32,7 @@ public class Objects.Item : Objects.BaseObject {
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
+    // Empty, a civil date (YYYY-MM-DD), or a local ISO 8601 timestamp with offset.
     public string deadline_date { get; set; default = ""; }
 
     string _section_id = "";
@@ -327,6 +328,16 @@ public class Objects.Item : Objects.BaseObject {
             }
             return _updated_datetime;
         }
+    }
+
+    // For display grouping only; serialization must compare the full value.
+    public bool same_deadline_day (Objects.Item other) {
+        if (!has_deadline || !other.has_deadline) {
+            return !has_deadline && !other.has_deadline;
+        }
+        var first = deadline_datetime;
+        var second = other.deadline_datetime;
+        return first != null && second != null && Utils.Datetime.is_same_day (first, second);
     }
 
     GLib.DateTime? _deadline_datetime;

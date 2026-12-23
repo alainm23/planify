@@ -288,6 +288,60 @@ namespace Planify.Tests.CalDAVRoundtrip {
             CompareOperator.EQ, "DUE;VALUE=DATE:20301030");
     }
 
+    private void test_deadline_display_days () {
+        var a = new Objects.Item ();
+        var b = new Objects.Item ();
+        assert_true (a.same_deadline_day (b));
+        a.deadline_date = "2099-12-17";
+        assert_false (a.same_deadline_day (b));
+        assert_false (b.same_deadline_day (a));
+        b.deadline_date = new GLib.DateTime.local (2099, 12, 17, 0, 0, 0).to_string ();
+        assert_true (a.same_deadline_day (b));
+        assert_true (b.same_deadline_day (a));
+        b.deadline_date = new GLib.DateTime.local (2099, 12, 17, 15, 30, 0).to_string ();
+        assert_true (a.same_deadline_day (b));
+        assert_true (b.same_deadline_day (a));
+        b.deadline_date = "2099-12-18";
+        assert_false (a.same_deadline_day (b));
+        a.deadline_date = "invalid";
+        assert_false (a.same_deadline_day (b));
+        b.deadline_date = "invalid";
+        assert_false (a.same_deadline_day (b));
+        b.deadline_date = "";
+        assert_false (a.same_deadline_day (b));
+    }
+
+    private void test_imported_standalone_midnight_picker () {
+        ScratchDatabase.open ();
+        var project = new Objects.Project () { id = "picker-midnight-project", backend_type = SourceType.CALDAV };
+        Services.Store.instance ().insert_project (project);
+        var item = new Objects.Item.from_vtodo (with_uid (calendar ("DUE:20991217T000000\r\n" +
+            "X-PLANIFY-DUE-IS-DEADLINE:TRUE\r\n"), "picker-midnight"),
+            "https://example.invalid/picker-midnight.ics", project.id);
+        Services.Store.instance ().insert_item (item);
+        assert_false (item.has_due);
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_null (saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
+        assert_cmpstr (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY).as_ical_string ().strip (),
+            CompareOperator.EQ, "DUE:20991217T000000");
+        assert_true (saved.as_ical_string ().contains ("X-PLANIFY-DUE-IS-DEADLINE:TRUE"));
+        item.set_deadline_from_picker (new GLib.DateTime.local (2099, 12, 17, 0, 0, 0));
+        assert_true (Services.Database.get_default ().update_item (item));
+        var reloaded = Services.Database.get_default ().get_item_by_id (item.id);
+        saved = saved_calendar (reloaded).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_null (saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
+        assert_cmpstr (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY).as_ical_string ().strip (),
+            CompareOperator.EQ, "DUE;VALUE=DATE:20991217");
+        assert_true (saved.as_ical_string ().contains ("X-PLANIFY-DUE-IS-DEADLINE:TRUE"));
+        reloaded.set_deadline_from_picker (null);
+        assert_true (Services.Database.get_default ().update_item (reloaded));
+        reloaded = Services.Database.get_default ().get_item_by_id (item.id);
+        saved = saved_calendar (reloaded).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_null (saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
+        assert_null (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+        assert_false (saved.as_ical_string ().contains ("X-PLANIFY-DUE-IS-DEADLINE"));
+    }
+
     private void test_standalone_deadline_keeps_a_skipped_civil_date () {
         if (!Test.subprocess ()) {
             Test.trap_subprocess (null, 10 * TimeSpan.SECOND, 0);
@@ -306,6 +360,8 @@ namespace Planify.Tests.CalDAVRoundtrip {
         var item = read_item (calendar (""));
         item.deadline_date = "2011-12-30";
         assert_cmpstr (item.deadline_datetime.format ("%F"), CompareOperator.EQ, "2011-12-30");
+        var other = new Objects.Item () { deadline_date = "2011-12-30" };
+        assert_true (item.same_deadline_day (other));
         var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
         assert_null (saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
         assert_cmpstr (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY).as_ical_string ().strip (),
@@ -413,6 +469,8 @@ namespace Planify.Tests.CalDAVRoundtrip {
     }
 
     public void register_tests () {
+        Test.add_func ("/core/caldav_roundtrip/deadline_display_days", test_deadline_display_days);
+        Test.add_func ("/core/caldav_roundtrip/imported_standalone_midnight_picker", test_imported_standalone_midnight_picker);
         Test.add_func ("/core/caldav_roundtrip/alarm_sync_matches_the_instant", test_alarm_sync_matches_the_instant);
         Test.add_func ("/core/caldav_roundtrip/batch_imports_absolute_reminders", test_batch_imports_absolute_reminders);
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",
