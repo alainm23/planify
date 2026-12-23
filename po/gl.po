@@ -53,6 +53,7 @@ msgstr "Tarefas"
 #: src/Layouts/ItemRow.vala:1347 src/Layouts/ItemBoard.vala:690
 #: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
 #: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:692
 msgid "Labels"
 msgstr "Etiquetas"
 
@@ -239,7 +240,8 @@ msgstr "Programada"
 #: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
 #: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
-#: src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemBoard.vala:673
+#: src/Layouts/ItemBoard.vala:686
 msgid "Pin"
 msgstr "Prender"
 
@@ -437,7 +439,7 @@ msgstr "vindeiras"
 #: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1273
 #: src/Views/Today.vala:193 src/Layouts/ItemBoard.vala:675
-#: src/Layouts/ItemRow.vala:1267
+#: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:680
 msgid "Today"
 msgstr "Hoxe"
 
@@ -463,7 +465,7 @@ msgstr "hoxe"
 #: src/Layouts/ItemRow.vala:1336 core/Utils/Datetime.vala:87
 #: core/Utils/Datetime.vala:801 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemBoard.vala:678
-#: src/Layouts/ItemRow.vala:1270
+#: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:683
 msgid "Tomorrow"
 msgstr "Mañá"
 
@@ -2629,6 +2631,7 @@ msgstr "Tarefa"
 #: src/Layouts/ItemRow.vala:1350 src/Services/Notification.vala:219
 #: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
 #: src/Layouts/ItemBoard.vala:690 src/Layouts/ItemRow.vala:1284
+#: src/Layouts/ItemBoard.vala:695
 msgid "Complete"
 msgstr "Concluída"
 
@@ -2821,6 +2824,7 @@ msgstr "Filtrar por"
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:841
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemBoard.vala:683 src/Layouts/ItemRow.vala:1277
+#: src/Layouts/ItemBoard.vala:688
 msgid "No Date"
 msgstr "Sen data"
 
@@ -4472,7 +4476,7 @@ msgstr "Proxecto engadido correctamente!"
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1432
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
 #: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 msgid "Move"
 msgstr "Mover"
 
@@ -4553,7 +4557,8 @@ msgstr "Abrir/Pechar barra lateral"
 #: src/Layouts/ItemBoard.vala:684 src/Layouts/ItemRow.vala:1266
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:160
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
-#: src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemBoard.vala:673
+#: src/Layouts/ItemBoard.vala:686
 msgid "Unpin"
 msgstr "Desprender"
 
@@ -4563,6 +4568,7 @@ msgstr "Desprender"
 #: src/Layouts/ItemBoard.vala:674 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemBoard.vala:567
 #: src/Layouts/ItemSidebarView.vala:695 src/Layouts/ItemSidebarView.vala:693
+#: src/Layouts/ItemBoard.vala:572
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Concluído: Seguinte aparición: %s"
@@ -4578,7 +4584,7 @@ msgstr "Concluído: Seguinte aparición: %s"
 #: src/Layouts/ItemRow.vala:1311 src/Layouts/ItemRow.vala:1317
 #: src/Layouts/ItemRow.vala:1349 src/Layouts/ItemBoard.vala:692
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemBoard.vala:689
-#: src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:694
 msgid "Add Subtask"
 msgstr "Engadir subtarefa"
 
@@ -4593,7 +4599,7 @@ msgstr "Engadir subtarefa"
 #: src/Layouts/ItemRow.vala:1313 src/Layouts/ItemRow.vala:1319
 #: src/Layouts/ItemRow.vala:1351 src/Layouts/ItemBoard.vala:694
 #: src/Layouts/ItemRow.vala:1291 src/Layouts/ItemBoard.vala:691
-#: src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemBoard.vala:696
 msgid "Edit"
 msgstr "Editar"
 
@@ -4629,6 +4635,7 @@ msgstr "Editar"
 #: src/Layouts/SectionRow.vala:732 src/Layouts/ItemBoard.vala:692
 #: src/Layouts/ItemRow.vala:1286 src/Layouts/ItemRow.vala:1431
 #: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
+#: src/Layouts/ItemBoard.vala:697
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -4652,6 +4659,7 @@ msgstr "Duplicar"
 #: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemBoard.vala:694
 #: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1436
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemBoard.vala:699
 msgid "Delete Task"
 msgstr "Eliminar tarefa"
 

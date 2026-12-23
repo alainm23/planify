@@ -40,7 +40,7 @@ msgstr "Uppgift"
 #: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:690
 #: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
 #: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
-#: src/Layouts/ItemRow.vala:1279
+#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemBoard.vala:692
 msgid "Labels"
 msgstr "Etiketter"
 
@@ -169,6 +169,7 @@ msgstr "Schemalagd"
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemBoard.vala:673 src/Layouts/ItemBoard.vala:686
 msgid "Pin"
 msgstr "Nål"
 
@@ -319,7 +320,7 @@ msgstr "uppkommande"
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
 #: src/Layouts/ItemBoard.vala:675 src/Layouts/ItemRow.vala:1267
-#: src/Layouts/ItemRow.vala:1265
+#: src/Layouts/ItemRow.vala:1265 src/Layouts/ItemBoard.vala:680
 msgid "Today"
 msgstr "Idag"
 
@@ -333,7 +334,7 @@ msgstr "idag"
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
 #: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1270
-#: src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:683
 msgid "Tomorrow"
 msgstr "Imorgon"
 
@@ -1924,6 +1925,7 @@ msgstr "Att göra"
 #: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
 #: src/Services/Notification.vala:219 src/Layouts/ItemBoard.vala:690
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemBoard.vala:695
 msgid "Complete"
 msgstr "Slutför"
 
@@ -2065,6 +2067,7 @@ msgstr "Filtrera efter"
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
 #: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:683
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1275
+#: src/Layouts/ItemBoard.vala:688
 msgid "No Date"
 msgstr "Inget datum"
 
@@ -3392,7 +3395,7 @@ msgstr "Projektet har lagts till!"
 #: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 msgid "Move"
 msgstr "Flytta"
 
@@ -3465,25 +3468,26 @@ msgstr "Ångra"
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemBoard.vala:673 src/Layouts/ItemBoard.vala:686
 msgid "Unpin"
 msgstr "Lossa nål"
 
 #: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
-#: src/Layouts/ItemSidebarView.vala:693
+#: src/Layouts/ItemSidebarView.vala:693 src/Layouts/ItemBoard.vala:572
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Slutförd. Nästa gång: %s"
 
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:694
 msgid "Add Subtask"
 msgstr "Lägg till deluppgift"
 
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
-#: src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:696
 msgid "Edit"
 msgstr "Redigera"
 
@@ -3495,6 +3499,7 @@ msgstr "Redigera"
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Layouts/ItemRow.vala:1284
 #: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
+#: src/Layouts/ItemBoard.vala:697
 msgid "Duplicate"
 msgstr "Duplicera"
 
@@ -3503,6 +3508,7 @@ msgstr "Duplicera"
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
 #: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemRow.vala:1286
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemBoard.vala:699
 msgid "Delete Task"
 msgstr "Ta bort uppgift"
 
