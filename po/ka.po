@@ -16,12 +16,12 @@ msgstr ""
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
-#: src/Dialogs/Preferences/Pages/Backup.vala:686
+#: src/Dialogs/Preferences/Pages/Backup.vala:687
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "პროექტები"
 
-#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:690
+#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:691
 msgid "Sections"
 msgstr "სექციები"
 
@@ -32,8 +32,8 @@ msgstr "ამოცანები"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:698 src/Layouts/ItemBoard.vala:692
-#: src/Layouts/ItemRow.vala:1279
+#: src/Dialogs/Preferences/Pages/Backup.vala:699 src/Layouts/ItemBoard.vala:692
+#: src/Layouts/ItemRow.vala:1280
 msgid "Labels"
 msgstr "ჭდეები"
 
@@ -145,7 +145,7 @@ msgid "Content"
 msgstr "შემცველობა"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:1999 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2000 src/Layouts/ItemSidebarView.vala:185
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
 msgid "Description"
 msgstr "აღწერა"
@@ -156,7 +156,7 @@ msgstr "დაგეგმილია"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
 #: src/Layouts/ItemBoard.vala:673 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemRow.vala:1259 src/Layouts/ItemRow.vala:1274
 msgid "Pin"
 msgstr "მიმაგრება"
 
@@ -227,7 +227,7 @@ msgstr "ჟურნალი"
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
 #: src/Widgets/ItemChangeHistoryRow.vala:159
-#: src/Widgets/ProjectItemRow.vala:139
+#: src/Widgets/ProjectItemRow.vala:140
 msgid "Inbox"
 msgstr "საფოსტო ყუთი"
 
@@ -299,7 +299,7 @@ msgstr "დაგეგმილია"
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:680
-#: src/Layouts/ItemRow.vala:1265 src/Layouts/ItemSortFilter.vala:83
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
 msgid "Today"
@@ -313,7 +313,7 @@ msgstr "დღეს"
 #: core/Utils/Datetime.vala:801
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:683 src/Layouts/ItemRow.vala:1268
+#: src/Layouts/ItemBoard.vala:683 src/Layouts/ItemRow.vala:1269
 msgid "Tomorrow"
 msgstr "ხვალ"
 
@@ -370,7 +370,7 @@ msgstr "%s ჭდის წაშლა"
 #: core/Objects/Section.vala:456
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:615 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "ეს ქმედება შეუქცევადია"
 
@@ -386,13 +386,13 @@ msgstr "ეს ქმედება შეუქცევადია"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
-#: src/Dialogs/Preferences/Pages/Backup.vala:769
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:618
+#: src/Dialogs/Preferences/Pages/Backup.vala:770
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:804
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:464
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Cancel"
 msgstr "გაუქმება"
 
@@ -401,11 +401,11 @@ msgstr "გაუქმება"
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
-#: src/Dialogs/Preferences/Pages/Backup.vala:526
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:290
+#: src/Dialogs/Preferences/Pages/Backup.vala:527
+#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
-#: src/Widgets/MultiSelectToolbar.vala:465
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:352
+#: src/Widgets/MultiSelectToolbar.vala:466
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -428,8 +428,8 @@ msgid "This will archive %s and all its tasks."
 msgstr "ეს დააარქივებს %s-ს და მის ყველა ამოცანას."
 
 #: core/Objects/Project.vala:1000 core/Objects/Section.vala:511
-#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:634
-#: src/Layouts/SectionRow.vala:735 src/Views/Project/Project.vala:428
+#: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
+#: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
 msgstr "არქივი"
 
@@ -473,7 +473,7 @@ msgid "Task added successfully!"
 msgstr "ამოცანის დამატება წარმატებულია!"
 
 #: core/QuickAddCore.vala:172 src/Layouts/ItemRow.vala:396
-#: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
+#: src/Layouts/ItemSidebarView.vala:124 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "გეგმის სახელი"
 
@@ -508,12 +508,12 @@ msgid "Add Reminders"
 msgstr "შემხსნებლების დამატება"
 
 #: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
-#: src/Layouts/ItemRow.vala:2076
+#: src/Layouts/ItemRow.vala:2077
 msgid "Add Attachments"
 msgstr "მიმაგრებული ფაილების დამატება"
 
-#: core/QuickAddCore.vala:359 src/Layouts/SectionBoard.vala:627
-#: src/Layouts/SectionRow.vala:728 src/Views/Scheduled/ScheduledDay.vala:157
+#: core/QuickAddCore.vala:359 src/Layouts/SectionBoard.vala:628
+#: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
 msgid "Add Task"
@@ -1200,8 +1200,8 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍️️გაგრძელების მოლოდინში"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
-#: src/Layouts/ItemRow.vala:1704 src/Layouts/ItemSidebarView.vala:597
-#: src/Widgets/MultiSelectToolbar.vala:580
+#: src/Layouts/ItemRow.vala:1705 src/Layouts/ItemSidebarView.vala:598
+#: src/Widgets/MultiSelectToolbar.vala:581
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1524,7 +1524,7 @@ msgstr "შემდეგ"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:751
-#: src/Layouts/ItemRow.vala:1361
+#: src/Layouts/ItemRow.vala:1362
 msgid "Apply"
 msgstr ""
 
@@ -1688,7 +1688,7 @@ msgstr ""
 msgid "Press Enter to create and assign it"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2009
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2010
 msgid "Task description"
 msgstr ""
 
@@ -1815,7 +1815,7 @@ msgid "To Do"
 msgstr "გასაკეთებელი"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1283
 #: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "დასრულებულია"
@@ -1937,13 +1937,13 @@ msgid "Filter By"
 msgstr "ფილტრი"
 
 #: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:688
-#: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemSortFilter.vala:88
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
 #: src/Views/Project/Project.vala:841
 msgid "No Date"
 msgstr "თარიღის გარეშე"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:108
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:109
 msgid "Done"
 msgstr "დასრულებული"
 
@@ -1951,8 +1951,8 @@ msgstr "დასრულებული"
 msgid "Next Week"
 msgstr "შემდეგი კვირა"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1435
-#: src/Layouts/ItemSidebarView.vala:521
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1436
+#: src/Layouts/ItemSidebarView.vala:522
 msgid "Change History"
 msgstr "ცვლილებების ისტორია"
 
@@ -2016,12 +2016,12 @@ msgstr "ფილტრი"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:609
 msgid "Archived Projects"
 msgstr "დაარქივებული პროექტები"
 
-#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:630
-#: src/Layouts/SectionRow.vala:731 src/Views/Project/Project.vala:421
+#: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
+#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:421
 msgid "Manage Sections"
 msgstr "სექციების მართვა"
 
@@ -2519,33 +2519,37 @@ msgstr "მონაცემთა ბაზის ფაილი არ ა�
 msgid "Selected file is invalid"
 msgstr "არჩეული ფაილი არასწორია"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:525
+#: src/Dialogs/Preferences/Pages/Backup.vala:481
+msgid "Backup Actions"
+msgstr ""
+
+#: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Download"
 msgstr "გადმოწერა"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:670
-#: src/Dialogs/Preferences/Pages/Backup.vala:711
-#: src/Dialogs/Preferences/Pages/Backup.vala:770
+#: src/Dialogs/Preferences/Pages/Backup.vala:671
+#: src/Dialogs/Preferences/Pages/Backup.vala:712
+#: src/Dialogs/Preferences/Pages/Backup.vala:771
 msgid "Restore Backup"
 msgstr "მარქაფის აღდგენა"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
+#: src/Dialogs/Preferences/Pages/Backup.vala:683 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "წყაროები"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:694
+#: src/Dialogs/Preferences/Pages/Backup.vala:695
 msgid "To-Dos"
 msgstr "გეგმები"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:755
+#: src/Dialogs/Preferences/Pages/Backup.vala:756
 msgid "This will replace all your current data"
 msgstr ""
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:764
+#: src/Dialogs/Preferences/Pages/Backup.vala:765
 msgid "Restore backup"
 msgstr "მარქაფის აღდგენა"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:765
+#: src/Dialogs/Preferences/Pages/Backup.vala:766
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
 "data and replace it with the backup data."
@@ -2903,7 +2907,7 @@ msgstr "დალაგებული"
 msgid "You can sort your views by dragging and dropping"
 msgstr "თქვენი ხედის დალაგება გადათრევით და დაყრით შეგიძლიათ"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:891
 msgid "Preferences"
 msgstr "მორგება"
 
@@ -3032,7 +3036,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:874
+#: src/MainWindow.vala:880
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3087,7 +3091,7 @@ msgstr "პროდუქტიულობა"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:973
+#: src/MainWindow.vala:959
 msgid "See More"
 msgstr "იხილეთ მეტი"
 
@@ -3183,7 +3187,8 @@ msgstr "მიანიჭეთ თქვენს პრორექტის 
 msgid "Use Emoji"
 msgstr "ემოჯის გამოყენება"
 
-#: src/Dialogs/Project.vala:222 src/Views/Label/LabelSourceRow.vala:56
+#: src/Dialogs/Project.vala:222 src/Layouts/SidebarSourceRow.vala:97
+#: src/Views/Label/LabelSourceRow.vala:56
 msgid "Add Project"
 msgstr "პროექტის დამატება"
 
@@ -3225,8 +3230,8 @@ msgstr "პროექტი წარმატებით დაემატ�
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
 #: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:691
-#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1429
+#: src/Layouts/ItemSidebarView.vala:516
 msgid "Move"
 msgstr "გადატანა"
 
@@ -3253,8 +3258,8 @@ msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "სწრაფად გადართეთ პროექტები და ხედები, იპოვეთ ამოცანები, მოძებნეთ ჭდეებით"
 
-#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:628
-#: src/Layouts/SectionRow.vala:729
+#: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "სექციის ჩასწორება"
 
@@ -3284,7 +3289,7 @@ msgid "Open in New Window"
 msgstr ""
 
 #: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1035
-#: src/Layouts/ItemRow.vala:1838
+#: src/Layouts/ItemRow.vala:1839
 msgid "Order changed to 'Custom sort order'"
 msgstr "მიმდევრობა შეიცვალა 'მორგებულ დალაგების მიმდევრობაზე'"
 
@@ -3298,81 +3303,85 @@ msgid "Undo"
 msgstr "დაბრუნება"
 
 #: src/Layouts/ItemBoard.vala:160 src/Layouts/ItemBoard.vala:673
-#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1258
-#: src/Layouts/ItemRow.vala:1273
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1259
+#: src/Layouts/ItemRow.vala:1274
 msgid "Unpin"
 msgstr "ჩამოხსნა"
 
-#: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:693
+#: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:694
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "დასრულდა. შემდეგი დრო: %s"
 
-#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1281
+#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1282
 msgid "Add Subtask"
 msgstr "ქვეამოცანის დამატება"
 
-#: src/Layouts/ItemBoard.vala:696 src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemBoard.vala:696 src/Layouts/ItemRow.vala:1284
 msgid "Edit"
 msgstr "ჩასწორება"
 
-#: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1284
-#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
-#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:631
-#: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:417
+#: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1285
+#: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "დუბლირება"
 
-#: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
+#: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
+#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:519
 msgid "Delete Task"
 msgstr "ამოცანის წაშლა"
 
-#: src/Layouts/ItemRow.vala:557
+#: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
+msgid "Task Actions"
+msgstr ""
+
+#: src/Layouts/ItemRow.vala:558
 msgid "Add Subtasks"
 msgstr "ქვეამოცანების დამატება"
 
-#: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1153
+#: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
 msgid "Hide Sub-tasks"
 msgstr "ქვეამოცანების დამალვა"
 
-#: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1153
+#: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
 msgid "Show Sub-tasks"
 msgstr "ქვეამოცანების ჩვენება"
 
-#: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
+#: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1320
 msgid "Pick a Date"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
+#: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemSidebarView.vala:512
 msgid "Use as a Note"
 msgstr "შენიშვნის სახით გამოყენება"
 
-#: src/Layouts/ItemRow.vala:1426 src/Layouts/ItemSidebarView.vala:513
-#: src/Widgets/MultiSelectToolbar.vala:347
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
+#: src/Widgets/MultiSelectToolbar.vala:348
 msgid "Copy to Clipboard"
 msgstr "ბუფერში კოპირება"
 
-#: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:517
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:468
+#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:469
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
+#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemSidebarView.vala:471
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1565
+#: src/Layouts/ItemRow.vala:1566
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
 
-#: src/Layouts/ItemRow.vala:1696
+#: src/Layouts/ItemRow.vala:1697
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3380,19 +3389,19 @@ msgstr ""
 msgid "Close Detail"
 msgstr "დეტალის დახურვა"
 
-#: src/Layouts/ItemSidebarView.vala:147 src/Widgets/ItemDetailCompleted.vala:64
+#: src/Layouts/ItemSidebarView.vala:148 src/Widgets/ItemDetailCompleted.vala:64
 msgid "Title"
 msgstr "სათაური"
 
-#: src/Layouts/ItemSidebarView.vala:179 src/Widgets/ItemDetailCompleted.vala:90
+#: src/Layouts/ItemSidebarView.vala:180 src/Widgets/ItemDetailCompleted.vala:90
 msgid "Properties"
 msgstr "თვისებები"
 
-#: src/Layouts/ItemSidebarView.vala:195
+#: src/Layouts/ItemSidebarView.vala:196
 msgid "Expand Description"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:614
+#: src/Layouts/ItemSidebarView.vala:615
 msgid "Are you sure you want to delete?"
 msgstr "მართლა გნებავთ წაშლა?"
 
@@ -3481,7 +3490,7 @@ msgstr "დახარისხება"
 msgid "Delete Label"
 msgstr "ჭდის წაშლა"
 
-#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
+#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:251
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "პროექტის დალაგების წესი შეიცვალა 'მორგებული დალაგების მიმდევრობაზე'"
 
@@ -3498,7 +3507,7 @@ msgid "Refresh"
 msgstr "განახლება"
 
 #: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
-#: src/Widgets/ProjectItemRow.vala:154
+#: src/Widgets/ProjectItemRow.vala:155
 msgid "Delete Project"
 msgstr "პროექტის წაშლა"
 
@@ -3522,34 +3531,39 @@ msgstr ""
 msgid "(No Section)"
 msgstr "(სექციის გარეშე)"
 
-#: src/Layouts/SectionBoard.vala:156 src/Layouts/SectionRow.vala:251
+#: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
+#: src/Widgets/SectionItemRow.vala:86
+msgid "Section Actions"
+msgstr ""
+
+#: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
 msgid "Add tasks"
 msgstr "ამოცანების დამატება"
 
-#: src/Layouts/SectionBoard.vala:174 src/Layouts/SectionRow.vala:218
+#: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
 #: src/Views/Filter.vala:170
 msgid "Load more"
 msgstr ""
 
-#: src/Layouts/SectionBoard.vala:609 src/Layouts/SectionRow.vala:685
+#: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
 #: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "დასრულებული ამოცანები"
 
-#: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
+#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Move Section"
 msgstr "სექციის გადატანა"
 
-#: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
+#: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
 msgid "Show Completed Tasks"
 msgstr "დასრულებული ამოცანების ჩვენება"
 
-#: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
-#: src/Widgets/SectionItemRow.vala:186
+#: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
+#: src/Widgets/SectionItemRow.vala:187
 msgid "Delete Section"
 msgstr "განყოფილების წაშლა"
 
-#: src/Layouts/SectionRow.vala:688 src/Views/Filter.vala:531
+#: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:531
 msgid "No more tasks"
 msgstr ""
 
@@ -3601,35 +3615,35 @@ msgstr "მთავარი მენიუ"
 msgid "Open Quick Find"
 msgstr "სწრაფი ძებნის გახსნა"
 
-#: src/MainWindow.vala:388
+#: src/MainWindow.vala:389
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:390
+#: src/MainWindow.vala:391
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:895
+#: src/MainWindow.vala:893
 msgid "About Planify"
 msgstr "Planify-ის შესახებ"
 
-#: src/MainWindow.vala:970
+#: src/MainWindow.vala:956
 msgid "Oops! Something happened"
 msgstr "ვაი! რაღაც მოხდა"
 
-#: src/MainWindow.vala:1041
+#: src/MainWindow.vala:1027
 msgid "Task completed"
 msgstr "ამოცანა დასრულდა"
 
-#: src/MainWindow.vala:1042
+#: src/MainWindow.vala:1028
 msgid "View"
 msgstr "ხედი"
 
-#: src/MainWindow.vala:1080
+#: src/MainWindow.vala:1066
 msgid "Database Integrity Check Failed"
 msgstr "მონაცემთა ბაზის მთლიანობის შემოწმება ჩავარდა"
 
-#: src/MainWindow.vala:1081
+#: src/MainWindow.vala:1067
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3642,7 +3656,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:1083
+#: src/MainWindow.vala:1069
 msgid "Reset Database"
 msgstr "მონაცემთა ბაზის ჩამოყრა"
 
@@ -3843,7 +3857,7 @@ msgstr "როდის?"
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr ""
 
-#: src/Views/Project/Project.vala:96
+#: src/Views/Project/Project.vala:96 src/Widgets/ProjectItemRow.vala:75
 msgid "Project Actions"
 msgstr "პროექტის ქმედებები"
 
@@ -3902,6 +3916,11 @@ msgstr "დასრულებული ამოცანების ძე�
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:154
 msgid "Reschedule"
 msgstr "განრიგში თავიდან ჩამატება"
+
+#: src/Views/Scheduled/ScheduledSection.vala:116
+#: src/Widgets/MultiSelectToolbar.vala:102
+msgid "More Actions"
+msgstr ""
 
 #: src/Views/Today.vala:868
 msgid "Me"
@@ -4205,40 +4224,40 @@ msgstr "დასრულების დროა"
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:345
+#: src/Widgets/MultiSelectToolbar.vala:346
 msgid "Mark as Completed"
 msgstr "დასრულებულად მონიშვნა"
 
-#: src/Widgets/MultiSelectToolbar.vala:385
+#: src/Widgets/MultiSelectToolbar.vala:386
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:445
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Delete To-Do"
 msgstr "განრიგის წაშლა"
 
-#: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:447
 msgid "Are you sure you want to delete this to-do?"
 msgstr "მართლა გნებავთ ამ გეგმის წაშლა?"
 
-#: src/Widgets/MultiSelectToolbar.vala:449
+#: src/Widgets/MultiSelectToolbar.vala:450
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "%d გეგმის წაშლა"
 msgstr[1] "%d გეგმის წაშლა"
 
-#: src/Widgets/MultiSelectToolbar.vala:455
+#: src/Widgets/MultiSelectToolbar.vala:456
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "მართლა გნებავთ ამ %d გეგმის წაშლა?"
 msgstr[1] "მართლა გნებავთ ამ %d გეგმის წაშლა?"
 
-#: src/Widgets/MultiSelectToolbar.vala:588
+#: src/Widgets/MultiSelectToolbar.vala:589
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4267,7 +4286,7 @@ msgstr "მოცილება"
 msgid "No tasks scheduled"
 msgstr ""
 
-#: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
+#: src/Widgets/ProjectItemRow.vala:154 src/Widgets/SectionItemRow.vala:186
 msgid "Unarchive"
 msgstr "დეარქივირება"
 
