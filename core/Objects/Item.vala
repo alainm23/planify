@@ -318,6 +318,19 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    string? _content_sort_key = null;
+    string? _content_cached = null;
+    // Compared with strcmp, sorts "Task 2" before "Task 10".
+    public string content_sort_key {
+        get {
+            if (_content_sort_key == null || _content_cached != content) {
+                _content_sort_key = (content ?? "").strip ().collate_key_for_filename ();
+                _content_cached = content;
+            }
+            return _content_sort_key;
+        }
+    }
+
     GLib.DateTime _updated_datetime;
     string _updated_at_cached = "";
     public GLib.DateTime updated_datetime {
