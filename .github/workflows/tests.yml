@@ -12,6 +12,11 @@ on:
     paths-ignore:
       - 'po/**'
 
+# A new push to a pull request cancels its older runs; every commit on main still gets its own run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   tests:
     name: "Tests"
@@ -48,7 +53,10 @@ jobs:
         run: |
           dbus-run-session -- meson test -C build --suite core --suite cli --print-errorlogs --num-processes 1 --logbase core-cli
 
+      # The runner sets its own PIPX_BIN_DIR; a fixed one keeps the radicale path known.
       - name: Start Radicale
+        env:
+          PIPX_BIN_DIR: /tmp/radicale/bin
         run: |
           pipx install 'radicale[bcrypt]'
           mkdir -p /tmp/radicale/collections/testuser/
@@ -61,7 +69,7 @@ jobs:
           [storage]
           filesystem_folder = /tmp/radicale/collections
           EOF
-          nohup "$HOME/.local/bin/radicale" --config /tmp/radicale/config > /tmp/radicale/log 2>&1 &
+          nohup "$PIPX_BIN_DIR/radicale" --config /tmp/radicale/config > /tmp/radicale/log 2>&1 &
 
           # Radicale needs a moment to listen; any HTTP answer (401 without credentials) means it's up.
           for attempt in $(seq 1 30); do
