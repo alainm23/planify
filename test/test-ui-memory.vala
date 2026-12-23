@@ -368,7 +368,9 @@ namespace PlanifyUITests {
         var row = new Layouts.ItemBoard (Services.Store.instance ().get_item ("ui-memory-task-1"));
         var listbox = new Gtk.ListBox ();
         listbox.append (row);
-        window = new Gtk.Window () { child = listbox };
+        // A fixed size, like a board column: the natural size of a bare window can exceed a small
+        // X11 screen, which then allocates the list less than it measured.
+        window = new Gtk.Window () { child = listbox, default_width = 500, default_height = 500 };
         window.present ();
         settle_frames ();
         assert_true (row.grab_focus ());
@@ -433,7 +435,37 @@ namespace PlanifyUITests {
         window.destroy ();
     }
 
+    /*
+     * GDK may warn about its frame timing bookkeeping while a popover opens, under Wayland
+     * ("Duplicate call to gdk_frame_timings_presented()") and under Xvfb in CI
+     * ("gdk_frame_timings_submitted() called on submitted frame"). g_test_init () makes warnings
+     * fatal, so that display timing would abort the run. Only those messages are dropped;
+     * everything else goes to the default writer.
+     */
+    private GLib.LogWriterOutput test_log_writer (GLib.LogLevelFlags log_level, GLib.LogField[] fields) {
+        if ((log_level & GLib.LogLevelFlags.LEVEL_WARNING) != 0) {
+            string? domain = null;
+            string? message = null;
+
+            foreach (var field in fields) {
+                if (field.key == "GLIB_DOMAIN") {
+                    domain = (string) field.value;
+                } else if (field.key == "MESSAGE") {
+                    message = (string) field.value;
+                }
+            }
+
+            if (domain == "Gdk" && message != null && "gdk_frame_timings_" in message) {
+                return GLib.LogWriterOutput.HANDLED;
+            }
+        }
+
+        return GLib.Log.writer_default (log_level, fields);
+    }
+
     public int main (string[] args) {
+        GLib.Log.set_writer_func (test_log_writer);
+
         if (Environment.get_variable ("PLANIFY_UI_SCENARIO") == "extended") {
             if (!Gtk.init_check ()) return 77;
             Adw.init ();
