@@ -97,7 +97,7 @@ jobs:
           GDK_BACKEND: x11
           GSK_RENDERER: cairo
         run: |
-          xvfb-run -a dbus-run-session -- meson test -C build --suite widgets --print-errorlogs --num-processes 1 --logbase widgets
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- meson test -C build --suite widgets --print-errorlogs --num-processes 1 --logbase widgets
 
       - name: Upload test logs
         if: always()

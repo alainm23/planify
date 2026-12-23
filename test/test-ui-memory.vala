@@ -368,7 +368,9 @@ namespace PlanifyUITests {
         var row = new Layouts.ItemBoard (Services.Store.instance ().get_item ("ui-memory-task-1"));
         var listbox = new Gtk.ListBox ();
         listbox.append (row);
-        window = new Gtk.Window () { child = listbox };
+        // A fixed size, like a board column: the natural size of a bare window can exceed a small
+        // X11 screen, which then allocates the list less than it measured.
+        window = new Gtk.Window () { child = listbox, default_width = 500, default_height = 500 };
         window.present ();
         settle_frames ();
         assert_true (row.grab_focus ());
