@@ -553,6 +553,7 @@ msgstr "Label %s löschen"
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
 #: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
+#: core/Objects/Section.vala:455
 msgid "This can not be undone"
 msgstr "Dies kann nicht rückgängig gemacht werden"
 
@@ -612,6 +613,7 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 #: src/Widgets/MultiSelectToolbar.vala:464 src/Layouts/ItemSidebarView.vala:618
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
 #: src/Layouts/ItemSidebarView.vala:619 src/Widgets/MultiSelectToolbar.vala:465
+#: core/Objects/Section.vala:458 core/Objects/Section.vala:509
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -656,7 +658,7 @@ msgstr "Abbrechen"
 #: src/Widgets/MultiSelectToolbar.vala:465 src/Layouts/ItemSidebarView.vala:619
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:352
-#: src/Widgets/MultiSelectToolbar.vala:466
+#: src/Widgets/MultiSelectToolbar.vala:466 core/Objects/Section.vala:459
 msgid "Delete"
 msgstr "Löschen"
 
@@ -679,6 +681,7 @@ msgstr "Projekt %s löschen?"
 #: core/Objects/Project.vala:975 core/Objects/Project.vala:977
 #: core/Objects/Section.vala:496 core/Objects/Project.vala:994
 #: core/Objects/Section.vala:506 core/Objects/Project.vala:995
+#: core/Objects/Section.vala:505
 msgid "Archive?"
 msgstr "Archivieren?"
 
@@ -688,6 +691,7 @@ msgstr "Archivieren?"
 #: core/Objects/Project.vala:976 core/Objects/Project.vala:978
 #: core/Objects/Section.vala:497 core/Objects/Project.vala:995
 #: core/Objects/Section.vala:507 core/Objects/Project.vala:996
+#: core/Objects/Section.vala:506
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dies wird %s und alle seine Aufgaben archivieren."
@@ -706,7 +710,7 @@ msgstr "Dies wird %s und alle seine Aufgaben archivieren."
 #: src/Views/Project/Project.vala:428 core/Objects/Project.vala:999
 #: src/Layouts/ProjectRow.vala:747 core/Objects/Section.vala:511
 #: src/Layouts/SectionBoard.vala:634 src/Layouts/SectionRow.vala:735
-#: core/Objects/Project.vala:1000
+#: core/Objects/Project.vala:1000 core/Objects/Section.vala:510
 msgid "Archive"
 msgstr "Archivieren"
 
@@ -718,6 +722,7 @@ msgstr "%s · Nächstes Vorkommen"
 # # c-format
 #: core/Objects/Section.vala:431 core/Objects/Section.vala:426
 #: core/Objects/Section.vala:445 core/Objects/Section.vala:455
+#: core/Objects/Section.vala:454
 #, c-format
 msgid "Delete Section %s"
 msgstr "Abschnitt %s löschen"
