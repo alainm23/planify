@@ -481,6 +481,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         menu_button = new Gtk.MenuButton () {
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Task Actions"),
             css_classes = { "flat" },
             hexpand = Services.EventBus.get_default ().mobile_mode ? true : false,
             halign = Services.EventBus.get_default ().mobile_mode ? Gtk.Align.END : Gtk.Align.FILL
@@ -1523,7 +1524,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     public void update_deadline (GLib.DateTime ? date) {
-        item.deadline_date = date == null ? "" : date.to_string ();
+        item.set_deadline_from_picker (date);
         item.update_async ();
     }
 

@@ -113,6 +113,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
             halign = Gtk.Align.CENTER,
             popover = build_header_context_menu (),
             icon_name = "view-more-symbolic",
+            tooltip_text = _("More Actions"),
             css_classes = { "flat" }
         };
 

@@ -83,7 +83,8 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         var menu_button = new Gtk.MenuButton () {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
-            icon_name = "view-more-symbolic"
+            icon_name = "view-more-symbolic",
+            tooltip_text = _("Task Actions")
         };
         menu_button.popover = build_context_menu ();
         menu_button.add_css_class ("flat");
@@ -793,7 +794,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     }
 
     public void update_deadline (GLib.DateTime ? date) {
-        item.deadline_date = date == null ? "" : date.to_string ();
+        item.set_deadline_from_picker (date);
         item.update_async ();
     }
 
