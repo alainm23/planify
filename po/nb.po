@@ -337,23 +337,23 @@ msgstr "ingen etikett"
 msgid "unlabeled"
 msgstr "umerket"
 
-#: core/Objects/Item.vala:2017 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2030 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2055
 msgid "Task copied to clipboard"
 msgstr "Oppgave kopiert til utklippstavlen"
 
-#: core/Objects/Item.vala:2059
+#: core/Objects/Item.vala:2072
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2075
+#: core/Objects/Item.vala:2088
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2536 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2549 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238

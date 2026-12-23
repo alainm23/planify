@@ -362,23 +362,23 @@ msgstr "لا اسم"
 msgid "unlabeled"
 msgstr "غير مسمى"
 
-#: core/Objects/Item.vala:2017 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2030 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "الموعد النهائي:"
 
-#: core/Objects/Item.vala:2042
+#: core/Objects/Item.vala:2055
 msgid "Task copied to clipboard"
 msgstr "تم نسخ المهمة الى الحافظة"
 
-#: core/Objects/Item.vala:2059
+#: core/Objects/Item.vala:2072
 msgid "iCalendar Files"
 msgstr "ملفات iCalendar"
 
-#: core/Objects/Item.vala:2075
+#: core/Objects/Item.vala:2088
 msgid "Task exported successfully"
 msgstr "تم تصدير المهمة بنجاح"
 
-#: core/Objects/Item.vala:2536 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2549 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
