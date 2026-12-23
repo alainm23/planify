@@ -6449,6 +6449,7 @@ msgstr "Posponer 1 hora"
 #: src/Widgets/MultiSelectToolbar.vala:513
 #: src/Widgets/MultiSelectToolbar.vala:521
 #: src/Widgets/MultiSelectToolbar.vala:567
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -6679,6 +6680,7 @@ msgid "No connection. Check your network and try again."
 msgstr "No hay conexión. Revisa tu red e inténtalo de nuevo."
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
+#: src/Utils/TaskUtils.vala:153
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 "Una tarea con subtareas no puede convertirse en una subtarea en Google Tasks"
