@@ -48,38 +48,25 @@ public class Views.Labels : Adw.Bin {
         headerbar.pack_end (view_setting_button);
         headerbar.open_window_view_id = Objects.Filters.Labels.get_default ().view_id;
 
-        var title_icon = new Gtk.Image.from_icon_name (Objects.Filters.Labels.get_default ().icon_name) {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
-        };
+        var title_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Labels.get_default ().icon_name);
 
         Util.get_default ().set_widget_color (Objects.Filters.Labels.get_default ().theme_color (), title_icon);
         signal_map[Services.EventBus.get_default ().theme_changed.connect (() => {
             Util.get_default ().set_widget_color (Objects.Filters.Labels.get_default ().theme_color (), title_icon);
         })] = Services.EventBus.get_default ();
 
-        var title_label = new Gtk.Label (Objects.Filters.Labels.get_default ().name) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START
-        };
-
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        title_box.append (title_icon);
-        title_box.append (title_label);
+        var title_box = new Widgets.ViewTitle (title_icon, Objects.Filters.Labels.get_default ().name);
 
         sources_listbox = new Gtk.ListBox () {
             hexpand = true,
             valign = Gtk.Align.START,
+            margin_start = 24,
             css_classes = { "listbox-background" }
         };
 
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12) {
             hexpand = true,
             vexpand = true,
-            margin_start = 24,
             margin_end = 24
         };
 
@@ -151,11 +138,16 @@ public class Views.Labels : Adw.Bin {
         };
         show_active_only_item.active = Services.Settings.get_default ().settings.get_boolean ("labels-show-active-only");
 
+        var remove_unused_item = new Widgets.ContextMenu.MenuItem (_("Remove Unused Labels…"), "user-trash-symbolic");
+        remove_unused_item.add_css_class ("menu-item-danger");
+
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             margin_top = 3,
             margin_bottom = 3
         };
         menu_box.append (show_active_only_item);
+        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
+        menu_box.append (remove_unused_item);
 
         var popover = new Gtk.Popover () {
             has_arrow = false,
@@ -168,7 +160,131 @@ public class Views.Labels : Adw.Bin {
             Services.Settings.get_default ().settings.set_boolean ("labels-show-active-only", show_active_only_item.active);
         })] = show_active_only_item;
 
+        signal_map[remove_unused_item.clicked.connect (remove_unused_labels)] = remove_unused_item;
+
         return popover;
+    }
+
+    private void remove_unused_labels () {
+        var unused_labels = new Gee.HashMap<string, Objects.Label> ();
+        var checks = new Gee.HashMap<string, Gtk.CheckButton> ();
+
+        var labels_listbox = new Gtk.ListBox () {
+            css_classes = { "boxed-list" },
+            selection_mode = NONE,
+            valign = START,
+            margin_start = 3,
+            margin_end = 3,
+            margin_top = 3,
+            margin_bottom = 3
+        };
+
+        foreach (Objects.Source source in Services.Store.instance ().sources) {
+            if (source.source_type == SourceType.TODOIST || !source.is_visible) {
+                continue;
+            }
+
+            string account_text = source.subheader_text != ""
+                ? "%s · %s".printf (source.display_name, source.subheader_text)
+                : source.display_name;
+
+            foreach (Objects.Label label in Services.Store.instance ().get_unused_labels (source.id)) {
+                unused_labels[label.id] = label;
+
+                var check = new Gtk.CheckButton () {
+                    active = true,
+                    valign = Gtk.Align.CENTER
+                };
+                checks[label.id] = check;
+
+                var tag_icon = new Gtk.Image.from_icon_name ("tag-outline-symbolic") {
+                    css_classes = { "icon-color" },
+                    valign = Gtk.Align.CENTER
+                };
+                Util.get_default ().set_widget_color (Util.get_default ().get_color (label.color), tag_icon);
+
+                var row = new Adw.ActionRow () {
+                    title = label.name,
+                    subtitle = account_text,
+                    use_markup = false,
+                    activatable_widget = check
+                };
+                row.add_prefix (check);
+                row.add_prefix (tag_icon);
+                labels_listbox.append (row);
+            }
+        }
+
+        if (unused_labels.size <= 0) {
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (_("No unused labels"))
+            );
+            return;
+        }
+
+        var dialog = new Adw.AlertDialog (
+            "",
+            _("These labels aren't used by any task, including completed tasks. The selected ones will be deleted. This can not be undone")
+        ) {
+            extra_child = new Gtk.ScrolledWindow () {
+                hscrollbar_policy = Gtk.PolicyType.NEVER,
+                propagate_natural_height = true,
+                max_content_height = 320,
+                child = labels_listbox
+            }
+        };
+
+        dialog.add_response ("cancel", _("Cancel"));
+        dialog.add_response ("remove", _("Remove"));
+        dialog.set_response_appearance ("remove", Adw.ResponseAppearance.DESTRUCTIVE);
+        dialog.default_response = "cancel";
+        dialog.close_response = "cancel";
+
+        update_remove_unused_dialog (dialog, checks);
+
+        unowned Adw.AlertDialog dialog_ref = dialog;
+        foreach (var check in checks.values) {
+            check.toggled.connect (() => {
+                update_remove_unused_dialog (dialog_ref, checks);
+            });
+        }
+
+        dialog.response.connect ((response) => {
+            if (response == "remove") {
+                int removed = 0;
+
+                foreach (var entry in checks.entries) {
+                    if (entry.value.active) {
+                        Services.Store.instance ().delete_label (unused_labels[entry.key]);
+                        removed++;
+                    }
+                }
+
+                Services.EventBus.get_default ().send_toast (
+                    Util.get_default ().create_toast (
+                        ngettext ("%d label removed", "%d labels removed", removed).printf (removed)
+                    )
+                );
+            }
+
+            checks.clear ();
+        });
+
+        dialog.present ((Gtk.Window) get_root ());
+    }
+
+    private void update_remove_unused_dialog (Adw.AlertDialog dialog, Gee.HashMap<string, Gtk.CheckButton> checks) {
+        int selected = 0;
+        foreach (var check in checks.values) {
+            if (check.active) {
+                selected++;
+            }
+        }
+
+        dialog.heading = selected > 0
+            ? ngettext ("Remove %d Unused Label?", "Remove %d Unused Labels?", selected).printf (selected)
+            : _("Remove Unused Labels?");
+        dialog.set_response_enabled ("remove", selected > 0);
     }
 
     public void prepare_new_item (string content = "") {

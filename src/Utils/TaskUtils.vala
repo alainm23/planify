@@ -79,18 +79,22 @@ public class Utils.TaskUtils {
     public static void normalize_orders (Gee.ArrayList<Layouts.ItemBase> rows) {
         int spacing = 1000;
         int order = spacing;
+        var saved_together = new Gee.ArrayList<Objects.Item> ();
 
         foreach (Layouts.ItemBase row in rows) {
             row.item.child_order = order;
             order += spacing;
 
-            if (row.item.project.source_type == SourceType.GOOGLE_TASKS) {
-                // The order lives on Google's server; this only keeps the local sort stable.
-                Services.Store.instance ().update_item (row.item);
+            // Todoist and CalDAV send each task to their server, so it's per task instead of a batch
+            var source_type = row.item.project.source_type;
+            if (source_type == SourceType.LOCAL || source_type == SourceType.GOOGLE_TASKS) {
+                saved_together.add (row.item);
             } else {
                 row.item.update_async ();
             }
         }
+
+        Services.Store.instance ().save_items_order (saved_together);
     }
 
     private static async void send_google_move (Objects.Item item, string previous_id, string? old_project_id,

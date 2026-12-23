@@ -61,15 +61,6 @@
     color: @window_bg_color;
 }
 
-.filter-count-pill {
-    min-width: 12px;
-    padding: 1px 7px;
-    border-radius: 9999px;
-    background-color: alpha(@window_fg_color, 0.07);
-    color: alpha(@window_fg_color, 0.7);
-    font-size: 0.8em;
-    font-weight: 600;
-}
 .filter-pane-row.animation image {
     animation: fancy-turn 0.7s ease-in-out;
 }

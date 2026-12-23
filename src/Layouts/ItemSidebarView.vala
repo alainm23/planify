@@ -565,14 +565,12 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             }
 
             dialog.project = item.project;
+            dialog.show_sections = true;
+            dialog.current_section_id = item.section_id;
             dialog.present (this);
 
-            dialog.changed.connect ((type, id) => {
-                if (type == "project") {
-                    move (Services.Store.instance ().get_project (id), "");
-                } else {
-                    move (item.project, id);
-                }
+            dialog.destination_selected.connect ((project, section_id) => {
+                move (project, section_id);
             });
         });
 

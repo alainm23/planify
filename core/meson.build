@@ -8,6 +8,7 @@ core_files = files(
     'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
     'Utils/JsonUtils.vala',
+    'Utils/Weak.vala',
 
     'Services/Settings.vala',
     'Services/EventBus.vala',
@@ -35,6 +36,7 @@ core_files = files(
 
     'Widgets/BounceBin.vala',
     'Widgets/LoadingButton.vala',
+    'Widgets/FilterChips.vala',
     'Widgets/TextView.vala',
     'Widgets/IconColorProject.vala',
     'Widgets/PinButton.vala',

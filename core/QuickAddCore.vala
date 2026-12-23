@@ -94,6 +94,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
     private Gtk.ShortcutController shortcut_controller;
     private uint date_detection_timeout_id = 0;
     private string last_detected_date_text = "";
+    private string detected_due_date = "";
     private bool date_auto_detection_enabled = true;
     private Chrono.Core chrono;
 
@@ -846,7 +847,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
             return;
         }
 
-        item.content = content_entry.get_text ();
+        item.content = content_without_detected_date (content_entry.get_text ());
         item.description = description_textview.get_text ();
         item.child_order = generate_child_order ();
 
@@ -922,7 +923,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
                 foreach (var r in pending_reminders) {
                     r.item_id = item.id;
                     r.id = Util.get_default ().generate_id (r);
-                    item.add_reminder_events (r);
+                    Services.Store.instance ().register_reminder (r);
                 }
                 caldav_client.add_item.begin (item, false, (obj, res) => {
                     HttpResponse response = caldav_client.add_item.end (res);
@@ -1155,6 +1156,8 @@ public class Layouts.QuickAddCore : Adw.Bin {
 
             reset_item ();
 
+            last_detected_date_text = "";
+            detected_due_date = "";
             content_entry.text = "";
             description_textview.set_text ("");
             
@@ -1470,6 +1473,20 @@ public class Layouts.QuickAddCore : Adw.Bin {
             content_entry.text = remove_shortcut_at (text, start, end);
             entry_focus ();
         }
+    }
+
+    private string content_without_detected_date (string text) {
+        if (last_detected_date_text == "" || detected_due_date == "" || item.due.date != detected_due_date) {
+            return text;
+        }
+
+        int start = text.last_index_of (last_detected_date_text);
+        if (start < 0) {
+            return text;
+        }
+
+        string content = remove_shortcut_at (text, start, start + last_detected_date_text.length).strip ();
+        return content.length > 0 ? content : text;
     }
 
     // start and end are byte offsets; one of the surrounding spaces goes too, so no double space is left.
@@ -2025,6 +2042,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
             var duedate = new Objects.DueDate ();
             duedate.date = Utils.Datetime.get_todoist_datetime_format (date);
             set_duedate (duedate);
+            detected_due_date = duedate.date;
             schedule_button.animation ();
             
             date_auto_detection_enabled = false;

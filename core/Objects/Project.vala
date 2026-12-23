@@ -473,9 +473,10 @@ public class Objects.Project : Objects.BaseObject {
         update_timeout_id = Timeout.add (timeout, () => {
             update_timeout_id = 0;
 
-            if (backend_type == SourceType.LOCAL || source_type == SourceType.GOOGLE_TASKS) {
+            var type = source_type;
+            if (type == SourceType.LOCAL || type == SourceType.GOOGLE_TASKS) {
                 Services.Store.instance ().update_project (this);
-            } else if (backend_type == SourceType.TODOIST) {
+            } else if (type == SourceType.TODOIST) {
                 if (show_loading) {
                     loading = true;
                 }
@@ -485,7 +486,7 @@ public class Objects.Project : Objects.BaseObject {
                     Services.Store.instance ().update_project (this);
                     loading = false;
                 });
-            } else if (backend_type == SourceType.CALDAV) {
+            } else if (type == SourceType.CALDAV) {
                 if (show_loading) {
                     loading = true;
                 }
@@ -757,6 +758,8 @@ public class Objects.Project : Objects.BaseObject {
 
     public override string get_move_json (string uuid, string new_parent_id) {
         var builder = new Json.Builder ();
+        builder.begin_object ();
+        builder.set_member_name ("commands");
         builder.begin_array ();
         builder.begin_object ();
 
@@ -784,6 +787,7 @@ public class Objects.Project : Objects.BaseObject {
         builder.end_object ();
         builder.end_object ();
         builder.end_array ();
+        builder.end_object ();
 
         Json.Generator generator = new Json.Generator ();
         Json.Node root = builder.get_root ();

@@ -103,25 +103,9 @@ public class Views.Label : Adw.Bin {
         headerbar.back_revealer = true;
         headerbar.pack_end (view_setting_overlay);
     
-        title_icon = new Gtk.Image.from_icon_name (Objects.Filters.Labels.get_default ().icon_name) {
-            pixel_size = 16,
-            valign = CENTER,
-            halign = CENTER,
-            css_classes = { "view-icon" }
-        };
-
-        title_label = new Gtk.Label (null) {
-            css_classes = { "font-bold", "title-2" },
-            ellipsize = END,
-            halign = START
-        };
-
-        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            margin_start = 30
-        };
-
-        title_box.append (title_icon);
-        title_box.append (title_label);
+        title_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Labels.get_default ().icon_name);
+        var title_box = new Widgets.ViewTitle (title_icon);
+        title_label = title_box.label;
 
         listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,

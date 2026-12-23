@@ -123,6 +123,15 @@ public class MainWindow : Adw.ApplicationWindow {
             }
         });
 
+        // Shown until the first view is there: without a header bar the window has no buttons.
+        // It stays in the stack: removing it while the stack switches away from it crashes.
+        var loading_view = new Adw.ToolbarView ();
+        loading_view.add_top_bar (new Adw.HeaderBar () {
+            show_title = false,
+            css_classes = { "flat" }
+        });
+        views_stack.add_named (loading_view, "loading");
+
         item_sidebar_view = new Layouts.ItemSidebarView ();
         if (Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar")) {
             item_sidebar_view.add_css_class ("sidebar");
@@ -217,7 +226,7 @@ public class MainWindow : Adw.ApplicationWindow {
                 Services.Store.instance ().insert_item (item, true, false);
 
                 foreach (Objects.Reminder reminder in reminders) {
-                    item.add_reminder_events (reminder);
+                    Services.Store.instance ().register_reminder (reminder);
                 }
             })] = Services.DBusServer.get_default ();
 

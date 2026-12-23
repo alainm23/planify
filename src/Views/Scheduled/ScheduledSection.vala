@@ -24,6 +24,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
     protected Gtk.Revealer listbox_revealer;
     protected Gee.HashMap<string, Layouts.ItemRow> items = new Gee.HashMap<string, Layouts.ItemRow> ();
     protected Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
+    private SortedByType sorted_by;
 
     protected bool has_items {
         get {
@@ -35,11 +36,10 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
     protected abstract bool valid_item_predicate (Objects.Item item);
 
     protected void setup_listbox () {
+        read_sort_order ();
         listbox.set_sort_func ((lbrow, lbbefore) => {
             Objects.Item item1 = ((Layouts.ItemRow) lbrow).item;
             Objects.Item item2 = ((Layouts.ItemRow) lbbefore).item;
-
-            SortedByType sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
 
             return Util.get_default ().set_item_sort_func (
                     item1,
@@ -67,8 +67,13 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
         })] = Objects.Filters.Scheduled.get_default ();
 
         signal_map[Services.Settings.get_default ().settings.changed["scheduled-sort-order"].connect (() => {
+            read_sort_order ();
             listbox.invalidate_sort ();
         })] = Services.Settings.get_default ().settings;
+    }
+
+    private void read_sort_order () {
+        sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
     }
 
 #if WITH_EVOLUTION
@@ -117,19 +122,14 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
         title_row.append (title_widget);
         title_row.append (header_menu_button);
 
-        var header = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+        // Each section's header_content_wraper (ScheduledDay, ScheduledMonth, ScheduledRange,
+        // ScheduledOverdue) is indented 18 px already.
+        return new Widgets.ViewTitle.section (title_row) {
             hexpand = true,
             valign = Gtk.Align.START,
-            margin_top = 3,
-            margin_start = 12,
-            margin_end = 6,
-            margin_bottom = 6
+            margin_start = Widgets.ViewTitle.SECTION_INDENT - 18,
+            margin_top = 6
         };
-
-        header.append (title_row);
-        header.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
-
-        return header;
     }
 
     protected void open_quick_add (GLib.DateTime date) {

@@ -191,6 +191,7 @@ public class Services.Database : GLib.Object {
         create_tables ();
         create_triggers ();
         patch_database ();
+        create_indexes ();
         restore_missing_item_labels ();
         opened ();
         is_opened = true;
@@ -545,6 +546,10 @@ public class Services.Database : GLib.Object {
             END;
         """;
 
+        if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+        }
+
         sql = """
             CREATE TRIGGER IF NOT EXISTS after_update_section_item
             AFTER UPDATE ON Items
@@ -607,6 +612,19 @@ public class Services.Database : GLib.Object {
                 VALUES ('update', NEW.id, 'item', 'parent', OLD.parent_id,
                     NEW.parent_id, NEW.project_id);
             END;
+        """;
+
+        if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+        }
+    }
+
+    // Deleting a task makes SQLite look up its reminders and attachments. Without these it reads
+    // both tables through for every task deleted.
+    private void create_indexes () {
+        sql = """
+            CREATE INDEX IF NOT EXISTS idx_reminders_item_id ON Reminders (item_id);
+            CREATE INDEX IF NOT EXISTS idx_attachments_item_id ON Attachments (item_id);
         """;
 
         if (db.exec (sql, null, out errormsg) != Sqlite.OK) {
@@ -1773,6 +1791,58 @@ public class Services.Database : GLib.Object {
         return true;
     }
 
+    public bool update_item_collapsed (Objects.Item item) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET collapsed=$collapsed WHERE id=$id;";
+
+        db.prepare_v2 (query, query.length, out stmt);
+        set_parameter_bool (stmt, "$collapsed", item.collapsed);
+        set_parameter_str (stmt, "$id", item.id);
+
+        if (stmt.step () != Sqlite.DONE) {
+            warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+            return false;
+        }
+
+        return true;
+    }
+
+    public bool update_items_order (Gee.Collection<Objects.Item> items) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET child_order=$child_order, updated_at=$updated_at WHERE id=$id;";
+
+        if (db.exec ("BEGIN TRANSACTION;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            return false;
+        }
+
+        db.prepare_v2 (query, query.length, out stmt);
+        string now = new GLib.DateTime.now_local ().to_string ();
+
+        foreach (Objects.Item item in items) {
+            item.updated_at = now;
+            set_parameter_int (stmt, "$child_order", item.child_order);
+            set_parameter_str (stmt, "$updated_at", item.updated_at);
+            set_parameter_str (stmt, "$id", item.id);
+
+            if (stmt.step () != Sqlite.DONE) {
+                warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+                db.exec ("ROLLBACK;");
+                return false;
+            }
+
+            stmt.reset ();
+        }
+
+        if (db.exec ("COMMIT;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            db.exec ("ROLLBACK;");
+            return false;
+        }
+
+        return true;
+    }
+
     public bool update_item (Objects.Item item, string update_id = "") {
         item.updated_at = new GLib.DateTime.now_local ().to_string ();
         Sqlite.Statement stmt;
@@ -2442,27 +2512,41 @@ public class Services.Database : GLib.Object {
      * ObjectsEvent
      */
 
-    public Gee.ArrayList<Objects.ObjectEvent> get_events_by_item (string id, int start_week, int end_week) {
+    public Gee.ArrayList<Objects.ObjectEvent> get_events_page_by_item (string id, int limit, int offset) {
         Gee.ArrayList<Objects.ObjectEvent> return_value = new Gee.ArrayList<Objects.ObjectEvent> ();
 
         Sqlite.Statement stmt;
-
-        sql = """
+        const string query = """
             SELECT * FROM OEvents
                 WHERE object_id = $object_id
-                AND (event_date >= DATETIME('now', '-%d days')
-                AND event_date <= DATETIME('now', '-%d days'))
-            ORDER BY event_date DESC
-        """.printf (end_week, start_week);
+            ORDER BY event_date DESC, id DESC
+            LIMIT $limit OFFSET $offset;
+        """;
 
-        db.prepare_v2 (sql, sql.length, out stmt);
+        db.prepare_v2 (query, query.length, out stmt);
         set_parameter_str (stmt, "$object_id", id);
+        set_parameter_int (stmt, "$limit", limit);
+        set_parameter_int (stmt, "$offset", offset);
 
         while (stmt.step () == Sqlite.ROW) {
             return_value.add (_fill_object_event (stmt));
         }
 
         return return_value;
+    }
+
+    public int count_events_by_item (string id) {
+        Sqlite.Statement stmt;
+        const string query = "SELECT COUNT (*) FROM OEvents WHERE object_id = $object_id;";
+
+        db.prepare_v2 (query, query.length, out stmt);
+        set_parameter_str (stmt, "$object_id", id);
+
+        if (stmt.step () == Sqlite.ROW) {
+            return stmt.column_int (0);
+        }
+
+        return 0;
     }
 
     public Objects.ObjectEvent _fill_object_event (Sqlite.Statement stmt) {
