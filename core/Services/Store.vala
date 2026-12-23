@@ -672,7 +672,6 @@ public class Services.Store : GLib.Object {
                 foreach (var item in items) {
                     if (item.section_id == current_id) {
                         item.section_id = new_id;
-                        break;
                     }
                 }
             }
