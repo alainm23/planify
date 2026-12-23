@@ -64,6 +64,7 @@
     <release version="4.22.0" date="2026-12-23" urgency="medium">
       <description translate="no">
         <p>Planify 4.22.0 lets you open views in their own windows, adds many keyboard shortcuts, redesigns the sidebar filters, the preferences and the change history, and syncs deadlines with CalDAV and Nextcloud.</p>
+        <p>Merry Christmas and happy holidays to everyone who uses and supports Planify! 🎄</p>
         <p>New Features:</p>
         <ul>
           <li>Today, Scheduled, filters, labels and projects can be opened in their own window. Ctrl+W closes them.</li>
