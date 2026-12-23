@@ -145,7 +145,9 @@ namespace Planify.Tests.Store {
         var other = make_timer (other_item, "unrelated");
         assert_true (db.insert_reminder (other));
         var store = new Services.Store ();
-        if (state == "new") assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 0);
+        if (state == "new") {
+            assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 0);
+        }
         assert_true (db.insert_reminder (make_timer (item, "a")));
         assert_true (db.insert_reminder (make_timer (item, "b")));
         // Get the same independent instances supplied by the D-Bus item_added path.
@@ -155,7 +157,9 @@ namespace Planify.Tests.Store {
         if (state == "loaded") {
             var cached = store.get_reminders_by_item (item);
             assert_cmpint (cached.size, CompareOperator.EQ, 2);
-            foreach (var timer in incoming) assert_false (cached.contains (timer));
+            foreach (var timer in incoming) {
+                assert_false (cached.contains (timer));
+            }
         }
         var store_signals = new Gee.ArrayList<Objects.Reminder> ();
         var item_signals = new Gee.ArrayList<Objects.Reminder> ();
@@ -179,13 +183,23 @@ namespace Planify.Tests.Store {
         assert_cmpint (store.get_reminders_by_item (other_item).size, CompareOperator.EQ, 1);
         store.disconnect (store_signal);
         item.disconnect (item_signal);
-        foreach (var timer in incoming) assert_true (db.delete_reminder (timer));
+        foreach (var timer in incoming) {
+            assert_true (db.delete_reminder (timer));
+        }
         assert_true (db.delete_reminder (other));
     }
 
-    private void test_store_registers_persisted_batch_cold () { check_store_registers_persisted_batch ("cold"); }
-    private void test_store_registers_persisted_batch_loaded () { check_store_registers_persisted_batch ("loaded"); }
-    private void test_store_registers_persisted_batch_new () { check_store_registers_persisted_batch ("new"); }
+    private void test_store_registers_persisted_batch_cold () {
+        check_store_registers_persisted_batch ("cold");
+    }
+
+    private void test_store_registers_persisted_batch_loaded () {
+        check_store_registers_persisted_batch ("loaded");
+    }
+
+    private void test_store_registers_persisted_batch_new () {
+        check_store_registers_persisted_batch ("new");
+    }
 
     private void test_store_registers_reminder_before_persistence () {
         var project = make_project ("reminder-before-save-project");
