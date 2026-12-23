@@ -3,8 +3,9 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-01 12:49+0000\n"
-"Last-Translator: higio <andfsc@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 16:50+0000\n"
+"Last-Translator: Axel Nicolas "
+"<masteracnolo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
 "alainm23-planify/fr/>\n"
 "Language: fr\n"
@@ -12,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
@@ -440,7 +441,7 @@ msgstr "Archiver"
 #: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · Prochaine occurrence"
 
 #: core/Objects/Section.vala:186
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
@@ -670,11 +671,15 @@ msgstr ""
 "actualiser les tâches."
 
 #: core/Services/CalDAV/CalDAVClient.vala:1582
+#, fuzzy
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"Le serveur a refusé le déplacement de la tâche sur une autre liste. Si vous "
+"vous êtes connecté à travers un proxy inverse, vérifier qu'il autorise les "
+"en-têtes Host et X-Forwarded-*et qu'il autorise le déplacement."
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -776,16 +781,20 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "La connexion a pris trop de temps"
 
 #: core/Services/Todoist/Todoist.vala:159
-#, c-format
+#, fuzzy, c-format
 msgid ""
 "Todoist is limiting how often Planify can sync.\n"
 "Syncing will resume automatically at %s.\n"
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist limite la fréquence à laquelle Planify peut se synchroniser. \n"
+"La synchronisation reprendra automatiquement à %s. \n"
+"Les changements effectués pendant ce temps sont sauvegardés \n"
+"et sera synchronisé lorsque ce sera possible."
 
 #: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
@@ -1556,14 +1565,17 @@ msgid "Last day of month"
 msgstr "Dernier jour du mois"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
+#, fuzzy
 msgid "Repeat from completion date"
-msgstr ""
+msgstr "Répété à partir de la date de complétion"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:290
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
 msgstr ""
+"Calculez l'événement suivant à partir du jour où vous terminez la tâche au "
+"lieu de sa date d'échéance"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -1842,7 +1854,7 @@ msgstr "Dans 6 heures"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
-msgstr ""
+msgstr "Suggestions"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
@@ -1853,8 +1865,9 @@ msgid "You already have a reminder at that time"
 msgstr "Vous avez déjà un rappel à ce moment-là"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
+#, fuzzy
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "Vous sera notifié lorsque la tâche se répétera"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -2144,6 +2157,8 @@ msgstr "Ajouter une source"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:77
 msgid "Task sources you sync with. Drag to reorder."
 msgstr ""
+"Sources de tâches avec lesquelles vous synchronisez. Faites glisser pour "
+"réorganiser."
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
@@ -2151,22 +2166,24 @@ msgstr "Boîte de réception"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
-msgstr ""
+msgstr "Comptes détectés"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:242
 msgid "Accounts configured in GNOME Online Accounts"
 msgstr "Comptes configurés dans GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
-#, c-format
+#, fuzzy, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
 msgstr[0] ""
+"%d compte disponible pour importation depuis les comptes en ligne GNOME"
 msgstr[1] ""
+"%d comptes disponibles pour importation depuis les comptes en ligne GNOME"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "Importer"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:786
@@ -2179,7 +2196,7 @@ msgstr "Vérification SSL désactivée"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr ""
+msgstr "Authentification expirée"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
@@ -2212,11 +2229,13 @@ msgstr "Synchronisation…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr ""
+msgstr "Se connecter au serveur CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
+"Connectez-vous à n'importe quel serveur compatible CalDAV pour synchroniser "
+"vos tâches"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:73
@@ -2237,16 +2256,16 @@ msgstr "URL d'accueil du calendrier"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:106
 msgid "Advanced"
-msgstr ""
+msgstr "Avancé"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Show advanced options"
-msgstr ""
+msgstr "Afficher les options avancées"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr ""
+msgstr "Masquer les options avancées"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
@@ -2255,21 +2274,26 @@ msgstr "Se connecter"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Se connecter à Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
+#, fuzzy
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
+"Connectez-vous sur votre compte Google avec votre navigateur pour "
+"synchroniser vos tâches"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
+#, fuzzy
 msgid "Sign in with Browser"
-msgstr ""
+msgstr "Se connecter avec le navigateur"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
+#, fuzzy
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "Vos tâches sont stockées sur votre machine et sur votre compte Google"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:226
@@ -2279,12 +2303,14 @@ msgstr "Politique de confidentialité"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:127
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:254
 msgid "Waiting for login…"
-msgstr ""
+msgstr "En attente de connexion…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
 msgstr ""
+"Finissez la connexion sur votre navigateur. Vous pourrez fermer cet onglet "
+"lorsque vous aurez terminé."
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
@@ -2303,23 +2329,26 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Se connecter à Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
+#, fuzzy
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
+"Connectez-vous avec votre compte Nextcloud pour synchroniser les tâches via "
+"CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:78
 msgid "https://cloud.example.com"
-msgstr ""
+msgstr "https://cloud.example.com"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:83
 msgid "https://example.com/nextcloud"
-msgstr ""
+msgstr "https://example.com/nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:100
 msgid "URL examples"
-msgstr ""
+msgstr "Exemples d'URL"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
@@ -2333,7 +2362,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:288
 msgid "Not Now"
-msgstr ""
+msgstr "Plus tard"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
@@ -4662,23 +4691,6 @@ msgstr ""
 #~ msgid "Updated at"
 #~ msgstr "Mise à jour le"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Tâche non accomplie"
-
-# # c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Tâche déplacée vers le projet"
-
-# # c-format
-#~ msgid "Task moved to"
-#~ msgstr "Tâche déplacée vers"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Épingler : Actif"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Épingler : Inactif"
-
 #~ msgid "Use System Settings"
 #~ msgstr "Utiliser les paramètres système"
 
@@ -4735,6 +4747,23 @@ msgstr ""
 
 #~ msgid "Reach Us"
 #~ msgstr "Nous joindre"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Tâche non accomplie"
+
+# # c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Tâche déplacée vers le projet"
+
+# # c-format
+#~ msgid "Task moved to"
+#~ msgstr "Tâche déplacée vers"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Épingler : Actif"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Épingler : Inactif"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "

@@ -4571,21 +4571,6 @@ msgstr ""
 #~ msgid "Updated at"
 #~ msgstr "Đã cập nhật vào"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Nhiệm vụ chưa hoàn thành"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Nhiệm vụ đã được chuyển đến dự án"
-
-#~ msgid "Task moved to"
-#~ msgstr "Nhiệm vụ đã được chuyển đến"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Ghim: Hoạt động"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Ghim: Không hoạt động"
-
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
 #~ "your account account every 15 minutes"
@@ -4657,6 +4642,21 @@ msgstr ""
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Tạm dừng 1 giờ"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Nhiệm vụ chưa hoàn thành"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Nhiệm vụ đã được chuyển đến dự án"
+
+#~ msgid "Task moved to"
+#~ msgstr "Nhiệm vụ đã được chuyển đến"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Ghim: Hoạt động"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Ghim: Không hoạt động"
 
 #, c-format
 #~ msgid "Task moved to %s"

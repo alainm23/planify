@@ -4697,39 +4697,6 @@ msgstr "Öffne das vorherige Projekt"
 #~ msgid "Updated at"
 #~ msgstr "Aktualisiert am"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Aufgabe unerledigt"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Aufgabe verschoben zum Projekt"
-
-#~ msgid "Unknown"
-#~ msgstr "Unbekannt"
-
-#~ msgid "Task moved to"
-#~ msgstr "Aufgabe verschoben zu"
-
-#~ msgid "See more"
-#~ msgstr "Mehr anzeigen"
-
-#~ msgid "See less"
-#~ msgstr "Weniger anzeigen"
-
-#~ msgid "No priority"
-#~ msgstr "Keine Priorität"
-
-#~ msgid "Not pinned"
-#~ msgstr "Nicht angepinnt"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Pin: Aktiv"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Pin: Inaktiv"
-
-#~ msgid "No parent"
-#~ msgstr "Keine übergeordnete Aufgabe"
-
 # Assumed error "Planner" -> "Planify"
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
@@ -4828,6 +4795,39 @@ msgstr "Öffne das vorherige Projekt"
 
 #~ msgid "S"
 #~ msgstr "S"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Aufgabe unerledigt"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Aufgabe verschoben zum Projekt"
+
+#~ msgid "Unknown"
+#~ msgstr "Unbekannt"
+
+#~ msgid "Task moved to"
+#~ msgstr "Aufgabe verschoben zu"
+
+#~ msgid "See more"
+#~ msgstr "Mehr anzeigen"
+
+#~ msgid "See less"
+#~ msgstr "Weniger anzeigen"
+
+#~ msgid "No priority"
+#~ msgstr "Keine Priorität"
+
+#~ msgid "Not pinned"
+#~ msgstr "Nicht angepinnt"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Pin: Aktiv"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Pin: Inaktiv"
+
+#~ msgid "No parent"
+#~ msgstr "Keine übergeordnete Aufgabe"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "Für 10 Minuten schlummern"

@@ -4690,39 +4690,6 @@ msgstr "Odpri prejšnji projekt"
 #~ msgid "Updated at"
 #~ msgstr "Posodobljeno"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Naloga je označena kot nedokončana"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Naloga je premaknjena v projekt"
-
-#~ msgid "Unknown"
-#~ msgstr "Neznano"
-
-#~ msgid "Task moved to"
-#~ msgstr "Naloga je premaknjena v"
-
-#~ msgid "See more"
-#~ msgstr "Prikaži več"
-
-#~ msgid "See less"
-#~ msgstr "Prikaži manj"
-
-#~ msgid "No priority"
-#~ msgstr "Brez prednosti"
-
-#~ msgid "Not pinned"
-#~ msgstr "Ni pripeto"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Pripeto: da"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Pripeto: ne"
-
-#~ msgid "No parent"
-#~ msgstr "Brez nadrejene naloge"
-
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
 #~ "your account account every 15 minutes"
@@ -4808,6 +4775,39 @@ msgstr "Odpri prejšnji projekt"
 
 #~ msgid "S"
 #~ msgstr "S"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Naloga je označena kot nedokončana"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Naloga je premaknjena v projekt"
+
+#~ msgid "Unknown"
+#~ msgstr "Neznano"
+
+#~ msgid "Task moved to"
+#~ msgstr "Naloga je premaknjena v"
+
+#~ msgid "See more"
+#~ msgstr "Prikaži več"
+
+#~ msgid "See less"
+#~ msgstr "Prikaži manj"
+
+#~ msgid "No priority"
+#~ msgstr "Brez prednosti"
+
+#~ msgid "Not pinned"
+#~ msgstr "Ni pripeto"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Pripeto: da"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Pripeto: ne"
+
+#~ msgid "No parent"
+#~ msgstr "Brez nadrejene naloge"
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"

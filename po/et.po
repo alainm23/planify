@@ -4534,33 +4534,6 @@ msgstr ""
 #~ msgid "Updated at"
 #~ msgstr "Uuendamise aeg"
 
-#~ msgid "Task moved to project"
-#~ msgstr "Ülesanne on tõstetud ettevõtmisesse/projekti"
-
-#~ msgid "Unknown"
-#~ msgstr "Pole teada"
-
-#~ msgid "See more"
-#~ msgstr "Vaata veel"
-
-#~ msgid "See less"
-#~ msgstr "Vaata vähem"
-
-#~ msgid "No priority"
-#~ msgstr "Pole olulisuse märget"
-
-#~ msgid "Not pinned"
-#~ msgstr "Pole tõstetud esile"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Esiletõstmine: aktiivne"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Esiletõstmine: pole aktiivne"
-
-#~ msgid "No parent"
-#~ msgstr "Ülemülesannet pole"
-
 #~ msgid "Use System Settings"
 #~ msgstr "Järgi süsteemi välimust"
 
@@ -4590,6 +4563,33 @@ msgstr ""
 
 #~ msgid "Reach Us"
 #~ msgstr "Suhtle meiega"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Ülesanne on tõstetud ettevõtmisesse/projekti"
+
+#~ msgid "Unknown"
+#~ msgstr "Pole teada"
+
+#~ msgid "See more"
+#~ msgstr "Vaata veel"
+
+#~ msgid "See less"
+#~ msgstr "Vaata vähem"
+
+#~ msgid "No priority"
+#~ msgstr "Pole olulisuse märget"
+
+#~ msgid "Not pinned"
+#~ msgstr "Pole tõstetud esile"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Esiletõstmine: aktiivne"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Esiletõstmine: pole aktiivne"
+
+#~ msgid "No parent"
+#~ msgstr "Ülemülesannet pole"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"

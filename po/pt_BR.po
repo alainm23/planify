@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-15 13:45+0000\n"
+"PO-Revision-Date: 2026-12-21 15:27+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -3939,39 +3939,42 @@ msgstr ""
 
 #: src/Views/Label/Labels.vala:141
 msgid "Remove Unused Labels…"
-msgstr ""
+msgstr "Excluir rótulos não utilizados…"
 
 #: src/Views/Label/Labels.vala:220
 msgid "No unused labels"
-msgstr ""
+msgstr "Não há rótulos não utilizados"
 
 #: src/Views/Label/Labels.vala:227
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
 msgstr ""
+"Estes rótulos não são utilizados por nenhuma tarefa, incluindo as "
+"concluídas. Os rótulos selecionados serão excluídos. Esta ação não pode ser "
+"desfeita"
 
 #: src/Views/Label/Labels.vala:238
 msgid "Remove"
-msgstr ""
+msgstr "Excluir"
 
 #: src/Views/Label/Labels.vala:265
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d rótulo excluído"
+msgstr[1] "%d rótulos excluídos"
 
 #: src/Views/Label/Labels.vala:285
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Excluir %d rótulo não utilizado?"
+msgstr[1] "Excluir %d rótulos não utilizados?"
 
 #: src/Views/Label/Labels.vala:286
 msgid "Remove Unused Labels?"
-msgstr ""
+msgstr "Excluir rótulos não utilizados?"
 
 #: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:72
 msgid "Note"
@@ -4513,72 +4516,75 @@ msgstr "Crie uma Nova Seção em um Projeto"
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "Desfazer a última exclusão"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "Mover a tarefa em foco para cima ou para baixo"
 
 #: data/resources/ui/shortcuts.ui:55
+#, fuzzy
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "Navegar entre as tarefas de um projeto"
 
 #: data/resources/ui/shortcuts.ui:61
+#, fuzzy
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
-msgstr ""
+msgstr "Navegar entre as colunas do quadro"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "Abrir a tarefa em foco"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "Marcar a tarefa em foco como concluída"
 
 #: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "Excluir a tarefa em foco"
 
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "Selecionar todas as tarefas de um projeto"
 
 #: data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "Tarefas selecionadas"
 
 #: data/resources/ui/shortcuts.ui:97
+#, fuzzy
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "Marcar como concluídas"
 
 #: data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "Agendar para hoje"
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "Definir prioridade"
 
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "Excluir"
 
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "Cancelar seleção"
 
 #: data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
@@ -4603,7 +4609,7 @@ msgstr "Sair"
 #: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "Fechar janela"
 
 #: data/resources/ui/shortcuts.ui:158
 msgctxt "shortcut window"
@@ -4678,41 +4684,6 @@ msgstr "Abrir projeto anterior"
 
 #~ msgid "Updated at"
 #~ msgstr "Atualizado em"
-
-#~ msgid "Task uncompleted"
-#~ msgstr "Tarefa não concluída"
-
-# c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Tarefa movida para o projeto"
-
-#~ msgid "Unknown"
-#~ msgstr "Desconhecido"
-
-# c-format
-#~ msgid "Task moved to"
-#~ msgstr "Tarefa movida para"
-
-#~ msgid "See more"
-#~ msgstr "Ver mais"
-
-#~ msgid "See less"
-#~ msgstr "Ver menos"
-
-#~ msgid "No priority"
-#~ msgstr "Sem prioridade"
-
-#~ msgid "Not pinned"
-#~ msgstr "Não fixado"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Pin: Ativo"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Pin: Inativo"
-
-#~ msgid "No parent"
-#~ msgstr "Sem pai"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
@@ -4797,6 +4768,41 @@ msgstr "Abrir projeto anterior"
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Adiar por 1 hora"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Tarefa não concluída"
+
+# c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Tarefa movida para o projeto"
+
+#~ msgid "Unknown"
+#~ msgstr "Desconhecido"
+
+# c-format
+#~ msgid "Task moved to"
+#~ msgstr "Tarefa movida para"
+
+#~ msgid "See more"
+#~ msgstr "Ver mais"
+
+#~ msgid "See less"
+#~ msgstr "Ver menos"
+
+#~ msgid "No priority"
+#~ msgstr "Sem prioridade"
+
+#~ msgid "Not pinned"
+#~ msgstr "Não fixado"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Pin: Ativo"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Pin: Inativo"
+
+#~ msgid "No parent"
+#~ msgstr "Sem pai"
 
 # c-format
 #, c-format

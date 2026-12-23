@@ -4593,48 +4593,6 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
 
-#~ msgid "Added at"
-#~ msgstr "Ditambahkan pada"
-
-#~ msgid "Not available"
-#~ msgstr "Tidak tersedia"
-
-#~ msgid "Updated at"
-#~ msgstr "Diperbarui pada"
-
-#~ msgid "Task uncompleted"
-#~ msgstr "Tugas dibatalkan penyelesaiannya"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Tugas dipindahkan ke proyek"
-
-#~ msgid "Unknown"
-#~ msgstr "Tidak dikenal"
-
-#~ msgid "Task moved to"
-#~ msgstr "Tugas dipindahkan ke"
-
-#~ msgid "See more"
-#~ msgstr "Lihat selengkapnya"
-
-#~ msgid "See less"
-#~ msgstr "Lihat lebih sedikit"
-
-#~ msgid "No priority"
-#~ msgstr "Tidak ada prioritas"
-
-#~ msgid "Not pinned"
-#~ msgstr "Tidak disematkan"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Sematkan: Aktif"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Sematkan: Tidak Aktif"
-
-#~ msgid "No parent"
-#~ msgstr "Tanpa induk"
-
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
 
@@ -4646,6 +4604,15 @@ msgstr ""
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"
+
+#~ msgid "Added at"
+#~ msgstr "Ditambahkan pada"
+
+#~ msgid "Not available"
+#~ msgstr "Tidak tersedia"
+
+#~ msgid "Updated at"
+#~ msgstr "Diperbarui pada"
 
 #~ msgid "You can sort your accounts by dragging and dropping"
 #~ msgstr "Anda dapat mengurutkan akun dengan menyeret dan melepas"
@@ -4736,6 +4703,39 @@ msgstr ""
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Tunda selama 1 jam"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Tugas dibatalkan penyelesaiannya"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Tugas dipindahkan ke proyek"
+
+#~ msgid "Unknown"
+#~ msgstr "Tidak dikenal"
+
+#~ msgid "Task moved to"
+#~ msgstr "Tugas dipindahkan ke"
+
+#~ msgid "See more"
+#~ msgstr "Lihat selengkapnya"
+
+#~ msgid "See less"
+#~ msgstr "Lihat lebih sedikit"
+
+#~ msgid "No priority"
+#~ msgstr "Tidak ada prioritas"
+
+#~ msgid "Not pinned"
+#~ msgstr "Tidak disematkan"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Sematkan: Aktif"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Sematkan: Tidak Aktif"
+
+#~ msgid "No parent"
+#~ msgstr "Tanpa induk"
 
 #, c-format
 #~ msgid "Task moved to %s"

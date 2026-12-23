@@ -4638,32 +4638,6 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
 
-#~ msgid "Added at"
-#~ msgstr "Додано"
-
-#~ msgid "Not available"
-#~ msgstr "Недоступно"
-
-#~ msgid "Updated at"
-#~ msgstr "Оновлено"
-
-#~ msgid "Task uncompleted"
-#~ msgstr "Завдання невиконане"
-
-# c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Завдання перенесено до проєкту %s"
-
-# c-format
-#~ msgid "Task moved to"
-#~ msgstr "Завдання переміщено до %s"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Закріпити: активный"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Закріпити: неактивний"
-
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
 
@@ -4675,6 +4649,15 @@ msgstr ""
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"
+
+#~ msgid "Added at"
+#~ msgstr "Додано"
+
+#~ msgid "Not available"
+#~ msgstr "Недоступно"
+
+#~ msgid "Updated at"
+#~ msgstr "Оновлено"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
@@ -4773,6 +4756,23 @@ msgstr ""
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Відкласти на 1 годину"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Завдання невиконане"
+
+# c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Завдання перенесено до проєкту %s"
+
+# c-format
+#~ msgid "Task moved to"
+#~ msgstr "Завдання переміщено до %s"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Закріпити: активный"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Закріпити: неактивний"
 
 # c-format
 #, c-format
