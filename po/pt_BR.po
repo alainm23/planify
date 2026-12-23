@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-21 15:27+0000\n"
+"PO-Revision-Date: 2026-12-23 11:52+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -6817,7 +6817,7 @@ msgstr "Marcar a tarefa em foco como concluída"
 
 #: core/Services/CalDAV/CalDAVClient.vala:81
 msgid "Task ID conflict"
-msgstr ""
+msgstr "Conflito de ID de tarefa"
 
 #: core/Services/CalDAV/CalDAVClient.vala:82
 msgid ""
@@ -6867,22 +6867,22 @@ msgstr "Excluir rótulos não utilizados?"
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "Atual"
 
 #: src/Dialogs/ProjectPicker.vala:235
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d seção"
+msgstr[1] "%d seções"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "Personalizar cor…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "Personalizar cor"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
@@ -6895,32 +6895,32 @@ msgstr "Todos"
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "Criado %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "Atualizado %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d alteração"
+msgstr[1] "%d alterações"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "Datas"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "Criada em %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "Criada"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -6928,25 +6928,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s a tarefa"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "Reabriu"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "Editou: %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "título"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "descrição"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -6954,30 +6954,30 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "Alterou: %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "Tornou a tarefa %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "recorrente"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "Desativou a %s da tarefa"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "Alterou a %s da tarefa"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "recorrência"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
