@@ -1112,9 +1112,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         _verify_item_type ();
 
         if (markdown_editor != null) {
-            destroy_markdown_signals ();
             markdown_editor.set_text (item.description);
-            build_markdown_signals ();
         }
         
         project_name_label.label = item.project.name;
@@ -2031,7 +2029,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         markdown_handlerses[markdown_editor.text_changed.connect (() => {
             update_content_description ();
-        })] = markdown_editor.buffer;
+        })] = markdown_editor;
     }
 
     private void build_detail_widgets () {
@@ -2181,18 +2179,24 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         markdown_editor.cleanup ();
         destroy_markdown_signals ();
-        
+
+        // Cleared now, not after the transition: an update meanwhile would rebuild signals on
+        // an editor that is about to be freed.
+        markdown_editor = null;
         markdown_revealer.reveal_child = false;
-        
+
         if (markdown_revealer.transition_duration > 0) {
+            // The old editor isn't captured, so it's still freed with the row. If the task was
+            // reopened meanwhile, the revealer already holds the new editor.
             Timeout.add (markdown_revealer.transition_duration, () => {
-                markdown_revealer.child = null;
-                markdown_editor = null;
+                if (markdown_editor == null) {
+                    markdown_revealer.child = null;
+                }
+
                 return GLib.Source.REMOVE;
             });
         } else {
             markdown_revealer.child = null;
-            markdown_editor = null;
         }
     }
 
