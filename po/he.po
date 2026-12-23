@@ -244,19 +244,19 @@ msgstr "תוויות"
 msgid "Pinboard"
 msgstr "לוח מודעות"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:151
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:152
 msgid "Priority 1: high"
 msgstr "עדיפות 1: גבוהה"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:153
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:154
 msgid "Priority 2: medium"
 msgstr "עדיפות 2: בינונית"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:155
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:156
 msgid "Priority 3: low"
 msgstr "עדיפות 3: נמוכה"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:157
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:158
 msgid "Priority 4: none"
 msgstr "עדיפות 4: ללא"
 
@@ -294,7 +294,7 @@ msgid "upcoming"
 msgstr "מתקרב"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:85
-#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:814
 #: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
@@ -310,7 +310,7 @@ msgid "today"
 msgstr "היום"
 
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:87
-#: core/Utils/Datetime.vala:801
+#: core/Utils/Datetime.vala:816
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
 #: src/Layouts/ItemBoard.vala:683 src/Layouts/ItemRow.vala:1269
@@ -337,23 +337,23 @@ msgstr "אין תווית"
 msgid "unlabeled"
 msgstr "ללא תווית"
 
-#: core/Objects/Item.vala:1972 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2017 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:1997
+#: core/Objects/Item.vala:2042
 msgid "Task copied to clipboard"
 msgstr "המטלה הועתקה ללוח"
 
-#: core/Objects/Item.vala:2014
+#: core/Objects/Item.vala:2059
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2030
+#: core/Objects/Item.vala:2075
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2491 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2536 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -392,7 +392,7 @@ msgstr "לא ניתן לבטל"
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:465
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -404,8 +404,8 @@ msgstr "ביטול"
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:352
-#: src/Widgets/MultiSelectToolbar.vala:466
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "מחק"
 
@@ -808,7 +808,7 @@ msgid ""
 "to continue syncing."
 msgstr ""
 
-#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:818
 msgid "Yesterday"
 msgstr "אתמול"
 
@@ -846,72 +846,72 @@ msgstr ""
 msgid "%H:%M"
 msgstr ""
 
-#: core/Utils/Datetime.vala:492
+#: core/Utils/Datetime.vala:507
 msgid "Every last day of month"
 msgstr ""
 
-#: core/Utils/Datetime.vala:493
+#: core/Utils/Datetime.vala:508
 #, c-format
 msgid "Every %d months (last day)"
 msgstr ""
 
-#: core/Utils/Datetime.vala:498
+#: core/Utils/Datetime.vala:513
 msgid "Mo,"
 msgstr "ב׳,"
 
-#: core/Utils/Datetime.vala:502
+#: core/Utils/Datetime.vala:517
 msgid "Tu,"
 msgstr "ג׳,"
 
-#: core/Utils/Datetime.vala:506
+#: core/Utils/Datetime.vala:521
 msgid "We,"
 msgstr "ד׳,"
 
-#: core/Utils/Datetime.vala:510
+#: core/Utils/Datetime.vala:525
 msgid "Th,"
 msgstr "ה׳,"
 
-#: core/Utils/Datetime.vala:514
+#: core/Utils/Datetime.vala:529
 msgid "Fr,"
 msgstr "ו׳,"
 
-#: core/Utils/Datetime.vala:518
+#: core/Utils/Datetime.vala:533
 msgid "Sa,"
 msgstr "ש׳,"
 
-#: core/Utils/Datetime.vala:522
+#: core/Utils/Datetime.vala:537
 msgid "Su,"
 msgstr "א׳,"
 
-#: core/Utils/Datetime.vala:807
+#: core/Utils/Datetime.vala:822
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/Utils/Datetime.vala:809
+#: core/Utils/Datetime.vala:824
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/Utils/Datetime.vala:878 core/Widgets/Calendar/CalendarHeader.vala:36
+#: core/Utils/Datetime.vala:893 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57
 msgid "%Y"
 msgstr ""
 
-#: core/Utils/Datetime.vala:883
+#: core/Utils/Datetime.vala:898
 msgid "%a %Y"
 msgstr ""
 
-#: core/Utils/Datetime.vala:886
+#: core/Utils/Datetime.vala:901
 #, c-format
 msgid "%a"
 msgstr ""
 
-#: core/Utils/Datetime.vala:891
+#: core/Utils/Datetime.vala:906
 #, c-format
 msgid "%b"
 msgstr ""
@@ -1194,7 +1194,7 @@ msgstr ""
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
 #: src/Layouts/ItemRow.vala:1705 src/Layouts/ItemSidebarView.vala:598
-#: src/Widgets/MultiSelectToolbar.vala:581
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -3346,7 +3346,7 @@ msgid "Use as a Note"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
-#: src/Widgets/MultiSelectToolbar.vala:348
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr ""
 
@@ -4209,40 +4209,40 @@ msgstr ""
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:346
+#: src/Widgets/MultiSelectToolbar.vala:345
 msgid "Mark as Completed"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:386
+#: src/Widgets/MultiSelectToolbar.vala:385
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:445
 msgid "Delete To-Do"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Are you sure you want to delete this to-do?"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:450
+#: src/Widgets/MultiSelectToolbar.vala:449
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:456
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:589
+#: src/Widgets/MultiSelectToolbar.vala:588
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
