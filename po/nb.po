@@ -367,7 +367,7 @@ msgid "Delete Label %s"
 msgstr "Slett etikett %s"
 
 #: core/Objects/Label.vala:221 core/Objects/Project.vala:934
-#: core/Objects/Section.vala:456
+#: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
@@ -375,8 +375,8 @@ msgid "This can not be undone"
 msgstr "Dette kan ikke angres"
 
 #: core/Objects/Label.vala:224 core/Objects/Project.vala:937
-#: core/Objects/Project.vala:999 core/Objects/Section.vala:459
-#: core/Objects/Section.vala:510 core/Utils/Util.vala:484
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:458
+#: core/Objects/Section.vala:509 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -397,7 +397,7 @@ msgid "Cancel"
 msgstr "Avbryt"
 
 #: core/Objects/Label.vala:225 core/Objects/Project.vala:938
-#: core/Objects/Section.vala:460 core/QuickAddCore.vala:1052
+#: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -418,16 +418,16 @@ msgstr "Prosjektet ble kopiert til utklippstavlen."
 msgid "Delete Project %s?"
 msgstr "Slett prosjekt %s?"
 
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:505
 msgid "Archive?"
 msgstr "Arkiver?"
 
-#: core/Objects/Project.vala:996 core/Objects/Section.vala:507
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:506
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dette vil arkivere %s og alle tilhørende oppgaver."
 
-#: core/Objects/Project.vala:1000 core/Objects/Section.vala:511
+#: core/Objects/Project.vala:1000 core/Objects/Section.vala:510
 #: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
 msgid "Archive"
@@ -447,7 +447,7 @@ msgstr ""
 msgid "No Section"
 msgstr "Ingen seksjon"
 
-#: core/Objects/Section.vala:455
+#: core/Objects/Section.vala:454
 #, c-format
 msgid "Delete Section %s"
 msgstr "Slett seksjon %s"
