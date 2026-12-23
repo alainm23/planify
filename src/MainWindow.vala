@@ -871,7 +871,6 @@ public class MainWindow : Adw.ApplicationWindow {
         bool has_goals = Services.ProductivityService.instance ().has_goals ();
         productivity_mini.visible = has_goals;
 
-        // Index 0 is the custom placeholder; recreating it would drop the child added with add_child ().
         if (productivity_section.get_n_items () > 1) {
             productivity_section.remove (1);
         }
