@@ -8,6 +8,7 @@ Icon=@icon@
 Terminal=false
 Type=Application
 StartupNotify=true
+DBusActivatable=true
 MimeType=x-scheme-handler/planify;
 X-GNOME-Gettext-Domain=planify
 X-GNOME-UsesNotifications=true

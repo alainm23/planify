@@ -47,6 +47,17 @@ if compile_schemas.found()
   )
 endif
 
+service_conf = configuration_data()
+service_conf.set('app_id', application_id)
+service_conf.set('bindir', bindir)
+configure_file(
+  input: files('io.github.alainm23.planify.service.in'),
+  output: '@0@.service'.format(application_id),
+  configuration: service_conf,
+  install: true,
+  install_dir: get_option('datadir') / 'dbus-1/services',
+)
+
 subdir('icons')
 
 
