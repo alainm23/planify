@@ -478,6 +478,7 @@ public class Dialogs.Preferences.Pages.Backup : Dialogs.Preferences.Pages.BasePa
                 halign = END,
                 popover = build_context_menu (),
                 icon_name = "view-more-symbolic",
+                tooltip_text = _("Backup Actions"),
                 css_classes = { "flat" }
             };
 
