@@ -4664,41 +4664,6 @@ msgstr "Open het vorige project"
 #~ msgid "Updated at"
 #~ msgstr "Bijgewerkt op"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Taak opnieuw geopend"
-
-# # c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Taak verplaatst naar project"
-
-#~ msgid "Unknown"
-#~ msgstr "Onbekend"
-
-# # c-format
-#~ msgid "Task moved to"
-#~ msgstr "Taak verplaatst naar"
-
-#~ msgid "See more"
-#~ msgstr "Zie meer"
-
-#~ msgid "See less"
-#~ msgstr "Zie minder"
-
-#~ msgid "No priority"
-#~ msgstr "Geen prioriteit"
-
-#~ msgid "Not pinned"
-#~ msgstr "Niet vastgezet"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Vastgeprikt: Actief"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Vastgeprikt: Inactief"
-
-#~ msgid "No parent"
-#~ msgstr "Geen bovenliggende taak"
-
 # Assumed error "Planner" -> "Planify"
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
@@ -4797,6 +4762,41 @@ msgstr "Open het vorige project"
 
 #~ msgid "S"
 #~ msgstr "Z"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Taak opnieuw geopend"
+
+# # c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Taak verplaatst naar project"
+
+#~ msgid "Unknown"
+#~ msgstr "Onbekend"
+
+# # c-format
+#~ msgid "Task moved to"
+#~ msgstr "Taak verplaatst naar"
+
+#~ msgid "See more"
+#~ msgstr "Zie meer"
+
+#~ msgid "See less"
+#~ msgstr "Zie minder"
+
+#~ msgid "No priority"
+#~ msgstr "Geen prioriteit"
+
+#~ msgid "Not pinned"
+#~ msgstr "Niet vastgezet"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Vastgeprikt: Actief"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Vastgeprikt: Inactief"
+
+#~ msgid "No parent"
+#~ msgstr "Geen bovenliggende taak"
 
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "10 minuten uitstellen"

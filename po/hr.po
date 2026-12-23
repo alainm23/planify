@@ -4646,21 +4646,6 @@ msgstr ""
 #~ msgid "Updated at"
 #~ msgstr "Aktualizirano"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Zadatak nije završen"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Zadatak je premješten u projekt"
-
-#~ msgid "Task moved to"
-#~ msgstr "Zadatak je premješten u"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Prikvačeno: Aktivno"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Prikvačeno: Neaktivno"
-
 #~ msgid "Use System Settings"
 #~ msgstr "Korisit postavke sustava"
 
@@ -4715,6 +4700,21 @@ msgstr ""
 
 #~ msgid "Reach Us"
 #~ msgstr "Javi nam se"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Zadatak nije završen"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Zadatak je premješten u projekt"
+
+#~ msgid "Task moved to"
+#~ msgstr "Zadatak je premješten u"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Prikvačeno: Aktivno"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Prikvačeno: Neaktivno"
 
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "

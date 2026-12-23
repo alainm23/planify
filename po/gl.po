@@ -4627,39 +4627,6 @@ msgstr "Abrir proxecto anterior"
 #~ msgid "Updated at"
 #~ msgstr "Actualizado o"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "Tarefa non concluída"
-
-#~ msgid "Task moved to project"
-#~ msgstr "Tarefa movida a proxecto"
-
-#~ msgid "Unknown"
-#~ msgstr "Descoñecido"
-
-#~ msgid "Task moved to"
-#~ msgstr "Tarefa movida para"
-
-#~ msgid "See more"
-#~ msgstr "Ver máis"
-
-#~ msgid "See less"
-#~ msgstr "Ver menos"
-
-#~ msgid "No priority"
-#~ msgstr "Sen prioridade"
-
-#~ msgid "Not pinned"
-#~ msgstr "Non prendido"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Prender: Activo"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Desprender: Inactivo"
-
-#~ msgid "No parent"
-#~ msgstr "Sen tarefa principal"
-
 #~ msgid ""
 #~ "Activate this setting so that Planify automatically synchronizes with "
 #~ "your account account every 15 minutes"
@@ -4732,3 +4699,36 @@ msgstr "Abrir proxecto anterior"
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Silenciar durante 1 hora"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Tarefa non concluída"
+
+#~ msgid "Task moved to project"
+#~ msgstr "Tarefa movida a proxecto"
+
+#~ msgid "Unknown"
+#~ msgstr "Descoñecido"
+
+#~ msgid "Task moved to"
+#~ msgstr "Tarefa movida para"
+
+#~ msgid "See more"
+#~ msgstr "Ver máis"
+
+#~ msgid "See less"
+#~ msgstr "Ver menos"
+
+#~ msgid "No priority"
+#~ msgstr "Sen prioridade"
+
+#~ msgid "Not pinned"
+#~ msgstr "Non prendido"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Prender: Activo"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Desprender: Inactivo"
+
+#~ msgid "No parent"
+#~ msgstr "Sen tarefa principal"

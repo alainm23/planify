@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-11-06 13:51+0000\n"
-"Last-Translator: alevtina-karashokova <alevtina-"
-"karashokova@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 16:28+0000\n"
+"Last-Translator: Fraxinus Acer "
+"<fraxinusacer78e5ab13325b4bf0@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/ru/>\n"
 "Language: ru\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
@@ -441,7 +441,7 @@ msgstr "Архивировать"
 #: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · Следующий результат"
 
 #: core/Objects/Section.vala:186
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
@@ -619,6 +619,8 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"Не удалось установить связь с сервером. Проверьте ваше подключение и "
+"попробуйте снова."
 
 #: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
@@ -683,7 +685,7 @@ msgstr "Источник уже существует"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "Не удалось загрузить сертификат клиента: %s"
 
 #: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
@@ -733,7 +735,7 @@ msgstr "На этом компьютере"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Данный аккаунт Google уже добавлен"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
@@ -748,30 +750,34 @@ msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"Ваша сессия Google истекла. Пожалуйста, удалите и добавьте снова ваш аккаунт "
+"в Настройках."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
 msgstr ""
+"Данная ссылка для входа больше недействительна. Пожалуйста, попробуйте ещё "
+"раз из Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "Отказано в доступе"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "Вход был отменён. Вы можете закрыть эту вкладку."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "Что-то пошло не так. Пожалуйста, попробуйте ещё раз из Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "Вы успешно вошли. Можно закрыть эту вкладку и вернуться в Planify."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "Вход занял слишком много времени"
 
 #: core/Services/Todoist/Todoist.vala:159
 #, c-format
@@ -781,6 +787,10 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist ограничивает частоту синхронизации Planify\n"
+"Синхронизация продолжится автоматически в %s\n"
+"Вносимые вами в это время изменения сохраняются\n"
+"и будут синхронизированы тогда же."
 
 #: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
@@ -1725,7 +1735,7 @@ msgstr "Нет метки"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
 msgid "Label color"
-msgstr ""
+msgstr "Цвет метки"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:652
 msgid "All Hidden"
@@ -1842,7 +1852,7 @@ msgstr "У вас уже есть напоминание в это время"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "Напомнит вам снова при повторении задачи"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -2243,12 +2253,12 @@ msgstr "Войти"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Подключиться к Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
-msgstr ""
+msgstr "Войдите в ваш аккаунт Google в браузере для синхронизации ваших задач"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
@@ -2348,6 +2358,8 @@ msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Активируйте этот параметр, чтобы Planify автоматически синхронизировал ваши "
+"учетные записи каждые 15 минут"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -2377,20 +2389,20 @@ msgstr "Удалить источник?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
-msgstr ""
+msgstr "Применить сертификат"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
-msgstr ""
+msgstr "Недействительный сертификат: %s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "Сертификат клиента обновлен"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "Сертификат клиента удалён"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
@@ -4064,48 +4076,48 @@ msgstr "Продолжить в любом случае"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
-msgstr ""
+msgstr "Клиентский сертификат (mTLS)"
 
 #: src/Widgets/ClientCertificateRow.vala:50
 msgid "Authenticate to the server with a client certificate"
-msgstr ""
+msgstr "Аутентификация на сервере при помощи клиентского сертификата"
 
 #: src/Widgets/ClientCertificateRow.vala:55
 msgid "Certificate file"
-msgstr ""
+msgstr "Файл сертификата"
 
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "Файл не выбран"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "Выберите…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
-msgstr ""
+msgstr "Пароль сертификата (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr ""
+msgstr "Сертификат PKCS#12 сохранён"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr ""
+msgstr "Сертификат PEM сохранён"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
-msgstr ""
+msgstr "Выберите клиентский сертификат"
 
 #: src/Widgets/ClientCertificateRow.vala:111
 msgid "Certificates (PEM, PKCS#12)"
-msgstr ""
+msgstr "Сертификаты (PEM, PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "Не удалось прочитать файл"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
@@ -4642,50 +4654,6 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Открыть предыдущий проект"
 
-#~ msgid "Added at"
-#~ msgstr "Добавлено"
-
-#~ msgid "Not available"
-#~ msgstr "Нет данных"
-
-#~ msgid "Updated at"
-#~ msgstr "Обновлено"
-
-#~ msgid "Task uncompleted"
-#~ msgstr "Задача не выполнена"
-
-# c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Задача перенесена в проект"
-
-#~ msgid "Unknown"
-#~ msgstr "Неизвестный"
-
-# c-format
-#~ msgid "Task moved to"
-#~ msgstr "Задача перемещена в"
-
-#~ msgid "See more"
-#~ msgstr "Показать больше"
-
-#~ msgid "See less"
-#~ msgstr "Показать меньше"
-
-#~ msgid "No priority"
-#~ msgstr "Нет приоритета"
-
-#~ msgid "Not pinned"
-#~ msgstr "Не закреплено"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Закрепить: активный"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Закрепить: неактивный"
-
-#~ msgid "No parent"
-#~ msgstr "Нет родительского элемента"
-
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
 
@@ -4697,6 +4665,15 @@ msgstr "Открыть предыдущий проект"
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"
+
+#~ msgid "Added at"
+#~ msgstr "Добавлено"
+
+#~ msgid "Not available"
+#~ msgstr "Нет данных"
+
+#~ msgid "Updated at"
+#~ msgstr "Обновлено"
 
 #~ msgid "You can sort your accounts by dragging and dropping"
 #~ msgstr "Вы можете сортировать учётные записи, перетаскивая их"
@@ -4788,6 +4765,41 @@ msgstr "Открыть предыдущий проект"
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "Отложить на 1 час"
 
+#~ msgid "Task uncompleted"
+#~ msgstr "Задача не выполнена"
+
+# c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Задача перенесена в проект"
+
+#~ msgid "Unknown"
+#~ msgstr "Неизвестный"
+
+# c-format
+#~ msgid "Task moved to"
+#~ msgstr "Задача перемещена в"
+
+#~ msgid "See more"
+#~ msgstr "Показать больше"
+
+#~ msgid "See less"
+#~ msgstr "Показать меньше"
+
+#~ msgid "No priority"
+#~ msgstr "Нет приоритета"
+
+#~ msgid "Not pinned"
+#~ msgstr "Не закреплено"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Закрепить: активный"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Закрепить: неактивный"
+
+#~ msgid "No parent"
+#~ msgstr "Нет родительского элемента"
+
 #, c-format
 #~ msgid "Task moved to %s"
 #~ msgid_plural "%d tasks moved to %s"
@@ -4817,6 +4829,16 @@ msgstr "Открыть предыдущий проект"
 
 #~ msgid "Not available with Adwaita colors"
 #~ msgstr "Недоступно при использовании цветовой схемы Adwaita"
+
+#~ msgid "Client Certificate (mTLS)"
+#~ msgstr "Сертификат клиента (mTLS)"
+
+#~ msgid ""
+#~ "Use a client certificate to authenticate with servers that require mutual "
+#~ "TLS"
+#~ msgstr ""
+#~ "Используйте сертификат клиента для аутентификации на серверах, требующих "
+#~ "взаимную аутентификацию по протоколу TLS"
 
 # # c-format
 #, c-format

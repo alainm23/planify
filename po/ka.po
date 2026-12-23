@@ -4511,21 +4511,6 @@ msgstr ""
 #~ msgid "Updated at"
 #~ msgstr "განახლების დრო"
 
-#~ msgid "Task uncompleted"
-#~ msgstr "ამოცანა დაუსრულებელია"
-
-#~ msgid "Task moved to project"
-#~ msgstr "ამოცანა გადატანილია პროექტში"
-
-#~ msgid "Task moved to"
-#~ msgstr "ამოცანა გადატანილია"
-
-#~ msgid "Pin: Active"
-#~ msgstr "მიმაგრება: აქტიურია"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "მიმაგრება: არააქტიურია"
-
 #~ msgid "You can sort your accounts by dragging and dropping"
 #~ msgstr "თქვენი ანგარიშების დალაგება გადათრევით და დაყრით შეგიძლიათ"
 
@@ -4579,6 +4564,21 @@ msgstr ""
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "დადუმება 1 საათით"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "ამოცანა დაუსრულებელია"
+
+#~ msgid "Task moved to project"
+#~ msgstr "ამოცანა გადატანილია პროექტში"
+
+#~ msgid "Task moved to"
+#~ msgstr "ამოცანა გადატანილია"
+
+#~ msgid "Pin: Active"
+#~ msgstr "მიმაგრება: აქტიურია"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "მიმაგრება: არააქტიურია"
 
 #, c-format
 #~ msgid "Task moved to %s"

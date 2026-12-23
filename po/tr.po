@@ -4647,50 +4647,6 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Önceki Projeyi Aç"
 
-#~ msgid "Added at"
-#~ msgstr "Eklenme tarihi"
-
-#~ msgid "Not available"
-#~ msgstr "Kullanılamıyor"
-
-#~ msgid "Updated at"
-#~ msgstr "Güncellenme tarihi"
-
-#~ msgid "Task uncompleted"
-#~ msgstr "Görev Tamamlanmadı"
-
-# c-format
-#~ msgid "Task moved to project"
-#~ msgstr "Görev projeye taşındı"
-
-#~ msgid "Unknown"
-#~ msgstr "Bilinmeyen"
-
-# c-format
-#~ msgid "Task moved to"
-#~ msgstr "Görev taşındı"
-
-#~ msgid "See more"
-#~ msgstr "Daha fazla gör"
-
-#~ msgid "See less"
-#~ msgstr "Daha az gör"
-
-#~ msgid "No priority"
-#~ msgstr "Öncelik yok"
-
-#~ msgid "Not pinned"
-#~ msgstr "Sabitlenmemiş"
-
-#~ msgid "Pin: Active"
-#~ msgstr "Sabitleme: Aktif"
-
-#~ msgid "Pin: Inactive"
-#~ msgstr "Sabitleme: Pasif"
-
-#~ msgid "No parent"
-#~ msgstr "Ana görev yok"
-
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
 
@@ -4702,6 +4658,15 @@ msgstr "Önceki Projeyi Aç"
 
 #~ msgid "%a, %b %-e"
 #~ msgstr "%a, %b %-e"
+
+#~ msgid "Added at"
+#~ msgstr "Eklenme tarihi"
+
+#~ msgid "Not available"
+#~ msgstr "Kullanılamıyor"
+
+#~ msgid "Updated at"
+#~ msgstr "Güncellenme tarihi"
 
 #~ msgid "You can sort your accounts by dragging and dropping"
 #~ msgstr "Hesaplarınızı sürükleyip bırakarak sıralayabilirsiniz"
@@ -4804,6 +4769,41 @@ msgstr "Önceki Projeyi Aç"
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "1 saat ertele"
+
+#~ msgid "Task uncompleted"
+#~ msgstr "Görev Tamamlanmadı"
+
+# c-format
+#~ msgid "Task moved to project"
+#~ msgstr "Görev projeye taşındı"
+
+#~ msgid "Unknown"
+#~ msgstr "Bilinmeyen"
+
+# c-format
+#~ msgid "Task moved to"
+#~ msgstr "Görev taşındı"
+
+#~ msgid "See more"
+#~ msgstr "Daha fazla gör"
+
+#~ msgid "See less"
+#~ msgstr "Daha az gör"
+
+#~ msgid "No priority"
+#~ msgstr "Öncelik yok"
+
+#~ msgid "Not pinned"
+#~ msgstr "Sabitlenmemiş"
+
+#~ msgid "Pin: Active"
+#~ msgstr "Sabitleme: Aktif"
+
+#~ msgid "Pin: Inactive"
+#~ msgstr "Sabitleme: Pasif"
+
+#~ msgid "No parent"
+#~ msgstr "Ana görev yok"
 
 #, c-format
 #~ msgid "Task moved to %s"
