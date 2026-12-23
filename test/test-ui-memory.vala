@@ -434,9 +434,11 @@ namespace PlanifyUITests {
     }
 
     /*
-     * Under a real Wayland compositor, GDK may warn about inconsistent frame timings while a
-     * popover opens. g_test_init () makes warnings fatal, so that compositor timing would abort
-     * the run. Only that message is dropped; everything else goes to the default writer.
+     * GDK may warn about its frame timing bookkeeping while a popover opens, under Wayland
+     * ("Duplicate call to gdk_frame_timings_presented()") and under Xvfb in CI
+     * ("gdk_frame_timings_submitted() called on submitted frame"). g_test_init () makes warnings
+     * fatal, so that display timing would abort the run. Only those messages are dropped;
+     * everything else goes to the default writer.
      */
     private GLib.LogWriterOutput test_log_writer (GLib.LogLevelFlags log_level, GLib.LogField[] fields) {
         if ((log_level & GLib.LogLevelFlags.LEVEL_WARNING) != 0) {
@@ -451,7 +453,7 @@ namespace PlanifyUITests {
                 }
             }
 
-            if (domain == "Gdk" && message != null && message.has_prefix ("Duplicate call to gdk_frame_timings_presented")) {
+            if (domain == "Gdk" && message != null && "gdk_frame_timings_" in message) {
                 return GLib.LogWriterOutput.HANDLED;
             }
         }
