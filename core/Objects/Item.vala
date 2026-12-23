@@ -32,6 +32,7 @@ public class Objects.Item : Objects.BaseObject {
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
+    // Empty, a civil date (YYYY-MM-DD), or a local ISO 8601 timestamp with offset.
     public string deadline_date { get; set; default = ""; }
 
     string _section_id = "";
@@ -342,6 +343,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // For display grouping only; serialization must compare the full value.
+    public bool same_deadline_day (Objects.Item other) {
+        if (!has_deadline || !other.has_deadline) {
+            return !has_deadline && !other.has_deadline;
+        }
+        var first = deadline_datetime;
+        var second = other.deadline_datetime;
+        return first != null && second != null && Utils.Datetime.is_same_day (first, second);
+    }
+
     GLib.DateTime? _deadline_datetime;
     string _deadline_date_cached = "";
     public GLib.DateTime? deadline_datetime {
@@ -350,7 +361,7 @@ public class Objects.Item : Objects.BaseObject {
                 return null;
             }
             if (_deadline_date_cached != deadline_date) {
-                _deadline_datetime = new GLib.DateTime.from_iso8601 (deadline_date, new GLib.TimeZone.local ());
+                _deadline_datetime = Utils.Datetime.parse_deadline (deadline_date);
                 _deadline_date_cached = deadline_date;
             }
             return _deadline_datetime;
@@ -361,6 +372,33 @@ public class Objects.Item : Objects.BaseObject {
         get {
             return deadline_date != "";
         }
+    }
+
+    public void set_deadline_from_picker (GLib.DateTime? date) {
+        var destination = project;
+        if (date != null && destination?.source_type == SourceType.CALDAV && !destination.is_deck) {
+            ICal.Component? calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
+            var original = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            if (!has_due && original != null &&
+                original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) == null &&
+                find_x_property (original, DUE_IS_DEADLINE_PROPERTY) != null) {
+                var server_due = get_caldav_time (calendar, original, ICal.PropertyKind.DUE_PROPERTY);
+                if (server_due != null && !server_due.is_null_time () && !server_due.is_date () &&
+                    Utils.Datetime.is_same_day (date, Utils.Datetime.ical_to_date_time_local (server_due))) {
+                    // This is a day selection, not the unchanged server timestamp.
+                    deadline_date = date.format ("%F");
+                    return;
+                }
+            } else if (has_due && deadline_datetime != null && Utils.Datetime.is_same_day (date, deadline_datetime)) {
+                var start = build_caldav_time_property (ICal.PropertyKind.DTSTART_PROPERTY, due.datetime, calendar, original);
+                var end = build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, calendar, original);
+                if (!start.get_dtstart ().is_date () && !end.get_due ().is_date ()) {
+                    // Reselecting the same day must not turn a timed pair into mixed types.
+                    return;
+                }
+            }
+        }
+        deadline_date = date == null ? "" : date.to_string ();
     }
 
     Json.Builder _builder;
@@ -1638,16 +1676,23 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         // With a deadline, the date is the start (DTSTART) and the deadline is DUE, as Nextcloud Tasks shows them.
-        bool writes_deadline = has_deadline && deadline_datetime != null;
+        ICal.Time? civil_deadline = null;
+        if (!has_due && deadline_date != null && deadline_date.length == 10) {
+            // A civil day need not have a representable local midnight.
+            var parsed = new ICal.Time.from_string (deadline_date.replace ("-", ""));
+            if (parsed != null && parsed.is_date () && parsed.is_valid_time ()) {
+                civil_deadline = parsed;
+            }
+        }
+        bool writes_deadline = civil_deadline != null || (has_deadline && deadline_datetime != null);
         if (has_due) {
             var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
             ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
         }
 
         if (writes_deadline) {
-            ical.add_property (build_caldav_time_property (
-                ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original
-            ));
+            ical.add_property (civil_deadline != null ? new ICal.Property.due (civil_deadline) :
+                build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original));
 
             if (!has_due) {
                 var marker = new ICal.Property (ICal.PropertyKind.X_PROPERTY);

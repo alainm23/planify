@@ -672,7 +672,6 @@ public class Services.Store : GLib.Object {
                 foreach (var item in items) {
                     if (item.section_id == current_id) {
                         item.section_id = new_id;
-                        break;
                     }
                 }
             }
@@ -1680,13 +1679,52 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    // Lists and announces a reminder whose row is already saved. The one way into the list, so
-    // the index by task is dropped with every addition.
     public void register_reminder (Objects.Reminder reminder) {
+        // A cold load can already include the row just saved; keep the caller's object.
+        if (_reminders == null) {
+            var loaded = get_reminder (reminder.id);
+            if (loaded != null) {
+                reminders.remove (loaded);
+            }
+        }
         reminders.add (reminder);
         _reminders_by_item = null;
+        announce_reminder (reminder);
+    }
+
+    public void register_persisted_reminders (Gee.List<Objects.Reminder> batch) {
+        if (batch.is_empty) {
+            return;
+        }
+
+        var missing = new Gee.HashMap<string, Objects.Reminder> ();
+        foreach (var reminder in batch) {
+            missing[reminder.id] = reminder;
+        }
+        var cached = reminders;
+        for (int i = 0; i < cached.size && !missing.is_empty; i++) {
+            var incoming = missing[cached[i].id];
+            if (incoming != null) {
+                cached[i] = incoming;
+                missing.unset (incoming.id);
+            }
+        }
+        foreach (var reminder in batch) {
+            if (missing.unset (reminder.id)) {
+                cached.add (reminder);
+            }
+        }
+
+        // The entire batch must be visible to observers of the first signal.
+        _reminders_by_item = null;
+        foreach (var reminder in batch) {
+            announce_reminder (reminder);
+        }
+    }
+
+    private void announce_reminder (Objects.Reminder reminder) {
         reminder_added (reminder);
-        reminder.item.reminder_added (reminder);
+        reminder.item?.reminder_added (reminder);
     }
 
     public void update_reminder (Objects.Reminder reminder) {
