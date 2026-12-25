@@ -71,6 +71,7 @@ sources = files(
   'Widgets/SyncButton.vala',
   'Widgets/MultiSelectToolbar.vala',
   'Widgets/SubItems.vala',
+  'Widgets/TaskEditor.vala',
   'Widgets/LabelsFlow.vala',
   'Widgets/LabelsSummary.vala',
   'Widgets/SectionsOrderPopover.vala',

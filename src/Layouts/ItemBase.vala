@@ -436,7 +436,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         Services.EventBus.get_default ().send_toast (toast);
     }
 
-    protected void check_reminders () {
+    protected virtual void check_reminders () {
         int count = item.reminders.size;
         reminder_count.label = count.to_string ();
         reminder_revealer.reveal_child = !editing && count > 0;

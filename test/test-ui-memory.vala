@@ -44,6 +44,16 @@ namespace PlanifyUITests {
         return null;
     }
 
+    private Gtk.MenuButton? find_menu_button (Gtk.Widget widget, string icon_name) {
+        var button = widget as Gtk.MenuButton;
+        if (button != null && button.icon_name == icon_name) return button;
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            var match = find_menu_button (child, icon_name);
+            if (match != null) return match;
+        }
+        return null;
+    }
+
     private void wait_for_type (Gtk.Widget widget, Type kind) {
         var deadline = get_monotonic_time () + 3 * TimeSpan.SECOND;
         while (find_type (widget, kind) == null && get_monotonic_time () < deadline) run_for (25);
@@ -54,10 +64,8 @@ namespace PlanifyUITests {
     private void test_task_action_menu_is_lazy_and_reused () {
         var item = Services.Store.instance ().get_item ("ui-memory-task-0");
         var row = new Layouts.ItemRow (item);
-        var menu = (Gtk.MenuButton) find_type (row, typeof (Gtk.MenuButton));
-        assert_nonnull (menu);
-        assert_null (menu.popover);
-        assert_true (find_type (row, typeof (Widgets.ContextMenu.MenuSwitch)) == null);
+        assert_null (find_type (row, typeof (Gtk.MenuButton)));
+        assert_null (find_type (row, typeof (Widgets.TextView)));
 
         var listbox = new Gtk.ListBox ();
         listbox.append (row);
@@ -65,6 +73,10 @@ namespace PlanifyUITests {
         window.present ();
         row.edit = true;
         settle_frames ();
+        var menu = find_menu_button (row, "view-more-symbolic");
+        assert_nonnull (menu);
+        assert_null (menu.popover);
+        assert_null (find_type (row, typeof (Widgets.ContextMenu.MenuSwitch)));
         menu.popup ();
         run_for (100);
         Gtk.Popover? popup = menu.popover;

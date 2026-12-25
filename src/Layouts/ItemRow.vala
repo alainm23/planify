@@ -30,7 +30,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.Revealer motion_top_revealer;
 
     private Gtk.Revealer checked_button_revealer;
-    private Widgets.TextView content_textview;
+    private Widgets.TaskEditor? editor = null;
     private Gtk.Revealer hide_loading_revealer;
     private Gtk.Label project_name_label;
     private Gtk.Revealer project_name_label_revealer;
@@ -40,47 +40,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Widgets.ContextMenu.MenuSwitch use_note_item;
     private Gtk.Box content_box;
 
-    #if WITH_LIBSPELLING
-    private Spelling.TextBufferAdapter? spelling_adapter = null;
-    #endif
-
     private Gtk.Revealer description_image_revealer;
     private Gtk.Label deadline_label;
-    private Gtk.Box deadline_box;
+    private Gtk.Box? deadline_box = null;
     private Gtk.Revealer deadline_revealer;
-    private Gtk.Box action_box_right;
-    private Gtk.Box dates_box;
-    private Gtk.Overlay attachments_button_overlay;
 
     private Gtk.Revealer detail_revealer;
     public Adw.Bin itemrow_box;
     private Gtk.Popover menu_handle_popover;
 
-    private Widgets.LoadingButton hide_loading_button;
-    private Widgets.MarkdownEditor markdown_editor;
-    private Gtk.Revealer markdown_revealer;
-    private Widgets.ItemLabels item_labels;
-    private Widgets.ScheduleButton schedule_button;
     private Widgets.LabelsSummary labels_summary;
-    private Widgets.PriorityButton priority_button;
-    private Widgets.LabelPicker.LabelButton label_button;
-    private Widgets.PinButton pin_button;
-    private Widgets.ReminderPicker.ReminderButton reminder_button;
-    private Widgets.DeadlineButton deadline_button;
-    private Widgets.DeadlineButton deadline_button_detail;
-    private Gtk.MenuButton attachments_button;
-    private Widgets.Attachments attachments;
-    private Gtk.Label attachments_count;
-    private Gtk.Box action_box;
-    private Gtk.Label show_subtasks_label;
     private Gtk.Revealer show_subtasks_revealer;
     private Gtk.Revealer add_subtasks_button_revealer;
-    private Gtk.Button add_subtasks_button;
 
     private Widgets.SubItems subitems;
-    private Gtk.MenuButton menu_button;
     private Gtk.Button hide_subtask_button;
-    private Gtk.Button show_subtasks_button;
     private Gtk.Revealer hide_subtask_revealer;
     private Widgets.ContextMenu.MenuItem no_date_item;
     private Widgets.ContextMenu.MenuItem pinboard_item;
@@ -93,7 +67,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.DropTarget drop_order_magic_button_target;
     
     private Gee.HashMap<ulong, weak GLib.Object> dnd_handlerses = new Gee.HashMap<ulong, weak GLib.Object> ();
-    private Gee.HashMap<ulong, weak GLib.Object> markdown_handlerses = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     bool _edit = false;
     public bool edit {
@@ -107,14 +80,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 itemrow_box.add_css_class ("card");
                 itemrow_box.add_css_class ("selected");
 
-                build_markdown_editor ();
+                ensure_editor ();
+                editor.open ();
 
                 detail_revealer.reveal_child = true;
                 content_label_revealer.reveal_child = false;
                 content_entry_revealer.reveal_child = true;
                 project_name_label_revealer.reveal_child = false;
                 hide_subtask_revealer.reveal_child = false;
-                hide_loading_button.remove_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
                 add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
@@ -136,9 +109,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
 
                 Idle.add (() => {
-                    if (content_textview != null) {
-                        content_textview.grab_focus ();
-                    }
+                    editor.title_view.grab_focus ();
                     return Source.REMOVE;
                 });
             } else if (!value) {
@@ -151,14 +122,15 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 itemrow_box.remove_css_class ("card");
                 itemrow_box.remove_css_class ("selected");
                 
-                destroy_markdown_editor ();
+                if (editor != null) {
+                    editor.close ();
+                }
 
                 detail_revealer.reveal_child = false;
                 content_label_revealer.reveal_child = true;
                 content_entry_revealer.reveal_child = false;
                 project_name_label_revealer.reveal_child = !is_project_view;
                 hide_subtask_revealer.reveal_child = subitems.has_children && !item.project.is_deck;
-                hide_loading_button.add_css_class ("no-padding");
                 hide_loading_revealer.reveal_child = false;
                 show_subtasks_revealer.reveal_child = false;
                 add_subtasks_button_revealer.reveal_child = false;
@@ -194,12 +166,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             _is_loading = value;
 
             if (_is_loading) {
-                hide_loading_revealer.reveal_child = _is_loading;
-                hide_loading_button.is_loading = _is_loading;
-            } else {
-                hide_loading_button.is_loading = _is_loading;
-                hide_loading_revealer.reveal_child = edit;
+                ensure_editor ();
             }
+
+            if (editor != null) {
+                editor.is_loading = _is_loading;
+            }
+
+            hide_loading_revealer.reveal_child = _is_loading || edit;
         }
 
         get {
@@ -298,36 +272,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         // Description Icon
         description_image_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
-            child = new Gtk.Image.from_icon_name ("paper-symbolic") {
-                valign = Gtk.Align.CENTER,
-                margin_start = 6,
-                css_classes = { "dimmed" },
-                pixel_size = 12
-            }
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT
         };
-
-        // Reminder Icon
-        var reminder_icon = new Gtk.Image.from_icon_name ("alarm-symbolic") {
-            pixel_size = 12
-        };
-
-        reminder_count = new Gtk.Label (item.reminders.size.to_string ());
-        reminder_count.add_css_class ("caption");
-
-        var reminder_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3) {
-            valign = Gtk.Align.CENTER,
-            margin_start = 6,
-            margin_top = 1,
-            css_classes = { "dimmed" },
-        };
-
-        reminder_box.append (reminder_icon);
-        reminder_box.append (reminder_count);
 
         reminder_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
-            child = reminder_box
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT
         };
 
         labels_summary = new Widgets.LabelsSummary (item) {
@@ -335,24 +284,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             start_margin = 6
         };
 
-        var deadline_icon = new Gtk.Image.from_icon_name ("delay-long-small-symbolic") {
-            pixel_size = 12
-        };
-
-        deadline_label = new Gtk.Label (null);
-        deadline_label.add_css_class ("caption");
-
-        deadline_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3) {
-            valign = CENTER,
-            css_classes = { "dimmed" },
-        };
-
-        deadline_box.append (deadline_icon);
-        deadline_box.append (deadline_label);
-
         deadline_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
-            child = deadline_box
+            transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT
         };
 
         project_name_label = new Gtk.Label (null) {
@@ -390,47 +323,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             child = content_label_box
         };
 
-        content_textview = new Widgets.TextView () {
-            wrap_mode = WORD,
-            accepts_tab = false,
-            placeholder_text = _ ("To-do name"),
-            hexpand = true,
-            valign = CENTER
-        };
-        content_textview.remove_css_class ("view");
-        content_textview.add_css_class ("font-bold");
-
-#if WITH_LIBSPELLING
-        var source_buffer = new GtkSource.Buffer (null);
-        content_textview.buffer = source_buffer;
-#endif
-
         content_entry_revealer = new Gtk.Revealer () {
             valign = Gtk.Align.CENTER,
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
             transition_duration = 115,
-            reveal_child = false,
-            child = content_textview
+            reveal_child = false
         };
-
-        pin_button = new Widgets.PinButton () {
-            sensitive = !item.completed,
-            no_padding = true,
-            icon_size = 13
-        };
-
-        hide_loading_button = new Widgets.LoadingButton.with_icon ("go-up-symbolic", 16) {
-            css_classes = { "flat", "no-padding" }
-        };
-
-        var top_right_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        top_right_box.append (pin_button);
-        top_right_box.append (hide_loading_button);
 
         hide_loading_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
-            valign = Gtk.Align.START,
-            child = top_right_box
+            valign = Gtk.Align.START
         };
 
         select_checkbutton = new Gtk.CheckButton () {
@@ -451,83 +353,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         content_box.append (content_label_revealer);
         content_box.append (content_entry_revealer);
 
-        var content_main_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
+        var content_main_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
+            height_request = 24
+        };
         content_main_box.append (checked_button_revealer);
         content_main_box.append (content_box);
         content_main_box.append (hide_loading_revealer);
 
-        markdown_revealer = new Gtk.Revealer ();
-
-        item_labels = new Widgets.ItemLabels () {
-            margin_start = 24,
-            sensitive = !item.completed,
-            item = item
-        };
-
-        schedule_button = null;
-        deadline_button_detail = null;
-
-        dates_box = new Gtk.Box (VERTICAL, 0);
-
-        priority_button = null;
-        label_button = null;
-        reminder_button = null;
-        deadline_button = null;
-        attachments = null;
-        attachments_button = null;
-        attachments_count = null;
-
-        attachments_button_overlay = null;
-
-        menu_button = new Gtk.MenuButton () {
-            icon_name = "view-more-symbolic",
-            tooltip_text = _("Task Actions"),
-            css_classes = { "flat" },
-            hexpand = Services.EventBus.get_default ().mobile_mode ? true : false,
-            halign = Services.EventBus.get_default ().mobile_mode ? Gtk.Align.END : Gtk.Align.FILL
-        };
-
-        menu_button.set_create_popup_func (create_button_context_menu);
-
-        action_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
-            margin_start = 16,
-            margin_top = 6,
-            hexpand = true
-        };
-
-        if (Services.EventBus.get_default ().mobile_mode) {
-            action_box.orientation = Gtk.Orientation.VERTICAL;
-        }
-
-        action_box_right = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
-            hexpand = Services.EventBus.get_default ().mobile_mode ? false : true,
-            halign = Services.EventBus.get_default ().mobile_mode ? Gtk.Align.FILL : Gtk.Align.END,
-            valign = END
-        };
-
-        action_box_right.append (menu_button);
-
-        action_box.append (dates_box);
-        action_box.append (action_box_right);
-
-        var details_grid = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        details_grid.append (markdown_revealer);
-        details_grid.append (item_labels);
-        details_grid.append (action_box);
-
         detail_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = details_grid
+            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN
         };
-
-        signals_map[detail_revealer.notify["reveal-child"].connect (() => {
-            if (detail_revealer.reveal_child) {
-                build_detail_widgets ();
-                #if WITH_LIBSPELLING
-                init_spelling_adapter ();
-                #endif
-            }
-        })] = detail_revealer;
 
         var handle_grid = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             valign = Gtk.Align.START,
@@ -551,46 +386,13 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.add_css_class ("task-item");
         itemrow_box.add_css_class ("drop-target");
 
-        var add_subtasks_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        add_subtasks_box.append (new Gtk.Image.from_icon_name ("plus-large-symbolic") {
-            pixel_size = 12
-        });
-        add_subtasks_box.append (new Gtk.Label (_ ("Add Subtasks")));
-
-        add_subtasks_button = new Gtk.Button () {
-            child = add_subtasks_box,
-            css_classes = { "flat", "small-button", "hidden-button" },
-            margin_start = 16,
-            margin_bottom = 3,
-            halign = START,
-            sensitive = !item.completed
-        };
-
         add_subtasks_button_revealer = new Gtk.Revealer () {
-            child = add_subtasks_button,
             reveal_child = edit
-        };
-
-        show_subtasks_label = new Gtk.Label (null);
-
-        var show_subtasks_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
-        show_subtasks_box.append (new Gtk.Image.from_icon_name ("go-next-symbolic") {
-            pixel_size = 12
-        });
-        show_subtasks_box.append (show_subtasks_label);
-
-        show_subtasks_button = new Gtk.Button () {
-            css_classes = { "flat", "small-button", "hidden-button" },
-            child = show_subtasks_box,
-            margin_start = 16,
-            margin_bottom = 3,
-            halign = START
         };
 
         subitems = new Widgets.SubItems (is_project_view);
 
         show_subtasks_revealer = new Gtk.Revealer () {
-            child = show_subtasks_button,
             reveal_child = subitems.has_children && edit
         };
 
@@ -615,7 +417,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (item.collapsed) {
             hide_subtask_button.add_css_class ("opened");
-            show_subtasks_button.add_css_class ("opened");
         }
 
         hide_subtask_revealer = new Gtk.Revealer () {
@@ -745,51 +546,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             show_details ();
         })] = this;
 
-        signals_map[Services.EventBus.get_default ().mobile_mode_change.connect (() => {
-            if (Services.EventBus.get_default ().mobile_mode) {
-                action_box_right.hexpand = false;
-                action_box_right.halign = Gtk.Align.FILL;
-
-                menu_button.hexpand = true;
-                menu_button.halign = Gtk.Align.END;
-
-                action_box.orientation = Gtk.Orientation.VERTICAL;
-            } else {
-                action_box_right.hexpand = true;
-                action_box_right.halign = Gtk.Align.END;
-
-                menu_button.hexpand = false;
-                menu_button.halign = Gtk.Align.FILL;
-
-                action_box.orientation = Gtk.Orientation.HORIZONTAL;
-            }
-        })] = Services.EventBus.get_default ();
-
         signals_map[Services.EventBus.get_default ().item_selected.connect ((item_id) => {
             edit = item.id == item_id;
         })] = Services.EventBus.get_default ();
-
-        var content_controller_key = new Gtk.EventControllerKey ();
-        content_textview.add_controller (content_controller_key);
-        signals_map[content_controller_key.key_pressed.connect ((keyval, keycode, state) => {
-            if (keyval == Gdk.Key.Return) {
-                edit = false;
-                return Gdk.EVENT_STOP;
-            } else if (keyval == Gdk.Key.Tab && markdown_editor != null) {
-                markdown_editor.view_focus ();
-                return Gdk.EVENT_STOP;
-            }
-
-            return false;
-        })] = content_controller_key;
-
-        signals_map[content_controller_key.key_released.connect ((keyval, keycode, state) => {
-            if (keyval == Gdk.Key.Escape) {
-                edit = false;
-            } else {
-                update_content_description ();
-            }
-        })] = content_controller_key;
 
         var checked_button_gesture = new Gtk.GestureClick ();
         checked_button.add_controller (checked_button_gesture);
@@ -804,23 +563,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 checked_toggled (checked_button.active);
             }
         })] = checked_button;
-
-        signals_map[hide_loading_button.clicked.connect (() => {
-            Timeout.add (100, () => {
-                edit = false;
-                return GLib.Source.REMOVE;
-            });
-        })] = hide_loading_button;
-
-
-        signals_map[pin_button.changed.connect (() => {
-            item.update_pin (!item.pinned);
-            
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") && edit) {
-                Services.EventBus.get_default ().item_edit_active = false;
-                Services.EventBus.get_default ().dim_content (false, "");
-            }
-        })] = pin_button;
 
         signals_map[
             Services.Settings.get_default ().settings.changed["underline-completed-tasks"].connect (update_request)
@@ -876,17 +618,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
         })] = Services.EventBus.get_default ();
 
-        var add_subitem_gesture = new Gtk.GestureClick ();
-        add_subtasks_button.add_controller (add_subitem_gesture);
-        signals_map[add_subitem_gesture.pressed.connect ((n_press, x, y) => {
-            add_subitem_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-            subitems.prepare_new_item ();
-        })] = add_subitem_gesture;
-
-        signals_map[add_subtasks_button.clicked.connect (() => {
-            subitems.prepare_new_item ();
-        })] = add_subtasks_button;
-
         signals_map[item.loading_change.connect (() => {
             is_loading = item.loading;
         })] = item;
@@ -902,25 +633,17 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             Services.Store.instance ().save_item_collapsed (item);
         })] = hide_subtask_button;
 
-        signals_map[show_subtasks_button.clicked.connect (() => {
-            item.collapsed = !item.collapsed;
-            Services.Store.instance ().save_item_collapsed (item);
-        })] = show_subtasks_button;
-
         signals_map[subitems.children_changes.connect (() => {
             check_hide_subtask_button ();
         })] = subitems;
 
         signals_map[item.collapsed_change.connect (() => {
             subitems.reveal_child = item.collapsed;
-            show_subtasks_label.label = item.collapsed ? _ ("Hide Sub-tasks") : _ ("Show Sub-tasks");
 
             if (item.collapsed) {
                 hide_subtask_button.add_css_class ("opened");
-                show_subtasks_button.add_css_class ("opened");
             } else {
                 hide_subtask_button.remove_css_class ("opened");
-                show_subtasks_button.remove_css_class ("opened");
             }
         })] = item;
 
@@ -929,15 +652,15 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = item;
 
         signals_map[item.reminder_added.connect ((reminder) => {
-            if (reminder_button != null) {
-                reminder_button.add_reminder (reminder, item.reminders);
+            if (editor != null) {
+                editor.reminder_button.add_reminder (reminder, item.reminders);
             }
             check_reminders ();
         })] = item;
 
         signals_map[item.reminder_deleted.connect ((reminder) => {
-            if (reminder_button != null) {
-                reminder_button.delete_reminder (reminder, item.reminders);
+            if (editor != null) {
+                editor.reminder_button.delete_reminder (reminder, item.reminders);
             }
             check_reminders ();
         })] = item;
@@ -981,9 +704,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
 
             if (active) {
-                show_subtasks_button.add_css_class ("dimmed");
+                show_subtasks_revealer.add_css_class ("dimmed");
             } else {
-                show_subtasks_button.remove_css_class ("dimmed");
+                show_subtasks_revealer.remove_css_class ("dimmed");
             }
         })] = Services.EventBus.get_default ();
 
@@ -1001,6 +724,35 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = this;
     }
     
+    private void ensure_editor () {
+        if (editor != null) {
+            return;
+        }
+
+        editor = new Widgets.TaskEditor (item);
+        content_entry_revealer.child = editor.title_view;
+        hide_loading_revealer.child = editor.top_right_box;
+        detail_revealer.child = editor.details;
+        add_subtasks_button_revealer.child = editor.add_subtasks_button;
+        show_subtasks_revealer.child = editor.show_subtasks_button;
+        editor.menu_button.set_create_popup_func (create_button_context_menu);
+
+        signals_map[editor.close_requested.connect (() => {
+            edit = false;
+        })] = editor;
+
+        signals_map[editor.text_edited.connect (update_content_description)] = editor;
+
+        signals_map[editor.add_subtask_requested.connect (() => {
+            subitems.prepare_new_item ();
+        })] = editor;
+
+        signals_map[editor.pin_toggled.connect (() => {
+            item.update_pin (!item.pinned);
+            release_attention ();
+        })] = editor;
+    }
+
     private void show_details () {
         if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
             Services.EventBus.get_default ().open_item_from (this, item);
@@ -1068,8 +820,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     private void update_content_description () {
-        if (item.content != content_textview.buffer.text) {
-            item.content = content_textview.buffer.text;
+        if (item.content != editor.title) {
+            item.content = editor.title;
             item.item_type = item.content.has_prefix ("* ") ? ItemType.NOTE : ItemType.TASK;
             content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
             content_label.tooltip_text = item.content.strip ();
@@ -1079,10 +831,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             return;
         }
 
-        if (markdown_editor != null && item.description != markdown_editor.get_text ().chomp ()) {
-            item.description = markdown_editor.get_text ().chomp ();
+        string? description = editor.description;
+        if (description != null && item.description != description) {
+            item.description = description;
             item.update_async_timeout (update_id);
-            return;
         }
     }
 
@@ -1107,15 +859,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
         content_label.tooltip_text = item.content;
         content_label.update_property (Gtk.AccessibleProperty.LABEL, item.content, -1);
-        content_textview.set_text (item.content);
 
         // ItemType
         _verify_item_type ();
 
-        if (markdown_editor != null) {
-            markdown_editor.set_text (item.description);
+        if (editor != null) {
+            editor.sync ();
         }
-        
+
         project_name_label.label = item.project.name;
         if (item.has_parent) {
             if (item.parent.has_parent) {
@@ -1127,31 +878,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         project_name_label.tooltip_text = project_name_label.label;
 
         labels_summary.update_request ();
-        if (label_button != null) {
-            label_button.labels = item.get_labels_list ();
-        }
-        if (schedule_button != null) {
-            schedule_button.update_from_item (item);
-        }
-        if (priority_button != null) {
-            priority_button.update_from_item (item);
-        }
-        pin_button.update_from_item (item);
-        if (reminder_button != null) {
-            reminder_button.set_reminders (item.reminders);
-        }
-
-        if (deadline_button != null) {
-            deadline_button.datetime = item.deadline_datetime;
-            deadline_button.reveal_content = !item.has_deadline;
-        }
-
-        if (deadline_button_detail != null) {
-            deadline_button_detail.datetime = item.deadline_datetime;
-            deadline_button_detail.reveal_content = item.has_deadline;
-        }
-
-        show_subtasks_label.label = item.collapsed ? _ ("Hide Sub-tasks") : _ ("Show Sub-tasks");
 
         check_due ();
         check_description ();
@@ -1160,27 +886,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (edit) {
             add_css_class ("task-editing");
-            content_textview.editable = true;
-            if (markdown_editor != null) {
-                markdown_editor.is_editable = true;
-            }
-            item_labels.sensitive = !item.completed;
-
-            if (schedule_button != null) schedule_button.sensitive = !item.completed;
-            if (priority_button != null) priority_button.sensitive = !item.completed;
-            if (label_button != null) label_button.sensitive = !item.completed;
-            pin_button.sensitive = !item.completed;
-            if (reminder_button != null) reminder_button.sensitive = !item.completed;
-            add_subtasks_button.sensitive = !item.completed;
-            if (attachments != null) attachments.add_button.sensitive = !item.completed;
-            if (deadline_button != null) deadline_button.sensitive = !item.completed;
-            if (deadline_button_detail != null) deadline_button_detail.sensitive = !item.completed;
         } else {
             remove_css_class ("task-editing");
-        }
-
-        if (item.completed && deadline_button_detail != null) {
-            deadline_button_detail.remove_error_style ();
         }
     }
 
@@ -1189,18 +896,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         if (is_task) {
             checked_button_revealer.reveal_child = true;
-            action_box.margin_start = 16;
             content_box.margin_start = 6;
-            item_labels.margin_start = 24;
         } else {
             checked_button_revealer.reveal_child = false;
-            action_box.margin_start = 0;
             content_box.margin_start = 0;
-            item_labels.margin_start = 6;
         }
 
-        if (markdown_editor != null) {
-            markdown_editor.margin_start = is_task ? 24 : 0;
+        if (editor != null) {
+            editor.sync_item_type ();
         }
 
         if (use_note_item != null) {
@@ -1209,10 +912,65 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     private void check_description () {
-        description_image_revealer.reveal_child = !edit && item.description != null && Util.get_default ().line_break_to_space (item.description).length > 0;
+        bool has_description = !edit && item.description != null && Util.get_default ().line_break_to_space (item.description).length > 0;
+        if (has_description && description_image_revealer.child == null) {
+            description_image_revealer.child = new Gtk.Image.from_icon_name ("paper-symbolic") {
+                valign = Gtk.Align.CENTER,
+                margin_start = 6,
+                css_classes = { "dimmed" },
+                pixel_size = 12
+            };
+        }
+
+        description_image_revealer.reveal_child = has_description;
+    }
+
+    protected override void check_reminders () {
+        if (reminder_count == null) {
+            if (item.reminders.size <= 0) {
+                return;
+            }
+
+            reminder_count = new Gtk.Label (null) {
+                css_classes = { "caption" }
+            };
+
+            var reminder_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3) {
+                valign = Gtk.Align.CENTER,
+                margin_start = 6,
+                margin_top = 1,
+                css_classes = { "dimmed" }
+            };
+            reminder_box.append (new Gtk.Image.from_icon_name ("alarm-symbolic") {
+                pixel_size = 12
+            });
+            reminder_box.append (reminder_count);
+            reminder_revealer.child = reminder_box;
+        }
+
+        base.check_reminders ();
     }
 
     private void check_deadline () {
+        if (deadline_box == null) {
+            if (!item.has_deadline) {
+                return;
+            }
+
+            deadline_label = new Gtk.Label (null) {
+                css_classes = { "caption" }
+            };
+
+            deadline_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3) {
+                valign = CENTER
+            };
+            deadline_box.append (new Gtk.Image.from_icon_name ("delay-long-small-symbolic") {
+                pixel_size = 12
+            });
+            deadline_box.append (deadline_label);
+            deadline_revealer.child = deadline_box;
+        }
+
         deadline_box.remove_css_class ("error");
         deadline_box.remove_css_class ("dimmed");
 
@@ -1506,10 +1264,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         return popover;
     }
 
-    public void update_content (string content = "") {
-        content_textview.buffer.text = content;
-    }
-
     public void update_priority (int priority) {
         item.priority = priority;
         item.update_async ();
@@ -1532,24 +1286,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         reset_after_recurrence ();
         check_due ();
 
-        if (schedule_button != null) {
-            schedule_button.update_from_item (item);
-        }
-
-        if (reminder_button != null) {
-            reminder_button.set_reminders (item.reminders);
-        }
-
         check_deadline ();
 
-        if (deadline_button != null) {
-            deadline_button.datetime = item.deadline_datetime;
-            deadline_button.reveal_content = !item.has_deadline;
-        }
-
-        if (deadline_button_detail != null) {
-            deadline_button_detail.datetime = item.deadline_datetime;
-            deadline_button_detail.reveal_content = item.has_deadline;
+        if (editor != null) {
+            editor.sync ();
         }
 
         // Re-trigger the flash even if the class is still present from a rapid previous completion.
@@ -1991,228 +1731,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
-    private void build_markdown_editor () {
-        if (markdown_editor != null) {
-            return;
-        }
-
-        markdown_editor = new Widgets.MarkdownEditor () {
-            placeholder_text = _("Description"),
-            project = item.project
-        };
-
-        markdown_editor.text_view.height_request = 64;
-        markdown_editor.margin_start = item.item_type == ItemType.TASK ? 24 : 0;
-        markdown_editor.margin_end = 6;
-        markdown_editor.margin_top = 3;
-        markdown_editor.margin_bottom = 12;
-        markdown_editor.set_text (item.description);
-        markdown_editor.text_view.update_property (Gtk.AccessibleProperty.LABEL, _("Task description"), -1);
-        markdown_editor.text_view.update_property (Gtk.AccessibleProperty.VALUE_TEXT, item.description, -1);
-        markdown_revealer.child = markdown_editor;
-        markdown_revealer.reveal_child = true;
-
-        build_markdown_signals ();
-    }
-
-    private void build_markdown_signals () {
-        var description_gesture_click = new Gtk.GestureClick ();
-        markdown_editor.add_controller (description_gesture_click);
-
-        markdown_handlerses[description_gesture_click.released.connect ((n_press, x, y) => {
-            description_gesture_click.set_state (Gtk.EventSequenceState.CLAIMED);
-            markdown_editor.view_focus ();
-        })] = description_gesture_click;
-
-        markdown_handlerses[markdown_editor.escape_pressed.connect (() => {
-            edit = false;
-        })] = markdown_editor;
-
-        markdown_handlerses[markdown_editor.text_changed.connect (() => {
-            update_content_description ();
-        })] = markdown_editor;
-    }
-
-    private void build_detail_widgets () {
-        if (schedule_button != null) {
-            return;
-        }
-
-        schedule_button = new Widgets.ScheduleButton () {
-            sensitive = !item.completed
-        };
-
-        deadline_button_detail = new Widgets.DeadlineButton.with_detail () {
-            sensitive = !item.completed
-        };
-
-        dates_box.append (schedule_button);
-        dates_box.append (deadline_button_detail);
-
-        priority_button = new Widgets.PriorityButton () {
-            sensitive = !item.completed
-        };
-
-        label_button = new Widgets.LabelPicker.LabelButton () {
-            sensitive = !item.completed
-        };
-        label_button.source = item.project.source;
-        label_button.labels = item.get_labels_list ();
-
-        reminder_button = new Widgets.ReminderPicker.ReminderButton () {
-            sensitive = !item.completed
-        };
-
-        deadline_button = new Widgets.DeadlineButton () {
-            sensitive = !item.completed
-        };
-
-        attachments = new Widgets.Attachments ();
-        attachments.present_item (item);
-        attachments.add_button.sensitive = !item.completed;
-
-        // Kept sensitive on completed tasks so their attachments can still be opened
-        attachments_button = new Gtk.MenuButton () {
-            icon_name = "mail-attachment-symbolic",
-            tooltip_text = _ ("Add Attachments"),
-            popover = new Gtk.Popover () {
-                has_arrow = false,
-                child = attachments,
-                width_request = 350
-            },
-            css_classes = { "flat" }
-        };
-
-        attachments_count = new Gtk.Label (item.attachments.size.to_string ()) {
-            css_classes = { "badge", "caption" },
-            width_request = 12,
-            margin_end = 3,
-            halign = END,
-            valign = START,
-            visible = item.attachments.size > 0
-        };
-
-        attachments_button_overlay = new Gtk.Overlay () {
-            child = attachments_button
-        };
-        attachments_button_overlay.add_overlay (attachments_count);
-
-        action_box_right.remove (menu_button);
-        action_box_right.append (attachments_button_overlay);
-        action_box_right.append (label_button);
-        action_box_right.append (priority_button);
-        action_box_right.append (reminder_button);
-        action_box_right.append (deadline_button);
-        action_box_right.append (menu_button);
-
-        schedule_button.update_from_item (item);
-        priority_button.update_from_item (item);
-        pin_button.update_from_item (item);
-        reminder_button.set_reminders (item.reminders);
-        deadline_button.datetime = item.deadline_datetime;
-        deadline_button.reveal_content = !item.has_deadline;
-        deadline_button_detail.datetime = item.deadline_datetime;
-        deadline_button_detail.reveal_content = item.has_deadline;
-
-        signals_map[schedule_button.duedate_changed.connect (() => {
-            update_due (schedule_button.duedate);
-        })] = schedule_button;
-
-        signals_map[priority_button.changed.connect ((priority) => {
-            if (item.priority != priority) {
-                item.priority = priority;
-                item.update_async ();
-            }
-        })] = priority_button;
-
-        signals_map[label_button.labels_changed.connect ((labels) => {
-            item.update_labels (labels);
-        })] = label_button;
-
-        signals_map[reminder_button.reminder_added.connect ((reminder) => {
-            item.add_reminder (reminder);
-        })] = reminder_button;
-
-        signals_map[deadline_button.date_selected.connect ((date) => {
-            update_deadline (date);
-        })] = deadline_button;
-
-        signals_map[deadline_button_detail.date_selected.connect ((date) => {
-            update_deadline (date);
-        })] = deadline_button_detail;
-
-        signals_map[attachments.update_count.connect ((count) => {
-            attachments_count.label = count <= 0 ? "" : count.to_string ();
-            attachments_count.visible = count > 0;
-        })] = attachments;
-
-        signals_map[attachments.file_selector_opened.connect ((active) => {
-            if (active) {
-                attachments_button.popover.popdown ();
-            }
-        })] = attachments;
-    }
-
-    #if WITH_LIBSPELLING
-    private void init_spelling_adapter () {
-        if (spelling_adapter != null) return;
-
-        var source_buffer = content_textview.buffer as GtkSource.Buffer;
-        if (source_buffer == null) return;
-
-        spelling_adapter = new Spelling.TextBufferAdapter (source_buffer, Spelling.Checker.get_default ());
-        content_textview.extra_menu = spelling_adapter.get_menu_model ();
-        content_textview.insert_action_group ("spelling", spelling_adapter);
-        spelling_adapter.enabled = Services.Settings.get_default ().settings.get_boolean ("spell-checking-enabled");
-
-        Services.Settings.get_default ().settings.changed["spell-checking-enabled"].connect (() => {
-            if (spelling_adapter != null) {
-                spelling_adapter.enabled = Services.Settings.get_default ().settings.get_boolean ("spell-checking-enabled");
-            }
-        });
-    }
-    #endif
-
-    private void destroy_markdown_editor () {
-        if (markdown_editor == null) {
-            return;
-        }
-
-        markdown_editor.cleanup ();
-        destroy_markdown_signals ();
-
-        // Cleared now, not after the transition: an update meanwhile would rebuild signals on
-        // an editor that is about to be freed.
-        markdown_editor = null;
-        markdown_revealer.reveal_child = false;
-
-        if (markdown_revealer.transition_duration > 0) {
-            // The old editor isn't captured, so it's still freed with the row. If the task was
-            // reopened meanwhile, the revealer already holds the new editor.
-            Timeout.add (markdown_revealer.transition_duration, () => {
-                if (markdown_editor == null) {
-                    markdown_revealer.child = null;
-                }
-
-                return GLib.Source.REMOVE;
-            });
-        } else {
-            markdown_revealer.child = null;
-        }
-    }
-
-    private void destroy_markdown_signals () {
-        foreach (var entry in markdown_handlerses.entries) {
-            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
-                entry.value.disconnect (entry.key);
-            }
-        }
-
-        markdown_handlerses.clear ();
-    }
-
     public override void clean_up () {
-        menu_button.set_create_popup_func (null);
         foreach (var entry in signals_map.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
                 entry.value.disconnect (entry.key);
@@ -2222,19 +1741,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         dnd_handlerses.clear ();
 
-        destroy_markdown_editor ();
-        destroy_markdown_signals ();
-
         subitems.clean_up ();
 
-        if (attachments != null) attachments.clean_up ();
-        if (item_labels != null) item_labels.clean_up ();
-        if (schedule_button != null) schedule_button.clean_up ();
-        if (priority_button != null) priority_button.clean_up ();
-        if (label_button != null) label_button.clean_up ();
-        if (reminder_button != null) reminder_button.clean_up ();
-        
-        markdown_editor = null;
+        if (editor != null) {
+            editor.clean_up ();
+        }
     }
 }
 
