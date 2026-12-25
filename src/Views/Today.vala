@@ -520,7 +520,7 @@ public class Views.Today : Adw.Bin {
                 var item = ((Layouts.ItemRow) child).item;
                 var new_due = item.due.duplicate ();
                 new_due.datetime = reschedule_button.duedate.datetime;
-                ((Layouts.ItemRow) child).update_due (new_due);
+                item.update_due (new_due);
             }
         })] = reschedule_button;
 

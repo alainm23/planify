@@ -44,9 +44,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     public Gtk.Box handle_grid;
     public Adw.Bin card_widget;
     public Gtk.Box footer_box;
-    private Gtk.Popover menu_handle_popover = null;
-    private Widgets.ContextMenu.MenuItem no_date_item;
-    private Widgets.ContextMenu.MenuItem pinboard_item;
 
     private bool _syncing_checked = false;
 
@@ -453,7 +450,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.add_controller (menu_handle_gesture);
         signals_map[menu_handle_gesture.pressed.connect ((n_press, x, y) => {
             if (!item.completed) {
-                build_handle_context_menu (x, y);
+                open_menu (x, y);
             }
         })] = menu_handle_gesture;
 
@@ -665,145 +662,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             }
         }
         subtaks_label.label = "%d/%d".printf (checked, item.items.size);
-    }
-
-    private void build_handle_context_menu (double x, double y) {
-        if (menu_handle_popover != null) {
-            if (item.has_due) {
-                no_date_item.visible = true;
-            } else {
-                no_date_item.visible = false;
-            }
-
-            pinboard_item.title = item.pinned ? _ ("Unpin") : _ ("Pin");
-
-            menu_handle_popover.pointing_to = { (int) x, (int) y, 1, 1 };
-            menu_handle_popover.popup ();
-            return;
-        }
-
-        var today_item = new Widgets.ContextMenu.MenuItem (_ ("Today"), "star-outline-thick-symbolic");
-        today_item.secondary_text = new GLib.DateTime.now_local ().format ("%a");
-
-        var tomorrow_item = new Widgets.ContextMenu.MenuItem (_ ("Tomorrow"), "today-calendar-symbolic");
-        tomorrow_item.secondary_text = new GLib.DateTime.now_local ().add_days (1).format ("%a");
-
-        pinboard_item = new Widgets.ContextMenu.MenuItem (item.pinned ? _ ("Unpin") : _ ("Pin"), "pin-symbolic");
-
-        no_date_item = new Widgets.ContextMenu.MenuItem (_ ("No Date"), "cross-large-circle-filled-symbolic");
-        no_date_item.visible = item.has_due;
-
-        var move_item = new Widgets.ContextMenu.MenuItem (_ ("Move"), "arrow3-right-symbolic");
-        var labels_item = new Widgets.ContextMenu.MenuItem (_ ("Labels"), "tag-outline-symbolic");
-
-        var add_item = new Widgets.ContextMenu.MenuItem (_ ("Add Subtask"), "plus-large-symbolic");
-        var complete_item = new Widgets.ContextMenu.MenuItem (_ ("Complete"), "check-round-outline-symbolic");
-        var edit_item = new Widgets.ContextMenu.MenuItem (_ ("Edit"), "edit-symbolic");
-        var duplicate_item = new Widgets.ContextMenu.MenuItem (_ ("Duplicate"), "tabs-stack-symbolic");
-
-        var delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete Task"), "user-trash-symbolic");
-        delete_item.add_css_class ("menu-item-danger");
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-        menu_box.append (complete_item);
-        menu_box.append (edit_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (today_item);
-        menu_box.append (tomorrow_item);
-        menu_box.append (no_date_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (pinboard_item);
-        menu_box.append (move_item);
-        menu_box.append (labels_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (add_item);
-        menu_box.append (duplicate_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (delete_item);
-
-        menu_handle_popover = new Gtk.Popover () {
-            has_arrow = false,
-            child = menu_box,
-            halign = Gtk.Align.START,
-            width_request = 250
-        };
-
-        menu_handle_popover.set_parent (this);
-        menu_handle_popover.pointing_to = { (int) x, (int) y, 1, 1 };
-        menu_handle_popover.popup ();
-
-        move_item.activate_item.connect (() => {
-            Dialogs.ProjectPicker.ProjectPicker dialog;
-            if (item.project.is_inbox_project) {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
-            } else {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (item.source);
-            }
-
-            dialog.project = item.project;
-            dialog.show_sections = true;
-            dialog.current_section_id = item.section_id;
-            dialog.present (this);
-
-            dialog.destination_selected.connect ((project, section_id) => {
-                move (project, section_id);
-            });
-        });
-
-        labels_item.activate_item.connect (() => {
-            var dialog = new Dialogs.LabelPicker (LabelPickerType.FILTER_AND_CREATE) {
-                button_text = _("Apply")
-            };
-
-            dialog.add_labels (item.source);
-            dialog.labels = item.labels;
-
-            dialog.labels_changed.connect ((labels) => {
-                item.update_labels (labels);
-            });
-
-            dialog.present (this);
-        });
-
-        today_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ()));
-        });
-
-        tomorrow_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ().add_days (1)));
-        });
-
-        pinboard_item.activate_item.connect (() => {
-            item.update_pin (!item.pinned);
-        });
-
-        no_date_item.activate_item.connect (() => {
-            update_date (null);
-        });
-
-        complete_item.activate_item.connect (() => {
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        });
-
-        edit_item.activate_item.connect (() => {
-            open_detail ();
-        });
-
-        delete_item.activate_item.connect (() => {
-            delete_request ();
-        });
-
-        add_item.activate_item.connect (() => {
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-        });
-
-        duplicate_item.clicked.connect (() => {
-            Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
-        });
     }
 
     private void build_drag_and_drop () {
@@ -1162,10 +1020,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.remove_css_class ("drop-begin");
         on_drag = false;
         main_revealer.reveal_child = item.show_item;
-    }
-
-    public void update_date (GLib.DateTime ? date) {
-        item.update_date (date);
     }
 
     public override void open_details () {

@@ -26,7 +26,6 @@ public class Widgets.TaskEditor : GLib.Object {
     public Gtk.Button add_subtasks_button { get; private set; }
     public Gtk.Button show_subtasks_button { get; private set; }
 
-    public Gtk.MenuButton menu_button { get; private set; }
     public Widgets.ReminderPicker.ReminderButton reminder_button { get; private set; }
 
     private Widgets.PinButton pin_button;
@@ -43,6 +42,8 @@ public class Widgets.TaskEditor : GLib.Object {
     private Widgets.LabelPicker.LabelButton label_button;
     private Widgets.Attachments attachments;
     private Gtk.MenuButton attachments_button;
+    private Gtk.MenuButton menu_button;
+    private Widgets.ContextMenu.MenuSwitch? use_note_item = null;
     private Gtk.Label attachments_count;
     private Gtk.Label show_subtasks_label;
 
@@ -72,6 +73,8 @@ public class Widgets.TaskEditor : GLib.Object {
     public signal void text_edited ();
     public signal void pin_toggled ();
     public signal void add_subtask_requested ();
+    public signal void delete_requested ();
+    public signal void move_requested (Objects.Project project, string section_id);
 
     public TaskEditor (Objects.Item item) {
         Object (item: item);
@@ -163,6 +166,7 @@ public class Widgets.TaskEditor : GLib.Object {
             tooltip_text = _("Task Actions"),
             css_classes = { "flat" }
         };
+        menu_button.set_create_popup_func (build_menu);
 
         action_box_right = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
             valign = END
@@ -418,6 +422,93 @@ public class Widgets.TaskEditor : GLib.Object {
         if (markdown_editor != null) {
             markdown_editor.margin_start = is_task ? 24 : 0;
         }
+
+        if (use_note_item != null) {
+            use_note_item.active = !is_task;
+        }
+    }
+
+    private void build_menu (Gtk.MenuButton button) {
+        if (button.popover != null) {
+            return;
+        }
+
+        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            margin_top = 3,
+            margin_bottom = 3
+        };
+
+        if (!item.completed) {
+            use_note_item = new Widgets.ContextMenu.MenuSwitch (_("Use as a Note"), "paper-symbolic") {
+                active = item.item_type == ItemType.NOTE
+            };
+            use_note_item.activate_item.connect (() => {
+                item.item_type = use_note_item.active ? ItemType.NOTE : ItemType.TASK;
+                item.update_local ();
+            });
+
+            var copy_item = new Widgets.ContextMenu.MenuItem (_("Copy to Clipboard"), "clipboard-symbolic");
+            copy_item.activate_item.connect (item.copy_clipboard);
+
+            var duplicate_item = new Widgets.ContextMenu.MenuItem (_("Duplicate"), "tabs-stack-symbolic");
+            duplicate_item.activate_item.connect (() => {
+                Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
+            });
+
+            var export_ics_item = new Widgets.ContextMenu.MenuItem (_("Export as .ics"), "document-save-symbolic") {
+                visible = item.project.source_type == SourceType.CALDAV
+            };
+            export_ics_item.activate_item.connect (() => {
+                item.export_ics ((Gtk.Window) menu_button.get_root ());
+            });
+
+            var move_item = new Widgets.ContextMenu.MenuItem (_("Move"), "arrow3-right-symbolic");
+            move_item.activate_item.connect (pick_project);
+
+            menu_box.append (use_note_item);
+            menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
+            menu_box.append (copy_item);
+            menu_box.append (duplicate_item);
+            menu_box.append (export_ics_item);
+            menu_box.append (move_item);
+        }
+
+        var delete_item = new Widgets.ContextMenu.MenuItem (_("Delete Task"), "user-trash-symbolic");
+        delete_item.add_css_class ("menu-item-danger");
+        delete_item.activate_item.connect (() => {
+            delete_requested ();
+        });
+
+        var history_item = new Widgets.ContextMenu.MenuItem (_("Change History"), "rotation-edit-symbolic") {
+            subtitle = item.updated_at != "" ?
+                _("Updated: %s").printf (Utils.Datetime.get_relative_date_from_date (item.updated_datetime)) :
+                _("Created: %s").printf (Utils.Datetime.get_relative_date_from_date (item.added_datetime))
+        };
+        history_item.activate_item.connect (() => {
+            new Dialogs.ItemChangeHistory (item).present (menu_button);
+        });
+
+        menu_box.append (delete_item);
+        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
+        menu_box.append (history_item);
+
+        button.popover = new Gtk.Popover () {
+            has_arrow = false,
+            position = Gtk.PositionType.BOTTOM,
+            width_request = 250,
+            child = menu_box
+        };
+    }
+
+    private void pick_project () {
+        var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
+        dialog.show_sections = true;
+        dialog.current_section_id = item.section_id;
+        dialog.project = item.project;
+        dialog.destination_selected.connect ((project, section_id) => {
+            move_requested (project, section_id);
+        });
+        dialog.present (menu_button);
     }
 
     private void sync_show_subtasks () {

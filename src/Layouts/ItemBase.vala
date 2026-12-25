@@ -37,6 +37,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     public uint complete_timeout { get; set; default = 0; }
     protected bool _recurrency_reset = false;
+    private Widgets.TaskMenu? menu = null;
 
     // What a row does before it completes its task, and when the task goes or moves away.
     protected virtual void before_complete () { }
@@ -100,6 +101,12 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract void toggle_selected ();
     public abstract void toggle_checked ();
 
+    public virtual bool can_add_subtasks {
+        get {
+            return true;
+        }
+    }
+
     public virtual bool is_editing {
         get {
             return false;
@@ -109,6 +116,38 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     construct {
         add_controller (create_shortcuts ());
         add_controller (create_activate_shortcuts ());
+    }
+
+    public override void dispose () {
+        drop_menu ();
+        base.dispose ();
+    }
+
+    protected bool menu_open {
+        get {
+            return menu != null && menu.visible;
+        }
+    }
+
+    protected void open_menu (double x, double y) {
+        drop_menu ();
+        menu = new Widgets.TaskMenu (this);
+        menu.set_parent (this);
+        menu.pointing_to = { (int) x, (int) y, 1, 1 };
+        menu.popup ();
+    }
+
+    protected void drop_menu () {
+        if (menu != null) {
+            menu.unparent ();
+            menu = null;
+        }
+    }
+
+    public void add_subtask () {
+        var dialog = new Dialogs.QuickAdd ();
+        dialog.for_base_object (item);
+        dialog.present (this);
     }
 
     private static Gtk.ShortcutController create_activate_shortcuts () {
@@ -422,26 +461,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         });
     }
 
-    public void move (Objects.Project project, string section_id) {
-        string project_id = project.id;
-
-        if (item.project.is_deck != project.is_deck) {
-            Services.EventBus.get_default ().send_toast (
-                Util.get_default ().create_toast (
-                    _("Moving tasks to or from a Nextcloud Deck board isn't supported yet"), 3
-                )
-            );
-            return;
-        }
-
-        if (item.project.source_id != project.source_id) {
-            Util.get_default ().move_backend_type_item.begin (item, project);
-        } else {
-            if (item.project_id != project_id || item.section_id != section_id) {
-                item.move (project, section_id);
-            }
-        }
-
+    protected void move (Objects.Project project, string section_id) {
+        Utils.TaskUtils.move_to_project (item, project, section_id);
         release_attention ();
     }
 

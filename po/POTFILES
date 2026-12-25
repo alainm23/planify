@@ -224,6 +224,7 @@ src/Widgets/SectionItemRow.vala
 src/Widgets/SectionsOrderPopover.vala
 src/Widgets/SubItems.vala
 src/Widgets/TaskEditor.vala
+src/Widgets/TaskMenu.vala
 src/Widgets/TaskPage.vala
 src/Widgets/SyncButton.vala
 src/Widgets/TranslationRow.vala

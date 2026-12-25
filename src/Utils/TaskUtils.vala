@@ -20,6 +20,20 @@
  */
 
 public class Utils.TaskUtils {
+    public static void move_to_project (Objects.Item item, Objects.Project project, string section_id) {
+        if (item.project.is_deck != project.is_deck) {
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (
+                    _("Moving tasks to or from a Nextcloud Deck board isn't supported yet"), 3
+                )
+            );
+        } else if (item.project.source_id != project.source_id) {
+            Util.get_default ().move_backend_type_item.begin (item, project);
+        } else if (item.project_id != project.id || item.section_id != section_id) {
+            item.move (project, section_id);
+        }
+    }
+
     /*
      * The old_* values are only needed for Google Tasks, to tell if the task changed list,
      * section or parent. A null value means it didn't change.

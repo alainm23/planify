@@ -73,6 +73,7 @@ sources = files(
   'Widgets/MultiSelectToolbar.vala',
   'Widgets/SubItems.vala',
   'Widgets/TaskEditor.vala',
+  'Widgets/TaskMenu.vala',
   'Widgets/TaskPage.vala',
   'Widgets/LabelsFlow.vala',
   'Widgets/LabelsSummary.vala',

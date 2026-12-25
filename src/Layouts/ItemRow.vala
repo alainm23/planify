@@ -40,7 +40,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     private Gtk.Revealer content_label_revealer;
     private Gtk.Revealer content_entry_revealer;
-    private Widgets.ContextMenu.MenuSwitch use_note_item;
     private Gtk.Box content_box;
 
     private Gtk.Revealer description_image_revealer;
@@ -50,7 +49,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     private Gtk.Revealer detail_revealer;
     public Adw.Bin itemrow_box;
-    private Gtk.Popover menu_handle_popover;
 
     private Widgets.LabelsSummary labels_summary;
     private Gtk.Revealer show_subtasks_revealer;
@@ -59,8 +57,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Widgets.SubItems? subitems = null;
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
-    private Widgets.ContextMenu.MenuItem no_date_item;
-    private Widgets.ContextMenu.MenuItem pinboard_item;
 
     private Gtk.DropControllerMotion drop_motion_ctrl;
     private Gtk.DragSource drag_source;
@@ -95,7 +91,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 hide_subtask_revealer.reveal_child = false;
                 hide_loading_revealer.reveal_child = true;
                 show_subtasks_revealer.reveal_child = has_subtasks && edit && !item.project.is_deck;
-                add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
+                add_subtasks_button_revealer.reveal_child = can_add_subtasks;
 
                 // Due labels
                 due_box_revealer.reveal_child = false;
@@ -543,7 +539,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     public bool can_rebind () {
         return !is_busy &&
-            (menu_handle_popover == null || !menu_handle_popover.visible) &&
+            !menu_open &&
             (get_state_flags () & Gtk.StateFlags.FOCUS_WITHIN) == 0;
     }
 
@@ -554,7 +550,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public void rebind (Models.TaskRow new_row) {
         unbind ();
         drop_editor ();
-        drop_context_menu ();
+        drop_menu ();
         begin_quiet ();
 
         task_row = new_row;
@@ -635,15 +631,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         detail_revealer.child = null;
         add_subtasks_button_revealer.child = null;
         show_subtasks_revealer.child = null;
-        use_note_item = null;
         editor = null;
-    }
-
-    private void drop_context_menu () {
-        if (menu_handle_popover != null) {
-            menu_handle_popover.unparent ();
-            menu_handle_popover = null;
-        }
     }
 
     private void show_collapsed () {
@@ -816,7 +804,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         itemrow_box.add_controller (menu_handle_gesture);
         signals_map[menu_handle_gesture.pressed.connect ((n_press, x, y) => {
             menu_handle_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-            build_handle_context_menu (x, y);
+            open_menu (x, y);
         })] = menu_handle_gesture;
 
         var multiselect_gesture = new Gtk.GestureClick ();
@@ -974,7 +962,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         detail_revealer.child = editor.details;
         add_subtasks_button_revealer.child = editor.add_subtasks_button;
         show_subtasks_revealer.child = editor.show_subtasks_button;
-        editor.menu_button.set_create_popup_func (create_button_context_menu);
 
         item_signals[editor.close_requested.connect (() => {
             edit = false;
@@ -986,6 +973,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
             dialog.present (this);
+        })] = editor;
+
+        item_signals[editor.move_requested.connect (move)] = editor;
+        item_signals[editor.delete_requested.connect (() => {
+            delete_request ();
         })] = editor;
 
         item_signals[editor.pin_toggled.connect (() => {
@@ -1153,10 +1145,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         if (editor != null) {
             editor.sync_item_type ();
         }
-
-        if (use_note_item != null) {
-            use_note_item.active = !is_task;
-        }
     }
 
     private void check_description () {
@@ -1253,282 +1241,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         });
     }
 
-
-    private void build_handle_context_menu (double x, double y) {
-        if (menu_handle_popover != null) {
-            if (item.has_due) {
-                no_date_item.visible = true;
-            } else {
-                no_date_item.visible = false;
-            }
-
-            pinboard_item.title = item.pinned ? _ ("Unpin") : _ ("Pin");
-
-            menu_handle_popover.pointing_to = { ((int) x), (int) y, 1, 1 };
-            menu_handle_popover.popup ();
-            return;
-        }
-
-        var today_item = new Widgets.ContextMenu.MenuItem (_ ("Today"), "star-outline-thick-symbolic");
-        today_item.secondary_text = new GLib.DateTime.now_local ().format ("%a");
-
-        var tomorrow_item = new Widgets.ContextMenu.MenuItem (_ ("Tomorrow"), "month-symbolic");
-        tomorrow_item.secondary_text = new GLib.DateTime.now_local ().add_days (1).format ("%a");
-
-        var pick_date_item = new Widgets.ContextMenu.MenuItem (_ ("Pick a Date"), "month-symbolic");
-
-        pinboard_item = new Widgets.ContextMenu.MenuItem (item.pinned ? _ ("Unpin") : _ ("Pin"), "pin-symbolic");
-
-        no_date_item = new Widgets.ContextMenu.MenuItem (_ ("No Date"), "cross-large-circle-filled-symbolic");
-        no_date_item.visible = item.has_due;
-
-        var move_item = new Widgets.ContextMenu.MenuItem (_ ("Move"), "arrow3-right-symbolic");
-        var labels_item = new Widgets.ContextMenu.MenuItem (_ ("Labels"), "tag-outline-symbolic");
-
-        var add_item = new Widgets.ContextMenu.MenuItem (_ ("Add Subtask"), "plus-large-symbolic");
-        var complete_item = new Widgets.ContextMenu.MenuItem (_ ("Complete"), "check-round-outline-symbolic");
-        var edit_item = new Widgets.ContextMenu.MenuItem (_ ("Edit"), "edit-symbolic");
-        var duplicate_item = new Widgets.ContextMenu.MenuItem (_ ("Duplicate"), "tabs-stack-symbolic");
-
-        var delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete Task"), "user-trash-symbolic");
-        delete_item.add_css_class ("menu-item-danger");
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-
-        menu_box.append (complete_item);
-        menu_box.append (edit_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (today_item);
-        menu_box.append (tomorrow_item);
-        menu_box.append (pick_date_item);
-        menu_box.append (no_date_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (pinboard_item);
-        menu_box.append (move_item);
-        menu_box.append (labels_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        if (!item.project.is_deck && !is_google_subtask ()) {
-            menu_box.append (add_item);
-        }
-        menu_box.append (duplicate_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-
-        item_signals[today_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ()));
-        })] = today_item;
-
-        item_signals[tomorrow_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ().add_days (1)));
-        })] = tomorrow_item;
-
-        item_signals[pick_date_item.activate_item.connect (() => {
-            var dialog = new Dialogs.DatePicker (_("Pick a Date"));
-            if (item.has_due) {
-                dialog.datetime = item.due.datetime;
-            }
-            dialog.present (this);
-            item_signals[dialog.date_changed.connect (() => {
-                if (dialog.datetime != null) {
-                    update_date (Utils.Datetime.get_date_only (dialog.datetime));
-                }
-                dialog.clean_up ();
-            })] = dialog;
-        })] = pick_date_item;
-
-        item_signals[pinboard_item.activate_item.connect (() => {
-            item.update_pin (!item.pinned);
-        })] = pinboard_item;
-
-        item_signals[no_date_item.activate_item.connect (() => {
-            update_due (new Objects.DueDate ());
-        })] = no_date_item;
-
-        item_signals[move_item.activate_item.connect (() => {
-            Dialogs.ProjectPicker.ProjectPicker dialog;
-            if (item.project.is_inbox_project) {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
-            } else {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (item.source);
-            }
-
-            dialog.project = item.project;
-            dialog.show_sections = true;
-            dialog.current_section_id = item.section_id;
-
-            item_signals[dialog.destination_selected.connect ((project, section_id) => {
-                move (project, section_id);
-            })] = dialog;
-
-            dialog.present (this);
-        })] = move_item;
-
-        item_signals[labels_item.activate_item.connect (() => {
-            var dialog = new Dialogs.LabelPicker (LabelPickerType.FILTER_AND_CREATE) {
-                button_text = _("Apply")
-            };
-
-            dialog.add_labels (item.source);
-            dialog.labels = item.labels;
-
-            item_signals[dialog.labels_changed.connect ((labels) => {
-                item.update_labels (labels);
-            })] = dialog;
-
-            dialog.present (this);
-        })] = labels_item;
-
-        item_signals[complete_item.activate_item.connect (() => {
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        })] = complete_item;
-
-        item_signals[edit_item.activate_item.connect (() => {
-            Services.EventBus.get_default ().open_item_from (this, item);
-        })] = edit_item;
-
-        item_signals[add_item.activate_item.connect (() => {
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-        })] = add_item;
-
-        item_signals[duplicate_item.clicked.connect (() => {
-            Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
-        })] = duplicate_item;
-
-        menu_box.append (delete_item);
-
-        item_signals[delete_item.activate_item.connect (() => {
-            delete_request ();
-        })] = delete_item;
-
-        menu_handle_popover = new Gtk.Popover () {
-            has_arrow = false,
-            child = menu_box,
-            halign = Gtk.Align.START,
-            width_request = 275
-        };
-
-        menu_handle_popover.set_parent (this);
-        menu_handle_popover.pointing_to = { ((int) x), (int) y, 1, 1 };
-        menu_handle_popover.popup ();
-    }
-
-    private static void create_button_context_menu (Gtk.MenuButton button) {
-        if (button.popover != null) {
-            return;
-        }
-        // The button owns its factory; a static callback avoids retaining the row.
-        var row = (Layouts.ItemRow) button.get_ancestor (typeof (Layouts.ItemRow));
-        if (row != null) {
-            button.popover = row.build_button_context_menu ();
-        }
-    }
-
-    private Gtk.Popover build_button_context_menu () {
-        use_note_item = new Widgets.ContextMenu.MenuSwitch (_ ("Use as a Note"), "paper-symbolic");
-        use_note_item.active = item.item_type == ItemType.NOTE;
-
-        var copy_clipboard_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "clipboard-symbolic");
-        var duplicate_item = new Widgets.ContextMenu.MenuItem (_ ("Duplicate"), "tabs-stack-symbolic");
-        var move_item = new Widgets.ContextMenu.MenuItem (_ ("Move"), "arrow3-right-symbolic");
-        var export_ics_item = new Widgets.ContextMenu.MenuItem (_ ("Export as .ics"), "document-save-symbolic");
-        export_ics_item.visible = item.project.source_type == SourceType.CALDAV;
-
-        var delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete Task"), "user-trash-symbolic");
-        delete_item.add_css_class ("menu-item-danger");
-
-        var more_information_item = new Widgets.ContextMenu.MenuItem (_ ("Change History"), "rotation-edit-symbolic");
-        if (item.updated_at != "") {
-            more_information_item.subtitle = _("Updated: %s").printf (Utils.Datetime.get_relative_date_from_date (item.updated_datetime));
-        } else {
-            more_information_item.subtitle = _("Created: %s").printf (Utils.Datetime.get_relative_date_from_date (item.added_datetime));
-        }
-
-        var popover = new Gtk.Popover () {
-            has_arrow = false,
-            position = Gtk.PositionType.BOTTOM,
-            width_request = 250
-        };
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-
-        if (!item.completed) {
-            menu_box.append (use_note_item);
-            menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-            menu_box.append (copy_clipboard_item);
-            menu_box.append (duplicate_item);
-            menu_box.append (export_ics_item);
-            menu_box.append (move_item);
-
-            item_signals[use_note_item.activate_item.connect (() => {
-                item.item_type = use_note_item.active ? ItemType.NOTE : ItemType.TASK;
-                item.update_local ();
-            })] = use_note_item;
-
-            item_signals[copy_clipboard_item.clicked.connect (() => {
-                item.copy_clipboard ();
-            })] = copy_clipboard_item;
-
-            item_signals[duplicate_item.clicked.connect (() => {
-                Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
-            })] = duplicate_item;
-
-            item_signals[export_ics_item.clicked.connect (() => {
-                item.export_ics ((Gtk.Window) get_root ());
-            })] = export_ics_item;
-
-            item_signals[move_item.clicked.connect (() => {
-                var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
-                dialog.show_sections = true;
-                dialog.current_section_id = item.section_id;
-
-                item_signals[dialog.destination_selected.connect ((project, section_id) => {
-                    move (project, section_id);
-                })] = dialog;
-
-                dialog.project = item.project;
-                dialog.present (this);
-            })] = move_item;
-        }
-
-        menu_box.append (delete_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (more_information_item);
-
-        popover.child = menu_box;
-
-        item_signals[delete_item.activate_item.connect (() => {
-            delete_request ();
-        })] = delete_item;
-
-        item_signals[more_information_item.activate_item.connect (() => {
-            var dialog = new Dialogs.ItemChangeHistory (item);
-            dialog.present (this);
-        })] = more_information_item;
-
-        return popover;
-    }
-
-    public void update_priority (int priority) {
-        item.priority = priority;
-        item.update_async ();
-    }
-
-    public void update_due (Objects.DueDate duedate) {
-        item.update_due (duedate);
-    }
-
-    public void update_date (GLib.DateTime ? date) {
-        item.update_date (date);
-    }
-
-    public void update_deadline (GLib.DateTime ? date) {
-        item.set_deadline_from_picker (date);
-        item.update_async ();
-    }
 
     protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
         reset_after_recurrence ();
@@ -1988,14 +1700,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
     }
 
-    // Google Tasks only has one level of subtasks.
-    private bool is_google_subtask () {
-        return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
-    }
-
-    public override void dispose () {
-        drop_context_menu ();
-        base.dispose ();
+    public override bool can_add_subtasks {
+        get {
+            return !item.project.is_deck &&
+                !(item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent);
+        }
     }
 
     public override void clean_up () {
