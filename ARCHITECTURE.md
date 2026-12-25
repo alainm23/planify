@@ -2,7 +2,7 @@
 
 At a high level, there are two main components to the application: the frontend and the backend. The frontend implements all of the logic for assembling the UI, displaying data, and listening for user interaction using the GTK GUI library. The backend is responsible for the business logic in handling user input, making necessary changes to models, and saving to the database.
 
-The frontend is stored in the `src` folder, and there are various Views, which contain Layouts composed of Widgets, which are the actual UI components that the user can interact with. The backend is stored in the `core` folder, and each of the models used by the application are in `core/Objects`. These objects are sent to the Views, which uses the data to populate the UI. The Controller is implemented in the `core/Services/Store.vala` file. Views receive data from the Store by subscribing to certain events. When specific models are updated, it will notify the subscribed views with the new object to refresh the UI. When Views receive user interaction events, they will call methods in the Store to handle the user data. The Store will then handle any logic, and store the updated state of the object.
+The frontend is stored in the `src` folder, and there are various Views, which contain Layouts composed of Widgets, which are the actual UI components that the user can interact with. The backend is stored in the `core` folder, and each of the models used by the application are in `core/Objects`. These objects are sent to the Views, which uses the data to populate the UI. The Controller is implemented in the `core/Services/Store.vala` file. Views receive data from the Store by subscribing to certain events. When specific models are updated, it will notify the subscribed views with the new object to refresh the UI. Lists only get the type of the objects that changed (`objects_changed`) and then read their contents from the Store again, see [Showing lists](#showing-lists). When Views receive user interaction events, they will call methods in the Store to handle the user data. The Store will then handle any logic, and store the updated state of the object.
 
 ![](docs/image16.png)
 
@@ -45,6 +45,19 @@ When the user opens the application, the `App.vala` runs `MainWindow.vala` to in
 
 The Planify app has three main Views. The label list ([src/Views/Label](https://github.com/alainm23/planify/tree/main/src/Views/Label)), the task list ([src/Views/Project/List.vala](https://github.com/alainm23/planify/blob/main/src/Views/Project/List.vala)), and the day list ([src/Views/Scheduled](https://github.com/alainm23/planify/tree/main/src/Views/Scheduled)). As the user, as you navigate around the application, you can transition between these different states, changing which view is in your main window. By using the Inbox, Today, Scheduled, and Labels buttons in the sidebar, you can transition between those modes, which have specific Views associated with them. For example, if you press the Labels button, that will open a label list view. If you click on a specific label, you will be transitioned to a task list view with all of the tasks with that label attached. From here, you could transition to the day list view by pressing the Scheduled button in the sidebar.
 
+## Showing lists
+
+Lists that follow the Store are built from two parts, a model and the widget that shows it:
+
+- `Models.StoreList` ([core/Models/StoreList.vala](core/Models/StoreList.vala)) is a `GLib.ListModel`. It gets a function that returns the full, sorted contents, and the object types these depend on. When the Store emits `objects_changed` for one of these types, the list builds its contents again, once per main loop turn, and only reports the part that changed.
+- `Models.TaskList` ([core/Models/TaskList.vala](core/Models/TaskList.vala)) is the `StoreList` of the task views. It is flat: subtasks, section headers and "Add tasks" buttons are rows of their own (`Models.TaskRow`), and folding a task removes the rows of its subtasks.
+- `Widgets.TaskPage` ([src/Widgets/TaskPage.vala](src/Widgets/TaskPage.vala)) shows a `TaskList` in a `Gtk.ListView`. This is used for projects, board columns, labels, filters, Today and Scheduled. Rows only exist near the visible part of the list and are reused for other tasks while scrolling, so a row must not keep anything of its former task.
+- `Widgets.ListBoxBinder` ([core/Widgets/ListBoxBinder.vala](core/Widgets/ListBoxBinder.vala)) shows a `StoreList` in a `Gtk.ListBox`. This is used for short lists, such as the sidebar, the labels and some dialogs.
+
+Views that use these don't add or remove rows themselves. They change the data through the Store, and the list follows. Only the columns of a board and the pinned tasks are still added and removed by hand.
+
+The functions given to a `StoreList` or a `ListBoxBinder` keep their widget alive, so the widget has to call `unbind ()` and `close ()` when it is cleaned up.
+
 ## Adding a new task
 
 
@@ -59,7 +72,7 @@ sequenceDiagram
     Application-->>Client: returns requested information
     Client->>Client: Displays information
 ```
-From `Filter.vala`, the function `create_new_task()` is called, which calls the function `Services.Store.instance ().get_project(Services.Settings.get_default().settings.get_string("local-inbox-project-id"));` From this command, the backend will update the database, and then return the updated information to the client to be displayed in the user interface.
+The Quick Add dialog ([core/QuickAddCore.vala](core/QuickAddCore.vala)) creates the `Item`. For an online account, it is sent to the server first. The Store then saves it to the database and emits `objects_changed`, and every list that follows tasks builds its contents again and shows the new row.
 
 ## Synchronization
 
