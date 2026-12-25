@@ -1325,19 +1325,6 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public Gee.ArrayList<Objects.Item> get_items_by_month (GLib.DateTime date, bool checked = true) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
-        lock (_items) {
-            foreach (Objects.Item item in items) {
-                if (valid_item_by_month (item, date, checked)) {
-                    return_value.add (item);
-                }
-            }
-
-            return return_value;
-        }
-    }
-
     public Gee.ArrayList<Objects.Item> get_items_pinned (bool checked = true) {
         Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
@@ -1461,7 +1448,7 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
+    private bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
         if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
@@ -1469,7 +1456,7 @@ public class Services.Store : GLib.Object {
         return Utils.Datetime.is_same_day (item.due.datetime, date) && !item.was_archived ();
     }
 
-    public bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
+    private bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
         if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
@@ -1477,15 +1464,6 @@ public class Services.Store : GLib.Object {
         int day = Utils.Datetime.calendar_day (item.due.datetime);
 
         return day >= Utils.Datetime.calendar_day (start_date) && day <= Utils.Datetime.calendar_day (end_date) && !item.was_archived ();
-    }
-
-    public bool valid_item_by_month (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || item.checked != checked || !item.has_due) {
-            return false;
-        }
-
-        return item.due.datetime.get_month () == date.get_month () &&
-               item.due.datetime.get_year () == date.get_year () && !item.was_archived ();
     }
 
     public Gee.ArrayList<Objects.Item> get_items_by_overdue_view (bool checked = true) {
@@ -1505,16 +1483,6 @@ public class Services.Store : GLib.Object {
 
             return return_value;
         }
-    }
-
-    public bool valid_item_by_overdue (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || item.checked != checked || !item.has_due) {
-            return false;
-        }
-
-        var now = Utils.Datetime.recent_now ();
-        return item.due.datetime.compare (now) < 0 &&
-               !Utils.Datetime.is_same_day (item.due.datetime, now) && !item.was_archived ();
     }
 
     /*

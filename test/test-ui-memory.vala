@@ -216,38 +216,37 @@ namespace PlanifyUITests {
         }
     }
 
-    private void collect_task_widgets (Gtk.Widget widget, Gee.ArrayList<TrackedWidget> tracked) {
-        if (widget is Views.Scheduled.ScheduledSection || widget is Layouts.ItemRow) {
-            tracked.add (new TrackedWidget (widget));
-        }
-        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
-            collect_task_widgets (child, tracked);
-        }
+    private Objects.Item make_scheduled_item (string id, int days) {
+        var item = new Objects.Item ();
+        item.id = "ui-memory-" + id;
+        item.content = id;
+        item.project_id = project.id;
+        item.due.datetime = new DateTime.now_local ().add_days (days);
+        Services.Store.instance ().insert_item (item);
+        return item;
     }
 
-    private void test_scheduled_releases_sections_and_rows () {
-        var date = new DateTime.now_local ();
-        foreach (var item in Services.Store.instance ().items) {
-            item.due.datetime = date;
-        }
+    private void test_today_and_scheduled_views_release () {
+        var on_day = make_scheduled_item ("on-day", 0);
+        var yesterday = make_scheduled_item ("yesterday", -1);
+        check_view_released (new Views.Today (), typeof (Widgets.ScheduleButton));
+        check_view_released (new Views.Scheduled.Scheduled (), typeof (Views.Scheduled.ScheduledOverdue));
+
+        var view = new Views.Scheduled.Scheduled ();
+        var window = new Gtk.Window () { child = view, default_width = 700, default_height = 500 };
+        window.present ();
+        wait_for_type (view, typeof (Layouts.ItemRow));
         var tracked = new Gee.ArrayList<TrackedWidget> ();
-        Views.Scheduled.ScheduledSection? section = new Views.Scheduled.ScheduledDay (date);
-        collect_task_widgets (section, tracked);
-        section.clean_up ();
-        section = null;
-        section = new Views.Scheduled.ScheduledMonth (date);
-        collect_task_widgets (section, tracked);
-        section.clean_up ();
-        section = null;
-        settle_frames ();
-        // Both section types must exercise populated task lists.
-        assert_cmpint (tracked.size, CompareOperator.GT, 2);
-        foreach (var widget in tracked) {
-            if (widget.reference.get () != null) {
-                Test.message ("Retained widget: %s", widget.type_name);
-                Test.fail ();
-            }
-        }
+        tracked.add (new TrackedWidget (find_type (view, typeof (Views.Scheduled.ScheduledOverdue))));
+        tracked.add (new TrackedWidget (find_type (view, typeof (Views.Scheduled.ScheduledDay))));
+        Services.EventBus.get_default ().day_changed ();
+        assert_widgets_released (tracked);
+        assert_true (find_type (view, typeof (Views.Scheduled.ScheduledDay)) != null);
+        view.clean_up ();
+        window.destroy ();
+
+        Services.Store.instance ().delete_item (on_day);
+        Services.Store.instance ().delete_item (yesterday);
     }
 
     private void test_editor_and_progress_widgets_release () {
@@ -566,21 +565,26 @@ namespace PlanifyUITests {
         Services.Store.instance ().delete_project (sorted_project);
     }
 
-    private void test_scheduled_range_releases_children () {
-        var today = Utils.Datetime.get_date_only (new DateTime.now_local ());
-        var original_dates = new Gee.HashMap<string, string> ();
-        foreach (var item in Services.Store.instance ().items) {
-            original_dates[item.id] = item.due.date;
-            item.due.datetime = today.add_days (1);
-        }
-        var range = new Views.Scheduled.ScheduledRange (today, today.add_days (3));
-        assert_true (find_type (range, typeof (Layouts.ItemRow)) != null);
+    private void check_view_released (owned Gtk.Widget view, Type header_type) {
+        var window = new Gtk.Window () { child = view, default_width = 700, default_height = 500 };
+        window.present ();
+        wait_for_type (view, typeof (Layouts.ItemRow));
+        assert_true (find_type (view, header_type) != null);
+
         var tracked = new Gee.ArrayList<TrackedWidget> ();
-        collect_all_widgets (range, tracked);
-        range.clean_up ();
-        range = null;
+        collect_all_widgets (view, tracked, false);
+
+        if (view is Views.Today) {
+            ((Views.Today) view).clean_up ();
+        } else {
+            ((Views.Scheduled.Scheduled) view).clean_up ();
+        }
+
+        window.child = null;
+        window.destroy ();
+        window = null;
+        view = null;
         assert_widgets_released (tracked);
-        foreach (var item in Services.Store.instance ().items) item.due.date = original_dates[item.id];
     }
 
     private void test_cancel_project_loading () {
@@ -767,13 +771,12 @@ namespace PlanifyUITests {
             item.add_label_if_not_exists (label);
         }
         Test.add_func ("/ui/memory/headerbar_disconnects_settings", test_headerbar_disconnects_settings);
-        Test.add_func ("/ui/memory/scheduled_range_releases_children", test_scheduled_range_releases_children);
         Test.add_func ("/ui/memory/rapid_list_board_switching", test_rapid_list_board_switching);
         Test.add_func ("/ui/memory/sidebar_list_grid_switching", test_sidebar_list_grid_switching);
         Test.add_func ("/ui/memory/project_releases_populated_children", test_project_releases_populated_children);
         Test.add_func ("/ui/memory/date_picker_releases_descendants", test_date_picker_releases_descendants);
         Test.add_func ("/ui/memory/editor_and_progress_widgets_release", test_editor_and_progress_widgets_release);
-        Test.add_func ("/ui/memory/scheduled_releases_sections_and_rows", test_scheduled_releases_sections_and_rows);
+        Test.add_func ("/ui/memory/today_and_scheduled_views_release", test_today_and_scheduled_views_release);
         Test.add_func ("/ui/memory/task_action_menu_is_lazy_and_reused", test_task_action_menu_is_lazy_and_reused);
         Test.add_func ("/ui/memory/pinned_card_keyboard_focus", test_pinned_card_keyboard_focus);
         Test.add_func ("/ui/memory/project_list_only_builds_visible_rows", test_project_list_only_builds_visible_rows);
