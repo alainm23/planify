@@ -39,6 +39,7 @@ core_files = files(
     'Layouts/HeaderItem.vala',
 
     'Widgets/BounceBin.vala',
+    'Widgets/ListBoxBinder.vala',
     'Widgets/LoadingButton.vala',
     'Widgets/FilterChips.vala',
     'Widgets/TextView.vala',
