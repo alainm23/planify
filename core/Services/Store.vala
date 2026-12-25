@@ -63,6 +63,8 @@ public class Services.Store : GLib.Object {
 
     public signal void attachment_deleted (Objects.Attachment attachment);
 
+    public signal void objects_changed (GLib.Type type);
+
     private Gee.HashMap<string, Gee.ArrayList<Objects.Item> > _items_by_project_cache = new Gee.HashMap<string, Gee.ArrayList<Objects.Item> > ();
     private Gee.ArrayList<string> _deleting_source_ids = new Gee.ArrayList<string> ();
 
@@ -72,6 +74,37 @@ public class Services.Store : GLib.Object {
         Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
             invalidate_parent_subitems (item, old_parent_id);
         });
+
+        source_added.connect (() => objects_changed (typeof (Objects.Source)));
+        source_updated.connect (() => objects_changed (typeof (Objects.Source)));
+        source_deleted.connect (() => objects_changed (typeof (Objects.Source)));
+
+        project_added.connect (() => objects_changed (typeof (Objects.Project)));
+        project_updated.connect (() => objects_changed (typeof (Objects.Project)));
+        project_deleted.connect (() => objects_changed (typeof (Objects.Project)));
+        project_archived.connect (() => objects_changed (typeof (Objects.Project)));
+        project_unarchived.connect (() => objects_changed (typeof (Objects.Project)));
+
+        label_added.connect (() => objects_changed (typeof (Objects.Label)));
+        label_updated.connect (() => objects_changed (typeof (Objects.Label)));
+        label_deleted.connect (() => objects_changed (typeof (Objects.Label)));
+
+        section_deleted.connect (() => objects_changed (typeof (Objects.Section)));
+        section_moved.connect (() => objects_changed (typeof (Objects.Section)));
+        section_archived.connect (() => objects_changed (typeof (Objects.Section)));
+        section_unarchived.connect (() => objects_changed (typeof (Objects.Section)));
+
+        item_added.connect (() => objects_changed (typeof (Objects.Item)));
+        item_updated.connect (() => objects_changed (typeof (Objects.Item)));
+        item_deleted.connect (() => objects_changed (typeof (Objects.Item)));
+        item_archived.connect (() => objects_changed (typeof (Objects.Item)));
+        item_unarchived.connect (() => objects_changed (typeof (Objects.Item)));
+
+        reminder_added.connect (() => objects_changed (typeof (Objects.Reminder)));
+        reminder_updated.connect (() => objects_changed (typeof (Objects.Reminder)));
+        reminder_deleted.connect (() => objects_changed (typeof (Objects.Reminder)));
+
+        attachment_deleted.connect (() => objects_changed (typeof (Objects.Attachment)));
     }
 
     Gee.ArrayList<Objects.Source> _sources = null;
@@ -344,6 +377,7 @@ public class Services.Store : GLib.Object {
                 project_added (project);
             } else {
                 project.parent.subproject_added (project);
+                objects_changed (typeof (Objects.Project));
             }
         }
     }
@@ -620,12 +654,14 @@ public class Services.Store : GLib.Object {
             collection.add (section);
             section.project.add_section (section);
             section.project.section_added (section);
+            objects_changed (typeof (Objects.Section));
         }
     }
 
     public void update_section (Objects.Section section) {
         if (Services.Database.get_default ().update_section (section)) {
             section.updated ();
+            objects_changed (typeof (Objects.Section));
         }
     }
 
@@ -848,6 +884,7 @@ public class Services.Store : GLib.Object {
 
     public void save_item_collapsed (Objects.Item item) {
         Services.Database.get_default ().update_item_collapsed (item);
+        objects_changed (typeof (Objects.Item));
     }
 
     public void save_items_order (Gee.Collection<Objects.Item> items) {
@@ -856,6 +893,7 @@ public class Services.Store : GLib.Object {
         }
 
         Services.Database.get_default ().update_items_order (items);
+        objects_changed (typeof (Objects.Item));
     }
 
     public void update_item_pin (Objects.Item item) {
@@ -1677,6 +1715,7 @@ public class Services.Store : GLib.Object {
     public void set_item_trash (Objects.Item item, bool trash) {
         item.is_trash = trash;
         Services.Database.get_default ().update_item_trash (item);
+        objects_changed (typeof (Objects.Item));
     }
 
     // Reminders
@@ -1810,6 +1849,7 @@ public class Services.Store : GLib.Object {
         if (Services.Database.get_default ().insert_attachment (attachment)) {
             collection.add (attachment);
             attachment.item.attachment_added (attachment);
+            objects_changed (typeof (Objects.Attachment));
         }
     }
 
