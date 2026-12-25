@@ -213,6 +213,30 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         });
     }
 
+    public void select_tasks (Gee.List<GLib.Object> tasks) {
+        foreach (GLib.Object task in tasks) {
+            if (task is Models.TaskRow) {
+                var row = (Models.TaskRow) task;
+                row.selected = true;
+                items_selected[row.item.id] = row.item;
+            } else {
+                ((Layouts.ItemBase) task).select_in_multi_select ();
+            }
+        }
+
+        check_labels ();
+        check_select_bar ();
+    }
+
+    public void mark_selected (Gee.List<GLib.Object> tasks) {
+        foreach (GLib.Object task in tasks) {
+            var row = task as Models.TaskRow;
+            if (row != null) {
+                row.selected = items_selected.has_key (row.item.id);
+            }
+        }
+    }
+
     public void clean_up () {
         schedule_button.clean_up ();
         label_button.clean_up ();

@@ -327,16 +327,6 @@ public class Widgets.SubItems : Adw.Bin {
             }
         })] = Services.Settings.get_default ().settings;
 
-        signal_map[Services.EventBus.get_default ().expand_all.connect ((project_id, value) => {
-            if (item_parent.project_id == project_id) {
-                foreach (Layouts.ItemBase row_base in items_map.values) {
-                    if (row_base is Layouts.ItemRow) {
-                        ((Layouts.ItemRow) row_base).edit = value;
-                    }
-                }
-            }
-        })] = Services.Settings.get_default ();
-
         signal_map[item_parent.project.show_completed_changed.connect (() => {
             if (!Services.Settings.get_default ().settings.get_boolean ("always-show-completed-subtasks")) {
                 checked_revealer.reveal_child = show_completed;

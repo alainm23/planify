@@ -887,6 +887,11 @@ public class Services.Store : GLib.Object {
         objects_changed (typeof (Objects.Item));
     }
 
+    public void save_items_collapsed (Gee.Collection<Objects.Item> items) {
+        Services.Database.get_default ().update_items_collapsed (items);
+        objects_changed (typeof (Objects.Item));
+    }
+
     public void save_items_order (Gee.Collection<Objects.Item> items) {
         if (items.is_empty) {
             return;

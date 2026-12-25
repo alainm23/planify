@@ -121,10 +121,7 @@ public class Views.ProjectShortcuts : GLib.Object {
             view.project.show_multi_select = true;
         }
 
-        foreach (var row in get_visible_tasks (view.tasks_container)) {
-            row.select_in_multi_select ();
-        }
-
+        view.multiselect_toolbar.select_tasks (get_tasks (view.tasks_container));
         return true;
     }
 
@@ -143,7 +140,36 @@ public class Views.ProjectShortcuts : GLib.Object {
                view.multiselect_toolbar.has_selection && !is_typing (get_focus (view));
     }
 
-    public static Gee.ArrayList<Layouts.ItemBase> get_visible_tasks (Gtk.Widget container) {
+    public static Gee.ArrayList<GLib.Object> get_tasks (Gtk.Revealer container) {
+        var tasks = new Gee.ArrayList<GLib.Object> ();
+        foreach (var row in get_visible_tasks (container)) {
+            if (task_of (row) == row) {
+                tasks.add (row);
+            }
+        }
+
+        var list = container.child as Views.List;
+        if (list != null) {
+            tasks.add_all (list.open_rows ());
+        }
+
+        return tasks;
+    }
+
+    public static GLib.Object task_of (Layouts.ItemBase row) {
+        var item_row = row as Layouts.ItemRow;
+        return item_row != null && item_row.task_row != null ? (GLib.Object) item_row.task_row : row;
+    }
+
+    private static bool focus_task (Views.Project view, GLib.Object task) {
+        if (task is Models.TaskRow) {
+            return ((Views.List) view.tasks_container.child).focus_row ((Models.TaskRow) task);
+        }
+
+        return ((Gtk.Widget) task).grab_focus ();
+    }
+
+    private static Gee.ArrayList<Layouts.ItemBase> get_visible_tasks (Gtk.Widget container) {
         var rows = new Gee.ArrayList<Layouts.ItemBase> ();
         collect_visible_tasks (container, rows);
         return rows;
@@ -187,17 +213,16 @@ public class Views.ProjectShortcuts : GLib.Object {
             return false;
         }
 
-        var rows = get_visible_tasks (view.tasks_container);
-        if (rows.size == 0) {
+        var tasks = get_tasks (view.tasks_container);
+        if (tasks.size == 0) {
             return false;
         }
 
         var current = focus != null && !outside ?
             focus.get_ancestor (typeof (Layouts.ItemBase)) as Layouts.ItemBase : null;
         if (current == null) {
-            for (int i = 0; i < rows.size; i++) {
-                var row = rows[step > 0 ? i : rows.size - 1 - i];
-                if (row.grab_focus ()) {
+            for (int i = 0; i < tasks.size; i++) {
+                if (focus_task (view, tasks[step > 0 ? i : tasks.size - 1 - i])) {
                     window.set_focus_visible (true);
                     return true;
                 }
@@ -206,14 +231,14 @@ public class Views.ProjectShortcuts : GLib.Object {
             return false;
         }
 
-        int index = rows.index_of (current);
+        int index = tasks.index_of (task_of (current));
         if (current.is_editing || index < 0) {
             return false;
         }
 
         int next = index + step;
-        if (next >= 0 && next < rows.size) {
-            rows[next].grab_focus ();
+        if (next >= 0 && next < tasks.size) {
+            focus_task (view, tasks[next]);
         }
 
         return true;

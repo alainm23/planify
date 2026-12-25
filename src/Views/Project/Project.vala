@@ -29,6 +29,7 @@ public class Views.Project : Adw.Bin {
     private Adw.ViewStack project_stack;
     private Adw.ToolbarView toolbar_view;
     private Widgets.ContextMenu.MenuItem expand_all_item;
+    private Widgets.ContextMenu.MenuItem collapse_all_item;
     private Widgets.ContextMenu.MenuCheckPicker priority_filter;
     private Widgets.ContextMenu.MenuPicker due_date_item;
 #if WITH_EVOLUTION
@@ -38,6 +39,7 @@ public class Views.Project : Adw.Bin {
     private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
     private Gtk.Revealer indicator_revealer;
     private Gtk.Popover context_menu;
+    private uint marks_id = 0;
 
 
     public ProjectViewStyle view_style {
@@ -197,7 +199,7 @@ public class Views.Project : Adw.Bin {
 
         signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
             if (row is Layouts.ItemBase && row.is_ancestor (this)) {
-                selection_anchor.set (row);
+                selection_anchor.set (Views.ProjectShortcuts.task_of ((Layouts.ItemBase) row));
             }
         })] = Services.EventBus.get_default ();
 
@@ -206,6 +208,8 @@ public class Views.Project : Adw.Bin {
                 select_range_to ((Layouts.ItemBase) row);
             }
         })] = Services.EventBus.get_default ();
+
+        signal_map[Services.Store.instance ().objects_changed.connect (on_objects_changed)] = Services.Store.instance ();
 
         signal_map[project.updated.connect (() => {
             headerbar.title = project.is_inbox_project ? _("Inbox") : project.name;
@@ -259,7 +263,6 @@ public class Views.Project : Adw.Bin {
 
         signal_map[project.view_style_changed.connect (() => {
             update_project_view ();
-            expand_all_item.visible = view_style == ProjectViewStyle.LIST;
         })] = project;
 
         signal_map[project.handle_scroll_visibility_change.connect ((visible) => {
@@ -422,9 +425,8 @@ public class Views.Project : Adw.Bin {
 
         var select_item = new Widgets.ContextMenu.MenuItem (_ ("Select"), "list-large-symbolic");
         var paste_item = new Widgets.ContextMenu.MenuItem (_ ("Paste"), "tabs-stack-symbolic");
-        expand_all_item = new Widgets.ContextMenu.MenuItem (_ ("Expand All"), "expand-vertically-symbolic") {
-            visible = view_style == ProjectViewStyle.LIST
-        };
+        expand_all_item = new Widgets.ContextMenu.MenuItem (_ ("Expand All"), "expand-vertically-symbolic");
+        collapse_all_item = new Widgets.ContextMenu.MenuItem (_ ("Collapse All"), "collapse-vertically-symbolic");
         var archive_item = new Widgets.ContextMenu.MenuItem (_ ("Archive"), "shoe-box-symbolic");
         var delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete Project"), "user-trash-symbolic");
         delete_item.add_css_class ("menu-item-danger");
@@ -504,6 +506,7 @@ public class Views.Project : Adw.Bin {
         menu_box.append (select_item);
         menu_box.append (paste_item);
         menu_box.append (expand_all_item);
+        menu_box.append (collapse_all_item);
 
         if (!project.inbox_project) {
             menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
@@ -540,16 +543,12 @@ public class Views.Project : Adw.Bin {
         })] = paste_item;
 
         signal_map[expand_all_item.clicked.connect (() => {
-            if (expand_all_item.icon == "collapse-vertically-symbolic") {
-                expand_all_item.title = _ ("Expand All");
-                expand_all_item.icon = "expand-vertically-symbolic";
-                Services.EventBus.get_default ().expand_all (project.id, false);
-            } else {
-                expand_all_item.title = _ ("Collapse All");
-                expand_all_item.icon = "collapse-vertically-symbolic";
-                Services.EventBus.get_default ().expand_all (project.id, true);
-            }
+            expand_all (true);
         })] = expand_all_item;
+
+        signal_map[collapse_all_item.clicked.connect (() => {
+            expand_all (false);
+        })] = collapse_all_item;
 
         signal_map[select_item.clicked.connect (() => {
             Services.EventBus.get_default ().begin_multi_select_from (this);
@@ -557,6 +556,7 @@ public class Views.Project : Adw.Bin {
         })] = select_item;
 
         signal_map[popover.show.connect (() => {
+            update_expand_items ();
             select_item.visible = !Services.EventBus.get_default ().multi_select_active_elsewhere (this);
         })] = popover;
 
@@ -881,24 +881,48 @@ public class Views.Project : Adw.Bin {
         }
     }
 
-    private void select_range_to (Layouts.ItemBase target) {
-        var rows = Views.ProjectShortcuts.get_visible_tasks (project_view_revealer);
+    private void update_expand_items () {
+        var list = project_view_revealer.child as Views.List;
+        expand_all_item.visible = list != null && list.has_expanded (false);
+        collapse_all_item.visible = list != null && list.has_expanded (true);
+    }
 
-        int end = rows.index_of (target);
+    private void expand_all (bool expand) {
+        var list = project_view_revealer.child as Views.List;
+        if (list != null) {
+            list.expand_all (expand);
+        }
+    }
+
+    private void on_objects_changed (GLib.Type type) {
+        if (type != typeof (Objects.Item) || marks_id != 0 || !multiselect_toolbar.has_selection) {
+            return;
+        }
+
+        // Runs after the lists have refreshed: a task that moved to another section got a new row.
+        marks_id = GLib.Idle.add (() => {
+            marks_id = 0;
+            multiselect_toolbar.mark_selected (Views.ProjectShortcuts.get_tasks (project_view_revealer));
+            return GLib.Source.REMOVE;
+        }, GLib.Priority.HIGH_IDLE + 1);
+    }
+
+    private void select_range_to (Layouts.ItemBase target_row) {
+        var tasks = Views.ProjectShortcuts.get_tasks (project_view_revealer);
+        var target = Views.ProjectShortcuts.task_of (target_row);
+
+        int end = tasks.index_of (target);
         if (end < 0) {
             return;
         }
 
-        var anchor = selection_anchor.get () as Layouts.ItemBase;
-        int start = anchor != null ? rows.index_of (anchor) : -1;
+        var anchor = selection_anchor.get ();
+        int start = anchor != null ? tasks.index_of (anchor) : -1;
         if (start < 0) {
             start = end;
         }
 
-        for (int i = int.min (start, end); i <= int.max (start, end); i++) {
-            rows[i].select_in_multi_select ();
-        }
-
+        multiselect_toolbar.select_tasks (tasks.slice (int.min (start, end), int.max (start, end) + 1));
         selection_anchor.set (target);
     }
 
@@ -909,6 +933,11 @@ public class Views.Project : Adw.Bin {
     }
 
     public void clean_up () {
+        if (marks_id != 0) {
+            GLib.Source.remove (marks_id);
+            marks_id = 0;
+        }
+
         if (update_view_timeout_id != 0) {
             GLib.Source.remove (update_view_timeout_id);
             update_view_timeout_id = 0;

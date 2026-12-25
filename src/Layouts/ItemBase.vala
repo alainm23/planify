@@ -194,14 +194,24 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         }
     }
 
-    private bool move_by (int step) {
-        if (!has_keyboard_focus () || !can_reorder || item.checked || item.project == null ||
-            Services.EventBus.get_default ().multi_select_enabled) {
+    public override bool grab_focus () {
+        if (parent is Gtk.ListBox) {
+            return base.grab_focus ();
+        }
+
+        // Gtk.Window.set_focus () would call this function again.
+        Gtk.Root? root = get_root ();
+        if (root == null) {
             return false;
         }
 
-        var listbox = parent as Gtk.ListBox;
-        if (listbox == null) {
+        root.set_focus (this);
+        return root.get_focus () == this;
+    }
+
+    private bool move_by (int step) {
+        if (!has_keyboard_focus () || !can_reorder || item.checked || item.project == null ||
+            Services.EventBus.get_default ().multi_select_enabled) {
             return false;
         }
 
@@ -211,6 +221,16 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
                 Util.get_default ().create_toast (_("Order changed to 'Custom sort order'"))
             );
             item.project.update_local ();
+        }
+
+        shift (step);
+        return true;
+    }
+
+    protected virtual void shift (int step) {
+        var listbox = parent as Gtk.ListBox;
+        if (listbox == null) {
+            return;
         }
 
         int target = get_index () + step;
@@ -225,7 +245,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         }
 
         if (target < 0 || neighbor == null) {
-            return true;
+            return;
         }
 
         listbox.remove (this);
@@ -233,7 +253,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         grab_focus ();
 
         Utils.TaskUtils.update_single_item_order (listbox, this, target);
-        return true;
     }
 
     private bool delete_from_keyboard () {
@@ -372,7 +391,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         content_label.remove_css_class ("line-through");
     }
 
-    public void select_row (bool active) {
+    public virtual void select_row (bool active) {
         if (active) {
             frame.add_css_class ("complete");
         } else {
@@ -474,6 +493,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         due_box.remove_css_class ("overdue-grid");
         due_box.remove_css_class ("today-grid");
         due_box.remove_css_class ("upcoming-grid");
+        due_box.remove_css_class ("completed-grid");
 
         if (item.completed) {
             // Tasks from Caldav can be completed without saying when.

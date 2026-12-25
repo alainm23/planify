@@ -1,0 +1,331 @@
+/*
+ * Copyright © 2026 Alain M. (https://github.com/alainm23/planify)
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public
+ * License as published by the Free Software Foundation; either
+ * version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program; if not, write to the
+ * Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+ * Boston, MA 02110-1301 USA
+ *
+ * Authored by: byquanton
+ */
+
+public class Widgets.TaskPage : Adw.Bin {
+    public Models.TaskList tasks { get; construct; }
+
+    public Gtk.Box header { get; private set; }
+    public Gtk.Box footer { get; private set; }
+    public Adw.StatusPage placeholder { get; private set; }
+
+    private Gtk.ListView list_view;
+    private Widgets.ScrolledWindow list_scrolled;
+    private Gtk.CenterBox placeholder_box;
+    private Gtk.Stack stack;
+    private Gtk.ListItem? header_item = null;
+
+    private const int ROW_HEIGHT = 30;
+    private const int64 BUILD_BUDGET = 8 * GLib.TimeSpan.MILLISECOND;
+
+    private Gee.ArrayList<Gtk.ListItem> pending = new Gee.ArrayList<Gtk.ListItem> ();
+    private uint build_id = 0;
+    private int build_now = 0;
+    private int frames_left = 0;
+
+    public Gtk.Adjustment vadjustment {
+        get {
+            return list_scrolled.vadjustment;
+        }
+    }
+
+    private bool _empty = true;
+    public bool empty {
+        get {
+            return _empty;
+        }
+
+        set {
+            if (_empty != value) {
+                _empty = value;
+                place_header ();
+            }
+        }
+    }
+
+    public TaskPage (Models.TaskList tasks) {
+        Object (tasks: tasks);
+    }
+
+    construct {
+        header = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            hexpand = true
+        };
+
+        footer = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            height_request = 88
+        };
+
+        placeholder = new Adw.StatusPage () {
+            icon_name = "check-round-outline-symbolic",
+            title = _("Add Some Tasks"),
+            description = _("Press 'a' to create a new task"),
+            can_focus = false
+        };
+
+        var factory = new Gtk.SignalListItemFactory ();
+        factory.setup.connect (setup_row);
+        factory.bind.connect (bind_row);
+        factory.unbind.connect (unbind_row);
+
+        // Before the list view connects to it, so this runs first.
+        tasks.items_changed.connect (drop_removed_focus);
+
+        list_view = new Gtk.ListView (new Gtk.NoSelection (list_of_parts ()), factory) {
+            css_classes = { "row-list" }
+        };
+
+        list_scrolled = new Widgets.ScrolledWindow (new Adw.ClampScrollable () {
+            maximum_size = 864,
+            tightening_threshold = 600,
+            child = list_view
+        });
+
+        placeholder_box = new Gtk.CenterBox () {
+            orientation = Gtk.Orientation.VERTICAL,
+            center_widget = placeholder
+        };
+
+        var placeholder_scrolled = new Gtk.ScrolledWindow () {
+            hscrollbar_policy = Gtk.PolicyType.NEVER,
+            child = new Adw.Clamp () {
+                maximum_size = 864,
+                tightening_threshold = 600,
+                margin_bottom = 64,
+                child = placeholder_box
+            }
+        };
+
+        stack = new Gtk.Stack () {
+            hexpand = true,
+            vexpand = true,
+            transition_type = Gtk.StackTransitionType.CROSSFADE
+        };
+        stack.add_named (list_scrolled, "list");
+        stack.add_named (placeholder_scrolled, "placeholder");
+
+        child = stack;
+        place_header ();
+
+        list_view.map.connect (queue_build);
+        vadjustment.value_changed.connect (queue_build);
+        vadjustment.notify["page-size"].connect (queue_build);
+    }
+
+    private GLib.ListModel list_of_parts () {
+        var edges = new GLib.ListStore (typeof (Gtk.Widget));
+        edges.append (header);
+        edges.append (footer);
+
+        var parts = new GLib.ListStore (typeof (GLib.ListModel));
+        parts.append (new Gtk.SliceListModel (edges, 0, 1));
+        parts.append (tasks);
+        parts.append (new Gtk.SliceListModel (edges, 1, 1));
+        return new Gtk.FlattenListModel (parts);
+    }
+
+    private void place_header () {
+        placeholder_box.start_widget = null;
+        if (header_item != null) {
+            header_item.child = empty ? null : header;
+        }
+
+        if (empty) {
+            placeholder_box.start_widget = header;
+        }
+
+        header.margin_bottom = empty ? 0 : 12;
+        stack.visible_child_name = empty ? "placeholder" : "list";
+    }
+
+    // GTK would move the focus of a removed row to the project note in the header.
+    private void drop_removed_focus () {
+        Gtk.Root? root = get_root ();
+        Gtk.Widget? focus = root != null ? root.get_focus () : null;
+        if (focus == null || !focus.is_ancestor (list_view)) {
+            return;
+        }
+
+        var row = (focus as Layouts.ItemRow) ?? (Layouts.ItemRow?) focus.get_ancestor (typeof (Layouts.ItemRow));
+        if (row != null && row.task_row != null && tasks.index_of (row.task_row) < 0) {
+            root.set_focus (null);
+        }
+    }
+
+    private void setup_row (GLib.Object object) {
+        var list_item = (Gtk.ListItem) object;
+        list_item.selectable = false;
+        list_item.activatable = false;
+        list_item.focusable = false;
+    }
+
+    private void bind_row (GLib.Object object) {
+        var list_item = (Gtk.ListItem) object;
+
+        if (list_item.item == header) {
+            header_item = list_item;
+            list_item.child = empty ? null : header;
+            return;
+        }
+
+        if (list_item.item == footer) {
+            list_item.child = footer;
+            return;
+        }
+
+        var row = (Models.TaskRow) list_item.item;
+        if (build_id == 0) {
+            build_now = rows_on_screen ();
+        }
+
+        if (row.part != Models.TaskRow.Part.TASK || build_now > 0) {
+            build_now--;
+            list_item.child = create_row (row);
+        } else {
+            list_item.child = new Adw.Bin () {
+                height_request = ROW_HEIGHT
+            };
+            pending.add (list_item);
+        }
+
+        queue_build ();
+    }
+
+    private int rows_on_screen () {
+        Gtk.Root? root = get_root ();
+        return (root != null ? ((Gtk.Widget) root).get_height () : 0) / ROW_HEIGHT + 4;
+    }
+
+    private void queue_build () {
+        frames_left = 3;
+
+        if (build_id == 0) {
+            build_id = list_view.add_tick_callback (build_pending);
+        }
+    }
+
+    private bool build_pending () {
+        int64 end = GLib.get_monotonic_time () + BUILD_BUDGET;
+        int height = list_view.get_height ();
+        bool again = --frames_left > 0;
+        build_now = 0;
+
+        foreach (var list_item in pending.to_array ()) {
+            Graphene.Rect bounds;
+            if (!list_item.child.compute_bounds (list_view, out bounds) || bounds.size.height == 0) {
+                continue;
+            }
+
+            float distance = float.max (bounds.origin.y - height, 0 - (bounds.origin.y + bounds.size.height));
+            if (distance <= 0 || (distance < height && GLib.get_monotonic_time () < end)) {
+                build (list_item);
+            } else if (distance < height) {
+                again = true;
+            }
+        }
+
+        if (again) {
+            return GLib.Source.CONTINUE;
+        }
+
+        build_id = 0;
+        return GLib.Source.REMOVE;
+    }
+
+    private void build (Gtk.ListItem list_item) {
+        pending.remove (list_item);
+        list_item.child = create_row ((Models.TaskRow) list_item.item);
+    }
+
+    private void unbind_row (GLib.Object object) {
+        release_row ((Gtk.ListItem) object);
+    }
+
+    private void release_row (Gtk.ListItem list_item) {
+        var row = list_item.child;
+        pending.remove (list_item);
+        if (list_item == header_item) {
+            header_item = null;
+        }
+
+        list_item.child = null;
+
+        if (row is Layouts.ItemRow) {
+            ((Layouts.ItemRow) row).clean_up ();
+        } else if (row is Layouts.SectionRow) {
+            ((Layouts.SectionRow) row).clean_up ();
+        } else if (row is Layouts.SectionFooter) {
+            ((Layouts.SectionFooter) row).clean_up ();
+        }
+    }
+
+    private Gtk.Widget create_row (Models.TaskRow row) {
+        if (row.part == Models.TaskRow.Part.HEADER) {
+            return new Layouts.SectionRow ((Objects.Section) row.group);
+        }
+
+        if (row.part == Models.TaskRow.Part.FOOTER) {
+            return new Layouts.SectionFooter ((Objects.Section) row.group);
+        }
+
+        return new Layouts.ItemRow.flat (row) {
+            margin_end = 24
+        };
+    }
+
+    public bool focus_row (Models.TaskRow row) {
+        int position = tasks.index_of (row);
+        if (position < 0) {
+            return false;
+        }
+
+        foreach (var list_item in pending) {
+            if (list_item.item == row) {
+                build (list_item);
+                break;
+            }
+        }
+
+        build_now = int.max (build_now, 1);
+
+        list_view.scroll_to (position + 1, Gtk.ListScrollFlags.FOCUS, null);
+
+        // scroll_to () only moves a focus that is already in the list.
+        return list_view.grab_focus ();
+    }
+
+    public void clean_up () {
+        // The list view would keep the row that has the focus.
+        Gtk.Root? root = get_root ();
+        Gtk.Widget? focus = root != null ? root.get_focus () : null;
+        if (focus != null && focus.is_ancestor (this)) {
+            root.set_focus (null);
+        }
+
+        list_view.model = null;
+
+        if (build_id != 0) {
+            list_view.remove_tick_callback (build_id);
+            build_id = 0;
+        }
+
+        tasks.close ();
+    }
+}

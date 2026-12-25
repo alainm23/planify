@@ -195,6 +195,23 @@ button.color-radio-custom.selected {
     background-color: transparent;
 }
 
+.row-list {
+    background: transparent;
+}
+
+.row-list > row,
+.row-list > row:hover,
+.row-list > row:active,
+.row-list > row:focus,
+.row-list > row:focus-visible {
+    padding: 0;
+    min-height: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+}
+
 .row {
     border-radius: 6px;
     background: transparent;

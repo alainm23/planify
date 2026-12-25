@@ -322,6 +322,104 @@ namespace PlanifyUITests {
         check_project_children_release (ProjectViewStyle.BOARD);
     }
 
+    private int count_type (Gtk.Widget widget, Type kind) {
+        int count = widget.get_type ().is_a (kind) ? 1 : 0;
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            count += count_type (child, kind);
+        }
+        return count;
+    }
+
+    private Objects.Project make_long_project () {
+        var long_project = new Objects.Project ();
+        long_project.id = "ui-memory-long";
+        long_project.name = long_project.id;
+        long_project.source_id = project.source_id;
+        long_project.view_style = ProjectViewStyle.LIST;
+        Services.Store.instance ().insert_project (long_project);
+        for (int i = 0; i < 400; i++) {
+            var item = new Objects.Item ();
+            item.id = "ui-memory-long-%d".printf (i);
+            item.content = item.id;
+            item.project_id = long_project.id;
+            item.child_order = i;
+            Services.Store.instance ().insert_item (item);
+        }
+        return long_project;
+    }
+
+    private void test_project_list_only_builds_visible_rows () {
+        var long_project = make_long_project ();
+        var page = new Views.Project (long_project);
+        var window = new Gtk.Window () { child = page, default_width = 700, default_height = 500 };
+        window.present ();
+        wait_for_type (page, typeof (Layouts.ItemRow));
+        var list = (Views.List) find_type (page, typeof (Views.List));
+        var rows = list.open_rows ();
+        assert_cmpint (rows.size, CompareOperator.EQ, 400);
+        assert_cmpint (count_type (list, typeof (Layouts.ItemRow)), CompareOperator.LT, 400);
+
+        var open_row = (Layouts.ItemRow) find_type (list, typeof (Layouts.ItemRow));
+        var open_item = open_row.item;
+        open_row.edit = true;
+        var added = new Objects.Item ();
+        added.id = "ui-memory-long-added";
+        added.project_id = long_project.id;
+        added.child_order = -1;
+        Services.Store.instance ().insert_item (added);
+        settle_frames ();
+        assert_true (open_row.edit && open_row.get_mapped () && open_row.item == open_item);
+        open_row.edit = false;
+        open_row = null;
+        settle_frames ();
+
+        assert_true (list.focus_row (rows[0]));
+        settle_frames ();
+        var focused = window.focus_widget as Layouts.ItemRow;
+        assert_true (focused != null && focused.task_row == rows[0]);
+        Utils.TaskUtils.move_by (rows[0].item, 1);
+        settle_frames ();
+        assert_true (list.open_rows ()[2] == rows[0]);
+        assert_true (window.focus_widget == focused);
+        focused = null;
+
+        Services.Store.instance ().set_item_trash (rows[0].item, true);
+        settle_frames ();
+        assert_null (window.focus_widget);
+        Services.Store.instance ().set_item_trash (rows[0].item, false);
+        settle_frames ();
+
+        Services.EventBus.get_default ().begin_multi_select_from (page);
+        long_project.show_multi_select = true;
+        page.multiselect_toolbar.select_tasks (Views.ProjectShortcuts.get_tasks (page.tasks_container));
+        assert_cmpint (page.multiselect_toolbar.items_selected.size, CompareOperator.EQ, 401);
+        assert_true (list.focus_row (rows[350]));
+        settle_frames ();
+        focused = window.focus_widget as Layouts.ItemRow;
+        assert_true (focused != null && focused.task_row == rows[350]);
+        assert_true (rows[350].selected);
+        assert_true (focused.itemrow_box.has_css_class ("complete"));
+        page.clear_multi_select ();
+        assert_false (page.multiselect_toolbar.has_selection);
+        assert_false (rows[350].selected || rows[0].selected);
+        assert_false (focused.itemrow_box.has_css_class ("complete"));
+        focused = null;
+
+        var tracked = new Gee.ArrayList<TrackedWidget> ();
+        collect_all_widgets (list, tracked);
+        var released_row = GLib.WeakRef (rows[0]);
+        rows = null;
+        list = null;
+        page.clean_up ();
+        window.child = null;
+        page = null;
+        window.destroy ();
+        window = null;
+        assert_widgets_released (tracked);
+        assert_null (released_row.get ());
+        Services.Store.instance ().delete_project (long_project);
+    }
+
     private void test_scheduled_range_releases_children () {
         var today = Utils.Datetime.get_date_only (new DateTime.now_local ());
         var original_dates = new Gee.HashMap<string, string> ();
@@ -337,16 +435,6 @@ namespace PlanifyUITests {
         range = null;
         assert_widgets_released (tracked);
         foreach (var item in Services.Store.instance ().items) item.due.date = original_dates[item.id];
-    }
-
-    private void test_cancel_section_loading () {
-        var row = new Layouts.SectionRow.for_project (project);
-        var released = GLib.WeakRef (row);
-        row.clean_up ();
-        drain_pending ();
-        assert_cmpint (row.items_map.size, CompareOperator.EQ, 0);
-        row = null;
-        assert_null (released.get ());
     }
 
     private void test_cancel_project_loading () {
@@ -542,7 +630,7 @@ namespace PlanifyUITests {
         Test.add_func ("/ui/memory/scheduled_releases_sections_and_rows", test_scheduled_releases_sections_and_rows);
         Test.add_func ("/ui/memory/task_action_menu_is_lazy_and_reused", test_task_action_menu_is_lazy_and_reused);
         Test.add_func ("/ui/memory/pinned_card_keyboard_focus", test_pinned_card_keyboard_focus);
-        Test.add_func ("/ui/memory/cancel_section_loading", test_cancel_section_loading);
+        Test.add_func ("/ui/memory/project_list_only_builds_visible_rows", test_project_list_only_builds_visible_rows);
         Test.add_func ("/ui/memory/cancel_project_loading", test_cancel_project_loading);
         Test.add_func ("/ui/memory/navigation_keeps_previous_and_releases_older_page", test_navigation_keeps_previous_and_releases_older_page);
         return Test.run ();

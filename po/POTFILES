@@ -162,6 +162,7 @@ src/Layouts/LabelRow.vala
 src/Layouts/ProjectContainerRow.vala
 src/Layouts/ProjectRow.vala
 src/Layouts/SectionBoard.vala
+src/Layouts/SectionFooter.vala
 src/Layouts/SectionRow.vala
 src/Layouts/Sidebar.vala
 src/Layouts/SidebarSourceRow.vala
@@ -223,6 +224,7 @@ src/Widgets/SectionItemRow.vala
 src/Widgets/SectionsOrderPopover.vala
 src/Widgets/SubItems.vala
 src/Widgets/TaskEditor.vala
+src/Widgets/TaskPage.vala
 src/Widgets/SyncButton.vala
 src/Widgets/TranslationRow.vala
 src/Widgets/ViewTitle.vala

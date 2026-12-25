@@ -21,10 +21,9 @@
 
 public class Layouts.ItemRow : Layouts.ItemBase {
     public bool is_project_view { get; construct; }
+    public Models.TaskRow? task_row { get; construct; default = null; }
 
-    public string project_id { get; set; default = ""; }
-    public string section_id { get; set; default = ""; }
-    public string parent_id { get; set; default = ""; }
+    private const int SUBTASK_INDENT = 30;
 
     private Gtk.Grid motion_top_grid;
     private Gtk.Revealer motion_top_revealer;
@@ -53,7 +52,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.Revealer show_subtasks_revealer;
     private Gtk.Revealer add_subtasks_button_revealer;
 
-    private Widgets.SubItems subitems;
+    private Widgets.SubItems? subitems = null;
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
     private Widgets.ContextMenu.MenuItem no_date_item;
@@ -67,6 +66,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.DropTarget drop_order_magic_button_target;
     
     private Gee.HashMap<ulong, weak GLib.Object> dnd_handlerses = new Gee.HashMap<ulong, weak GLib.Object> ();
+
+    private Gee.HashMap<ulong, GLib.Object> item_signals = new Gee.HashMap<ulong, GLib.Object> ();
 
     bool _edit = false;
     public bool edit {
@@ -89,7 +90,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 project_name_label_revealer.reveal_child = false;
                 hide_subtask_revealer.reveal_child = false;
                 hide_loading_revealer.reveal_child = true;
-                show_subtasks_revealer.reveal_child = subitems.has_children && edit && !item.project.is_deck;
+                show_subtasks_revealer.reveal_child = has_subtasks && edit && !item.project.is_deck;
                 add_subtasks_button_revealer.reveal_child = edit && !item.project.is_deck && !is_google_subtask ();
 
                 // Due labels
@@ -130,7 +131,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 content_label_revealer.reveal_child = true;
                 content_entry_revealer.reveal_child = false;
                 project_name_label_revealer.reveal_child = !is_project_view;
-                hide_subtask_revealer.reveal_child = subitems.has_children && !item.project.is_deck;
+                hide_subtask_revealer.reveal_child = has_subtasks && !item.project.is_deck;
                 hide_loading_revealer.reveal_child = false;
                 show_subtasks_revealer.reveal_child = false;
                 add_subtasks_button_revealer.reveal_child = false;
@@ -197,6 +198,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         );
     }
 
+    public ItemRow.flat (Models.TaskRow task_row) {
+        Object (
+            item: task_row.item,
+            task_row: task_row,
+            is_project_view: true
+        );
+    }
+
     ~ItemRow () {
         debug ("Destroying - Layouts.ItemRow - %s\n".printf (item.content));
     }
@@ -204,10 +213,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     construct {
         add_css_class ("row");
         add_css_class ("no-padding");
-
-        project_id = item.project_id;
-        section_id = item.section_id;
-        parent_id = item.parent_id;
 
         motion_top_grid = new Gtk.Grid () {
             height_request = 32,
@@ -400,20 +405,19 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             reveal_child = edit
         };
 
-        subitems = new Widgets.SubItems (is_project_view);
-
-        show_subtasks_revealer = new Gtk.Revealer () {
-            reveal_child = subitems.has_children && edit
-        };
-
-        subitems.present_item (item);
-        subitems.reveal_child = item.items.size > 0 && item.collapsed;
+        show_subtasks_revealer = new Gtk.Revealer ();
 
         var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         box.append (itemrow_box);
         box.append (add_subtasks_button_revealer);
         box.append (show_subtasks_revealer);
-        box.append (subitems);
+
+        if (task_row == null) {
+            subitems = new Widgets.SubItems (is_project_view);
+            subitems.present_item (item);
+            subitems.reveal_child = item.items.size > 0 && item.collapsed;
+            box.append (subitems);
+        }
 
         hide_subtask_button = new Gtk.Button () {
             valign = Gtk.Align.START,
@@ -425,13 +429,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
         };
 
-        if (item.collapsed) {
-            hide_subtask_button.add_css_class ("opened");
-        }
+        show_collapsed ();
 
         hide_subtask_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.CROSSFADE,
-            reveal_child = subitems.has_children,
+            width_request = 27,
+            reveal_child = has_subtasks,
             child = hide_subtask_button
         };
 
@@ -460,12 +463,64 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             build_drag_and_drop ();
         }
 
+        connect_signals ();
+
+        if (task_row != null) {
+            follow_task_row ();
+            signals_map[realize.connect (join_view)] = this;
+            main_revealer.reveal_child = true;
+            return;
+        }
+
         Timeout.add (main_revealer.transition_duration, () => {
             main_revealer.reveal_child = true;
             return GLib.Source.REMOVE;
         });
+    }
 
-        connect_signals ();
+    private bool has_subtasks {
+        get {
+            return task_row != null ? task_row.has_subtasks : subitems.has_children;
+        }
+    }
+
+    private void follow_task_row () {
+        update_depth ();
+
+        item_signals[task_row.notify["depth"].connect (update_depth)] = task_row;
+        item_signals[task_row.notify["has-subtasks"].connect (check_hide_subtask_button)] = task_row;
+        item_signals[task_row.notify["selected"].connect (() => {
+            select_checkbutton.active = task_row.selected;
+            base.select_row (task_row.selected);
+        })] = task_row;
+
+        item_signals[item.updated.connect ((update_id) => {
+            if (update_id != this.update_id) {
+                update_request ();
+            }
+        })] = item;
+    }
+
+    private void join_view () {
+        var event_bus = Services.EventBus.get_default ();
+        bool selecting = event_bus.multi_select_active_in (this);
+
+        select_revealer.reveal_child = selecting;
+        checked_button.sensitive = !selecting;
+        select_checkbutton.active = task_row.selected;
+        base.select_row (task_row.selected);
+
+        if (event_bus.item_edit_active && event_bus.is_dim_target (this) && !edit) {
+            itemrow_box.add_css_class ("dimmed");
+        } else {
+            itemrow_box.remove_css_class ("dimmed");
+        }
+
+        if (selecting || item.checked) {
+            _disable_drag_and_drop ();
+        } else if (drag_source == null && drag_enabled) {
+            build_drag_and_drop ();
+        }
     }
 
     private Gtk.Revealer[] revealers () {
@@ -474,6 +529,57 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             description_image_revealer, reminder_revealer, deadline_revealer, project_name_label_revealer,
             select_revealer, hide_subtask_revealer
         };
+    }
+
+    private void drop_context_menu () {
+        if (menu_handle_popover != null) {
+            menu_handle_popover.unparent ();
+            menu_handle_popover = null;
+        }
+    }
+
+    private void show_collapsed () {
+        if (item.collapsed) {
+            hide_subtask_button.add_css_class ("opened");
+        } else {
+            hide_subtask_button.remove_css_class ("opened");
+        }
+    }
+
+    private static void disconnect_all (Gee.HashMap<ulong, GLib.Object> handlers) {
+        foreach (var entry in handlers.entries) {
+            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                entry.value.disconnect (entry.key);
+            }
+        }
+
+        handlers.clear ();
+    }
+
+    private void update_depth () {
+        margin_start = (int) task_row.depth * SUBTASK_INDENT;
+    }
+
+    private void begin_multi_select () {
+        select_revealer.reveal_child = true;
+        checked_button.sensitive = false;
+        if (drag_source != null) {
+            itemrow_box.remove_controller (drag_source);
+            drag_source = null;
+        }
+
+        if (task_row != null && task_row.selected) {
+            select_checkbutton.active = true;
+            base.select_row (true);
+        }
+    }
+
+    public override void select_row (bool active) {
+        base.select_row (active);
+
+        if (task_row != null) {
+            task_row.selected = active;
+        }
     }
 
     protected override Gtk.Widget frame {
@@ -502,7 +608,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     protected override void set_children_sensitive (bool sensitive) {
-        subitems.sensitive = sensitive;
+        if (subitems != null) {
+            subitems.sensitive = sensitive;
+        }
     }
 
     private void connect_signals () {
@@ -623,12 +731,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
 
             if (active) {
-                select_revealer.reveal_child = true;
-                checked_button.sensitive = false;
-                if (drag_source != null) {
-                    itemrow_box.remove_controller (drag_source);
-                    drag_source = null;
-                }
+                begin_multi_select ();
             } else {
                 select_revealer.reveal_child = false;
                 checked_button.sensitive = true;
@@ -644,14 +747,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
         })] = Services.EventBus.get_default ();
 
-        signals_map[item.loading_change.connect (() => {
-            is_loading = item.loading;
-        })] = item;
-
-        signals_map[item.sensitive_change.connect (() => {
-            sensitive = item.sensitive;
-        })] = item;
-
         signals_map[map.connect (flash_if_duplicated)] = this;
 
         signals_map[hide_subtask_button.clicked.connect (() => {
@@ -659,37 +754,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             Services.Store.instance ().save_item_collapsed (item);
         })] = hide_subtask_button;
 
-        signals_map[subitems.children_changes.connect (() => {
-            check_hide_subtask_button ();
-        })] = subitems;
-
-        signals_map[item.collapsed_change.connect (() => {
-            subitems.reveal_child = item.collapsed;
-
-            if (item.collapsed) {
-                hide_subtask_button.add_css_class ("opened");
-            } else {
-                hide_subtask_button.remove_css_class ("opened");
-            }
-        })] = item;
-
-        signals_map[item.show_item_changed.connect (() => {
-            main_revealer.reveal_child = item.show_item;
-        })] = item;
-
-        signals_map[item.reminder_added.connect ((reminder) => {
-            if (editor != null) {
-                editor.reminder_button.add_reminder (reminder, item.reminders);
-            }
-            check_reminders ();
-        })] = item;
-
-        signals_map[item.reminder_deleted.connect ((reminder) => {
-            if (editor != null) {
-                editor.reminder_button.delete_reminder (reminder, item.reminders);
-            }
-            check_reminders ();
-        })] = item;
+        if (subitems != null) {
+            signals_map[subitems.children_changes.connect (check_hide_subtask_button)] = subitems;
+        }
 
         signals_map[Services.EventBus.get_default ().drag_items_end.connect ((project_id) => {
             if (item.project_id == project_id) {
@@ -748,8 +815,46 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 }
             }
         })] = this;
+
+        connect_item_signals ();
     }
-    
+
+    private void connect_item_signals () {
+        item_signals[item.loading_change.connect (() => {
+            is_loading = item.loading;
+        })] = item;
+
+        item_signals[item.sensitive_change.connect (() => {
+            sensitive = item.sensitive;
+        })] = item;
+
+        item_signals[item.collapsed_change.connect (() => {
+            if (subitems != null) {
+                subitems.reveal_child = item.collapsed;
+            }
+
+            show_collapsed ();
+        })] = item;
+
+        item_signals[item.show_item_changed.connect (() => {
+            main_revealer.reveal_child = item.show_item;
+        })] = item;
+
+        item_signals[item.reminder_added.connect ((reminder) => {
+            if (editor != null) {
+                editor.reminder_button.add_reminder (reminder, item.reminders);
+            }
+            check_reminders ();
+        })] = item;
+
+        item_signals[item.reminder_deleted.connect ((reminder) => {
+            if (editor != null) {
+                editor.reminder_button.delete_reminder (reminder, item.reminders);
+            }
+            check_reminders ();
+        })] = item;
+    }
+
     private void ensure_editor () {
         if (editor != null) {
             return;
@@ -763,17 +868,19 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         show_subtasks_revealer.child = editor.show_subtasks_button;
         editor.menu_button.set_create_popup_func (create_button_context_menu);
 
-        signals_map[editor.close_requested.connect (() => {
+        item_signals[editor.close_requested.connect (() => {
             edit = false;
         })] = editor;
 
-        signals_map[editor.text_edited.connect (update_content_description)] = editor;
+        item_signals[editor.text_edited.connect (update_content_description)] = editor;
 
-        signals_map[editor.add_subtask_requested.connect (() => {
-            subitems.prepare_new_item ();
+        item_signals[editor.add_subtask_requested.connect (() => {
+            var dialog = new Dialogs.QuickAdd ();
+            dialog.for_base_object (item);
+            dialog.present (this);
         })] = editor;
 
-        signals_map[editor.pin_toggled.connect (() => {
+        item_signals[editor.pin_toggled.connect (() => {
             item.update_pin (!item.pinned);
             release_attention ();
         })] = editor;
@@ -794,7 +901,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     public void check_hide_subtask_button () {
         if (!edit) {
-            hide_subtask_revealer.reveal_child = subitems.has_children;
+            hide_subtask_revealer.reveal_child = has_subtasks;
         }
     }
 
@@ -817,6 +924,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
 
         show_details ();
+    }
+
+    protected override void shift (int step) {
+        if (task_row == null) {
+            base.shift (step);
+            return;
+        }
+
+        Utils.TaskUtils.move_by (item, step);
+        Services.EventBus.get_default ().item_reordered (this, item);
     }
 
     private void return_focus_to_row () {
@@ -1089,21 +1206,21 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         menu_box.append (duplicate_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
 
-        signals_map[today_item.activate_item.connect (() => {
+        item_signals[today_item.activate_item.connect (() => {
             update_date (Utils.Datetime.get_date_only (new DateTime.now_local ()));
         })] = today_item;
 
-        signals_map[tomorrow_item.activate_item.connect (() => {
+        item_signals[tomorrow_item.activate_item.connect (() => {
             update_date (Utils.Datetime.get_date_only (new DateTime.now_local ().add_days (1)));
         })] = tomorrow_item;
 
-        signals_map[pick_date_item.activate_item.connect (() => {
+        item_signals[pick_date_item.activate_item.connect (() => {
             var dialog = new Dialogs.DatePicker (_("Pick a Date"));
             if (item.has_due) {
                 dialog.datetime = item.due.datetime;
             }
             dialog.present (this);
-            signals_map[dialog.date_changed.connect (() => {
+            item_signals[dialog.date_changed.connect (() => {
                 if (dialog.datetime != null) {
                     update_date (Utils.Datetime.get_date_only (dialog.datetime));
                 }
@@ -1111,15 +1228,15 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             })] = dialog;
         })] = pick_date_item;
 
-        signals_map[pinboard_item.activate_item.connect (() => {
+        item_signals[pinboard_item.activate_item.connect (() => {
             item.update_pin (!item.pinned);
         })] = pinboard_item;
 
-        signals_map[no_date_item.activate_item.connect (() => {
+        item_signals[no_date_item.activate_item.connect (() => {
             update_due (new Objects.DueDate ());
         })] = no_date_item;
 
-        signals_map[move_item.activate_item.connect (() => {
+        item_signals[move_item.activate_item.connect (() => {
             Dialogs.ProjectPicker.ProjectPicker dialog;
             if (item.project.is_inbox_project) {
                 dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
@@ -1131,14 +1248,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             dialog.show_sections = true;
             dialog.current_section_id = item.section_id;
 
-            signals_map[dialog.destination_selected.connect ((project, section_id) => {
+            item_signals[dialog.destination_selected.connect ((project, section_id) => {
                 move (project, section_id);
             })] = dialog;
 
             dialog.present (this);
         })] = move_item;
 
-        signals_map[labels_item.activate_item.connect (() => {
+        item_signals[labels_item.activate_item.connect (() => {
             var dialog = new Dialogs.LabelPicker (LabelPickerType.FILTER_AND_CREATE) {
                 button_text = _("Apply")
             };
@@ -1146,35 +1263,35 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             dialog.add_labels (item.source);
             dialog.labels = item.labels;
 
-            signals_map[dialog.labels_changed.connect ((labels) => {
+            item_signals[dialog.labels_changed.connect ((labels) => {
                 item.update_labels (labels);
             })] = dialog;
 
             dialog.present (this);
         })] = labels_item;
 
-        signals_map[complete_item.activate_item.connect (() => {
+        item_signals[complete_item.activate_item.connect (() => {
             checked_button.active = !checked_button.active;
             checked_toggled (checked_button.active);
         })] = complete_item;
 
-        signals_map[edit_item.activate_item.connect (() => {
+        item_signals[edit_item.activate_item.connect (() => {
             Services.EventBus.get_default ().open_item_from (this, item);
         })] = edit_item;
 
-        signals_map[add_item.activate_item.connect (() => {
+        item_signals[add_item.activate_item.connect (() => {
             var dialog = new Dialogs.QuickAdd ();
             dialog.for_base_object (item);
             dialog.present (this);
         })] = add_item;
 
-        signals_map[duplicate_item.clicked.connect (() => {
+        item_signals[duplicate_item.clicked.connect (() => {
             Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
         })] = duplicate_item;
 
         menu_box.append (delete_item);
 
-        signals_map[delete_item.activate_item.connect (() => {
+        item_signals[delete_item.activate_item.connect (() => {
             delete_request ();
         })] = delete_item;
 
@@ -1238,29 +1355,29 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             menu_box.append (export_ics_item);
             menu_box.append (move_item);
 
-            signals_map[use_note_item.activate_item.connect (() => {
+            item_signals[use_note_item.activate_item.connect (() => {
                 item.item_type = use_note_item.active ? ItemType.NOTE : ItemType.TASK;
                 item.update_local ();
             })] = use_note_item;
 
-            signals_map[copy_clipboard_item.clicked.connect (() => {
+            item_signals[copy_clipboard_item.clicked.connect (() => {
                 item.copy_clipboard ();
             })] = copy_clipboard_item;
 
-            signals_map[duplicate_item.clicked.connect (() => {
+            item_signals[duplicate_item.clicked.connect (() => {
                 Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
             })] = duplicate_item;
 
-            signals_map[export_ics_item.clicked.connect (() => {
+            item_signals[export_ics_item.clicked.connect (() => {
                 item.export_ics ((Gtk.Window) get_root ());
             })] = export_ics_item;
 
-            signals_map[move_item.clicked.connect (() => {
+            item_signals[move_item.clicked.connect (() => {
                 var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
                 dialog.show_sections = true;
                 dialog.current_section_id = item.section_id;
 
-                signals_map[dialog.destination_selected.connect ((project, section_id) => {
+                item_signals[dialog.destination_selected.connect ((project, section_id) => {
                     move (project, section_id);
                 })] = dialog;
 
@@ -1275,11 +1392,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         popover.child = menu_box;
 
-        signals_map[delete_item.activate_item.connect (() => {
+        item_signals[delete_item.activate_item.connect (() => {
             delete_request ();
         })] = delete_item;
 
-        signals_map[more_information_item.activate_item.connect (() => {
+        item_signals[more_information_item.activate_item.connect (() => {
             var dialog = new Dialogs.ItemChangeHistory (item);
             dialog.present (this);
         })] = more_information_item;
@@ -1554,7 +1671,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
 
             var dialog = new Dialogs.QuickAdd () {
-                position = get_index ()
+                position = task_row != null ? int.max (0, Utils.TaskUtils.open_siblings (item).index_of (item)) : get_index ()
             };
 
             if (item.has_parent) {
@@ -1602,6 +1719,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     Util.get_default ().create_toast (_ ("Order changed to 'Custom sort order'"))
                 );
                 item.project.update_local ();
+            }
+
+            if (task_row != null) {
+                if (!picked_widget.item.can_become_subtask_of (item)) {
+                    return false;
+                }
+
+                Utils.TaskUtils.move_before (picked_widget.item, item);
+                Services.EventBus.get_default ().item_reordered (this, picked_widget.item);
+                return true;
             }
 
             string old_project_id = picked_widget.item.project_id;
@@ -1693,13 +1820,17 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             build_drag_and_drop ();
         }
 
-        subitems.disable_reorder ();
+        if (subitems != null) {
+            subitems.disable_reorder ();
+        }
     }
 
     public void disable_drag_and_drop () {
         drag_enabled = false;
         _disable_drag_and_drop ();
-        subitems.disable_drag_and_drop ();
+        if (subitems != null) {
+            subitems.disable_drag_and_drop ();
+        }
     }
 
     private void _disable_drag_and_drop () {
@@ -1754,17 +1885,27 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         return item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent;
     }
 
+    public override void dispose () {
+        drop_context_menu ();
+        base.dispose ();
+    }
+
     public override void clean_up () {
-        foreach (var entry in signals_map.entries) {
-            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
-                entry.value.disconnect (entry.key);
-            }
-        }
-        signals_map.clear ();
+        disconnect_all (signals_map);
+        disconnect_all (item_signals);
 
         dnd_handlerses.clear ();
 
-        subitems.clean_up ();
+        if (task_row != null) {
+            release_attention ();
+            if (itemrow_box.has_css_class ("drop-begin")) {
+                drag_end ();
+            }
+        }
+
+        if (subitems != null) {
+            subitems.clean_up ();
+        }
 
         if (editor != null) {
             editor.clean_up ();
