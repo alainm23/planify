@@ -35,6 +35,9 @@ public class Widgets.TaskPage : Adw.Bin {
     private GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> spares =
         new GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> (GLib.direct_hash, GLib.direct_equal);
 
+    private Gee.HashMap<Models.TaskRow, Layouts.ItemRow> kept = new Gee.HashMap<Models.TaskRow, Layouts.ItemRow> ();
+    private Gtk.Widget? kept_focus = null;
+
     private const int ROW_HEIGHT = 30;
     private const int64 BUILD_BUDGET = 8 * GLib.TimeSpan.MILLISECOND;
 
@@ -90,7 +93,7 @@ public class Widgets.TaskPage : Adw.Bin {
         factory.teardown.connect (teardown_row);
 
         // Before the list view connects to it, so this runs first.
-        tasks.items_changed.connect (drop_removed_focus);
+        tasks.items_changed.connect (on_tasks_changed);
 
         list_view = new Gtk.ListView (new Gtk.NoSelection (list_of_parts ()), factory) {
             css_classes = { "row-list" }
@@ -159,8 +162,13 @@ public class Widgets.TaskPage : Adw.Bin {
         stack.visible_child_name = empty ? "placeholder" : "list";
     }
 
-    // GTK would move the focus of a removed row to the project note in the header.
-    private void drop_removed_focus () {
+    private void on_tasks_changed () {
+        foreach (var kept_row in kept.keys.to_array ()) {
+            if (tasks.index_of (kept_row) < 0) {
+                drop_kept (kept_row);
+            }
+        }
+
         Gtk.Root? root = get_root ();
         Gtk.Widget? focus = root != null ? root.get_focus () : null;
         if (focus == null || !focus.is_ancestor (list_view)) {
@@ -168,9 +176,44 @@ public class Widgets.TaskPage : Adw.Bin {
         }
 
         var row = (focus as Layouts.ItemRow) ?? (Layouts.ItemRow?) focus.get_ancestor (typeof (Layouts.ItemRow));
-        if (row != null && row.task_row != null && tasks.index_of (row.task_row) < 0) {
+        if (row == null || row.task_row == null) {
+            return;
+        }
+
+        // GTK would move the focus of a removed row to the project note in the header.
+        if (tasks.index_of (row.task_row) < 0) {
             root.set_focus (null);
         }
+    }
+
+    private void keep_row (Gtk.ListItem list_item, Layouts.ItemRow row) {
+        Gtk.Root? root = get_root ();
+        Gtk.Widget? focus = root != null ? root.get_focus () : null;
+        if (focus != null && (focus == row || focus.is_ancestor (row))) {
+            kept_focus = focus;
+        }
+
+        kept[row.task_row] = row;
+        list_item.child = null;
+    }
+
+    private void drop_kept (Models.TaskRow kept_row) {
+        Layouts.ItemRow row;
+        kept.unset (kept_row, out row);
+        if (kept_focus != null && (kept_focus == row || kept_focus.is_ancestor (row))) {
+            kept_focus = null;
+        }
+
+        row.clean_up ();
+    }
+
+    private bool restore_focus () {
+        if (kept_focus != null && kept_focus.get_mapped ()) {
+            kept_focus.grab_focus ();
+        }
+
+        kept_focus = null;
+        return GLib.Source.REMOVE;
     }
 
     private void setup_row (GLib.Object object) {
@@ -184,6 +227,19 @@ public class Widgets.TaskPage : Adw.Bin {
         var list_item = (Gtk.ListItem) object;
         var row = list_item.item as Models.TaskRow;
         var spare = spares.take (list_item);
+        if (row != null && kept.has_key (row)) {
+            Layouts.ItemRow kept_row;
+            kept.unset (row, out kept_row);
+            list_item.child = kept_row;
+            Idle.add (restore_focus);
+
+            if (spare != null) {
+                spare.clean_up ();
+            }
+
+            return;
+        }
+
         if (spare != null) {
             if (row != null && row.part == Models.TaskRow.Part.TASK) {
                 spare.rebind (row);
@@ -277,6 +333,11 @@ public class Widgets.TaskPage : Adw.Bin {
             return;
         }
 
+        if (row != null && row.is_busy && tasks.index_of (row.task_row) >= 0) {
+            keep_row (list_item, row);
+            return;
+        }
+
         release_row (list_item);
     }
 
@@ -320,6 +381,12 @@ public class Widgets.TaskPage : Adw.Bin {
         };
     }
 
+    // After sorting, the list view would scroll to the row that last had the focus.
+    public void refresh_from_top () {
+        tasks.refresh ();
+        list_view.scroll_to (0, Gtk.ListScrollFlags.NONE, null);
+    }
+
     public bool focus_row (Models.TaskRow row) {
         int position = tasks.index_of (row);
         if (position < 0) {
@@ -350,6 +417,9 @@ public class Widgets.TaskPage : Adw.Bin {
         }
 
         list_view.model = null;
+        foreach (var kept_row in kept.keys.to_array ()) {
+            drop_kept (kept_row);
+        }
 
         if (build_id != 0) {
             list_view.remove_tick_callback (build_id);

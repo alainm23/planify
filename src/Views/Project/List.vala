@@ -104,6 +104,9 @@ public class Views.List : Adw.Bin {
 
         signal_map[tasks.notify["size"].connect (check_placeholder)] = tasks;
 
+        signal_map[project.sorted_by_changed.connect (on_sorted)] = project;
+        signal_map[project.sort_order_changed.connect (on_sorted)] = project;
+
         signal_map[project.updated.connect (() => {
             update_request ();
         })] = project;
@@ -148,6 +151,12 @@ public class Views.List : Adw.Bin {
         destroy.connect (() => {
             clean_up ();
         });
+    }
+
+    private void on_sorted () {
+        if (project.sorted_by != SortedByType.MANUAL) {
+            page.refresh_from_top ();
+        }
     }
 
     private void check_placeholder () {

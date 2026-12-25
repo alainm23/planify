@@ -521,6 +521,51 @@ namespace PlanifyUITests {
         Services.Store.instance ().delete_project (busy_project);
     }
 
+    private void test_open_row_survives_sorting_and_scrolling () {
+        var sorted_project = make_long_project ();
+        sorted_project.sorted_by = SortedByType.NAME;
+        var tasks = new Models.TaskList.for_project (sorted_project);
+        var page = new Widgets.TaskPage (tasks) { empty = false };
+        var window = new Gtk.Window () { child = page, default_width = 700, default_height = 500 };
+        window.present ();
+        wait_for_type (page, typeof (Layouts.ItemRow));
+
+        var row = (Layouts.ItemRow) find_type (page, typeof (Layouts.ItemRow));
+        var item = row.item;
+        row.edit = true;
+        run_for (300);
+        var focus = window.focus_widget;
+        assert_true (focus != null && focus.is_ancestor (row));
+
+        item.content = ((Models.TaskRow) tasks.get_item (4)).item.content + "x";
+        Services.Store.instance ().update_item (item);
+        run_for (300);
+        assert_true (((Models.TaskRow) tasks.get_item (4)).item == item);
+        assert_true (row.edit && row.get_mapped () && row.item == item);
+        assert_true (window.focus_widget == focus);
+
+        page.vadjustment.value = page.vadjustment.upper;
+        run_for (300);
+        assert_false (row.get_mapped ());
+        page.vadjustment.value = 0;
+        run_for (300);
+        assert_true (row.edit && row.get_mapped ());
+
+        page.vadjustment.value = page.vadjustment.upper;
+        run_for (300);
+        var tracked = new Gee.ArrayList<TrackedWidget> ();
+        collect_all_widgets (row, tracked, false);
+        row = null;
+        focus = null;
+        Services.Store.instance ().delete_item (item);
+        run_for (300);
+        assert_widgets_released (tracked);
+
+        page.clean_up ();
+        window.destroy ();
+        Services.Store.instance ().delete_project (sorted_project);
+    }
+
     private void test_scheduled_range_releases_children () {
         var today = Utils.Datetime.get_date_only (new DateTime.now_local ());
         var original_dates = new Gee.HashMap<string, string> ();
@@ -733,6 +778,7 @@ namespace PlanifyUITests {
         Test.add_func ("/ui/memory/pinned_card_keyboard_focus", test_pinned_card_keyboard_focus);
         Test.add_func ("/ui/memory/project_list_only_builds_visible_rows", test_project_list_only_builds_visible_rows);
         Test.add_func ("/ui/memory/reused_row_looks_like_a_new_one", test_reused_row_looks_like_a_new_one);
+        Test.add_func ("/ui/memory/open_row_survives_sorting_and_scrolling", test_open_row_survives_sorting_and_scrolling);
         Test.add_func ("/ui/memory/cancel_project_loading", test_cancel_project_loading);
         Test.add_func ("/ui/memory/navigation_keeps_previous_and_releases_older_page", test_navigation_keeps_previous_and_releases_older_page);
         return Test.run ();

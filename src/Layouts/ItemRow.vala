@@ -527,11 +527,22 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
-    public bool can_rebind () {
-        bool completing = complete_timeout != 0 || _recurrency_reset || _is_loading ||
-            (!checked_button.sensitive && !select_revealer.reveal_child);
+    public bool is_completing {
+        get {
+            return complete_timeout != 0 || _recurrency_reset || _is_loading ||
+                (!checked_button.sensitive && !select_revealer.reveal_child);
+        }
+    }
 
-        return !edit && !completing && !itemrow_box.has_css_class ("drop-begin") &&
+    // Has to stay the same row, also when it is scrolled out of view.
+    public bool is_busy {
+        get {
+            return edit || is_completing || itemrow_box.has_css_class ("drop-begin");
+        }
+    }
+
+    public bool can_rebind () {
+        return !is_busy &&
             (menu_handle_popover == null || !menu_handle_popover.visible) &&
             (get_state_flags () & Gtk.StateFlags.FOCUS_WITHIN) == 0;
     }
