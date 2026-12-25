@@ -320,16 +320,7 @@ public class Layouts.HeaderItem : Adw.Bin {
         listbox.set_sort_func ((owned) sort_func);
     }
 
-    public void set_filter_func (owned Gtk.ListBoxFilterFunc ? filter_func) {
-        listbox.set_filter_func ((owned) filter_func);
-    }
-
-    public void invalidate_filter () {
-        listbox.invalidate_filter ();
-    }
-
     public void clean_up () {
-        listbox.set_filter_func (null);
         listbox.set_sort_func (null);
         clear ();
     }

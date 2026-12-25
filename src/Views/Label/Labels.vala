@@ -23,7 +23,8 @@ public class Views.Labels : Adw.Bin {
     private Layouts.HeaderBar headerbar;
     private Gtk.ListBox sources_listbox;
 
-    public Gee.HashMap<string, Views.LabelSourceRow> sources_hashmap = new Gee.HashMap<string, Views.LabelSourceRow> ();
+    private Models.StoreList sources;
+    private Widgets.ListBoxBinder sources_binder;
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     ~Labels () {
@@ -104,17 +105,12 @@ public class Views.Labels : Adw.Bin {
 
         child = toolbar_view;
 
-        foreach (Objects.Source source in Services.Store.instance ().sources) {
-            add_source_row (source);
-        }
-
-        signal_map[Services.Store.instance ().source_deleted.connect ((source) => {
-            if (sources_hashmap.has_key (source.id)) {
-                sources_hashmap.get (source.id).hide_destroy ();
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().source_added.connect (add_source_row)] = Services.Store.instance ();
+        sources = new Models.StoreList (build_sources, { typeof (Objects.Source) });
+        sources_binder = new Widgets.ListBoxBinder (
+            sources_listbox, sources,
+            (object) => new Views.LabelSourceRow ((Objects.Source) object),
+            (row) => ((Views.LabelSourceRow) row).clean_up ()
+        );
 
         signal_map[scrolled_window.vadjustment.value_changed.connect (() => {
             headerbar.revealer_title_box (scrolled_window.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);            
@@ -125,11 +121,10 @@ public class Views.Labels : Adw.Bin {
         })] = magic_button;
     }
 
-    private void add_source_row (Objects.Source source) {
-        if (!sources_hashmap.has_key (source.id)) {
-            sources_hashmap[source.id] = new Views.LabelSourceRow (source);
-            sources_listbox.append (sources_hashmap[source.id]);
-        }
+    private Gee.ArrayList<GLib.Object> build_sources () {
+        var sources = new Gee.ArrayList<GLib.Object> ();
+        sources.add_all (Services.Store.instance ().get_sources_in_order ());
+        return sources;
     }
 
     private Gtk.Popover build_view_setting_popover () {
@@ -294,9 +289,8 @@ public class Views.Labels : Adw.Bin {
     }
 
     public void clean_up () {
-        foreach (var row in Util.get_default ().get_children (sources_listbox)) {
-            ((Views.LabelSourceRow) row).clean_up ();   
-        }
+        sources_binder.unbind ();
+        sources.close ();
 
         foreach (var entry in signal_map.entries) {
             entry.value.disconnect (entry.key);
