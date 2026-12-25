@@ -29,9 +29,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private uint quiet_id = 0;
     private int quiet_frames = 0;
 
-    public Gtk.Grid motion_top_grid;
-    public Gtk.Revealer motion_top_revealer;
-
     private Gtk.Revealer checked_button_revealer;
     private Widgets.TaskEditor? editor = null;
     private Gtk.Revealer hide_loading_revealer;
@@ -57,10 +54,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Widgets.SubItems? subitems = null;
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
-
     private Layouts.TaskDrag drag;
-
-    private Gee.HashMap<ulong, GLib.Object> item_signals = new Gee.HashMap<ulong, GLib.Object> ();
 
     bool _edit = false;
     public bool edit {
@@ -130,21 +124,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 check_description ();
                 check_reminders ();
                 check_deadline ();
+
                 update_drag_and_drop ();
             }
         }
         get {
             return _edit;
-        }
-    }
-
-    public bool reveal {
-        set {
-            main_revealer.reveal_child = true;
-        }
-
-        get {
-            return main_revealer.reveal_child;
         }
     }
 
@@ -169,14 +154,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
-    public uint destroy_timeout { get; set; default = 0; }
-    private bool _syncing_checked = false;
     public bool drag_enabled { get; set; default = true; }
     // Off in views that span projects: they can reparent by dropping onto a row, but a manual
     // order across projects means nothing.
     private bool reorder_enabled = true;
-
-    public signal void item_added ();
 
     public ItemRow (Objects.Item item, bool is_project_view = false) {
         Object (
@@ -416,12 +397,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
         };
 
-        show_collapsed ();
-
         hide_subtask_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.CROSSFADE,
             width_request = 27,
-            reveal_child = has_subtasks,
             child = hide_subtask_button
         };
 
@@ -444,15 +422,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             hide_when_closed (revealer);
         }
 
-        update_request ();
-
         drag = new Layouts.TaskDrag (this);
-        update_drag_and_drop ();
-
         connect_signals ();
+        show_task ();
 
         if (task_row != null) {
-            follow_task_row ();
             signals_map[realize.connect (join_view)] = this;
             main_revealer.reveal_child = true;
             return;
@@ -470,46 +444,40 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
-    private void follow_task_row () {
-        update_depth ();
+    private void show_task () {
+        sensitive = item.sensitive;
+        update_request ();
+        show_collapsed ();
+        check_hide_subtask_button ();
+        connect_item_signals ();
 
-        item_signals[task_row.notify["depth"].connect (update_depth)] = task_row;
-        item_signals[task_row.notify["has-subtasks"].connect (check_hide_subtask_button)] = task_row;
-        item_signals[task_row.notify["selected"].connect (() => {
-            select_checkbutton.active = task_row.selected;
-            base.select_row (task_row.selected);
-        })] = task_row;
-
-        item_signals[item.updated.connect ((update_id) => {
-            if (update_id != this.update_id) {
-                update_request ();
-            }
-        })] = item;
+        if (task_row != null) {
+            update_depth ();
+            join_view ();
+        } else {
+            update_drag_and_drop ();
+        }
     }
 
     private void join_view () {
         var event_bus = Services.EventBus.get_default ();
-        bool selecting = event_bus.multi_select_active_in (this);
+        set_selecting (event_bus.multi_select_active_in (this));
+        show_selected ();
+        set_css_class (itemrow_box, "dimmed", !edit && event_bus.item_edit_active && event_bus.is_dim_target (this));
+    }
 
-        select_revealer.reveal_child = selecting;
-        checked_button.sensitive = !selecting;
+    private void show_selected () {
         select_checkbutton.active = task_row.selected;
         base.select_row (task_row.selected);
+    }
 
-        if (event_bus.item_edit_active && event_bus.is_dim_target (this) && !edit) {
-            itemrow_box.add_css_class ("dimmed");
-        } else {
-            itemrow_box.remove_css_class ("dimmed");
+    protected override void set_selecting (bool selecting) {
+        base.set_selecting (selecting);
+        if (selecting && task_row != null) {
+            show_selected ();
         }
 
         update_drag_and_drop ();
-    }
-
-    public bool is_completing {
-        get {
-            return complete_timeout != 0 || _recurrency_reset || _is_loading ||
-                (!checked_button.sensitive && !select_revealer.reveal_child);
-        }
     }
 
     // Has to stay the same row, also when it is scrolled out of view.
@@ -538,22 +506,15 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         task_row = new_row;
         item = new_row.item;
 
-        sensitive = item.sensitive;
         main_revealer.reveal_child = true;
         motion_top_revealer.reveal_child = false;
         repeat_revealer.reveal_child = false;
         itemrow_box.remove_css_class ("duplicated");
         content_label.remove_css_class ("dimmed");
         due_label.remove_css_class ("date-updated");
-
         labels_summary.rebind (item);
-        update_request ();
-        show_collapsed ();
-        check_hide_subtask_button ();
 
-        connect_item_signals ();
-        follow_task_row ();
-        join_view ();
+        show_task ();
         end_quiet ();
 
         // The focus can't move while the list changes.
@@ -617,36 +578,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     private void show_collapsed () {
-        if (item.collapsed) {
-            hide_subtask_button.add_css_class ("opened");
-        } else {
-            hide_subtask_button.remove_css_class ("opened");
-        }
-    }
-
-    private static void disconnect_all (Gee.HashMap<ulong, GLib.Object> handlers) {
-        foreach (var entry in handlers.entries) {
-            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
-                entry.value.disconnect (entry.key);
-            }
-        }
-
-        handlers.clear ();
+        set_css_class (hide_subtask_button, "opened", item.collapsed);
     }
 
     private void update_depth () {
         margin_start = (int) task_row.depth * SUBTASK_INDENT;
-    }
-
-    private void begin_multi_select () {
-        select_revealer.reveal_child = true;
-        checked_button.sensitive = false;
-        update_drag_and_drop ();
-
-        if (task_row != null && task_row.selected) {
-            select_checkbutton.active = true;
-            base.select_row (true);
-        }
     }
 
     public override void select_row (bool active) {
@@ -676,7 +612,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     protected override void release_attention () {
-        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") && edit) {
+        if (one_at_a_time () && edit) {
             Services.EventBus.get_default ().item_edit_active = false;
             Services.EventBus.get_default ().dim_content (false, "");
         }
@@ -688,139 +624,41 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
-    private void connect_signals () {
-        var handle_gesture_click = new Gtk.GestureClick ();
-        itemrow_box.add_controller (handle_gesture_click);
-        signals_map[handle_gesture_click.pressed.connect ((n_press, x, y) => {
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") && 
-                Services.EventBus.get_default ().item_edit_active && !edit) {
-                handle_gesture_click.set_state (Gtk.EventSequenceState.CLAIMED);
-            }
-        })] = handle_gesture_click;
-        
-        signals_map[handle_gesture_click.released.connect ((n_press, x, y) => {
-            var modifier = handle_gesture_click.get_current_event_state ();
+    protected override void connect_signals () {
+        base.connect_signals ();
 
-            if ((modifier & Gdk.ModifierType.SHIFT_MASK) != 0 &&
-                Services.EventBus.get_default ().multi_select_active_in (this)) {
-                Services.EventBus.get_default ().select_range (this);
+        var event_bus = Services.EventBus.get_default ();
+        var settings = Services.Settings.get_default ().settings;
+
+        var click_gesture = new Gtk.GestureClick ();
+        itemrow_box.add_controller (click_gesture);
+        signals_map[click_gesture.pressed.connect (() => {
+            if (one_at_a_time () && Services.EventBus.get_default ().item_edit_active && !edit) {
+                click_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+            }
+        })] = click_gesture;
+
+        signals_map[click_gesture.released.connect (() => {
+            if (select_with_click (click_gesture.get_current_event_state ()) || edit) {
                 return;
             }
 
-            if ((modifier & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) != 0 &&
-                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
-                Idle.add (() => {
-                    if (item.project == null) {
-                        return GLib.Source.REMOVE;
-                    }
-                    
-                    if (!Services.EventBus.get_default ().multi_select_enabled) {
-                        Services.EventBus.get_default ().begin_multi_select_from (this);
-                        item.project.show_multi_select = true;
-                    }
-                    
-                    select_checkbutton.active = !select_checkbutton.active;
-                    selected_toggled (select_checkbutton.active);
-                    
-                    return GLib.Source.REMOVE;
-                });
-                
+            if (one_at_a_time () && Services.EventBus.get_default ().item_edit_active) {
+                Services.EventBus.get_default ().close_item_edit ();
                 return;
             }
-            
-            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
-                select_checkbutton.active = !select_checkbutton.active;
-                selected_toggled (select_checkbutton.active);
-                return;
-            }
-            
-            if (edit) {
-                return;
-            }
-            
-            if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-                if (Services.EventBus.get_default ().item_edit_active) {
-                    Services.EventBus.get_default ().close_item_edit ();
-                    return;
-                }
-            }
-            
-            show_details ();
-        })] = handle_gesture_click;
 
-        signals_map[activate.connect (() => {
-            show_details ();
-        })] = this;
+            open_row ();
+        })] = click_gesture;
 
-        signals_map[Services.EventBus.get_default ().item_selected.connect ((item_id) => {
-            edit = item.id == item_id;
-        })] = Services.EventBus.get_default ();
-
-        var checked_button_gesture = new Gtk.GestureClick ();
-        checked_button.add_controller (checked_button_gesture);
-        signals_map[checked_button_gesture.pressed.connect (() => {
-            checked_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        })] = checked_button_gesture;
-
-        signals_map[checked_button.toggled.connect (() => {
-            if (!checked_button_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
-                checked_toggled (checked_button.active);
-            }
-        })] = checked_button;
-
-        signals_map[
-            Services.Settings.get_default ().settings.changed["underline-completed-tasks"].connect (update_request)
-        ] = Services.Settings.get_default ();
-
-        signals_map[
-            Services.Settings.get_default ().settings.changed["clock-format"].connect (update_request)
-        ] = Services.Settings.get_default ();
-
-        var menu_handle_gesture = new Gtk.GestureClick ();
-        menu_handle_gesture.set_button (3);
-        itemrow_box.add_controller (menu_handle_gesture);
-        signals_map[menu_handle_gesture.pressed.connect ((n_press, x, y) => {
-            menu_handle_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+        var menu_gesture = new Gtk.GestureClick () {
+            button = 3
+        };
+        itemrow_box.add_controller (menu_gesture);
+        signals_map[menu_gesture.pressed.connect ((n_press, x, y) => {
+            menu_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
             open_menu (x, y);
-        })] = menu_handle_gesture;
-
-        var multiselect_gesture = new Gtk.GestureClick ();
-        select_checkbutton.add_controller (multiselect_gesture);
-        signals_map[multiselect_gesture.pressed.connect (() => {
-            multiselect_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-
-            if ((multiselect_gesture.get_current_event_state () & Gdk.ModifierType.SHIFT_MASK) != 0) {
-                Services.EventBus.get_default ().select_range (this);
-                return;
-            }
-
-            select_checkbutton.active = !select_checkbutton.active;
-            selected_toggled (select_checkbutton.active);
-        })] = multiselect_gesture;
-
-        signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
-            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
-                return;
-            }
-
-            if (active) {
-                begin_multi_select ();
-            } else {
-                select_revealer.reveal_child = false;
-                checked_button.sensitive = true;
-
-                update_drag_and_drop ();
-
-                if (select_checkbutton.active) {
-                    select_checkbutton.active = false;
-                    select_row (false);
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[map.connect (flash_if_duplicated)] = this;
+        })] = menu_gesture;
 
         signals_map[hide_subtask_button.clicked.connect (() => {
             item.collapsed = !item.collapsed;
@@ -831,75 +669,49 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             signals_map[subitems.children_changes.connect (check_hide_subtask_button)] = subitems;
         }
 
-        signals_map[Services.EventBus.get_default ().drag_items_end.connect ((project_id) => {
-            if (item.project_id == project_id) {
-                motion_top_revealer.reveal_child = false;
-            }
-        })] = Services.EventBus.get_default ();
+        signals_map[settings.changed["underline-completed-tasks"].connect (update_request)] = settings;
+        signals_map[settings.changed["clock-format"].connect (update_request)] = settings;
 
-        signals_map[Services.EventBus.get_default ().close_item_edit.connect (() => {
+        signals_map[event_bus.item_selected.connect ((item_id) => {
+            edit = item.id == item_id;
+        })] = event_bus;
+
+        signals_map[event_bus.close_item_edit.connect (() => {
             if (edit) {
                 edit = false;
             }
-        })] = Services.EventBus.get_default ();
+        })] = event_bus;
 
-        signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
-            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
-                return;
-            }
-
-            if (!edit) {
-                if (active) {
-                    if (item.id != focused_item_id) {
-                        itemrow_box.add_css_class ("dimmed");
-                        
-                    }
-                } else {
-                    itemrow_box.remove_css_class ("dimmed");
-                    
-                }
-            } else if (!active && edit) {
-                edit = false;
-            }
-        })] = Services.EventBus.get_default ();
-
-
-        signals_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
-            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
-                return;
-            }
-
-            if (active) {
-                show_subtasks_revealer.add_css_class ("dimmed");
-            } else {
-                show_subtasks_revealer.remove_css_class ("dimmed");
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[Services.EventBus.get_default ().day_changed.connect (() => {
-            update_request ();
-        })] = Services.EventBus.get_default ();
+        signals_map[event_bus.dim_content.connect (on_dim_content)] = event_bus;
 
         signals_map[notify["edit"].connect (() => {
-            if (!edit) {
-                if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-                    Services.EventBus.get_default ().item_edit_active = false;
-                    Services.EventBus.get_default ().dim_content (false, "");
-                }
+            if (!edit && one_at_a_time ()) {
+                Services.EventBus.get_default ().item_edit_active = false;
+                Services.EventBus.get_default ().dim_content (false, "");
             }
         })] = this;
-
-        connect_item_signals ();
     }
 
-    private void connect_item_signals () {
-        item_signals[item.loading_change.connect (() => {
-            is_loading = item.loading;
-        })] = item;
+    private static bool one_at_a_time () {
+        return Services.Settings.get_default ().settings.get_boolean ("attention-at-one");
+    }
 
-        item_signals[item.sensitive_change.connect (() => {
-            sensitive = item.sensitive;
-        })] = item;
+    private void on_dim_content (bool active, string focused_item_id) {
+        if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
+            return;
+        }
+
+        set_css_class (show_subtasks_revealer, "dimmed", active);
+
+        if (!edit) {
+            set_css_class (itemrow_box, "dimmed", active && item.id != focused_item_id);
+        } else if (!active) {
+            edit = false;
+        }
+    }
+
+    protected override void connect_item_signals () {
+        base.connect_item_signals ();
 
         item_signals[item.collapsed_change.connect (() => {
             if (subitems != null) {
@@ -907,10 +719,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
 
             show_collapsed ();
-        })] = item;
-
-        item_signals[item.show_item_changed.connect (() => {
-            main_revealer.reveal_child = item.show_item;
         })] = item;
 
         item_signals[item.reminder_added.connect ((reminder) => {
@@ -925,6 +733,19 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 editor.reminder_button.delete_reminder (reminder, item.reminders);
             }
             check_reminders ();
+        })] = item;
+
+        if (task_row == null) {
+            return;
+        }
+
+        item_signals[task_row.notify["depth"].connect (update_depth)] = task_row;
+        item_signals[task_row.notify["has-subtasks"].connect (check_hide_subtask_button)] = task_row;
+        item_signals[task_row.notify["selected"].connect (show_selected)] = task_row;
+        item_signals[item.updated.connect ((update_id) => {
+            if (update_id != this.update_id) {
+                update_request ();
+            }
         })] = item;
     }
 
@@ -946,12 +767,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         item_signals[editor.text_edited.connect (update_content_description)] = editor;
 
-        item_signals[editor.add_subtask_requested.connect (() => {
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-        })] = editor;
-
+        item_signals[editor.add_subtask_requested.connect (add_subtask)] = editor;
         item_signals[editor.move_requested.connect (move)] = editor;
         item_signals[editor.delete_requested.connect (() => {
             delete_request ();
@@ -963,7 +779,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         })] = editor;
     }
 
-    private void show_details () {
+    protected override void open_row () {
         if (Services.Settings.get_default ().settings.get_boolean ("open-task-sidebar")) {
             Services.EventBus.get_default ().open_item_from (this, item);
             return;
@@ -971,7 +787,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         edit = true;
 
-        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
+        if (one_at_a_time ()) {
             Services.EventBus.get_default ().focus_item (this, item.id);
         }
     }
@@ -995,12 +811,20 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     public override void open_details () {
-        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one") &&
+        if (one_at_a_time () &&
             Services.EventBus.get_default ().item_edit_active) {
             Services.EventBus.get_default ().close_item_edit ();
         }
 
-        show_details ();
+        open_row ();
+    }
+
+    // Google Tasks only has one level of subtasks.
+    public override bool can_add_subtasks {
+        get {
+            return !item.project.is_deck &&
+                !(item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent);
+        }
     }
 
     protected override void shift (int step) {
@@ -1018,24 +842,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         var focus = window != null ? window.get_focus () : null;
         if (get_mapped () && (focus == null || focus.is_ancestor (this))) {
             grab_focus ();
-        }
-    }
-
-    public override void toggle_selected () {
-        select_checkbutton.active = !select_checkbutton.active;
-        selected_toggled (select_checkbutton.active);
-    }
-
-    public override void toggle_checked () {
-        if (checked_button.sensitive) {
-            checked_button.active = !checked_button.active;
-        }
-    }
-
-    public override void select_in_multi_select () {
-        if (!select_checkbutton.active) {
-            select_checkbutton.active = true;
-            selected_toggled (true);
         }
     }
 
@@ -1062,17 +868,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             return;
         }
 
+        show_checked ();
         if (complete_timeout <= 0) {
-            Util.get_default ().set_widget_priority (item.priority, checked_button);
-            _syncing_checked = true;
-            checked_button.active = item.completed;
-            _syncing_checked = false;
-
-            if (item.completed && Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks")) {
-                content_label.add_css_class ("line-through");
-            } else {
-                content_label.remove_css_class ("line-through");
-            }
+            set_css_class (content_label, "line-through", item.completed &&
+                Services.Settings.get_default ().settings.get_boolean ("underline-completed-tasks"));
         }
 
         content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
@@ -1101,23 +900,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         check_reminders ();
         check_deadline ();
 
-        if (edit) {
-            add_css_class ("task-editing");
-        } else {
-            remove_css_class ("task-editing");
-        }
+        set_css_class (this, "task-editing", edit);
     }
 
     private void _verify_item_type () {
-        bool is_task = item.item_type == ItemType.TASK && !item.content.has_prefix ("* ");
-
-        if (is_task) {
-            checked_button_revealer.reveal_child = true;
-            content_box.margin_start = 6;
-        } else {
-            checked_button_revealer.reveal_child = false;
-            content_box.margin_start = 0;
-        }
+        checked_button_revealer.reveal_child = is_task ();
+        content_box.margin_start = is_task () ? 6 : 0;
 
         if (editor != null) {
             editor.sync_item_type ();
@@ -1218,7 +1006,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         });
     }
 
-
     protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
         reset_after_recurrence ();
         check_due ();
@@ -1286,16 +1073,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
     }
 
-    public override bool can_add_subtasks {
-        get {
-            return !item.project.is_deck &&
-                !(item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent);
-        }
-    }
-
     public override void clean_up () {
-        disconnect_all (signals_map);
-        disconnect_all (item_signals);
+        base.clean_up ();
 
         if (quiet_id != 0) {
             remove_tick_callback (quiet_id);

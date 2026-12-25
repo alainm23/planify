@@ -26,6 +26,11 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     public Gee.HashMap<ulong, GLib.Object> signals_map = new Gee.HashMap<ulong, GLib.Object> ();
 
+    protected Gee.HashMap<ulong, GLib.Object> item_signals = new Gee.HashMap<ulong, GLib.Object> ();
+
+    public Gtk.Grid motion_top_grid;
+    public Gtk.Revealer motion_top_revealer;
+
     protected Gtk.CheckButton checked_button;
     protected Gtk.Label content_label;
     protected Gtk.Revealer main_revealer;
@@ -37,6 +42,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     public uint complete_timeout { get; set; default = 0; }
     protected bool _recurrency_reset = false;
+    private bool _syncing_checked = false;
     private Widgets.TaskMenu? menu = null;
 
     // What a row does before it completes its task, and when the task goes or moves away.
@@ -94,12 +100,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     public abstract void update_request ();
     public abstract void hide_destroy ();
-    public abstract void select_in_multi_select ();
-    public abstract void clean_up ();
-
     public abstract void open_details ();
-    public abstract void toggle_selected ();
-    public abstract void toggle_checked ();
 
     public virtual bool can_add_subtasks {
         get {
@@ -118,10 +119,102 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         add_controller (create_activate_shortcuts ());
     }
 
+    public bool is_completing {
+        get {
+            return complete_timeout != 0 || _recurrency_reset || is_loading ||
+                (!checked_button.sensitive && !select_revealer.reveal_child);
+        }
+    }
+
+    protected virtual void connect_signals () {
+        var event_bus = Services.EventBus.get_default ();
+
+        var checked_gesture = new Gtk.GestureClick ();
+        checked_button.add_controller (checked_gesture);
+        signals_map[checked_gesture.pressed.connect (() => {
+            checked_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+            checked_button.active = !checked_button.active;
+            checked_toggled (checked_button.active);
+        })] = checked_gesture;
+
+        signals_map[checked_button.toggled.connect (() => {
+            if (!checked_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
+                checked_toggled (checked_button.active);
+            }
+        })] = checked_button;
+
+        var select_gesture = new Gtk.GestureClick ();
+        select_checkbutton.add_controller (select_gesture);
+        signals_map[select_gesture.pressed.connect (() => {
+            select_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+
+            if ((select_gesture.get_current_event_state () & Gdk.ModifierType.SHIFT_MASK) != 0) {
+                Services.EventBus.get_default ().select_range (this);
+            } else {
+                toggle_selected ();
+            }
+        })] = select_gesture;
+
+        signals_map[event_bus.show_multi_select.connect ((active) => {
+            if (!active || Services.EventBus.get_default ().is_multi_select_target (this)) {
+                set_selecting (active);
+            }
+        })] = event_bus;
+
+        signals_map[event_bus.drag_items_end.connect ((project_id) => {
+            if (item.project_id == project_id) {
+                motion_top_revealer.reveal_child = false;
+            }
+        })] = event_bus;
+
+        signals_map[event_bus.day_changed.connect (update_request)] = event_bus;
+        signals_map[activate.connect (open_row)] = this;
+        signals_map[map.connect (flash_if_duplicated)] = this;
+    }
+
+    protected virtual void connect_item_signals () {
+        item_signals[item.loading_change.connect (() => {
+            is_loading = item.loading;
+        })] = item;
+
+        item_signals[item.sensitive_change.connect (() => {
+            sensitive = item.sensitive;
+        })] = item;
+
+        item_signals[item.show_item_changed.connect (() => {
+            main_revealer.reveal_child = item.show_item;
+        })] = item;
+    }
+
+    protected static void disconnect_all (Gee.HashMap<ulong, GLib.Object> handlers) {
+        foreach (var entry in handlers.entries) {
+            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                entry.value.disconnect (entry.key);
+            }
+        }
+
+        handlers.clear ();
+    }
+
+    public virtual void clean_up () {
+        disconnect_all (signals_map);
+        disconnect_all (item_signals);
+    }
+
     public override void dispose () {
         drop_menu ();
         base.dispose ();
     }
+
+    protected static void set_css_class (Gtk.Widget widget, string name, bool active) {
+        if (active) {
+            widget.add_css_class (name);
+        } else {
+            widget.remove_css_class (name);
+        }
+    }
+
+    protected abstract void open_row ();
 
     protected bool menu_open {
         get {
@@ -148,6 +241,86 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         var dialog = new Dialogs.QuickAdd ();
         dialog.for_base_object (item);
         dialog.present (this);
+    }
+
+    protected virtual void set_selecting (bool selecting) {
+        select_revealer.reveal_child = selecting;
+        checked_button.sensitive = !selecting;
+
+        if (!selecting && select_checkbutton.active) {
+            select_checkbutton.active = false;
+            select_row (false);
+        }
+    }
+
+    protected bool select_with_click (Gdk.ModifierType modifier) {
+        var event_bus = Services.EventBus.get_default ();
+        bool selecting = event_bus.multi_select_active_in (this);
+
+        if (selecting && (modifier & Gdk.ModifierType.SHIFT_MASK) != 0) {
+            event_bus.select_range (this);
+            return true;
+        }
+
+        if ((modifier & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) != 0 &&
+            !event_bus.multi_select_active_elsewhere (this)) {
+            Idle.add (() => {
+                start_selecting ();
+                return GLib.Source.REMOVE;
+            });
+            return true;
+        }
+
+        if (selecting) {
+            toggle_selected ();
+        }
+
+        return selecting;
+    }
+
+    private void start_selecting () {
+        if (item.project == null) {
+            return;
+        }
+
+        if (!Services.EventBus.get_default ().multi_select_enabled) {
+            Services.EventBus.get_default ().begin_multi_select_from (this);
+            item.project.show_multi_select = true;
+        }
+
+        toggle_selected ();
+    }
+
+    private void toggle_selected () {
+        select_checkbutton.active = !select_checkbutton.active;
+        selected_toggled (select_checkbutton.active);
+    }
+
+    public void select_in_multi_select () {
+        if (!select_checkbutton.active) {
+            toggle_selected ();
+        }
+    }
+
+    public void toggle_checked () {
+        if (checked_button.sensitive) {
+            checked_button.active = !checked_button.active;
+        }
+    }
+
+    protected bool is_task () {
+        return item.item_type == ItemType.TASK && !item.content.has_prefix ("* ");
+    }
+
+    protected void show_checked () {
+        if (complete_timeout > 0) {
+            return;
+        }
+
+        Util.get_default ().set_widget_priority (item.priority, checked_button);
+        _syncing_checked = true;
+        checked_button.active = item.completed;
+        _syncing_checked = false;
     }
 
     private static Gtk.ShortcutController create_activate_shortcuts () {
@@ -317,7 +490,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         Services.EventBus.get_default ().send_task_completed_toast (item.project_id);
     }
 
-    public void checked_toggled (bool active, uint ? time = null) {
+    private void checked_toggled (bool active, uint ? time = null) {
         bool old_checked = item.checked;
 
         if (active) {
@@ -394,6 +567,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     private void _complete_item_error (HttpResponse response, bool old_checked, string old_completed_at) {
         item.checked = old_checked;
         item.completed_at = old_completed_at;
+        Services.Store.instance ().objects_changed (typeof (Objects.Item));
 
         is_loading = false;
         checked_button.sensitive = true;
@@ -431,11 +605,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     public virtual void select_row (bool active) {
-        if (active) {
-            frame.add_css_class ("complete");
-        } else {
-            frame.remove_css_class ("complete");
-        }
+        set_css_class (frame, "complete", active);
     }
 
     protected void selected_toggled (bool active) {

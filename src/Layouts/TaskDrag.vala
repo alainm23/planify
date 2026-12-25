@@ -215,10 +215,7 @@ public class Layouts.TaskDrag : GLib.Object {
                 return false;
             }
 
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (row);
-
+            row.add_subtask ();
             return true;
         });
     }

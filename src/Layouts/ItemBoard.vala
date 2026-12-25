@@ -20,9 +20,6 @@
  */
 
 public class Layouts.ItemBoard : Layouts.ItemBase {
-    private Gtk.Grid motion_top_grid;
-    private Gtk.Revealer motion_top_revealer;
-
     private Gtk.Revealer checked_button_revealer;
     private Gtk.Box content_box;
 
@@ -44,8 +41,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     public Gtk.Box handle_grid;
     public Adw.Bin card_widget;
     public Gtk.Box footer_box;
-
-    private bool _syncing_checked = false;
 
     private bool _is_loading;
     public override bool is_loading {
@@ -84,7 +79,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             }
         }
     }
-
 
     public bool on_drag = false;
 
@@ -375,73 +369,14 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             build_drag_and_drop ();
         }
 
-        var checked_button_gesture = new Gtk.GestureClick ();
-        checked_button.add_controller (checked_button_gesture);
-        signals_map[checked_button_gesture.pressed.connect (() => {
-            checked_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        })] = checked_button_gesture;
-
-        signals_map[checked_button.toggled.connect (() => {
-            if (!checked_button_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
-                checked_toggled (checked_button.active);
-            }
-        })] = checked_button;
-
-        var select_button_gesture = new Gtk.GestureClick ();
-        select_checkbutton.add_controller (select_button_gesture);
-        signals_map[select_button_gesture.pressed.connect (() => {
-            select_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-
-            if ((select_button_gesture.get_current_event_state () & Gdk.ModifierType.SHIFT_MASK) != 0) {
-                Services.EventBus.get_default ().select_range (this);
-                return;
-            }
-
-            select_checkbutton.active = !select_checkbutton.active;
-            selected_toggled (select_checkbutton.active);
-        })] = select_button_gesture;
+        connect_item_signals ();
+        connect_signals ();
 
         var detail_gesture_click = new Gtk.GestureClick ();
         card_widget.add_controller (detail_gesture_click);
         signals_map[detail_gesture_click.released.connect ((n_press, x, y) => {
-            var modifier = detail_gesture_click.get_current_event_state ();
-            
-            if ((modifier & Gdk.ModifierType.SHIFT_MASK) != 0 &&
-                Services.EventBus.get_default ().multi_select_active_in (this)) {
-                Services.EventBus.get_default ().select_range (this);
-                return;
-            }
-
-            if ((modifier & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) != 0 &&
-                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
-                Idle.add (() => {
-                    if (item.project == null) {
-                        return GLib.Source.REMOVE;
-                    }
-
-                    if (!Services.EventBus.get_default ().multi_select_enabled) {
-                        Services.EventBus.get_default ().begin_multi_select_from (this);
-                        item.project.show_multi_select = true;
-                    }
-
-                    select_checkbutton.active = !select_checkbutton.active;
-                    selected_toggled (select_checkbutton.active);
-
-                    return GLib.Source.REMOVE;
-                });
-
-                return;
-            }
-
-            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
-                select_checkbutton.active = !select_checkbutton.active;
-                selected_toggled (select_checkbutton.active);
-            } else {
-                if (!on_drag) {
-                    open_detail ();
-                }
+            if (!select_with_click (detail_gesture_click.get_current_event_state ()) && !on_drag) {
+                open_details ();
             }
         })] = detail_gesture_click;
 
@@ -494,44 +429,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             }
         })] = Services.EventBus.get_default ();
 
-        signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
-            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
-                return;
-            }
-
-            if (active) {
-                select_revealer.reveal_child = true;
-                checked_button.sensitive = false;
-            } else {
-                select_revealer.reveal_child = false;
-                checked_button.sensitive = true;
-                if (select_checkbutton.active) {
-                    select_checkbutton.active = false;
-                    select_row (false);
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[item.show_item_changed.connect (() => {
-            main_revealer.reveal_child = item.show_item;
-        })] = item;
-
-        signals_map[item.loading_change.connect (() => {
-            is_loading = item.loading;
-        })] = item;
-
-        signals_map[item.sensitive_change.connect (() => {
-            sensitive = item.sensitive;
-        })] = item;
-
-        signals_map[map.connect (flash_if_duplicated)] = this;
-
-        signals_map[Services.EventBus.get_default ().drag_items_end.connect ((project_id) => {
-            if (item.project_id == project_id) {
-                motion_top_revealer.reveal_child = false;
-            }
-        })] = Services.EventBus.get_default ();
-
         signals_map[hide_loading_button.clicked.connect (() => {
             item.update_pin (false);
         })] = hide_loading_button;
@@ -546,20 +443,16 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 hide_loading_revealer.reveal_child = false;
             }
         })] = hover_ctrl;
-
-        signals_map[Services.EventBus.get_default ().day_changed.connect (() => {
-            update_request ();
-        })] = Services.EventBus.get_default ();
-
-        signals_map[activate.connect (() => {
-            open_detail ();
-        })] = this;
     }
 
-    private void open_detail () {
+    public override void open_details () {
         Services.EventBus.get_default ().open_item_from (this, item);
     }
-    
+
+    protected override void open_row () {
+        open_details ();
+    }
+
     protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
         reset_after_recurrence ();
         check_due ();
@@ -582,12 +475,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             return;
         }
 
-        if (complete_timeout <= 0) {
-            Util.get_default ().set_widget_priority (item.priority, checked_button);
-            _syncing_checked = true;
-            checked_button.active = item.completed;
-            _syncing_checked = false;
-        }
+        show_checked ();
 
         content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
         content_label.tooltip_text = item.content.strip ();
@@ -610,9 +498,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     }
 
     private void verify_item_type () {
-        bool is_task = item.item_type == ItemType.TASK && !item.content.has_prefix ("* ");
-
-        if (is_task) {
+        if (is_task ()) {
             checked_button_revealer.reveal_child = true;
             description_label.margin_start = 30;
             footer_box.margin_start = 30;
@@ -807,10 +693,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 return false;
             }
 
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-
+            add_subtask ();
             return true;
         })] = drop_magic_button_target;
 
@@ -989,28 +872,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         main_revealer.reveal_child = item.show_item;
     }
 
-    public override void open_details () {
-        open_detail ();
-    }
-
-    public override void toggle_selected () {
-        select_checkbutton.active = !select_checkbutton.active;
-        selected_toggled (select_checkbutton.active);
-    }
-
-    public override void toggle_checked () {
-        if (checked_button.sensitive) {
-            checked_button.active = !checked_button.active;
-        }
-    }
-
-    public override void select_in_multi_select () {
-        if (!select_checkbutton.active) {
-            select_checkbutton.active = true;
-            selected_toggled (true);
-        }
-    }
-
     public override void hide_destroy () {
         main_revealer.reveal_child = false;
         clean_up ();
@@ -1030,13 +891,5 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         } else {
             hide_loading_revealer.reveal_child = loading;
         }
-    }
-
-    public override void clean_up () {
-        foreach (var entry in signals_map.entries) {
-            entry.value.disconnect (entry.key);
-        }
-
-        signals_map.clear ();
     }
 }
