@@ -760,7 +760,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
             menu_box.append (delete_item);
         }
 
-        move_item.visible = section.project.source_type != SourceType.CALDAV;
+        move_item.visible = section.can_move;
         duplicate_item.visible = section.project.source_type != SourceType.CALDAV;
 
         var menu_popover = new Gtk.Popover () {
@@ -786,7 +786,7 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
-                    move_section (id);
+                    section.move_to_project.begin (id);
                 }
             });
         });
@@ -888,26 +888,6 @@ public class Layouts.SectionRow : Gtk.ListBoxRow {
 
             return true;
         })] = drop_inbox_target;
-    }
-
-    private void move_section (string project_id) {
-        string old_project_id = section.project_id;
-        section.project_id = project_id;
-
-        is_loading = true;
-
-        if (section.project.source_type == SourceType.TODOIST) {
-            Services.Todoist.get_default ().move_project_section.begin (section, project_id, (obj, res) => {
-                if (Services.Todoist.get_default ().move_project_section.end (res).status) {
-                    Services.Store.instance ().move_section (section, old_project_id);
-                }
-
-                is_loading = false;
-            });
-        } else if (section.project.source_type == SourceType.LOCAL) {
-            Services.Store.instance ().move_section (section, old_project_id);
-            is_loading = false;
-        }
     }
 
     private void update_collapsed_button () {

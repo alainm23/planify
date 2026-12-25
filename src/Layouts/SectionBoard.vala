@@ -644,6 +644,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
             menu_box.append (edit_item);
             menu_box.append (move_item);
+            move_item.visible = section.can_move;
             menu_box.append (manage_item);
             menu_box.append (duplicate_item);
             menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
@@ -681,7 +682,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
-                    move_section (id);
+                    section.move_to_project.begin (id);
                 }
             });
         });
@@ -718,25 +719,6 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         dialog.update_content (content);
         dialog.set_new_task_position (new_task_position);
         dialog.present (this);
-    }
-
-    private void move_section (string project_id) {
-        string old_section_id = section.project_id;
-        section.project_id = project_id;
-
-        if (section.project.source_type == SourceType.TODOIST) {
-            is_loading = true;
-
-            Services.Todoist.get_default ().move_project_section.begin (section, project_id, (obj, res) => {
-                if (Services.Todoist.get_default ().move_project_section.end (res).status) {
-                    Services.Store.instance ().move_section (section, old_section_id);
-                    is_loading = false;
-                }
-            });
-        } else if (section.project.source_type == SourceType.LOCAL) {
-            Services.Store.instance ().move_section (section, project_id);
-            is_loading = false;
-        }
     }
 
     private void build_drag_and_drop () {
