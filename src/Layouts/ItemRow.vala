@@ -21,7 +21,7 @@
 
 public class Layouts.ItemRow : Layouts.ItemBase {
     public bool is_project_view { get; construct; }
-    public Models.TaskRow? task_row { get; construct set; default = null; }
+    public Models.TaskRow task_row { get; construct set; }
 
     private const int SUBTASK_INDENT = 30;
     private const uint REVEAL_DURATION = 250;
@@ -51,7 +51,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.Revealer show_subtasks_revealer;
     private Gtk.Revealer add_subtasks_button_revealer;
 
-    private Widgets.SubItems? subitems = null;
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
     private Layouts.TaskDrag drag;
@@ -77,7 +76,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 project_name_label_revealer.reveal_child = false;
                 hide_subtask_revealer.reveal_child = false;
                 hide_loading_revealer.reveal_child = true;
-                show_subtasks_revealer.reveal_child = has_subtasks && edit && !item.project.is_deck;
+                show_subtasks_revealer.reveal_child = task_row.has_subtasks && edit && !item.project.is_deck;
                 add_subtasks_button_revealer.reveal_child = can_add_subtasks;
 
                 // Due labels
@@ -115,7 +114,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 content_label_revealer.reveal_child = true;
                 content_entry_revealer.reveal_child = false;
                 project_name_label_revealer.reveal_child = !is_project_view;
-                hide_subtask_revealer.reveal_child = has_subtasks && !item.project.is_deck;
+                hide_subtask_revealer.reveal_child = task_row.has_subtasks && !item.project.is_deck;
                 hide_loading_revealer.reveal_child = false;
                 show_subtasks_revealer.reveal_child = false;
                 add_subtasks_button_revealer.reveal_child = false;
@@ -159,14 +158,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     // order across projects means nothing.
     private bool reorder_enabled = true;
 
-    public ItemRow (Objects.Item item, bool is_project_view = false) {
-        Object (
-            item: item,
-            is_project_view: is_project_view
-        );
-    }
-
-    public ItemRow.flat (Models.TaskRow task_row, bool is_project_view = true) {
+    public ItemRow (Models.TaskRow task_row, bool is_project_view = true) {
         Object (
             item: task_row.item,
             task_row: task_row,
@@ -380,13 +372,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         box.append (add_subtasks_button_revealer);
         box.append (show_subtasks_revealer);
 
-        if (task_row == null) {
-            subitems = new Widgets.SubItems (is_project_view);
-            subitems.present_item (item);
-            subitems.reveal_child = item.items.size > 0 && item.collapsed;
-            box.append (subitems);
-        }
-
         hide_subtask_button = new Gtk.Button () {
             valign = Gtk.Align.START,
             margin_start = 3,
@@ -413,6 +398,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         main_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
+            reveal_child = true,
             child = main_box
         };
 
@@ -426,22 +412,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         connect_signals ();
         show_task ();
 
-        if (task_row != null) {
-            signals_map[realize.connect (join_view)] = this;
-            main_revealer.reveal_child = true;
-            return;
-        }
-
-        Timeout.add (main_revealer.transition_duration, () => {
-            main_revealer.reveal_child = true;
-            return GLib.Source.REMOVE;
-        });
-    }
-
-    private bool has_subtasks {
-        get {
-            return task_row != null ? task_row.has_subtasks : subitems.has_children;
-        }
+        signals_map[realize.connect (join_view)] = this;
     }
 
     private void show_task () {
@@ -451,12 +422,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         check_hide_subtask_button ();
         connect_item_signals ();
 
-        if (task_row != null) {
-            update_depth ();
-            join_view ();
-        } else {
-            update_drag_and_drop ();
-        }
+        update_depth ();
+        join_view ();
     }
 
     private void join_view () {
@@ -473,7 +440,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     protected override void set_selecting (bool selecting) {
         base.set_selecting (selecting);
-        if (selecting && task_row != null) {
+        if (selecting) {
             show_selected ();
         }
 
@@ -587,10 +554,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     public override void select_row (bool active) {
         base.select_row (active);
-
-        if (task_row != null) {
-            task_row.selected = active;
-        }
+        task_row.selected = active;
     }
 
     protected override Gtk.Widget frame {
@@ -615,12 +579,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         if (one_at_a_time () && edit) {
             Services.EventBus.get_default ().item_edit_active = false;
             Services.EventBus.get_default ().dim_content (false, "");
-        }
-    }
-
-    protected override void set_children_sensitive (bool sensitive) {
-        if (subitems != null) {
-            subitems.sensitive = sensitive;
         }
     }
 
@@ -664,10 +622,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             item.collapsed = !item.collapsed;
             Services.Store.instance ().save_item_collapsed (item);
         })] = hide_subtask_button;
-
-        if (subitems != null) {
-            signals_map[subitems.children_changes.connect (check_hide_subtask_button)] = subitems;
-        }
 
         signals_map[settings.changed["underline-completed-tasks"].connect (update_request)] = settings;
         signals_map[settings.changed["clock-format"].connect (update_request)] = settings;
@@ -714,10 +668,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         base.connect_item_signals ();
 
         item_signals[item.collapsed_change.connect (() => {
-            if (subitems != null) {
-                subitems.reveal_child = item.collapsed;
-            }
-
             show_collapsed ();
         })] = item;
 
@@ -734,10 +684,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             }
             check_reminders ();
         })] = item;
-
-        if (task_row == null) {
-            return;
-        }
 
         item_signals[task_row.notify["depth"].connect (update_depth)] = task_row;
         item_signals[task_row.notify["has-subtasks"].connect (check_hide_subtask_button)] = task_row;
@@ -794,7 +740,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     public void check_hide_subtask_button () {
         if (!edit) {
-            hide_subtask_revealer.reveal_child = has_subtasks;
+            hide_subtask_revealer.reveal_child = task_row.has_subtasks;
         }
     }
 
@@ -828,11 +774,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     }
 
     protected override void shift (int step) {
-        if (task_row == null) {
-            base.shift (step);
-            return;
-        }
-
         Utils.TaskUtils.move_by (item, step);
         Services.EventBus.get_default ().item_reordered (this, item);
     }
@@ -995,17 +936,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         deadline_revealer.reveal_child = !edit && item.has_deadline;
     }
 
-    public override void hide_destroy () {
-        clean_up ();
-
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            var list_parent = (Gtk.ListBox) parent;
-            list_parent.remove (this);
-            return GLib.Source.REMOVE;
-        });
-    }
-
     protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
         reset_after_recurrence ();
         check_due ();
@@ -1036,24 +966,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     /**
      * Keeps dragging and dropping onto a row (to make a subtask) but removes the targets for
-     * reordering, here and in every subtask row, including ones added later.
+     * reordering.
      */
     public void disable_reorder () {
         reorder_enabled = false;
-
         update_drag_and_drop ();
-
-        if (subitems != null) {
-            subitems.disable_reorder ();
-        }
     }
 
     public void disable_drag_and_drop () {
         drag_enabled = false;
         update_drag_and_drop ();
-        if (subitems != null) {
-            subitems.disable_drag_and_drop ();
-        }
     }
 
     private void update_drag_and_drop () {
@@ -1081,15 +1003,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             quiet_id = 0;
         }
 
-        if (task_row != null) {
-            release_attention ();
-            if (itemrow_box.has_css_class ("drop-begin")) {
-                drag_end ();
-            }
-        }
-
-        if (subitems != null) {
-            subitems.clean_up ();
+        release_attention ();
+        if (itemrow_box.has_css_class ("drop-begin")) {
+            drag_end ();
         }
 
         if (editor != null) {

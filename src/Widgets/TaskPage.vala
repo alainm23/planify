@@ -396,7 +396,7 @@ public class Widgets.TaskPage : Adw.Bin {
             return new Layouts.SectionFooter ((Objects.Section) row.group);
         }
 
-        var item_row = new Layouts.ItemRow.flat (row, one_project) {
+        var item_row = new Layouts.ItemRow (row, one_project) {
             margin_end = 24
         };
 

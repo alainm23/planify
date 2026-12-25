@@ -211,6 +211,7 @@ src/Widgets/FilterFlowBoxChild.vala
 src/Widgets/IgnoreSSLSwitchRow.vala
 src/Widgets/ItemChangeHistoryRow.vala
 src/Widgets/ItemDetailCompleted.vala
+src/Widgets/ItemDetailSubtasks.vala
 src/Widgets/LabelsFlow.vala
 src/Widgets/LabelsSummary.vala
 src/Widgets/MagicButton.vala
@@ -223,7 +224,6 @@ src/Widgets/ReorderChild.vala
 src/Widgets/ScrolledWindow.vala
 src/Widgets/SectionItemRow.vala
 src/Widgets/SectionsOrderPopover.vala
-src/Widgets/SubItems.vala
 src/Widgets/TaskEditor.vala
 src/Widgets/TaskMenu.vala
 src/Widgets/TaskPage.vala

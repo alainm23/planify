@@ -36,7 +36,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     private Widgets.SectionPicker.SectionButton section_button;
     private Widgets.ReminderPicker.ReminderButton reminder_button;
     private Widgets.DeadlineButton deadline_button;
-    private Widgets.SubItems subitems;
+    private Widgets.ItemDetailSubtasks subitems;
     private Widgets.Attachments attachments;
 
     private uint destroy_editor_timeout_id = 0;
@@ -217,7 +217,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             open_description_dialog ();
         });
 
-        subitems = new Widgets.SubItems.for_board () {
+        subitems = new Widgets.ItemDetailSubtasks () {
             margin_top = 12
         };
 

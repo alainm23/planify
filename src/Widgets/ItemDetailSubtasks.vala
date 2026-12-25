@@ -19,10 +19,7 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-public class Widgets.SubItems : Adw.Bin {
-    public bool is_board { get; construct; }
-    public bool is_project_view { get; construct; }
-
+public class Widgets.ItemDetailSubtasks : Adw.Bin {
     public Objects.Item item_parent { get; set; }
 
     private Gtk.Revealer sub_tasks_header_revealer;
@@ -35,21 +32,13 @@ public class Widgets.SubItems : Adw.Bin {
     public Widgets.LoadingButton add_button;
 
     private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
-    public Gee.HashMap<string, Layouts.ItemBase> items_map = new Gee.HashMap<string, Layouts.ItemBase> ();
-    public Gee.HashMap<string, Layouts.ItemBase> items_checked = new Gee.HashMap<string, Layouts.ItemBase> ();
-
-    private bool reorder_disabled = false;
+    public Gee.HashMap<string, Layouts.ItemBoard> items_map = new Gee.HashMap<string, Layouts.ItemBoard> ();
+    public Gee.HashMap<string, Layouts.ItemBoard> items_checked = new Gee.HashMap<string, Layouts.ItemBoard> ();
 
     private Gee.ArrayList<Objects.Item> completed_items_list;
     private int completed_page_index = 0;
     private const int PAGE_SIZE = Constants.COMPLETED_PAGE_SIZE;
     
-    public bool has_children {
-        get {
-            return items_map.size > 0 || (items_checked.size > 0 && show_completed);
-        }
-    }
-
     public bool show_completed {
         get {
             if (Services.Settings.get_default ().settings.get_boolean ("always-show-completed-subtasks")) {
@@ -70,24 +59,8 @@ public class Widgets.SubItems : Adw.Bin {
         }
     }
 
-    public signal void children_changes ();
-
-    public SubItems (bool is_project_view = false) {
-        Object (
-            is_board: false,
-            is_project_view: is_project_view
-        );
-    }
-
-    public SubItems.for_board () {
-        Object (
-            is_board: true,
-            is_project_view: false
-        );
-    }
-
-    ~SubItems () {
-        debug ("Destroying - Widgets.SubItems\n");
+    ~ItemDetailSubtasks () {
+        debug ("Destroying - Widgets.ItemDetailSubtasks\n");
     }
 
     construct {
@@ -110,7 +83,7 @@ public class Widgets.SubItems : Adw.Bin {
 
         sub_tasks_header_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = is_board,
+            reveal_child = true,
             child = sub_tasks_header
         };
 
@@ -120,13 +93,11 @@ public class Widgets.SubItems : Adw.Bin {
             selection_mode = Gtk.SelectionMode.SINGLE,
             hexpand = true,
             css_classes = { "listbox-background" },
-            margin_start = is_board ? 6 : 0,
-            margin_end = is_board ? 9 : 0,
+            margin_start = 6,
+            margin_end = 9,
         };
 
-        if (is_board) {
-            listbox.set_placeholder (get_placeholder ());
-        }
+        listbox.set_placeholder (get_placeholder ());
 
         checked_listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
@@ -134,8 +105,8 @@ public class Widgets.SubItems : Adw.Bin {
             selection_mode = Gtk.SelectionMode.SINGLE,
             hexpand = true,
             css_classes = { "listbox-background" },
-            margin_start = is_board ? 6 : 0,
-            margin_end = is_board ? 12 : 0,
+            margin_start = 6,
+            margin_end = 12,
         };
 
         load_more_button = new Gtk.Button.with_label ("Cargar más") {
@@ -220,8 +191,6 @@ public class Widgets.SubItems : Adw.Bin {
                 items_checked[item.id].hide_destroy ();
                 items_checked.unset (item.id);
             }
-
-            children_changes ();
         })] = Services.Store.instance ();
 
         signal_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
@@ -242,7 +211,6 @@ public class Widgets.SubItems : Adw.Bin {
             }
 
             update_sort ();
-            children_changes ();
         })] = Services.EventBus.get_default ();
 
         signal_map[Services.EventBus.get_default ().checked_toggled.connect ((item, old_checked) => {
@@ -254,11 +222,7 @@ public class Widgets.SubItems : Adw.Bin {
                     }
 
                     if (!items_checked.has_key (item.id)) {
-                        if (is_board) {
-                            items_checked[item.id] = new Layouts.ItemBoard (item);
-                        } else {
-                            items_checked[item.id] = new_row (item);
-                        }
+                        items_checked[item.id] = new Layouts.ItemBoard (item);
 
                         checked_listbox.insert (items_checked[item.id], 0);
                     }
@@ -269,35 +233,10 @@ public class Widgets.SubItems : Adw.Bin {
                     }
 
                     if (!items_map.has_key (item.id)) {
-                        if (is_board) {
-                            items_map[item.id] = new Layouts.ItemBoard (item);
-                        } else {
-                            items_map[item.id] = new_row (item);
-                        }
+                        items_map[item.id] = new Layouts.ItemBoard (item);
 
                         listbox.append (items_map[item.id]);
-                        children_changes ();
                     }
-                }
-
-                children_changes ();
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.EventBus.get_default ().update_inserted_item_map.connect ((_row, old_section_id, old_parent_id) => {
-            if (!is_board) {
-                var row = (Layouts.ItemRow) _row;
-
-                if (old_parent_id == item_parent.id) {
-                    if (items_map.has_key (row.item.id)) {
-                        items_map.unset (row.item.id);
-                    }
-
-                    if (items_checked.has_key (row.item.id)) {
-                        items_checked.unset (row.item.id);
-                    }
-
-                    children_changes ();
                 }
             }
         })] = Services.EventBus.get_default ();
@@ -426,11 +365,7 @@ public class Widgets.SubItems : Adw.Bin {
     public void add_complete_item (Objects.Item item) {
         if (show_completed && item.checked) {
             if (!items_checked.has_key (item.id)) {
-                if (is_board) {
-                    items_checked[item.id] = new Layouts.ItemBoard (item);
-                } else {
-                    items_checked[item.id] = new_row (item);
-                }
+                items_checked[item.id] = new Layouts.ItemBoard (item);
 
                 checked_listbox.append (items_checked[item.id]);
             }
@@ -450,15 +385,9 @@ public class Widgets.SubItems : Adw.Bin {
             return;
         }
 
-        if (is_board) {
-            items_map[item.id] = new Layouts.ItemBoard (item);
-        } else {
-            items_map[item.id] = new_row (item);
-        }
+        items_map[item.id] = new Layouts.ItemBoard (item);
 
         listbox.append (items_map[item.id]);
-        
-        children_changes ();
     }
 
     private void update_sort () {
@@ -467,20 +396,9 @@ public class Widgets.SubItems : Adw.Bin {
     }
 
     private int set_sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        Objects.Item item1;
-        Objects.Item item2;
-
-        if (is_board) {
-            item1 = ((Layouts.ItemBoard) lbrow).item;
-            item2 = ((Layouts.ItemBoard) lbbefore).item;
-        } else {
-            item1 = ((Layouts.ItemRow) lbrow).item;
-            item2 = ((Layouts.ItemRow) lbbefore).item;
-        }
-
         return Util.get_default ().set_item_sort_func (
-            item1,
-            item2,
+            ((Layouts.ItemBoard) lbrow).item,
+            ((Layouts.ItemBoard) lbbefore).item,
             item_parent.project.sorted_by,
             item_parent.project.sort_order
         );
@@ -511,41 +429,6 @@ public class Widgets.SubItems : Adw.Bin {
         }
 
         signal_map.clear ();
-    }
-
-    private Layouts.ItemRow new_row (Objects.Item item) {
-        var row = new Layouts.ItemRow (item, is_project_view);
-        if (reorder_disabled) {
-            row.disable_reorder ();
-        }
-
-        return row;
-    }
-
-    /**
-     * Applies Layouts.ItemRow.disable_reorder () to every subtask row, and remembers it for the
-     * rows added later.
-     */
-    public void disable_reorder () {
-        reorder_disabled = true;
-
-        foreach (Layouts.ItemBase row in items_map.values) {
-            if (row is Layouts.ItemRow) {
-                ((Layouts.ItemRow) row).disable_reorder ();
-            }
-        }
-
-        foreach (Layouts.ItemBase row in items_checked.values) {
-            if (row is Layouts.ItemRow) {
-                ((Layouts.ItemRow) row).disable_reorder ();
-            }
-        }
-    }
-
-    public void disable_drag_and_drop () {
-        foreach (Layouts.ItemBase row in items_map.values) {
-            ((Layouts.ItemRow) row).disable_drag_and_drop ();
-        }
     }
 
     private Gtk.Widget get_placeholder () {

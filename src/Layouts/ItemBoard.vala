@@ -872,7 +872,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         main_revealer.reveal_child = item.show_item;
     }
 
-    public override void hide_destroy () {
+    public void hide_destroy () {
         main_revealer.reveal_child = false;
         clean_up ();
         Timeout.add (main_revealer.transition_duration, () => {

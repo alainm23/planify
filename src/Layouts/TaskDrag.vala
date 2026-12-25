@@ -230,7 +230,7 @@ public class Layouts.TaskDrag : GLib.Object {
             }
 
             var dialog = new Dialogs.QuickAdd () {
-                position = row.task_row != null ? int.max (0, Utils.TaskUtils.open_siblings (item).index_of (item)) : row.get_index ()
+                position = int.max (0, Utils.TaskUtils.open_siblings (item).index_of (item))
             };
 
             if (item.has_parent) {
@@ -279,90 +279,12 @@ public class Layouts.TaskDrag : GLib.Object {
                 item.project.update_local ();
             }
 
-            if (row.task_row != null) {
-                if (!picked_widget.item.can_become_subtask_of (item)) {
-                    return false;
-                }
-
-                Utils.TaskUtils.move_before (picked_widget.item, item);
-                Services.EventBus.get_default ().item_reordered (row, picked_widget.item);
-                return true;
+            if (!picked_widget.item.can_become_subtask_of (item)) {
+                return false;
             }
 
-            string old_project_id = picked_widget.item.project_id;
-            string old_section_id = picked_widget.item.section_id;
-            string old_parent_id = picked_widget.item.parent_id;
-
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            source_list.remove (picked_widget);
-
-            var target_list = (Gtk.ListBox) row.parent;
-            int new_index = row.get_index ();
-
-            target_list.insert (picked_widget, new_index);
-
-            if (picked_widget.item.project_id != item.project_id ||
-                picked_widget.item.section_id != item.section_id ||
-                picked_widget.item.parent_id != item.parent_id) {
-
-                if (picked_widget.item.project_id != item.project_id) {
-                    picked_widget.item.project_id = item.project_id;
-                }
-
-                if (picked_widget.item.section_id != item.section_id) {
-                    picked_widget.item.section_id = item.section_id;
-                }
-
-                if (picked_widget.item.parent_id != item.parent_id) {
-                    picked_widget.item.parent_id = item.parent_id;
-                }
-
-                if (picked_widget.item.project.source_type == SourceType.LOCAL) {
-                    Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                } else if (picked_widget.item.project.source_type == SourceType.TODOIST) {
-                    string move_id = picked_widget.item.project_id;
-                    string move_type = "project_id";
-
-                    if (picked_widget.item.section_id != "") {
-                        move_id = picked_widget.item.section_id;
-                        move_type = "section_id";
-                    }
-
-                    if (picked_widget.item.has_parent) {
-                        move_id = picked_widget.item.parent_id;
-                        move_type = "parent_id";
-                    }
-
-                    Services.Todoist.get_default ().move_item.begin (picked_widget.item, move_type, move_id, (obj, res) => {
-                        if (Services.Todoist.get_default ().move_item.end (res).status) {
-                            Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                        }
-                    });
-                } else if (picked_widget.item.project.source_type == SourceType.CALDAV) {
-                    if (picked_widget.item.project.is_deck) {
-                        picked_widget.item.move_deck.begin (old_section_id, (obj, res) => {
-                            picked_widget.item.move_deck.end (res);
-                        });
-                    } else {
-                        var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
-                        caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
-                            if (caldav_client.add_item.end (res).status) {
-                                Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                                Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
-                            }
-                        });
-                        Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-                        return true;
-                    }
-                }
-            }
-
-            Utils.TaskUtils.update_single_item_order (
-                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
-            );
-
-            Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-
+            Utils.TaskUtils.move_before (picked_widget.item, item);
+            Services.EventBus.get_default ().item_reordered (row, picked_widget.item);
             return true;
         });
     }

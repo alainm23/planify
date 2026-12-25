@@ -61,9 +61,13 @@ namespace PlanifyUITests {
         run_for (100);
     }
 
+    private Models.TaskRow task_row_of (Objects.Item item) {
+        return new Models.TaskRow (Models.TaskRow.Part.TASK, null, item);
+    }
+
     private void test_task_action_menu_is_lazy_and_reused () {
         var item = Services.Store.instance ().get_item ("ui-memory-task-0");
-        var row = new Layouts.ItemRow (item);
+        var row = new Layouts.ItemRow (task_row_of (item), false);
         assert_null (find_type (row, typeof (Gtk.MenuButton)));
         assert_null (find_type (row, typeof (Widgets.TextView)));
 
@@ -483,7 +487,7 @@ namespace PlanifyUITests {
         var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         var window = new Gtk.Window () { child = box };
         window.present ();
-        var reused = new Layouts.ItemRow.flat (rows[0]);
+        var reused = new Layouts.ItemRow (rows[0]);
         box.append (reused);
 
         reused.edit = true;
@@ -493,7 +497,7 @@ namespace PlanifyUITests {
         run_for (300);
 
         foreach (int i in new int[] { 1, 0, 2, 3, 1, 2, 0 }) {
-            var fresh = new Layouts.ItemRow.flat (rows[i]);
+            var fresh = new Layouts.ItemRow (rows[i]);
             box.append (fresh);
             assert_true (reused.can_rebind ());
             reused.unbind ();

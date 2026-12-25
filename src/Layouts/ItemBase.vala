@@ -48,7 +48,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     // What a row does before it completes its task, and when the task goes or moves away.
     protected virtual void before_complete () { }
     protected virtual void release_attention () { }
-    protected virtual void set_children_sensitive (bool sensitive) { }
     protected abstract void recurrency_update_complete (GLib.DateTime next_recurrency);
 
     protected Gtk.Label due_label;
@@ -99,7 +98,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public abstract bool is_loading { get; set; }
 
     public abstract void update_request ();
-    public abstract void hide_destroy ();
     public abstract void open_details ();
 
     public virtual bool can_add_subtasks {
@@ -553,7 +551,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     private async void _complete_item (bool old_checked, string old_completed_at) {
         checked_button.sensitive = false;
-        set_children_sensitive (false);
 
         HttpResponse response = yield item.complete_item (old_checked);
 
@@ -572,7 +569,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         is_loading = false;
         checked_button.sensitive = true;
         checked_button.active = false;
-        set_children_sensitive (true);
 
         frame.remove_css_class ("complete");
         content_label.remove_css_class ("dimmed");
