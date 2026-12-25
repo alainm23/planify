@@ -51,7 +51,7 @@ public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
 
         listbox.set_filter_func ((row) => {
             var item = ((Layouts.ItemRow) row).item;
-            return Utils.TaskUtils.items_filter_func (item, Objects.Filters.Scheduled.get_default ().filters);
+            return Objects.Filters.FilterItem.matches (item, Objects.Filters.Scheduled.get_default ().filters);
         });
 
         signal_map[Objects.Filters.Scheduled.get_default ().filter_added.connect (() => {

@@ -405,7 +405,7 @@ public class Views.Today : Adw.Bin {
                 return true;
             }
 
-            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+            if (Objects.Filters.FilterItem.excludes (item, Objects.Filters.Today.get_default ().filters)) {
                 return false;
             }
 
@@ -454,7 +454,7 @@ public class Views.Today : Adw.Bin {
                 return true;
             }
 
-            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
+            if (Objects.Filters.FilterItem.excludes (item, Objects.Filters.Today.get_default ().filters)) {
                 return false;
             }
 

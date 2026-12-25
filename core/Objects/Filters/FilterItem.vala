@@ -35,4 +35,75 @@ public class Objects.Filters.FilterItem : GLib.Object {
             return _id;
         }
     }
+
+    public static bool matches (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {
+        if (filters.size <= 0) {
+            return true;
+        }
+
+        if (excludes (item, filters)) {
+            return false;
+        }
+
+        bool has_assignment_filters = false;
+        bool matches_assignment = false;
+        bool has_include_filters = false;
+        bool return_value = false;
+
+        foreach (Objects.Filters.FilterItem filter in filters.values) {
+            if (filter.filter_type == FilterItemType.ASSIGNMENT) {
+                has_assignment_filters = true;
+                matches_assignment = matches_assignment || is_assigned (item, filter.value);
+                continue;
+            }
+
+            if (filter.filter_type != FilterItemType.LABEL_EXCLUDE) {
+                has_include_filters = true;
+            }
+
+            if (filter.filter_type == FilterItemType.PRIORITY) {
+                return_value = return_value || item.priority == int.parse (filter.value);
+            } else if (filter.filter_type == FilterItemType.LABEL) {
+                return_value = return_value || item.has_label (filter.value);
+            } else if (filter.filter_type == FilterItemType.DUE_DATE) {
+                if (filter.value == "1") {
+                    return_value = return_value || (item.has_due && Utils.Datetime.is_today (item.due.datetime));
+                } else if (filter.value == "2") {
+                    return_value = return_value || (item.has_due && Utils.Datetime.is_this_week (item.due.datetime));
+                } else if (filter.value == "3") {
+                    return_value = return_value || (item.has_due && Utils.Datetime.is_next_x_week (item.due.datetime, 7));
+                } else if (filter.value == "4") {
+                    return_value = return_value || (item.has_due && Utils.Datetime.is_this_month (item.due.datetime));
+                } else if (filter.value == "5") {
+                    return_value = return_value || (item.has_due && Utils.Datetime.is_next_x_week (item.due.datetime, 30));
+                } else if (filter.value == "6") {
+                    return_value = return_value || !item.has_due;
+                }
+            }
+        }
+
+        return (!has_assignment_filters || matches_assignment) && (!has_include_filters || return_value);
+    }
+
+    private static bool is_assigned (Objects.Item item, string value) {
+        if (value == "none" || item.responsible_uid == "") {
+            return value == "none" && item.responsible_uid == "";
+        }
+
+        Objects.Project? project = item.project;
+        Objects.Source? source = project != null ? project.source : null;
+        return source != null && source.source_type == SourceType.TODOIST &&
+               item.responsible_uid == source.todoist_data.user_id;
+    }
+
+    // Excluded labels hide a task even when it matches the other filters.
+    public static bool excludes (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {
+        foreach (Objects.Filters.FilterItem filter in filters.values) {
+            if (filter.filter_type == FilterItemType.LABEL_EXCLUDE && item.has_label (filter.value)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

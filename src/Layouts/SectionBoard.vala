@@ -222,7 +222,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         listbox.set_filter_func ((row) => {
             var item = ((Layouts.ItemBoard) row).item;
-            return Utils.TaskUtils.items_filter_func (item, section.project.filters);
+            return Objects.Filters.FilterItem.matches (item, section.project.filters);
         });
 
         signals_map[listbox.row_selected.connect ((row) => {

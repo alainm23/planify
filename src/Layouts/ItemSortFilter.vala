@@ -196,7 +196,7 @@ public class Layouts.ItemSortFilter : GLib.Object {
     }
 
     public bool matches (Objects.Item item) {
-        return Utils.TaskUtils.items_filter_func (item, target.filters);
+        return Objects.Filters.FilterItem.matches (item, target.filters);
     }
 
     public int compare (Objects.Item item1, Objects.Item item2) {
