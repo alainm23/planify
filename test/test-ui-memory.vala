@@ -420,6 +420,107 @@ namespace PlanifyUITests {
         Services.Store.instance ().delete_project (long_project);
     }
 
+    private string describe (Gtk.Widget widget) {
+        var classes = new Gee.ArrayList<string>.wrap (widget.css_classes);
+        classes.sort ();
+        var text = new StringBuilder (widget.get_type ().name ());
+        foreach (string name in classes) {
+            text.append ("." + name);
+        }
+
+        text.append (" %d %s %s".printf (widget.margin_start, widget.sensitive.to_string (), widget.tooltip_text ?? ""));
+        if (widget is Gtk.Label) {
+            text.append (" " + ((Gtk.Label) widget).label);
+        } else if (widget is Gtk.CheckButton) {
+            text.append (((Gtk.CheckButton) widget).active ? " active" : "");
+        } else if (widget is Gtk.Revealer && !((Gtk.Revealer) widget).reveal_child) {
+            return text.str + " closed\n";
+        }
+
+        text.append_c ('\n');
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            text.append (describe (child));
+        }
+
+        return text.str;
+    }
+
+    private void test_reused_row_looks_like_a_new_one () {
+        var busy_project = new Objects.Project ();
+        busy_project.id = "ui-memory-reuse";
+        busy_project.name = busy_project.id;
+        busy_project.source_id = project.source_id;
+        Services.Store.instance ().insert_project (busy_project);
+
+        var label = new Objects.Label () { id = "ui-memory-reuse-label", name = "Label", color = "blue" };
+        label.source_id = project.source_id;
+        Services.Store.instance ().insert_label (label);
+
+        Models.TaskRow[] rows = {};
+        for (int i = 0; i < 4; i++) {
+            var item = new Objects.Item ();
+            item.id = "ui-memory-reuse-%d".printf (i);
+            item.content = i == 3 ? "* A note" : "Task **%d**".printf (i);
+            item.project_id = busy_project.id;
+            if (i == 1) {
+                item.priority = Constants.PRIORITY_1;
+                item.description = "Description";
+                item.deadline_date = new DateTime.now_local ().add_days (-3).to_string ();
+                item.due.date = new DateTime.now_local ().to_string ();
+                item.due.is_recurring = true;
+                item.due.recurrency_type = RecurrencyType.EVERY_DAY;
+                item.due.recurrency_interval = 1;
+                item.labels.add (label);
+                item.collapsed = true;
+            } else if (i == 2) {
+                item.checked = true;
+                item.completed_at = new DateTime.now_local ().to_string ();
+            }
+
+            Services.Store.instance ().insert_item (item);
+            rows += new Models.TaskRow (Models.TaskRow.Part.TASK, null, item) { depth = i, has_subtasks = i == 1 };
+        }
+
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
+        var window = new Gtk.Window () { child = box };
+        window.present ();
+        var reused = new Layouts.ItemRow.flat (rows[0]);
+        box.append (reused);
+
+        reused.edit = true;
+        run_for (300);
+        reused.edit = false;
+        window.set_focus (null);
+        run_for (300);
+
+        foreach (int i in new int[] { 1, 0, 2, 3, 1, 2, 0 }) {
+            var fresh = new Layouts.ItemRow.flat (rows[i]);
+            box.append (fresh);
+            assert_true (reused.can_rebind ());
+            reused.unbind ();
+            reused.rebind (rows[i]);
+            run_for (150);
+            assert_cmpstr (describe (reused), CompareOperator.EQ, describe (fresh));
+            box.remove (fresh);
+            fresh.clean_up ();
+        }
+
+        rows[0].item.content = "Renamed";
+        rows[0].item.updated ();
+        rows[1].item.sensitive = false;
+        assert_true (reused.sensitive);
+        assert_true (describe (reused).contains ("Renamed"));
+
+        var tracked = new Gee.ArrayList<TrackedWidget> ();
+        collect_all_widgets (reused, tracked);
+        box.remove (reused);
+        reused.clean_up ();
+        reused = null;
+        window.destroy ();
+        assert_widgets_released (tracked);
+        Services.Store.instance ().delete_project (busy_project);
+    }
+
     private void test_scheduled_range_releases_children () {
         var today = Utils.Datetime.get_date_only (new DateTime.now_local ());
         var original_dates = new Gee.HashMap<string, string> ();
@@ -631,6 +732,7 @@ namespace PlanifyUITests {
         Test.add_func ("/ui/memory/task_action_menu_is_lazy_and_reused", test_task_action_menu_is_lazy_and_reused);
         Test.add_func ("/ui/memory/pinned_card_keyboard_focus", test_pinned_card_keyboard_focus);
         Test.add_func ("/ui/memory/project_list_only_builds_visible_rows", test_project_list_only_builds_visible_rows);
+        Test.add_func ("/ui/memory/reused_row_looks_like_a_new_one", test_reused_row_looks_like_a_new_one);
         Test.add_func ("/ui/memory/cancel_project_loading", test_cancel_project_loading);
         Test.add_func ("/ui/memory/navigation_keeps_previous_and_releases_older_page", test_navigation_keeps_previous_and_releases_older_page);
         return Test.run ();

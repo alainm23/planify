@@ -20,7 +20,7 @@
  */
 
 public class Widgets.LabelsSummary : Adw.Bin {
-    public Objects.Item item { get; construct; }
+    public Objects.Item item { get; construct set; }
     public bool is_board { get; construct; }
 
     private Widgets.LabelsFlow labels_flow;
@@ -81,9 +81,19 @@ public class Widgets.LabelsSummary : Adw.Bin {
         child = revealer;
         add_labels (false);
 
-        item.item_label_deleted.connect ((label) => {
-            remove_item_label (label);
-        });
+        item.item_label_deleted.connect (remove_item_label);
+    }
+
+    public void rebind (Objects.Item new_item) {
+        item.item_label_deleted.disconnect (remove_item_label);
+        foreach (var chip in labels.values) {
+            chip.unparent ();
+        }
+
+        labels.clear ();
+        item = new_item;
+        item.item_label_deleted.connect (remove_item_label);
+        add_labels (false);
     }
 
     // Labels that don't fit are counted in a "+N" chip by LabelsFlow.

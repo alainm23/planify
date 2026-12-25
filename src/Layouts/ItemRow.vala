@@ -21,9 +21,13 @@
 
 public class Layouts.ItemRow : Layouts.ItemBase {
     public bool is_project_view { get; construct; }
-    public Models.TaskRow? task_row { get; construct; default = null; }
+    public Models.TaskRow? task_row { get; construct set; default = null; }
 
     private const int SUBTASK_INDENT = 30;
+    private const uint REVEAL_DURATION = 250;
+
+    private uint quiet_id = 0;
+    private int quiet_frames = 0;
 
     private Gtk.Grid motion_top_grid;
     private Gtk.Revealer motion_top_revealer;
@@ -523,12 +527,105 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
+    public bool can_rebind () {
+        bool completing = complete_timeout != 0 || _recurrency_reset || _is_loading ||
+            (!checked_button.sensitive && !select_revealer.reveal_child);
+
+        return !edit && !completing && !itemrow_box.has_css_class ("drop-begin") &&
+            (menu_handle_popover == null || !menu_handle_popover.visible) &&
+            (get_state_flags () & Gtk.StateFlags.FOCUS_WITHIN) == 0;
+    }
+
+    public void unbind () {
+        disconnect_all (item_signals);
+    }
+
+    public void rebind (Models.TaskRow new_row) {
+        unbind ();
+        drop_editor ();
+        drop_context_menu ();
+        begin_quiet ();
+
+        task_row = new_row;
+        item = new_row.item;
+
+        sensitive = item.sensitive;
+        main_revealer.reveal_child = true;
+        motion_top_revealer.reveal_child = false;
+        repeat_revealer.reveal_child = false;
+        itemrow_box.remove_css_class ("duplicated");
+        content_label.remove_css_class ("dimmed");
+        due_label.remove_css_class ("date-updated");
+
+        labels_summary.rebind (item);
+        update_request ();
+        show_collapsed ();
+        check_hide_subtask_button ();
+
+        connect_item_signals ();
+        follow_task_row ();
+        join_view ();
+        end_quiet ();
+
+        // The focus can't move while the list changes.
+        if (item.just_duplicated) {
+            Idle.add (() => {
+                flash_if_duplicated ();
+                return GLib.Source.REMOVE;
+            });
+        }
+    }
+
     private Gtk.Revealer[] revealers () {
         return {
             main_revealer, motion_top_revealer, checked_button_revealer, due_box_revealer, repeat_revealer,
             description_image_revealer, reminder_revealer, deadline_revealer, project_name_label_revealer,
             select_revealer, hide_subtask_revealer
         };
+    }
+
+    private void begin_quiet () {
+        checked_button.add_css_class ("rebinding");
+        hide_subtask_button.add_css_class ("rebinding");
+        foreach (var revealer in revealers ()) {
+            revealer.transition_duration = 0;
+        }
+    }
+
+    private void end_quiet () {
+        foreach (var revealer in revealers ()) {
+            revealer.transition_duration = REVEAL_DURATION;
+        }
+
+        // The new style is only looked up in the next frame.
+        quiet_frames = 2;
+        if (quiet_id == 0) {
+            quiet_id = add_tick_callback (() => {
+                if (--quiet_frames > 0) {
+                    return GLib.Source.CONTINUE;
+                }
+
+                checked_button.remove_css_class ("rebinding");
+                hide_subtask_button.remove_css_class ("rebinding");
+                quiet_id = 0;
+                return GLib.Source.REMOVE;
+            });
+        }
+    }
+
+    private void drop_editor () {
+        if (editor == null) {
+            return;
+        }
+
+        editor.clean_up ();
+        content_entry_revealer.child = null;
+        hide_loading_revealer.child = null;
+        detail_revealer.child = null;
+        add_subtasks_button_revealer.child = null;
+        show_subtasks_revealer.child = null;
+        use_note_item = null;
+        editor = null;
     }
 
     private void drop_context_menu () {
@@ -1893,6 +1990,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public override void clean_up () {
         disconnect_all (signals_map);
         disconnect_all (item_signals);
+
+        if (quiet_id != 0) {
+            remove_tick_callback (quiet_id);
+            quiet_id = 0;
+        }
 
         dnd_handlerses.clear ();
 

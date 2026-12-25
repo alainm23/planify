@@ -20,7 +20,7 @@
  */
 
 public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
-    public Objects.Item item { get; construct; }
+    public Objects.Item item { get; construct set; }
 
     public string update_id { get; set; default = Util.get_default ().generate_id (); }
 
@@ -457,9 +457,11 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     private void delete_undo () {
-        Services.Store.instance ().set_item_trash (item, true);
+        // The row can show another task by the time the toast is closed.
+        var deleted = item;
+        Services.Store.instance ().set_item_trash (deleted, true);
 
-        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (item.content)));
+        var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (deleted.content)));
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;
@@ -468,14 +470,16 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
         toast.dismissed.connect (() => {
             if (!undone) {
-                item.delete_item ();
+                deleted.delete_item ();
             }
         });
 
         toast.button_clicked.connect (() => {
             undone = true;
-            Services.Store.instance ().set_item_trash (item, false);
-            main_revealer.reveal_child = true;
+            Services.Store.instance ().set_item_trash (deleted, false);
+            if (item == deleted) {
+                main_revealer.reveal_child = true;
+            }
         });
 
         Services.EventBus.get_default ().register_undo_toast (toast);

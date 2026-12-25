@@ -32,6 +32,9 @@ public class Widgets.TaskPage : Adw.Bin {
     private Gtk.Stack stack;
     private Gtk.ListItem? header_item = null;
 
+    private GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> spares =
+        new GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> (GLib.direct_hash, GLib.direct_equal);
+
     private const int ROW_HEIGHT = 30;
     private const int64 BUILD_BUDGET = 8 * GLib.TimeSpan.MILLISECOND;
 
@@ -84,6 +87,7 @@ public class Widgets.TaskPage : Adw.Bin {
         factory.setup.connect (setup_row);
         factory.bind.connect (bind_row);
         factory.unbind.connect (unbind_row);
+        factory.teardown.connect (teardown_row);
 
         // Before the list view connects to it, so this runs first.
         tasks.items_changed.connect (drop_removed_focus);
@@ -178,6 +182,17 @@ public class Widgets.TaskPage : Adw.Bin {
 
     private void bind_row (GLib.Object object) {
         var list_item = (Gtk.ListItem) object;
+        var row = list_item.item as Models.TaskRow;
+        var spare = spares.take (list_item);
+        if (spare != null) {
+            if (row != null && row.part == Models.TaskRow.Part.TASK) {
+                spare.rebind (row);
+                return;
+            }
+
+            list_item.child = null;
+            spare.clean_up ();
+        }
 
         if (list_item.item == header) {
             header_item = list_item;
@@ -190,7 +205,6 @@ public class Widgets.TaskPage : Adw.Bin {
             return;
         }
 
-        var row = (Models.TaskRow) list_item.item;
         if (build_id == 0) {
             build_now = rows_on_screen ();
         }
@@ -255,7 +269,23 @@ public class Widgets.TaskPage : Adw.Bin {
     }
 
     private void unbind_row (GLib.Object object) {
-        release_row ((Gtk.ListItem) object);
+        var list_item = (Gtk.ListItem) object;
+        var row = list_item.child as Layouts.ItemRow;
+        if (row != null && row.can_rebind ()) {
+            spares[list_item] = row;
+            row.unbind ();
+            return;
+        }
+
+        release_row (list_item);
+    }
+
+    // GTK has already taken the row off the list item.
+    private void teardown_row (GLib.Object object) {
+        var spare = spares.take ((Gtk.ListItem) object);
+        if (spare != null) {
+            spare.clean_up ();
+        }
     }
 
     private void release_row (Gtk.ListItem list_item) {

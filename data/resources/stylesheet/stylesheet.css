@@ -212,6 +212,12 @@ button.color-radio-custom.selected {
     outline: none;
 }
 
+.rebinding,
+.rebinding check,
+.rebinding image {
+    transition: none;
+}
+
 .row {
     border-radius: 6px;
     background: transparent;
