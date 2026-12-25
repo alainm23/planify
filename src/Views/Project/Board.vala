@@ -282,10 +282,14 @@ public class Views.Board : Adw.Bin {
     }
 
     public void prepare_new_item (string content = "") {
-        var sections = project.sections;
-        if (sections.size > 0) {
-            sections_map[sections[0].id].prepare_new_item (content);
-        } else if (inbox_board != null) {
+        foreach (Objects.Section section in project.sections) {
+            if (sections_map.has_key (section.id)) {
+                sections_map[section.id].prepare_new_item (content);
+                return;
+            }
+        }
+
+        if (inbox_board != null) {
             inbox_board.prepare_new_item (content);
         }
     }
