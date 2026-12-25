@@ -27,7 +27,8 @@ public class Widgets.ItemDetailCompleted : Adw.NavigationPage {
 
     public signal void view_item (Objects.Item item);
 
-    private Gee.HashMap<string, Widgets.CompletedTaskRow> items_checked = new Gee.HashMap<string, Widgets.CompletedTaskRow> ();
+    private Models.StoreList subitems;
+    private Widgets.ListBoxBinder subitems_binder;
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     public ItemDetailCompleted (Objects.Item item) {
@@ -153,47 +154,28 @@ public class Widgets.ItemDetailCompleted : Adw.NavigationPage {
 
         child = toolbar_view;
 
-        add_items ();
-
-        signal_map[Services.EventBus.get_default ().checked_toggled.connect ((_item, old_checked) => {
-            if (_item.parent_id != item.id) {
-                return;
-            }
-
-            if (!old_checked) {
-                if (!items_checked.has_key (_item.id)) {
-                    items_checked[_item.id] = new Widgets.CompletedTaskRow (_item);
-                    listbox.append (items_checked[_item.id]);
-                }
-            } else {
-                if (items_checked.has_key (_item.id)) {
-                    items_checked[_item.id].hide_destroy ();
-                    items_checked.unset (_item.id);
-                }
-            }
-        })] = Services.EventBus.get_default ();
+        subitems = new Models.StoreList (build_subitems, { typeof (Objects.Item) });
+        subitems_binder = new Widgets.ListBoxBinder (
+            listbox, subitems,
+            (object) => new Widgets.CompletedTaskRow ((Objects.Item) object),
+            (row) => ((Widgets.CompletedTaskRow) row).clean_up ()
+        );
 
         signal_map[listbox.row_activated.connect ((row) => {
             Objects.Item item = ((Widgets.CompletedTaskRow) row).item;
             view_item (item);
         })] = listbox;
-
-        destroy.connect (() => {
-            clean_up ();
-        });
     }
 
-    private void add_items () {
+    private Gee.ArrayList<GLib.Object> build_subitems () {
+        var subitems = new Gee.ArrayList<GLib.Object> ();
         foreach (Objects.Item subitem in item.items) {
-            if (!subitem.checked) {
-                continue;
-            }
-
-            if (!items_checked.has_key (subitem.id)) {
-                items_checked[subitem.id] = new Widgets.CompletedTaskRow (subitem);
-                listbox.append (items_checked[subitem.id]);
+            if (subitem.checked) {
+                subitems.add (subitem);
             }
         }
+
+        return subitems;
     }
 
     private Gtk.Widget add_property_card (string icon_name, string title, string value) {
@@ -235,5 +217,7 @@ public class Widgets.ItemDetailCompleted : Adw.NavigationPage {
         }
 
         signal_map.clear ();
+        subitems_binder.unbind ();
+        subitems.close ();
     }
 }

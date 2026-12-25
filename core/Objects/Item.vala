@@ -521,8 +521,6 @@ public class Objects.Item : Objects.BaseObject {
     public signal void reminder_deleted (Objects.Reminder reminder);
     public signal void show_item_changed ();
     public signal void collapsed_change ();
-    public signal void attachment_added (Objects.Attachment attachment);
-    public signal void attachment_deleted (Objects.Attachment attachment);
     public signal void pin_updated ();
 
     public Item.from_json (Json.Node node) {

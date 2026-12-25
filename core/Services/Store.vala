@@ -1815,7 +1815,6 @@ public class Services.Store : GLib.Object {
 
         if (Services.Database.get_default ().insert_attachment (attachment)) {
             collection.add (attachment);
-            attachment.item.attachment_added (attachment);
             objects_changed (typeof (Objects.Attachment));
         }
     }
@@ -1825,8 +1824,6 @@ public class Services.Store : GLib.Object {
             attachment.deleted ();
             attachment_deleted (attachment);
             _attachments.remove (attachment);
-
-            attachment.item.attachment_deleted (attachment);
         }
     }
 
