@@ -535,19 +535,8 @@ public class Services.Todoist : GLib.Object {
                         if (node_is_deleted (_node)) {
                             Services.Store.instance ().delete_project (project);
                         } else {
-                            string old_parent_id = project.parent_id;
-                            bool old_is_favorite = project.is_favorite;
-
                             project.update_from_json (_node);
                             Services.Store.instance ().update_project (project);
-
-                            if (project.parent_id != old_parent_id) {
-                                Services.EventBus.get_default ().project_parent_changed (project, old_parent_id);
-                            }
-
-                            if (project.is_favorite != old_is_favorite) {
-                                Services.EventBus.get_default ().favorite_toggled (project);
-                            }
                         }
                     } else if (!node_is_deleted (_node)) {
                         var _project = new Objects.Project.from_json (_node);

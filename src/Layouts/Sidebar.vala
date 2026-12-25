@@ -27,9 +27,11 @@ public class Layouts.Sidebar : Adw.Bin {
     private Gtk.Popover context_menu;
 
     private Layouts.HeaderItem favorites_header;
-    public Gee.HashMap<string, Layouts.ProjectRow> favorites_hashmap = new Gee.HashMap<string, Layouts.ProjectRow> ();
-    public Gee.HashMap<string, Layouts.SidebarSourceRow> sources_hashmap = new Gee.HashMap<string, Layouts.SidebarSourceRow> ();
-    
+    private Models.StoreList? favorites = null;
+    private Widgets.ListBoxBinder? favorites_binder = null;
+    private Models.StoreList? sources = null;
+    private Widgets.ListBoxBinder? sources_binder = null;
+
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     construct {
@@ -96,12 +98,6 @@ public class Layouts.Sidebar : Adw.Bin {
             }
         });
 
-        sources_listbox.set_sort_func ((child1, child2) => {
-            int item1 = ((Layouts.SidebarSourceRow) child1).source.child_order;
-            int item2 = ((Layouts.SidebarSourceRow) child2).source.child_order;
-            return item1 - item2;
-        });
-
         signal_map[Services.Settings.get_default ().settings.changed["views-order-visible"].connect (() => {
             if (filters_revealer.child is Gtk.FlowBox) {
                 ((Gtk.FlowBox) filters_revealer.child).invalidate_sort ();
@@ -111,10 +107,6 @@ public class Layouts.Sidebar : Adw.Bin {
                 ((Gtk.ListBox) filters_revealer.child).invalidate_filter ();
             }
         })] = Services.Settings.get_default ().settings;
-
-        signal_map[Services.EventBus.get_default ().update_sources_position.connect (() => {
-            sources_listbox.invalidate_sort ();
-        })] = Services.EventBus.get_default ();
 
         signal_map[Services.Settings.get_default ().settings.changed["filters-list-view"].connect (update_filter_view)] = Services.Settings.get_default ().settings;
     }
@@ -201,64 +193,44 @@ public class Layouts.Sidebar : Adw.Bin {
     }
 
     public void init () {
-        signal_map[Services.Store.instance ().source_added.connect (add_source_row)] = Services.Store.instance ();
+        favorites = new Models.StoreList (build_favorites, { typeof (Objects.Project) });
+        favorites_binder = new Widgets.ListBoxBinder (
+            favorites_header.listbox, favorites,
+            (object) => new Layouts.ProjectRow ((Objects.Project) object, false, false),
+            (row) => ((Layouts.ProjectRow) row).clean_up ()
+        );
+        favorites.notify["size"].connect (reveal_favorites);
+        reveal_favorites ();
 
-        signal_map[Services.Store.instance ().source_deleted.connect ((source) => {
-            if (sources_hashmap.has_key (source.id)) {
-                sources_hashmap.get (source.id).hide_destroy ();
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.EventBus.get_default ().favorite_toggled.connect ((project) => {
-            if (favorites_hashmap.has_key (project.id)) {
-                favorites_hashmap[project.id].hide_destroy ();
-                favorites_hashmap.unset (project.id);
-            } else {
-                add_row_favorite (project);
-            }
-
-            favorites_header.reveal = favorites_hashmap.size > 0;
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.Store.instance ().project_added.connect ((project) => {
-            add_row_favorite (project);
-        })] = Services.Store.instance ();
-
-        add_all_favorites ();
-
-        foreach (Objects.Source source in Services.Store.instance ().sources) {
-            add_source_row (source);
-        }
+        sources = new Models.StoreList (build_sources, { typeof (Objects.Source) });
+        sources_binder = new Widgets.ListBoxBinder (
+            sources_listbox, sources,
+            (object) => new Layouts.SidebarSourceRow ((Objects.Source) object),
+            (row) => ((Layouts.SidebarSourceRow) row).clean_up ()
+        );
 
         check_for_updates.begin ();
     }
 
-    private void add_source_row (Objects.Source source) {
-        if (!sources_hashmap.has_key (source.id)) {
-            sources_hashmap[source.id] = new Layouts.SidebarSourceRow (source);
-            sources_listbox.append (sources_hashmap[source.id]);
-        }
+    private void reveal_favorites () {
+        favorites_header.reveal = favorites.size > 0;
     }
 
-    private void add_all_favorites () {
+    private Gee.ArrayList<GLib.Object> build_favorites () {
+        var projects = new Gee.ArrayList<GLib.Object> ();
         foreach (Objects.Project project in Services.Store.instance ().projects) {
-            add_row_favorite (project);
+            if (project.is_favorite && !project.is_archived) {
+                projects.add (project);
+            }
         }
 
-        favorites_header.reveal = favorites_hashmap.size > 0;
+        return projects;
     }
 
-    private void add_row_favorite (Objects.Project project) {
-        if (!project.is_favorite) {
-            return;
-        }
-
-        if (favorites_hashmap.has_key (project.id)) {
-            return;
-        }
-
-        favorites_hashmap[project.id] = new Layouts.ProjectRow (project, false, false);
-        favorites_header.add_child (favorites_hashmap[project.id]);
+    private Gee.ArrayList<GLib.Object> build_sources () {
+        var sources = new Gee.ArrayList<GLib.Object> ();
+        sources.add_all (Services.Store.instance ().get_sources_in_order ());
+        return sources;
     }
 
     private uint filter_view_timeout_id = 0;
@@ -411,20 +383,18 @@ public class Layouts.Sidebar : Adw.Bin {
     }
 
     public void clean_up () {
-        sources_listbox.set_sort_func (null);
         if (filter_view_timeout_id != 0) {
             GLib.Source.remove (filter_view_timeout_id);
             filter_view_timeout_id = 0;
         }
         destroy_current_filter_view ();
-        foreach (var row in favorites_hashmap.values) {
-            row.clean_up ();
+        if (sources != null) {
+            favorites_binder.unbind ();
+            favorites.close ();
+            sources_binder.unbind ();
+            sources.close ();
+            sources = null;
         }
-        favorites_hashmap.clear ();
-        foreach (var row in sources_hashmap.values) {
-            row.clean_up ();
-        }
-        sources_hashmap.clear ();
         foreach (var entry in signal_map.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
                 entry.value.disconnect (entry.key);

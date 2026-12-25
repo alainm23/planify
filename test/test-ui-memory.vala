@@ -618,6 +618,80 @@ namespace PlanifyUITests {
         assert_widgets_released (tracked);
     }
 
+    private Layouts.ProjectRow? find_project_row (Gtk.Widget widget, Objects.Project wanted) {
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            var row = child as Layouts.ProjectRow;
+            if (row != null && row.project == wanted) {
+                return row;
+            }
+
+            row = find_project_row (child, wanted);
+            if (row != null) {
+                return row;
+            }
+        }
+
+        return null;
+    }
+
+    private void test_sidebar_follows_projects () {
+        var store = Services.Store.instance ();
+        Objects.Project[] projects = {};
+        for (int i = 0; i < 3; i++) {
+            projects += new Objects.Project () {
+                id = "ui-memory-sidebar-%d".printf (i), name = "Project %d".printf (i), source_id = project.source_id,
+                child_order = 100 + i, collapsed = true
+            };
+            store.insert_project (projects[i]);
+        }
+
+        var source_row = new Layouts.SidebarSourceRow (project.source);
+        var listbox = new Gtk.ListBox ();
+        listbox.append (source_row);
+        var window = new Gtk.Window () { child = listbox, default_width = 350, default_height = 800 };
+        window.present ();
+        run_for (400);
+
+        var first = find_project_row (source_row, projects[0]);
+        var last = find_project_row (source_row, projects[2]);
+        assert_true (first != null && last != null && first.get_index () + 2 == last.get_index ());
+
+        store.place_project (projects[2], projects[0]);
+        run_for (50);
+        assert_true (find_project_row (source_row, projects[2]) == last);
+        assert_true (last.get_index () + 1 == first.get_index ());
+        last = null;
+
+        Services.EventBus.get_default ().pane_selected (PaneType.PROJECT, projects[2].id);
+        projects[2].parent_id = projects[0].id;
+        store.update_project (projects[2]);
+        run_for (50);
+        last = find_project_row (first, projects[2]);
+        assert_true (last != null && last.get_parent () != first.get_parent ());
+
+        var tracked = new Gee.ArrayList<TrackedWidget> ();
+        collect_all_widgets (last, tracked, false);
+        last = null;
+        projects[2].is_archived = true;
+        store.archive_project (projects[2]);
+        run_for (400);
+        assert_null (find_project_row (source_row, projects[2]));
+        assert_widgets_released (tracked);
+
+        first = null;
+        tracked = new Gee.ArrayList<TrackedWidget> ();
+        collect_all_widgets (source_row, tracked, false);
+        source_row.clean_up ();
+        listbox.remove (source_row);
+        source_row = null;
+        window.destroy ();
+        window = null;
+        assert_widgets_released (tracked);
+        foreach (var added in projects) {
+            store.delete_project.begin (added);
+        }
+    }
+
     private void test_cancel_project_loading () {
         var view = new Views.Project (project);
         var released = GLib.WeakRef (view);
@@ -804,6 +878,7 @@ namespace PlanifyUITests {
         Test.add_func ("/ui/memory/headerbar_disconnects_settings", test_headerbar_disconnects_settings);
         Test.add_func ("/ui/memory/rapid_list_board_switching", test_rapid_list_board_switching);
         Test.add_func ("/ui/memory/sidebar_list_grid_switching", test_sidebar_list_grid_switching);
+        Test.add_func ("/ui/memory/sidebar_follows_projects", test_sidebar_follows_projects);
         Test.add_func ("/ui/memory/project_releases_populated_children", test_project_releases_populated_children);
         Test.add_func ("/ui/memory/date_picker_releases_descendants", test_date_picker_releases_descendants);
         Test.add_func ("/ui/memory/editor_and_progress_widgets_release", test_editor_and_progress_widgets_release);

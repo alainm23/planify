@@ -46,17 +46,13 @@ public class Services.EventBus : Object {
     public signal void magic_button_activated (bool activated);
     public signal void project_picker_changed (string id);
     public signal void section_picker_changed (string id);
-    public signal void project_parent_changed (Objects.Project project, string old_parent_id, bool collapsed = false);
-    public signal void update_inserted_project_map (Gtk.Widget row, string old_parent_id);
     public signal void checked_toggled (Objects.Item item, bool old_checked);
-    public signal void favorite_toggled (Objects.Project project);
     public signal void item_moved (Objects.Item item, string old_project_id, string old_section_id, string old_parent_id = "");
     public signal void day_changed ();
     public signal void section_sort_order_changed (string project_id);
     public signal void projects_drag_begin (string source_id);
     public signal void projects_drag_end (string source_id);
     public signal void drag_items_end (string project_id);
-    public signal void update_sources_position ();
 
     // OAuth
     public signal void oauth_callback (string uri);

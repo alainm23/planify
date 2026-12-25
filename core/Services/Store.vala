@@ -371,7 +371,6 @@ public class Services.Store : GLib.Object {
             if (project.parent == null) {
                 project_added (project);
             } else {
-                project.parent.subproject_added (project);
                 objects_changed (typeof (Objects.Project));
             }
         }

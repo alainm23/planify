@@ -217,7 +217,7 @@ public class Objects.Project : Objects.BaseObject {
     }
 
     Gee.ArrayList<Objects.Project> _subprojects;
-    public Gee.ArrayList<Objects.Project> subprojects {
+    private Gee.ArrayList<Objects.Project> subprojects {
         get {
             _subprojects = Services.Store.instance ().get_subprojects (this);
             return _subprojects;
@@ -238,7 +238,6 @@ public class Objects.Project : Objects.BaseObject {
     }
 
     public signal void section_added (Objects.Section section);
-    public signal void subproject_added (Objects.Project project);
     public signal void item_added (Objects.Item item);
     public signal void item_deleted (Objects.Item item);
     public signal void show_completed_changed ();

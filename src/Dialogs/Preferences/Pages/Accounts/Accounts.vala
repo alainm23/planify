@@ -671,8 +671,6 @@ public class Dialogs.Preferences.Pages.Accounts : Dialogs.Preferences.Pages.Base
 
                 row_index++;
             } while (row != null);
-
-            Services.EventBus.get_default ().update_sources_position ();
         }
 
         private void update_switch_sensitivity () {
