@@ -15,20 +15,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:282
-#: src/Dialogs/Preferences/Pages/Backup.vala:685
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
-#: src/Dialogs/Preferences/Pages/Backup.vala:686
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
+#: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 #: src/Dialogs/Preferences/Pages/Backup.vala:687
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
 msgid "Projects"
 msgstr "Projekt"
 
-#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:689
-#: src/Dialogs/Preferences/Pages/Backup.vala:690
-#: src/Dialogs/Preferences/Pages/Backup.vala:691
+#: core/Enum.vala:171 src/Dialogs/Preferences/Pages/Backup.vala:691
 msgid "Sections"
 msgstr "Sektioner"
 
@@ -39,11 +33,8 @@ msgstr "Uppgift"
 
 #: core/Enum.vala:177 core/Enum.vala:558 core/Objects/Filters/Labels.vala:33
 #: core/Widgets/LabelPicker/LabelButton.vala:76 src/Dialogs/LabelPicker.vala:53
-#: src/Dialogs/Preferences/Pages/Backup.vala:697 src/Layouts/ItemBoard.vala:690
-#: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
-#: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
-#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemBoard.vala:692
-#: src/Dialogs/Preferences/Pages/Backup.vala:699 src/Layouts/ItemRow.vala:1280
+#: src/Dialogs/Preferences/Pages/Backup.vala:699 src/Layouts/ItemBoard.vala:692
+#: src/Layouts/ItemRow.vala:1280
 msgid "Labels"
 msgstr "Etiketter"
 
@@ -155,11 +146,8 @@ msgid "Content"
 msgstr "Innehåll"
 
 #: core/Enum.vala:549 src/Dialogs/Project.vala:153 src/Dialogs/Section.vala:93
-#: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemSidebarView.vala:184
+#: src/Layouts/ItemRow.vala:2000 src/Layouts/ItemSidebarView.vala:185
 #: src/Widgets/EventRow.vala:359 src/Widgets/ItemDetailCompleted.vala:115
-#: src/Layouts/ItemRow.vala:2005 src/Layouts/ItemRow.vala:2001
-#: src/Layouts/ItemRow.vala:1999 src/Layouts/ItemRow.vala:2000
-#: src/Layouts/ItemSidebarView.vala:185
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -168,11 +156,6 @@ msgid "Scheduled"
 msgstr "Schemalagd"
 
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
-#: src/Layouts/ItemBoard.vala:671 src/Layouts/ItemBoard.vala:684
-#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemRow.vala:1281
-#: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
-#: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
 #: src/Layouts/ItemBoard.vala:673 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1259 src/Layouts/ItemRow.vala:1274
 msgid "Pin"
@@ -240,12 +223,11 @@ msgstr "logbok"
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:263
 #: core/Utils/Util.vala:629
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:129 src/ViewWindow.vala:45
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
+#: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: src/Views/Project/Project.vala:129 src/Views/Project/Project.vala:211
-#: src/Widgets/ProjectItemRow.vala:139
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
-#: src/Dialogs/ProjectPicker.vala:219 src/Widgets/ItemChangeHistoryRow.vala:159
+#: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:140
 msgid "Inbox"
 msgstr "Inkorg"
@@ -263,23 +245,19 @@ msgstr "etiketter"
 msgid "Pinboard"
 msgstr "Anslagstavla"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
-#: core/Objects/Item.vala:151 core/Objects/Item.vala:152
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:152
 msgid "Priority 1: high"
 msgstr "Prioritet 1: hög"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
-#: core/Objects/Item.vala:153 core/Objects/Item.vala:154
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:154
 msgid "Priority 2: medium"
 msgstr "Prioritet 2: medium"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
-#: core/Objects/Item.vala:155 core/Objects/Item.vala:156
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:156
 msgid "Priority 3: low"
 msgstr "Prioritet 3: låg"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
-#: core/Objects/Item.vala:157 core/Objects/Item.vala:158
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:158
 msgid "Priority 4: none"
 msgstr "Prioritet 4: ingen"
 
@@ -317,17 +295,14 @@ msgid "upcoming"
 msgstr "uppkommande"
 
 #: core/Objects/Filters/Today.vala:49 core/Utils/Datetime.vala:85
-#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:799
+#: core/Utils/Datetime.vala:106 core/Utils/Datetime.vala:814
 #: core/Utils/Util.vala:266 core/Widgets/Calendar/CalendarHeader.vala:82
 #: core/Widgets/Calendar/CalendarScroll.vala:58
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
-#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:678
-#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemSortFilter.vala:83
+#: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemBoard.vala:680
+#: src/Layouts/ItemRow.vala:1266 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:265 src/Views/Project/Project.vala:638
 #: src/Views/Project/Project.vala:831 src/Views/Today.vala:193
-#: src/Layouts/ItemBoard.vala:675 src/Layouts/ItemRow.vala:1267
-#: src/Layouts/ItemRow.vala:1265 src/Layouts/ItemBoard.vala:680
-#: src/Layouts/ItemRow.vala:1266 core/Utils/Datetime.vala:814
 msgid "Today"
 msgstr "Idag"
 
@@ -336,13 +311,10 @@ msgid "today"
 msgstr "idag"
 
 #: core/Objects/Filters/Tomorrow.vala:33 core/Utils/Datetime.vala:87
-#: core/Utils/Datetime.vala:801
+#: core/Utils/Datetime.vala:816
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:397
 #: core/Widgets/DeadlineButton.vala:226 src/Dialogs/DatePicker.vala:210
-#: src/Layouts/ItemBoard.vala:681 src/Layouts/ItemRow.vala:1276
-#: src/Layouts/ItemBoard.vala:678 src/Layouts/ItemRow.vala:1270
-#: src/Layouts/ItemRow.vala:1268 src/Layouts/ItemBoard.vala:683
-#: src/Layouts/ItemRow.vala:1269 core/Utils/Datetime.vala:816
+#: src/Layouts/ItemBoard.vala:683 src/Layouts/ItemRow.vala:1269
 msgid "Tomorrow"
 msgstr "Imorgon"
 
@@ -366,32 +338,26 @@ msgstr "ingen etikett"
 msgid "unlabeled"
 msgstr "omärkt"
 
-#: core/Objects/Item.vala:1989 src/Services/ExportService.vala:138
-#: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
-#: core/Objects/Item.vala:2030
+#: core/Objects/Item.vala:2030 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Sista datum:"
 
-#: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
-#: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
+#: core/Objects/Item.vala:2055
 msgid "Task copied to clipboard"
 msgstr "Uppgift kopierad till anslagstavla"
 
-#: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
-#: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
+#: core/Objects/Item.vala:2072
 msgid "iCalendar Files"
 msgstr "iCalendar-filer"
 
-#: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
-#: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2088
 msgid "Task exported successfully"
 msgstr "Uppgiften har exporterats"
 
-#: core/Objects/Item.vala:2508 core/Utils/Util.vala:937
-#: core/Objects/Item.vala:2491 src/Widgets/ItemChangeHistoryRow.vala:226
+#: core/Objects/Item.vala:2549 core/Utils/Util.vala:937
+#: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
-#: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
-#: core/Objects/Item.vala:2549
+#: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
 msgstr "Flyttad till %s"
@@ -401,20 +367,17 @@ msgstr "Flyttad till %s"
 msgid "Delete Label %s"
 msgstr "Ta bort etikett %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:933
-#: core/Objects/Section.vala:446
+#: core/Objects/Label.vala:221 core/Objects/Project.vala:934
+#: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:619 src/Services/BackupManager.vala:286
-#: core/Objects/Section.vala:456 core/Objects/Project.vala:934
-#: src/Layouts/ItemSidebarView.vala:617 src/Layouts/ItemSidebarView.vala:615
-#: src/Layouts/ItemSidebarView.vala:616 core/Objects/Section.vala:455
+#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:936
-#: core/Objects/Project.vala:998 core/Objects/Section.vala:449
-#: core/Objects/Section.vala:500 core/Utils/Util.vala:484
+#: core/Objects/Label.vala:224 core/Objects/Project.vala:937
+#: core/Objects/Project.vala:999 core/Objects/Section.vala:458
+#: core/Objects/Section.vala:509 core/Utils/Util.vala:484
 #: src/Dialogs/CompletedTasks.vala:172
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -424,73 +387,50 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:331
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
-#: src/Dialogs/Preferences/Pages/Backup.vala:768
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:622
+#: src/Dialogs/Preferences/Pages/Backup.vala:770
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:804
 #: src/Views/Label/Labels.vala:237 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:461 core/Objects/Section.vala:459
-#: core/Objects/Section.vala:510 src/Dialogs/Preferences/Pages/Backup.vala:769
-#: core/Objects/Project.vala:937 core/Objects/Project.vala:999
-#: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:462
-#: src/Widgets/MultiSelectToolbar.vala:464 src/Layouts/ItemSidebarView.vala:618
-#: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Layouts/ItemSidebarView.vala:619 src/Widgets/MultiSelectToolbar.vala:465
-#: core/Objects/Section.vala:458 core/Objects/Section.vala:509
+#: src/Widgets/MultiSelectToolbar.vala:464
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:937
-#: core/Objects/Section.vala:450 core/QuickAddCore.vala:1051
+#: core/Objects/Label.vala:225 core/Objects/Project.vala:938
+#: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:173
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
-#: src/Dialogs/Preferences/Pages/Backup.vala:525
-#: src/Layouts/ItemSidebarView.vala:623 src/Services/BackupManager.vala:290
-#: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:348
-#: src/Widgets/MultiSelectToolbar.vala:462 core/Objects/Section.vala:460
-#: src/Dialogs/Preferences/Pages/Backup.vala:526 core/QuickAddCore.vala:1052
-#: core/Objects/Project.vala:938 src/Layouts/ItemSidebarView.vala:621
-#: src/Widgets/MultiSelectToolbar.vala:349
-#: src/Widgets/MultiSelectToolbar.vala:463
-#: src/Widgets/MultiSelectToolbar.vala:351
-#: src/Widgets/MultiSelectToolbar.vala:465 src/Layouts/ItemSidebarView.vala:619
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:352
-#: src/Widgets/MultiSelectToolbar.vala:466 core/Objects/Section.vala:459
+#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Views/Filter.vala:805 src/Views/Project/Project.vala:585
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:351
+#: src/Widgets/MultiSelectToolbar.vala:465
 msgid "Delete"
 msgstr "Ta bort"
 
-#: core/Objects/Project.vala:896 core/Objects/Project.vala:897
+#: core/Objects/Project.vala:897
 msgid "The project was copied to the Clipboard."
 msgstr "Projektet kopierades till Anslagstavlan."
 
-#: core/Objects/Project.vala:932 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:933
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Ta bort Projekt %s?"
 
-#: core/Objects/Project.vala:994 core/Objects/Section.vala:496
-#: core/Objects/Section.vala:506 core/Objects/Project.vala:995
-#: core/Objects/Section.vala:505
+#: core/Objects/Project.vala:995 core/Objects/Section.vala:505
 msgid "Archive?"
 msgstr "Arkiv?"
 
-#: core/Objects/Project.vala:995 core/Objects/Section.vala:497
-#: core/Objects/Section.vala:507 core/Objects/Project.vala:996
-#: core/Objects/Section.vala:506
+#: core/Objects/Project.vala:996 core/Objects/Section.vala:506
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Detta arkiverar %s och alla dess uppgifter."
 
-#: core/Objects/Project.vala:999 core/Objects/Section.vala:501
+#: core/Objects/Project.vala:1000 core/Objects/Section.vala:510
 #: src/Layouts/ProjectRow.vala:747 src/Layouts/SectionBoard.vala:635
 #: src/Layouts/SectionRow.vala:736 src/Views/Project/Project.vala:428
-#: core/Objects/Section.vala:511 src/Layouts/SectionBoard.vala:634
-#: src/Layouts/SectionRow.vala:735 core/Objects/Project.vala:1000
-#: core/Objects/Section.vala:510
 msgid "Archive"
 msgstr "Arkiv"
 
@@ -499,7 +439,15 @@ msgstr "Arkiv"
 msgid "%s · Next occurrence"
 msgstr "%s · Nästa tillfälle"
 
-#: core/Objects/Section.vala:445 core/Objects/Section.vala:455
+#: core/Objects/Section.vala:186
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
+#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
+#: core/Widgets/SectionPicker/SectionButton.vala:89
+#: src/Dialogs/ProjectPicker.vala:291 src/Widgets/CompletedTaskRow.vala:77
+#: src/Widgets/ItemDetailCompleted.vala:80
+msgid "No Section"
+msgstr "Inget avsnitt"
+
 #: core/Objects/Section.vala:454
 #, c-format
 msgid "Delete Section %s"
@@ -521,75 +469,66 @@ msgstr "Todoist"
 msgid "Google Tasks"
 msgstr "Google Tasks"
 
-#: core/QuickAddCore.vala:155 core/QuickAddCore.vala:156
+#: core/QuickAddCore.vala:156
 msgid "Task added successfully!"
 msgstr "Uppgiften har lagts till!"
 
-#: core/QuickAddCore.vala:171 src/Layouts/ItemRow.vala:398
-#: src/Layouts/ItemSidebarView.vala:123 src/Widgets/ItemDetailCompleted.vala:52
-#: src/Layouts/ItemRow.vala:396 core/QuickAddCore.vala:172
-#: src/Layouts/ItemSidebarView.vala:124
+#: core/QuickAddCore.vala:172 src/Layouts/ItemRow.vala:396
+#: src/Layouts/ItemSidebarView.vala:124 src/Widgets/ItemDetailCompleted.vala:52
 msgid "To-do name"
 msgstr "Att-göra namn"
 
-#: core/QuickAddCore.vala:201 core/QuickAddCore.vala:202
+#: core/QuickAddCore.vala:202
 msgid "This field is required"
 msgstr "Detta fält är obligatoriskt"
 
-#: core/QuickAddCore.vala:225 src/Dialogs/Project.vala:141
-#: core/QuickAddCore.vala:226
+#: core/QuickAddCore.vala:226 src/Dialogs/Project.vala:141
 msgid "Add a description…"
 msgstr "Lägg till beskrivning…"
 
-#: core/QuickAddCore.vala:266 core/QuickAddCore.vala:267
+#: core/QuickAddCore.vala:267
 msgid "Set date"
 msgstr "Sätt datum"
 
-#: core/QuickAddCore.vala:278 core/Widgets/LabelPicker/LabelButton.vala:57
-#: core/Widgets/LabelPicker/LabelButton.vala:64 core/QuickAddCore.vala:279
+#: core/QuickAddCore.vala:279 core/Widgets/LabelPicker/LabelButton.vala:57
+#: core/Widgets/LabelPicker/LabelButton.vala:64
 msgid "Add Labels"
 msgstr "Lägg till Etiketter"
 
-#: core/QuickAddCore.vala:283 core/Widgets/PriorityButton.vala:40
-#: core/Widgets/PriorityButton.vala:47 core/QuickAddCore.vala:284
+#: core/QuickAddCore.vala:284 core/Widgets/PriorityButton.vala:40
+#: core/Widgets/PriorityButton.vala:47
 msgid "Set The Priority"
 msgstr "Ställ in Prioriteten"
 
-#: core/QuickAddCore.vala:288
+#: core/QuickAddCore.vala:289
 #: core/Widgets/ReminderPicker/ReminderButton.vala:42
 #: core/Widgets/ReminderPicker/ReminderButton.vala:50
 #: core/Widgets/ReminderPicker/ReminderButton.vala:68
 #: core/Widgets/ReminderPicker/ReminderButton.vala:169
-#: core/QuickAddCore.vala:289
 msgid "Add Reminders"
 msgstr "Lägg till Påminnelser"
 
-#: core/QuickAddCore.vala:299 core/QuickAddCore.vala:975
-#: src/Layouts/ItemRow.vala:2084 core/QuickAddCore.vala:300
-#: core/QuickAddCore.vala:976 src/Layouts/ItemRow.vala:2078
-#: src/Layouts/ItemRow.vala:2076 src/Layouts/ItemRow.vala:2077
+#: core/QuickAddCore.vala:300 core/QuickAddCore.vala:976
+#: src/Layouts/ItemRow.vala:2077
 msgid "Add Attachments"
 msgstr "Lägg till bilagor"
 
-#: core/QuickAddCore.vala:358 src/Layouts/SectionBoard.vala:628
+#: core/QuickAddCore.vala:359 src/Layouts/SectionBoard.vala:628
 #: src/Layouts/SectionRow.vala:729 src/Views/Scheduled/ScheduledDay.vala:157
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 src/Widgets/MagicButton.vala:50
-#: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
-#: core/QuickAddCore.vala:359
 msgid "Add Task"
 msgstr "Lägg till Uppgift"
 
-#: core/QuickAddCore.vala:364 core/QuickAddCore.vala:1795
 #: core/QuickAddCore.vala:365 core/QuickAddCore.vala:1812
 msgid "Keep adding"
 msgstr "Fortsätt lägga till"
 
-#: core/QuickAddCore.vala:381 core/QuickAddCore.vala:382
+#: core/QuickAddCore.vala:382
 msgid "Select a Project"
 msgstr "Välj Projekt"
 
-#: core/QuickAddCore.vala:408 core/QuickAddCore.vala:409
+#: core/QuickAddCore.vala:409
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
@@ -597,71 +536,68 @@ msgstr ""
 "Jag är ledsen, Snabb Tillägg kan inte hitta något tillgängligt projekt. "
 "Försök skapa ett projekt från Planify."
 
-#: core/QuickAddCore.vala:962 src/Widgets/Attachments.vala:58
-#: core/QuickAddCore.vala:963
+#: core/QuickAddCore.vala:963 src/Widgets/Attachments.vala:58
 msgid "Attachments"
 msgstr "Bilagor"
 
-#: core/QuickAddCore.vala:994 src/Widgets/Attachments.vala:231
-#: core/QuickAddCore.vala:995
+#: core/QuickAddCore.vala:995 src/Widgets/Attachments.vala:231
 msgid "No attachments found. Add files here."
 msgstr "Inga bilagor hittades. Lägg till filer här."
 
-#: core/QuickAddCore.vala:1095 src/Layouts/ProjectRow.vala:830
-#: src/Widgets/Attachments.vala:144 core/QuickAddCore.vala:1096
+#: core/QuickAddCore.vala:1096 src/Layouts/ProjectRow.vala:830
+#: src/Widgets/Attachments.vala:144
 msgid "Open"
 msgstr "Öppna"
 
-#: core/QuickAddCore.vala:1757 src/MainWindow.vala:892
 #: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
 msgid "Keyboard Shortcuts"
 msgstr "Kortkommandon"
 
-#: core/QuickAddCore.vala:1763 core/QuickAddCore.vala:1780
+#: core/QuickAddCore.vala:1780
 msgid "Speed up task creation with these shortcuts"
 msgstr "Snabba upp skapandet av uppgifter med dessa genvägar"
 
-#: core/QuickAddCore.vala:1777 core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1794
 msgid "Set priority"
 msgstr "Ställ in prioritet"
 
-#: core/QuickAddCore.vala:1777 core/QuickAddCore.vala:1794
+#: core/QuickAddCore.vala:1794
 msgid "p1 = highest, p4 = lowest"
 msgstr "p1 = högsta, p4 = lägsta"
 
-#: core/QuickAddCore.vala:1778 core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:1795
 msgid "Add labels"
 msgstr "Lägg till etiketter"
 
-#: core/QuickAddCore.vala:1778 core/QuickAddCore.vala:1795
+#: core/QuickAddCore.vala:1795
 msgid "Opens label selector"
 msgstr "Öppnar etikettväljaren"
 
-#: core/QuickAddCore.vala:1779 core/QuickAddCore.vala:1796
+#: core/QuickAddCore.vala:1796
 msgid "Assign project"
 msgstr "Tilldela projekt"
 
-#: core/QuickAddCore.vala:1779 core/QuickAddCore.vala:1796
+#: core/QuickAddCore.vala:1796
 msgid "Opens project selector"
 msgstr "Öppnar projektväljaren"
 
-#: core/QuickAddCore.vala:1780 core/QuickAddCore.vala:1797
+#: core/QuickAddCore.vala:1797
 msgid "Set reminder"
 msgstr "Ställ in påminnelse"
 
-#: core/QuickAddCore.vala:1780 core/QuickAddCore.vala:1797
+#: core/QuickAddCore.vala:1797
 msgid "Opens reminder options"
 msgstr "Öppnar påminnelsealternativ"
 
-#: core/QuickAddCore.vala:1795 core/QuickAddCore.vala:1812
+#: core/QuickAddCore.vala:1812
 msgid "Toggle stay open after creating task"
 msgstr "Växla mellan att hålla öppet efter att ha skapat en uppgift"
 
-#: core/QuickAddCore.vala:1801 core/QuickAddCore.vala:1818
+#: core/QuickAddCore.vala:1818
 msgid "Tip"
 msgstr "Tips"
 
-#: core/QuickAddCore.vala:1801 core/QuickAddCore.vala:1818
+#: core/QuickAddCore.vala:1818
 msgid "Combine shortcuts in the title field for faster creation"
 msgstr "Kombinera genvägar i titelfältet för snabbare skapande"
 
@@ -900,8 +836,7 @@ msgstr ""
 "Todoist har uppdaterat sitt API. Återanslut ditt konto i Inställningar för "
 "att fortsätta synkronisera."
 
-#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
-#: core/Utils/Datetime.vala:818
+#: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:818
 msgid "Yesterday"
 msgstr "Igår"
 
@@ -939,72 +874,72 @@ msgstr "%H:%M:%S"
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: core/Utils/Datetime.vala:492 core/Utils/Datetime.vala:507
+#: core/Utils/Datetime.vala:507
 msgid "Every last day of month"
 msgstr "Varje månads sista dag"
 
-#: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:508
+#: core/Utils/Datetime.vala:508
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "Var %d:e månad (sista dagen)"
 
-#: core/Utils/Datetime.vala:498 core/Utils/Datetime.vala:513
+#: core/Utils/Datetime.vala:513
 msgid "Mo,"
 msgstr "Mån,"
 
-#: core/Utils/Datetime.vala:502 core/Utils/Datetime.vala:517
+#: core/Utils/Datetime.vala:517
 msgid "Tu,"
 msgstr "Tis,"
 
-#: core/Utils/Datetime.vala:506 core/Utils/Datetime.vala:521
+#: core/Utils/Datetime.vala:521
 msgid "We,"
 msgstr "Ons,"
 
-#: core/Utils/Datetime.vala:510 core/Utils/Datetime.vala:525
+#: core/Utils/Datetime.vala:525
 msgid "Th,"
 msgstr "Tors,"
 
-#: core/Utils/Datetime.vala:514 core/Utils/Datetime.vala:529
+#: core/Utils/Datetime.vala:529
 msgid "Fr,"
 msgstr "Fre,"
 
-#: core/Utils/Datetime.vala:518 core/Utils/Datetime.vala:533
+#: core/Utils/Datetime.vala:533
 msgid "Sa,"
 msgstr "Lör,"
 
-#: core/Utils/Datetime.vala:522 core/Utils/Datetime.vala:537
+#: core/Utils/Datetime.vala:537
 msgid "Su,"
 msgstr "Sön,"
 
-#: core/Utils/Datetime.vala:807 core/Utils/Datetime.vala:822
+#: core/Utils/Datetime.vala:822
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "om %d dag"
 msgstr[1] "om %d dagar"
 
-#: core/Utils/Datetime.vala:809 core/Utils/Datetime.vala:824
+#: core/Utils/Datetime.vala:824
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "för %d dag sedan"
 msgstr[1] "för %d dagar sedan"
 
-#: core/Utils/Datetime.vala:878 core/Widgets/Calendar/CalendarHeader.vala:36
-#: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:893
+#: core/Utils/Datetime.vala:893 core/Widgets/Calendar/CalendarHeader.vala:36
+#: core/Widgets/Calendar/CalendarHeader.vala:57
 msgid "%Y"
 msgstr "%Y"
 
-#: core/Utils/Datetime.vala:883 core/Utils/Datetime.vala:898
+#: core/Utils/Datetime.vala:898
 msgid "%a %Y"
 msgstr "%a %Y"
 
-#: core/Utils/Datetime.vala:886 core/Utils/Datetime.vala:901
+#: core/Utils/Datetime.vala:901
 #, c-format
 msgid "%a"
 msgstr "%a"
 
-#: core/Utils/Datetime.vala:891 core/Utils/Datetime.vala:906
+#: core/Utils/Datetime.vala:906
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -1111,8 +1046,7 @@ msgid "Planify Blue"
 msgstr "Planify-blå"
 
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:268
-#: src/Widgets/ItemChangeHistoryRow.vala:351
+#: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Ingen"
 
@@ -1313,13 +1247,9 @@ msgstr "🏡️Hem"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Uppföljning"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:383
-#: src/Layouts/ItemRow.vala:1716 src/Layouts/ItemSidebarView.vala:601
-#: src/Widgets/MultiSelectToolbar.vala:559 src/Layouts/ItemBase.vala:385
-#: src/Layouts/ItemRow.vala:1706 src/Layouts/ItemSidebarView.vala:599
-#: src/Widgets/MultiSelectToolbar.vala:580 src/Layouts/ItemRow.vala:1704
-#: src/Layouts/ItemSidebarView.vala:597 src/Layouts/ItemRow.vala:1705
-#: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
+#: core/Utils/Util.vala:857 src/Layouts/ItemBase.vala:385
+#: src/Layouts/ItemRow.vala:1705 src/Layouts/ItemSidebarView.vala:598
+#: src/Widgets/MultiSelectToolbar.vala:580
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Det går ännu inte att flytta uppgifter till eller från en Nextcloud Deck-"
@@ -1503,8 +1433,7 @@ msgstr "Tid"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:480
-#: src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "till"
 
@@ -1512,8 +1441,7 @@ msgstr "till"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
-#: src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "i"
 
@@ -1521,8 +1449,7 @@ msgstr "i"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
-#: src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "gånger"
 
@@ -1530,8 +1457,7 @@ msgstr "gånger"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
-#: src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "gång"
 
@@ -1585,7 +1511,6 @@ msgid "Custom"
 msgstr "Anpassat"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:894
-#: src/Widgets/ItemChangeHistoryRow.vala:281
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
@@ -1651,8 +1576,6 @@ msgstr "Efter"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
 #: core/Widgets/MarkdownEditor.vala:1442 src/Layouts/ItemBoard.vala:751
-#: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:746
-#: src/Layouts/ItemRow.vala:1363 src/Layouts/ItemRow.vala:1361
 #: src/Layouts/ItemRow.vala:1362
 msgid "Apply"
 msgstr "Tillämpa"
@@ -1818,9 +1741,7 @@ msgstr "Alla etiketter döljs av filtret. Inaktivera filtret för att se dem."
 msgid "Press Enter to create and assign it"
 msgstr "Tryck på Enter för att skapa och tilldela den"
 
-#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2017
-#: src/Layouts/ItemRow.vala:2011 src/Layouts/ItemRow.vala:2009
-#: src/Layouts/ItemRow.vala:2010
+#: core/Widgets/MarkdownEditor.vala:104 src/Layouts/ItemRow.vala:2010
 msgid "Task description"
 msgstr "Uppgiftsbeskrivning"
 
@@ -1857,20 +1778,14 @@ msgstr "Prioritet 1: Låg"
 msgid "Your list of section will show up here."
 msgstr "Dina avsnitt visas här."
 
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
-#: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
-#: core/Widgets/SectionPicker/SectionButton.vala:89
-#: core/Widgets/SectionPicker/SectionPicker.vala:96
-#: core/Widgets/SectionPicker/SectionPickerRow.vala:38
-#: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
-#: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
-msgid "No Section"
-msgstr "Inget avsnitt"
-
-#: core/Widgets/ProjectPicker/ProjectPickerCore.vala:57
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
 msgstr "Skriv en sökning"
+
+#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
+#: src/Dialogs/ProjectPicker.vala:307
+msgid "Current"
+msgstr "Nuvarande"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
@@ -1951,10 +1866,8 @@ msgid "To Do"
 msgstr "Att göra"
 
 #: core/Widgets/StatusButton.vala:79 core/Widgets/StatusButton.vala:113
-#: src/Layouts/ItemBoard.vala:693 src/Layouts/ItemRow.vala:1290
-#: src/Services/Notification.vala:219 src/Layouts/ItemBoard.vala:690
-#: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemRow.vala:1282
 #: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1283
+#: src/Services/Notification.vala:219
 msgid "Complete"
 msgstr "Slutför"
 
@@ -2091,18 +2004,14 @@ msgstr[1] ""
 msgid "Filter By"
 msgstr "Filtrera efter"
 
-#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemSortFilter.vala:88
+#: src/Dialogs/DatePicker.vala:84 src/Layouts/ItemBoard.vala:688
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemSortFilter.vala:88
 #: src/Layouts/ItemSortFilter.vala:280 src/Views/Project/Project.vala:643
-#: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:683
-#: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemBoard.vala:688 src/Layouts/ItemRow.vala:1276
+#: src/Views/Project/Project.vala:841
 msgid "No Date"
 msgstr "Inget datum"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:106
-#: src/Widgets/MultiSelectToolbar.vala:108
-#: src/Widgets/MultiSelectToolbar.vala:109
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:109
 msgid "Done"
 msgstr "Klar"
 
@@ -2110,30 +2019,40 @@ msgstr "Klar"
 msgid "Next Week"
 msgstr "Nästa vecka"
 
-#: src/Dialogs/ItemChangeHistory.vala:36 src/Layouts/ItemRow.vala:1445
-#: src/Layouts/ItemSidebarView.vala:523 src/Dialogs/ItemChangeHistory.vala:41
-#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1435
-#: src/Layouts/ItemSidebarView.vala:521 src/Layouts/ItemRow.vala:1436
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemRow.vala:1436
 #: src/Layouts/ItemSidebarView.vala:522
 msgid "Change History"
 msgstr "Ändringshistorik"
 
-#: src/Dialogs/ItemChangeHistory.vala:56
-msgid "Added at"
-msgstr "Tillagd"
-
-#: src/Dialogs/ItemChangeHistory.vala:58
-msgid "Not available"
-msgstr "Inte tillgängligt"
-
-#: src/Dialogs/ItemChangeHistory.vala:62
-msgid "Updated at"
-msgstr "Uppdaterad"
-
-#: src/Dialogs/ItemChangeHistory.vala:71 src/Dialogs/ItemChangeHistory.vala:66
+#: src/Dialogs/ItemChangeHistory.vala:66
 msgid ""
 "Your change history will be displayed here once you start making changes."
 msgstr "Din ändringshistorik visas här när du börjar göra ändringar."
+
+#: src/Dialogs/ItemChangeHistory.vala:127
+#, c-format
+msgid "Created %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:130
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:133
+#, c-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Dialogs/ItemChangeHistory.vala:158
+msgid "All"
+msgstr ""
+
+#: src/Dialogs/ItemChangeHistory.vala:159
+msgid "Dates"
+msgstr ""
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -2163,14 +2082,12 @@ msgstr "Filter"
 msgid "Right-click a label to exclude it"
 msgstr "Högerklicka på en etikett för att utesluta den"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:897
-#: src/MainWindow.vala:609 src/MainWindow.vala:607
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:607
 msgid "Archived Projects"
 msgstr "Arkiverade projekt"
 
 #: src/Dialogs/ManageSectionOrder.vala:35 src/Layouts/SectionBoard.vala:631
 #: src/Layouts/SectionRow.vala:732 src/Views/Project/Project.vala:421
-#: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
 msgid "Manage Sections"
 msgstr "Hantera avsnitt"
 
@@ -2682,55 +2599,40 @@ msgstr "Uppgifterna har migrerats."
 msgid "The database file does not exist."
 msgstr "Databasfilen finns inte."
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:419
 #: src/Dialogs/Preferences/Pages/Backup.vala:420
 msgid "Selected file is invalid"
 msgstr "Den valda filen är ogiltig"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:524
-#: src/Dialogs/Preferences/Pages/Backup.vala:525
+#: src/Dialogs/Preferences/Pages/Backup.vala:481
+msgid "Backup Actions"
+msgstr ""
+
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Download"
 msgstr "Hämta"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:669
-#: src/Dialogs/Preferences/Pages/Backup.vala:710
-#: src/Dialogs/Preferences/Pages/Backup.vala:769
-#: src/Dialogs/Preferences/Pages/Backup.vala:670
-#: src/Dialogs/Preferences/Pages/Backup.vala:711
-#: src/Dialogs/Preferences/Pages/Backup.vala:770
 #: src/Dialogs/Preferences/Pages/Backup.vala:671
 #: src/Dialogs/Preferences/Pages/Backup.vala:712
 #: src/Dialogs/Preferences/Pages/Backup.vala:771
 msgid "Restore Backup"
 msgstr "Återställ säkerhetskopia"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:681 src/Dialogs/Project.vala:452
-#: src/Dialogs/Preferences/Pages/Backup.vala:682 src/Dialogs/Project.vala:455
-#: src/Dialogs/Preferences/Pages/Backup.vala:683
+#: src/Dialogs/Preferences/Pages/Backup.vala:683 src/Dialogs/Project.vala:455
 msgid "Sources"
 msgstr "Källor"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:693
-#: src/Dialogs/Preferences/Pages/Backup.vala:694
 #: src/Dialogs/Preferences/Pages/Backup.vala:695
 msgid "To-Dos"
 msgstr "Att göra"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:754
-#: src/Dialogs/Preferences/Pages/Backup.vala:755
 #: src/Dialogs/Preferences/Pages/Backup.vala:756
 msgid "This will replace all your current data"
 msgstr "Detta ersätter alla dina nuvarande data"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:763
-#: src/Dialogs/Preferences/Pages/Backup.vala:764
 #: src/Dialogs/Preferences/Pages/Backup.vala:765
 msgid "Restore backup"
 msgstr "Återställ säkerhetskopia"
 
-#: src/Dialogs/Preferences/Pages/Backup.vala:764
-#: src/Dialogs/Preferences/Pages/Backup.vala:765
 #: src/Dialogs/Preferences/Pages/Backup.vala:766
 msgid ""
 "Are you sure you want to continue? This operation will delete your current "
@@ -3026,8 +2928,7 @@ msgstr ""
 "Gå till Systeminställningar → Tangentbord → Kortkommandon → Anpassade och "
 "lägg sedan till ett nytt kortkommando med följande:"
 
-#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:251
-#: src/Dialogs/Project.vala:249
+#: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
 msgid "Settings"
 msgstr "Inställningar"
 
@@ -3108,8 +3009,7 @@ msgstr "Ordnad"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Du kan sortera vyerna genom att dra och släppa dem"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:871
-#: src/MainWindow.vala:891 src/MainWindow.vala:889
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:889
 msgid "Preferences"
 msgstr "Inställningar"
 
@@ -3238,7 +3138,7 @@ msgstr[1] "%d uppgifter"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:874 src/MainWindow.vala:880 src/MainWindow.vala:878
+#: src/MainWindow.vala:878
 msgid "Summary & Productivity"
 msgstr "Sammanfattning och produktivitet"
 
@@ -3293,7 +3193,7 @@ msgstr "Produktivitet"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:973 src/MainWindow.vala:959 src/MainWindow.vala:957
+#: src/MainWindow.vala:957
 msgid "See More"
 msgstr "Visa mer"
 
@@ -3390,8 +3290,8 @@ msgstr "Ge projektet ett namn"
 msgid "Use Emoji"
 msgstr "Använd emojier"
 
-#: src/Dialogs/Project.vala:222 src/Views/Label/LabelSourceRow.vala:56
-#: src/Layouts/SidebarSourceRow.vala:97
+#: src/Dialogs/Project.vala:222 src/Layouts/SidebarSourceRow.vala:97
+#: src/Views/Label/LabelSourceRow.vala:56
 msgid "Add Project"
 msgstr "Lägg till projekt"
 
@@ -3399,50 +3299,51 @@ msgstr "Lägg till projekt"
 msgid "Update Project"
 msgstr "Uppdatera projekt"
 
-#: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:234
+#: src/Dialogs/Project.vala:234
 msgid "Global Default"
 msgstr "Globalt standardvärde"
 
-#: src/Dialogs/Project.vala:237 src/Dialogs/Project.vala:235
+#: src/Dialogs/Project.vala:235
 msgid "Enabled"
 msgstr "Aktiverad"
 
-#: src/Dialogs/Project.vala:238 src/Dialogs/Project.vala:236
+#: src/Dialogs/Project.vala:236
 msgid "Disabled"
 msgstr "Inaktiverad"
 
-#: src/Dialogs/Project.vala:241 src/Dialogs/Project.vala:239
+#: src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
 msgstr "Markdown-formatering"
 
-#: src/Dialogs/Project.vala:242 src/Dialogs/Project.vala:240
+#: src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
 msgstr "Åsidosätt den globala Markdown-inställningen för det här projektet"
 
-#: src/Dialogs/Project.vala:266 src/Dialogs/Project.vala:264
+#: src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
 msgstr "Skapa som Deck-tavla"
 
-#: src/Dialogs/Project.vala:267 src/Dialogs/Project.vala:265
+#: src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
 msgstr "Skapa en Nextcloud Deck-tavla i stället för en uppgiftslista"
 
-#: src/Dialogs/Project.vala:592 src/Dialogs/Project.vala:601
+#: src/Dialogs/Project.vala:601
 msgid "Project added successfully!"
 msgstr "Projektet har lagts till!"
 
-#: src/Dialogs/ProjectPicker.vala:38 src/Dialogs/ProjectPicker.vala:47
-#: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:517
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1280 src/Layouts/ItemRow.vala:1430
-#: src/Layouts/ItemRow.vala:1278 src/Layouts/ItemRow.vala:1428
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemBoard.vala:691
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemSidebarView.vala:516
 msgid "Move"
 msgstr "Flytta"
+
+#: src/Dialogs/ProjectPicker.vala:235
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d sektion"
+msgstr[1] "%d sektioner"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:51
 msgid "Quick Find"
@@ -3461,8 +3362,7 @@ msgstr ""
 "Växla snabbt mellan projekt och vyer, hitta uppgifter och sök efter etiketter"
 
 #: src/Dialogs/Section.vala:55 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:730 src/Layouts/SectionBoard.vala:628
-#: src/Layouts/SectionRow.vala:729
+#: src/Layouts/SectionRow.vala:730
 msgid "Edit Section"
 msgstr "Redigera avsnitt"
 
@@ -3491,148 +3391,100 @@ msgstr "Öppna/stäng sidopanelen"
 msgid "Open in New Window"
 msgstr "Öppna i nytt fönster"
 
-#: src/Layouts/ItemBase.vala:182 src/Layouts/ItemBoard.vala:1035
-#: src/Layouts/ItemRow.vala:1846 src/Layouts/ItemBase.vala:184
-#: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
-#: src/Layouts/ItemRow.vala:1838 src/Layouts/ItemRow.vala:1839
+#: src/Layouts/ItemBase.vala:184 src/Layouts/ItemBoard.vala:1035
+#: src/Layouts/ItemRow.vala:1839
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordningen har ändrats till ”Anpassad sorteringsordning”"
 
-#: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
+#: src/Layouts/ItemBase.vala:416
 #, c-format
 msgid "%s was deleted"
 msgstr "%s har tagits bort"
 
-#: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
+#: src/Layouts/ItemBase.vala:417
 msgid "Undo"
 msgstr "Ångra"
 
-#: src/Layouts/ItemBoard.vala:162 src/Layouts/ItemBoard.vala:671
-#: src/Layouts/ItemBoard.vala:684 src/Layouts/ItemRow.vala:1266
-#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:160
-#: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
-#: src/Layouts/ItemRow.vala:1260 src/Layouts/ItemRow.vala:1275
-#: src/Layouts/ItemRow.vala:1258 src/Layouts/ItemRow.vala:1273
-#: src/Layouts/ItemBoard.vala:673 src/Layouts/ItemBoard.vala:686
-#: src/Layouts/ItemRow.vala:1259 src/Layouts/ItemRow.vala:1274
+#: src/Layouts/ItemBoard.vala:160 src/Layouts/ItemBoard.vala:673
+#: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1259
+#: src/Layouts/ItemRow.vala:1274
 msgid "Unpin"
 msgstr "Lossa nål"
 
-#: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemSidebarView.vala:697
-#: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
-#: src/Layouts/ItemSidebarView.vala:693 src/Layouts/ItemBoard.vala:572
-#: src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:694
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Slutförd. Nästa gång: %s"
 
-#: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
-#: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
-#: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:694
-#: src/Layouts/ItemRow.vala:1282
+#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1282
 msgid "Add Subtask"
 msgstr "Lägg till deluppgift"
 
-#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
-#: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
-#: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:696
-#: src/Layouts/ItemRow.vala:1284
+#: src/Layouts/ItemBoard.vala:696 src/Layouts/ItemRow.vala:1284
 msgid "Edit"
 msgstr "Redigera"
 
-#: src/Layouts/ItemBoard.vala:695 src/Layouts/ItemRow.vala:1292
-#: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
-#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
-#: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1429 src/Layouts/SectionBoard.vala:631
-#: src/Layouts/SectionRow.vala:732 src/Layouts/ItemRow.vala:1284
-#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
 #: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1285
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ProjectRow.vala:744 src/Layouts/SectionBoard.vala:632
+#: src/Layouts/SectionRow.vala:733 src/Views/Project/Project.vala:417
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: src/Layouts/ItemBoard.vala:697 src/Layouts/ItemRow.vala:1294
-#: src/Layouts/ItemRow.vala:1442 src/Layouts/ItemSidebarView.vala:520
-#: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1288
-#: src/Layouts/ItemRow.vala:1434 src/Layouts/ItemRow.vala:1286
-#: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:519
 msgid "Delete Task"
 msgstr "Ta bort uppgift"
 
-#: src/Layouts/ItemRow.vala:559 src/Layouts/ItemRow.vala:557
+#: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
+msgid "Task Actions"
+msgstr ""
+
 #: src/Layouts/ItemRow.vala:558
 msgid "Add Subtasks"
 msgstr "Lägg till deluppgifter"
 
-#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
-#: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1153
 #: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
 msgid "Hide Sub-tasks"
 msgstr "Dölj deluppgifter"
 
-#: src/Layouts/ItemRow.vala:1156 src/Layouts/ItemRow.vala:915
-#: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1153
 #: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
 msgid "Show Sub-tasks"
 msgstr "Visa deluppgifter"
 
-#: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
-#: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1321
-#: src/Layouts/ItemRow.vala:1271 src/Layouts/ItemRow.vala:1319
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1320
 msgid "Pick a Date"
 msgstr "Välj ett datum"
 
-#: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:513
-#: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1423
-#: src/Layouts/ItemSidebarView.vala:511 src/Layouts/ItemRow.vala:1424
-#: src/Layouts/ItemSidebarView.vala:512
+#: src/Layouts/ItemRow.vala:1424 src/Layouts/ItemSidebarView.vala:512
 msgid "Use as a Note"
 msgstr "Använd som anteckning"
 
-#: src/Layouts/ItemRow.vala:1436 src/Layouts/ItemSidebarView.vala:515
-#: src/Widgets/MultiSelectToolbar.vala:344 src/Layouts/ItemRow.vala:1428
-#: src/Widgets/MultiSelectToolbar.vala:347 src/Layouts/ItemRow.vala:1426
-#: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemRow.vala:1427
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:348
+#: src/Layouts/ItemRow.vala:1427 src/Layouts/ItemSidebarView.vala:514
+#: src/Widgets/MultiSelectToolbar.vala:347
 msgid "Copy to Clipboard"
 msgstr "Kopiera till urklipp"
 
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:518
-#: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1429
-#: src/Layouts/ItemSidebarView.vala:516 src/Layouts/ItemRow.vala:1430
-#: src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:517
 msgid "Export as .ics"
 msgstr "Exportera som .ics"
 
-#: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemSidebarView.vala:470
-#: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1437
-#: src/Layouts/ItemSidebarView.vala:468 src/Layouts/ItemRow.vala:1438
-#: src/Layouts/ItemSidebarView.vala:469
+#: src/Layouts/ItemRow.vala:1438 src/Layouts/ItemSidebarView.vala:469
 #, c-format
 msgid "Updated: %s"
 msgstr "Uppdaterad: %s"
 
-#: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemSidebarView.vala:472
-#: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1439
-#: src/Layouts/ItemSidebarView.vala:470 src/Layouts/ItemRow.vala:1440
-#: src/Layouts/ItemSidebarView.vala:471
+#: src/Layouts/ItemRow.vala:1440 src/Layouts/ItemSidebarView.vala:471
 #, c-format
 msgid "Created: %s"
 msgstr "Skapad: %s"
 
-#: src/Layouts/ItemRow.vala:1577 src/Layouts/ItemRow.vala:1567
-#: src/Layouts/ItemRow.vala:1565 src/Layouts/ItemRow.vala:1566
+#: src/Layouts/ItemRow.vala:1566
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Uppgiften slutförd · Nästa: %s"
 
-#: src/Layouts/ItemRow.vala:1708 src/Layouts/ItemRow.vala:1698
-#: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
+#: src/Layouts/ItemRow.vala:1697
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 
@@ -3640,22 +3492,19 @@ msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 msgid "Close Detail"
 msgstr "Stäng detaljvyn"
 
-#: src/Layouts/ItemSidebarView.vala:147 src/Widgets/ItemDetailCompleted.vala:64
-#: src/Layouts/ItemSidebarView.vala:148
+#: src/Layouts/ItemSidebarView.vala:148 src/Widgets/ItemDetailCompleted.vala:64
 msgid "Title"
 msgstr "Titel"
 
-#: src/Layouts/ItemSidebarView.vala:179 src/Widgets/ItemDetailCompleted.vala:90
-#: src/Layouts/ItemSidebarView.vala:180
+#: src/Layouts/ItemSidebarView.vala:180 src/Widgets/ItemDetailCompleted.vala:90
 msgid "Properties"
 msgstr "Egenskaper"
 
-#: src/Layouts/ItemSidebarView.vala:195 src/Layouts/ItemSidebarView.vala:196
+#: src/Layouts/ItemSidebarView.vala:196
 msgid "Expand Description"
 msgstr "Expandera beskrivningen"
 
-#: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
-#: src/Layouts/ItemSidebarView.vala:614 src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:615
 msgid "Are you sure you want to delete?"
 msgstr "Är du säker på att du vill ta bort?"
 
@@ -3744,8 +3593,7 @@ msgstr "Sortera efter"
 msgid "Delete Label"
 msgstr "Ta bort etikett"
 
-#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:250
-#: src/Layouts/SidebarSourceRow.vala:251
+#: src/Layouts/ProjectRow.vala:447 src/Layouts/SidebarSourceRow.vala:251
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Projektens sortering har ändrats till ”Anpassad sorteringsordning”"
 
@@ -3762,7 +3610,7 @@ msgid "Refresh"
 msgstr "Uppdatera"
 
 #: src/Layouts/ProjectRow.vala:748 src/Views/Project/Project.vala:429
-#: src/Widgets/ProjectItemRow.vala:154 src/Widgets/ProjectItemRow.vala:155
+#: src/Widgets/ProjectItemRow.vala:155
 msgid "Delete Project"
 msgstr "Ta bort projekt"
 
@@ -3782,46 +3630,43 @@ msgstr "Exportera som PDF"
 msgid "Project exported as PDF"
 msgstr "Projektet har exporterats som PDF"
 
-#: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
 #: src/Layouts/SectionBoard.vala:76 src/Layouts/SectionRow.vala:90
 msgid "(No Section)"
 msgstr "(Inget avsnitt)"
 
+#: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
+#: src/Widgets/SectionItemRow.vala:86
+msgid "Section Actions"
+msgstr ""
+
 #: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:252
-#: src/Layouts/SectionBoard.vala:156 src/Layouts/SectionRow.vala:251
 msgid "Add tasks"
 msgstr "Lägg till uppgifter"
 
 #: src/Layouts/SectionBoard.vala:175 src/Layouts/SectionRow.vala:219
-#: src/Views/Filter.vala:170 src/Layouts/SectionBoard.vala:174
-#: src/Layouts/SectionRow.vala:218
+#: src/Views/Filter.vala:170
 msgid "Load more"
 msgstr "Läs in fler"
 
 #: src/Layouts/SectionBoard.vala:610 src/Layouts/SectionRow.vala:686
-#: src/Widgets/SubItems.vala:428 src/Layouts/SectionBoard.vala:609
-#: src/Layouts/SectionRow.vala:685
+#: src/Widgets/SubItems.vala:428
 msgid "completed tasks"
 msgstr "slutförda uppgifter"
 
 #: src/Layouts/SectionBoard.vala:630 src/Layouts/SectionRow.vala:731
-#: src/Layouts/SectionBoard.vala:629 src/Layouts/SectionRow.vala:730
 msgid "Move Section"
 msgstr "Flytta avsnitt"
 
 #: src/Layouts/SectionBoard.vala:633 src/Layouts/SectionRow.vala:734
-#: src/Layouts/SectionBoard.vala:632 src/Layouts/SectionRow.vala:733
 msgid "Show Completed Tasks"
 msgstr "Visa slutförda uppgifter"
 
 #: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
-#: src/Widgets/SectionItemRow.vala:186 src/Layouts/SectionBoard.vala:635
-#: src/Layouts/SectionRow.vala:736 src/Widgets/SectionItemRow.vala:187
+#: src/Widgets/SectionItemRow.vala:187
 msgid "Delete Section"
 msgstr "Ta bort avsnitt"
 
 #: src/Layouts/SectionRow.vala:689 src/Views/Filter.vala:531
-#: src/Layouts/SectionRow.vala:688
 msgid "No more tasks"
 msgstr "Inga fler uppgifter"
 
@@ -3873,36 +3718,35 @@ msgstr "Huvudmeny"
 msgid "Open Quick Find"
 msgstr "Öppna snabbsökning"
 
-#: src/MainWindow.vala:388 src/MainWindow.vala:389 src/MainWindow.vala:387
+#: src/MainWindow.vala:387
 msgid "Task was modified on another device"
 msgstr "Uppgiften ändrades på en annan enhet"
 
-#: src/MainWindow.vala:390 src/MainWindow.vala:391 src/MainWindow.vala:389
+#: src/MainWindow.vala:389
 msgid "Sync Now"
 msgstr "Synkronisera nu"
 
-#: src/MainWindow.vala:895 src/MainWindow.vala:893 src/MainWindow.vala:891
+#: src/MainWindow.vala:891
 msgid "About Planify"
 msgstr "Om Planify"
 
-#: src/MainWindow.vala:970 src/MainWindow.vala:956 src/MainWindow.vala:954
+#: src/MainWindow.vala:954
 msgid "Oops! Something happened"
 msgstr "Hoppsan! Något hände"
 
-#: src/MainWindow.vala:1041 src/Widgets/ItemChangeHistoryRow.vala:48
-#: src/MainWindow.vala:1027 src/MainWindow.vala:1025
+#: src/MainWindow.vala:1025
 msgid "Task completed"
 msgstr "Uppgiften har slutförts"
 
-#: src/MainWindow.vala:1042 src/MainWindow.vala:1028 src/MainWindow.vala:1026
+#: src/MainWindow.vala:1026
 msgid "View"
 msgstr "Visa"
 
-#: src/MainWindow.vala:1080 src/MainWindow.vala:1066 src/MainWindow.vala:1064
+#: src/MainWindow.vala:1064
 msgid "Database Integrity Check Failed"
 msgstr "Databasens integritetskontroll misslyckades"
 
-#: src/MainWindow.vala:1081 src/MainWindow.vala:1067 src/MainWindow.vala:1065
+#: src/MainWindow.vala:1065
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3924,7 +3768,7 @@ msgstr ""
 "Efter återställningen kan du läsa in en tidigare säkerhetskopia. Tack för "
 "ditt tålamod"
 
-#: src/MainWindow.vala:1083 src/MainWindow.vala:1069 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1067
 msgid "Reset Database"
 msgstr "Återställ databas"
 
@@ -3969,7 +3813,7 @@ msgstr "Snooza 30 min"
 msgid "1h Snooze"
 msgstr "Snooza 1 tim"
 
-#: src/Utils/TaskUtils.vala:149 src/Utils/TaskUtils.vala:153
+#: src/Utils/TaskUtils.vala:153
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr "En uppgift med deluppgifter kan inte bli en deluppgift i Google Tasks"
 
@@ -4185,6 +4029,11 @@ msgstr "Sök bland slutförda uppgifter"
 msgid "Reschedule"
 msgstr "Schemalägg om"
 
+#: src/Views/Scheduled/ScheduledSection.vala:116
+#: src/Widgets/MultiSelectToolbar.vala:102
+msgid "More Actions"
+msgstr ""
+
 #: src/Views/Today.vala:868
 msgid "Me"
 msgstr "Jag"
@@ -4263,6 +4112,14 @@ msgstr "Certifikat (PEM, PKCS#12)"
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
 msgstr "Kunde inte läsa filen"
+
+#: src/Widgets/ColorPickerRow.vala:108
+msgid "Custom Color…"
+msgstr "Anpassad färg…"
+
+#: src/Widgets/ColorPickerRow.vala:178
+msgid "Custom Color"
+msgstr "Anpassad färg"
 
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:130 src/Widgets/SubItems.vala:94
@@ -4348,142 +4205,177 @@ msgstr ""
 "Detta inaktiverar SSL-validering och utsätter dig för angrepp.\n"
 "Fortsätt på egen risk"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:48
-msgid "Task uncompleted"
-msgstr "Uppgiften är inte längre slutförd"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:52
-msgid "Task moved to project"
-msgstr "Uppgiften har flyttats till projektet"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:53
 #: src/Widgets/ItemChangeHistoryRow.vala:156
 msgid "Unknown project"
 msgstr "Okänt projekt"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:56
-msgid "Unknown"
-msgstr "Okänd"
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+#, c-format
+msgid "Created in %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:59
+#: src/Widgets/ItemChangeHistoryRow.vala:169
+msgid "Created"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+#, c-format
+msgid "%s the task"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:177
+msgid "Reopened"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+#, c-format
+msgid "Edited the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:182
+msgid "title"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:187
+msgid "description"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:192
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+#, c-format
+msgid "Changed the %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+#, c-format
+msgid "Made the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:201
+msgid "repeat"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:203
+#, c-format
+msgid "Stopped the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+#, c-format
+msgid "Changed how the task %s"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:205
+msgid "repeats"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:208
+msgid "due date"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:217
+msgid "priority"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:221
+msgid "Pinned"
+msgstr ""
+
+#: src/Widgets/ItemChangeHistoryRow.vala:222
+msgid "Unpinned"
+msgstr ""
+
 #: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
 msgstr "Okänt avsnitt"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:63
-msgid "Task moved to"
-msgstr "Uppgiften har flyttats till"
+#: src/Widgets/ItemChangeHistoryRow.vala:245
+msgid "No longer a subtask"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See more"
-msgstr "Visa mer"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+#, c-format
+msgid "Made a subtask of %s"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:199
-msgid "See less"
-msgstr "Visa mindre"
+#: src/Widgets/ItemChangeHistoryRow.vala:249
+msgid "Unknown task"
+msgstr "Okänd uppgift"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:276
+#: src/Widgets/ItemChangeHistoryRow.vala:345
+msgid "No deadline"
+msgstr "Inget sista datum"
+
+#: src/Widgets/ItemChangeHistoryRow.vala:359
+msgid "No labels"
+msgstr "Inga etiketter"
+
 #: src/Widgets/ItemChangeHistoryRow.vala:406
 #: src/Widgets/ItemChangeHistoryRow.vala:416
 msgid "Empty"
 msgstr "Tomt"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:290
-msgid "No priority"
-msgstr "Ingen prioritet"
+#: src/Widgets/ItemChangeHistoryRow.vala:426
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show All"
+msgstr ""
 
-#: src/Widgets/ItemChangeHistoryRow.vala:298
-#: src/Widgets/ItemChangeHistoryRow.vala:359
-msgid "No labels"
-msgstr "Inga etiketter"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:303
-msgid "Not pinned"
-msgstr "Inte fäst"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Active"
-msgstr "Fäst: Aktiv"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:304
-#: src/Widgets/ItemChangeHistoryRow.vala:305
-msgid "Pin: Inactive"
-msgstr "Fäst: Inaktiv"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:308
-#: src/Widgets/ItemChangeHistoryRow.vala:345
-msgid "No deadline"
-msgstr "Inget sista datum"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:319
-msgid "No parent"
-msgstr "Ingen överordnad uppgift"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:322
-#: src/Widgets/ItemChangeHistoryRow.vala:326
-#: src/Widgets/ItemChangeHistoryRow.vala:249
-msgid "Unknown task"
-msgstr "Okänd uppgift"
+#: src/Widgets/ItemChangeHistoryRow.vala:453
+msgid "Show Less"
+msgstr ""
 
 #: src/Widgets/ItemDetailCompleted.vala:74
 msgid "Completed At"
 msgstr "Slutförd den"
 
-#: src/Widgets/MultiSelectToolbar.vala:80
 #: src/Widgets/MultiSelectToolbar.vala:82
 msgid "Move to Project"
 msgstr "Flytta till projekt"
 
-#: src/Widgets/MultiSelectToolbar.vala:342
 #: src/Widgets/MultiSelectToolbar.vala:345
-#: src/Widgets/MultiSelectToolbar.vala:346
 msgid "Mark as Completed"
 msgstr "Markera som slutförd"
 
-#: src/Widgets/MultiSelectToolbar.vala:382
 #: src/Widgets/MultiSelectToolbar.vala:385
-#: src/Widgets/MultiSelectToolbar.vala:386
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d uppgift kopierad till urklipp"
 msgstr[1] "%d uppgifter kopierade till urklipp"
 
-#: src/Widgets/MultiSelectToolbar.vala:442
 #: src/Widgets/MultiSelectToolbar.vala:445
-#: src/Widgets/MultiSelectToolbar.vala:446
 msgid "Delete To-Do"
 msgstr "Ta bort att göra-post"
 
-#: src/Widgets/MultiSelectToolbar.vala:443
 #: src/Widgets/MultiSelectToolbar.vala:446
-#: src/Widgets/MultiSelectToolbar.vala:447
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Är du säker på att du vill ta bort den här att göra-posten?"
 
-#: src/Widgets/MultiSelectToolbar.vala:446
 #: src/Widgets/MultiSelectToolbar.vala:449
-#: src/Widgets/MultiSelectToolbar.vala:450
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "Ta bort %d att göra-post"
 msgstr[1] "Ta bort %d att göra-poster"
 
-#: src/Widgets/MultiSelectToolbar.vala:452
 #: src/Widgets/MultiSelectToolbar.vala:455
-#: src/Widgets/MultiSelectToolbar.vala:456
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "Är du säker på att du vill ta bort den här %d att göra-posten?"
 msgstr[1] "Är du säker på att du vill ta bort dessa %d att göra-poster?"
 
-#: src/Widgets/MultiSelectToolbar.vala:567
 #: src/Widgets/MultiSelectToolbar.vala:588
-#: src/Widgets/MultiSelectToolbar.vala:589
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4514,7 +4406,6 @@ msgstr "Stäng"
 msgid "No tasks scheduled"
 msgstr "Inga uppgifter är schemalagda"
 
-#: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
 #: src/Widgets/ProjectItemRow.vala:154 src/Widgets/SectionItemRow.vala:186
 msgid "Unarchive"
 msgstr "Ta ur arkivet"
@@ -4754,172 +4645,47 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Öppna föregående projekt"
 
-#: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
-#: src/Dialogs/ProjectPicker.vala:307
-msgid "Current"
-msgstr "Nuvarande"
+#~ msgid "Added at"
+#~ msgstr "Tillagd"
 
-#: src/Dialogs/ProjectPicker.vala:235
-#, c-format
-msgid "%d section"
-msgid_plural "%d sections"
-msgstr[0] "%d sektion"
-msgstr[1] "%d sektioner"
+#~ msgid "Not available"
+#~ msgstr "Inte tillgängligt"
 
-#: src/Widgets/ColorPickerRow.vala:108
-msgid "Custom Color…"
-msgstr "Anpassad färg…"
+#~ msgid "Updated at"
+#~ msgstr "Uppdaterad"
 
-#: src/Widgets/ColorPickerRow.vala:178
-msgid "Custom Color"
-msgstr "Anpassad färg"
+#~ msgid "Task uncompleted"
+#~ msgstr "Uppgiften är inte längre slutförd"
 
-#: src/Dialogs/ItemChangeHistory.vala:127
-#, c-format
-msgid "Created %s"
-msgstr ""
+#~ msgid "Task moved to project"
+#~ msgstr "Uppgiften har flyttats till projektet"
 
-#: src/Dialogs/ItemChangeHistory.vala:130
-#, c-format
-msgid "Updated %s"
-msgstr ""
+#~ msgid "Unknown"
+#~ msgstr "Okänd"
 
-#: src/Dialogs/ItemChangeHistory.vala:133
-#, c-format
-msgid "%d change"
-msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+#~ msgid "Task moved to"
+#~ msgstr "Uppgiften har flyttats till"
 
-#: src/Dialogs/ItemChangeHistory.vala:158
-msgid "All"
-msgstr ""
+#~ msgid "See more"
+#~ msgstr "Visa mer"
 
-#: src/Dialogs/ItemChangeHistory.vala:159
-msgid "Dates"
-msgstr ""
+#~ msgid "See less"
+#~ msgstr "Visa mindre"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-#, c-format
-msgid "Created in %s"
-msgstr ""
+#~ msgid "No priority"
+#~ msgstr "Ingen prioritet"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:169
-msgid "Created"
-msgstr ""
+#~ msgid "Not pinned"
+#~ msgstr "Inte fäst"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:176
-#: src/Widgets/ItemChangeHistoryRow.vala:177
-#: src/Widgets/ItemChangeHistoryRow.vala:221
-#: src/Widgets/ItemChangeHistoryRow.vala:222
-#, c-format
-msgid "%s the task"
-msgstr ""
+#~ msgid "Pin: Active"
+#~ msgstr "Fäst: Aktiv"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:177
-msgid "Reopened"
-msgstr ""
+#~ msgid "Pin: Inactive"
+#~ msgstr "Fäst: Inaktiv"
 
-#: src/Widgets/ItemChangeHistoryRow.vala:182
-#: src/Widgets/ItemChangeHistoryRow.vala:187
-#, c-format
-msgid "Edited the %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:182
-msgid "title"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:187
-msgid "description"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:192
-#: src/Widgets/ItemChangeHistoryRow.vala:208
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-#: src/Widgets/ItemChangeHistoryRow.vala:217
-#, c-format
-msgid "Changed the %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:201
-#, c-format
-msgid "Made the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:201
-msgid "repeat"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:203
-#, c-format
-msgid "Stopped the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:205
-#, c-format
-msgid "Changed how the task %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:205
-msgid "repeats"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:208
-msgid "due date"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-msgid "deadline"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:217
-msgid "priority"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:221
-msgid "Pinned"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:222
-msgid "Unpinned"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:245
-msgid "No longer a subtask"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:249
-#, c-format
-msgid "Made a subtask of %s"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:426
-#: src/Widgets/ItemChangeHistoryRow.vala:453
-msgid "Show All"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:453
-msgid "Show Less"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Backup.vala:481
-msgid "Backup Actions"
-msgstr ""
-
-#: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
-msgid "Task Actions"
-msgstr ""
-
-#: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
-#: src/Widgets/SectionItemRow.vala:86
-msgid "Section Actions"
-msgstr ""
-
-#: src/Views/Scheduled/ScheduledSection.vala:116
-#: src/Widgets/MultiSelectToolbar.vala:102
-msgid "More Actions"
-msgstr ""
+#~ msgid "No parent"
+#~ msgstr "Ingen överordnad uppgift"
 
 #, c-format
 #~ msgid "Processing task %d of %d"
