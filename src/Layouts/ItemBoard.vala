@@ -508,7 +508,10 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             } else {
                 select_revealer.reveal_child = false;
                 checked_button.sensitive = true;
-                select_checkbutton.active = false;
+                if (select_checkbutton.active) {
+                    select_checkbutton.active = false;
+                    select_row (false);
+                }
             }
         })] = Services.EventBus.get_default ();
 

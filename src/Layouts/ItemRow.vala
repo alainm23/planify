@@ -637,7 +637,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     build_drag_and_drop ();
                 }
 
-                select_checkbutton.active = false;
+                if (select_checkbutton.active) {
+                    select_checkbutton.active = false;
+                    select_row (false);
+                }
             }
         })] = Services.EventBus.get_default ();
 
