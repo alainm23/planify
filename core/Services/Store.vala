@@ -300,20 +300,15 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    public Gee.ArrayList<Objects.Source> get_sources_in_order () {
+        var return_value = new Gee.ArrayList<Objects.Source> ();
+        return_value.add_all (sources);
+        return_value.sort ((a, b) => a.child_order - b.child_order);
+        return return_value;
+    }
+
     public Objects.Source? get_default_source () {
-        var visible_sources = new Gee.ArrayList<Objects.Source> ();
-        
-        foreach (var source in sources) {
-            if (source.is_visible) {
-                visible_sources.add (source);
-            }
-        }
-        
-        visible_sources.sort ((a, b) => {
-            return a.child_order - b.child_order;
-        });
-        
-        return visible_sources.size > 0 ? visible_sources[0] : null;
+        return get_sources_in_order ().first_match ((source) => source.is_visible);
     }
 
     public bool source_todoist_exists (string email) {
@@ -406,54 +401,58 @@ public class Services.Store : GLib.Object {
      * restart, while the sidebar showed the new one.
      *
      * Matches what the sidebar actually shows, so callers that address projects by position agree
-     * with what the user sees. That is two conditions, not one: Layouts.SidebarSourceRow's
-     * add_row_project () decides which rows are built, and Layouts.ProjectRow then keeps the
-     * designated inbox hidden (main_revealer.reveal_child = !project.is_inbox_project), so a row
-     * existing in the sidebar's list box does not mean it is visible. The alphabetical mode is the
-     * same as projects_sort_func (); custom order ignores the projects-ordered direction exactly as
-     * the sidebar does, which installs no sort function at all in that mode. Subprojects are
-     * excluded because they are rendered nested inside their parent, not as siblings in this list.
+     * with what the user sees: Layouts.ProjectRow hides the designated inbox, and subprojects are
+     * nested inside their parent.
      */
     public Gee.ArrayList<Objects.Project> get_projects_display_order () {
         Gee.ArrayList<Objects.Project> return_value = new Gee.ArrayList<Objects.Project> ();
 
-        var visible_sources = new Gee.ArrayList<Objects.Source> ();
-        foreach (var source in sources) {
-            if (source.is_visible) {
-                visible_sources.add (source);
+        foreach (var source in get_sources_in_order ()) {
+            if (!source.is_visible) {
+                continue;
             }
-        }
 
-        visible_sources.sort ((a, b) => {
-            return a.child_order - b.child_order;
-        });
-
-        bool alphabetically = Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1;
-        int ordered = Services.Settings.get_default ().settings.get_enum ("projects-ordered");
-
-        foreach (var source in visible_sources) {
-            var source_projects = new Gee.ArrayList<Objects.Project> ();
-
-            foreach (var project in get_projects_by_source (source.id)) {
-                if (project.parent_id == "" && !project.is_archived && !project.is_inbox_project) {
-                    source_projects.add (project);
+            foreach (var project in get_projects_in_order (source.id)) {
+                if (!project.is_inbox_project) {
+                    return_value.add (project);
                 }
             }
-
-            if (alphabetically) {
-                source_projects.sort ((a, b) => {
-                    return ordered == 0 ? b.name.collate (a.name) : a.name.collate (b.name);
-                });
-            } else {
-                source_projects.sort ((a, b) => {
-                    return a.child_order - b.child_order;
-                });
-            }
-
-            return_value.add_all (source_projects);
         }
 
         return return_value;
+    }
+
+    public Gee.ArrayList<Objects.Project> get_projects_in_order (string source_id, string parent_id = "") {
+        var settings = Services.Settings.get_default ().settings;
+        var return_value = new Gee.ArrayList<Objects.Project> ();
+        foreach (var project in get_projects_by_source (source_id)) {
+            if (project.parent_id == parent_id && !project.is_archived) {
+                return_value.add (project);
+            }
+        }
+
+        if (parent_id == "" && settings.get_enum ("projects-sort-by") == 1) {
+            bool reverse = settings.get_enum ("projects-ordered") == 0;
+            return_value.sort ((a, b) => reverse ? b.name.collate (a.name) : a.name.collate (b.name));
+        } else {
+            return_value.sort ((a, b) => a.child_order - b.child_order);
+        }
+
+        return return_value;
+    }
+
+    public void place_project (Objects.Project project, Objects.Project? target = null, bool after = false) {
+        var siblings = get_projects_in_order (project.source_id, project.parent_id);
+        siblings.remove (project);
+        int index = target != null ? siblings.index_of (target) : -1;
+        siblings.insert (index < 0 ? siblings.size : index + (after ? 1 : 0), project);
+
+        for (int i = 0; i < siblings.size; i++) {
+            if (siblings[i].child_order != i) {
+                siblings[i].child_order = i;
+                update_project (siblings[i]);
+            }
+        }
     }
 
     private void forget_items (Gee.Collection<Objects.Item> removed) {
