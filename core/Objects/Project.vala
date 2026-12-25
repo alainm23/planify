@@ -171,14 +171,6 @@ public class Objects.Project : Objects.BaseObject {
         }
     }
 
-    Gee.ArrayList<Objects.Section> _sections_archived;
-    public Gee.ArrayList<Objects.Section> sections_archived {
-        get {
-            _sections_archived = Services.Store.instance ().get_sections_archived_by_project (this);
-            return _sections_archived;
-        }
-    }
-
     Gee.ArrayList<Objects.Item> _items;
     public Gee.ArrayList<Objects.Item> items {
         get {

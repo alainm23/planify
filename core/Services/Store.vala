@@ -531,10 +531,8 @@ public class Services.Store : GLib.Object {
             }
 
             if (project.is_archived) {
-                project.archived ();
                 project_archived (project);
             } else {
-                project.unarchived ();
                 project_unarchived (project);
             }
         }
@@ -721,10 +719,8 @@ public class Services.Store : GLib.Object {
             }
 
             if (section.is_archived) {
-                section.archived ();
                 section_archived (section);
             } else {
-                section.unarchived ();
                 section_unarchived (section);
             }
         }
@@ -735,19 +731,6 @@ public class Services.Store : GLib.Object {
         lock (_sections) {
             foreach (var section in sections) {
                 if (section.project_id == project.id) {
-                    return_value.add (section);
-                }
-            }
-        }
-
-        return return_value;
-    }
-
-    public Gee.ArrayList<Objects.Section> get_sections_archived_by_project (Objects.Project project) {
-        Gee.ArrayList<Objects.Section> return_value = new Gee.ArrayList<Objects.Section> ();
-        lock (_sections) {
-            foreach (var section in sections) {
-                if (section.project_id == project.id && section.was_archived ()) {
                     return_value.add (section);
                 }
             }
@@ -1034,10 +1017,8 @@ public class Services.Store : GLib.Object {
 
     public void archive_item (Objects.Item item, bool is_archived) {
         if (is_archived) {
-            item.archived ();
             item_archived (item);
         } else {
-            item.unarchived ();
             item_unarchived (item);
         }
 

@@ -159,26 +159,8 @@ public class Widgets.SectionItemRow : Gtk.ListBoxRow {
             });
         }
 
-        if (widget_type == "menu") {
-            signal_map[section.unarchived.connect (() => {
-                hide_destroy ();
-            })] = section;
-        }
-
-        section.deleted.connect (() => {
-            hide_destroy ();
-        });
-
         destroy.connect (() => {
             clean_up ();
-        });
-    }
-
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
         });
     }
 
