@@ -375,7 +375,8 @@ public class Widgets.TaskEditor : GLib.Object {
             title_view.set_text (item.content);
         }
 
-        if (markdown_editor != null) {
+        // Setting the same text again would move the cursor.
+        if (markdown_editor != null && description != item.description) {
             markdown_editor.set_text (item.description);
         }
 
