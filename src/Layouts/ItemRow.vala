@@ -21,13 +21,8 @@
 
 public class Layouts.ItemRow : Layouts.ItemBase {
     public bool is_project_view { get; construct; }
-    public Models.TaskRow task_row { get; construct set; }
 
     private const int SUBTASK_INDENT = 30;
-    private const uint REVEAL_DURATION = 250;
-
-    private uint quiet_id = 0;
-    private int quiet_frames = 0;
 
     private Gtk.Revealer checked_button_revealer;
     private Widgets.TaskEditor? editor = null;
@@ -47,13 +42,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.Revealer detail_revealer;
     public Adw.Bin itemrow_box;
 
-    private Widgets.LabelsSummary labels_summary;
     private Gtk.Revealer show_subtasks_revealer;
     private Gtk.Revealer add_subtasks_button_revealer;
 
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
-    private Layouts.TaskDrag drag;
 
     bool _edit = false;
     public bool edit {
@@ -152,11 +145,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             return _is_loading;
         }
     }
-
-    public bool drag_enabled { get; set; default = true; }
-    // Off in views that span projects: they can reparent by dropping onto a row, but a manual
-    // order across projects means nothing.
-    private bool reorder_enabled = true;
 
     public ItemRow (Models.TaskRow task_row, bool is_project_view = true) {
         Object (
@@ -408,92 +396,30 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             hide_when_closed (revealer);
         }
 
-        drag = new Layouts.TaskDrag (this);
         connect_signals ();
         show_task ();
-
-        signals_map[realize.connect (join_view)] = this;
     }
 
-    private void show_task () {
-        sensitive = item.sensitive;
-        update_request ();
+    protected override void show_task () {
+        base.show_task ();
         show_collapsed ();
         check_hide_subtask_button ();
-        connect_item_signals ();
-
         update_depth ();
-        join_view ();
     }
 
-    private void join_view () {
+    protected override void join_view () {
+        base.join_view ();
         var event_bus = Services.EventBus.get_default ();
-        set_selecting (event_bus.multi_select_active_in (this));
-        show_selected ();
         set_css_class (itemrow_box, "dimmed", !edit && event_bus.item_edit_active && event_bus.is_dim_target (this));
     }
 
-    private void show_selected () {
-        select_checkbutton.active = task_row.selected;
-        base.select_row (task_row.selected);
-    }
-
-    protected override void set_selecting (bool selecting) {
-        base.set_selecting (selecting);
-        if (selecting) {
-            show_selected ();
-        }
-
-        update_drag_and_drop ();
-    }
-
-    // Has to stay the same row, also when it is scrolled out of view.
-    public bool is_busy {
-        get {
-            return edit || is_completing || itemrow_box.has_css_class ("drop-begin");
-        }
-    }
-
-    public bool can_rebind () {
-        return !is_busy &&
-            !menu_open &&
-            (get_state_flags () & Gtk.StateFlags.FOCUS_WITHIN) == 0;
-    }
-
-    public void unbind () {
-        disconnect_all (item_signals);
-    }
-
-    public void rebind (Models.TaskRow new_row) {
+    public override void rebind (Models.TaskRow new_row) {
         unbind ();
         drop_editor ();
-        drop_menu ();
-        begin_quiet ();
-
-        task_row = new_row;
-        item = new_row.item;
-
-        main_revealer.reveal_child = true;
-        motion_top_revealer.reveal_child = false;
-        repeat_revealer.reveal_child = false;
-        itemrow_box.remove_css_class ("duplicated");
-        content_label.remove_css_class ("dimmed");
-        due_label.remove_css_class ("date-updated");
-        labels_summary.rebind (item);
-
-        show_task ();
-        end_quiet ();
-
-        // The focus can't move while the list changes.
-        if (item.just_duplicated) {
-            Idle.add (() => {
-                flash_if_duplicated ();
-                return GLib.Source.REMOVE;
-            });
-        }
+        base.rebind (new_row);
     }
 
-    private Gtk.Revealer[] revealers () {
+    protected override Gtk.Revealer[] revealers () {
         return {
             main_revealer, motion_top_revealer, checked_button_revealer, due_box_revealer, repeat_revealer,
             description_image_revealer, reminder_revealer, deadline_revealer, project_name_label_revealer,
@@ -501,33 +427,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         };
     }
 
-    private void begin_quiet () {
-        checked_button.add_css_class ("rebinding");
-        hide_subtask_button.add_css_class ("rebinding");
-        foreach (var revealer in revealers ()) {
-            revealer.transition_duration = 0;
-        }
-    }
-
-    private void end_quiet () {
-        foreach (var revealer in revealers ()) {
-            revealer.transition_duration = REVEAL_DURATION;
-        }
-
-        // The new style is only looked up in the next frame.
-        quiet_frames = 2;
-        if (quiet_id == 0) {
-            quiet_id = add_tick_callback (() => {
-                if (--quiet_frames > 0) {
-                    return GLib.Source.CONTINUE;
-                }
-
-                checked_button.remove_css_class ("rebinding");
-                hide_subtask_button.remove_css_class ("rebinding");
-                quiet_id = 0;
-                return GLib.Source.REMOVE;
-            });
-        }
+    protected override void set_quiet (bool quiet) {
+        base.set_quiet (quiet);
+        set_css_class (hide_subtask_button, "rebinding", quiet);
     }
 
     private void drop_editor () {
@@ -552,20 +454,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         margin_start = (int) task_row.depth * SUBTASK_INDENT;
     }
 
-    public override void select_row (bool active) {
-        base.select_row (active);
-        task_row.selected = active;
-    }
-
-    protected override Gtk.Widget frame {
+    public override Gtk.Widget frame {
         get {
             return itemrow_box;
-        }
-    }
-
-    protected override bool editing {
-        get {
-            return edit;
         }
     }
 
@@ -687,12 +578,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         item_signals[task_row.notify["depth"].connect (update_depth)] = task_row;
         item_signals[task_row.notify["has-subtasks"].connect (check_hide_subtask_button)] = task_row;
-        item_signals[task_row.notify["selected"].connect (show_selected)] = task_row;
-        item_signals[item.updated.connect ((update_id) => {
-            if (update_id != this.update_id) {
-                update_request ();
-            }
-        })] = item;
     }
 
     private void ensure_editor () {
@@ -750,12 +635,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
     }
 
-    public override bool can_reorder {
-        get {
-            return drag_enabled && reorder_enabled;
-        }
-    }
-
     public override void open_details () {
         if (one_at_a_time () &&
             Services.EventBus.get_default ().item_edit_active) {
@@ -771,11 +650,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             return !item.project.is_deck &&
                 !(item.project.source_type == SourceType.GOOGLE_TASKS && item.has_parent);
         }
-    }
-
-    protected override void shift (int step) {
-        Utils.TaskUtils.move_by (item, step);
-        Services.EventBus.get_default ().item_reordered (this, item);
     }
 
     private void return_focus_to_row () {
@@ -964,49 +838,10 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         Services.EventBus.get_default ().send_toast (toast);
     }
 
-    /**
-     * Keeps dragging and dropping onto a row (to make a subtask) but removes the targets for
-     * reordering.
-     */
-    public void disable_reorder () {
-        reorder_enabled = false;
-        update_drag_and_drop ();
-    }
-
-    public void disable_drag_and_drop () {
-        drag_enabled = false;
-        update_drag_and_drop ();
-    }
-
-    private void update_drag_and_drop () {
-        bool enabled = drag_enabled && !item.checked;
-        drag.update (enabled && !edit && !select_revealer.reveal_child, enabled, enabled && reorder_enabled);
-    }
-
-    public void drag_begin () {
-        itemrow_box.add_css_class ("drop-begin");
-        main_revealer.reveal_child = false;
-        Services.EventBus.get_default ().drag_started_from (this, item.project_id);
-    }
-
-    public void drag_end () {
-        itemrow_box.remove_css_class ("drop-begin");
-        main_revealer.reveal_child = item.show_item;
-        Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
-    }
-
     public override void clean_up () {
         base.clean_up ();
 
-        if (quiet_id != 0) {
-            remove_tick_callback (quiet_id);
-            quiet_id = 0;
-        }
-
         release_attention ();
-        if (itemrow_box.has_css_class ("drop-begin")) {
-            drag_end ();
-        }
 
         if (editor != null) {
             editor.clean_up ();

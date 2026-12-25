@@ -25,6 +25,8 @@ public class Widgets.TaskPage : Adw.Bin {
     public bool one_project { get; construct; default = true; }
     public bool drag_enabled { get; set; default = true; }
 
+    public bool cards { get; construct; default = false; }
+
     public Gtk.Box header { get; private set; }
     public Gtk.Box footer { get; private set; }
     public Adw.StatusPage placeholder { get; private set; }
@@ -35,13 +37,18 @@ public class Widgets.TaskPage : Adw.Bin {
     private Gtk.Stack stack;
     private Gtk.ListItem? header_item = null;
 
-    private GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> spares =
-        new GLib.HashTable<Gtk.ListItem, Layouts.ItemRow> (GLib.direct_hash, GLib.direct_equal);
+    private GLib.HashTable<Gtk.ListItem, Layouts.ItemBase> spares =
+        new GLib.HashTable<Gtk.ListItem, Layouts.ItemBase> (GLib.direct_hash, GLib.direct_equal);
 
-    private Gee.HashMap<Models.TaskRow, Layouts.ItemRow> kept = new Gee.HashMap<Models.TaskRow, Layouts.ItemRow> ();
+    private Gee.HashMap<Models.TaskRow, Layouts.ItemBase> kept = new Gee.HashMap<Models.TaskRow, Layouts.ItemBase> ();
     private Gtk.Widget? kept_focus = null;
 
-    private const int ROW_HEIGHT = 30;
+    private int row_height {
+        get {
+            return cards ? 48 : 30;
+        }
+    }
+
     private const int64 BUILD_BUDGET = 8 * GLib.TimeSpan.MILLISECOND;
 
     private Gee.ArrayList<Gtk.ListItem> pending = new Gee.ArrayList<Gtk.ListItem> ();
@@ -71,6 +78,10 @@ public class Widgets.TaskPage : Adw.Bin {
 
     public TaskPage (Models.TaskList tasks, bool one_project = true) {
         Object (tasks: tasks, one_project: one_project);
+    }
+
+    public TaskPage.for_cards (Models.TaskList tasks) {
+        Object (tasks: tasks, cards: true);
     }
 
     construct {
@@ -162,7 +173,7 @@ public class Widgets.TaskPage : Adw.Bin {
             placeholder_box.start_widget = header;
         }
 
-        header.margin_bottom = empty ? 0 : 12;
+        header.margin_bottom = empty || cards ? 0 : 12;
         stack.visible_child_name = empty ? "placeholder" : "list";
     }
 
@@ -185,7 +196,7 @@ public class Widgets.TaskPage : Adw.Bin {
             return;
         }
 
-        var row = (focus as Layouts.ItemRow) ?? (Layouts.ItemRow?) focus.get_ancestor (typeof (Layouts.ItemRow));
+        var row = (focus as Layouts.ItemBase) ?? (Layouts.ItemBase?) focus.get_ancestor (typeof (Layouts.ItemBase));
         if (row == null || row.task_row == null) {
             return;
         }
@@ -196,7 +207,7 @@ public class Widgets.TaskPage : Adw.Bin {
         }
     }
 
-    private void keep_row (Gtk.ListItem list_item, Layouts.ItemRow row) {
+    private void keep_row (Gtk.ListItem list_item, Layouts.ItemBase row) {
         Gtk.Root? root = get_root ();
         Gtk.Widget? focus = root != null ? root.get_focus () : null;
         if (focus != null && (focus == row || focus.is_ancestor (row))) {
@@ -208,7 +219,7 @@ public class Widgets.TaskPage : Adw.Bin {
     }
 
     private void drop_kept (Models.TaskRow kept_row) {
-        Layouts.ItemRow row;
+        Layouts.ItemBase row;
         kept.unset (kept_row, out row);
         if (kept_focus != null && (kept_focus == row || kept_focus.is_ancestor (row))) {
             kept_focus = null;
@@ -238,7 +249,7 @@ public class Widgets.TaskPage : Adw.Bin {
         var row = list_item.item as Models.TaskRow;
         var spare = spares.take (list_item);
         if (row != null && kept.has_key (row)) {
-            Layouts.ItemRow kept_row;
+            Layouts.ItemBase kept_row;
             kept.unset (row, out kept_row);
             list_item.child = kept_row;
             Idle.add (restore_focus);
@@ -272,7 +283,7 @@ public class Widgets.TaskPage : Adw.Bin {
         }
 
         if (build_id == 0) {
-            build_now = rows_on_screen ();
+            build_now = cards && !get_mapped () ? 0 : rows_on_screen ();
         }
 
         if (row.part != Models.TaskRow.Part.TASK || build_now > 0) {
@@ -280,7 +291,7 @@ public class Widgets.TaskPage : Adw.Bin {
             list_item.child = create_row (row);
         } else {
             list_item.child = new Adw.Bin () {
-                height_request = ROW_HEIGHT
+                height_request = row_height
             };
             pending.add (list_item);
         }
@@ -290,10 +301,10 @@ public class Widgets.TaskPage : Adw.Bin {
 
     private int rows_on_screen () {
         Gtk.Root? root = get_root ();
-        return (root != null ? ((Gtk.Widget) root).get_height () : 0) / ROW_HEIGHT + 4;
+        return (root != null ? ((Gtk.Widget) root).get_height () : 0) / row_height + 4;
     }
 
-    private void queue_build () {
+    public void queue_build () {
         frames_left = 3;
 
         if (build_id == 0) {
@@ -304,6 +315,7 @@ public class Widgets.TaskPage : Adw.Bin {
     private bool build_pending () {
         int64 end = GLib.get_monotonic_time () + BUILD_BUDGET;
         int height = list_view.get_height ();
+        float sideways = distance_sideways ();
         bool again = --frames_left > 0;
         build_now = 0;
 
@@ -314,6 +326,7 @@ public class Widgets.TaskPage : Adw.Bin {
             }
 
             float distance = float.max (bounds.origin.y - height, 0 - (bounds.origin.y + bounds.size.height));
+            distance = float.max (distance, sideways);
             if (distance <= 0 || (distance < height && GLib.get_monotonic_time () < end)) {
                 build (list_item);
             } else if (distance < height) {
@@ -329,6 +342,16 @@ public class Widgets.TaskPage : Adw.Bin {
         return GLib.Source.REMOVE;
     }
 
+    private float distance_sideways () {
+        var root = get_root () as Gtk.Widget;
+        var bounds = Graphene.Rect.zero ();
+        if (root == null || !compute_bounds (root, out bounds)) {
+            return 0;
+        }
+
+        return float.max (bounds.origin.x - root.get_width (), 0 - (bounds.origin.x + bounds.size.width));
+    }
+
     private void build (Gtk.ListItem list_item) {
         pending.remove (list_item);
         list_item.child = create_row ((Models.TaskRow) list_item.item);
@@ -336,7 +359,7 @@ public class Widgets.TaskPage : Adw.Bin {
 
     private void unbind_row (GLib.Object object) {
         var list_item = (Gtk.ListItem) object;
-        var row = list_item.child as Layouts.ItemRow;
+        var row = list_item.child as Layouts.ItemBase;
         if (row != null && row.can_rebind ()) {
             spares[list_item] = row;
             row.unbind ();
@@ -368,8 +391,8 @@ public class Widgets.TaskPage : Adw.Bin {
 
         list_item.child = null;
 
-        if (row is Layouts.ItemRow) {
-            ((Layouts.ItemRow) row).clean_up ();
+        if (row is Layouts.ItemBase) {
+            ((Layouts.ItemBase) row).clean_up ();
         } else if (row is Layouts.SectionRow) {
             ((Layouts.SectionRow) row).clean_up ();
         } else if (row is Layouts.SectionFooter) {
@@ -394,6 +417,12 @@ public class Widgets.TaskPage : Adw.Bin {
 
         if (row.part == Models.TaskRow.Part.FOOTER) {
             return new Layouts.SectionFooter ((Objects.Section) row.group);
+        }
+
+        if (cards) {
+            return new Layouts.ItemBoard (row) {
+                margin_end = 6
+            };
         }
 
         var item_row = new Layouts.ItemRow (row, one_project) {

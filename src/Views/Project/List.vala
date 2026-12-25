@@ -158,15 +158,7 @@ public class Views.List : Adw.Bin {
     }
 
     public Gee.ArrayList<Models.TaskRow> open_rows () {
-        var rows = new Gee.ArrayList<Models.TaskRow> ();
-        for (uint i = 0; i < tasks.get_n_items (); i++) {
-            var row = (Models.TaskRow) tasks.get_item (i);
-            if (row.item != null && !row.item.checked) {
-                rows.add (row);
-            }
-        }
-
-        return rows;
+        return tasks.open_rows ();
     }
 
     public bool focus_row (Models.TaskRow row) {

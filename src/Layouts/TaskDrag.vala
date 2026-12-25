@@ -19,7 +19,7 @@
 
 public class Layouts.TaskDrag : GLib.Object {
     // Not owned: the row keeps this object.
-    public unowned Layouts.ItemRow row { get; construct; }
+    public unowned Layouts.ItemBase row { get; construct; }
 
     private Gtk.DropControllerMotion? drop_motion_ctrl = null;
     private Gtk.DragSource? drag_source = null;
@@ -34,7 +34,7 @@ public class Layouts.TaskDrag : GLib.Object {
         }
     }
 
-    public TaskDrag (Layouts.ItemRow row) {
+    public TaskDrag (Layouts.ItemBase row) {
         Object (row: row);
     }
 
@@ -43,7 +43,7 @@ public class Layouts.TaskDrag : GLib.Object {
             if (can_drag) {
                 build_drag_source ();
             } else {
-                remove (row.itemrow_box, ref drag_source);
+                remove (row.frame, ref drag_source);
             }
         }
 
@@ -52,8 +52,8 @@ public class Layouts.TaskDrag : GLib.Object {
                 build_drop_target ();
                 build_drop_magic_button_target ();
             } else {
-                remove (row.itemrow_box, ref drop_target);
-                remove (row.itemrow_box, ref drop_magic_button_target);
+                remove (row.frame, ref drop_target);
+                remove (row.frame, ref drop_magic_button_target);
             }
         }
 
@@ -89,14 +89,14 @@ public class Layouts.TaskDrag : GLib.Object {
                     return;
                 }
 
-                if (value.dup_object () is Layouts.ItemRow) {
-                    var picked_widget = (Layouts.ItemRow) value;
+                if (value.dup_object () is Layouts.ItemBase) {
+                    var picked_widget = (Layouts.ItemBase) value;
 
                     if (picked_widget.item.id == item.parent_id) {
                         return;
                     }
 
-                    row.motion_top_grid.height_request = picked_widget.itemrow_box.get_height ();
+                    row.motion_top_grid.height_request = picked_widget.frame.get_height ();
                     row.motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
                 } else if (value.dup_object () is Widgets.MagicButton) {
                     row.motion_top_grid.height_request = 30;
@@ -115,14 +115,17 @@ public class Layouts.TaskDrag : GLib.Object {
     private void build_drag_source () {
         drag_source = new Gtk.DragSource ();
         drag_source.set_actions (Gdk.DragAction.MOVE);
-        row.itemrow_box.add_controller (drag_source);
+        row.frame.add_controller (drag_source);
 
         drag_source.prepare.connect ((source, x, y) => {
-            return new Gdk.ContentProvider.for_value (row);
+            // Drop targets ask for the class of the row, not for ItemBase.
+            var value = Value (row.get_type ());
+            value.set_object (row);
+            return new Gdk.ContentProvider.for_value (value);
         });
 
         drag_source.drag_begin.connect ((source, drag) => {
-            var paintable = new Gtk.WidgetPaintable (row.itemrow_box);
+            var paintable = new Gtk.WidgetPaintable (row.frame);
             source.set_icon (paintable, 0, 0);
             row.drag_begin ();
         });
@@ -138,8 +141,8 @@ public class Layouts.TaskDrag : GLib.Object {
     }
 
     private void build_drop_target () {
-        drop_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
-        row.itemrow_box.add_controller (drop_target);
+        drop_target = new Gtk.DropTarget (row.get_type (), Gdk.DragAction.MOVE);
+        row.frame.add_controller (drop_target);
 
         drop_target.accept.connect ((drop) => {
             return !item.project.is_deck && ViewWindow.accepts_drop (drop_target, drop);
@@ -150,12 +153,11 @@ public class Layouts.TaskDrag : GLib.Object {
                 return false;
             }
 
-            var picked_widget = (Layouts.ItemRow) value;
+            var picked_widget = (Layouts.ItemBase) value;
             var picked_item = picked_widget.item;
             var target_item = item;
 
             Services.EventBus.get_default ().drag_items_end (item.project_id);
-            Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
 
             if (picked_widget == row) {
                 return false;
@@ -207,7 +209,7 @@ public class Layouts.TaskDrag : GLib.Object {
 
     private void build_drop_magic_button_target () {
         drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        row.itemrow_box.add_controller (drop_magic_button_target);
+        row.frame.add_controller (drop_magic_button_target);
         ViewWindow.accept_same_window (drop_magic_button_target);
 
         drop_magic_button_target.drop.connect ((value, x, y) => {
@@ -252,7 +254,7 @@ public class Layouts.TaskDrag : GLib.Object {
     }
 
     private void build_drop_order_target () {
-        drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
+        drop_order_target = new Gtk.DropTarget (row.get_type (), Gdk.DragAction.MOVE);
         row.motion_top_grid.add_controller (drop_order_target);
         ViewWindow.accept_same_window (drop_order_target);
         drop_order_target.drop.connect ((value, x, y) => {
@@ -260,7 +262,7 @@ public class Layouts.TaskDrag : GLib.Object {
                 return false;
             }
 
-            var picked_widget = (Layouts.ItemRow) value;
+            var picked_widget = (Layouts.ItemBase) value;
 
             picked_widget.drag_end ();
             row.drag_end ();
@@ -284,7 +286,6 @@ public class Layouts.TaskDrag : GLib.Object {
             }
 
             Utils.TaskUtils.move_before (picked_widget.item, item);
-            Services.EventBus.get_default ().item_reordered (row, picked_widget.item);
             return true;
         });
     }

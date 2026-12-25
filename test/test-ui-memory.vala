@@ -448,6 +448,31 @@ namespace PlanifyUITests {
         return text.str;
     }
 
+    private void check_dragged_type (Layouts.ItemBase row) {
+        var controllers = row.frame.observe_controllers ();
+        for (uint i = 0; i < controllers.get_n_items (); i++) {
+            var source = controllers.get_item (i) as Gtk.DragSource;
+            if (source != null) {
+                var content = source.prepare (0, 0);
+                assert_true (content.ref_formats ().contain_gtype (row.get_type ()));
+                return;
+            }
+        }
+
+        assert_not_reached ();
+    }
+
+    private void check_reuse (Gtk.Box box, Layouts.ItemBase reused, Layouts.ItemBase fresh) {
+        box.append (fresh);
+        assert_true (reused.can_rebind ());
+        reused.unbind ();
+        reused.rebind (fresh.task_row);
+        run_for (150);
+        assert_cmpstr (describe (reused), CompareOperator.EQ, describe (fresh));
+        box.remove (fresh);
+        fresh.clean_up ();
+    }
+
     private void test_reused_row_looks_like_a_new_one () {
         var busy_project = new Objects.Project ();
         busy_project.id = "ui-memory-reuse";
@@ -490,22 +515,20 @@ namespace PlanifyUITests {
         var reused = new Layouts.ItemRow (rows[0]);
         box.append (reused);
 
+        check_dragged_type (reused);
+
         reused.edit = true;
         run_for (300);
         reused.edit = false;
         window.set_focus (null);
         run_for (300);
 
+        var card = new Layouts.ItemBoard (rows[0]);
+        box.append (card);
+        check_dragged_type (card);
         foreach (int i in new int[] { 1, 0, 2, 3, 1, 2, 0 }) {
-            var fresh = new Layouts.ItemRow (rows[i]);
-            box.append (fresh);
-            assert_true (reused.can_rebind ());
-            reused.unbind ();
-            reused.rebind (rows[i]);
-            run_for (150);
-            assert_cmpstr (describe (reused), CompareOperator.EQ, describe (fresh));
-            box.remove (fresh);
-            fresh.clean_up ();
+            check_reuse (box, reused, new Layouts.ItemRow (rows[i]));
+            check_reuse (box, card, new Layouts.ItemBoard (rows[i]));
         }
 
         rows[0].item.content = "Renamed";
@@ -516,9 +539,13 @@ namespace PlanifyUITests {
 
         var tracked = new Gee.ArrayList<TrackedWidget> ();
         collect_all_widgets (reused, tracked);
+        collect_all_widgets (card, tracked);
         box.remove (reused);
+        box.remove (card);
         reused.clean_up ();
+        card.clean_up ();
         reused = null;
+        card = null;
         window.destroy ();
         assert_widgets_released (tracked);
         Services.Store.instance ().delete_project (busy_project);
@@ -619,7 +646,7 @@ namespace PlanifyUITests {
         window.destroy ();
 
         // Ordinary board cards still focus their row inside a Gtk.ListBox.
-        var row = new Layouts.ItemBoard (Services.Store.instance ().get_item ("ui-memory-task-1"));
+        var row = new Layouts.ItemBoard (task_row_of (Services.Store.instance ().get_item ("ui-memory-task-1")));
         var listbox = new Gtk.ListBox ();
         listbox.append (row);
         // A fixed size, like a board column: the natural size of a bare window can exceed a small

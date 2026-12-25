@@ -20,34 +20,13 @@
  */
 
 public class Widgets.ItemDetailSubtasks : Adw.Bin {
-    public Objects.Item item_parent { get; set; }
+    private Objects.Item item_parent;
+    private Models.TaskList? tasks = null;
+    private Widgets.ListBoxBinder? binder = null;
 
-    private Gtk.Revealer sub_tasks_header_revealer;
     private Gtk.ListBox listbox;
-    private Gtk.ListBox checked_listbox;
-    private Gtk.Button load_more_button;
-    private Gtk.Revealer load_more_button_revealer;
-    private Gtk.Revealer checked_revealer;
     private Gtk.Revealer main_revealer;
     public Widgets.LoadingButton add_button;
-
-    private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
-    public Gee.HashMap<string, Layouts.ItemBoard> items_map = new Gee.HashMap<string, Layouts.ItemBoard> ();
-    public Gee.HashMap<string, Layouts.ItemBoard> items_checked = new Gee.HashMap<string, Layouts.ItemBoard> ();
-
-    private Gee.ArrayList<Objects.Item> completed_items_list;
-    private int completed_page_index = 0;
-    private const int PAGE_SIZE = Constants.COMPLETED_PAGE_SIZE;
-    
-    public bool show_completed {
-        get {
-            if (Services.Settings.get_default ().settings.get_boolean ("always-show-completed-subtasks")) {
-                return true;
-            } else {
-                return item_parent.project.show_completed;
-            }
-        }
-    }
 
     public bool reveal_child {
         get {
@@ -73,6 +52,7 @@ public class Widgets.ItemDetailSubtasks : Adw.Bin {
             hexpand = true,
             halign = END
         };
+        add_button.clicked.connect (prepare_new_item);
 
         var sub_tasks_header = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
             margin_start = 9,
@@ -81,12 +61,6 @@ public class Widgets.ItemDetailSubtasks : Adw.Bin {
         sub_tasks_header.append (sub_tasks_title);
         sub_tasks_header.append (add_button);
 
-        sub_tasks_header_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = true,
-            child = sub_tasks_header
-        };
-
         listbox = new Gtk.ListBox () {
             valign = Gtk.Align.START,
             activate_on_single_click = true,
@@ -94,50 +68,16 @@ public class Widgets.ItemDetailSubtasks : Adw.Bin {
             hexpand = true,
             css_classes = { "listbox-background" },
             margin_start = 6,
-            margin_end = 9,
+            margin_end = 9
         };
-
         listbox.set_placeholder (get_placeholder ());
-
-        checked_listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            activate_on_single_click = true,
-            selection_mode = Gtk.SelectionMode.SINGLE,
-            hexpand = true,
-            css_classes = { "listbox-background" },
-            margin_start = 6,
-            margin_end = 12,
-        };
-
-        load_more_button = new Gtk.Button.with_label ("Cargar más") {
-            halign = START,
-            margin_start = 9
-        };
-        load_more_button.add_css_class ("flat");
-
-        load_more_button_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = load_more_button
-        };
-
-        var checked_listbox_container = new Gtk.Box (VERTICAL, 6);
-        checked_listbox_container.append (checked_listbox);
-        checked_listbox_container.append (load_more_button_revealer);
-
-        checked_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = checked_listbox_container
-        };
 
         var main_grid = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             hexpand = true,
             margin_start = 3
         };
-
-        main_grid.append (sub_tasks_header_revealer);
+        main_grid.append (sub_tasks_header);
         main_grid.append (listbox);
-        main_grid.append (checked_revealer);
 
         main_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
@@ -147,288 +87,42 @@ public class Widgets.ItemDetailSubtasks : Adw.Bin {
         child = main_revealer;
     }
 
-    public void present_item (Objects.Item _item_parent) {
-        item_parent = _item_parent;
+    public void present_item (Objects.Item item) {
+        clean_up ();
+        item_parent = item;
 
-        add_items ();
-        checked_revealer.reveal_child = show_completed;
-
-        signal_map[item_parent.item_added.connect (add_item)] = item_parent;
-
-        signal_map[Services.Store.instance ().item_updated.connect ((item, update_id) => {
-            if (items_map.has_key (item.id)) {
-                if (items_map[item.id].update_id != update_id) {
-                    items_map[item.id].update_request ();
-                    update_sort ();
-                }
-            }
-
-            if (items_checked.has_key (item.id)) {
-                items_checked[item.id].update_request ();
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().item_pin_change.connect ((item) => {
-            // vala-lint=no-space
-            if (!item.pinned && item.parent_id == item_parent.id &&
-                !items_map.has_key (item.id)) {
-                add_item (item);
-            }
-
-            if (item.pinned && items_map.has_key (item.id)) {
-                items_map[item.id].hide_destroy ();
-                items_map.unset (item.id);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().item_deleted.connect ((item) => {
-            if (items_map.has_key (item.id)) {
-                items_map[item.id].hide_destroy ();
-                items_map.unset (item.id);
-            }
-
-            if (items_checked.has_key (item.id)) {
-                items_checked[item.id].hide_destroy ();
-                items_checked.unset (item.id);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
-            if (old_parent_id == item_parent.id) {
-                if (items_map.has_key (item.id)) {
-                    items_map[item.id].hide_destroy ();
-                    items_map.unset (item.id);
-                }
-
-                if (items_checked.has_key (item.id)) {
-                    items_checked[item.id].hide_destroy ();
-                    items_checked.unset (item.id);
-                }
-            }
-
-            if (item.parent_id == item_parent.id) {
-                add_item (item);
-            }
-
-            update_sort ();
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.EventBus.get_default ().checked_toggled.connect ((item, old_checked) => {
-            if (item.parent_id == item_parent.id) {
-                if (!old_checked) {
-                    if (items_map.has_key (item.id)) {
-                        items_map[item.id].hide_destroy ();
-                        items_map.unset (item.id);
-                    }
-
-                    if (!items_checked.has_key (item.id)) {
-                        items_checked[item.id] = new Layouts.ItemBoard (item);
-
-                        checked_listbox.insert (items_checked[item.id], 0);
-                    }
-                } else {
-                    if (items_checked.has_key (item.id)) {
-                        items_checked[item.id].hide_destroy ();
-                        items_checked.unset (item.id);
-                    }
-
-                    if (!items_map.has_key (item.id)) {
-                        items_map[item.id] = new Layouts.ItemBoard (item);
-
-                        listbox.append (items_map[item.id]);
-                    }
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[add_button.clicked.connect (() => {
-            prepare_new_item ();
-        })] = add_button;
-
-        signal_map[item_parent.project.sort_order_changed.connect (() => {
-            update_sort ();
-        })] = item_parent.project;
-
-        signal_map[item_parent.project.sorted_by_changed.connect (() => {
-            update_sort ();
-        })] = item_parent.project;
-
-        signal_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
-            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
-                update_sort ();
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.Settings.get_default ().settings.changed["always-show-completed-subtasks"].connect (() => {
-            checked_revealer.reveal_child = show_completed;
-            if (show_completed) {
-                add_completed_items ();
-            }
-        })] = Services.Settings.get_default ().settings;
-
-        signal_map[item_parent.project.show_completed_changed.connect (() => {
-            if (!Services.Settings.get_default ().settings.get_boolean ("always-show-completed-subtasks")) {
-                checked_revealer.reveal_child = show_completed;
-
-                if (show_completed) {
-                    add_completed_items ();
-                } else {
-                    items_checked.clear ();
-
-                    foreach (unowned Gtk.Widget child in Util.get_default ().get_children (checked_listbox)) {
-                        checked_listbox.remove (child);
-                    }
-                }
-            }
-        })] = item_parent.project;
-
-        signal_map[load_more_button.clicked.connect (() => {
-            load_next_completed_page ();
-        })] = load_more_button;
+        tasks = new Models.TaskList (fill_tasks);
+        tasks.follow_project (item.project);
+        binder = new Widgets.ListBoxBinder (listbox, tasks, create_card, release_card);
     }
 
-    public void add_items () {
-        items_map.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            listbox.remove (child);
-        }
-
-        foreach (Objects.Item item in item_parent.items) {
-            add_item (item);
-        }
-
-        if (show_completed) {
-            add_completed_items ();
-        }
-
-        update_sort ();
+    private void fill_tasks (Models.TaskList list) {
+        list.add_cards (Models.TaskList.subtasks_of (item_parent));
     }
 
-    public void add_completed_items () {        
-        items_checked.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (checked_listbox)) {
-            checked_listbox.remove (child);
-        }
-
-        completed_items_list = new Gee.ArrayList<Objects.Item> ();
-        foreach (Objects.Item item in item_parent.items) {
-            if (item.checked) {
-                completed_items_list.add (item);
-            }
-        }
-
-        completed_items_list.sort ((a, b) => {
-            var completed_a = Utils.Datetime.get_date_only (
-                Utils.Datetime.get_date_from_string (a.completed_at)
-            );
-
-            var completed_b = Utils.Datetime.get_date_only (
-                Utils.Datetime.get_date_from_string (b.completed_at)
-            );
-            
-            return completed_b.compare (completed_a);
-        });
-
-        completed_page_index = 0;
-        load_next_completed_page ();
+    private Gtk.Widget create_card (GLib.Object row) {
+        return new Layouts.ItemBoard ((Models.TaskRow) row);
     }
 
-    private void load_next_completed_page () {
-        int start = completed_page_index * PAGE_SIZE;
-        int end = (start + PAGE_SIZE < completed_items_list.size) ? (start + PAGE_SIZE) : completed_items_list.size;
-
-        for (int i = start; i < end; i++) {
-            Objects.Item item = completed_items_list[i];
-            add_complete_item (item);
-        }
-
-        completed_page_index++;
-        update_load_more_button_label ();
+    private void release_card (Gtk.Widget card) {
+        ((Layouts.ItemBoard) card).clean_up ();
     }
 
-     private void update_load_more_button_label () {
-        int loaded = completed_page_index * PAGE_SIZE;
-        int remaining = completed_items_list.size - loaded;
-
-        if (remaining > 0) {
-            int to_show = remaining < PAGE_SIZE ? remaining : PAGE_SIZE;
-            load_more_button.label = "+%d %s".printf (to_show, _ ("completed tasks"));
-            load_more_button_revealer.reveal_child = true;
-        } else {
-            load_more_button.set_label ("No more tasks");
-            load_more_button_revealer.reveal_child = false;
-        }
-    }
-
-    public void add_complete_item (Objects.Item item) {
-        if (show_completed && item.checked) {
-            if (!items_checked.has_key (item.id)) {
-                items_checked[item.id] = new Layouts.ItemBoard (item);
-
-                checked_listbox.append (items_checked[item.id]);
-            }
-        }
-    }
-
-    public void add_item (Objects.Item item) {
-        if (item.checked) {
-            return;
-        }
-
-        if (item.pinned) {
-            return;
-        }
-
-        if (items_map.has_key (item.id)) {
-            return;
-        }
-
-        items_map[item.id] = new Layouts.ItemBoard (item);
-
-        listbox.append (items_map[item.id]);
-    }
-
-    private void update_sort () {
-        listbox.set_sort_func (set_sort_func);
-        listbox.set_sort_func (null);
-    }
-
-    private int set_sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        return Util.get_default ().set_item_sort_func (
-            ((Layouts.ItemBoard) lbrow).item,
-            ((Layouts.ItemBoard) lbbefore).item,
-            item_parent.project.sorted_by,
-            item_parent.project.sort_order
-        );
-    }
-
-    public void prepare_new_item (string content = "") {
+    private void prepare_new_item () {
         var dialog = new Dialogs.QuickAdd ();
         dialog.for_base_object (item_parent);
-        dialog.update_content (content);
         dialog.present (this);
     }
 
     public void clean_up () {
-        listbox.set_sort_func (null);
-
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            ((Layouts.ItemBase) row).clean_up ();  
+        if (tasks == null) {
+            return;
         }
 
-        foreach (var row in Util.get_default ().get_children (checked_listbox)) {
-            ((Layouts.ItemBase) row).clean_up ();  
-        }
-
-        foreach (var entry in signal_map.entries) {
-            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
-                entry.value.disconnect (entry.key);
-            }
-        }
-
-        signal_map.clear ();
+        binder.unbind ();
+        binder = null;
+        tasks.close ();
+        tasks = null;
     }
 
     private Gtk.Widget get_placeholder () {

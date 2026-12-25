@@ -22,6 +22,10 @@
 public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     public Objects.Item item { get; construct set; }
 
+    public Models.TaskRow? task_row { get; construct set; default = null; }
+
+    private const uint REVEAL_DURATION = 250;
+
     public string update_id { get; set; default = Util.get_default ().generate_id (); }
 
     public Gee.HashMap<ulong, GLib.Object> signals_map = new Gee.HashMap<ulong, GLib.Object> ();
@@ -38,12 +42,22 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     protected Gtk.Revealer select_revealer;
 
     // The widget that carries the state of the whole row or card ("complete", "duplicated").
-    protected abstract Gtk.Widget frame { get; }
+    public abstract Gtk.Widget frame { get; }
 
     public uint complete_timeout { get; set; default = 0; }
     protected bool _recurrency_reset = false;
     private bool _syncing_checked = false;
     private Widgets.TaskMenu? menu = null;
+
+    protected Widgets.LabelsSummary labels_summary;
+    private Layouts.TaskDrag drag;
+    private uint quiet_id = 0;
+    private int quiet_frames = 0;
+
+    private bool drag_enabled = true;
+    // Off in views that span projects: they can reparent by dropping onto a row, but a manual
+    // order across projects means nothing.
+    private bool reorder_enabled = true;
 
     // What a row does before it completes its task, and when the task goes or moves away.
     protected virtual void before_complete () { }
@@ -84,13 +98,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         }
     }
 
-    // Whether the row is open for editing (a card never is), and how a completion date is shown.
-    protected virtual bool editing {
-        get {
-            return false;
-        }
-    }
-
     protected virtual GLib.DateTime completed_shown (GLib.DateTime completed) {
         return completed;
     }
@@ -115,12 +122,112 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     construct {
         add_controller (create_shortcuts ());
         add_controller (create_activate_shortcuts ());
+        drag = new Layouts.TaskDrag (this);
+    }
+
+    protected virtual void show_task () {
+        sensitive = item.sensitive;
+        update_request ();
+        connect_item_signals ();
+
+        if (task_row != null) {
+            join_view ();
+        } else {
+            update_drag_and_drop ();
+        }
+    }
+
+    protected virtual void join_view () {
+        set_selecting (Services.EventBus.get_default ().multi_select_active_in (this));
+        show_selected ();
+    }
+
+    private void show_selected () {
+        select_checkbutton.active = task_row.selected;
+        set_css_class (frame, "complete", task_row.selected);
     }
 
     public bool is_completing {
         get {
             return complete_timeout != 0 || _recurrency_reset || is_loading ||
                 (!checked_button.sensitive && !select_revealer.reveal_child);
+        }
+    }
+
+    // Has to stay the same row, also when it is scrolled out of view.
+    public bool is_busy {
+        get {
+            return is_editing || is_completing || is_dragged;
+        }
+    }
+
+    public bool can_rebind () {
+        return !is_busy && !menu_open &&
+            (get_state_flags () & Gtk.StateFlags.FOCUS_WITHIN) == 0;
+    }
+
+    public void unbind () {
+        disconnect_all (item_signals);
+    }
+
+    public virtual void rebind (Models.TaskRow new_row) {
+        unbind ();
+        drop_menu ();
+        begin_quiet ();
+
+        task_row = new_row;
+        item = new_row.item;
+
+        main_revealer.reveal_child = true;
+        motion_top_revealer.reveal_child = false;
+        repeat_revealer.reveal_child = false;
+        frame.remove_css_class ("duplicated");
+        content_label.remove_css_class ("dimmed");
+        due_label.remove_css_class ("date-updated");
+        labels_summary.rebind (item);
+
+        show_task ();
+        end_quiet ();
+
+        // The focus can't move while the list changes.
+        if (item.just_duplicated) {
+            Idle.add (() => {
+                flash_if_duplicated ();
+                return GLib.Source.REMOVE;
+            });
+        }
+    }
+
+    protected abstract Gtk.Revealer[] revealers ();
+
+    protected virtual void set_quiet (bool quiet) {
+        set_css_class (checked_button, "rebinding", quiet);
+    }
+
+    private void begin_quiet () {
+        set_quiet (true);
+        foreach (var revealer in revealers ()) {
+            revealer.transition_duration = 0;
+        }
+    }
+
+    private void end_quiet () {
+        foreach (var revealer in revealers ()) {
+            revealer.transition_duration = REVEAL_DURATION;
+        }
+
+        // The new style is only looked up in the next frame.
+        quiet_frames = 2;
+        if (quiet_id == 0) {
+            quiet_id = add_tick_callback (() => {
+                if (--quiet_frames > 0) {
+                    return GLib.Source.CONTINUE;
+                }
+
+                set_quiet (false);
+                quiet_id = 0;
+                return GLib.Source.REMOVE;
+            });
         }
     }
 
@@ -168,6 +275,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         signals_map[event_bus.day_changed.connect (update_request)] = event_bus;
         signals_map[activate.connect (open_row)] = this;
         signals_map[map.connect (flash_if_duplicated)] = this;
+
+        if (task_row != null) {
+            signals_map[realize.connect (join_view)] = this;
+        }
     }
 
     protected virtual void connect_item_signals () {
@@ -182,9 +293,19 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         item_signals[item.show_item_changed.connect (() => {
             main_revealer.reveal_child = item.show_item;
         })] = item;
+
+        item_signals[item.updated.connect ((update_id) => {
+            if (update_id != this.update_id) {
+                update_request ();
+            }
+        })] = item;
+
+        if (task_row != null) {
+            item_signals[task_row.notify["selected"].connect (show_selected)] = task_row;
+        }
     }
 
-    protected static void disconnect_all (Gee.HashMap<ulong, GLib.Object> handlers) {
+    private static void disconnect_all (Gee.HashMap<ulong, GLib.Object> handlers) {
         foreach (var entry in handlers.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
                 entry.value.disconnect (entry.key);
@@ -195,6 +316,15 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     public virtual void clean_up () {
+        if (quiet_id != 0) {
+            remove_tick_callback (quiet_id);
+            quiet_id = 0;
+        }
+
+        if (is_dragged) {
+            drag_end ();
+        }
+
         disconnect_all (signals_map);
         disconnect_all (item_signals);
     }
@@ -214,7 +344,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     protected abstract void open_row ();
 
-    protected bool menu_open {
+    private bool menu_open {
         get {
             return menu != null && menu.visible;
         }
@@ -228,7 +358,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         menu.popup ();
     }
 
-    protected void drop_menu () {
+    private void drop_menu () {
         if (menu != null) {
             menu.unparent ();
             menu = null;
@@ -249,11 +379,55 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             select_checkbutton.active = false;
             select_row (false);
         }
+
+        if (selecting && task_row != null) {
+            show_selected ();
+        }
+
+        update_drag_and_drop ();
+    }
+
+    /**
+     * Keeps dragging and dropping onto a row (to make a subtask) but removes the targets for
+     * reordering.
+     */
+    public void disable_reorder () {
+        reorder_enabled = false;
+        update_drag_and_drop ();
+    }
+
+    public void disable_drag_and_drop () {
+        drag_enabled = false;
+        update_drag_and_drop ();
+    }
+
+    protected void update_drag_and_drop () {
+        bool enabled = drag_enabled && !item.checked;
+        drag.update (enabled && !is_editing && !select_revealer.reveal_child, enabled, enabled && reorder_enabled);
+    }
+
+    protected bool is_dragged {
+        get {
+            return frame.has_css_class ("drop-begin");
+        }
+    }
+
+    public void drag_begin () {
+        frame.add_css_class ("drop-begin");
+        main_revealer.reveal_child = false;
+    }
+
+    public void drag_end () {
+        frame.remove_css_class ("drop-begin");
+        main_revealer.reveal_child = item.show_item;
     }
 
     protected bool select_with_click (Gdk.ModifierType modifier) {
         var event_bus = Services.EventBus.get_default ();
         bool selecting = event_bus.multi_select_active_in (this);
+        if (selecting) {
+            grab_focus ();
+        }
 
         if (selecting && (modifier & Gdk.ModifierType.SHIFT_MASK) != 0) {
             event_bus.select_range (this);
@@ -398,9 +572,9 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         return controller;
     }
 
-    public virtual bool can_reorder {
+    public bool can_reorder {
         get {
-            return true;
+            return drag_enabled && reorder_enabled;
         }
     }
 
@@ -433,36 +607,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             item.project.update_local ();
         }
 
-        shift (step);
+        Utils.TaskUtils.move_by (item, step);
         return true;
-    }
-
-    protected virtual void shift (int step) {
-        var listbox = parent as Gtk.ListBox;
-        if (listbox == null) {
-            return;
-        }
-
-        int target = get_index () + step;
-        Gtk.ListBoxRow? neighbor = null;
-        while (target >= 0) {
-            neighbor = listbox.get_row_at_index (target);
-            if (neighbor == null || (neighbor.visible && neighbor.get_child_visible ())) {
-                break;
-            }
-
-            target += step;
-        }
-
-        if (target < 0 || neighbor == null) {
-            return;
-        }
-
-        listbox.remove (this);
-        listbox.insert (this, target);
-        grab_focus ();
-
-        Utils.TaskUtils.update_single_item_order (listbox, this, target);
     }
 
     private bool delete_from_keyboard () {
@@ -600,8 +746,12 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         content_label.remove_css_class ("line-through");
     }
 
-    public virtual void select_row (bool active) {
+    public void select_row (bool active) {
         set_css_class (frame, "complete", active);
+
+        if (task_row != null) {
+            task_row.selected = active;
+        }
     }
 
     protected void selected_toggled (bool active) {
@@ -676,7 +826,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     protected virtual void check_reminders () {
         int count = item.reminders.size;
         reminder_count.label = count.to_string ();
-        reminder_revealer.reveal_child = !editing && count > 0;
+        reminder_revealer.reveal_child = !is_editing && count > 0;
     }
 
     protected void check_due () {
@@ -703,7 +853,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         if (item.has_due) {
             due_label.label = Utils.Datetime.get_relative_date_from_date (item.due.datetime);
 
-            if (!editing) {
+            if (!is_editing) {
                 due_box_revealer.reveal_child = true;
             }
 

@@ -2817,7 +2817,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // Moves the card to the stack of its current section. The caller sets section_id first.
-    public async void move_deck (string old_section_id) {
+    private async void move_deck (string old_section_id) {
         var response = yield Services.Deck.Core.get_default ().move_card (this);
         if (response.status) {
             Services.Store.instance ().move_item (this, project_id, old_section_id, "");
