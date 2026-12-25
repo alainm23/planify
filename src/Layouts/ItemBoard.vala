@@ -235,6 +235,8 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         };
         due_box.append (due_label);
         due_box.append (repeat_revealer);
+        due_box.has_tooltip = true;
+        due_box.query_tooltip.connect (query_due_tooltip);
 
         due_box_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,

@@ -255,6 +255,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         };
         due_box.append (due_label);
         due_box.append (repeat_revealer);
+        due_box.has_tooltip = true;
+        due_box.query_tooltip.connect (query_due_tooltip);
 
         due_box_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
@@ -269,6 +271,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             use_markup = true
         };
         content_label.update_property (Gtk.AccessibleProperty.LABEL, "", -1);
+        content_label.has_tooltip = true;
+        content_label.query_tooltip.connect (query_content_tooltip);
 
         // Description Icon
         description_image_revealer = new Gtk.Revealer () {
@@ -294,6 +298,12 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             max_width_chars = 16,
             margin_start = 6
         };
+
+        project_name_label.has_tooltip = true;
+        project_name_label.query_tooltip.connect ((x, y, keyboard, tooltip) => {
+            tooltip.set_text (project_name_label.label);
+            return true;
+        });
 
         project_name_label_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
@@ -439,6 +449,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         };
 
         child = main_revealer;
+
+        foreach (var revealer in revealers ()) {
+            hide_when_closed (revealer);
+        }
+
         update_request ();
 
         if (!item.checked) {
@@ -451,6 +466,14 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         });
 
         connect_signals ();
+    }
+
+    private Gtk.Revealer[] revealers () {
+        return {
+            main_revealer, motion_top_revealer, checked_button_revealer, due_box_revealer, repeat_revealer,
+            description_image_revealer, reminder_revealer, deadline_revealer, project_name_label_revealer,
+            select_revealer, hide_subtask_revealer
+        };
     }
 
     protected override Gtk.Widget frame {
@@ -824,7 +847,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             item.content = editor.title;
             item.item_type = item.content.has_prefix ("* ") ? ItemType.NOTE : ItemType.TASK;
             content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
-            content_label.tooltip_text = item.content.strip ();
             content_label.update_property (Gtk.AccessibleProperty.LABEL, item.content, -1);
             _verify_item_type ();
             item.update_async_timeout (update_id);
@@ -857,7 +879,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         }
 
         content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
-        content_label.tooltip_text = item.content;
         content_label.update_property (Gtk.AccessibleProperty.LABEL, item.content, -1);
 
         // ItemType
@@ -875,7 +896,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 project_name_label.label += " / " + item.parent.content;
             }
         }
-        project_name_label.tooltip_text = project_name_label.label;
 
         labels_summary.update_request ();
 

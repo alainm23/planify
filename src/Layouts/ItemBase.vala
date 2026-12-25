@@ -50,6 +50,33 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     protected Gtk.Revealer due_box_revealer;
     protected Gtk.Revealer reminder_revealer;
     protected Gtk.Label reminder_count;
+    private string due_tooltip = "";
+
+    // Filled in when it is shown: every new tooltip_text makes GTK search for the widget under the pointer.
+    protected bool query_content_tooltip (int x, int y, bool keyboard, Gtk.Tooltip tooltip) {
+        tooltip.set_text (item.content.strip ());
+        return item.content.strip () != "";
+    }
+
+    protected bool query_due_tooltip (int x, int y, bool keyboard, Gtk.Tooltip tooltip) {
+        tooltip.set_text (due_tooltip);
+        return due_tooltip != "";
+    }
+
+    // GTK still styles and measures the child of a closed revealer, unless it is invisible.
+    protected static void hide_when_closed (Gtk.Revealer revealer) {
+        revealer.notify["reveal-child"].connect (update_child_visible);
+        revealer.notify["child-revealed"].connect (update_child_visible);
+        revealer.notify["child"].connect (update_child_visible);
+        update_child_visible (revealer, null);
+    }
+
+    private static void update_child_visible (GLib.Object object, GLib.ParamSpec? pspec) {
+        var revealer = (Gtk.Revealer) object;
+        if (revealer.child != null) {
+            revealer.child.visible = revealer.reveal_child || revealer.child_revealed;
+        }
+    }
 
     // Whether the row is open for editing (a card never is), and how a completion date is shown.
     protected virtual bool editing {
@@ -443,6 +470,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     protected void check_due () {
+        due_tooltip = "";
         due_box.remove_css_class ("overdue-grid");
         due_box.remove_css_class ("today-grid");
         due_box.remove_css_class ("upcoming-grid");
@@ -483,7 +511,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
                     end_label = _("for") + " " + "%d %s".printf (count, count > 1 ? _("times") : _("time"));
                 }
 
-                due_box.tooltip_text = Utils.Datetime.get_recurrency_weeks (
+                due_tooltip = Utils.Datetime.get_recurrency_weeks (
                     item.due.recurrency_type,
                     item.due.recurrency_interval,
                     item.due.recurrency_weeks,
@@ -501,7 +529,6 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             }
         } else {
             due_label.label = "";
-            due_box.tooltip_text = "";
 
             due_box_revealer.reveal_child = false;
             repeat_revealer.reveal_child = false;

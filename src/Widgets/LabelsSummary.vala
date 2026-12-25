@@ -79,7 +79,7 @@ public class Widgets.LabelsSummary : Adw.Bin {
         };
 
         child = revealer;
-        update_request ();
+        add_labels (false);
 
         item.item_label_deleted.connect ((label) => {
             remove_item_label (label);
@@ -88,9 +88,13 @@ public class Widgets.LabelsSummary : Adw.Bin {
 
     // Labels that don't fit are counted in a "+N" chip by LabelsFlow.
     public void update_request () {
+        add_labels (true);
+    }
+
+    private void add_labels (bool animate) {
         foreach (Objects.Label label in item.get_labels_list ()) {
             if (!labels.has_key (label.id)) {
-                labels[label.id] = new Widgets.ItemLabelChild (label) {
+                labels[label.id] = new Widgets.ItemLabelChild (label, animate) {
                     clickable = false
                 };
                 labels_flow.append (labels[label.id]);
