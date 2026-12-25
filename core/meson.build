@@ -32,6 +32,8 @@ core_files = files(
     'Services/Deck/Core.vala',
     'Services/CalDAV/Providers/Nextcloud.vala',
 
+    'Models/StoreList.vala',
+
     'Layouts/HeaderItem.vala',
 
     'Widgets/BounceBin.vala',
