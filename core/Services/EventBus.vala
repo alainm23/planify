@@ -40,7 +40,6 @@ public class Services.EventBus : Object {
     public signal void theme_changed ();
     public signal void delete_row_project (Objects.Project project);
     public signal void pane_selected (PaneType panel_type, string id);
-    public signal void item_selected (string ? id);
     public signal void task_selected (string ? uid);
     public signal void avatar_downloaded ();
     public signal void magic_button_activated (bool activated);

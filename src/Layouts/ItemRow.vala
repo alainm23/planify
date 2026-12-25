@@ -517,10 +517,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         signals_map[settings.changed["underline-completed-tasks"].connect (update_request)] = settings;
         signals_map[settings.changed["clock-format"].connect (update_request)] = settings;
 
-        signals_map[event_bus.item_selected.connect ((item_id) => {
-            edit = item.id == item_id;
-        })] = event_bus;
-
         signals_map[event_bus.close_item_edit.connect (() => {
             if (edit) {
                 edit = false;

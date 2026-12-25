@@ -65,7 +65,6 @@ sources = files(
   'Layouts/SectionBoard.vala',
   'Layouts/HeaderBar.vala',
   'Layouts/SidebarSourceRow.vala',
-  'Layouts/ProjectContainerRow.vala',
   
   'Widgets/ColorPickerRow.vala',
   'Widgets/MagicButton.vala',
@@ -78,7 +77,6 @@ sources = files(
   'Widgets/TaskPage.vala',
   'Widgets/LabelsFlow.vala',
   'Widgets/LabelsSummary.vala',
-  'Widgets/SectionsOrderPopover.vala',
   'Widgets/ScrolledWindow.vala',
   'Widgets/ProductivityMiniWidget.vala',
   'Widgets/ReorderChild.vala',

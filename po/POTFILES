@@ -160,7 +160,6 @@ src/Layouts/TaskDrag.vala
 src/Layouts/ItemSidebarView.vala
 src/Layouts/ItemSortFilter.vala
 src/Layouts/LabelRow.vala
-src/Layouts/ProjectContainerRow.vala
 src/Layouts/ProjectRow.vala
 src/Layouts/SectionBoard.vala
 src/Layouts/SectionFooter.vala
@@ -223,7 +222,6 @@ src/Widgets/ProjectItemRow.vala
 src/Widgets/ReorderChild.vala
 src/Widgets/ScrolledWindow.vala
 src/Widgets/SectionItemRow.vala
-src/Widgets/SectionsOrderPopover.vala
 src/Widgets/TaskEditor.vala
 src/Widgets/TaskMenu.vala
 src/Widgets/TaskPage.vala

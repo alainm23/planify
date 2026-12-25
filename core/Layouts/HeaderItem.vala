@@ -90,12 +90,6 @@ public class Layouts.HeaderItem : Adw.Bin {
     public signal void add_activated ();
     public signal void row_activated (Gtk.Widget widget);
 
-    private bool has_children {
-        get {
-            return Util.get_default ().get_children (listbox).length () > 0;
-        }
-    }
-
     public bool show_separator {
         set {
             separator_revealer.reveal_child = value;
