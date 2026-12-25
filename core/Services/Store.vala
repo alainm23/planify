@@ -336,8 +336,9 @@ public class Services.Store : GLib.Object {
             return;
         }
 
+        var collection = projects;
         if (Services.Database.get_default ().insert_project (project)) {
-            projects.add (project);
+            collection.add (project);
 
             if (project.parent == null) {
                 project_added (project);
@@ -614,8 +615,9 @@ public class Services.Store : GLib.Object {
      */
 
     public void insert_section (Objects.Section section) {
+        var collection = sections;
         if (Services.Database.get_default ().insert_section (section)) {
-            sections.add (section);
+            collection.add (section);
             section.project.add_section (section);
             section.project.section_added (section);
         }
@@ -739,9 +741,10 @@ public class Services.Store : GLib.Object {
      */
 
     public void insert_item (Objects.Item item, bool insert = true, bool persist = true) {
+        var collection = items;
         if (!persist || Services.Database.get_default ().insert_item (item)) {
             clear_project_cache (item.project_id);
-            items.add (item);
+            collection.add (item);
 
             invalidate_parent_subitems (item);
 
@@ -770,6 +773,9 @@ public class Services.Store : GLib.Object {
     }
 
     public bool insert_items_transaction (Gee.ArrayList<Objects.Item> items, bool insert = true) {
+        // Loaded after the insert, the list would already have the new tasks.
+        _items = this.items;
+
         if (Services.Database.get_default ().insert_items_transaction (items)) {
             foreach (var item in items) {
                 insert_item (item, insert, false);
@@ -1477,8 +1483,9 @@ public class Services.Store : GLib.Object {
      */
 
     public void insert_label (Objects.Label label) {
+        var collection = labels;
         if (Services.Database.get_default ().insert_label (label)) {
-            labels.add (label);
+            collection.add (label);
             label_added (label);
         }
     }
