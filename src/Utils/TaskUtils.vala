@@ -77,20 +77,33 @@ public class Utils.TaskUtils {
     }
 
     public static void normalize_orders (Gee.ArrayList<Layouts.ItemBase> rows) {
+        var items = new Gee.ArrayList<Objects.Item> ();
+        foreach (Layouts.ItemBase row in rows) {
+            items.add (row.item);
+        }
+
+        renumber (items);
+    }
+
+    private static void renumber (Gee.ArrayList<Objects.Item> items, Objects.Item? unsaved = null) {
         int spacing = 1000;
         int order = spacing;
         var saved_together = new Gee.ArrayList<Objects.Item> ();
 
-        foreach (Layouts.ItemBase row in rows) {
-            row.item.child_order = order;
+        foreach (Objects.Item item in items) {
+            item.child_order = order;
             order += spacing;
 
+            if (item == unsaved) {
+                continue;
+            }
+
             // Todoist and CalDAV send each task to their server, so it's per task instead of a batch
-            var source_type = row.item.project.source_type;
+            var source_type = item.project.source_type;
             if (source_type == SourceType.LOCAL || source_type == SourceType.GOOGLE_TASKS) {
-                saved_together.add (row.item);
+                saved_together.add (item);
             } else {
-                row.item.update_async ();
+                item.update_async ();
             }
         }
 
@@ -135,6 +148,32 @@ public class Utils.TaskUtils {
             // Reconcile with Google, for example the subtasks that moved along with the task.
             Services.GoogleTasks.get_default ().sync.begin (item.project.source);
         }
+    }
+
+    public static void move_before (Objects.Item item, Objects.Item target) {
+        move_to (item, target.project_id, target.section_id, target.parent_id, target);
+    }
+
+    public static void move_to_end (Objects.Item item, Objects.Section section) {
+        move_to (item, section.project_id, section.id, "", null);
+    }
+
+    public static void move_by (Objects.Item item, int step) {
+        var shown = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item sibling in open_siblings (item)) {
+            if (!sibling.pinned && (item.has_parent ||
+                Objects.Filters.FilterItem.matches (sibling, item.project.filters))) {
+                shown.add (sibling);
+            }
+        }
+
+        int index = shown.index_of (item);
+        int target = step < 0 ? index + step : index + step + 1;
+        if (index < 0 || target < 0 || target > shown.size) {
+            return;
+        }
+
+        move_to (item, item.project_id, item.section_id, item.parent_id, target < shown.size ? shown[target] : null);
     }
 
     /*
@@ -189,5 +228,115 @@ public class Utils.TaskUtils {
 
         picked.child_order = last_order + 1000;
         return true;
+    }
+
+    public static Gee.ArrayList<Objects.Item> open_siblings (Objects.Item item) {
+        var siblings = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item other in Services.Store.instance ().items) {
+            if (!other.checked && !other.is_trash && other.project_id == item.project_id &&
+                other.parent_id == item.parent_id && (item.has_parent || other.section_id == item.section_id)) {
+                siblings.add (other);
+            }
+        }
+
+        siblings.sort ((a, b) => a.child_order - b.child_order);
+        return siblings;
+    }
+
+    private static void move_to (Objects.Item item, string project_id, string section_id, string parent_id,
+                                 Objects.Item? before) {
+        string old_project_id = item.project_id;
+        string old_section_id = item.section_id;
+        string old_parent_id = item.parent_id;
+        int old_order = item.child_order;
+
+        item.project_id = project_id;
+        item.section_id = section_id;
+        item.parent_id = parent_id;
+
+        Objects.Item? previous = place (item, before);
+        Services.Store.instance ().objects_changed (typeof (Objects.Item));
+        save_move.begin (item, previous, old_project_id, old_section_id, old_parent_id, old_order);
+    }
+
+    private static Objects.Item? place (Objects.Item moved, Objects.Item? before) {
+        var siblings = open_siblings (moved);
+        siblings.remove (moved);
+
+        int index = before != null ? siblings.index_of (before) : -1;
+        if (index < 0) {
+            index = siblings.size;
+        }
+
+        Objects.Item? previous = index > 0 ? siblings[index - 1] : null;
+        Objects.Item? next = index < siblings.size ? siblings[index] : null;
+
+        if (previous == null || next == null) {
+            moved.child_order = previous != null ? previous.child_order + 1000 :
+                                (next != null ? next.child_order - 1000 : 1000);
+            return previous;
+        }
+
+        if (next.child_order - previous.child_order >= 2) {
+            moved.child_order = previous.child_order + (next.child_order - previous.child_order) / 2;
+            return previous;
+        }
+
+        siblings.insert (index, moved);
+        renumber (siblings, moved);
+        return previous;
+    }
+
+    private static async void save_move (Objects.Item item, Objects.Item? previous, string old_project_id,
+                                         string old_section_id, string old_parent_id, int old_order) {
+        var source_type = item.project.source_type;
+
+        // Google keeps the order on its server: one move request carries the new parent and position.
+        if (source_type == SourceType.GOOGLE_TASKS) {
+            yield send_google_move (item, previous != null ? previous.id : "",
+                                    old_project_id, old_section_id, old_parent_id);
+            return;
+        }
+
+        if (item.project_id == old_project_id && item.section_id == old_section_id && item.parent_id == old_parent_id) {
+            item.update_async ();
+            return;
+        }
+
+        HttpResponse? response = null;
+        if (source_type == SourceType.TODOIST) {
+            if (item.has_parent) {
+                response = yield Services.Todoist.get_default ().move_item (item, "parent_id", item.parent_id);
+            } else if (item.section_id != "") {
+                response = yield Services.Todoist.get_default ().move_item (item, "section_id", item.section_id);
+            } else {
+                response = yield Services.Todoist.get_default ().move_item (item, "project_id", item.project_id);
+            }
+        } else if (source_type == SourceType.CALDAV && item.project.is_deck) {
+            response = yield Services.Deck.Core.get_default ().move_card (item);
+        } else if (source_type == SourceType.CALDAV) {
+            var caldav_client = Services.CalDAV.Core.get_default ().get_client (item.project.source);
+            response = yield caldav_client.add_item (item, true);
+        }
+
+        if (response != null && !response.status) {
+            item.project_id = old_project_id;
+            item.section_id = old_section_id;
+            item.parent_id = old_parent_id;
+            item.child_order = old_order;
+            Services.Store.instance ().update_item (item);
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return;
+        }
+
+        Services.Store.instance ().move_item (item, old_project_id, old_section_id, old_parent_id);
+        Services.EventBus.get_default ().item_moved (item, old_project_id, old_section_id, old_parent_id);
+
+        // move_item doesn't save the order, and only a CalDAV task was sent as a whole.
+        if (source_type == SourceType.TODOIST || item.project.is_deck) {
+            item.update_async ();
+        } else {
+            Services.Store.instance ().update_item (item);
+        }
     }
 }
