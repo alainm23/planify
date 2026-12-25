@@ -97,7 +97,7 @@ public class Objects.Filters.FilterItem : GLib.Object {
     }
 
     // Excluded labels hide a task even when it matches the other filters.
-    public static bool excludes (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {
+    private static bool excludes (Objects.Item item, Gee.HashMap<string, Objects.Filters.FilterItem> filters) {
         foreach (Objects.Filters.FilterItem filter in filters.values) {
             if (filter.filter_type == FilterItemType.LABEL_EXCLUDE && item.has_label (filter.value)) {
                 return true;

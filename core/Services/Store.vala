@@ -1474,13 +1474,9 @@ public class Services.Store : GLib.Object {
             return false;
         }
 
-        int day = calendar_day (item.due.datetime);
+        int day = Utils.Datetime.calendar_day (item.due.datetime);
 
-        return day >= calendar_day (start_date) && day <= calendar_day (end_date) && !item.was_archived ();
-    }
-
-    private static int calendar_day (GLib.DateTime date) {
-        return date.get_year () * 10000 + date.get_month () * 100 + date.get_day_of_month ();
+        return day >= Utils.Datetime.calendar_day (start_date) && day <= Utils.Datetime.calendar_day (end_date) && !item.was_archived ();
     }
 
     public bool valid_item_by_month (Objects.Item item, GLib.DateTime date, bool checked = true) {
