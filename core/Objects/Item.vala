@@ -2560,7 +2560,6 @@ public class Objects.Item : Objects.BaseObject {
 
         Services.Store.instance ().move_item (this, old_project_id, old_section_id, old_parent_id);
         Services.EventBus.get_default ().item_moved (this, old_project_id, old_section_id, old_parent_id);
-        Services.EventBus.get_default ().drag_n_drop_active (old_project_id, false);
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (

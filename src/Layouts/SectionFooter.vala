@@ -74,7 +74,6 @@ public class Layouts.SectionFooter : Adw.Bin {
         var row = (Layouts.ItemRow) value;
         row.drag_end ();
         Utils.TaskUtils.move_to_end (row.item, section);
-        Services.EventBus.get_default ().item_reordered (this, row.item);
         return true;
     }
 

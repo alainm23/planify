@@ -34,71 +34,6 @@ public class Utils.TaskUtils {
         }
     }
 
-    /*
-     * The old_* values are only needed for Google Tasks, to tell if the task changed list,
-     * section or parent. A null value means it didn't change.
-     */
-    public static void update_single_item_order (Gtk.ListBox listbox, Layouts.ItemBase moved_row, int new_index,
-                                                 string? old_project_id = null, string? old_section_id = null,
-                                                 string? old_parent_id = null) {
-        var rows = new Gee.ArrayList<Layouts.ItemBase> ();
-        for (int i = 0; i < Util.get_default ().get_children (listbox).length (); i++) {
-            var row = (Layouts.ItemBase) listbox.get_row_at_index (i);
-            if (row != null) {
-                rows.add (row);
-            }
-        }
-
-        Layouts.ItemBase? prev = null;
-        Layouts.ItemBase? next = null;
-
-        if (new_index > 0) {
-            prev = rows.get (new_index - 1);
-        }
-        if (new_index < rows.size - 1) {
-            next = rows.get (new_index + 1);
-        }
-
-        if (prev == null && next != null) {
-            moved_row.item.child_order = (int) (next.item.child_order - 1000);
-        } else if (prev != null && next == null) {
-            moved_row.item.child_order = prev.item.child_order + 1000;
-        } else if (prev != null && next != null) {
-            moved_row.item.child_order = (int) ((prev.item.child_order + next.item.child_order) / 2);
-        } else {
-            moved_row.item.child_order = 1000;
-        }
-
-        // Google keeps the order on its server: one move request carries the new parent and position.
-        if (moved_row.item.project.source_type == SourceType.GOOGLE_TASKS) {
-            if (prev != null && next != null && moved_row.item.child_order == prev.item.child_order) {
-                normalize_orders (rows);
-            }
-
-            send_google_move.begin (moved_row.item, prev != null ? prev.item.id : "",
-                                    old_project_id, old_section_id, old_parent_id);
-            Services.EventBus.get_default ().item_reordered (moved_row, moved_row.item);
-            return;
-        }
-
-        moved_row.item.update_async ();
-
-        if (prev != null && next != null && moved_row.item.child_order == prev.item.child_order) {
-            normalize_orders (rows);
-        }
-
-        Services.EventBus.get_default ().item_reordered (moved_row, moved_row.item);
-    }
-
-    public static void normalize_orders (Gee.ArrayList<Layouts.ItemBase> rows) {
-        var items = new Gee.ArrayList<Objects.Item> ();
-        foreach (Layouts.ItemBase row in rows) {
-            items.add (row.item);
-        }
-
-        renumber (items);
-    }
-
     private static void renumber (Gee.ArrayList<Objects.Item> items, Objects.Item? unsaved = null) {
         int spacing = 1000;
         int order = spacing;
@@ -125,7 +60,7 @@ public class Utils.TaskUtils {
     }
 
     private static async void send_google_move (Objects.Item item, string previous_id, string? old_project_id,
-                                                string? old_section_id, string? old_parent_id) {
+                                                string? old_section_id, string? old_parent_id, int old_order) {
         string from_list_id = old_project_id ?? item.project_id;
         string to_list_id = from_list_id != item.project_id ? item.project_id : "";
 
@@ -140,6 +75,7 @@ public class Utils.TaskUtils {
             item.project_id = from_list_id;
             item.section_id = old_section_id ?? item.section_id;
             item.parent_id = old_parent_id ?? item.parent_id;
+            item.child_order = old_order;
             Services.Store.instance ().update_item (item);
             Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
             return;
@@ -349,7 +285,7 @@ public class Utils.TaskUtils {
         // Google keeps the order on its server: one move request carries the new parent and position.
         if (source_type == SourceType.GOOGLE_TASKS) {
             yield send_google_move (item, previous != null ? previous.id : "",
-                                    old_project_id, old_section_id, old_parent_id);
+                                    old_project_id, old_section_id, old_parent_id, old_order);
             return;
         }
 
