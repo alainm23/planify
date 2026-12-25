@@ -29,8 +29,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private uint quiet_id = 0;
     private int quiet_frames = 0;
 
-    private Gtk.Grid motion_top_grid;
-    private Gtk.Revealer motion_top_revealer;
+    public Gtk.Grid motion_top_grid;
+    public Gtk.Revealer motion_top_revealer;
 
     private Gtk.Revealer checked_button_revealer;
     private Widgets.TaskEditor? editor = null;
@@ -58,14 +58,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private Gtk.Button hide_subtask_button;
     private Gtk.Revealer hide_subtask_revealer;
 
-    private Gtk.DropControllerMotion drop_motion_ctrl;
-    private Gtk.DragSource drag_source;
-    private Gtk.DropTarget drop_target;
-    private Gtk.DropTarget drop_order_target;
-    private Gtk.DropTarget drop_magic_button_target;
-    private Gtk.DropTarget drop_order_magic_button_target;
-    
-    private Gee.HashMap<ulong, weak GLib.Object> dnd_handlerses = new Gee.HashMap<ulong, weak GLib.Object> ();
+    private Layouts.TaskDrag drag;
 
     private Gee.HashMap<ulong, GLib.Object> item_signals = new Gee.HashMap<ulong, GLib.Object> ();
 
@@ -104,10 +97,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                     content_label.remove_css_class ("dimmed");
                 }
 
-                if (drag_source != null) {
-                    itemrow_box.remove_controller (drag_source);
-                    drag_source = null;
-                }
+                update_drag_and_drop ();
 
                 Idle.add (() => {
                     editor.title_view.grab_focus ();
@@ -140,10 +130,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 check_description ();
                 check_reminders ();
                 check_deadline ();
-
-                if (drag_enabled) {
-                    build_drag_and_drop ();
-                }
+                update_drag_and_drop ();
             }
         }
         get {
@@ -459,9 +446,8 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
         update_request ();
 
-        if (!item.checked) {
-            build_drag_and_drop ();
-        }
+        drag = new Layouts.TaskDrag (this);
+        update_drag_and_drop ();
 
         connect_signals ();
 
@@ -516,11 +502,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             itemrow_box.remove_css_class ("dimmed");
         }
 
-        if (selecting || item.checked) {
-            _disable_drag_and_drop ();
-        } else if (drag_source == null && drag_enabled) {
-            build_drag_and_drop ();
-        }
+        update_drag_and_drop ();
     }
 
     public bool is_completing {
@@ -659,10 +641,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     private void begin_multi_select () {
         select_revealer.reveal_child = true;
         checked_button.sensitive = false;
-        if (drag_source != null) {
-            itemrow_box.remove_controller (drag_source);
-            drag_source = null;
-        }
+        update_drag_and_drop ();
 
         if (task_row != null && task_row.selected) {
             select_checkbutton.active = true;
@@ -832,9 +811,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
                 select_revealer.reveal_child = false;
                 checked_button.sensitive = true;
 
-                if (drag_enabled) {
-                    build_drag_and_drop ();
-                }
+                update_drag_and_drop ();
 
                 if (select_checkbutton.active) {
                     select_checkbutton.active = false;
@@ -1270,365 +1247,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         Services.EventBus.get_default ().send_toast (toast);
     }
 
-    public void build_drag_and_drop () {
-        _disable_drag_and_drop ();
-        
-        // Drop Motion
-        if (reorder_enabled) {
-            build_drop_motion ();
-        }
-
-        // Drag Souyrce
-        build_drag_source ();
-
-        // Drop
-        build_drop_target ();
-
-        // Drop Magic Button
-        build_drop_magic_button_target ();
-
-        // Drop Order
-        if (reorder_enabled) {
-            build_drop_order_target ();
-        }
-    }
-
-    private void build_drop_motion () {
-        drop_motion_ctrl = new Gtk.DropControllerMotion ();
-        add_controller (drop_motion_ctrl);
-        dnd_handlerses[drop_motion_ctrl.enter.connect ((x, y) => {
-            var drop = drop_motion_ctrl.get_drop ();
-            GLib.Value value = Value (typeof (Gtk.Widget));
-
-            try {
-                drop.drag.content.get_value (ref value);
-
-                if (!ViewWindow.same_window (this, value)) {
-                    return;
-                }
-
-                if (value.dup_object () is Layouts.ItemRow) {
-                    var picked_widget = (Layouts.ItemRow) value;
-
-                    if (picked_widget.item.id == item.parent_id) {
-                        return;
-                    }
-
-                    motion_top_grid.height_request = picked_widget.itemrow_box.get_height ();
-                    motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
-                } else if (value.dup_object () is Widgets.MagicButton) {
-                    motion_top_grid.height_request = 30;
-                    motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
-                }
-            } catch (Error e) {
-                debug (e.message);
-            }
-        })] = drop_motion_ctrl;
-
-        dnd_handlerses[drop_motion_ctrl.leave.connect (() => {
-            motion_top_revealer.reveal_child = false;
-        })] = drop_motion_ctrl;
-    }
-
-    private void build_drag_source () {
-        drag_source = new Gtk.DragSource ();
-        drag_source.set_actions (Gdk.DragAction.MOVE);
-        itemrow_box.add_controller (drag_source);
-
-        dnd_handlerses[drag_source.prepare.connect ((source, x, y) => {
-            return new Gdk.ContentProvider.for_value (this);
-        })] = drag_source;
-
-        dnd_handlerses[drag_source.drag_begin.connect ((source, drag) => {
-            var paintable = new Gtk.WidgetPaintable (itemrow_box);
-            source.set_icon (paintable, 0, 0);
-            drag_begin ();
-        })] = drag_source;
-
-        dnd_handlerses[drag_source.drag_end.connect ((source, drag, delete_data) => {
-            drag_end ();
-        })] = drag_source;
-
-        dnd_handlerses[drag_source.drag_cancel.connect ((source, drag, reason) => {
-            drag_end ();
-            return false;
-        })] = drag_source;
-    }
-
-    private void build_drop_target () {
-        drop_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
-        itemrow_box.add_controller (drop_target);
-
-        dnd_handlerses[drop_target.accept.connect ((drop) => {
-            return !item.project.is_deck && ViewWindow.accepts_drop (drop_target, drop);
-        })] = drop_target;
-
-        dnd_handlerses[drop_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var picked_widget = (Layouts.ItemRow) value;
-            var target_widget = this;
-
-            var picked_item = picked_widget.item;
-            var target_item = target_widget.item;
-
-            Services.EventBus.get_default ().drag_items_end (item.project_id);
-            Services.EventBus.get_default ().drag_n_drop_active (item.project_id, false);
-
-            if (picked_widget == target_widget || target_widget == null) {
-                return false;
-            }
-
-            if (!picked_item.can_become_subtask_of (target_item)) {
-                return false;
-            }
-
-            if (picked_item.project_id == target_item.project_id) {
-                make_subtask_of (picked_item, target_item);
-                return true;
-            }
-
-            // Another list: move the task there first. Across accounts that means recreating it
-            // under a new id, and into or out of a Deck board it isn't supported at all.
-            if (picked_item.project.source_id != target_item.project.source_id) {
-                Services.EventBus.get_default ().send_toast (
-                    Util.get_default ().create_toast (_("A task can only become a subtask of a task in the same account"))
-                );
-                return false;
-            }
-
-            if (picked_item.project.is_deck != target_item.project.is_deck) {
-                Services.EventBus.get_default ().send_toast (
-                    Util.get_default ().create_toast (
-                        _("Moving tasks to or from a Nextcloud Deck board isn't supported yet"), 3
-                    )
-                );
-                return false;
-            }
-
-            picked_item.move_to.begin (target_item.project, "", false, (obj, res) => {
-                if (picked_item.move_to.end (res)) {
-                    make_subtask_of (picked_item, target_item);
-                }
-            });
-
-            return true;
-        })] = drop_target;
-    }
-
-    /**
-     * Makes @picked_item a subtask of @target_item, which is in the same project.
-     */
-    private void make_subtask_of (Objects.Item picked_item, Objects.Item target_item) {
-        string old_parent_id = picked_item.parent_id;
-        string old_project_id = picked_item.project_id;
-        string old_section_id = picked_item.section_id;
-
-        picked_item.section_id = "";
-        picked_item.parent_id = target_item.id;
-
-        if (picked_item.project.source_type == SourceType.LOCAL) {
-            target_item.collapsed = true;
-            Services.Store.instance ().save_item_collapsed (target_item);
-            Services.Store.instance ().update_item (picked_item);
-            Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-        } else if (picked_item.project.source_type == SourceType.TODOIST) {
-            Services.Todoist.get_default ().move_item.begin (picked_item, "parent_id", picked_item.parent_id, (obj, res) => {
-                if (Services.Todoist.get_default ().move_item.end (res).status) {
-                    target_item.collapsed = true;
-                    Services.Store.instance ().save_item_collapsed (target_item);
-                    Services.Store.instance ().update_item (picked_item);
-                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                }
-            });
-        } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
-            Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
-                if (Utils.TaskUtils.google_make_subtask.end (res)) {
-                    target_item.collapsed = true;
-                    Services.Store.instance ().save_item_collapsed (target_item);
-                    Services.Store.instance ().update_item (picked_item);
-                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                }
-            });
-        } else if (picked_item.project.source_type == SourceType.CALDAV) {
-            var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
-            caldav_client.add_item.begin (picked_item, true, (obj, res) => {
-                if (caldav_client.add_item.end (res).status) {
-                    target_item.collapsed = true;
-                    Services.Store.instance ().save_item_collapsed (target_item);
-                    Services.Store.instance ().update_item (picked_item);
-                    Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                }
-            });
-        }
-    }
-
-    private void build_drop_magic_button_target () {
-        drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        itemrow_box.add_controller (drop_magic_button_target);
-        ViewWindow.accept_same_window (drop_magic_button_target);
-
-        dnd_handlerses[drop_magic_button_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-
-            return true;
-        })] = drop_magic_button_target;
-
-        drop_order_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        motion_top_grid.add_controller (drop_order_magic_button_target);
-        ViewWindow.accept_same_window (drop_order_magic_button_target);
-        dnd_handlerses[drop_order_magic_button_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var dialog = new Dialogs.QuickAdd () {
-                position = task_row != null ? int.max (0, Utils.TaskUtils.open_siblings (item).index_of (item)) : get_index ()
-            };
-
-            if (item.has_parent) {
-                dialog.for_base_object (item.parent);
-            } else {
-                if (item.section_id != "") {
-                    dialog.for_base_object (item.section);
-                } else {
-                    dialog.for_base_object (item.project);
-                }
-            }
-
-            signals_map[dialog.closed.connect (() => {
-                motion_top_revealer.reveal_child = false;
-            })] = dialog;
-            dialog.present (this);
-            return true;
-        })] = drop_order_magic_button_target;
-    }
-
-    private void build_drop_order_target () {
-        drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemRow), Gdk.DragAction.MOVE);
-        motion_top_grid.add_controller (drop_order_target);
-        ViewWindow.accept_same_window (drop_order_target);
-        dnd_handlerses[drop_order_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var picked_widget = (Layouts.ItemRow) value;
-            var target_widget = this;
-
-            picked_widget.drag_end ();
-            target_widget.drag_end ();
-
-            Services.EventBus.get_default ().drag_items_end (item.project_id);
-
-            if (picked_widget == target_widget || target_widget == null) {
-                return false;
-            }
-
-            if (item.project.sorted_by != SortedByType.MANUAL) {
-                item.project.sorted_by = SortedByType.MANUAL;
-                Services.EventBus.get_default ().send_toast (
-                    Util.get_default ().create_toast (_ ("Order changed to 'Custom sort order'"))
-                );
-                item.project.update_local ();
-            }
-
-            if (task_row != null) {
-                if (!picked_widget.item.can_become_subtask_of (item)) {
-                    return false;
-                }
-
-                Utils.TaskUtils.move_before (picked_widget.item, item);
-                Services.EventBus.get_default ().item_reordered (this, picked_widget.item);
-                return true;
-            }
-
-            string old_project_id = picked_widget.item.project_id;
-            string old_section_id = picked_widget.item.section_id;
-            string old_parent_id = picked_widget.item.parent_id;
-
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            source_list.remove (picked_widget);
-
-            var target_list = (Gtk.ListBox) target_widget.parent;
-            int new_index = target_widget.get_index ();
-
-            target_list.insert (picked_widget, new_index);
-
-            if (picked_widget.item.project_id != target_widget.item.project_id ||
-                picked_widget.item.section_id != target_widget.item.section_id ||
-                picked_widget.item.parent_id != target_widget.item.parent_id) {
-
-                if (picked_widget.item.project_id != target_widget.item.project_id) {
-                    picked_widget.item.project_id = target_widget.item.project_id;
-                }
-
-                if (picked_widget.item.section_id != target_widget.item.section_id) {
-                    picked_widget.item.section_id = target_widget.item.section_id;
-                }
-
-                if (picked_widget.item.parent_id != target_widget.item.parent_id) {
-                    picked_widget.item.parent_id = target_widget.item.parent_id;
-                }
-
-                if (picked_widget.item.project.source_type == SourceType.LOCAL) {
-                    Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                } else if (picked_widget.item.project.source_type == SourceType.TODOIST) {
-                    string move_id = picked_widget.item.project_id;
-                    string move_type = "project_id";
-
-                    if (picked_widget.item.section_id != "") {
-                        move_id = picked_widget.item.section_id;
-                        move_type = "section_id";
-                    }
-
-                    if (picked_widget.item.has_parent) {
-                        move_id = picked_widget.item.parent_id;
-                        move_type = "parent_id";
-                    }
-
-                    Services.Todoist.get_default ().move_item.begin (picked_widget.item, move_type, move_id, (obj, res) => {
-                        if (Services.Todoist.get_default ().move_item.end (res).status) {
-                            Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                        }
-                    });
-                } else if (picked_widget.item.project.source_type == SourceType.CALDAV) {
-                    if (picked_widget.item.project.is_deck) {
-                        picked_widget.item.move_deck.begin (old_section_id, (obj, res) => {
-                            picked_widget.item.move_deck.end (res);
-                        });
-                    } else {
-                        var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
-                        caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
-                            if (caldav_client.add_item.end (res).status) {
-                                Services.Store.instance ().move_item (picked_widget.item, old_project_id, old_section_id, old_parent_id);
-                                Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
-                            }
-                        });
-                        Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-                        return true;
-                    }
-                }
-            }
-
-            Utils.TaskUtils.update_single_item_order (
-                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
-            );
-
-            Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-
-            return true;
-        })] = drop_order_target;
-    }
-
     /**
      * Keeps dragging and dropping onto a row (to make a subtask) but removes the targets for
      * reordering, here and in every subtask row, including ones added later.
@@ -1636,9 +1254,7 @@ public class Layouts.ItemRow : Layouts.ItemBase {
     public void disable_reorder () {
         reorder_enabled = false;
 
-        if (drag_source != null) {
-            build_drag_and_drop ();
-        }
+        update_drag_and_drop ();
 
         if (subitems != null) {
             subitems.disable_reorder ();
@@ -1647,46 +1263,16 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     public void disable_drag_and_drop () {
         drag_enabled = false;
-        _disable_drag_and_drop ();
+        update_drag_and_drop ();
         if (subitems != null) {
             subitems.disable_drag_and_drop ();
         }
     }
 
-    private void _disable_drag_and_drop () {
-        if (drop_motion_ctrl != null) {
-            remove_controller (drop_motion_ctrl);
-            drop_motion_ctrl = null;
-        }
-
-        if (drag_source != null) {
-            itemrow_box.remove_controller (drag_source);
-            drag_source = null;
-        }
-        
-        if (drop_target != null) {
-            itemrow_box.remove_controller (drop_target);
-            drop_target = null;
-        }
-        
-        if (drop_magic_button_target != null) {
-            itemrow_box.remove_controller (drop_magic_button_target);
-            drop_magic_button_target = null;
-        }
-        
-        if (drop_order_target != null) {
-            motion_top_grid.remove_controller (drop_order_target);
-            drop_order_target = null;
-        }
-        
-        if (drop_order_magic_button_target != null) {
-            motion_top_grid.remove_controller (drop_order_magic_button_target);
-            drop_order_magic_button_target = null;
-        }
-
-        dnd_handlerses.clear ();
+    private void update_drag_and_drop () {
+        bool enabled = drag_enabled && !item.checked;
+        drag.update (enabled && !edit && !select_revealer.reveal_child, enabled, enabled && reorder_enabled);
     }
-
 
     public void drag_begin () {
         itemrow_box.add_css_class ("drop-begin");
@@ -1715,8 +1301,6 @@ public class Layouts.ItemRow : Layouts.ItemBase {
             remove_tick_callback (quiet_id);
             quiet_id = 0;
         }
-
-        dnd_handlerses.clear ();
 
         if (task_row != null) {
             release_attention ();

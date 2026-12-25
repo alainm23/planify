@@ -190,13 +190,54 @@ public class Utils.TaskUtils {
         move_to (item, item.project_id, item.section_id, item.parent_id, target < shown.size ? shown[target] : null);
     }
 
+    public static async bool make_subtask (Objects.Item picked, Objects.Item target) {
+        string old_project_id = picked.project_id;
+        string old_section_id = picked.section_id;
+        string old_parent_id = picked.parent_id;
+        HttpResponse? response = null;
+
+        picked.section_id = "";
+        picked.parent_id = target.id;
+
+        switch (picked.project.source_type) {
+            case SourceType.TODOIST:
+                response = yield Services.Todoist.get_default ().move_item (picked, "parent_id", picked.parent_id);
+                break;
+            case SourceType.GOOGLE_TASKS:
+                bool moved = yield google_make_subtask (picked, target, old_parent_id, old_section_id);
+                if (!moved) {
+                    return false;
+                }
+
+                break;
+            case SourceType.CALDAV:
+                var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked.project.source);
+                response = yield caldav_client.add_item (picked, true);
+                break;
+            default:
+                break;
+        }
+
+        if (response != null && !response.status) {
+            picked.section_id = old_section_id;
+            picked.parent_id = old_parent_id;
+            Services.Store.instance ().objects_changed (typeof (Objects.Item));
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return false;
+        }
+
+        Services.Store.instance ().update_item (picked);
+        Services.EventBus.get_default ().item_moved (picked, old_project_id, old_section_id, old_parent_id);
+        return true;
+    }
+
     /*
      * Makes a task a subtask of another in Google Tasks, which has a single level: a task
      * with subtasks can't become one, and a subtask target means its top-level parent.
      * Returns false, with the task back as it was, when nothing changed.
      */
-    public static async bool google_make_subtask (Objects.Item picked, Objects.Item target,
-                                                  string old_parent_id, string old_section_id) {
+    private static async bool google_make_subtask (Objects.Item picked, Objects.Item target,
+                                                   string old_parent_id, string old_section_id) {
         var store = Services.Store.instance ();
 
         if (store.get_subitems (picked).size > 0) {

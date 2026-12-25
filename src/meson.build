@@ -57,6 +57,7 @@ sources = files(
   'Layouts/SectionFooter.vala',
   'Layouts/ItemBase.vala',
   'Layouts/ItemRow.vala',
+  'Layouts/TaskDrag.vala',
   'Layouts/ItemSortFilter.vala',
   'Layouts/ItemBoard.vala',
   'Layouts/LabelRow.vala',

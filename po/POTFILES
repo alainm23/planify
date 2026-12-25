@@ -156,6 +156,7 @@ src/Layouts/HeaderBar.vala
 src/Layouts/ItemBase.vala
 src/Layouts/ItemBoard.vala
 src/Layouts/ItemRow.vala
+src/Layouts/TaskDrag.vala
 src/Layouts/ItemSidebarView.vala
 src/Layouts/ItemSortFilter.vala
 src/Layouts/LabelRow.vala

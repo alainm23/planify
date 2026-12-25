@@ -792,40 +792,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
                 return false;
             }
 
-            string old_parent_id = picked_item.parent_id;
-            string old_project_id = picked_item.project_id;
-            string old_section_id = picked_item.section_id;
-
-            picked_item.section_id = "";
-            picked_item.parent_id = target_item.id;
-
-            if (picked_item.project.source_type == SourceType.LOCAL) {
-                Services.Store.instance ().update_item (picked_item);
-                Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-            } else if (picked_item.project.source_type == SourceType.TODOIST) {
-                Services.Todoist.get_default ().move_item.begin (picked_item, "parent_id", picked_item.parent_id, (obj, res) => {
-                    if (Services.Todoist.get_default ().move_item.end (res).status) {
-                        Services.Store.instance ().update_item (picked_widget.item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
-                Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
-                    if (Utils.TaskUtils.google_make_subtask.end (res)) {
-                        Services.Store.instance ().update_item (picked_item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            } else if (picked_item.project.source_type == SourceType.CALDAV) {
-                var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
-                caldav_client.add_item.begin (picked_item, true, (obj, res) => {
-                    if (caldav_client.add_item.end (res).status) {
-                        Services.Store.instance ().update_item (picked_widget.item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            }
-
+            Utils.TaskUtils.make_subtask.begin (picked_item, target_item);
             return true;
         })] = drop_target;
     }
