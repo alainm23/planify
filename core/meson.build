@@ -33,6 +33,8 @@ core_files = files(
     'Services/CalDAV/Providers/Nextcloud.vala',
 
     'Models/StoreList.vala',
+    'Models/TaskList.vala',
+    'Models/TaskRow.vala',
 
     'Layouts/HeaderItem.vala',
 

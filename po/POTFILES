@@ -3,6 +3,7 @@
 core/Constants.vala
 core/Enum.vala
 core/Layouts/HeaderItem.vala
+core/Models/TaskList.vala
 core/Objects/Attachment.vala
 core/Objects/BaseObject.vala
 core/Objects/Color.vala

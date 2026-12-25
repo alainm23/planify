@@ -208,6 +208,24 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    private string completed_day_source = "";
+    private int64 completed_day_cache = 0;
+    public int64 completed_day {
+        get {
+            if (completed_at != completed_day_source) {
+                completed_day_source = completed_at;
+                completed_day_cache = 0;
+
+                var completed = completed_at == "" ? null : Utils.Datetime.get_date_from_string (completed_at);
+                if (completed != null) {
+                    completed_day_cache = Utils.Datetime.get_date_only (completed).to_unix ();
+                }
+            }
+
+            return completed_day_cache;
+        }
+    }
+
     GLib.DateTime _completed_date;
     public GLib.DateTime completed_date {
         get {
