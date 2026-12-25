@@ -125,12 +125,6 @@ public class Views.List : Adw.Bin {
             project.handle_scroll_visibility_change (page.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
         })] = page.vadjustment;
 
-        signal_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
-            if (!active) {
-                tasks.unselect_all ();
-            }
-        })] = Services.EventBus.get_default ();
-
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
             if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
                 return;

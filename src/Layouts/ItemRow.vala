@@ -166,11 +166,11 @@ public class Layouts.ItemRow : Layouts.ItemBase {
         );
     }
 
-    public ItemRow.flat (Models.TaskRow task_row) {
+    public ItemRow.flat (Models.TaskRow task_row, bool is_project_view = true) {
         Object (
             item: task_row.item,
             task_row: task_row,
-            is_project_view: true
+            is_project_view: is_project_view
         );
     }
 

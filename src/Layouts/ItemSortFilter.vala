@@ -199,17 +199,15 @@ public class Layouts.ItemSortFilter : GLib.Object {
         return Objects.Filters.FilterItem.matches (item, target.filters);
     }
 
-    public int compare (Objects.Item item1, Objects.Item item2) {
+    public void sort (Gee.ArrayList<Objects.Item> items) {
+        SortOrderType sort_order = get_sort_order ();
         if (sorted_by_project ()) {
-            return Util.get_default ().set_item_project_sort_func (item1, item2, get_sort_order ());
+            items.sort ((a, b) => Util.get_default ().set_item_project_sort_func (a, b, sort_order));
+            return;
         }
 
-        return Util.get_default ().set_item_sort_func (
-            item1,
-            item2,
-            SortedByType.parse (Services.Settings.get_default ().settings.get_string (sort_order_key)),
-            get_sort_order ()
-        );
+        var sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string (sort_order_key));
+        items.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, sort_order));
     }
 
     public bool sorted_by_project () {
@@ -359,57 +357,6 @@ public class Layouts.ItemSortFilter : GLib.Object {
         }
 
         Services.Settings.get_default ().settings.set_strv (filters_key, stored);
-    }
-
-    public static void project_header_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow ? lbbefore) {
-        if (!(lbrow is Layouts.ItemRow)) {
-            return;
-        }
-
-        var row = (Layouts.ItemRow) lbrow;
-        if (lbbefore != null && lbbefore is Layouts.ItemRow) {
-            var before = (Layouts.ItemRow) lbbefore;
-            // The item's project, not ItemRow.project_id, which goes stale when a task is moved.
-            if (row.item.project_id == before.item.project_id) {
-                row.set_header (null);
-                return;
-            }
-        }
-
-        Objects.Project ? project = row.item.project;
-        row.set_header (header_box (project == null ? "" : project.name));
-    }
-
-    public static Gtk.Widget header_box (string title) {
-        var header_label = new Gtk.Label (title) {
-            css_classes = { "font-bold" },
-            halign = START
-        };
-
-        var header_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
-            margin_top = 12,
-            margin_start = 34,
-            margin_bottom = 6
-        };
-
-        header_box.append (header_label);
-        header_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
-
-        if (Services.Settings.get_default ().settings.get_boolean ("attention-at-one")) {
-            ulong handler_id = Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
-                if (active && !Services.EventBus.get_default ().is_dim_target (header_box)) {
-                    return;
-                }
-
-                header_box.sensitive = !active;
-            });
-
-            header_box.destroy.connect (() => {
-                Services.EventBus.get_default ().disconnect (handler_id);
-            });
-        }
-
-        return header_box;
     }
 
     public void clean_up () {

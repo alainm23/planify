@@ -22,6 +22,9 @@
 public class Widgets.TaskPage : Adw.Bin {
     public Models.TaskList tasks { get; construct; }
 
+    public bool one_project { get; construct; default = true; }
+    public bool drag_enabled { get; set; default = true; }
+
     public Gtk.Box header { get; private set; }
     public Gtk.Box footer { get; private set; }
     public Adw.StatusPage placeholder { get; private set; }
@@ -66,8 +69,8 @@ public class Widgets.TaskPage : Adw.Bin {
         }
     }
 
-    public TaskPage (Models.TaskList tasks) {
-        Object (tasks: tasks);
+    public TaskPage (Models.TaskList tasks, bool one_project = true) {
+        Object (tasks: tasks, one_project: one_project);
     }
 
     construct {
@@ -134,6 +137,7 @@ public class Widgets.TaskPage : Adw.Bin {
         list_view.map.connect (queue_build);
         vadjustment.value_changed.connect (queue_build);
         vadjustment.notify["page-size"].connect (queue_build);
+        Services.EventBus.get_default ().show_multi_select.connect (on_show_multi_select);
     }
 
     private GLib.ListModel list_of_parts () {
@@ -160,6 +164,12 @@ public class Widgets.TaskPage : Adw.Bin {
 
         header.margin_bottom = empty ? 0 : 12;
         stack.visible_child_name = empty ? "placeholder" : "list";
+    }
+
+    private void on_show_multi_select (bool active) {
+        if (!active) {
+            tasks.unselect_all ();
+        }
     }
 
     private void on_tasks_changed () {
@@ -369,16 +379,34 @@ public class Widgets.TaskPage : Adw.Bin {
 
     private Gtk.Widget create_row (Models.TaskRow row) {
         if (row.part == Models.TaskRow.Part.HEADER) {
-            return new Layouts.SectionRow ((Objects.Section) row.group);
+            if (row.group is Objects.Section) {
+                return new Layouts.SectionRow ((Objects.Section) row.group);
+            }
+
+            if (row.group is Gtk.Widget) {
+                return (Gtk.Widget) row.group;
+            }
+
+            return new Widgets.TaskHeader (row.title) {
+                margin_end = 24
+            };
         }
 
         if (row.part == Models.TaskRow.Part.FOOTER) {
             return new Layouts.SectionFooter ((Objects.Section) row.group);
         }
 
-        return new Layouts.ItemRow.flat (row) {
+        var item_row = new Layouts.ItemRow.flat (row, one_project) {
             margin_end = 24
         };
+
+        if (!drag_enabled) {
+            item_row.disable_drag_and_drop ();
+        } else if (!one_project) {
+            item_row.disable_reorder ();
+        }
+
+        return item_row;
     }
 
     // After sorting, the list view would scroll to the row that last had the focus.
