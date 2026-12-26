@@ -1241,7 +1241,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Daljnje postupanje"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -3389,7 +3389,7 @@ msgstr "Otvori/zatvori bočnu traku"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Redoslijed je promijenjen u „Prilagođeni redoslijed razvrstavanja“"
 
@@ -3660,7 +3660,7 @@ msgstr "Nema dostupnih projekata. Stvori projekt klikom na gumb '+'"
 msgid "Account Migration Required"
 msgstr "Potrebna je migracija računa"
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
