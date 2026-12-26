@@ -1436,7 +1436,7 @@ msgstr "Čas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:869 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "do"
 
@@ -1444,7 +1444,7 @@ msgstr "do"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "pre"
 
@@ -1452,7 +1452,7 @@ msgstr "pre"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "krát"
 
@@ -1460,7 +1460,7 @@ msgstr "krát"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "krát"
 
@@ -3387,16 +3387,16 @@ msgstr "Otvoriť/Zatvoriť bočný panel"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:283
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Poradie bolo zmenené na 'Vlastné zoradenie'"
 
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s bol odstránený"
 
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Zrušiť"
 
@@ -4291,7 +4291,11 @@ msgstr ""
 msgid "Completed At"
 msgstr "Dokončené dňa"
 
-#: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:54 src/Widgets/TaskMenu.vala:92
+msgid "Add Subtask"
+msgstr "Pridať podúlohu"
+
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Zatiaľ neboli pridané žiadne podúlohy. Začnite!"
 
@@ -4406,10 +4410,6 @@ msgstr "Upraviť"
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr ""
-
-#: src/Widgets/TaskMenu.vala:92
-msgid "Add Subtask"
-msgstr "Pridať podúlohu"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format
