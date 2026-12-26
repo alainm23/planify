@@ -1400,7 +1400,7 @@ msgstr "Thời gian"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:869 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "cho đến"
 
@@ -1408,7 +1408,7 @@ msgstr "cho đến"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "trong"
 
@@ -1416,7 +1416,7 @@ msgstr "trong"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "lần"
 
@@ -1424,7 +1424,7 @@ msgstr "lần"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "lần"
 
@@ -3335,16 +3335,16 @@ msgstr "Mở/Đóng Thanh Bên"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:283
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Thứ tự đã thay đổi thành 'Thứ tự sắp xếp tùy chỉnh'"
 
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s đã bị xóa"
 
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Hoàn Tác"
 
@@ -4223,7 +4223,11 @@ msgstr ""
 msgid "Completed At"
 msgstr "Hoàn Thành Lúc"
 
-#: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:54 src/Widgets/TaskMenu.vala:92
+msgid "Add Subtask"
+msgstr "Thêm Nhiệm Vụ Phụ"
+
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Chưa có nhiệm vụ phụ nào được thêm. Bắt đầu ngay!"
 
@@ -4330,10 +4334,6 @@ msgstr "Chỉnh Sửa"
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr ""
-
-#: src/Widgets/TaskMenu.vala:92
-msgid "Add Subtask"
-msgstr "Thêm Nhiệm Vụ Phụ"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format
