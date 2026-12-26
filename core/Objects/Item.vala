@@ -1865,7 +1865,10 @@ public class Objects.Item : Objects.BaseObject {
         var vtodo_string = ical.as_ical_string ();
         var valarms = build_valarm_strings (original);
         if (valarms != "") {
-            vtodo_string = vtodo_string.replace ("END:VTODO", valarms + "END:VTODO");
+            int end = vtodo_string.last_index_of ("\nEND:VTODO");
+            if (end >= 0) {
+                vtodo_string = vtodo_string.splice (end + 1, end + 1, valarms);
+            }
         }
 
         var timezones = new StringBuilder ();
@@ -1968,17 +1971,74 @@ public class Objects.Item : Objects.BaseObject {
         return new_caldav_time_property (kind, time);
     }
 
+    // Locate the wire spans corresponding to libical's first VTODO. Unfold
+    // for delimiter checks only; keep the bytes of each direct VALARM child.
+    private Gee.ArrayList<string>? cached_valarm_blocks () {
+        var blocks = new Gee.ArrayList<string> ();
+        string[] lines = calendar_data.split ("\n");
+        int depth = 0;
+        int start = -1;
+        bool in_todo = false;
+        for (int i = 0; i < lines.length; i++) {
+            int first = i;
+            var line = new StringBuilder ();
+            for (;; i++) {
+                string part = i == first ? lines[i] : lines[i].substring (1);
+                line.append_len (part, part.length - (part.has_suffix ("\r") ? 1 : 0));
+                if (i + 1 == lines.length || !(lines[i + 1].has_prefix (" ") || lines[i + 1].has_prefix ("\t"))) {
+                    break;
+                }
+            }
+            string marker = line.str.ascii_up ();
+            if (marker.has_prefix ("BEGIN:")) {
+                if (start >= 0 || (depth == 0 && marker != "BEGIN:VCALENDAR")) {
+                    return null;
+                }
+                if (depth == 1 && marker == "BEGIN:VTODO") {
+                    in_todo = true;
+                } else if (in_todo && depth == 2 && marker == "BEGIN:VALARM") {
+                    start = first;
+                }
+                depth++;
+            } else if (marker.has_prefix ("END:")) {
+                if (in_todo && depth == 2 && marker == "END:VTODO") {
+                    return blocks;
+                }
+                if (start >= 0 && depth == 3) {
+                    if (marker != "END:VALARM") {
+                        return null;
+                    }
+                    blocks.add (string.joinv ("\n", lines[start:i + 1]) + "\n");
+                    start = -1;
+                }
+                depth--;
+            }
+        }
+        return null;
+    }
+
     private string build_valarm_strings (ICal.Component ? original) {
         var sb = new StringBuilder ();
         if (original != null) {
+            int count = (int) original.count_components (ICal.ComponentKind.VALARM_COMPONENT);
+            var raw = count > 0 && original.get_uid () == id ? cached_valarm_blocks () : null;
+            // A malformed cache may not have a one-to-one mapping to the parsed alarms.
+            if (raw != null && raw.size != count) {
+                raw = null;
+            }
+            int index = 0;
             var alarm = original.get_first_component (ICal.ComponentKind.VALARM_COMPONENT);
             while (alarm != null) {
                 var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
                 var value = trigger != null ? trigger.get_first_parameter (ICal.ParameterKind.VALUE_PARAMETER) : null;
                 // Relative alarms are not represented by the local reminder model.
                 if (value == null || value.get_value () != ICal.ParameterValue.DATETIME) {
-                    sb.append (alarm.as_ical_string ());
+                    bool relative = raw != null && trigger != null && (value == null || value.get_value () == ICal.ParameterValue.DURATION);
+                    var time = relative ? trigger.get_trigger ()?.get_time () : null;
+                    relative = relative && (time == null || time.is_null_time ());
+                    sb.append (raw != null && relative ? raw[index] : alarm.as_ical_string ());
                 }
+                index++;
                 alarm = original.get_next_component (ICal.ComponentKind.VALARM_COMPONENT);
             }
         }

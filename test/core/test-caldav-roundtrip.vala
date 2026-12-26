@@ -207,6 +207,50 @@ namespace Planify.Tests.CalDAVRoundtrip {
         store.delete_reminder (reminder);
     }
 
+    private void test_preserves_raw_relative_alarms_after_reload () {
+        string relative = "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT10M\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Folded text\r\n END:VALARM\r\n" +
+            "EXAMPLE-FUTURE-PROPERTY;X-META=abc:opaque\r\n value\r\nEND:VALARM\r\n";
+        string distinct = relative.replace ("-PT10M", "-PT15M");
+        string stamp = "20990102T100000Z";
+        string absolute = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:" + stamp +
+            "\r\nACTION:DISPLAY\r\nDESCRIPTION:Absolute\r\nEND:VALARM\r\n";
+        string data = with_uid (calendar ("DUE:20990102T120000Z\r\n" + relative + absolute + distinct + relative),
+            "raw-relative-valarms").replace ("END:VCALENDAR", "BEGIN:VTODO\r\nUID:other-task\r\nSUMMARY:Other\r\n" +
+            relative.replace ("Folded text", "Foreign alarm") + "END:VTODO\r\nEND:VCALENDAR");
+        var item = stored_item (data);
+        var db = Services.Database.get_default ();
+        // The CalDAV client stores the decoded wire text, not the model's normalized cache.
+        item.extra_data = Util.generate_extra_data (item.ical_url, "\"test\"", data);
+        assert_true (db.update_item (item));
+        var original = ICal.Parser.parse_string (data).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        item.sync_reminders_from_vtodo (original);
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+
+        var saved = db.get_item_by_id (item.id);
+        assert_cmpstr (saved.calendar_data, CompareOperator.EQ, data);
+        saved.content = "Renamed";
+        saved.description = "Literal END:VTODO in task text";
+        string body = saved.to_vtodo ();
+        assert_true (body.contains ("SUMMARY:Renamed") && body.contains (stamp));
+        assert_true (body.contains ("DESCRIPTION:Literal END:VTODO in task text\r\n"));
+        assert_false (body.contains ("Foreign alarm"));
+        assert_true (body.contains (relative + distinct + relative));
+
+        Services.Store.instance ().delete_reminder (item.reminders[0]);
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 0);
+        for (int pass = 0; pass < 2; pass++) {
+            saved = db.get_item_by_id (item.id);
+            body = saved.to_vtodo ();
+            assert_false (body.contains (stamp) || body.contains ("Foreign alarm"));
+            assert_true (body.contains (relative + distinct + relative));
+            var todo = ICal.Parser.parse_string (body).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            assert_cmpint ((int) todo.count_components (ICal.ComponentKind.VALARM_COMPONENT), CompareOperator.EQ, 3);
+            saved.extra_data = Util.generate_extra_data (item.ical_url, "\"saved\"", body);
+            assert_true (db.update_item (saved));
+        }
+    }
+
     private string local_date (int year, int month, int day) {
         return new GLib.DateTime.local (year, month, day, 0, 0, 0).to_string ();
     }
@@ -504,5 +548,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/relative_reminders_survive_repeated_saves", test_relative_reminders_survive_repeated_saves);
         Test.add_func ("/core/caldav_roundtrip/absolute_reminder_edits_preserve_relative_reminders",
             test_absolute_reminder_edits_preserve_relative_reminders);
+        Test.add_func ("/core/caldav_roundtrip/preserves_raw_relative_alarms_after_reload",
+            test_preserves_raw_relative_alarms_after_reload);
     }
 }
