@@ -25,7 +25,8 @@ public class Views.LabelSourceRow : Gtk.ListBoxRow {
     private Layouts.HeaderItem group;
     private Gtk.Revealer main_revealer;
 
-    private Gee.HashMap<string, Layouts.LabelRow> labels_hashmap = new Gee.HashMap<string, Layouts.LabelRow> ();
+    private Models.StoreList labels;
+    private Widgets.ListBoxBinder labels_binder;
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     public LabelSourceRow (Objects.Source source) {
@@ -46,9 +47,7 @@ public class Views.LabelSourceRow : Gtk.ListBoxRow {
             subheader_title = source.subheader_text,
             show_separator = true
         };
-        group.placeholder_message = _("No labels available. Create one by clicking on the '+' button");
         group.margin_bottom = 12;
-        group.set_sort_func (sort_func);
 
         var add_button = new Gtk.Button.from_icon_name ("plus-large-symbolic") {
             valign = Gtk.Align.CENTER,
@@ -64,17 +63,25 @@ public class Views.LabelSourceRow : Gtk.ListBoxRow {
         };
 
         child = main_revealer;
-        add_labels ();
-        update_filter ();
+        update_placeholder ();
+
+        var settings = Services.Settings.get_default ().settings;
+        labels = new Models.StoreList (build_labels, { typeof (Objects.Label), typeof (Objects.Project) });
+        labels.refresh_on (settings, "changed::labels-show-active-only");
+        labels_binder = new Widgets.ListBoxBinder (
+            group.listbox, labels,
+            (object) => new Layouts.LabelRow ((Objects.Label) object),
+            (row) => ((Layouts.LabelRow) row).clean_up ()
+        );
 
         Timeout.add (main_revealer.transition_duration, () => {
             main_revealer.reveal_child = source.is_visible;
-            group.set_sort_func (null);
             return GLib.Source.REMOVE;
         });
 
         signal_map[source.updated.connect (() => {
             group.header_title = source.display_name;
+            main_revealer.reveal_child = source.is_visible;
         })] = source;
 
         signal_map[add_button.clicked.connect (() => {
@@ -86,79 +93,35 @@ public class Views.LabelSourceRow : Gtk.ListBoxRow {
             ViewWindow.open_label (this, ((Layouts.LabelRow) row).label.id);
         })] = group;
 
-        signal_map[Services.Store.instance ().label_added.connect ((label) => {
-            add_label (label);
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().label_deleted.connect ((label) => {
-            if (labels_hashmap.has_key (label.id)) {
-                labels_hashmap[label.id].hide_destroy ();
-                labels_hashmap.unset (label.id);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Settings.get_default ().settings.changed["labels-show-active-only"].connect (() => {
-            update_filter ();
-        })] = Services.Settings.get_default ().settings;
-
-        signal_map[Services.Store.instance ().project_archived.connect (() => {
-            group.invalidate_filter ();
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().project_unarchived.connect (() => {
-            group.invalidate_filter ();
-        })] = Services.Store.instance ();
-
-        source.updated.connect (() => {
-            main_revealer.reveal_child = source.is_visible;
-        });
+        signal_map[settings.changed["labels-show-active-only"].connect (update_placeholder)] = settings;
     }
 
-    private void update_filter () {
-        if (Services.Settings.get_default ().settings.get_boolean ("labels-show-active-only")) {
-            group.set_filter_func ((row) => {
-                return ((Layouts.LabelRow) row).label.label_count > 0;
-            });
-            group.placeholder_message = _("All labels are hidden by the filter");
-        } else {
-            group.set_filter_func (null);
-            group.placeholder_message = _("No labels available. Create one by clicking on the '+' button");
-        }
+    private void update_placeholder () {
+        group.placeholder_message = shows_active_only () ?
+            _("All labels are hidden by the filter") :
+            _("No labels available. Create one by clicking on the '+' button");
     }
 
-    private void add_labels () {
+    private static bool shows_active_only () {
+        return Services.Settings.get_default ().settings.get_boolean ("labels-show-active-only");
+    }
+
+    private Gee.ArrayList<GLib.Object> build_labels () {
+        bool active_only = shows_active_only ();
+        var labels = new Gee.ArrayList<GLib.Object> ();
         foreach (Objects.Label label in Services.Store.instance ().get_labels_by_source (source.id)) {
-            add_label (label);
+            if (!active_only || label.label_count > 0) {
+                labels.add (label);
+            }
         }
-    }
 
-    private void add_label (Objects.Label label) {
-        if (label.source_id == source.id && !labels_hashmap.has_key (label.id)) {
-            labels_hashmap[label.id] = new Layouts.LabelRow (label);
-            group.add_child (labels_hashmap[label.id]);
-        }
-    }
-
-    private int sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        Objects.Label label1 = ((Layouts.LabelRow) lbrow).label;
-        Objects.Label label2 = ((Layouts.LabelRow) lbbefore).label;
-        return label1.item_order - label2.item_order;
-    }
-
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        clean_up ();
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
+        labels.sort ((a, b) => ((Objects.Label) a).item_order - ((Objects.Label) b).item_order);
+        return labels;
     }
 
     public void clean_up () {
-        foreach (var row in group.get_children ()) {
-            ((Layouts.LabelRow) row).clean_up ();
-        }
-
+        labels_binder.unbind ();
+        labels.close ();
         group.clean_up ();
 
         foreach (var entry in signal_map.entries) {

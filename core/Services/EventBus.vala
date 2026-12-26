@@ -40,28 +40,18 @@ public class Services.EventBus : Object {
     public signal void theme_changed ();
     public signal void delete_row_project (Objects.Project project);
     public signal void pane_selected (PaneType panel_type, string id);
-    public signal void item_selected (string ? id);
     public signal void task_selected (string ? uid);
     public signal void avatar_downloaded ();
     public signal void magic_button_activated (bool activated);
     public signal void project_picker_changed (string id);
     public signal void section_picker_changed (string id);
-    public signal void project_parent_changed (Objects.Project project, string old_parent_id, bool collapsed = false);
-    public signal void update_inserted_project_map (Gtk.Widget row, string old_parent_id);
     public signal void checked_toggled (Objects.Item item, bool old_checked);
-    public signal void favorite_toggled (Objects.Project project);
     public signal void item_moved (Objects.Item item, string old_project_id, string old_section_id, string old_parent_id = "");
-    public signal void update_inserted_item_map (Gtk.Widget row, string old_section_id, string old_parent_id);
-    public signal void update_section_sort_func (string project_id, string section_id, bool active);
-    public signal void item_reordered (Gtk.Widget row, Objects.Item item);
     public signal void day_changed ();
     public signal void section_sort_order_changed (string project_id);
-    public signal void drag_n_drop_active (string project_id, bool active);
-    public signal void expand_all (string project_id, bool active);
     public signal void projects_drag_begin (string source_id);
     public signal void projects_drag_end (string source_id);
     public signal void drag_items_end (string project_id);
-    public signal void update_sources_position ();
 
     // OAuth
     public signal void oauth_callback (string uri);
@@ -197,17 +187,6 @@ public class Services.EventBus : Object {
     public void close_item_from (Gtk.Widget widget) {
         item_window = widget.get_root () as Gtk.Window;
         close_item ();
-    }
-
-    public weak Gtk.Window? drag_window = null;
-
-    public void drag_started_from (Gtk.Widget widget, string project_id) {
-        drag_window = widget.get_root () as Gtk.Window;
-        drag_n_drop_active (project_id, true);
-    }
-
-    public bool is_drag_target (Gtk.Widget widget) {
-        return drag_window == null || widget.get_root () == drag_window;
     }
 
     public bool is_item_window (Gtk.Window window, bool is_main_window = false) {

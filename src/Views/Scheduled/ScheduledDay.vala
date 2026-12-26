@@ -20,14 +20,10 @@
  */
 
 public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
-    public GLib.DateTime date { get; construct; }
-
-    private Gtk.Box header_content;
-    private Adw.Bin header_content_wraper;
-
     public ScheduledDay (GLib.DateTime date) {
         Object (
-            date: date
+            start_date: date,
+            end_date: date
         );
     }
 
@@ -35,207 +31,32 @@ public class Views.Scheduled.ScheduledDay : Views.Scheduled.ScheduledSection {
         debug ("Destroying - Views.Scheduled.ScheduledDay\n");
     }
 
-    construct {
-        add_css_class ("no-selectable");
-        add_css_class ("transition");
-        add_css_class ("no-padding");
-
-        var day_label = new Gtk.Label (date.get_day_of_month ().to_string ()) {
-            halign = Gtk.Align.START
-        };
-        day_label.add_css_class ("font-bold");
-
-        var date_format_label = new Gtk.Label (date.format ("%a")) {
-            halign = Gtk.Align.START
-        };
-        date_format_label.add_css_class ("dimmed");
-
+    protected override Gtk.Widget build_title () {
         var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
             hexpand = true
         };
 
-        title_box.append (day_label);
-        title_box.append (date_format_label);
-
-        header_content = create_header (title_box);
-        #if WITH_EVOLUTION
-        setup_events (header_content);
-        #endif
-
-        header_content_wraper = new Adw.Bin () {
-            child = header_content,
-            margin_start = 18
-        };
-
-        listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            activate_on_single_click = true,
-            selection_mode = Gtk.SelectionMode.SINGLE,
-            hexpand = true,
-            css_classes = { "listbox-background" }
-        };
-
-        var listbox_grid = new Gtk.Grid () {
-            margin_top = 6,
-            margin_end = 24
-        };
-        listbox_grid.attach (listbox, 0, 0);
-
-        listbox_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = has_items
-        };
-
-        listbox_revealer.child = listbox_grid;
-
-        var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            hexpand = true,
-            valign = Gtk.Align.START,
-            margin_bottom = 24
-        };
-
-        content.append (header_content_wraper);
-        content.append (listbox_revealer);
-
-        child = content;
-
-        setup_listbox ();
-        setup_item_signals ();
-        add_items ();
-        build_drag_and_drop ();
-
-        Timeout.add (listbox_revealer.transition_duration, () => {
-            listbox_revealer.reveal_child = has_items;
-            return GLib.Source.REMOVE;
+        title_box.append (new Gtk.Label (start_date.get_day_of_month ().to_string ()) {
+            halign = Gtk.Align.START,
+            css_classes = { "font-bold" }
         });
 
-        signal_map[Services.EventBus.get_default ().item_moved.connect ((item) => {
-            if (items.has_key (item.id)) {
-                items[item.id].update_request ();
-            }
-
-            listbox.invalidate_filter ();
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
-            if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
-                return;
-            }
-
-            header_content.sensitive = !active;
-        })] = Services.EventBus.get_default ();
-    }
-
-    private void build_drag_and_drop () {
-        var drop_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        header_content_wraper.add_controller (drop_target);
-        ViewWindow.accept_same_window (drop_target);
-
-        drop_target.enter.connect ((x, y) => {
-            header_content_wraper.add_css_class ("drop-target");
-            return Gdk.DragAction.MOVE;
+        title_box.append (new Gtk.Label (start_date.format ("%a")) {
+            halign = Gtk.Align.START,
+            css_classes = { "dimmed" }
         });
 
-        drop_target.leave.connect (() => {
-            header_content_wraper.remove_css_class ("drop-target");
-        });
-
-        drop_target.drop.connect ((val, x, y) => {
-            if (!ViewWindow.same_window (this, val)) {
-                return false;
-            }
-
-            header_content_wraper.remove_css_class ("drop-target");
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.set_due (Utils.Datetime.get_date_only (date));
-            dialog.present (this);
-            return true;
-        });
+        return title_box;
     }
 
-    protected override Gtk.Popover build_header_context_menu () {
-        var add_item = new Widgets.ContextMenu.MenuItem (_("Add Task"), "plus-large-symbolic");
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-        menu_box.append (add_item);
-
-        var popover = new Gtk.Popover () {
-            has_arrow = false,
-            child = menu_box,
-            position = Gtk.PositionType.BOTTOM,
-            width_request = 250
-        };
-
-        signal_map[add_item.clicked.connect (() => {
-            popover.popdown ();
-            open_quick_add (date);
-        })] = add_item;
-
-        return popover;
+    public override bool contains (Objects.Item item) {
+        return base.contains (item) ||
+               (item.has_deadline && Utils.Datetime.is_today (start_date) && is_in_range (item.deadline_datetime));
     }
 
-    protected override void add_items () {
-        foreach (Objects.Item item in Services.Store.instance ().get_items_by_date (date, false)) {
-            add_item (item);
-        }
-
-        foreach (Objects.Item item in Services.Store.instance ().items) {
-            if (valid_deadline (item)) {
-                add_item (item);
-            }
-        }
-    }
-
-    /*
-     * Today shows every task whose deadline is today, even if it has a date.
-     * Other days show tasks that only have a deadline on that day.
-     */
-    private bool valid_deadline (Objects.Item item) {
-        if (Utils.Datetime.is_today (date)) {
-            return !item.checked && !item.was_archived () && item.has_deadline &&
-                   Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
-        }
-
-        return valid_deadline_only_item (item, date, date);
-    }
-
-    protected override bool valid_item_predicate (Objects.Item item) {
-        bool valid_due = item.has_due && Services.Store.instance ().valid_item_by_date (item, date, false);
-        return valid_due || valid_deadline (item);
-    }
-
-    #if WITH_EVOLUTION
+#if WITH_EVOLUTION
     protected override Widgets.EventsList? create_events_list () {
-        return new Widgets.EventsList.for_day (date) {
-            hexpand = true,
-            valign = Gtk.Align.START,
-            margin_top = 6
-        };
+        return new Widgets.EventsList.for_day (start_date);
     }
-    #endif
-
-    protected override void valid_add_item (Objects.Item item) {
-        base.valid_add_item (item);
-        listbox.invalidate_filter ();
-    }
-
-    protected override void valid_update_item (Objects.Item item, string? update_id = null) {
-        if (items.has_key (item.id) && items[item.id].update_id != update_id) {
-            items[item.id].update_request ();
-        }
-
-        if (items.has_key (item.id) && !valid_item_predicate (item)) {
-            items[item.id].hide_destroy ();
-            items.unset (item.id);
-            Services.EventBus.get_default ().unfocus_item ();
-        }
-
-        if (item.has_due || item.has_deadline) {
-            valid_add_item (item);
-        }
-
-        listbox_revealer.reveal_child = has_items;
-        listbox.invalidate_filter ();
-    }
+#endif
 }

@@ -1038,8 +1038,6 @@ We hope you’ll enjoy using Planify!""");
             }
         }
 
-        Services.EventBus.get_default ().update_section_sort_func (new_item.project_id, new_item.section_id, false);
-
         foreach (Objects.Reminder reminder in item.reminders) {
             var _reminder = reminder.duplicate ();
             _reminder.id = Util.get_default ().generate_id (_reminder);

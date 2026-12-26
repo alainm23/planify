@@ -90,12 +90,6 @@ public class Layouts.HeaderItem : Adw.Bin {
     public signal void add_activated ();
     public signal void row_activated (Gtk.Widget widget);
 
-    private bool has_children {
-        get {
-            return Util.get_default ().get_children (listbox).length () > 0;
-        }
-    }
-
     public bool show_separator {
         set {
             separator_revealer.reveal_child = value;
@@ -320,16 +314,7 @@ public class Layouts.HeaderItem : Adw.Bin {
         listbox.set_sort_func ((owned) sort_func);
     }
 
-    public void set_filter_func (owned Gtk.ListBoxFilterFunc ? filter_func) {
-        listbox.set_filter_func ((owned) filter_func);
-    }
-
-    public void invalidate_filter () {
-        listbox.invalidate_filter ();
-    }
-
     public void clean_up () {
-        listbox.set_filter_func (null);
         listbox.set_sort_func (null);
         clear ();
     }

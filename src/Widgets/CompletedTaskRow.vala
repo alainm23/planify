@@ -156,14 +156,6 @@ public class Widgets.CompletedTaskRow : Gtk.ListBoxRow {
         });
     }
 
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
-    }
-
     public void checked_toggled (bool active, uint ? time = null) {
         bool old_checked = item.checked;
 

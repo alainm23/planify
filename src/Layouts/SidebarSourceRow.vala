@@ -24,7 +24,8 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
 
     private Layouts.HeaderItem group;
     private Gtk.Revealer main_revealer;
-    public Gee.HashMap<string, Layouts.ProjectRow> projects_hashmap = new Gee.HashMap<string, Layouts.ProjectRow> ();
+    private Models.StoreList projects;
+    private Widgets.ListBoxBinder projects_binder;
 
     public SidebarSourceRow (Objects.Source source) {
         Object (
@@ -112,8 +113,15 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
             return GLib.Source.REMOVE;
         });
 
-        add_all_projects ();
-        update_projects_sort ();
+        var settings = Services.Settings.get_default ().settings;
+        projects = new Models.StoreList (build_projects, { typeof (Objects.Project) });
+        projects.refresh_on (settings, "changed::projects-sort-by");
+        projects.refresh_on (settings, "changed::projects-ordered");
+        projects_binder = new Widgets.ListBoxBinder (
+            group.listbox, projects,
+            (object) => new Layouts.ProjectRow ((Objects.Project) object),
+            (row) => ((Layouts.ProjectRow) row).clean_up ()
+        );
 
         signal_map[source.updated.connect (() => {
             group.header_title = source.display_name;
@@ -123,57 +131,6 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
         add_button.clicked.connect (() => {
             prepare_new_project (source.id);
         });
-
-        signal_map[Services.Store.instance ().project_added.connect (add_row_project)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().project_updated.connect (update_projects_sort)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().project_unarchived.connect (add_row_project)] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().project_deleted.connect ((project) => {
-            if (projects_hashmap.has_key (project.id)) {
-                projects_hashmap.unset (project.id);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().project_archived.connect ((project) => {
-            if (projects_hashmap.has_key (project.id)) {
-                projects_hashmap.unset (project.id);
-            }
-        })] = Services.Store.instance ();
-
-
-        signal_map[Services.EventBus.get_default ().project_parent_changed.connect ((project, old_parent_id) => {
-            if (old_parent_id == "") {
-                if (projects_hashmap.has_key (project.id)) {
-                    projects_hashmap[project.id].hide_destroy ();
-                    projects_hashmap.unset (project.id);
-                }
-            }
-
-            if (project.parent_id == "") {
-                add_row_project (project);
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.EventBus.get_default ().update_inserted_project_map.connect ((_row, old_parent_id) => {
-            var row = (Layouts.ProjectRow) _row;
-
-            if (old_parent_id == "") {
-                if (projects_hashmap.has_key (row.project.id)) {
-                    projects_hashmap.unset (row.project.id);
-                }
-            }
-
-            if (!row.project.is_inbox_project && row.project.parent_id == "") {
-                if (row.project.source_id == source.id) {
-                    if (!projects_hashmap.has_key (row.project.id)) {
-                        projects_hashmap[row.project.id] = row;
-                    }
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.Settings.get_default ().settings.changed["projects-sort-by"].connect (update_projects_sort)] = Services.Settings.get_default ().settings;
-        signal_map[Services.Settings.get_default ().settings.changed["projects-ordered"].connect (update_projects_sort)] = Services.Settings.get_default ().settings;
 
         signal_map[Services.EventBus.get_default ().projects_drag_begin.connect ((source_id) => {
             if (source_id == source.id) {
@@ -188,48 +145,15 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
         })] = Services.EventBus.get_default ();
     }
 
-    public void hide_destroy () {
-        clean_up ();
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
+    private Gee.ArrayList<GLib.Object> build_projects () {
+        var projects = new Gee.ArrayList<GLib.Object> ();
+        projects.add_all (Services.Store.instance ().get_projects_in_order (source.id));
+        return projects;
     }
 
     private void prepare_new_project (string id) {
         var dialog = new Dialogs.Project.new (id);
         dialog.present (Planify._instance.main_window);
-    }
-
-    private void add_all_projects () {
-        foreach (Objects.Project project in Services.Store.instance ().get_projects_by_source (source.id)) {
-            add_row_project (project);
-        }
-    }
-
-    private void add_row_project (Objects.Project project) {
-        if (project.source_id == source.id && project.parent_id == "" && !project.is_archived) {
-            if (!projects_hashmap.has_key (project.id)) {
-                projects_hashmap[project.id] = new Layouts.ProjectRow (project);
-                group.add_child (projects_hashmap[project.id]);
-            }
-        }
-    }
-
-    private void update_projects_sort () {
-        if (Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1) {
-            group.set_sort_func (projects_sort_func);
-        } else {
-            group.set_sort_func (null);
-        }
-    }
-
-    private int projects_sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        Objects.Project project1 = ((Layouts.ProjectRow) lbrow).project;
-        Objects.Project project2 = ((Layouts.ProjectRow) lbbefore).project;
-        int ordered = Services.Settings.get_default ().settings.get_enum ("projects-ordered");
-        return ordered == 0 ? project2.name.collate (project1.name) : project1.name.collate (project2.name);
     }
 
     private void build_last_drag_and_drop () {
@@ -241,68 +165,16 @@ public class Layouts.SidebarSourceRow : Gtk.ListBoxRow {
                 return false;
             }
 
-            var picked_widget = (Layouts.ProjectRow) value;
-            var picked_project = picked_widget.project;
-
-            var projects_sort = Services.Settings.get_default ().settings.get_enum ("projects-sort-by");
-            if (projects_sort != 0) {
-                Services.Settings.get_default ().settings.set_enum ("projects-sort-by", 0);
-                Services.EventBus.get_default ().send_toast (
-                    Util.get_default ().create_toast (_("Projects sort changed to 'Custom sort order'"))
-                );
-            }
-
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            var target_list = (Gtk.ListBox) group.listbox;
-
-            string old_parent_id = picked_project.parent_id;
-
-            if (picked_project.parent_id != "") {
-                picked_project.parent_id = "";
-                if (picked_project.source_type == SourceType.TODOIST) {
-                    Services.Todoist.get_default ().move_project_section.begin (picked_project, "", (obj, res) => {
-                        if (Services.Todoist.get_default ().move_project_section.end (res).status) {
-                            Services.Store.instance ().update_project (picked_project);
-                            Services.EventBus.get_default ().update_inserted_project_map (picked_widget, old_parent_id);
-                        }
-                    });
-                } else {
-                    Services.Store.instance ().update_project (picked_project);
-                    Services.EventBus.get_default ().update_inserted_project_map (picked_widget, old_parent_id);
-                }
-            }
-
-
-            source_list.remove (picked_widget);
-
-            var children_count = (int) Util.get_default ().get_children (target_list).length ();
-            target_list.insert (picked_widget, children_count);
-            update_projects_child_order (target_list);
-
+            var project = ((Layouts.ProjectRow) value).project;
+            Services.EventBus.get_default ().projects_drag_end (project.source_id);
+            Layouts.ProjectRow.place_project (project, "");
             return true;
         });
     }
 
-    private void update_projects_child_order (Gtk.ListBox listbox) {
-        unowned Layouts.ProjectRow ? project_row = null;
-        var row_index = 0;
-
-        do {
-            project_row = (Layouts.ProjectRow) listbox.get_row_at_index (row_index);
-
-            if (project_row != null) {
-                project_row.project.child_order = row_index;
-                Services.Store.instance ().update_project (project_row.project);
-            }
-
-            row_index++;
-        } while (project_row != null);
-    }
     public void clean_up () {
-        foreach (var row in projects_hashmap.values) {
-            row.clean_up ();
-        }
-        projects_hashmap.clear ();
+        projects_binder.unbind ();
+        projects.close ();
         foreach (var entry in signal_map.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
                 entry.value.disconnect (entry.key);
