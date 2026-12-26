@@ -1240,7 +1240,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️ Відстежити"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -3393,7 +3393,7 @@ msgstr "Відкрити/Закрити бічну панель"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Порядок змінено на «Власний порядок сортування»"
 
@@ -3665,7 +3665,7 @@ msgstr "Немає жодного проєкту. Створіть новий, �
 msgid "Account Migration Required"
 msgstr "Потрібна міграція облікового запису"
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 

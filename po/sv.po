@@ -1250,7 +1250,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Uppföljning"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -3389,7 +3389,7 @@ msgstr "Öppna/stäng sidopanelen"
 msgid "Open in New Window"
 msgstr "Öppna i nytt fönster"
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordningen har ändrats till ”Anpassad sorteringsordning”"
 
@@ -3659,7 +3659,7 @@ msgstr "Inga projekt finns. Skapa ett genom att klicka på ”+”."
 msgid "Account Migration Required"
 msgstr "Kontomigrering krävs"
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 
