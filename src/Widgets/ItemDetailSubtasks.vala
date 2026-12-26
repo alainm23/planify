@@ -50,7 +50,8 @@ public class Widgets.ItemDetailSubtasks : Adw.Bin {
         add_button = new Widgets.LoadingButton.with_icon ("plus-large-symbolic", 16) {
             css_classes = { "flat" },
             hexpand = true,
-            halign = END
+            halign = END,
+            tooltip_text = _("Add Subtask")
         };
         add_button.clicked.connect (prepare_new_item);
 
