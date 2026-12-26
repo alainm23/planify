@@ -1898,7 +1898,7 @@ msgstr "🏃‍♀️️Seguimiento"
 #: src/Layouts/ItemSidebarView.vala:597 src/Layouts/ItemRow.vala:1705
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:634
+#: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Mover tareas a o desde el tablero de Nextcloud no está soportado aún"
 
@@ -2162,7 +2162,7 @@ msgstr "Hora"
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
-#: src/Layouts/ItemBase.vala:869
+#: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
 msgid "until"
 msgstr "hasta"
 
@@ -2187,7 +2187,7 @@ msgstr "hasta"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "for"
 msgstr "para"
 
@@ -2212,7 +2212,7 @@ msgstr "para"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "times"
 msgstr "veces"
 
@@ -2237,7 +2237,7 @@ msgstr "veces"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "time"
 msgstr "hora"
 
@@ -4805,7 +4805,7 @@ msgstr "Completada. Próxima ocurrencia: %s"
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1282
-#: src/Widgets/TaskMenu.vala:92
+#: src/Widgets/TaskMenu.vala:92 src/Widgets/ItemDetailSubtasks.vala:54
 msgid "Add Subtask"
 msgstr "Añadir subtarea"
 
@@ -4912,7 +4912,8 @@ msgstr "Eliminar tarea"
 #: src/Layouts/ItemRow.vala:1844 src/Layouts/ItemBoard.vala:1030
 #: src/Layouts/ItemRow.vala:1840 src/Layouts/ItemRow.vala:1838
 #: src/Layouts/ItemRow.vala:1839 src/Layouts/ItemBase.vala:605
-#: src/Layouts/TaskDrag.vala:279
+#: src/Layouts/TaskDrag.vala:279 src/Layouts/ItemBase.vala:609
+#: src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Orden cambiado a 'Orden personalizado'"
 
@@ -4930,7 +4931,7 @@ msgstr "Orden cambiado a 'Orden personalizado'"
 #: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
 #: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:801 src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s fue eliminado"
@@ -4948,7 +4949,7 @@ msgstr "%s fue eliminado"
 #: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
 #: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:802 src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Deshacer"
 
@@ -6468,6 +6469,7 @@ msgstr "Desarchivar"
 
 #: src/Widgets/SubItems.vala:525 src/Widgets/SubItems.vala:556
 #: src/Widgets/SubItems.vala:562 src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Aún no se han añadido subtareas. ¡Comienza ahora!"
 
@@ -6684,7 +6686,7 @@ msgstr "Abrir Proyecto Anterior"
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 #: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:179 src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Una tarea solo puede pasar a subtarea de una tarea de la misma cuenta"
 

@@ -1851,7 +1851,7 @@ msgstr "🏃Para seguimento"
 #: src/Layouts/ItemSidebarView.vala:597 src/Layouts/ItemRow.vala:1705
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:634
+#: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Aínda non é posíbel mover tarefas para ou desde os paneis de Nextcloud"
 
@@ -2113,7 +2113,7 @@ msgstr "Hora"
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
-#: src/Layouts/ItemBase.vala:869
+#: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
 msgid "until"
 msgstr "até"
 
@@ -2137,7 +2137,7 @@ msgstr "até"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "for"
 msgstr "por"
 
@@ -2161,7 +2161,7 @@ msgstr "por"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "times"
 msgstr "veces"
 
@@ -2185,7 +2185,7 @@ msgstr "veces"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
-#: src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 msgid "time"
 msgstr "hora"
 
@@ -4731,6 +4731,7 @@ msgstr "Concluído: Seguinte aparición: %s"
 #: src/Layouts/ItemRow.vala:1289 src/Layouts/ItemBoard.vala:689
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:694
 #: src/Layouts/ItemRow.vala:1282 src/Widgets/TaskMenu.vala:92
+#: src/Widgets/ItemDetailSubtasks.vala:54
 msgid "Add Subtask"
 msgstr "Engadir subtarefa"
 
@@ -4834,6 +4835,7 @@ msgstr "Eliminar tarefa"
 #: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
 #: src/Layouts/ItemRow.vala:1838 src/Layouts/ItemRow.vala:1839
 #: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Orde cambiada a «Ordenación personalizada»"
 
@@ -4849,7 +4851,7 @@ msgstr "Orde cambiada a «Ordenación personalizada»"
 #: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
 #: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:801 src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "Eliminouse %s"
@@ -4866,7 +4868,7 @@ msgstr "Eliminouse %s"
 #: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
 #: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:802 src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Desfacer"
 
@@ -5017,7 +5019,7 @@ msgstr "Tarefa completada · Seguinte: %s"
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 #: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:179 src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -6359,6 +6361,7 @@ msgstr "Desarquivar"
 
 #: src/Widgets/SubItems.vala:556 src/Widgets/SubItems.vala:562
 #: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Aínda non se engadiron tarefas. Comece xa!"
 

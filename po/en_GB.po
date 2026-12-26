@@ -1231,7 +1231,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Follow Up"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -1414,7 +1414,7 @@ msgstr "Time"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:869 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "until"
 
@@ -1422,7 +1422,7 @@ msgstr "until"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "for"
 
@@ -1430,7 +1430,7 @@ msgstr "for"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "times"
 
@@ -1438,7 +1438,7 @@ msgstr "times"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "time"
 
@@ -3332,16 +3332,16 @@ msgstr "Open/Close Sidebar"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Order changed to 'Custom sort order'"
 
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s was deleted"
 
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Undo"
 
@@ -3604,7 +3604,7 @@ msgstr "No project available. Create one by clicking on the '+' button"
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -4230,7 +4230,11 @@ msgstr ""
 msgid "Completed At"
 msgstr "Completed At"
 
-#: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:54 src/Widgets/TaskMenu.vala:92
+msgid "Add Subtask"
+msgstr "Add Subtask"
+
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "No subtasks added yet. Get started!"
 
@@ -4341,10 +4345,6 @@ msgstr "Edit"
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr ""
-
-#: src/Widgets/TaskMenu.vala:92
-msgid "Add Subtask"
-msgstr "Add Subtask"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format

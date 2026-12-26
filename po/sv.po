@@ -1386,7 +1386,7 @@ msgstr "🏃‍♀️️Uppföljning"
 #: src/Layouts/ItemSidebarView.vala:597 src/Layouts/ItemRow.vala:1705
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:634
+#: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Det går ännu inte att flytta uppgifter till eller från en Nextcloud Deck-"
@@ -1580,6 +1580,7 @@ msgstr "Tid"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:480
 #: src/Widgets/ItemChangeHistoryRow.vala:306 src/Layouts/ItemBase.vala:869
+#: src/Layouts/ItemBase.vala:873
 msgid "until"
 msgstr "till"
 
@@ -1589,6 +1590,7 @@ msgstr "till"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:876
 msgid "for"
 msgstr "i"
 
@@ -1598,6 +1600,7 @@ msgstr "i"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:876
 msgid "times"
 msgstr "gånger"
 
@@ -1607,6 +1610,7 @@ msgstr "gånger"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
+#: src/Layouts/ItemBase.vala:876
 msgid "time"
 msgstr "gång"
 
@@ -3603,17 +3607,18 @@ msgstr "Öppna i nytt fönster"
 #: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
 #: src/Layouts/ItemRow.vala:1838 src/Layouts/ItemRow.vala:1839
 #: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordningen har ändrats till ”Anpassad sorteringsordning”"
 
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:801 src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s har tagits bort"
 
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:802 src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Ångra"
 
@@ -3641,6 +3646,7 @@ msgstr "Slutförd. Nästa gång: %s"
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemRow.vala:1281 src/Layouts/ItemBoard.vala:694
 #: src/Layouts/ItemRow.vala:1282 src/Widgets/TaskMenu.vala:92
+#: src/Widgets/ItemDetailSubtasks.vala:54
 msgid "Add Subtask"
 msgstr "Lägg till deluppgift"
 
@@ -3753,7 +3759,7 @@ msgstr "Uppgiften slutförd · Nästa: %s"
 
 #: src/Layouts/ItemRow.vala:1708 src/Layouts/ItemRow.vala:1698
 #: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:179 src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 
@@ -4695,6 +4701,7 @@ msgid "Unarchive"
 msgstr "Ta ur arkivet"
 
 #: src/Widgets/SubItems.vala:562 src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Inga deluppgifter har lagts till ännu. Börja här!"
 

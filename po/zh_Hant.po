@@ -1202,7 +1202,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟進"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -1385,7 +1385,7 @@ msgstr "時間"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:869 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "直到"
 
@@ -1393,7 +1393,7 @@ msgstr "直到"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "用於"
 
@@ -1401,7 +1401,7 @@ msgstr "用於"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "次"
 
@@ -1409,7 +1409,7 @@ msgstr "次"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "次"
 
@@ -3289,16 +3289,16 @@ msgstr "開啟/關閉 側邊列"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "順序變更為〔自訂排列順序〕"
 
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s 已經刪除"
 
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "取消動作"
 
@@ -3559,7 +3559,7 @@ msgstr "尚無可用的專案。點按 '＋' 按鈕來進行建立"
 msgid "Account Migration Required"
 msgstr "帳戶遷移是必須的"
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -4171,7 +4171,11 @@ msgstr ""
 msgid "Completed At"
 msgstr "已經完成於"
 
-#: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:54 src/Widgets/TaskMenu.vala:92
+msgid "Add Subtask"
+msgstr "添加子任務"
+
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "尚無子任務添加其中。動手開始吧！"
 
@@ -4276,10 +4280,6 @@ msgstr "編輯"
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr ""
-
-#: src/Widgets/TaskMenu.vala:92
-msgid "Add Subtask"
-msgstr "添加子任務"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format

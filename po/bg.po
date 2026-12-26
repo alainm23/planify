@@ -1256,7 +1256,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Следващо"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
-#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -1439,7 +1439,7 @@ msgstr "Време"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:869 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "до"
 
@@ -1447,7 +1447,7 @@ msgstr "до"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "за"
 
@@ -1455,7 +1455,7 @@ msgstr "за"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "времена"
 
@@ -1463,7 +1463,7 @@ msgstr "времена"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:872 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "време"
 
@@ -3388,17 +3388,17 @@ msgstr "Превключване на страничната лента"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
+#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
 msgstr "Редът е променен на „Друг ред на подредба“"
 
 # # c-format
-#: src/Layouts/ItemBase.vala:801
+#: src/Layouts/ItemBase.vala:805
 #, c-format
 msgid "%s was deleted"
 msgstr "%s е премахнато"
 
-#: src/Layouts/ItemBase.vala:802
+#: src/Layouts/ItemBase.vala:806
 msgid "Undo"
 msgstr "Отмяна"
 
@@ -3664,7 +3664,7 @@ msgstr "Няма наличен проект. Създайте такъв, ка�
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/Layouts/TaskDrag.vala:179
+#: src/Layouts/TaskDrag.vala:183
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -4288,7 +4288,11 @@ msgstr ""
 msgid "Completed At"
 msgstr "Завършено на"
 
-#: src/Widgets/ItemDetailSubtasks.vala:129
+#: src/Widgets/ItemDetailSubtasks.vala:54 src/Widgets/TaskMenu.vala:92
+msgid "Add Subtask"
+msgstr "Добавяне на подзадача"
+
+#: src/Widgets/ItemDetailSubtasks.vala:130
 msgid "No subtasks added yet. Get started!"
 msgstr "Все още няма добавени подзадачи. Започнете!"
 
@@ -4402,10 +4406,6 @@ msgstr "Редактиране"
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr ""
-
-#: src/Widgets/TaskMenu.vala:92
-msgid "Add Subtask"
-msgstr "Добавяне на подзадача"
 
 #: src/Widgets/TranslationRow.vala:95
 #, c-format

@@ -163,6 +163,10 @@ public class Layouts.TaskDrag : GLib.Object {
                 return false;
             }
 
+            if (picked_item.parent_id == target_item.id) {
+                return false;
+            }
+
             if (!picked_item.can_become_subtask_of (target_item)) {
                 return false;
             }
