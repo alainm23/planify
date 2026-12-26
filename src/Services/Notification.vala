@@ -87,7 +87,7 @@ public class Services.Notification : GLib.Object {
             Services.Store.instance ().update_reminder (reminder);
         } else {
             one_shot_reminders.remove (reminder.id);
-            Services.Store.instance ().remove_delivery_timer (reminder);
+            Services.Store.instance ().delete_reminder (reminder);
         }
     }
 
