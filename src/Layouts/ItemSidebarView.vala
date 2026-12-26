@@ -36,7 +36,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     private Widgets.SectionPicker.SectionButton section_button;
     private Widgets.ReminderPicker.ReminderButton reminder_button;
     private Widgets.DeadlineButton deadline_button;
-    private Widgets.SubItems subitems;
+    private Widgets.ItemDetailSubtasks subitems;
     private Widgets.Attachments attachments;
 
     private uint destroy_editor_timeout_id = 0;
@@ -83,7 +83,8 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         var menu_button = new Gtk.MenuButton () {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
-            icon_name = "view-more-symbolic"
+            icon_name = "view-more-symbolic",
+            tooltip_text = _("Task Actions")
         };
         menu_button.popover = build_context_menu ();
         menu_button.add_css_class ("flat");
@@ -216,7 +217,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             open_description_dialog ();
         });
 
-        subitems = new Widgets.SubItems.for_board () {
+        subitems = new Widgets.ItemDetailSubtasks () {
             margin_top = 12
         };
 
@@ -425,9 +426,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
         if (markdown_editor != null) {
             var current_text = markdown_editor.get_text ().chomp ();
             if (!markdown_editor.text_view.has_focus || current_text == item.description) {
-                destroy_markdown_signals ();
                 markdown_editor.set_text (item.description);
-                build_markdown_signals ();
             }
         }     
 
@@ -760,7 +759,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     private void build_markdown_signals () {
         markdown_handlerses[markdown_editor.text_changed.connect (() => {
             update_content_description ();
-        })] = markdown_editor.buffer;
+        })] = markdown_editor;
     }
 
     private void destroy_markdown_editor () {
@@ -795,7 +794,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     }
 
     public void update_deadline (GLib.DateTime ? date) {
-        item.deadline_date = date == null ? "" : date.to_string ();
+        item.set_deadline_from_picker (date);
         item.update_async ();
     }
 
@@ -839,9 +838,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
                 item.description = new_description;
                 item.update_async_timeout (update_id);
                 if (markdown_editor != null) {
-                    destroy_markdown_signals ();
                     markdown_editor.set_text (item.description);
-                    build_markdown_signals ();
                 }
             }
         });

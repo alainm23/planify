@@ -29,18 +29,6 @@ public class Objects.Attachment : GLib.Object {
 
     public signal void deleted ();
 
-    Objects.Item ? _item;
-    public Objects.Item item {
-        get {
-            _item = Services.Store.instance ().get_item (item_id);
-            return _item;
-        }
-
-        set {
-            _item = value;
-        }
-    }
-
     public string to_string () {
         return """
         _________________________________

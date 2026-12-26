@@ -63,6 +63,8 @@ public class Services.Store : GLib.Object {
 
     public signal void attachment_deleted (Objects.Attachment attachment);
 
+    public signal void objects_changed (GLib.Type type);
+
     private Gee.HashMap<string, Gee.ArrayList<Objects.Item> > _items_by_project_cache = new Gee.HashMap<string, Gee.ArrayList<Objects.Item> > ();
     private Gee.ArrayList<string> _deleting_source_ids = new Gee.ArrayList<string> ();
 
@@ -72,6 +74,37 @@ public class Services.Store : GLib.Object {
         Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
             invalidate_parent_subitems (item, old_parent_id);
         });
+
+        source_added.connect (() => objects_changed (typeof (Objects.Source)));
+        source_updated.connect (() => objects_changed (typeof (Objects.Source)));
+        source_deleted.connect (() => objects_changed (typeof (Objects.Source)));
+
+        project_added.connect (() => objects_changed (typeof (Objects.Project)));
+        project_updated.connect (() => objects_changed (typeof (Objects.Project)));
+        project_deleted.connect (() => objects_changed (typeof (Objects.Project)));
+        project_archived.connect (() => objects_changed (typeof (Objects.Project)));
+        project_unarchived.connect (() => objects_changed (typeof (Objects.Project)));
+
+        label_added.connect (() => objects_changed (typeof (Objects.Label)));
+        label_updated.connect (() => objects_changed (typeof (Objects.Label)));
+        label_deleted.connect (() => objects_changed (typeof (Objects.Label)));
+
+        section_deleted.connect (() => objects_changed (typeof (Objects.Section)));
+        section_moved.connect (() => objects_changed (typeof (Objects.Section)));
+        section_archived.connect (() => objects_changed (typeof (Objects.Section)));
+        section_unarchived.connect (() => objects_changed (typeof (Objects.Section)));
+
+        item_added.connect (() => objects_changed (typeof (Objects.Item)));
+        item_updated.connect (() => objects_changed (typeof (Objects.Item)));
+        item_deleted.connect (() => objects_changed (typeof (Objects.Item)));
+        item_archived.connect (() => objects_changed (typeof (Objects.Item)));
+        item_unarchived.connect (() => objects_changed (typeof (Objects.Item)));
+
+        reminder_added.connect (() => objects_changed (typeof (Objects.Reminder)));
+        reminder_updated.connect (() => objects_changed (typeof (Objects.Reminder)));
+        reminder_deleted.connect (() => objects_changed (typeof (Objects.Reminder)));
+
+        attachment_deleted.connect (() => objects_changed (typeof (Objects.Attachment)));
     }
 
     Gee.ArrayList<Objects.Source> _sources = null;
@@ -267,20 +300,15 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    public Gee.ArrayList<Objects.Source> get_sources_in_order () {
+        var return_value = new Gee.ArrayList<Objects.Source> ();
+        return_value.add_all (sources);
+        return_value.sort ((a, b) => a.child_order - b.child_order);
+        return return_value;
+    }
+
     public Objects.Source? get_default_source () {
-        var visible_sources = new Gee.ArrayList<Objects.Source> ();
-        
-        foreach (var source in sources) {
-            if (source.is_visible) {
-                visible_sources.add (source);
-            }
-        }
-        
-        visible_sources.sort ((a, b) => {
-            return a.child_order - b.child_order;
-        });
-        
-        return visible_sources.size > 0 ? visible_sources[0] : null;
+        return get_sources_in_order ().first_match ((source) => source.is_visible);
     }
 
     public bool source_todoist_exists (string email) {
@@ -336,13 +364,14 @@ public class Services.Store : GLib.Object {
             return;
         }
 
+        var collection = projects;
         if (Services.Database.get_default ().insert_project (project)) {
-            projects.add (project);
+            collection.add (project);
 
             if (project.parent == null) {
                 project_added (project);
             } else {
-                project.parent.subproject_added (project);
+                objects_changed (typeof (Objects.Project));
             }
         }
     }
@@ -371,54 +400,58 @@ public class Services.Store : GLib.Object {
      * restart, while the sidebar showed the new one.
      *
      * Matches what the sidebar actually shows, so callers that address projects by position agree
-     * with what the user sees. That is two conditions, not one: Layouts.SidebarSourceRow's
-     * add_row_project () decides which rows are built, and Layouts.ProjectRow then keeps the
-     * designated inbox hidden (main_revealer.reveal_child = !project.is_inbox_project), so a row
-     * existing in the sidebar's list box does not mean it is visible. The alphabetical mode is the
-     * same as projects_sort_func (); custom order ignores the projects-ordered direction exactly as
-     * the sidebar does, which installs no sort function at all in that mode. Subprojects are
-     * excluded because they are rendered nested inside their parent, not as siblings in this list.
+     * with what the user sees: Layouts.ProjectRow hides the designated inbox, and subprojects are
+     * nested inside their parent.
      */
     public Gee.ArrayList<Objects.Project> get_projects_display_order () {
         Gee.ArrayList<Objects.Project> return_value = new Gee.ArrayList<Objects.Project> ();
 
-        var visible_sources = new Gee.ArrayList<Objects.Source> ();
-        foreach (var source in sources) {
-            if (source.is_visible) {
-                visible_sources.add (source);
+        foreach (var source in get_sources_in_order ()) {
+            if (!source.is_visible) {
+                continue;
             }
-        }
 
-        visible_sources.sort ((a, b) => {
-            return a.child_order - b.child_order;
-        });
-
-        bool alphabetically = Services.Settings.get_default ().settings.get_enum ("projects-sort-by") == 1;
-        int ordered = Services.Settings.get_default ().settings.get_enum ("projects-ordered");
-
-        foreach (var source in visible_sources) {
-            var source_projects = new Gee.ArrayList<Objects.Project> ();
-
-            foreach (var project in get_projects_by_source (source.id)) {
-                if (project.parent_id == "" && !project.is_archived && !project.is_inbox_project) {
-                    source_projects.add (project);
+            foreach (var project in get_projects_in_order (source.id)) {
+                if (!project.is_inbox_project) {
+                    return_value.add (project);
                 }
             }
-
-            if (alphabetically) {
-                source_projects.sort ((a, b) => {
-                    return ordered == 0 ? b.name.collate (a.name) : a.name.collate (b.name);
-                });
-            } else {
-                source_projects.sort ((a, b) => {
-                    return a.child_order - b.child_order;
-                });
-            }
-
-            return_value.add_all (source_projects);
         }
 
         return return_value;
+    }
+
+    public Gee.ArrayList<Objects.Project> get_projects_in_order (string source_id, string parent_id = "") {
+        var settings = Services.Settings.get_default ().settings;
+        var return_value = new Gee.ArrayList<Objects.Project> ();
+        foreach (var project in get_projects_by_source (source_id)) {
+            if (project.parent_id == parent_id && !project.is_archived) {
+                return_value.add (project);
+            }
+        }
+
+        if (parent_id == "" && settings.get_enum ("projects-sort-by") == 1) {
+            bool reverse = settings.get_enum ("projects-ordered") == 0;
+            return_value.sort ((a, b) => reverse ? b.name.collate (a.name) : a.name.collate (b.name));
+        } else {
+            return_value.sort ((a, b) => a.child_order - b.child_order);
+        }
+
+        return return_value;
+    }
+
+    public void place_project (Objects.Project project, Objects.Project? target = null, bool after = false) {
+        var siblings = get_projects_in_order (project.source_id, project.parent_id);
+        siblings.remove (project);
+        int index = target != null ? siblings.index_of (target) : -1;
+        siblings.insert (index < 0 ? siblings.size : index + (after ? 1 : 0), project);
+
+        for (int i = 0; i < siblings.size; i++) {
+            if (siblings[i].child_order != i) {
+                siblings[i].child_order = i;
+                update_project (siblings[i]);
+            }
+        }
     }
 
     private void forget_items (Gee.Collection<Objects.Item> removed) {
@@ -498,10 +531,8 @@ public class Services.Store : GLib.Object {
             }
 
             if (project.is_archived) {
-                project.archived ();
                 project_archived (project);
             } else {
-                project.unarchived ();
                 project_unarchived (project);
             }
         }
@@ -614,16 +645,19 @@ public class Services.Store : GLib.Object {
      */
 
     public void insert_section (Objects.Section section) {
+        var collection = sections;
         if (Services.Database.get_default ().insert_section (section)) {
-            sections.add (section);
+            collection.add (section);
             section.project.add_section (section);
             section.project.section_added (section);
+            objects_changed (typeof (Objects.Section));
         }
     }
 
     public void update_section (Objects.Section section) {
         if (Services.Database.get_default ().update_section (section)) {
             section.updated ();
+            objects_changed (typeof (Objects.Section));
         }
     }
 
@@ -672,7 +706,6 @@ public class Services.Store : GLib.Object {
                 foreach (var item in items) {
                     if (item.section_id == current_id) {
                         item.section_id = new_id;
-                        break;
                     }
                 }
             }
@@ -686,10 +719,8 @@ public class Services.Store : GLib.Object {
             }
 
             if (section.is_archived) {
-                section.archived ();
                 section_archived (section);
             } else {
-                section.unarchived ();
                 section_unarchived (section);
             }
         }
@@ -700,19 +731,6 @@ public class Services.Store : GLib.Object {
         lock (_sections) {
             foreach (var section in sections) {
                 if (section.project_id == project.id) {
-                    return_value.add (section);
-                }
-            }
-        }
-
-        return return_value;
-    }
-
-    public Gee.ArrayList<Objects.Section> get_sections_archived_by_project (Objects.Project project) {
-        Gee.ArrayList<Objects.Section> return_value = new Gee.ArrayList<Objects.Section> ();
-        lock (_sections) {
-            foreach (var section in sections) {
-                if (section.project_id == project.id && section.was_archived ()) {
                     return_value.add (section);
                 }
             }
@@ -740,9 +758,10 @@ public class Services.Store : GLib.Object {
      */
 
     public void insert_item (Objects.Item item, bool insert = true, bool persist = true) {
+        var collection = items;
         if (!persist || Services.Database.get_default ().insert_item (item)) {
             clear_project_cache (item.project_id);
-            items.add (item);
+            collection.add (item);
 
             invalidate_parent_subitems (item);
 
@@ -771,6 +790,9 @@ public class Services.Store : GLib.Object {
     }
 
     public bool insert_items_transaction (Gee.ArrayList<Objects.Item> items, bool insert = true) {
+        // Loaded after the insert, the list would already have the new tasks.
+        _items = this.items;
+
         if (Services.Database.get_default ().insert_items_transaction (items)) {
             foreach (var item in items) {
                 insert_item (item, insert, false);
@@ -843,6 +865,12 @@ public class Services.Store : GLib.Object {
 
     public void save_item_collapsed (Objects.Item item) {
         Services.Database.get_default ().update_item_collapsed (item);
+        objects_changed (typeof (Objects.Item));
+    }
+
+    public void save_items_collapsed (Gee.Collection<Objects.Item> items) {
+        Services.Database.get_default ().update_items_collapsed (items);
+        objects_changed (typeof (Objects.Item));
     }
 
     public void save_items_order (Gee.Collection<Objects.Item> items) {
@@ -851,6 +879,7 @@ public class Services.Store : GLib.Object {
         }
 
         Services.Database.get_default ().update_items_order (items);
+        objects_changed (typeof (Objects.Item));
     }
 
     public void update_item_pin (Objects.Item item) {
@@ -988,10 +1017,8 @@ public class Services.Store : GLib.Object {
 
     public void archive_item (Objects.Item item, bool is_archived) {
         if (is_archived) {
-            item.archived ();
             item_archived (item);
         } else {
-            item.unarchived ();
             item_unarchived (item);
         }
 
@@ -1277,19 +1304,6 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public Gee.ArrayList<Objects.Item> get_items_by_month (GLib.DateTime date, bool checked = true) {
-        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
-        lock (_items) {
-            foreach (Objects.Item item in items) {
-                if (valid_item_by_month (item, date, checked)) {
-                    return_value.add (item);
-                }
-            }
-
-            return return_value;
-        }
-    }
-
     public Gee.ArrayList<Objects.Item> get_items_pinned (bool checked = true) {
         Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
@@ -1413,7 +1427,7 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
+    private bool valid_item_by_date (Objects.Item item, GLib.DateTime date, bool checked = true) {
         if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
@@ -1421,27 +1435,14 @@ public class Services.Store : GLib.Object {
         return Utils.Datetime.is_same_day (item.due.datetime, date) && !item.was_archived ();
     }
 
-    public bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
+    private bool valid_item_by_date_range (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
         if (item == null || item.checked != checked || !item.has_due) {
             return false;
         }
 
-        int day = calendar_day (item.due.datetime);
+        int day = Utils.Datetime.calendar_day (item.due.datetime);
 
-        return day >= calendar_day (start_date) && day <= calendar_day (end_date) && !item.was_archived ();
-    }
-
-    private static int calendar_day (GLib.DateTime date) {
-        return date.get_year () * 10000 + date.get_month () * 100 + date.get_day_of_month ();
-    }
-
-    public bool valid_item_by_month (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || item.checked != checked || !item.has_due) {
-            return false;
-        }
-
-        return item.due.datetime.get_month () == date.get_month () &&
-               item.due.datetime.get_year () == date.get_year () && !item.was_archived ();
+        return day >= Utils.Datetime.calendar_day (start_date) && day <= Utils.Datetime.calendar_day (end_date) && !item.was_archived ();
     }
 
     public Gee.ArrayList<Objects.Item> get_items_by_overdue_view (bool checked = true) {
@@ -1463,23 +1464,14 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    public bool valid_item_by_overdue (Objects.Item item, GLib.DateTime date, bool checked = true) {
-        if (item == null || item.checked != checked || !item.has_due) {
-            return false;
-        }
-
-        var now = Utils.Datetime.recent_now ();
-        return item.due.datetime.compare (now) < 0 &&
-               !Utils.Datetime.is_same_day (item.due.datetime, now) && !item.was_archived ();
-    }
-
     /*
      *   Labels
      */
 
     public void insert_label (Objects.Label label) {
+        var collection = labels;
         if (Services.Database.get_default ().insert_label (label)) {
-            labels.add (label);
+            collection.add (label);
             label_added (label);
         }
     }
@@ -1671,6 +1663,7 @@ public class Services.Store : GLib.Object {
     public void set_item_trash (Objects.Item item, bool trash) {
         item.is_trash = trash;
         Services.Database.get_default ().update_item_trash (item);
+        objects_changed (typeof (Objects.Item));
     }
 
     // Reminders
@@ -1691,11 +1684,50 @@ public class Services.Store : GLib.Object {
         }
     }
 
-    // Lists and announces a reminder whose row is already saved. The one way into the list, so
-    // the index by task is dropped with every addition.
     public void register_reminder (Objects.Reminder reminder) {
+        // A cold load can already include the row just saved; keep the caller's object.
+        if (_reminders == null) {
+            var loaded = get_reminder (reminder.id);
+            if (loaded != null) {
+                reminders.remove (loaded);
+            }
+        }
         reminders.add (reminder);
         _reminders_by_item = null;
+        announce_reminder (reminder);
+    }
+
+    public void register_persisted_reminders (Gee.List<Objects.Reminder> batch) {
+        if (batch.is_empty) {
+            return;
+        }
+
+        var missing = new Gee.HashMap<string, Objects.Reminder> ();
+        foreach (var reminder in batch) {
+            missing[reminder.id] = reminder;
+        }
+        var cached = reminders;
+        for (int i = 0; i < cached.size && !missing.is_empty; i++) {
+            var incoming = missing[cached[i].id];
+            if (incoming != null) {
+                cached[i] = incoming;
+                missing.unset (incoming.id);
+            }
+        }
+        foreach (var reminder in batch) {
+            if (missing.unset (reminder.id)) {
+                cached.add (reminder);
+            }
+        }
+
+        // The entire batch must be visible to observers of the first signal.
+        _reminders_by_item = null;
+        foreach (var reminder in batch) {
+            announce_reminder (reminder);
+        }
+    }
+
+    private void announce_reminder (Objects.Reminder reminder) {
         reminder_added (reminder);
         reminder.item?.reminder_added (reminder);
     }
@@ -1798,7 +1830,7 @@ public class Services.Store : GLib.Object {
 
         if (Services.Database.get_default ().insert_attachment (attachment)) {
             collection.add (attachment);
-            attachment.item.attachment_added (attachment);
+            objects_changed (typeof (Objects.Attachment));
         }
     }
 
@@ -1807,8 +1839,6 @@ public class Services.Store : GLib.Object {
             attachment.deleted ();
             attachment_deleted (attachment);
             _attachments.remove (attachment);
-
-            attachment.item.attachment_deleted (attachment);
         }
     }
 

@@ -1843,6 +1843,28 @@ public class Services.Database : GLib.Object {
         return true;
     }
 
+    public bool update_items_collapsed (Gee.Collection<Objects.Item> items) {
+        if (db.exec ("BEGIN TRANSACTION;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            return false;
+        }
+
+        foreach (Objects.Item item in items) {
+            if (!update_item_collapsed (item)) {
+                db.exec ("ROLLBACK;");
+                return false;
+            }
+        }
+
+        if (db.exec ("COMMIT;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            db.exec ("ROLLBACK;");
+            return false;
+        }
+
+        return true;
+    }
+
     public bool update_item (Objects.Item item, string update_id = "") {
         item.updated_at = new GLib.DateTime.now_local ().to_string ();
         Sqlite.Statement stmt;

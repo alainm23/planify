@@ -441,7 +441,7 @@ public class Services.Todoist : GLib.Object {
                     Services.Store.instance ().complete_item (item, old_checked);
                 }
             }
-        } else {
+        } else if (!node_is_deleted (_node)) {
             add_item_if_not_exists (_node);
         }
     }
@@ -520,7 +520,7 @@ public class Services.Todoist : GLib.Object {
                             label.update_from_json (_node);
                             Services.Store.instance ().update_label (label);
                         }
-                    } else {
+                    } else if (!node_is_deleted (_node)) {
                         Objects.Label _label = new Objects.Label.from_json (_node);
                         _label.source_id = source.id;
                         Services.Store.instance ().insert_label (_label);
@@ -535,21 +535,10 @@ public class Services.Todoist : GLib.Object {
                         if (node_is_deleted (_node)) {
                             Services.Store.instance ().delete_project (project);
                         } else {
-                            string old_parent_id = project.parent_id;
-                            bool old_is_favorite = project.is_favorite;
-
                             project.update_from_json (_node);
                             Services.Store.instance ().update_project (project);
-
-                            if (project.parent_id != old_parent_id) {
-                                Services.EventBus.get_default ().project_parent_changed (project, old_parent_id);
-                            }
-
-                            if (project.is_favorite != old_is_favorite) {
-                                Services.EventBus.get_default ().favorite_toggled (project);
-                            }
                         }
-                    } else {
+                    } else if (!node_is_deleted (_node)) {
                         var _project = new Objects.Project.from_json (_node);
                         _project.source_id = source.id;
                         Services.Store.instance ().insert_project (_project);
@@ -571,7 +560,7 @@ public class Services.Todoist : GLib.Object {
                             section.update_from_json (_node);
                             Services.Store.instance ().update_section (section);
                         }
-                    } else {
+                    } else if (!node_is_deleted (_node)) {
                         add_section_if_not_exists (_node);
                     }
                 }
@@ -593,7 +582,7 @@ public class Services.Todoist : GLib.Object {
                         } else if (reminder.update_time_from_json (_node)) {
                             Services.Store.instance ().update_reminder (reminder);
                         }
-                    } else {
+                    } else if (!node_is_deleted (_node)) {
                         reminder = new Objects.Reminder.from_json (_node);
                         Objects.Item ? item = Services.Store.instance ().get_item (reminder.item_id);
                         if (item != null) {

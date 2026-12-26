@@ -141,12 +141,4 @@ public class Widgets.AttachmentRow : Gtk.ListBoxRow {
         var size = int64.parse (attachment.file_size);
         return size > 0 ? GLib.format_size ((uint64) size) : "";
     }
-
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
-    }
 }

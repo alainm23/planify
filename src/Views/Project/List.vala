@@ -31,18 +31,9 @@ public class Views.List : Adw.Bin {
     private Gtk.Revealer due_revealer;
     private Widgets.PinnedItemsBox pinned_items_flowbox;
 
-    private Gtk.ListBox listbox;
-    private Layouts.SectionRow inbox_section;
-    private Gtk.Stack listbox_placeholder_stack;
-    private Widgets.ScrolledWindow scrolled_window;
+    private Widgets.TaskPage page;
+    private Models.TaskList tasks;
 
-    public bool has_children {
-        get {
-            return (Util.get_default ().get_children (listbox).length () - 1) > 0;
-        }
-    }
-
-    public Gee.HashMap<string, Layouts.SectionRow> sections_map = new Gee.HashMap<string, Layouts.SectionRow> ();
     private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
 
     public List (Objects.Project project) {
@@ -92,98 +83,29 @@ public class Views.List : Adw.Bin {
 
         pinned_items_flowbox = new Widgets.PinnedItemsBox (project);
 
-        listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            selection_mode = Gtk.SelectionMode.NONE,
-            hexpand = true,
-            vexpand = true,
-            css_classes = { "listbox-background" },
-            margin_top = 12
-        };
-
-        var listbox_placeholder = new Adw.StatusPage () {
-            icon_name = "check-round-outline-symbolic",
-            title = _ ("Add Some Tasks"),
-            description = _ ("Press 'a' to create a new task"),
-            can_focus = false
-        };
-        listbox_placeholder.update_property (Gtk.AccessibleProperty.LABEL, 
+        tasks = new Models.TaskList.for_project (project);
+        page = new Widgets.TaskPage (tasks);
+        page.placeholder.update_property (Gtk.AccessibleProperty.LABEL,
             _ ("Add Some Tasks. Press 'a' to create a new task"), -1);
 
-        listbox_placeholder_stack = new Gtk.Stack () {
-            vexpand = true,
-            hexpand = true,
-            transition_type = Gtk.StackTransitionType.CROSSFADE
-        };
-
-        listbox_placeholder_stack.add_named (listbox, "listbox");
-        listbox_placeholder_stack.add_named (listbox_placeholder, "placeholder");
-
-        var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            hexpand = true,
-            vexpand = true,
-            valign = Gtk.Align.BASELINE_FILL,
-            margin_bottom = 24
-        };
-
-        content_box.append (title_box);
+        page.header.append (title_box);
 
         if (!project.is_inbox_project) {
-            content_box.append (description_widget);
-            content_box.append (due_revealer);
+            page.header.append (description_widget);
+            page.header.append (due_revealer);
         }
 
-        content_box.append (filters);
-        content_box.append (pinned_items_flowbox);
-        content_box.append (listbox_placeholder_stack);
+        page.header.append (filters);
+        page.header.append (pinned_items_flowbox);
 
-        var content_clamp = new Adw.Clamp () {
-            maximum_size = 864,
-            tightening_threshold = 600,
-            margin_bottom = 64,
-            child = content_box
-        };
-
-        scrolled_window = new Widgets.ScrolledWindow (content_clamp);
-
-        child = scrolled_window;
+        child = page;
         update_request ();
-        add_sections ();
+        check_placeholder ();
 
-        Timeout.add (listbox_placeholder_stack.transition_duration, () => {
-            check_placeholder ();
-            return GLib.Source.REMOVE;
-        });
+        signal_map[tasks.notify["size"].connect (check_placeholder)] = tasks;
 
-        signal_map[project.section_added.connect ((section) => {
-            add_section (section);
-        })] = project;
-
-        signal_map[project.section_sort_order_changed.connect (() => {
-            listbox.invalidate_sort ();
-            listbox.invalidate_filter ();
-        })] = project;
-
-        signal_map[Services.Store.instance ().section_moved.connect ((section, old_project_id) => {
-            if (project.id == old_project_id && sections_map.has_key (section.id)) {
-                sections_map[section.id].hide_destroy ();
-                sections_map.unset (section.id);
-            }
-
-            if (project.id == section.project_id &&
-                !sections_map.has_key (section.id)) {
-                add_section (section);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().section_deleted.connect ((section) => {
-            if (sections_map.has_key (section.id)) {
-                sections_map[section.id].hide_destroy ();
-                sections_map.unset (section.id);
-            }
-
-            check_placeholder ();
-        })] = Services.Store.instance ();
+        signal_map[project.sorted_by_changed.connect (on_sorted)] = project;
+        signal_map[project.sort_order_changed.connect (on_sorted)] = project;
 
         signal_map[project.updated.connect (() => {
             update_request ();
@@ -194,53 +116,14 @@ public class Views.List : Adw.Bin {
             icon_project.update_request ();
         })] = project;
 
-        listbox.set_sort_func ((row1, row2) => {
-            Layouts.SectionRow item1 = ((Layouts.SectionRow) row1);
-            Layouts.SectionRow item2 = ((Layouts.SectionRow) row2);
-
-            if (item1.is_inbox_section) {
-                return 0;
-            }
-
-            return item1.section.section_order - item2.section.section_order;
-        });
-
-        listbox.set_filter_func ((child) => {
-            Layouts.SectionRow item = ((Layouts.SectionRow) child);
-            return !item.section.was_archived ();
-        });
-
         signal_map[description_widget.changed.connect (() => {
             project.description = description_widget.text;
             project.update ();
         })] = description_widget;
 
-        signal_map[Services.Store.instance ().section_archived.connect ((section) => {
-            if (sections_map.has_key (section.id)) {
-                sections_map[section.id].hide_destroy ();
-                sections_map.unset (section.id);
-            }
-
-            check_placeholder ();
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().section_unarchived.connect ((section) => {
-            if (project.id == section.project_id) {
-                add_section (section);
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[project.show_completed_changed.connect (() => {
-            check_placeholder ();
-        })] = project;
-
-        signal_map[scrolled_window.vadjustment.value_changed.connect (() => {
-            project.handle_scroll_visibility_change (scrolled_window.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
-        })] = scrolled_window.vadjustment;
-
-        signal_map[project.source.sync_finished.connect (() => {
-            listbox.invalidate_sort ();
-        })] = project.source;
+        signal_map[page.vadjustment.value_changed.connect (() => {
+            project.handle_scroll_visibility_change (page.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
+        })] = page.vadjustment;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active, focused_item_id) => {
             if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
@@ -264,36 +147,70 @@ public class Views.List : Adw.Bin {
         });
     }
 
+    private void on_sorted () {
+        if (project.sorted_by != SortedByType.MANUAL) {
+            page.refresh_from_top ();
+        }
+    }
+
     private void check_placeholder () {
-        int count = project.item_count + sections_map.size;
-
-        if (project.show_completed) {
-            count = count + project.items_checked.size;
-        }
-
-        listbox_placeholder_stack.visible_child_name = count > 0 ? "listbox" : "placeholder";
+        page.empty = project.item_count <= 0 && tasks.size <= (project.is_deck ? 0 : 2);
     }
 
-    private void add_sections () {
-        add_inbox_section ();
+    public Gee.ArrayList<Models.TaskRow> open_rows () {
+        return tasks.open_rows ();
+    }
+
+    public bool focus_row (Models.TaskRow row) {
+        return page.focus_row (row);
+    }
+
+    private Gee.ArrayList<Objects.Item> tasks_with_subtasks () {
+        var parents = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item item in Services.Store.instance ().get_items_by_project (project)) {
+            if (!item.is_trash && !item.pinned && (!item.checked || project.show_completed) &&
+                Models.TaskList.subtasks_of (item).size > 0) {
+                parents.add (item);
+            }
+        }
+
+        return parents;
+    }
+
+    // "collapsed" is true when the contents are shown.
+    public bool has_expanded (bool expanded) {
         foreach (Objects.Section section in project.sections) {
-            add_section (section);
-        }
-    }
-
-    private void add_inbox_section () {
-        if (project.is_deck) return;
-        inbox_section = new Layouts.SectionRow.for_project (project);
-        listbox.append (inbox_section);
-    }
-
-    private void add_section (Objects.Section section) {
-        if (!sections_map.has_key (section.id) && !section.was_archived ()) {
-            sections_map[section.id] = new Layouts.SectionRow (section);
-            listbox.append (sections_map[section.id]);
+            if (!section.is_archived && section.collapsed == expanded) {
+                return true;
+            }
         }
 
-        check_placeholder ();
+        foreach (Objects.Item item in tasks_with_subtasks ()) {
+            if (item.collapsed == expanded) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void expand_all (bool expand) {
+        foreach (Objects.Section section in project.sections) {
+            if (section.collapsed != expand) {
+                section.collapsed = expand;
+                section.update_local ();
+            }
+        }
+
+        var changed = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item item in tasks_with_subtasks ()) {
+            if (item.collapsed != expand) {
+                item.collapsed = expand;
+                changed.add (item);
+            }
+        }
+
+        Services.Store.instance ().save_items_collapsed (changed);
     }
 
     public void prepare_new_item (string content = "") {
@@ -301,16 +218,6 @@ public class Views.List : Adw.Bin {
         dialog.for_base_object (project);
         dialog.update_content (content);
         dialog.present (this);
-    }
-
-    public bool validate_children () {
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            if (((Layouts.SectionRow) child).has_children) {
-                return true;
-            }
-        }
-
-        return has_children;
     }
 
     public void update_request () {
@@ -412,16 +319,7 @@ public class Views.List : Adw.Bin {
 
     public void clean_up () {
         pinned_items_flowbox.clean_up ();
-        listbox.set_sort_func (null);
-        listbox.set_filter_func (null);
-
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            ((Layouts.SectionRow) row).clean_up ();
-        }
-
-        if (inbox_section != null) {
-            inbox_section.clean_up ();
-        }
+        page.clean_up ();
 
         foreach (var entry in signal_map.entries) {
             entry.value.disconnect (entry.key);

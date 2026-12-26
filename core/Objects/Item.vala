@@ -32,6 +32,7 @@ public class Objects.Item : Objects.BaseObject {
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
+    // Empty, a civil date (YYYY-MM-DD), or a local ISO 8601 timestamp with offset.
     public string deadline_date { get; set; default = ""; }
 
     string _section_id = "";
@@ -233,6 +234,24 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    private string completed_day_source = "";
+    private int64 completed_day_cache = 0;
+    public int64 completed_day {
+        get {
+            if (completed_at != completed_day_source) {
+                completed_day_source = completed_at;
+                completed_day_cache = 0;
+
+                var completed = completed_at == "" ? null : Utils.Datetime.get_date_from_string (completed_at);
+                if (completed != null) {
+                    completed_day_cache = Utils.Datetime.get_date_only (completed).to_unix ();
+                }
+            }
+
+            return completed_day_cache;
+        }
+    }
+
     GLib.DateTime _completed_date;
     public GLib.DateTime completed_date {
         get {
@@ -343,6 +362,19 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    string? _content_sort_key = null;
+    string? _content_cached = null;
+    // Compared with strcmp, sorts "Task 2" before "Task 10".
+    public string content_sort_key {
+        get {
+            if (_content_sort_key == null || _content_cached != content) {
+                _content_sort_key = (content ?? "").strip ().collate_key_for_filename ();
+                _content_cached = content;
+            }
+            return _content_sort_key;
+        }
+    }
+
     GLib.DateTime _updated_datetime;
     string _updated_at_cached = "";
     public GLib.DateTime updated_datetime {
@@ -355,6 +387,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // For display grouping only; serialization must compare the full value.
+    public bool same_deadline_day (Objects.Item other) {
+        if (!has_deadline || !other.has_deadline) {
+            return !has_deadline && !other.has_deadline;
+        }
+        var first = deadline_datetime;
+        var second = other.deadline_datetime;
+        return first != null && second != null && Utils.Datetime.is_same_day (first, second);
+    }
+
     GLib.DateTime? _deadline_datetime;
     string _deadline_date_cached = "";
     public GLib.DateTime? deadline_datetime {
@@ -363,7 +405,7 @@ public class Objects.Item : Objects.BaseObject {
                 return null;
             }
             if (_deadline_date_cached != deadline_date) {
-                _deadline_datetime = new GLib.DateTime.from_iso8601 (deadline_date, new GLib.TimeZone.local ());
+                _deadline_datetime = Utils.Datetime.parse_deadline (deadline_date);
                 _deadline_date_cached = deadline_date;
             }
             return _deadline_datetime;
@@ -374,6 +416,33 @@ public class Objects.Item : Objects.BaseObject {
         get {
             return deadline_date != "";
         }
+    }
+
+    public void set_deadline_from_picker (GLib.DateTime? date) {
+        var destination = project;
+        if (date != null && destination?.source_type == SourceType.CALDAV && !destination.is_deck) {
+            ICal.Component? calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
+            var original = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            if (!has_due && original != null &&
+                original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) == null &&
+                find_x_property (original, DUE_IS_DEADLINE_PROPERTY) != null) {
+                var server_due = get_caldav_time (calendar, original, ICal.PropertyKind.DUE_PROPERTY);
+                if (server_due != null && !server_due.is_null_time () && !server_due.is_date () &&
+                    Utils.Datetime.is_same_day (date, Utils.Datetime.ical_to_date_time_local (server_due))) {
+                    // This is a day selection, not the unchanged server timestamp.
+                    deadline_date = date.format ("%F");
+                    return;
+                }
+            } else if (has_due && deadline_datetime != null && Utils.Datetime.is_same_day (date, deadline_datetime)) {
+                var start = build_caldav_time_property (ICal.PropertyKind.DTSTART_PROPERTY, due.datetime, calendar, original);
+                var end = build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, calendar, original);
+                if (!start.get_dtstart ().is_date () && !end.get_due ().is_date ()) {
+                    // Reselecting the same day must not turn a timed pair into mixed types.
+                    return;
+                }
+            }
+        }
+        deadline_date = date == null ? "" : date.to_string ();
     }
 
     Json.Builder _builder;
@@ -478,8 +547,6 @@ public class Objects.Item : Objects.BaseObject {
     public signal void reminder_deleted (Objects.Reminder reminder);
     public signal void show_item_changed ();
     public signal void collapsed_change ();
-    public signal void attachment_added (Objects.Attachment attachment);
-    public signal void attachment_deleted (Objects.Attachment attachment);
     public signal void pin_updated ();
 
     public Item.from_json (Json.Node node) {
@@ -1664,16 +1731,23 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         // With a deadline, the date is the start (DTSTART) and the deadline is DUE, as Nextcloud Tasks shows them.
-        bool writes_deadline = has_deadline && deadline_datetime != null;
+        ICal.Time? civil_deadline = null;
+        if (!has_due && deadline_date != null && deadline_date.length == 10) {
+            // A civil day need not have a representable local midnight.
+            var parsed = new ICal.Time.from_string (deadline_date.replace ("-", ""));
+            if (parsed != null && parsed.is_date () && parsed.is_valid_time ()) {
+                civil_deadline = parsed;
+            }
+        }
+        bool writes_deadline = civil_deadline != null || (has_deadline && deadline_datetime != null);
         if (has_due) {
             var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
             ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
         }
 
         if (writes_deadline) {
-            ical.add_property (build_caldav_time_property (
-                ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original
-            ));
+            ical.add_property (civil_deadline != null ? new ICal.Property.due (civil_deadline) :
+                build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original));
 
             if (!has_due) {
                 var marker = new ICal.Property (ICal.PropertyKind.X_PROPERTY);
@@ -2500,7 +2574,6 @@ public class Objects.Item : Objects.BaseObject {
 
         Services.Store.instance ().move_item (this, old_project_id, old_section_id, old_parent_id);
         Services.EventBus.get_default ().item_moved (this, old_project_id, old_section_id, old_parent_id);
-        Services.EventBus.get_default ().drag_n_drop_active (old_project_id, false);
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
@@ -2757,7 +2830,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // Moves the card to the stack of its current section. The caller sets section_id first.
-    public async void move_deck (string old_section_id) {
+    private async void move_deck (string old_section_id) {
         var response = yield Services.Deck.Core.get_default ().move_card (this);
         if (response.status) {
             Services.Store.instance ().move_item (this, project_id, old_section_id, "");

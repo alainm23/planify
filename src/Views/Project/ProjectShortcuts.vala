@@ -121,10 +121,7 @@ public class Views.ProjectShortcuts : GLib.Object {
             view.project.show_multi_select = true;
         }
 
-        foreach (var row in get_visible_tasks (view.tasks_container)) {
-            row.select_in_multi_select ();
-        }
-
+        view.multiselect_toolbar.select_tasks (get_tasks (view.tasks_container));
         return true;
     }
 
@@ -143,22 +140,41 @@ public class Views.ProjectShortcuts : GLib.Object {
                view.multiselect_toolbar.has_selection && !is_typing (get_focus (view));
     }
 
-    public static Gee.ArrayList<Layouts.ItemBase> get_visible_tasks (Gtk.Widget container) {
-        var rows = new Gee.ArrayList<Layouts.ItemBase> ();
-        collect_visible_tasks (container, rows);
-        return rows;
+    public static Gee.ArrayList<GLib.Object> get_tasks (Gtk.Revealer container) {
+        var tasks = new Gee.ArrayList<GLib.Object> ();
+        collect_pinned_cards (container, tasks);
+
+        if (container.child is Views.List) {
+            tasks.add_all (((Views.List) container.child).open_rows ());
+        } else if (container.child is Views.Board) {
+            tasks.add_all (((Views.Board) container.child).open_rows ());
+        }
+
+        return tasks;
     }
 
-    private static void collect_visible_tasks (Gtk.Widget widget, Gee.ArrayList<Layouts.ItemBase> rows) {
-        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
-            if (child is Layouts.ItemBase) {
-                var row = (Layouts.ItemBase) child;
-                if (row.get_mapped () && !row.item.checked) {
-                    rows.add (row);
-                }
-            }
+    public static GLib.Object task_of (Layouts.ItemBase row) {
+        return row.task_row != null ? (GLib.Object) row.task_row : row;
+    }
 
-            collect_visible_tasks (child, rows);
+    private static bool focus_task (Views.Project view, GLib.Object task) {
+        if (task is Models.TaskRow) {
+            var row = (Models.TaskRow) task;
+            var board = view.tasks_container.child as Views.Board;
+            return board != null ? board.focus_row (row) : ((Views.List) view.tasks_container.child).focus_row (row);
+        }
+
+        return ((Gtk.Widget) task).grab_focus ();
+    }
+
+    private static void collect_pinned_cards (Gtk.Widget widget, Gee.ArrayList<GLib.Object> cards) {
+        for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
+            var card = child as Layouts.ItemBoard;
+            if (card == null) {
+                collect_pinned_cards (child, cards);
+            } else if (card.pin_mode && card.get_mapped () && !card.item.checked) {
+                cards.add (card);
+            }
         }
     }
 
@@ -187,17 +203,16 @@ public class Views.ProjectShortcuts : GLib.Object {
             return false;
         }
 
-        var rows = get_visible_tasks (view.tasks_container);
-        if (rows.size == 0) {
+        var tasks = get_tasks (view.tasks_container);
+        if (tasks.size == 0) {
             return false;
         }
 
         var current = focus != null && !outside ?
             focus.get_ancestor (typeof (Layouts.ItemBase)) as Layouts.ItemBase : null;
         if (current == null) {
-            for (int i = 0; i < rows.size; i++) {
-                var row = rows[step > 0 ? i : rows.size - 1 - i];
-                if (row.grab_focus ()) {
+            for (int i = 0; i < tasks.size; i++) {
+                if (focus_task (view, tasks[step > 0 ? i : tasks.size - 1 - i])) {
                     window.set_focus_visible (true);
                     return true;
                 }
@@ -206,21 +221,22 @@ public class Views.ProjectShortcuts : GLib.Object {
             return false;
         }
 
-        int index = rows.index_of (current);
+        int index = tasks.index_of (task_of (current));
         if (current.is_editing || index < 0) {
             return false;
         }
 
         int next = index + step;
-        if (next >= 0 && next < rows.size) {
-            rows[next].grab_focus ();
+        if (next >= 0 && next < tasks.size) {
+            focus_task (view, tasks[next]);
         }
 
         return true;
     }
 
     private static bool move_task_column (Views.Project view, int step) {
-        if (!view.get_mapped () || !(view.tasks_container.child is Views.Board)) {
+        var board = view.tasks_container.child as Views.Board;
+        if (!view.get_mapped () || board == null) {
             return false;
         }
 
@@ -231,45 +247,6 @@ public class Views.ProjectShortcuts : GLib.Object {
 
         var current = focus as Layouts.ItemBase ??
             focus.get_ancestor (typeof (Layouts.ItemBase)) as Layouts.ItemBase;
-        if (current == null || current.is_editing) {
-            return false;
-        }
-
-        var columns = new Gee.ArrayList<Gee.ArrayList<Layouts.ItemBase>> ();
-        Gtk.Widget? last_column = null;
-        int column_index = -1;
-        int row_index = -1;
-
-        foreach (var row in get_visible_tasks (view.tasks_container)) {
-            var column = row.get_ancestor (typeof (Layouts.SectionBoard));
-            if (column == null) {
-                continue;
-            }
-
-            if (column != last_column) {
-                columns.add (new Gee.ArrayList<Layouts.ItemBase> ());
-                last_column = column;
-            }
-
-            var tasks = columns[columns.size - 1];
-            if (row == current) {
-                column_index = columns.size - 1;
-                row_index = tasks.size;
-            }
-
-            tasks.add (row);
-        }
-
-        if (column_index < 0) {
-            return false;
-        }
-
-        int next = column_index + step;
-        if (next >= 0 && next < columns.size) {
-            var tasks = columns[next];
-            tasks[int.min (row_index, tasks.size - 1)].grab_focus ();
-        }
-
-        return true;
+        return current != null && current.task_row != null && board.focus_beside (current.task_row, step);
     }
 }

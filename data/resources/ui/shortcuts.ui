@@ -168,7 +168,7 @@
 
             <child>
               <object class="GtkShortcutsShortcut" id="keyboard-shortcuts">
-                <property name="accelerator">F1</property>
+                <property name="accelerator">&lt;Control&gt;question F1</property>
                 <property name="title" translatable="yes" context="shortcut window">Open Keyboard Shortcuts</property>
               </object>
             </child>

@@ -27,12 +27,9 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
     private Gtk.Label count_label;
     private Gtk.Label description_label;
     private Gtk.Revealer description_revealer;
-    private Gtk.ListBox listbox;
-    private Gtk.Box listbox_target;
-    private Gtk.ListBox checked_listbox;
-    private Gtk.Button load_more_button;
-    private Gtk.Revealer load_more_button_revealer;
-    private Gtk.Revealer checked_revealer;
+    private Gtk.Button add_button;
+    private Models.TaskList tasks;
+    private Widgets.TaskPage page;
     private Gtk.Box content_box;
 
     public bool is_inbox_section {
@@ -47,19 +44,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         }
     }
 
-    public int section_count {
-        get {
-            return items_map.size;
-        }
-    }
-
-    public Gee.HashMap<string, Layouts.ItemBoard> items_map = new Gee.HashMap<string, Layouts.ItemBoard> ();
-    public Gee.HashMap<string, Layouts.ItemBoard> checked_items_map = new Gee.HashMap<string, Layouts.ItemBoard> ();
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
-
-    private Gee.ArrayList<Objects.Item> completed_items_list;
-    private int completed_page_index = 0;
-    private const int PAGE_SIZE = Constants.COMPLETED_PAGE_SIZE;
 
     public SectionBoard (Objects.Section section) {
         Object (
@@ -72,7 +57,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
     public SectionBoard.for_project (Objects.Project project) {
         var section = new Objects.Section.no_section ();
-        section.project_id = project.id;
+        project.bind_property ("id", section, "project_id", GLib.BindingFlags.SYNC_CREATE);
         section.name = _ ("(No Section)");
 
         Object (
@@ -114,6 +99,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             hexpand = true,
             halign = END,
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Section Actions"),
             popover = build_context_menu (),
             css_classes = { "flat" }
         };
@@ -142,11 +128,6 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             child = description_label
         };
 
-        listbox = new Gtk.ListBox () {
-            selection_mode = Gtk.SelectionMode.SINGLE,
-            css_classes = { "listbox-background", "drop-target-list" }
-        };
-
         var add_button_box = new Gtk.Box (HORIZONTAL, 6) {
             valign = CENTER
         };
@@ -155,7 +136,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         });
         add_button_box.append (new Gtk.Label (_("Add tasks")));
 
-        var add_button = new Gtk.Button () {
+        add_button = new Gtk.Button () {
             child = add_button_box,
             margin_top = 6,
             margin_bottom = 6,
@@ -164,44 +145,13 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         add_button.add_css_class ("flat");
         add_button.add_css_class ("add-button");
 
-        checked_listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            selection_mode = Gtk.SelectionMode.NONE,
-            hexpand = true,
-            css_classes = { "listbox-background", "listbox-separator-3" }
+        tasks = new Models.TaskList (fill_tasks);
+        tasks.follow_project (section.project);
+
+        page = new Widgets.TaskPage.for_cards (tasks) {
+            empty = false
         };
-
-        load_more_button = new Gtk.Button.with_label (_("Load more")) {
-            halign = START,
-        };
-        load_more_button.add_css_class ("flat");
-
-        load_more_button_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = load_more_button
-        };
-
-        var checked_listbox_container = new Gtk.Box (VERTICAL, 6);
-        checked_listbox_container.append (checked_listbox);
-        checked_listbox_container.append (load_more_button_revealer);
-
-        checked_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = checked_listbox_container
-        };
-
-        listbox_target = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            vexpand = true,
-            margin_end = 6,
-            margin_bottom = 12
-        };
-
-        listbox_target.append (listbox);
-        listbox_target.append (add_button);
-        listbox_target.append (checked_revealer);
-
-        var items_scrolled = new Widgets.ScrolledWindow (listbox_target);
+        page.footer.height_request = 12;
 
         content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             vexpand = true,
@@ -210,204 +160,26 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
         content_box.append (header_box);
         content_box.append (description_revealer);
-        content_box.append (items_scrolled);
+        content_box.append (page);
 
         child = content_box;
         update_request ();
-        add_items ();
-        show_completed_changed ();
-        build_drag_and_drop ();
+        build_drop_target ();
         refresh_count_label ();
-
-        listbox.set_filter_func ((row) => {
-            var item = ((Layouts.ItemBoard) row).item;
-            return Utils.TaskUtils.items_filter_func (item, section.project.filters);
-        });
-
-        signals_map[listbox.row_selected.connect ((row) => {
-            var item = ((Layouts.ItemBoard) row).item;
-        })] = listbox;
 
         signals_map[section.updated.connect (() => {
             update_request ();
         })] = section;
 
         if (is_inbox_section) {
-            signals_map[section.project.item_added.connect ((item) => {
-                add_item (item);
-            })] = section.project;
-            
             signals_map[section.project.count_updated.connect (() => {
                 refresh_count_label ();
             })] = section.project;
-        } else {
-            signals_map[section.item_added.connect ((item) => {
-                add_item (item);
-            })] = section;
         }
-
-        signals_map[Services.EventBus.get_default ().checked_toggled.connect ((item, old_checked) => {
-            if (item.project_id == section.project_id && item.section_id == section.id &&
-                !item.has_parent) {
-                if (!old_checked) {
-                    if (items_map.has_key (item.id)) {
-                        items_map[item.id].hide_destroy ();
-                        items_map.unset (item.id);
-                    }
-
-                    if (!checked_items_map.has_key (item.id)) {
-                        checked_items_map[item.id] = new Layouts.ItemBoard (item);
-                        checked_listbox.insert (checked_items_map[item.id], 0);
-                    }
-                } else {
-                    if (checked_items_map.has_key (item.id)) {
-                        checked_items_map[item.id].hide_destroy ();
-                        checked_items_map.unset (item.id);
-                    }
-
-                    if (!items_map.has_key (item.id)) {
-                        items_map[item.id] = new Layouts.ItemBoard (item);
-                        listbox.append (items_map[item.id]);
-                    }
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[Services.Store.instance ().item_updated.connect ((item, update_id) => {
-            if (items_map.has_key (item.id)) {
-                items_map[item.id].update_request ();
-                if (section.project.sorted_by != SortedByType.MANUAL) {
-                    update_sort ();
-                }
-            }
-
-            if (checked_items_map.has_key (item.id_string)) {
-                checked_items_map[item.id_string].update_request ();
-            }     
-        })] = Services.Store.instance ();
-
-        signals_map[Services.Store.instance ().item_pin_change.connect ((item) => {
-            // vala-lint=no-space
-            if (!item.pinned && item.project_id == section.project_id &&
-                item.section_id == section.id && !item.has_parent &&
-                !items_map.has_key (item.id)) {
-                add_item (item);
-            }
-
-            if (item.pinned && items_map.has_key (item.id)) {
-                items_map[item.id].hide_destroy ();
-                items_map.unset (item.id);
-            }
-        })] = Services.Store.instance ();
-
-        signals_map[Services.Store.instance ().item_deleted.connect ((item) => {
-            if (items_map.has_key (item.id)) {
-                items_map[item.id].hide_destroy ();
-                items_map.unset (item.id);
-            }
-
-            if (checked_items_map.has_key (item.id)) {
-                checked_items_map[item.id].hide_destroy ();
-                checked_items_map.unset (item.id);
-            }
-
-            if (checked_items_map.has_key (item.id_string)) {
-                checked_items_map[item.id_string].hide_destroy ();
-                checked_items_map.unset (item.id_string);
-            }
-
-            if (completed_items_list != null) {
-                completed_items_list.remove (item);
-                update_load_more_button_label ();
-            }
-        })] = Services.Store.instance ();
-
-        signals_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
-            if (old_project_id == section.project_id && old_section_id == section.id) {
-                if (items_map.has_key (item.id)) {
-                    items_map[item.id].hide_destroy ();
-                    items_map.unset (item.id);
-                }
-
-                if (checked_items_map.has_key (item.id_string)) {
-                    checked_items_map[item.id_string].hide_destroy ();
-                    checked_items_map.unset (item.id_string);
-                }
-            }
-
-            if (item.project_id == section.project_id && item.section_id == section.id && !item.has_parent) {
-                add_item (item);
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[section.project.sorted_by_changed.connect (() => {
-            update_sort ();
-        })] = section.project;
-
-        signals_map[section.project.sort_order_changed.connect (() => {
-            update_sort ();
-        })] = section.project;
-
-        signals_map[Services.EventBus.get_default ().update_section_sort_func.connect ((project_id, section_id, value) => {
-            if (section.project_id == project_id && section.id == section_id) {
-               update_sort ();
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[Services.EventBus.get_default ().item_reordered.connect ((row, item) => {
-            if (row.get_root () != get_root () && items_map.has_key (item.id)) {
-                update_sort ();
-            }
-        })] = Services.EventBus.get_default ();
 
         signals_map[section.section_count_updated.connect (() => {
             refresh_count_label ();
         })] = section;
-
-        signals_map[Services.EventBus.get_default ().update_inserted_item_map.connect ((_row, old_section_id) => {
-            if (_row is Layouts.ItemBoard) {
-                var row = (Layouts.ItemBoard) _row;
-
-                if (row.item.project_id == section.project_id && row.item.section_id == section.id) {
-                    if (!items_map.has_key (row.item.id)) {
-                        items_map[row.item.id] = row;
-                    }
-                }
-
-                // vala-lint=no-space
-                if (row.item.project_id == section.project_id && row.item.section_id != section.id && old_section_id == section.id) {
-                    if (items_map.has_key (row.item.id)) {
-                        items_map.unset (row.item.id);
-                    }
-                }
-                
-                if (old_section_id != row.item.section_id) {
-                    var source_section = Services.Store.instance ().get_section (old_section_id);
-                    if (source_section != null) {
-                        source_section.update_count ();
-                    }
-                    
-                    var target_section = Services.Store.instance ().get_section (row.item.section_id);
-                    if (target_section != null) {
-                        target_section.update_count ();
-                    }
-                }
-
-                section.project.count_update ();
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[section.project.filter_added.connect (() => {
-            update_sort ();
-        })] = section.project;
-
-        signals_map[section.project.filter_removed.connect (() => {
-            update_sort ();
-        })] = section.project;
-
-        signals_map[section.project.filter_updated.connect (() => {
-            update_sort ();
-        })] = section.project;
 
         signals_map[section.sensitive_change.connect (() => {
             sensitive = section.sensitive;
@@ -426,27 +198,10 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             }
         })] = edit_gesture;
 
-        signals_map[section.project.show_completed_changed.connect (show_completed_changed)] = section.project;
-
-        signals_map[load_more_button.clicked.connect (() => {
-            load_next_completed_page ();
-        })] = load_more_button;
-
         signals_map[add_button.clicked.connect (() => {
             prepare_new_item ("", NewTaskPosition.END);
         })] = add_button;
 
-        signals_map[section.project.source.sync_finished.connect (() => {
-            update_sort ();
-        })] = section.project.source;
-
-        signals_map[Services.EventBus.get_default ().drag_n_drop_active.connect ((project_id, active) => {
-            if (section.project_id == project_id) {
-                if (active) {
-                    listbox.set_sort_func (null);
-                }
-            }
-        })] = Services.EventBus.get_default ();
     }
 
     private void update_request () {
@@ -487,140 +242,29 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         return count;
     }
 
-    public void add_items () {
-        items_map.clear ();
-
-        var items = is_inbox_section ? section.project.items : section.items;
-        items.sort ((item1, item2) => {
-            return Util.get_default ().set_item_sort_func (
-                item1,
-                item2,
-                section.project.sorted_by,
-                section.project.sort_order
-            );
-        });
-
-        foreach (Objects.Item item in items) {
-            add_item (item);
-        }
-
-        update_sort ();
+    public void build_cards () {
+        page.queue_build ();
     }
 
-    private void update_sort () {
-        listbox.set_sort_func (set_sort_func);
-        listbox.set_sort_func (null);
+    private void fill_tasks (Models.TaskList list) {
+        var sections = new Gee.ArrayList<Objects.Section>.wrap ({ section });
+        Gee.HashMap<string, Gee.ArrayList<Objects.Item> > open, completed;
+        Models.TaskList.tasks_by_section (section.project, sections, out open, out completed);
 
-        listbox.invalidate_filter ();
-    }
+        list.add_cards (open[section.id]);
+        list.add_header (add_button);
 
-    private int set_sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        Objects.Item item1 = ((Layouts.ItemBoard) lbrow).item;
-        Objects.Item item2 = ((Layouts.ItemBoard) lbbefore).item;
-
-        return Util.get_default ().set_item_sort_func (
-            item1,
-            item2,
-            section.project.sorted_by,
-            section.project.sort_order
-        );
-    }
-
-    public void add_item (Objects.Item item, int position = -1) {
-        if (item.checked) {
-            return;
-        }
-
-        if (item.pinned) {
-            return;
-        }
-
-        if (items_map.has_key (item.id)) {
-            return;
-        }
-
-        items_map[item.id] = new Layouts.ItemBoard (item);
-        listbox.append (items_map[item.id]);
-    }
-
-    private void show_completed_changed () {
         if (section.project.show_completed) {
-            add_completed_items ();
-        } else {
-            foreach (Layouts.ItemBoard row in checked_items_map.values) {
-                row.hide_destroy ();
-            }
-
-            checked_items_map.clear ();
-        }
-
-        checked_revealer.reveal_child = section.project.show_completed;
-    }
-
-    public void add_completed_items () {
-        foreach (Layouts.ItemBoard row in checked_items_map.values) {
-            row.hide_destroy ();
-        }
-
-        checked_items_map.clear ();
-
-        completed_items_list = new Gee.ArrayList<Objects.Item> ();
-        foreach (Objects.Item item in is_inbox_section ? section.project.items : section.items) {
-            if (item.checked) {
-                completed_items_list.add (item);
-            }
-        }
-
-        completed_items_list.sort ((a, b) => {
-            var completed_a = Utils.Datetime.get_date_only (
-                Utils.Datetime.get_date_from_string (a.completed_at)
-            );
-
-            var completed_b = Utils.Datetime.get_date_only (
-                Utils.Datetime.get_date_from_string (b.completed_at)
-            );
-            
-            return completed_b.compare (completed_a);
-        });
-
-        completed_page_index = 0;
-        load_next_completed_page ();
-    }
-
-    private void load_next_completed_page () {
-        int start = completed_page_index * PAGE_SIZE;
-        int end = (start + PAGE_SIZE < completed_items_list.size) ? (start + PAGE_SIZE) : completed_items_list.size;
-
-        for (int i = start; i < end; i++) {
-            Objects.Item item = completed_items_list[i];
-            add_complete_item (item);
-        }
-
-        completed_page_index++;
-        update_load_more_button_label ();
-    }
-
-    private void update_load_more_button_label () {
-        int loaded = completed_page_index * PAGE_SIZE;
-        int remaining = completed_items_list.size - loaded;
-
-        if (remaining > 0) {
-            int to_show = remaining < PAGE_SIZE ? remaining : PAGE_SIZE;
-            load_more_button.label = "+%d %s".printf (to_show, _ ("completed tasks"));
-            load_more_button_revealer.reveal_child = true;
-        } else {
-            load_more_button.set_label ("No more tasks");
-            load_more_button_revealer.reveal_child = false;
+            list.add_cards (completed[section.id]);
         }
     }
 
-    public void add_complete_item (Objects.Item item) {
-        if (section.project.show_completed && item.checked) {
-            if (!checked_items_map.has_key (item.id_string)) {
-                checked_items_map[item.id_string] = new Layouts.ItemBoard (item);
-                checked_listbox.append (checked_items_map[item.id_string]);
-            }
-        }
+    public Gee.ArrayList<Models.TaskRow> open_rows () {
+        return tasks.open_rows ();
+    }
+
+    public bool focus_row (Models.TaskRow row) {
+        return page.focus_row (row);
     }
 
     private Gtk.Popover build_context_menu () {
@@ -643,6 +287,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
             menu_box.append (edit_item);
             menu_box.append (move_item);
+            move_item.visible = section.can_move;
             menu_box.append (manage_item);
             menu_box.append (duplicate_item);
             menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
@@ -680,7 +325,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
 
             dialog.changed.connect ((type, id) => {
                 if (type == "project") {
-                    move_section (id);
+                    section.move_to_project.begin (id);
                 }
             });
         });
@@ -719,30 +364,6 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         dialog.present (this);
     }
 
-    private void move_section (string project_id) {
-        string old_section_id = section.project_id;
-        section.project_id = project_id;
-
-        if (section.project.source_type == SourceType.TODOIST) {
-            is_loading = true;
-
-            Services.Todoist.get_default ().move_project_section.begin (section, project_id, (obj, res) => {
-                if (Services.Todoist.get_default ().move_project_section.end (res).status) {
-                    Services.Store.instance ().move_section (section, old_section_id);
-                    is_loading = false;
-                }
-            });
-        } else if (section.project.source_type == SourceType.LOCAL) {
-            Services.Store.instance ().move_section (section, project_id);
-            is_loading = false;
-        }
-    }
-
-    private void build_drag_and_drop () {
-        // Drop
-        build_drop_target ();
-    }
-
     private void build_drop_target () {
         var drop_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
         content_box.add_controller (drop_target);
@@ -755,66 +376,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
             var picked_widget = (Layouts.ItemBoard) value;
             picked_widget.drag_end ();
 
-            string old_project_id = picked_widget.item.project_id;
-            string old_section_id = picked_widget.item.section_id;
-            string old_parent_id = picked_widget.item.parent_id;
-
-            picked_widget.item.project_id = section.project_id;
-            picked_widget.item.section_id = section.id;
-            picked_widget.item.parent_id = "";
-
-            if (picked_widget.item.project.source_type == SourceType.TODOIST) {
-                string type = "section_id";
-                string id = section.id;
-
-                if (is_inbox_section) {
-                    type = "project_id";
-                    id = section.project_id;
-                }
-
-                Services.Todoist.get_default ().move_item.begin (picked_widget.item, type, id, (obj, res) => {
-                    if (Services.Todoist.get_default ().move_item.end (res).status) {
-                        Services.Store.instance ().move_item (picked_widget.item); 
-                    }
-                });
-            } else if (picked_widget.item.project.source_type == SourceType.CALDAV) {
-                if (picked_widget.item.project.is_deck) {
-                    picked_widget.item.move_deck.begin (old_section_id, (obj, res) => {
-                        picked_widget.item.move_deck.end (res);
-                    });
-                } else {
-                    var source_list = (Gtk.ListBox) picked_widget.parent;
-                    source_list.remove (picked_widget);
-                    listbox.append (picked_widget);
-
-                    var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
-                    caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
-                        if (caldav_client.add_item.end (res).status) {
-                            Services.Store.instance ().move_item (picked_widget.item);
-                            Utils.TaskUtils.update_single_item_order (listbox, picked_widget, picked_widget.get_index ());
-                        }
-                    });
-                    
-                    Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-                    section.project.count_update ();
-                    return true;
-                }
-            } else if (picked_widget.item.project.source_type == SourceType.LOCAL) {
-                Services.Store.instance ().move_item (picked_widget.item);
-            }
-
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            source_list.remove (picked_widget);
-
-            listbox.append (picked_widget);
-            Utils.TaskUtils.update_single_item_order (
-                listbox, picked_widget, picked_widget.get_index (), old_project_id, old_section_id, old_parent_id
-            );
-
-            Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-
-            section.project.count_update ();
-
+            Utils.TaskUtils.move_to_end (picked_widget.item, section);
             return true;
         })] = drop_target;
     }
@@ -829,16 +391,7 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
     }
 
     public void clean_up () {
-        listbox.set_sort_func (null);
-        listbox.set_filter_func (null);
-
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            ((Layouts.ItemBoard) row).clean_up ();
-        }
-
-        foreach (var row in Util.get_default ().get_children (checked_listbox)) {
-            ((Layouts.ItemBoard) row).clean_up ();
-        }
+        page.clean_up ();
 
         // Clean Signals
         foreach (var entry in signals_map.entries) {

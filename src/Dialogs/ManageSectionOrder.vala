@@ -27,7 +27,12 @@ public class Dialogs.ManageSectionOrder : Adw.Dialog {
     private Gtk.Stack listbox_stack;
     private Widgets.ScrolledWindow scrolled_window;
 
-    private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
+    private Gtk.Revealer archived_revealer;
+
+    private Models.StoreList sections;
+    private Models.StoreList archived_sections;
+    private Widgets.ListBoxBinder sections_binder;
+    private Widgets.ListBoxBinder archived_binder;
 
     public ManageSectionOrder (Objects.Project project) {
         Object (
@@ -125,10 +130,9 @@ public class Dialogs.ManageSectionOrder : Adw.Dialog {
         archived_box.append (archived_title);
         archived_box.append (archived_listbox_card);
 
-        var archived_revealer = new Gtk.Revealer () {
+        archived_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = archived_box,
-            reveal_child = project.sections_archived.size > 0
+            child = archived_box
         };
 
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
@@ -144,7 +148,23 @@ public class Dialogs.ManageSectionOrder : Adw.Dialog {
         toolbar_view.content = scrolled_window;
 
         child = toolbar_view;
-        add_sections ();
+
+        sections = new Models.StoreList (() => build_sections (false), { typeof (Objects.Section) });
+        sections_binder = new Widgets.ListBoxBinder (listbox, sections, (object) => {
+            var row = new Widgets.SectionItemRow ((Objects.Section) object, "order");
+            row.update_section.connect (save_order);
+            return row;
+        }, clean_up_row);
+
+        archived_sections = new Models.StoreList (() => build_sections (true), { typeof (Objects.Section) });
+        archived_binder = new Widgets.ListBoxBinder (
+            archived_listbox, archived_sections,
+            (object) => new Widgets.SectionItemRow ((Objects.Section) object, "menu"),
+            clean_up_row
+        );
+
+        sections.notify["size"].connect (check_placeholder);
+        archived_sections.notify["size"].connect (check_placeholder);
         check_placeholder ();
         Services.EventBus.get_default ().disconnect_typing_accel ();
 
@@ -154,103 +174,53 @@ public class Dialogs.ManageSectionOrder : Adw.Dialog {
             dialog.present (Planify._instance.main_window);
         });
 
-        Timeout.add (225, () => {
-            set_sort_func ();
-            return GLib.Source.REMOVE;
-        });
-
-        signal_map[Services.Store.instance ().section_deleted.connect ((section) => {
-            if (section.project_id == project.id) {
-                archived_revealer.reveal_child = project.sections_archived.size > 0;
-                check_placeholder ();
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[Services.Store.instance ().section_unarchived.connect ((section) => {
-            if (section.project_id == project.id) {
-                archived_revealer.reveal_child = project.sections_archived.size > 0;
-                check_placeholder ();
-            }
-        })] = Services.Store.instance ();
-
-        signal_map[project.section_added.connect ((section) => {
-            check_placeholder ();
-        })] = project;
-
         closed.connect (() => {
             clean_up ();
             Services.EventBus.get_default ().connect_typing_accel ();
         });
     }
 
-    private void set_sort_func () {
-        listbox.set_sort_func ((row1, row2) => {
-            Objects.Section item1 = ((Widgets.SectionItemRow) row1).section;
-            Objects.Section item2 = ((Widgets.SectionItemRow) row2).section;
-            return item1.section_order - item2.section_order;
-        });
+    private Gee.ArrayList<GLib.Object> build_sections (bool archived) {
+        var sections = new Gee.ArrayList<GLib.Object> ();
+        foreach (Objects.Section section in project.sections) {
+            if (section.was_archived () == archived) {
+                sections.add (section);
+            }
+        }
 
-        listbox.set_sort_func (null);
+        sections.sort ((a, b) => ((Objects.Section) a).section_order - ((Objects.Section) b).section_order);
+        return sections;
     }
 
-    private void update_section_section_order () {
-        unowned Widgets.SectionItemRow ? section_row = null;
-        var row_index = 0;
+    private static void clean_up_row (Gtk.Widget row) {
+        ((Widgets.SectionItemRow) row).clean_up ();
+    }
 
-        do {
-            section_row = (Widgets.SectionItemRow) listbox.get_row_at_index (row_index);
+    private void save_order () {
+        for (int i = 0; listbox.get_row_at_index (i) != null; i++) {
+            var section = ((Widgets.SectionItemRow) listbox.get_row_at_index (i)).section;
+            section.section_order = i;
+            Services.Store.instance ().update_section (section);
 
-            if (section_row != null) {
-                section_row.section.section_order = row_index;
-                Services.Store.instance ().update_section (section_row.section);
-
-                if (section_row.section.project.is_deck) {
-                    Services.Deck.Core.get_default ().save_stack.begin (section_row.section);
-                }
+            if (project.is_deck) {
+                Services.Deck.Core.get_default ().save_stack.begin (section);
             }
+        }
 
-            row_index++;
-        } while (section_row != null);
+        project.section_sort_order_changed ();
     }
 
     private void check_placeholder () {
-        listbox_stack.visible_child_name = project.sections.size > 0 ? "listbox" : "placeholder";
-    }
-
-    public void add_sections () {
-        foreach (Objects.Section section in project.sections) {
-            if (section.was_archived ()) {
-                archived_listbox.append (new Widgets.SectionItemRow (section, "menu"));
-            } else {
-                add_section (new Widgets.SectionItemRow (section, "order"));
-            }
-        }
-    }
-
-    public void add_section (Widgets.SectionItemRow row) {
-        signal_map[row.update_section.connect (() => {
-            update_section_section_order ();
-            project.section_sort_order_changed ();
-        })] = row;
-
-        listbox.append (row);
+        archived_revealer.reveal_child = archived_sections.size > 0;
+        listbox_stack.visible_child_name = sections.size + archived_sections.size > 0 ? "listbox" : "placeholder";
     }
 
     public void clean_up () {
-        listbox.set_sort_func (null);
-
-        foreach (var entry in signal_map.entries) {
-            entry.value.disconnect (entry.key);
-        }
-
-        signal_map.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            ((Widgets.SectionItemRow) child).clean_up ();
-        }
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (archived_listbox)) {
-            ((Widgets.SectionItemRow) child).clean_up ();
-        }
+        sections.notify["size"].disconnect (check_placeholder);
+        archived_sections.notify["size"].disconnect (check_placeholder);
+        sections_binder.unbind ();
+        archived_binder.unbind ();
+        sections.close ();
+        archived_sections.close ();
     }
 }

@@ -30,7 +30,8 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
 
     private string ? filter_section_id = null;
 
-    public Gee.HashMap<string, Widgets.CompletedTaskRow> items_checked = new Gee.HashMap<string, Widgets.CompletedTaskRow> ();
+    private Models.StoreList items;
+    private Widgets.ListBoxBinder items_binder;
     private Gee.HashMap<ulong, weak GLib.Object> signals_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     public CompletedTasks (Objects.Project project) {
@@ -89,7 +90,6 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
             margin_end = 12
         };
 
-        listbox.set_sort_func (sort_completed_function);
         listbox.set_header_func (header_completed_function);
         listbox.set_filter_func (filter_function);
         listbox.set_placeholder (new Gtk.Label (_ ("No completed tasks yet.")) {
@@ -137,21 +137,24 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
         navigation_view.add (main_page);
 
         child = navigation_view;
-        add_items ();
+
+        items = new Models.StoreList (build_items, { typeof (Objects.Item) });
+        items_binder = new Widgets.ListBoxBinder (
+            listbox, items,
+            (object) => new Widgets.CompletedTaskRow ((Objects.Item) object),
+            (row) => ((Widgets.CompletedTaskRow) row).clean_up ()
+        );
+        items.notify["size"].connect (update_remove_all);
+        update_remove_all ();
+
         Services.EventBus.get_default ().disconnect_typing_accel ();
 
         signals_map[filters_flowbox.filter_removed.connect (() => {
             filter_section_id = null;
-            clear_items ();
-            add_items ();
+            listbox.invalidate_filter ();
         })] = filters_flowbox;
 
         signals_map[search_entry.search_changed.connect (() => {
-            if (search_entry.text == "") {
-                clear_items ();
-                add_items ();
-            }
-
             filter_section_id = null;
             listbox.invalidate_filter ();
         })] = search_entry;
@@ -185,65 +188,42 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
             view_item (((Widgets.CompletedTaskRow) row).item);
         })] = listbox;
 
-        signals_map[Services.EventBus.get_default ().checked_toggled.connect ((item, old_checked) => {
-            if (item.project_id != project.id) {
-                return;
-            }
+        signals_map[navigation_view.popped.connect (clean_up_page)] = navigation_view;
 
-            if (!old_checked) {
-                if (!items_checked.has_key (item.id)) {
-                    items_checked[item.id] = new Widgets.CompletedTaskRow (item);
-                    listbox.insert (items_checked[item.id], 0);
-                }
-            } else {
-                if (items_checked.has_key (item.id)) {
-                    items_checked[item.id].hide_destroy ();
-                    items_checked.unset (item.id);
-                }
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[Services.Store.instance ().item_deleted.connect ((item) => {
-            if (items_checked.has_key (item.id)) {
-                items_checked[item.id].hide_destroy ();
-                items_checked.unset (item.id);
-            }
-        })] = Services.Store.instance ();
-        
         closed.connect (() => {
             clean_up ();
             Services.EventBus.get_default ().connect_typing_accel ();
         });
     }
 
+    private void update_remove_all () {
+        remove_all.sensitive = items.size > 0;
+    }
+
     private void view_item (Objects.Item item) {
         Widgets.ItemDetailCompleted item_detail_page = new Widgets.ItemDetailCompleted (item);
-        var signal_id = item_detail_page.view_item.connect (view_item);
-        
-        item_detail_page.destroy.connect (() => {
-            item_detail_page.disconnect (signal_id);
-        });
-        
+        item_detail_page.view_item.connect (view_item);
         navigation_view.push (item_detail_page);
     }
 
-    private void add_items () {
+    private Gee.ArrayList<GLib.Object> build_items () {
+        var items = new Gee.ArrayList<GLib.Object> ();
+        var days = new Gee.HashMap<GLib.Object, int> ();
         foreach (Objects.Item item in project.items_checked) {
-            if (item.has_parent) {
-                continue;
-            }
-
-            if (!items_checked.has_key (item.id)) {
-                items_checked[item.id] = new Widgets.CompletedTaskRow (item);
-                listbox.append (items_checked[item.id]);
+            if (!item.has_parent) {
+                items.add (item);
+                var date = Utils.Datetime.get_date_from_string (item.completed_at);
+                days[item] = date != null ? Utils.Datetime.calendar_day (date) : 0;
             }
         }
 
-        remove_all.sensitive = items_checked.size > 0;
+        items.sort ((a, b) => days[b] - days[a]);
+        return items;
     }
 
     private void header_completed_function (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow ? lbbefore) {
         var row = (Widgets.CompletedTaskRow) lbrow;
+        row.set_header (null);
         if (row.item.completed_at == "") {
             return;
         }
@@ -264,16 +244,6 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
                 )
             )
         );
-    }
-
-    private int sort_completed_function (Gtk.ListBoxRow row1, Gtk.ListBoxRow ? row2) {
-        var completed_a = Utils.Datetime.get_date_only (
-            Utils.Datetime.get_date_from_string (((Widgets.CompletedTaskRow) row1).item.completed_at)
-        );
-        var completed_b = Utils.Datetime.get_date_only (
-            Utils.Datetime.get_date_from_string (((Widgets.CompletedTaskRow) row2).item.completed_at)
-        );
-        return completed_b.compare (completed_a);
     }
 
     private bool filter_function (Gtk.ListBoxRow row) {
@@ -301,14 +271,6 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
         header_box.append (header_label);
 
         return header_box;
-    }
-
-    private void clear_items () {
-        foreach (Widgets.CompletedTaskRow item in items_checked.values) {
-            item.hide_destroy ();
-        }
-
-        items_checked.clear ();
     }
 
     private Gtk.Popover build_view_setting_popover () {
@@ -372,8 +334,18 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
         }
     }
 
+    private static void clean_up_page (Adw.NavigationPage page) {
+        if (page is Widgets.ItemDetailCompleted) {
+            ((Widgets.ItemDetailCompleted) page).clean_up ();
+        }
+    }
+
     public void clean_up () {
-        listbox.set_sort_func (null);
+        var pages = navigation_view.navigation_stack;
+        for (uint i = 0; i < pages.get_n_items (); i++) {
+            clean_up_page ((Adw.NavigationPage) pages.get_item (i));
+        }
+
         listbox.set_header_func (null);
         listbox.set_filter_func (null);
 
@@ -383,8 +355,8 @@ public class Dialogs.CompletedTasks : Adw.Dialog {
 
         signals_map.clear ();
 
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            ((Widgets.CompletedTaskRow) child).clean_up ();
-        }
+        items.notify["size"].disconnect (update_remove_all);
+        items_binder.unbind ();
+        items.close ();
     }
 }

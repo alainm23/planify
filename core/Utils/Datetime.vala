@@ -145,6 +145,12 @@ public class Utils.Datetime {
         return day1.get_day_of_year () == day2.get_day_of_year () && day1.get_year () == day2.get_year ();
     }
 
+    public static int calendar_day (GLib.DateTime date) {
+        int year, month, day;
+        date.get_ymd (out year, out month, out day);
+        return year * 10000 + month * 100 + day;
+    }
+
     public static bool is_overdue (GLib.DateTime date) {
         if (get_date_only (date).compare (get_date_only (new DateTime.now_local ())) == -1) {
             return true;
@@ -242,6 +248,21 @@ public class Utils.Datetime {
 
     public static GLib.DateTime get_date_from_string (string date) {
         return new GLib.DateTime.from_iso8601 (date, new GLib.TimeZone.local ());
+    }
+
+    public static GLib.DateTime? parse_deadline (string? date) {
+        if (date == null || date == "") {
+            return null;
+        }
+        if (date.length != 10) {
+            return get_date_from_string (date);
+        }
+
+        string midnight = date + "T00:00:00";
+        var local = get_date_from_string (midnight);
+        // Keep the intended components for display even if the whole day was skipped locally.
+        return local != null && local.format ("%F") == date ? local :
+            new GLib.DateTime.from_iso8601 (midnight, new GLib.TimeZone.utc ());
     }
 
     public static void recurrence_to_due (ICal.Recurrence recurrence, Objects.DueDate due) {

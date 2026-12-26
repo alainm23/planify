@@ -46,7 +46,8 @@ test_core_sources = [
     'core/test-delete-async.vala',
     'core/test-section-cache.vala',
     'core/test-store.vala',
-    'core/test-clock-jump.vala'
+    'core/test-clock-jump.vala',
+    'core/test-task-list.vala'
 ]
 
 test_core = executable(
