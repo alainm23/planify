@@ -1419,7 +1419,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     }
 
     private bool acknowledge_item_put (Objects.Item item, Objects.Item owner, uint64 version,
-                                       string url, string etag, string body, Json.Object? sent) {
+                                       string url, string etag, string body, Json.Object? sent, Json.Object offsets) {
         var current = Utils.CalDAVAlarms.owns_alarms (owner) ? Utils.CalDAVAlarms.changes (owner.extra_data) : null;
         // A REPORT observed while this PUT was in flight owns the newer cache.
         if (owner.caldav_cache_version != version) {
@@ -1428,7 +1428,10 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             return current == null;
         }
         var extra = Utils.CalDAVAlarms.acknowledge (url, etag, body, sent, current);
-        if ((sent != null || current != null) && !Services.Database.get_default ().save_alarm_cache (item.id, extra)) {
+        extra = Utils.CalDAVAlarms.cache_offsets (item, extra, offsets);
+        bool save_offsets = (offsets.get_size () != 0 || Utils.CalDAVAlarms.owned_offsets (owner.extra_data) != null) &&
+            Services.Store.instance ().get_item (item.id) == owner;
+        if ((sent != null || current != null || save_offsets) && !Services.Database.get_default ().save_alarm_cache (item.id, extra)) {
             warning ("Could not persist the acknowledged CalDAV alarm cache for task %s", item.id);
             return false;
         }
@@ -1444,6 +1447,16 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             error_code = 412,
             error = _("Task was modified on another device. Please sync to get the latest version.")
         };
+    }
+
+    private string prepare_item_put (Objects.Item item, Objects.Item owner, string url,
+                                     Json.Object? sent, Json.Object offsets) {
+        var body = item.to_vtodo_with_offsets (offsets);
+        if (Utils.CalDAVAlarms.owns_alarms (owner)) {
+            owner.alarm_put_sources = Utils.CalDAVAlarms.written_sources (item, body, sent);
+            owner.alarm_put_offsets = new Utils.CalDAVAlarms.OffsetPut (item.id, url, body, offsets);
+        }
+        return body;
     }
 
     // allow_offline lives here and not in add_item: an extra default parameter there
@@ -1463,8 +1476,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         var url = update ? item.ical_url : GLib.Path.build_path ("/", item.project.calendar_url, "%s.ics".printf (item.id));
         bool scoped = Utils.CalDAVAlarms.owns_alarms (owner);
         var sent_alarms = scoped ? Utils.CalDAVAlarms.changes (item.extra_data) : null;
-        var body = item.to_vtodo ();
-        if (scoped) owner.alarm_put_sources = Utils.CalDAVAlarms.written_sources (item, body, sent_alarms);
+        var offsets = new Json.Object ();
+        var body = prepare_item_put (item, owner, url, sent_alarms, offsets);
 
         // NO_CONTENT on a creation too: a retry of an upload the server got, but whose
         // answer was lost (timeout), overwrites the same resource.
@@ -1480,7 +1493,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 headers.insert ("If-Match", item.etag);
             }
             var result = yield send_request ("PUT", url, "text/calendar", body, null, null, expected, headers);
-            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms);
+            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms, offsets);
             if (!response.keep_pending) Services.Database.get_default ().remove_queue ("%s-%s".printf (PENDING_PUT, item.id));
             response.status = true;
         } catch (Error e) {
@@ -1546,8 +1559,8 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         bool completing = item.checked;
         bool scoped = Utils.CalDAVAlarms.owns_alarms (owner);
         var sent_alarms = scoped ? Utils.CalDAVAlarms.changes (item.extra_data) : null;
-        var body = item.to_vtodo ();
-        if (scoped) owner.alarm_put_sources = Utils.CalDAVAlarms.written_sources (item, body, sent_alarms);
+        var offsets = new Json.Object ();
+        var body = prepare_item_put (item, owner, url, sent_alarms, offsets);
 
         HttpResponse response = new HttpResponse ();
 
@@ -1558,7 +1571,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
                 headers.insert ("If-Match", item.etag);
             }
             var result = yield send_request ("PUT", url, "text/calendar", body, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED, Soup.Status.OK }, headers);
-            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms);
+            response.keep_pending = !acknowledge_item_put (item, owner, version, url, result.etag ?? "", body, sent_alarms, offsets);
             response.status = true;
         } catch (Error e) {
             // The first line is the request failure; the rest is arbitrary server text.
@@ -1606,16 +1619,24 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         }
 
         Services.LogService.get_default ().info ("CalDAV", "Moving item to another project");
-        var destination = GLib.Path.build_path ("/", destination_project.calendar_url, "%s.ics".printf (item.id));
+        string uid = item.id;
+        string source = item.ical_url;
+        var destination = GLib.Path.build_path ("/", destination_project.calendar_url, "%s.ics".printf (uid));
 
         var headers = new HashTable<string,string> (str_hash, str_equal);
         headers.insert ("Destination", destination);
 
         try {
-            yield send_request ("MOVE", item.ical_url, "", null, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED }, headers);
-            item.extra_data = Utils.CalDAVAlarms.recache (destination, "", item.calendar_data,
-                Utils.CalDAVAlarms.changes (item.extra_data));
-            item.caldav_cache_version++;
+            yield send_request ("MOVE", source, "", null, null, null, { Soup.Status.NO_CONTENT, Soup.Status.CREATED }, headers);
+            // Only transfer the cache of the resource we actually moved. A
+            // REPORT may have updated the item to another resource meanwhile.
+            if (item.id == uid && item.ical_url == source) {
+                var previous = item.extra_data;
+                var moved = Utils.CalDAVAlarms.recache (destination, "", item.calendar_data,
+                    Utils.CalDAVAlarms.changes (previous));
+                item.extra_data = Utils.CalDAVAlarms.cache_offsets (item, moved, Utils.CalDAVAlarms.owned_offsets (previous));
+                item.caldav_cache_version++;
+            }
             response.status = true;
         } catch (Error e) {
             if (e is GLib.IOError.NOT_CONNECTED) {

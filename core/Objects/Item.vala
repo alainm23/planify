@@ -72,6 +72,7 @@ public class Objects.Item : Objects.BaseObject {
     // asynchronous callers observe the same cache generation.
     internal uint64 caldav_cache_version;
     internal Gee.HashMap<string, string>? alarm_put_sources;
+    internal Utils.CalDAVAlarms.OffsetPut? alarm_put_offsets;
     private bool caldav_put_active;
     private signal void caldav_put_finished ();
 
@@ -90,6 +91,7 @@ public class Objects.Item : Objects.BaseObject {
 
     internal void release_caldav_put () {
         alarm_put_sources = null;
+        alarm_put_offsets = null;
         caldav_put_active = false;
         caldav_put_finished ();
     }
@@ -754,6 +756,7 @@ public class Objects.Item : Objects.BaseObject {
         ICal.Component ical = ICal.Parser.parse_string (data);
         ICal.Component ? ical_vtodo = ical.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
 
+        string previous_uid = id;
         id = ical.get_uid ();
         content = ical.get_summary ();
 
@@ -795,7 +798,34 @@ public class Objects.Item : Objects.BaseObject {
             date_value = Utils.Datetime.ical_to_date_time_local (due_time).to_string ();
         }
 
-        if (date_value != "") {
+        bool scoped = is_update && Utils.CalDAVAlarms.owns_alarms (this);
+        bool same_task = scoped && id == previous_uid &&
+            Utils.CalDAVAlarms.matches_task (this, ical, ical_vtodo);
+        string previous_url = ical_url;
+        bool same_resource = same_task && previous_url == _ical_url;
+        bool unbound = previous_url == "" && calendar_data == "";
+        var active = same_task && (same_resource || unbound) && alarm_put_offsets != null &&
+            alarm_put_offsets.matches (id, _ical_url) ? alarm_put_offsets : null;
+        // An unbound local task may learn its href from an exact echo at the
+        // creation PUT's URL. Never follow a journal to an unrelated href.
+        var first_offer = !same_resource && unbound ? active?.written : null;
+        var pending = scoped ? Utils.CalDAVAlarms.changes (extra_data) : null;
+        var cached = Utils.CalDAVAlarms.recache (_ical_url, server_etag ?? "",
+            server_etag == null ? ical.as_ical_string () : data, pending, true, same_resource, first_offer);
+        var offsets = same_resource ? Utils.CalDAVAlarms.owned_offsets (extra_data) : null;
+        cached = Utils.CalDAVAlarms.cache_offsets (this, cached, offsets, active?.written);
+        bool keep_clear = false;
+        if (due.date == "" && date_value != "") {
+            keep_clear = same_resource && Utils.CalDAVAlarms.has_offset_clear_target (this, cached, active != null) &&
+                caldav_anchor_matches (calendar_data, ical, ical_vtodo);
+            // The first offset PUT may have introduced the anchor as well.
+            // Only use its anchor if the REPORT confirms the offered offset.
+            if (!keep_clear && active != null && Utils.CalDAVAlarms.has_offset_clear_target (this, cached, true, active.written)) {
+                keep_clear = caldav_anchor_matches (active.body, ical, ical_vtodo);
+            }
+        }
+
+        if (date_value != "" && !keep_clear) {
             due.date = date_value;
         } else if (is_update) {
             due.reset ();
@@ -810,7 +840,7 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         ICal.Property ? rrule_property = ical_vtodo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY);
-        if (rrule_property != null) {
+        if (rrule_property != null && !keep_clear) {
             Utils.Datetime.recurrence_to_due (rrule_property.get_rrule (), due);
         }
 
@@ -891,9 +921,7 @@ public class Objects.Item : Objects.BaseObject {
 
         // Keep the existing cache convention: CalDAV supplies decoded wire text
         // with its ETag, while model-only imports use libical's serialization.
-        var pending = is_update && Utils.CalDAVAlarms.owns_alarms (this) ? Utils.CalDAVAlarms.changes (extra_data) : null;
-        extra_data = Utils.CalDAVAlarms.recache (_ical_url, server_etag ?? "",
-            server_etag == null ? ical.as_ical_string () : data, pending);
+        extra_data = cached;
         if (server_etag != null) caldav_cache_version++;
 
         if (is_update) {
@@ -1703,6 +1731,10 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public string to_vtodo () {
+        return to_vtodo_with_offsets (null);
+    }
+
+    internal string to_vtodo_with_offsets (Json.Object? written_offsets) {
         ICal.Component ical = new ICal.Component.vtodo ();
         ICal.Component ? original_calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
         ICal.Component ? original = original_calendar != null ?
@@ -1902,7 +1934,9 @@ public class Objects.Item : Objects.BaseObject {
         ical.add_property (child_order_property);
 
         var vtodo_string = ical.as_ical_string ();
-        var valarms = Utils.CalDAVAlarms.render (this, reminders);
+        bool matching_cache = original != null && Utils.CalDAVAlarms.matches_task (this, original_calendar, original);
+        bool clear_anchor = due.date == "" && matching_cache && caldav_anchor (original_calendar, original) != null;
+        var valarms = Utils.CalDAVAlarms.render (this, reminders, matching_cache, clear_anchor, written_offsets);
         if (valarms != "") {
             int end = vtodo_string.last_index_of ("END:VTODO");
             vtodo_string = vtodo_string.splice (end, end, valarms);
@@ -1929,6 +1963,43 @@ public class Objects.Item : Objects.BaseObject {
 
     // Marks a DUE that holds a deadline without a date, so it isn't read back as the date.
     private const string DUE_IS_DEADLINE_PROPERTY = "X-PLANIFY-DUE-IS-DEADLINE";
+
+    private static ICal.PropertyKind caldav_anchor_kind (ICal.Component todo) {
+        var kind = ICal.PropertyKind.DTSTART_PROPERTY;
+        if (todo.get_first_property (kind) == null) {
+            if (find_x_property (todo, DUE_IS_DEADLINE_PROPERTY) != null) return ICal.PropertyKind.NO_PROPERTY;
+            kind = ICal.PropertyKind.DUE_PROPERTY;
+        }
+        return kind;
+    }
+
+    private static ICal.Time? caldav_anchor (ICal.Component calendar, ICal.Component todo) {
+        var kind = caldav_anchor_kind (todo);
+        if (kind == ICal.PropertyKind.NO_PROPERTY) return null;
+        if (todo.count_properties (kind) != 1) return null;
+        var time = get_caldav_time (calendar, todo, kind);
+        return time != null && !time.is_null_time () && time.is_valid_time () ? time : null;
+    }
+
+    // A REPORT echoing the old anchor must not restore it after the local
+    // clear. Compare the anchor, not just its clock time (e.g. RRULE may change).
+    private bool caldav_anchor_matches (string reference_data, ICal.Component incoming, ICal.Component incoming_todo) {
+        var calendar = ICal.Parser.parse_string (reference_data);
+        var todo = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        if (todo == null || !Utils.CalDAVAlarms.matches_task (this, calendar, todo) ||
+            !Utils.CalDAVAlarms.matches_task (this, incoming, incoming_todo)) return false;
+        var kind = caldav_anchor_kind (todo);
+        if (kind != caldav_anchor_kind (incoming_todo)) return false;
+        var time = caldav_anchor (calendar, todo);
+        var next = caldav_anchor (incoming, incoming_todo);
+        return time != null && next != null &&
+            Utils.Datetime.ical_to_date_time_local (time).equal (Utils.Datetime.ical_to_date_time_local (next)) &&
+            todo.get_first_property (kind).as_ical_string () == incoming_todo.get_first_property (kind).as_ical_string () &&
+            todo.count_properties (ICal.PropertyKind.RRULE_PROPERTY) <= 1 &&
+            incoming_todo.count_properties (ICal.PropertyKind.RRULE_PROPERTY) <= 1 &&
+            todo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY)?.as_ical_string () ==
+                incoming_todo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY)?.as_ical_string ();
+    }
 
     private static bool calendar_has_deadline (string data) {
         if (data == "") {

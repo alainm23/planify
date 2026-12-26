@@ -2,6 +2,25 @@
 
 namespace Utils.CalDAVAlarms {
     private const string CHANGES = "alarm-changes";
+    private const string OWNED_OFFSETS = "alarm-offsets";
+
+    internal class OffsetPut : GLib.Object {
+        private string uid;
+        private string url;
+        public string body;
+        public Json.Object written;
+
+        public OffsetPut (string uid, string url, string body, Json.Object written) {
+            this.uid = uid;
+            this.url = url;
+            this.body = body;
+            this.written = written;
+        }
+
+        public bool matches (string uid, string url) {
+            return this.uid == uid && this.url == url;
+        }
+    }
 
     internal bool owns_alarms (Objects.Item item) {
         var project = item.project;
@@ -12,6 +31,7 @@ namespace Utils.CalDAVAlarms {
         public string raw;
         public string source = "";
         public string uid = "";
+        public string[] uids = {};
         public string stamp = "";
         public bool editable;
     }
@@ -71,6 +91,10 @@ namespace Utils.CalDAVAlarms {
         if (alarm == null) return definition;
         definition.source = alarm.as_ical_string ();
         definition.uid = alarm.get_uid () ?? "";
+        for (var prop = alarm.get_first_property (ICal.PropertyKind.UID_PROPERTY); prop != null;
+             prop = alarm.get_next_property (ICal.PropertyKind.UID_PROPERTY)) {
+            definition.uids += prop.get_uid () ?? "";
+        }
         var trigger = alarm.get_first_property (ICal.PropertyKind.TRIGGER_PROPERTY);
         var value = trigger?.get_first_parameter (ICal.ParameterKind.VALUE_PARAMETER);
         if (value == null || value.get_value () != ICal.ParameterValue.DATETIME) return definition;
@@ -167,6 +191,61 @@ namespace Utils.CalDAVAlarms {
         return object_member (JsonUtils.get_object (extra_data), CHANGES);
     }
 
+    internal Json.Object? owned_offsets (string extra_data) {
+        return object_member (JsonUtils.get_object (extra_data), OWNED_OFFSETS);
+    }
+
+    // The recached definition must still be a local relative row or the
+    // exact target of its pending removal. For the sent anchor, require the
+    // confirmed definition and the actual PUT's offer to agree as well.
+    internal bool has_offset_clear_target (Objects.Item item, string extra_data, bool allow_retained,
+                                           Json.Object? offered = null) {
+        var confirmed = owned_offsets (extra_data);
+        if (allow_retained && confirmed != null && item.reminders.any_match ((row) => row.item_id == item.id &&
+            row.reminder_type == ReminderType.RELATIVE && confirmed.has_member (row.id) &&
+            (offered == null || string_member (offered, row.id) == string_member (confirmed, row.id)))) return true;
+        var pending = changes (extra_data);
+        if (pending == null) return false;
+        foreach (var id in pending.get_members ()) {
+            var edit = object_member (pending, id);
+            if (edit == null || string_member (edit, "offset") != "yes" ||
+                string_member (edit, "to") != "" || string_member (edit, "provisional") == "yes") continue;
+            string source = string_member (edit, "source");
+            if (offered == null || (confirmed != null && source != "" &&
+                string_member (confirmed, id) == source && string_member (offered, id) == source)) return true;
+        }
+        return false;
+    }
+
+    internal bool matches_task (Objects.Item item, ICal.Component calendar, ICal.Component todo) {
+        return calendar.count_components (ICal.ComponentKind.VTODO_COMPONENT) == 1 &&
+            todo.count_properties (ICal.PropertyKind.UID_PROPERTY) == 1 && todo.get_uid () == item.id;
+    }
+
+    // Keep ownership only for an unchanged, uniquely identified definition.
+    // The map lives in the local cache, never in the wire calendar.
+    internal string cache_offsets (Objects.Item item, string extra, Json.Object? confirmed, Json.Object? offered = null) {
+        if ((confirmed == null || confirmed.get_size () == 0) && (offered == null || offered.get_size () == 0)) return extra;
+        var data = JsonUtils.get_object (extra);
+        string payload = string_member (data, "calendar-data");
+        var calendar = ICal.Parser.parse_string (payload);
+        var todo = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        if (todo == null || !matches_task (item, calendar, todo)) return extra;
+        var definitions = read (payload);
+        var uids = count_uids (definitions);
+        var kept = new Json.Object ();
+        foreach (var alarm in definitions) {
+            if (is_owned_offset (alarm, uids, confirmed) || is_owned_offset (alarm, uids, offered)) {
+                kept.set_string_member (alarm.uid, alarm.source);
+            }
+        }
+        if (kept.get_size () == 0) return extra;
+        data.set_object_member (OWNED_OFFSETS, kept);
+        var root = new Json.Node (Json.NodeType.OBJECT);
+        root.set_object (data);
+        return Json.to_string (root, false);
+    }
+
     private string string_member (Json.Object object, string name) {
         var member = object.get_member (name);
         return member != null && member.get_value_type () == typeof (string) ? member.get_string () : "";
@@ -182,7 +261,20 @@ namespace Utils.CalDAVAlarms {
 
     internal string? record (Objects.Item item, Objects.Reminder reminder, GLib.DateTime? to) {
         if (!owns_alarms (item)) return null;
+        bool offset = reminder.reminder_type == ReminderType.RELATIVE;
+        if (offset && item.calendar_data != "") {
+            var calendar = ICal.Parser.parse_string (item.calendar_data);
+            var todo = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            if (todo == null || !matches_task (item, calendar, todo)) return null;
+        }
         string? offered = item.alarm_put_sources == null ? null : item.alarm_put_sources[reminder.id];
+        if (offset) {
+            var active = item.alarm_put_offsets;
+            var url = item.ical_url;
+            if (url == "") url = GLib.Path.build_path ("/", item.project.calendar_url, "%s.ics".printf (item.id));
+            offered = active != null && active.matches (item.id, url) ? string_member (active.written, reminder.id) : null;
+            if (offered == "") offered = null;
+        }
         string extra = item.extra_data;
         if (extra == "" && offered != null) extra = Util.generate_extra_data (item.ical_url, item.etag, "");
         var data = extra == "" ? null : JsonUtils.get_object (extra);
@@ -199,13 +291,18 @@ namespace Utils.CalDAVAlarms {
                 if (selected != null) return null;
                 selected = alarm;
             }
+            if (offset) {
+                var uids = count_uids (definitions);
+                if (selected == null ? uids[reminder.id] != 0 :
+                    !is_owned_offset (selected, uids, owned_offsets (extra))) return null;
+            }
             // A just-created UID is stronger evidence than a coincident time
             // in a cache that may still predate the upload.
             var emitted = offered == null ? null : describe (offered);
             bool provisional = selected == null && emitted != null && emitted.uid == reminder.id;
             if (provisional) selected = emitted;
             if (selected == null && reminder.reminder_type == ReminderType.ABSOLUTE) {
-                var edits = to == null && pending.get_size () > 0 ? targets (pending, counts (definitions)) : null;
+                var edits = to == null && pending.get_size () > 0 ? targets (pending, definitions) : null;
                 // REPORT has already hidden uniquely matched removals. A move
                 // into this instant can still share the visible delivery row.
                 bool skip_removals = edits != null && !edits.values.contains (from);
@@ -224,6 +321,7 @@ namespace Utils.CalDAVAlarms {
             }
             change = new Json.Object ();
             change.set_string_member ("source", selected.source);
+            if (offset) change.set_string_member ("offset", "yes");
             if (provisional) change.set_string_member ("provisional", "yes");
             pending.set_object_member (reminder.id, change);
         }
@@ -245,7 +343,7 @@ namespace Utils.CalDAVAlarms {
         string? match = null;
         foreach (var id in pending.get_members ()) {
             var edit = object_member (pending, id);
-            if (edit == null || string_member (edit, "to") != "") continue;
+            if (edit == null || string_member (edit, "to") != "" || string_member (edit, "offset") == "yes") continue;
             string source = string_member (edit, "source");
             if (present[source] != 1 || describe (source).stamp != stamp) continue;
             if (match != null) return null;
@@ -267,6 +365,7 @@ namespace Utils.CalDAVAlarms {
         var definitions = read (body);
         var present = counts (definitions);
         foreach (var row in item.reminders) {
+            if (row.reminder_type == ReminderType.RELATIVE) continue;
             var edit = object_member (sent, row.id);
             if (edit != null) {
                 string to = string_member (edit, "to");
@@ -291,15 +390,27 @@ namespace Utils.CalDAVAlarms {
 
     // A REPORT can see the exact definition written by an in-flight PUT before
     // its acknowledgement arrives. Its echo must not lose a later local edit.
-    internal string recache (string url, string etag, string data, Json.Object? pending, bool keep_provisional = true) {
+    internal string recache (string url, string etag, string data, Json.Object? pending,
+                            bool keep_provisional = true, bool same_offset_resource = true,
+                            Json.Object? first_offset_offer = null) {
         string extra = Util.generate_extra_data (url, etag, data);
         if (pending == null) return extra;
-        var present = counts (read (data));
+        var definitions = read (data);
+        var present = counts (definitions);
+        var uids = count_uids (definitions);
         var kept = new Json.Object ();
         foreach (var id in pending.get_members ()) {
             var edit = object_member (pending, id);
             if (edit == null) continue;
             string source = string_member (edit, "source");
+            if (string_member (edit, "offset") == "yes") {
+                if (uids[id] > 1) continue;
+                // The first REPORT at a creation PUT's href can confirm its
+                // exact pending removal, but cannot carry a provisional edit
+                // to a new resource without confirming the offered definition.
+                if (!same_offset_resource && (first_offset_offer == null || uids[id] != 1 ||
+                    present[source] != 1 || source == "" || string_member (first_offset_offer, id) != source)) continue;
+            }
             string offered = string_member (edit, "offered");
             if (present[source] == 1) {
                 edit.remove_member ("provisional");
@@ -341,12 +452,16 @@ namespace Utils.CalDAVAlarms {
         return recache (url, etag, body, outstanding, false);
     }
 
-    private Gee.HashMap<string, string> targets (Json.Object? pending, Gee.HashMap<string, int> present) {
+    private Gee.HashMap<string, string> targets (Json.Object? pending, Gee.ArrayList<Definition> definitions,
+                                                 bool allow_offsets = true) {
         var result = new Gee.HashMap<string, string> ();
         if (pending == null) return result;
+        var present = counts (definitions);
+        var uids = count_uids (definitions);
         foreach (var id in pending.get_members ()) {
             var edit = object_member (pending, id);
             if (edit == null) continue;
+            if (string_member (edit, "offset") == "yes" && (!allow_offsets || uids[id] != 1)) continue;
             var source = string_member (edit, "source");
             if (present[source] == 1) result[source] = string_member (edit, "to");
         }
@@ -358,7 +473,7 @@ namespace Utils.CalDAVAlarms {
     internal ICal.Component for_delivery (ICal.Component vtodo, Json.Object? pending) {
         if (pending == null) return vtodo;
         var definitions = read (vtodo.as_ical_string ());
-        var edits = targets (pending, counts (definitions));
+        var edits = targets (pending, definitions);
         var body = new StringBuilder ("BEGIN:VTODO\r\n");
         foreach (var alarm in definitions) {
             var to = edits[alarm.source];
@@ -375,41 +490,67 @@ namespace Utils.CalDAVAlarms {
             item.due.datetime?.add_minutes (-reminder.mm_offset) : reminder.due.datetime;
     }
 
-    internal string render (Objects.Item item, Gee.ArrayList<Objects.Reminder> reminders) {
-        var definitions = read (item.calendar_data);
-        bool scoped = owns_alarms (item);
-        var edits = targets (!scoped || definitions.size == 0 ? null : changes (item.extra_data), counts (definitions));
-        var body = new StringBuilder ();
-        var represented = new Gee.HashSet<string> ();
-        var offsets = new Gee.HashMap<string, string> ();
+    private Gee.HashMap<string, int> count_uids (Gee.ArrayList<Definition> definitions) {
         var uid_counts = new Gee.HashMap<string, int> ();
         foreach (var alarm in definitions) {
-            if (alarm.uid != "") uid_counts[alarm.uid] = uid_counts[alarm.uid] + 1;
+            foreach (var uid in alarm.uids) {
+                if (uid != "") uid_counts[uid] = uid_counts[uid] + 1;
+            }
         }
+        return uid_counts;
+    }
+
+    private bool is_owned_offset (Definition alarm, Gee.HashMap<string, int> uids, Json.Object? owned) {
+        return owned != null && alarm.editable && alarm.uids.length == 1 && uids[alarm.uid] == 1 &&
+            string_member (owned, alarm.uid) == alarm.source;
+    }
+
+    internal string render (Objects.Item item, Gee.ArrayList<Objects.Reminder> reminders,
+                            bool matching_cache, bool clear_anchor, Json.Object? written_offsets) {
+        var definitions = read (item.calendar_data);
+        bool scoped = owns_alarms (item);
+        var edits = targets (scoped ? changes (item.extra_data) : null, definitions, matching_cache);
+        var body = new StringBuilder ();
+        var represented = new Gee.HashSet<string> ();
+        var offsets = new Gee.HashMap<string, Objects.Reminder> ();
+        var uids = count_uids (definitions);
+        var owned = scoped && matching_cache ? owned_offsets (item.extra_data) : null;
         foreach (var row in reminders) {
-            var time = delivery_time (item, row);
-            if (scoped && row.reminder_type == ReminderType.RELATIVE && time != null) offsets[row.id] = utc_stamp (time);
+            if (scoped && row.reminder_type == ReminderType.RELATIVE && row.item_id == item.id) offsets[row.id] = row;
         }
         foreach (var alarm in definitions) {
             var to = edits[alarm.source];
             if (to == "") continue;
-            // Only our UID can identify a native offset timer. A legacy UID-less
-            // DISPLAY at the same time might be somebody else's absolute alarm.
-            if (to == null && alarm.editable && uid_counts[alarm.uid] == 1) to = offsets[alarm.uid];
+            bool ours = is_owned_offset (alarm, uids, owned);
+            var offset = ours ? offsets[alarm.uid] : null;
+            if (to == null && offset != null) {
+                if (clear_anchor) continue;
+                var time = delivery_time (item, offset);
+                if (time != null) to = utc_stamp (time);
+            }
             var moved = to == null ? null : move_trigger (alarm, to);
             body.append (moved ?? alarm.raw);
             represented.add (moved == null ? alarm.stamp : to);
+            if (ours && written_offsets != null) {
+                var written = moved == null ? alarm : describe (moved);
+                written_offsets.set_string_member (alarm.uid, written.source);
+            }
         }
         foreach (var reminder in reminders) {
             var time = delivery_time (item, reminder);
             if (time == null) continue;
+            if (offsets.has_key (reminder.id) && uids[reminder.id] != 0) continue;
             var stamp = utc_stamp (time);
             if (!represented.add (stamp)) continue;
-            body.append ("BEGIN:VALARM\r\n");
-            if (scoped && reminder.id != "") body.append (new ICal.Property.uid (reminder.id).as_ical_string ());
-            body.append_printf ("TRIGGER;VALUE=DATE-TIME:%s\r\nACTION:DISPLAY\r\n", stamp);
-            body.append (new ICal.Property.description (item.content).as_ical_string ());
-            body.append ("END:VALARM\r\n");
+            var alarm = new StringBuilder ("BEGIN:VALARM\r\n");
+            if (scoped && reminder.id != "") alarm.append (new ICal.Property.uid (reminder.id).as_ical_string ());
+            alarm.append_printf ("TRIGGER;VALUE=DATE-TIME:%s\r\nACTION:DISPLAY\r\n", stamp);
+            alarm.append (new ICal.Property.description (item.content).as_ical_string ());
+            alarm.append ("END:VALARM\r\n");
+            body.append (alarm.str);
+            if (written_offsets != null && reminder.id != "" && offsets.has_key (reminder.id)) {
+                written_offsets.set_string_member (reminder.id, describe (alarm.str).source);
+            }
         }
         return body.str;
     }

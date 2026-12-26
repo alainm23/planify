@@ -479,15 +479,19 @@ namespace Planify.Tests.CalDAVRoundtrip {
         private string put_body = "";
         private int reports;
         private int puts;
+        public int move_count;
+        public string moved_url = "";
         private string expected_match = REPORT_ETAG;
         public delegate void DuringPut ();
         public DuringPut? during_put;
         public string last_put { get { return put_body; } }
         public int put_count { get { return puts; } }
         public bool model_preconditions;
+        public bool offline;
         public string server_body = "";
         private string server_etag = "";
         public string? last_if_match;
+        public string last_put_url = "";
         private bool creating;
 
         public string uid;
@@ -508,17 +512,29 @@ namespace Planify.Tests.CalDAVRoundtrip {
                 reports++;
                 return new HttpResponse () { status = true, http_code = 207, data = response_xml };
             }
+            if (method == "MOVE") {
+                assert_cmpstr (url, CompareOperator.EQ, REPORT_URL + "task.ics");
+                string destination = extra_headers.lookup ("Destination");
+                assert_cmpstr (destination, CompareOperator.EQ, "https://example.invalid/alarm-destination/" + uid + ".ics");
+                moved_url = destination;
+                move_count++;
+                return new HttpResponse () { status = true, http_code = 204 };
+            }
             assert_cmpstr (method, CompareOperator.EQ, "PUT");
-            assert_true (url == REPORT_URL + uid + ".ics" || (!creating && url == REPORT_URL + "task.ics"));
+            assert_true (url == REPORT_URL + uid + ".ics" || (!creating && (url == REPORT_URL + "task.ics" ||
+                url == REPORT_URL + "other.ics")) ||
+                (moved_url != "" && url == moved_url));
             assert_cmpstr (content_type, CompareOperator.EQ, "text/calendar");
             last_if_match = extra_headers != null ? extra_headers.lookup ("If-Match") : null;
             puts++;
             put_body = body;
+            last_put_url = url;
+            if (offline) throw new IOError.NOT_CONNECTED ("Unavailable");
             if (model_preconditions) {
                 if (last_if_match != server_etag) throw new IOError.FAILED ("HTTP 412 precondition failed");
                 server_body = body;
                 server_etag = "\"saved\"";
-            } else if (creating) assert_null (extra_headers);
+            } else if (creating || (url == moved_url && expected_match == "")) assert_null (extra_headers);
             else {
                 assert_nonnull (extra_headers);
                 assert_cmpstr (last_if_match, CompareOperator.EQ, expected_match);
@@ -528,7 +544,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
             return new HttpResponse () { status = true, http_code = 204, etag = "\"saved\"" };
         }
 
-        public void receive (Objects.Project project, string payload, string etag = REPORT_ETAG) {
+        public void receive (Objects.Project project, string payload, string etag = REPORT_ETAG, string href = "task.ics") {
             if (model_preconditions) {
                 server_body = payload;
                 server_etag = etag;
@@ -536,7 +552,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
             // XML character references preserve calendar-data CRLF through XML decoding.
             string escaped = Markup.escape_text (payload).replace ("\r", "&#13;");
             response_xml = "<d:multistatus xmlns:d='DAV:' xmlns:c='urn:ietf:params:xml:ns:caldav'><d:response>" +
-                "<d:href>/alarm-report/task.ics</d:href><d:propstat><d:prop><d:getetag>" + etag +
+                "<d:href>/alarm-report/" + href + "</d:href><d:propstat><d:prop><d:getetag>" + etag +
                 "</d:getetag><c:calendar-data>" + escaped + "</c:calendar-data></d:prop>" +
                 "<d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>";
             int before = reports;
@@ -554,6 +570,11 @@ namespace Planify.Tests.CalDAVRoundtrip {
         }
 
         public string save (Objects.Item persisted, bool create = false) {
+            assert_false (put (persisted, create).offline);
+            return put_body;
+        }
+
+        public HttpResponse put (Objects.Item persisted, bool create = false) {
             creating = create;
             int before = puts;
             HttpResponse? response = null;
@@ -561,11 +582,20 @@ namespace Planify.Tests.CalDAVRoundtrip {
             persisted.content = "Edited task";
             add_item.begin (persisted, !create, (obj, res) => { response = add_item.end (res); });
             while (response == null) MainContext.default ().iteration (true);
-            assert_true (response.status && !response.offline);
+            assert_true (response.status);
             assert_cmpint (puts, CompareOperator.EQ, before + 1);
             expected_match = persisted.etag;
             creating = false;
-            return put_body;
+            return response;
+        }
+
+        public void replay (Objects.Project project) {
+            bool done = false;
+            flush_pending.begin (project.source, (obj, res) => {
+                flush_pending.end (res);
+                done = true;
+            });
+            while (!done) MainContext.default ().iteration (true);
         }
     }
 
@@ -887,6 +917,408 @@ namespace Planify.Tests.CalDAVRoundtrip {
         string final_body = client.save (reload_alarm_rows (client, moved, 1));
         assert_true (final_body.contains (legacy));
         assert_cmpint (outgoing_alarm_count (final_body), CompareOperator.EQ, 1);
+    }
+
+    private void test_clearing_due_removes_exported_offset () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-cleared-offset");
+        string sibling = report_alarm ("20990102T090000Z", "Independent alarm", "X-KEEP:original\r\n");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n" + sibling));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        var db = Services.Database.get_default ();
+        assert_true (db.update_item (item));
+        assert_cmpstr (db.get_item_by_id (item.id).calendar_data, CompareOperator.EQ, first);
+        assert_true (first.contains ("UID:" + offset.id + "\r\n"));
+        assert_true (first.contains ("TRIGGER;VALUE=DATE-TIME:20990102T115000Z\r\n"));
+        assert_true (first.contains (sibling));
+        assert_cmpint (outgoing_alarm_count (first), CompareOperator.EQ, 2);
+
+        item.due.date = "";
+        assert_null (offset.datetime);
+        assert_true (db.update_item (item));
+        string second = client.save (item);
+        var todo = ICal.Parser.parse_string (second).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_null (todo.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+        assert_true (second.contains (sibling));
+        Test.message ("Clear PUT alarm count: %d", outgoing_alarm_count (second));
+        assert_false (second.contains ("20990102T115000Z"));
+        assert_cmpint (outgoing_alarm_count (second), CompareOperator.EQ, 1);
+    }
+
+    private void test_offset_clear_preserves_same_instant_alarm () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-clear-same-instant");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n"));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        string other = report_alarm ("20990102T115000Z", "Independent", "UID:foreign\r\nX-KEEP:original\r\n");
+        client.receive (project, first.replace ("END:VTODO", other + "END:VTODO"));
+        item.due.reset ();
+        string body = client.save (item);
+        assert_true (body.contains (other));
+        assert_false (body.contains ("UID:" + offset.id + "\r\n"));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+        client.receive (project, body);
+        foreach (var row in item.reminders) {
+            if (row.reminder_type == ReminderType.ABSOLUTE) {
+                assert_cmpstr (row.datetime.to_utc ().format ("%T"), CompareOperator.EQ, "11:50:00");
+                return;
+            }
+        }
+        assert_not_reached ();
+    }
+
+    private void check_unknown_offset_clear_preserves_definition (string scenario) {
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-clear-" + scenario);
+        const string DUE = "DUE:20990102T120000Z\r\n";
+        client.receive (project, report_calendar (client, DUE));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        string uid = "UID:" + offset.id + "\r\n";
+        assert_true (first.contains (uid));
+        if (scenario == "missing-uid") client.receive (project, first.replace (uid, ""));
+        if (scenario == "no-anchor") client.receive (project, first.replace (DUE, ""));
+        if (scenario == "lost-row") store.remove_delivery_timer (offset);
+        if (scenario.has_prefix ("foreign-task")) {
+            // A detached cache's VTODO identity is not inferred from its alarm UID.
+            var extra = Utils.JsonUtils.get_object (item.extra_data);
+            extra.set_string_member ("calendar-data", first.replace ("UID:" + item.id + "\r\n", "UID:foreign-task\r\n"));
+            var root = new Json.Node (Json.NodeType.OBJECT);
+            root.set_object (extra);
+            item.extra_data = Json.to_string (root, false);
+        }
+        item.due.date = scenario == "malformed-date" ? "not-a-date" : "";
+        if (scenario == "foreign-task-delete") offset.delete ();
+        assert_false (item.has_due);
+        string body = client.save (item);
+        assert_true (body.contains ("20990102T115000Z"));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+    }
+
+    private Objects.Reminder insert_report_offset (Objects.Item item) {
+        var offset = new Objects.Reminder () { id = item.id + "-offset", item_id = item.id,
+            reminder_type = ReminderType.RELATIVE, mm_offset = 10 };
+        Services.Store.instance ().insert_reminder (offset);
+        return offset;
+    }
+
+    private void test_clearing_due_preserves_server_edited_offset () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-modified-offset");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n"));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        assert_true (first.contains ("UID:" + offset.id + "\r\n"));
+        string changed = first.replace ("DESCRIPTION:Edited task\r\nEND:VALARM",
+            "DESCRIPTION:Server message\r\nX-KEEP:server\r\nEND:VALARM");
+        assert_cmpstr (changed, CompareOperator.NE, first);
+        client.receive (project, changed);
+
+        // The date picker removes the relative row as part of the clear, not
+        // any independent alarm the server may now have at the same instant.
+        item.due.reset ();
+        offset.delete ();
+        var db = Services.Database.get_default ();
+        assert_true (db.update_item (item));
+        string body = client.save (db.get_item_by_id (item.id));
+        assert_false (body.contains ("DUE:"));
+        assert_true (body.contains ("DESCRIPTION:Server message\r\nX-KEEP:server\r\n"));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+    }
+
+    private void check_pending_offset_clear_preserves_duplicate_uid (bool secondary_uid) {
+        var project = report_project ();
+        var client = new AlarmReportClient (secondary_uid ? "offset-secondary-uid-collision" : "offset-uid-collision");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n"));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        item.due.reset ();
+        offset.delete ();
+        assert_cmpint (item.reminders.size, CompareOperator.EQ, 0);
+
+        string metadata = (secondary_uid ? "UID:other-id\r\n" : "") + "UID:" + offset.id + "\r\nX-KEEP:other\r\n";
+        string collision = report_alarm ("20990102T115000Z", "Other definition", metadata);
+        client.receive (project, first.replace ("END:VTODO", collision + "END:VTODO"));
+        var db = Services.Database.get_default ();
+        var reloaded = db.get_item_by_id (item.id);
+        reloaded.due.reset ();
+        string body = client.save (reloaded);
+        assert_true (body.contains (collision));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+    }
+
+    private void check_offset_clear_during_first_put (bool echo_before_clear) {
+        var project = report_project ();
+        var client = new AlarmReportClient (echo_before_clear ? "report-offset-after-first-echo" : "report-offset-first-echo");
+        string sibling = report_alarm ("20990102T090000Z", "Keep this");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n" + sibling));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        client.during_put = () => {
+            if (echo_before_clear) client.receive (project, client.last_put, "\"first-echo\"");
+            item.due.reset ();
+            offset.delete ();
+            if (echo_before_clear) assert_true (Services.Database.get_default ().update_item (item));
+            else client.receive (project, client.last_put, "\"first-echo\"");
+            assert_false (item.has_due);
+            assert_cmpint (item.reminders.size, CompareOperator.EQ, 1);
+        };
+        string first = client.save (item);
+        client.during_put = null;
+        assert_true (first.contains ("20990102T115000Z"));
+        var reloaded = Services.Database.get_default ().get_item_by_id (item.id);
+        assert_false (reloaded.has_due);
+        assert_cmpstr (reloaded.etag, CompareOperator.EQ, "\"first-echo\"");
+        string body = client.save (reloaded);
+        assert_false (body.contains ("DUE:"));
+        assert_false (body.contains ("20990102T115000Z"));
+        assert_true (body.contains (sibling));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+    }
+
+    private enum OffsetReport {
+        FIRST_EMISSION,
+        FIRST_ANCHOR,
+        FIRST_ANCHOR_DELETED,
+        CREATED,
+        CREATED_DELETED,
+        CREATED_WRONG_HREF,
+        CREATED_EDITED_ALARM,
+        CREATED_DUPLICATE_UID,
+        OLD,
+        CHANGED_ANCHOR,
+        CHANGED_ALARM
+    }
+
+    private void check_offset_clear_during_put (OffsetReport mode) {
+        bool foreign_href = mode == OffsetReport.CREATED_WRONG_HREF;
+        bool collision = mode == OffsetReport.CREATED_DUPLICATE_UID;
+        bool changed_alarm = mode == OffsetReport.CHANGED_ALARM || mode == OffsetReport.CREATED_EDITED_ALARM;
+        bool create = mode == OffsetReport.CREATED || mode == OffsetReport.CREATED_DELETED ||
+            foreign_href || collision || mode == OffsetReport.CREATED_EDITED_ALARM;
+        bool remove = mode == OffsetReport.FIRST_ANCHOR_DELETED || mode == OffsetReport.CREATED_DELETED ||
+            foreign_href || collision || mode == OffsetReport.CREATED_EDITED_ALARM;
+        bool first_anchor = mode == OffsetReport.FIRST_ANCHOR || remove || create;
+        bool first_emission = first_anchor || mode == OffsetReport.FIRST_EMISSION;
+        bool server_changed = mode == OffsetReport.CHANGED_ANCHOR || changed_alarm || foreign_href || collision;
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-echo-" + ((int) mode).to_string ());
+        string due_line = "DUE:20990102T120000Z\r\n";
+        string sibling = report_alarm ("20990102T090000Z", "Independent", "UID:sibling\r\nX-KEEP:yes\r\n");
+        var store = Services.Store.instance ();
+        if (create) {
+            store.insert_item (new Objects.Item () { id = client.uid, project_id = project.id, content = "Local" });
+            var independent = new Objects.Reminder () { id = client.uid + "-sibling", item_id = client.uid };
+            independent.due.date = "2099-01-02T09:00:00Z";
+            store.insert_reminder (independent);
+        } else {
+            client.receive (project, report_calendar (client, (first_anchor ? "" : due_line) + sibling));
+        }
+        var item = store.get_item (client.uid);
+        var offset = insert_report_offset (item);
+        var db = Services.Database.get_default ();
+        if (first_anchor) {
+            item.due.date = "2099-01-02T12:00:00Z";
+            assert_true (db.update_item (item));
+        }
+        string previous = first_emission ? "" : client.save (item);
+        if (!first_emission) {
+            item.due.reset ();
+            assert_true (db.update_item (item));
+        }
+
+        bool displayed = false;
+        bool stored_during_put = false;
+        string put_href = create ? client.uid + ".ics" : "task.ics";
+        string report_href = foreign_href ? "other.ics" : put_href;
+        client.during_put = () => {
+            assert_cmpstr (client.last_put_url, CompareOperator.EQ, REPORT_URL + put_href);
+            assert_true (client.last_put.contains ("20990102T115000Z") == first_emission);
+            if (first_emission) {
+                item.due.reset ();
+                if (remove) offset.delete ();
+                assert_true (db.update_item (item));
+            }
+            assert_null (offset.datetime);
+            string echo = first_emission ? client.last_put : previous;
+            if (mode == OffsetReport.CHANGED_ANCHOR) echo = echo.replace (due_line, "DUE:20990103T120000Z\r\n");
+            if (changed_alarm) {
+                echo = echo.replace ("UID:" + offset.id + "\r\n", "UID:" + offset.id + "\r\nX-KEEP:edited\r\n");
+            }
+            if (collision) {
+                string other = report_alarm ("20990102T115000Z", "Collision", "UID:" + offset.id + "\r\n");
+                echo = echo.replace ("END:VTODO", other + "END:VTODO");
+            }
+            client.receive (project, echo, "\"during-put\"", report_href);
+            displayed = item.has_due;
+            stored_during_put = db.get_item_by_id (item.id).has_due;
+        };
+        client.save (item, create);
+        client.during_put = null;
+
+        assert_true ((Services.Store.instance ().get_reminder (offset.id) == null) == remove);
+        var saved = db.get_item_by_id (item.id);
+        assert_cmpstr (saved.ical_url, CompareOperator.EQ, REPORT_URL + report_href);
+        assert_cmpstr (saved.etag, CompareOperator.EQ, "\"during-put\"");
+        string body = client.save (saved);
+        Test.message ("REPORT due: Store=%s, SQLite=%s, after ACK=%s; next PUT due=%s, old alarm=%s",
+            displayed.to_string (), stored_during_put.to_string (), saved.has_due.to_string (),
+            body.contains ("DUE:").to_string (), body.contains ("20990102T115000Z").to_string ());
+        assert_true (body.contains (create ? "20990102T090000Z" : sibling));
+        assert_true (body.contains ("20990102T115000Z") == (changed_alarm || foreign_href || collision));
+        if (changed_alarm) assert_true (body.contains ("X-KEEP:edited\r\n"));
+        assert_true (body.contains ("DUE:") == server_changed);
+        assert_true (displayed == server_changed);
+        assert_true (stored_during_put == server_changed);
+        assert_true (saved.has_due == server_changed);
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, collision ? 3 : server_changed ? 2 : 1);
+    }
+
+    private void test_offset_removal_does_not_follow_report_href () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-href-journal");
+        string sibling = report_alarm ("20990102T090000Z", "Independent", "UID:sibling\r\nX-KEEP:yes\r\n");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n" + sibling));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var independent = item.reminders[0];
+        var offset = insert_report_offset (item);
+        string original = client.save (item);
+        item.due.reset ();
+        offset.delete ();
+        independent.due.date = "2099-01-02T10:00:00Z";
+        store.update_reminder (independent);
+
+        // Same UID and definition at another href is not confirmation of MOVE.
+        client.receive (project, original, "\"other\"", "other.ics");
+        var saved = Services.Database.get_default ().get_item_by_id (item.id);
+        assert_cmpstr (saved.ical_url, CompareOperator.EQ, REPORT_URL + "other.ics");
+        string body = client.save (saved);
+        assert_cmpstr (client.last_put_url, CompareOperator.EQ, REPORT_URL + "other.ics");
+        assert_true (body.contains ("UID:" + offset.id + "\r\n"));
+        assert_true (body.contains ("20990102T115000Z"));
+        assert_true (body.contains (sibling.replace ("090000Z", "100000Z")));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 2);
+    }
+
+    private void test_first_offset_put_cannot_confirm_other_href () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-href-first-put");
+        string original = report_calendar (client, "DUE:20990102T120000Z\r\n");
+        client.receive (project, original);
+        var item = Services.Store.instance ().get_item (client.uid);
+        var offset = insert_report_offset (item);
+        client.during_put = () => {
+            assert_cmpstr (client.last_put_url, CompareOperator.EQ, REPORT_URL + "task.ics");
+            client.receive (project, original, "\"other-1\"", "other.ics");
+            client.receive (project, client.last_put, "\"other-2\"", "other.ics");
+        };
+        client.save (item);
+        client.during_put = null;
+
+        var saved = Services.Database.get_default ().get_item_by_id (item.id);
+        assert_cmpstr (saved.ical_url, CompareOperator.EQ, REPORT_URL + "other.ics");
+        saved.due.reset ();
+        string body = client.save (saved);
+        assert_cmpstr (client.last_put_url, CompareOperator.EQ, REPORT_URL + "other.ics");
+        assert_true (body.contains ("UID:" + offset.id + "\r\n"));
+        assert_true (body.contains ("20990102T115000Z"));
+        assert_cmpint (outgoing_alarm_count (body), CompareOperator.EQ, 1);
+    }
+
+    private void test_confirmed_caldav_move_preserves_owned_offset () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("offset-through-move");
+        string sibling = report_alarm ("20990102T090000Z", "Independent", "UID:sibling\r\nX-KEEP:yes\r\n");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n" + sibling));
+        var store = Services.Store.instance ();
+        var item = store.get_item (client.uid);
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        assert_true (first.contains ("UID:" + offset.id + "\r\n"));
+        assert_true (first.contains ("20990102T115000Z"));
+
+        var destination = new Objects.Project () { id = "alarm-move-target", source_id = project.source_id,
+            backend_type = SourceType.CALDAV, calendar_url = "https://example.invalid/alarm-destination/" };
+        store.insert_project (destination);
+        HttpResponse? moved = null;
+        client.move_item.begin (item, destination, (obj, res) => { moved = client.move_item.end (res); });
+        while (moved == null) MainContext.default ().iteration (true);
+        assert_true (moved.status && !moved.offline);
+        assert_cmpint (client.move_count, CompareOperator.EQ, 1);
+        assert_cmpstr (item.ical_url, CompareOperator.EQ, client.moved_url);
+        item.project_id = destination.id;
+        var db = Services.Database.get_default ();
+        assert_true (db.update_item (item));
+
+        var saved = db.get_item_by_id (item.id);
+        saved.due.date = "2099-01-03T12:00:00Z";
+        string retimed = client.save (saved);
+        assert_false (retimed.contains ("20990102T115000Z"));
+        assert_true (retimed.contains ("20990103T115000Z"));
+        assert_true (retimed.contains (sibling));
+        assert_true (db.update_item (saved));
+        saved = db.get_item_by_id (item.id);
+        saved.due.reset ();
+        string cleared = client.save (saved);
+        assert_false (cleared.contains ("DUE:"));
+        assert_false (cleared.contains ("20990103T115000Z"));
+        assert_true (cleared.contains (sibling));
+        assert_cmpint (outgoing_alarm_count (cleared), CompareOperator.EQ, 1);
+    }
+
+    private void test_offset_clear_survives_offline_replay () {
+        var project = report_project ();
+        var client = new AlarmReportClient ("report-offset-offline") { model_preconditions = true };
+        string sibling = report_alarm ("20990102T090000Z", "Independent", "UID:sibling\r\nX-KEEP:yes\r\n");
+        client.receive (project, report_calendar (client, "DUE:20990102T120000Z\r\n" + sibling));
+        var item = Services.Store.instance ().get_item (client.uid);
+        var db = Services.Database.get_default ();
+        var offset = insert_report_offset (item);
+        string first = client.save (item);
+        assert_true (first.contains ("UID:" + offset.id + "\r\n"));
+
+        // A caller may persist just the task date, leaving its relative row.
+        item.due.reset ();
+        assert_true (db.update_item (item));
+        client.offline = true;
+        assert_true (client.put (item).offline);
+        assert_cmpstr (client.server_body, CompareOperator.EQ, first);
+        assert_true (client.last_put.contains (sibling));
+        assert_false (client.last_put.contains ("20990102T115000Z"));
+        assert_cmpint (db.get_all_queue (project.source_id).size, CompareOperator.EQ, 1);
+
+        var saved = db.get_item_by_id (item.id);
+        assert_false (saved.has_due);
+        assert_cmpstr (saved.calendar_data, CompareOperator.EQ, first);
+        item.update_from_item (saved);
+        item.defer_extra_data ();
+        client.replay (project);
+        assert_false (client.last_put.contains ("20990102T115000Z"));
+        assert_cmpint (db.get_all_queue (project.source_id).size, CompareOperator.EQ, 1);
+        client.offline = false;
+        client.replay (project);
+        assert_cmpint (db.get_all_queue (project.source_id).size, CompareOperator.EQ, 0);
+        string replayed = client.server_body;
+        assert_cmpstr (db.get_item_by_id (item.id).calendar_data, CompareOperator.EQ, replayed);
+        assert_false (replayed.contains ("DUE:"));
+        assert_false (replayed.contains ("20990102T115000Z"));
+        assert_true (replayed.contains (sibling));
+
+        client.receive (project, replayed, "\"resynced\"");
+        assert_null (offset.datetime);
+        var rows = db.get_reminders_by_item_id (item.id);
+        assert_cmpint (rows.size, CompareOperator.EQ, 2);
+        assert_cmpint (outgoing_alarm_count (client.save (db.get_item_by_id (item.id))), CompareOperator.EQ, 1);
+        assert_true (client.last_put.contains (sibling));
     }
 
     private Objects.Reminder new_report_timer (AlarmReportClient client, string label = "new-timer") {
@@ -1415,6 +1847,57 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/no_alarm_edit_journal_outside_caldav", test_no_alarm_edit_journal_outside_caldav);
         Test.add_func ("/core/caldav_roundtrip/report_owned_offset_moves_without_editing_legacy_alarm",
             test_report_owned_offset_moves_without_editing_legacy_alarm);
+        Test.add_func ("/core/caldav_roundtrip/clearing_due_removes_exported_offset", test_clearing_due_removes_exported_offset);
+        Test.add_func ("/core/caldav_roundtrip/clearing_due_preserves_server_edited_offset",
+            test_clearing_due_preserves_server_edited_offset);
+        Test.add_func ("/core/caldav_roundtrip/pending_offset_clear_preserves_duplicate_uid",
+            () => { check_pending_offset_clear_preserves_duplicate_uid (false); });
+        Test.add_func ("/core/caldav_roundtrip/pending_offset_clear_preserves_secondary_uid_collision",
+            () => { check_pending_offset_clear_preserves_duplicate_uid (true); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_survives_first_put_echo", () => { check_offset_clear_during_first_put (false); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_after_first_put_echo", () => { check_offset_clear_during_first_put (true); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_survives_first_put_echo",
+            () => { check_offset_clear_during_put (OffsetReport.FIRST_EMISSION); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_survives_first_anchor_echo",
+            () => { check_offset_clear_during_put (OffsetReport.FIRST_ANCHOR); });
+        Test.add_func ("/core/caldav_roundtrip/deleted_offset_clear_survives_first_anchor_echo",
+            () => { check_offset_clear_during_put (OffsetReport.FIRST_ANCHOR_DELETED); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_survives_creation_echo",
+            () => { check_offset_clear_during_put (OffsetReport.CREATED); });
+        Test.add_func ("/core/caldav_roundtrip/deleted_offset_clear_survives_creation_echo",
+            () => { check_offset_clear_during_put (OffsetReport.CREATED_DELETED); });
+        Test.add_func ("/core/caldav_roundtrip/creation_does_not_confirm_other_href_offset_removal",
+            () => { check_offset_clear_during_put (OffsetReport.CREATED_WRONG_HREF); });
+        Test.add_func ("/core/caldav_roundtrip/creation_echo_preserves_edited_offset_definition",
+            () => { check_offset_clear_during_put (OffsetReport.CREATED_EDITED_ALARM); });
+        Test.add_func ("/core/caldav_roundtrip/creation_echo_preserves_duplicate_offset_uid",
+            () => { check_offset_clear_during_put (OffsetReport.CREATED_DUPLICATE_UID); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_survives_old_report",
+            () => { check_offset_clear_during_put (OffsetReport.OLD); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_accepts_changed_anchor",
+            () => { check_offset_clear_during_put (OffsetReport.CHANGED_ANCHOR); });
+        Test.add_func ("/core/caldav_roundtrip/retained_offset_clear_accepts_changed_alarm",
+            () => { check_offset_clear_during_put (OffsetReport.CHANGED_ALARM); });
+        Test.add_func ("/core/caldav_roundtrip/confirmed_caldav_move_preserves_owned_offset",
+            test_confirmed_caldav_move_preserves_owned_offset);
+        Test.add_func ("/core/caldav_roundtrip/offset_removal_does_not_follow_report_href",
+            test_offset_removal_does_not_follow_report_href);
+        Test.add_func ("/core/caldav_roundtrip/first_offset_put_cannot_confirm_other_href",
+            test_first_offset_put_cannot_confirm_other_href);
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_survives_offline_replay", test_offset_clear_survives_offline_replay);
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_same_instant_alarm", test_offset_clear_preserves_same_instant_alarm);
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_missing_uid",
+            () => { check_unknown_offset_clear_preserves_definition ("missing-uid"); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_no_anchor",
+            () => { check_unknown_offset_clear_preserves_definition ("no-anchor"); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_lost_row",
+            () => { check_unknown_offset_clear_preserves_definition ("lost-row"); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_foreign_task",
+            () => { check_unknown_offset_clear_preserves_definition ("foreign-task"); });
+        Test.add_func ("/core/caldav_roundtrip/offset_delete_preserves_foreign_task",
+            () => { check_unknown_offset_clear_preserves_definition ("foreign-task-delete"); });
+        Test.add_func ("/core/caldav_roundtrip/offset_clear_preserves_malformed_date",
+            () => { check_unknown_offset_clear_preserves_definition ("malformed-date"); });
         Test.add_func ("/core/caldav_roundtrip/report_delete_during_put_survives_acknowledgment",
             test_report_delete_during_put_survives_acknowledgment);
         Test.add_func ("/core/caldav_roundtrip/report_folded_reschedule_survives_reload_and_two_saves",
