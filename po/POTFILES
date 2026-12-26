@@ -3,7 +3,9 @@
 core/Constants.vala
 core/Enum.vala
 core/Layouts/HeaderItem.vala
+core/Models/StoreList.vala
 core/Models/TaskList.vala
+core/Models/TaskRow.vala
 core/Objects/Attachment.vala
 core/Objects/BaseObject.vala
 core/Objects/Color.vala
@@ -91,6 +93,7 @@ core/Widgets/LabelPicker/LabelPicker.vala
 core/Widgets/LabelPicker/LabelQuickPicker.vala
 core/Widgets/LabelPicker/LabelRow.vala
 core/Widgets/LabelPicker/LabelsPickerCore.vala
+core/Widgets/ListBoxBinder.vala
 core/Widgets/LoadingButton.vala
 core/Widgets/MarkdownEditor.vala
 core/Widgets/PinButton.vala
@@ -156,7 +159,6 @@ src/Layouts/HeaderBar.vala
 src/Layouts/ItemBase.vala
 src/Layouts/ItemBoard.vala
 src/Layouts/ItemRow.vala
-src/Layouts/TaskDrag.vala
 src/Layouts/ItemSidebarView.vala
 src/Layouts/ItemSortFilter.vala
 src/Layouts/LabelRow.vala
@@ -166,6 +168,7 @@ src/Layouts/SectionFooter.vala
 src/Layouts/SectionRow.vala
 src/Layouts/Sidebar.vala
 src/Layouts/SidebarSourceRow.vala
+src/Layouts/TaskDrag.vala
 src/MainWindow.vala
 src/Objects/Backup.vala
 src/Services/ActionManager.vala
@@ -222,10 +225,11 @@ src/Widgets/ProjectItemRow.vala
 src/Widgets/ReorderChild.vala
 src/Widgets/ScrolledWindow.vala
 src/Widgets/SectionItemRow.vala
+src/Widgets/SyncButton.vala
 src/Widgets/TaskEditor.vala
+src/Widgets/TaskHeader.vala
 src/Widgets/TaskMenu.vala
 src/Widgets/TaskPage.vala
-src/Widgets/SyncButton.vala
 src/Widgets/TranslationRow.vala
 src/Widgets/ViewTitle.vala
 
