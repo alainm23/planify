@@ -351,6 +351,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     }
 
     protected void open_menu (double x, double y) {
+        if (Services.EventBus.get_default ().multi_select_active_in (this)) {
+            return;
+        }
+
         drop_menu ();
         menu = new Widgets.TaskMenu (this);
         menu.set_parent (this);
