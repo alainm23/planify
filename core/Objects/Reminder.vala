@@ -146,12 +146,6 @@ public class Objects.Reminder : Objects.BaseObject {
         return dt != null ? dt.to_string () : "";
     }
 
-    construct {
-        deleted.connect (() => {
-            Services.Store.instance ().reminder_deleted (this);
-        });
-    }
-
     public override string get_add_json (string temp_id, string uuid) {
         return get_update_json (uuid, temp_id);
     }
