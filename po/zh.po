@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"Last-Translator: 提及 <arcere@qq.com>\n"
+"Last-Translator: Jiahao Li <42709836+TheJiahao@users.noreply.github.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/planner/io-github-alainm23-planify/zh_Hans/>\n"
 "Language: zh\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-18 16:07+0000\n"
+"PO-Revision-Date: 2026-12-27 14:51+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
@@ -178,7 +178,7 @@ msgstr "截止日期"
 #: core/Enum.vala:361 src/Dialogs/CompletedTasks.vala:277
 #: src/Widgets/ItemDetailCompleted.vala:81
 msgid "Section"
-msgstr "部分"
+msgstr "分区"
 
 #: core/Enum.vala:357 src/Views/Today.vala:899 src/Views/Today.vala:900
 #: src/Views/Today.vala:901 core/Enum.vala:364 src/Views/Today.vala:909
@@ -826,7 +826,7 @@ msgstr "归档"
 #: core/Objects/Section.vala:454
 #, c-format
 msgid "Delete Section %s"
-msgstr "删除部分%s"
+msgstr "删除分区 %s"
 
 #: core/Objects/Source.vala:60
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:44
@@ -1189,7 +1189,7 @@ msgstr "无法解析主体 URL"
 #: core/Services/CalDAV/Core.vala:238 core/Services/CalDAV/Core.vala:264
 #: core/Services/CalDAV/Core.vala:266 core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
-msgstr "开始进行同步…"
+msgstr "开始同步…"
 
 #: core/Services/CalDAV/Core.vala:253 core/Services/CalDAV/Core.vala:279
 #: core/Services/CalDAV/Core.vala:281 core/Services/CalDAV/Core.vala:291
@@ -1201,7 +1201,7 @@ msgstr "正在同步 %s…"
 #: core/Services/CalDAV/Core.vala:302 core/Services/CalDAV/Core.vala:312
 #: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
-msgstr "同步已经完成"
+msgstr "同步完成"
 
 #: core/Services/CalDAV/Core.vala:324 core/Services/CalDAV/Core.vala:350
 #: core/Services/CalDAV/Core.vala:359 core/Services/CalDAV/Core.vala:369
@@ -1215,7 +1215,7 @@ msgstr "同步已经完成"
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 #: core/Services/CalDAV/Core.vala:379
 msgid "Authentication Expired"
-msgstr "身份验证已过期"
+msgstr "认证已过期"
 
 #: core/Services/CalDAV/Core.vala:325 core/Services/CalDAV/Core.vala:351
 #: core/Services/CalDAV/Core.vala:360 core/Services/CalDAV/Core.vala:370
@@ -1419,7 +1419,7 @@ msgstr "%H:%M"
 #: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
 #: core/Utils/Datetime.vala:507 core/Utils/Datetime.vala:513
 msgid "Every last day of month"
-msgstr "每个月的最后一天"
+msgstr "每月末"
 
 #: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
 #: core/Utils/Datetime.vala:508 core/Utils/Datetime.vala:514
@@ -1593,7 +1593,7 @@ msgstr "浅色"
 #: core/Utils/Util.vala:221 core/Utils/Util.vala:223 core/Utils/Util.vala:222
 #: src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
-msgstr "暗色"
+msgstr "深色"
 
 #: core/Utils/Util.vala:224 core/Utils/Util.vala:226
 #: src/Dialogs/Preferences/Pages/Appearance.vala:98
@@ -1686,7 +1686,7 @@ msgstr "点击底部的日历按钮来决定何时完成此待办事项。"
 #: core/Utils/Util.vala:659 core/Utils/Util.vala:671 core/Utils/Util.vala:669
 #: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
-msgstr "重新排序您的待办事项"
+msgstr "重新排序待办事项"
 
 #: core/Utils/Util.vala:660 core/Utils/Util.vala:672 core/Utils/Util.vala:670
 #: core/Utils/Util.vala:674
@@ -1712,7 +1712,7 @@ msgstr ""
 #: core/Utils/Util.vala:671 core/Utils/Util.vala:683 core/Utils/Util.vala:681
 #: core/Utils/Util.vala:685
 msgid "You’re done!"
-msgstr "您已完成！"
+msgstr "大功告成！"
 
 #: core/Utils/Util.vala:672 core/Utils/Util.vala:684 core/Utils/Util.vala:682
 #: core/Utils/Util.vala:686
@@ -1879,7 +1879,7 @@ msgstr "任务已复制"
 #: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 #: core/Utils/Util.vala:1097
 msgid "Section duplicated"
-msgstr "分区已复制"
+msgstr "已复制分区"
 
 #: core/Utils/Util.vala:1033 core/Utils/Util.vala:1059
 #: core/Utils/Util.vala:1044 core/Utils/Util.vala:1070
@@ -2302,7 +2302,7 @@ msgstr "年"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:284
 msgid "Last day of month"
-msgstr "每月最后一天"
+msgstr "月末"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
@@ -2610,7 +2610,7 @@ msgstr "优先级 1：低"
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:63
 msgid "Your list of section will show up here."
-msgstr "您的分区列表将显示在此处。"
+msgstr "此处将显示分区列表。"
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
@@ -3024,7 +3024,7 @@ msgstr "管理分区"
 #: src/Dialogs/ManageSectionOrder.vala:55
 #: src/Dialogs/ManageSectionOrder.vala:60
 msgid "You can sort your sections by dragging and dropping"
-msgstr "您可以通过拖放来排序分区"
+msgstr "拖放以排序分区"
 
 #: src/Dialogs/ManageSectionOrder.vala:81 src/Dialogs/Section.vala:46
 #: src/Views/Project/Project.vala:258 src/Views/Project/Project.vala:359
@@ -3497,11 +3497,11 @@ msgstr "使用 Adwaita 主题颜色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:90
 msgid "Use the standard GNOME colors in light and dark mode"
-msgstr "在亮色与暗色模式中使用标准 GNOME 颜色"
+msgstr "在浅色与深色模式中使用 GNOME 标准颜色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:106
 msgid "Light Style"
-msgstr "浅色风格"
+msgstr "浅色样式"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:107
 msgid "Clean light theme"
@@ -3509,7 +3509,7 @@ msgstr "简洁的浅色主题"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:123
 msgid "Dark Style"
-msgstr "深色风格"
+msgstr "深色样式"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:124
 msgid "Elegant dark theme"
@@ -3517,7 +3517,7 @@ msgstr "优雅的深色主题"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:140
 msgid "Dark Blue Style"
-msgstr "深蓝风格"
+msgstr "深蓝样式"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:141
 #: src/Dialogs/Preferences/Pages/Appearance.vala:297
@@ -3654,7 +3654,7 @@ msgstr "数据库文件不存在。"
 #: src/Dialogs/Preferences/Pages/Backup.vala:419
 #: src/Dialogs/Preferences/Pages/Backup.vala:420
 msgid "Selected file is invalid"
-msgstr "所选文件无效"
+msgstr "已选中文件无效"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:467
 #: src/Dialogs/Preferences/Pages/Backup.vala:524
@@ -6499,10 +6499,10 @@ msgstr "推迟 1 小时"
 #: src/Widgets/MultiSelectToolbar.vala:588
 #: src/Widgets/MultiSelectToolbar.vala:589
 #: src/Widgets/MultiSelectToolbar.vala:642
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "任务已移动到%s"
+msgstr[0] "已将 %d 个任务移至 %s"
 
 #: core/Services/CalDAV/Core.vala:193
 #: core/Services/CalDAV/Providers/Nextcloud.vala:67
@@ -6510,23 +6510,23 @@ msgstr[0] "任务已移动到%s"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "无法加载客户端证书：%s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:358
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:364
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
-msgstr ""
+msgstr "应用证书"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:338
 msgid "Client Certificate (mTLS)"
-msgstr ""
+msgstr "客户端证书 (mTLS)"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:339
 msgid ""
 "Use a client certificate to authenticate with servers that require mutual TLS"
-msgstr ""
+msgstr "请使用客户端证书向要求 mutual TLS 的服务器认证"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:354
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:387
@@ -6534,75 +6534,75 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
-msgstr ""
+msgstr "无效证书：%s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "已更新客户端证书"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "已移除客户端证书"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
-msgstr ""
+msgstr "客户端证书 (mTLS)"
 
 #: src/Widgets/ClientCertificateRow.vala:50
 msgid "Authenticate to the server with a client certificate"
-msgstr ""
+msgstr "使用客户端证书向服务器认证"
 
 #: src/Widgets/ClientCertificateRow.vala:55
 msgid "Certificate file"
-msgstr ""
+msgstr "证书文件"
 
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "未选中文件"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "选择…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
-msgstr ""
+msgstr "证书密码 (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr ""
+msgstr "已保存 PKCS#12 证书"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr ""
+msgstr "已保存 PEM 证书"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
-msgstr ""
+msgstr "选择客户端证书"
 
 #: src/Widgets/ClientCertificateRow.vala:111
 msgid "Certificates (PEM, PKCS#12)"
-msgstr ""
+msgstr "证书 (PEM、PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "无法读取文件"
 
 #: core/Objects/Reminder.vala:93 core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · 下次发生"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "任务下次发生时将再次提醒"
 
 #: core/Services/Todoist/Todoist.vala:154
 #: core/Services/Todoist/Todoist.vala:156
@@ -6614,13 +6614,17 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist 限制了 Planify 的同步频率。\n"
+"将于 %s 自动恢复同步。\n"
+"期间变更将保留，\n"
+"届时一并同步。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:72
 #: core/Services/CalDAV/CalDAVClient.vala:89
 #: core/Services/CalDAV/CalDAVClient.vala:130
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "无法访问服务器。请检查连接并重试。"
 
 #: core/Objects/Source.vala:90
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:47
@@ -6630,13 +6634,13 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google Tasks"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:71
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "已添加此 Google 账户"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:124
 #: core/Services/GoogleTasks/GoogleTasks.vala:234
@@ -6648,46 +6652,46 @@ msgstr ""
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
-msgstr ""
+msgstr "Google 会话已过期，请在偏好设置中删除并重新添加账户。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr ""
+msgstr "登录链接已失效，请在 Planify 中重试。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "拒绝访问"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "已取消登录，可关闭此标签页。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "出现问题，请在 Planify 中重试。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "已登录，可关闭此标签页并返回 Planify。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "登录超时"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "连接到 Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
-msgstr ""
+msgstr "在浏览器中登录 Google 账户以同步任务"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:91
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
-msgstr ""
+msgstr "启用后，Planify 将每 15 分钟自动与账户同步"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1425
 #: core/Services/CalDAV/CalDAVClient.vala:1431
@@ -6701,53 +6705,55 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"服务器不允许将任务移至其他列表。若使用反向代理，请检查代理是否传递 Host 和 X-"
+"Forwarded-* 标头且允许 MOVE 请求。"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "无网络连接，请检查网络后重试。"
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
 #: src/Utils/TaskUtils.vala:153 src/Utils/TaskUtils.vala:183
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Google Tasks 不支持子任务嵌套"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google 未删除此列表，无法删除默认列表。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "任务存储在此设备和 Google 账户中。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "请在浏览器中完成登录，完成后可关闭标签页。"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "无标签"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "已排除"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "右击标签以排除"
 
 #: src/Layouts/HeaderBar.vala:149 src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
-msgstr ""
+msgstr "在新窗口中打开"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
@@ -6759,11 +6765,11 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "样式"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
@@ -6771,11 +6777,11 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Planify 的深浅配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "GNOME 标准配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
@@ -6791,11 +6797,11 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "系统样式为深色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "系统样式为浅色"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
