@@ -225,6 +225,177 @@ namespace Planify.Tests.Store {
         assert_true (db.delete_reminder (ordinary));
     }
 
+    private void test_deletes_persisted_reminder_cold () {
+        var item = make_item (make_project ("delete-cold-project"), "delete-cold-item", 0);
+        var db = Services.Database.get_default ();
+        var timer = make_timer (item, "main");
+        var sibling = make_timer (item, "sibling");
+        assert_true (db.insert_reminder (timer));
+        var detached = db.get_reminders_by_item_id (item.id)[0];
+        assert_true (db.insert_reminder (sibling));
+        assert_true (detached.id == timer.id && detached != timer);
+
+        var store = new Services.Store ();
+        // Observe persistence without warming the Store from a deletion callback.
+        ulong object_signal = detached.deleted.connect (() => {
+            var persisted = db.get_reminders_by_item_id (item.id);
+            assert_cmpint (persisted.size, CompareOperator.EQ, 1);
+            assert_cmpstr (persisted[0].id, CompareOperator.EQ, sibling.id);
+            Test.message ("SQLite retains only the sibling in the Reminder.deleted callback");
+        });
+        store.delete_reminder (detached);
+        detached.disconnect (object_signal);
+        assert_null (store.get_reminder (timer.id));
+        var visible = store.get_reminders_by_item (item);
+        assert_cmpint (visible.size, CompareOperator.EQ, 1);
+        assert_cmpstr (visible[0].id, CompareOperator.EQ, sibling.id);
+        assert_true (db.delete_reminder (sibling));
+    }
+
+    private void test_deletes_detached_reminder_from_warm_cache () {
+        var project = make_project ("delete-detached-project");
+        var item = make_item (project, "delete-detached-item", 0);
+        var other_item = make_item (project, "delete-detached-other", 1);
+        var db = Services.Database.get_default ();
+        var timer = make_timer (item, "main");
+        var sibling = make_timer (item, "sibling");
+        var other = make_timer (other_item, "unrelated");
+        assert_true (db.insert_reminder (timer));
+        var detached = db.get_reminders_by_item_id (item.id)[0];
+        assert_true (db.insert_reminder (sibling));
+        assert_true (db.insert_reminder (other));
+
+        var store = new Services.Store ();
+        assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 2);
+        var cached = store.get_reminder (timer.id);
+        var cached_sibling = store.get_reminder (sibling.id);
+        var cached_other = store.get_reminder (other.id);
+        assert_nonnull (cached);
+        assert_true (cached != detached);
+        assert_cmpstr (cached.id, CompareOperator.EQ, detached.id);
+
+        int caller_signals = 0;
+        int cached_signals = 0;
+        int store_signals = 0;
+        int item_signals = 0;
+        ulong caller_signal = detached.deleted.connect (() => {
+            caller_signals++;
+            assert_null (store.get_reminder (detached.id));
+            var visible = store.get_reminders_by_item (item);
+            assert_cmpint (visible.size, CompareOperator.EQ, 1);
+            assert_true (visible[0] == cached_sibling);
+        });
+        ulong cached_signal = cached.deleted.connect (() => cached_signals++);
+        ulong store_signal = store.reminder_deleted.connect ((deleted) => {
+            store_signals++;
+            assert_true (deleted == detached);
+            assert_null (store.get_reminder (deleted.id));
+        });
+        ulong item_signal = item.reminder_deleted.connect ((deleted) => {
+            item_signals++;
+            assert_true (deleted == detached);
+            assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 1);
+        });
+        store.delete_reminder (detached);
+        detached.disconnect (caller_signal);
+        cached.disconnect (cached_signal);
+        store.disconnect (store_signal);
+        item.disconnect (item_signal);
+
+        assert_cmpint (caller_signals, CompareOperator.EQ, 1);
+        assert_cmpint (cached_signals, CompareOperator.EQ, 1);
+        assert_cmpint (store_signals, CompareOperator.EQ, 1);
+        assert_cmpint (item_signals, CompareOperator.EQ, 1);
+        assert_null (store.get_reminder (detached.id));
+        assert_true (store.get_reminder (sibling.id) == cached_sibling);
+        var unrelated = store.get_reminders_by_item (other_item);
+        assert_cmpint (unrelated.size, CompareOperator.EQ, 1);
+        assert_true (unrelated[0] == cached_other);
+        var persisted = db.get_reminders_by_item_id (item.id);
+        assert_cmpint (persisted.size, CompareOperator.EQ, 1);
+        assert_cmpstr (persisted[0].id, CompareOperator.EQ, sibling.id);
+        assert_cmpint (db.get_reminders_by_item_id (other_item.id).size, CompareOperator.EQ, 1);
+        assert_true (db.delete_reminder (sibling));
+        assert_true (db.delete_reminder (other));
+    }
+
+    private void check_deletes_warm_canonical (bool use_singleton) {
+        string prefix = use_singleton ? "delete-warm-singleton" : "delete-warm-local";
+        var item = make_item (make_project (prefix + "-project"), prefix + "-item", 0);
+        var singleton = Services.Store.instance ();
+        var store = use_singleton ? singleton : new Services.Store ();
+        var timer = make_timer (item, "main");
+        store.insert_reminder (timer);
+        assert_true (store.get_reminders_by_item (item)[0] == timer);
+
+        int object_signals = 0;
+        int store_signals = 0;
+        int item_signals = 0;
+        int leaked_signals = 0;
+        ulong object_signal = timer.deleted.connect (() => object_signals++);
+        ulong store_signal = store.reminder_deleted.connect ((deleted) => {
+            assert_true (deleted == timer);
+            assert_null (store.get_reminder (timer.id));
+            assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 0);
+            store_signals++;
+        });
+        ulong item_signal = item.reminder_deleted.connect ((deleted) => {
+            assert_true (deleted == timer);
+            item_signals++;
+        });
+        ulong other_signal = 0;
+        if (!use_singleton) {
+            other_signal = singleton.reminder_deleted.connect (() => leaked_signals++);
+        }
+        store.delete_reminder (timer);
+        if (other_signal != 0) {
+            singleton.disconnect (other_signal);
+        }
+        timer.disconnect (object_signal);
+        store.disconnect (store_signal);
+        item.disconnect (item_signal);
+
+        assert_cmpint (object_signals, CompareOperator.EQ, 1);
+        assert_cmpint (item_signals, CompareOperator.EQ, 1);
+        assert_cmpint (store_signals, CompareOperator.EQ, 1);
+        assert_cmpint (leaked_signals, CompareOperator.EQ, 0);
+        assert_cmpint (Services.Database.get_default ().get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 0);
+    }
+
+    private void test_deletes_warm_canonical_once () {
+        check_deletes_warm_canonical (true);
+    }
+
+    private void test_delete_does_not_notify_other_store () {
+        check_deletes_warm_canonical (false);
+    }
+
+    private void test_deletes_reminder_without_loaded_item () {
+        var project = make_project ("delete-unloaded-owner-project");
+        var item = new Objects.Item () { id = "delete-unloaded-owner-item", project_id = project.id };
+        var db = Services.Database.get_default ();
+        assert_true (db.insert_item (item));
+        var timer = make_timer (item, "main");
+        assert_true (db.insert_reminder (timer));
+        var detached = db.get_reminders_by_item_id (item.id)[0];
+        assert_null (detached.item);
+
+        var store = new Services.Store ();
+        int store_signals = 0;
+        ulong store_signal = store.reminder_deleted.connect ((deleted) => {
+            assert_true (deleted == detached);
+            // First reminder lookup in this Store takes place inside the callback.
+            assert_cmpint (store.get_reminders_by_item (item).size, CompareOperator.EQ, 0);
+            assert_null (store.get_reminder (deleted.id));
+            store_signals++;
+        });
+        store.delete_reminder (detached);
+        store.disconnect (store_signal);
+        assert_cmpint (store_signals, CompareOperator.EQ, 1);
+        assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 0);
+        assert_true (db.delete_item (item));
+    }
+
     public void register_tests () {
         Test.add_func ("/core/store/counts_follow_a_burst_of_changes", test_counts_follow_a_burst_of_changes);
         Test.add_func ("/core/store/subitems_follow_the_store", test_subitems_follow_the_store);
@@ -235,5 +406,10 @@ namespace Planify.Tests.Store {
         Test.add_func ("/core/store/registers_persisted_batch_loaded", test_store_registers_persisted_batch_loaded);
         Test.add_func ("/core/store/registers_persisted_batch_new", test_store_registers_persisted_batch_new);
         Test.add_func ("/core/store/registers_reminder_before_persistence", test_store_registers_reminder_before_persistence);
+        Test.add_func ("/core/store/deletes_persisted_reminder_cold", test_deletes_persisted_reminder_cold);
+        Test.add_func ("/core/store/deletes_detached_reminder_from_warm_cache", test_deletes_detached_reminder_from_warm_cache);
+        Test.add_func ("/core/store/deletes_warm_canonical_once", test_deletes_warm_canonical_once);
+        Test.add_func ("/core/store/delete_does_not_notify_other_store", test_delete_does_not_notify_other_store);
+        Test.add_func ("/core/store/deletes_reminder_without_loaded_item", test_deletes_reminder_without_loaded_item);
     }
 }
