@@ -20,9 +20,9 @@
  */
 
 public class Dialogs.ManageProjects : Adw.Dialog {
-    private Gtk.ListBox listbox;
     private Widgets.ScrolledWindow scrolled_window;
-    private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
+    private Models.StoreList projects;
+    private Widgets.ListBoxBinder projects_binder;
 
     public ManageProjects () {
         Object (
@@ -40,7 +40,7 @@ public class Dialogs.ManageProjects : Adw.Dialog {
         var headerbar = new Adw.HeaderBar ();
         headerbar.add_css_class ("flat");
 
-        listbox = new Gtk.ListBox () {
+        var listbox = new Gtk.ListBox () {
             hexpand = true,
             valign = START,
             css_classes = { "listbox-background" }
@@ -68,17 +68,13 @@ public class Dialogs.ManageProjects : Adw.Dialog {
         child = toolbar_view;
         Services.EventBus.get_default ().disconnect_typing_accel ();
 
-        foreach (Objects.Project project in Services.Store.instance ().get_all_projects_archived ()) {
-            if (project.is_archived) {
-                listbox.append (new Widgets.ProjectItemRow (project, "menu"));
-            }
-        }
-
-        signal_map[Services.Store.instance ().project_unarchived.connect (() => {
-            if (Services.Store.instance ().get_all_projects_archived ().size <= 0) {
-                close ();
-            }
-        })] = Services.Store.instance ();
+        projects = new Models.StoreList (build_projects, { typeof (Objects.Project) });
+        projects_binder = new Widgets.ListBoxBinder (
+            listbox, projects,
+            (object) => new Widgets.ProjectItemRow ((Objects.Project) object, "menu"),
+            (row) => ((Widgets.ProjectItemRow) row).clean_up ()
+        );
+        projects.notify["size"].connect (close_when_empty);
 
         closed.connect (() => {
             clean_up ();
@@ -86,15 +82,21 @@ public class Dialogs.ManageProjects : Adw.Dialog {
         });
     }
 
+    private Gee.ArrayList<GLib.Object> build_projects () {
+        var projects = new Gee.ArrayList<GLib.Object> ();
+        projects.add_all (Services.Store.instance ().get_all_projects_archived ());
+        return projects;
+    }
+
+    private void close_when_empty () {
+        if (projects.size == 0) {
+            close ();
+        }
+    }
+
     public void clean_up () {
-        foreach (var entry in signal_map.entries) {
-            entry.value.disconnect (entry.key);
-        }
-
-        signal_map.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            ((Widgets.ProjectItemRow) child).clean_up ();
-        }
+        projects.notify["size"].disconnect (close_when_empty);
+        projects_binder.unbind ();
+        projects.close ();
     }
 }

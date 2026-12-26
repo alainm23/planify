@@ -59,7 +59,7 @@ msgstr "Görevler"
 #: src/Layouts/ItemRow.vala:1287 src/Dialogs/Preferences/Pages/Backup.vala:698
 #: src/Layouts/ItemBoard.vala:687 src/Layouts/ItemRow.vala:1281
 #: src/Layouts/ItemBoard.vala:692 src/Dialogs/Preferences/Pages/Backup.vala:699
-#: src/Layouts/ItemRow.vala:1280
+#: src/Layouts/ItemRow.vala:1280 src/Widgets/TaskMenu.vala:86
 msgid "Labels"
 msgstr "Etiketler"
 
@@ -167,6 +167,9 @@ msgstr "CalDAV"
 #: src/Views/Project/Project.vala:672 src/Views/Project/Project.vala:626
 #: src/Views/Project/Project.vala:671 src/Views/Scheduled/Scheduled.vala:227
 #: src/Views/Scheduled/Scheduled.vala:256 src/Views/Today.vala:827
+#: src/Views/Scheduled/Scheduled.vala:254
+#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:350
+#: src/Views/Today.vala:379 src/Widgets/ItemDetailCompleted.vala:83
 msgid "Priority"
 msgstr "Öncelik"
 
@@ -185,13 +188,15 @@ msgstr "Bitiş tarihi"
 
 #: core/Enum.vala:354 core/Widgets/SectionPicker/SectionButton.vala:35
 #: src/Dialogs/CompletedTasks.vala:315 src/Widgets/ItemDetailCompleted.vala:80
-#: core/Enum.vala:361
+#: core/Enum.vala:361 src/Dialogs/CompletedTasks.vala:277
+#: src/Widgets/ItemDetailCompleted.vala:81
 msgid "Section"
 msgstr "Bölümler"
 
 #: core/Enum.vala:357 src/Views/Today.vala:896 src/Views/Today.vala:899
 #: src/Views/Today.vala:900 src/Views/Today.vala:901 core/Enum.vala:364
 #: src/Views/Today.vala:909 src/Views/Today.vala:914 src/Views/Today.vala:880
+#: src/Views/Today.vala:403
 msgid "Assignment"
 msgstr "Görev"
 
@@ -225,6 +230,7 @@ msgstr "İçerik"
 #: src/Layouts/ItemRow.vala:2007 src/Layouts/ItemRow.vala:2005
 #: src/Layouts/ItemRow.vala:2001 src/Layouts/ItemRow.vala:1999
 #: src/Layouts/ItemRow.vala:2000 src/Layouts/ItemSidebarView.vala:185
+#: src/Widgets/ItemDetailCompleted.vala:116 src/Widgets/TaskEditor.vala:328
 msgid "Description"
 msgstr "Açıklama"
 
@@ -258,6 +264,7 @@ msgstr "Zamanlanmış"
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemBoard.vala:673
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1274
+#: src/Widgets/TaskMenu.vala:80
 msgid "Pin"
 msgstr "Sabitle"
 
@@ -273,6 +280,7 @@ msgstr "Sabitle"
 #: src/Views/Project/Project.vala:654 src/Views/Project/Project.vala:667
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:623
 #: src/Views/Scheduled/Scheduled.vala:224 src/Views/Today.vala:824
+#: src/Views/Scheduled/Scheduled.vala:251 src/Views/Today.vala:347
 msgid "Deadline"
 msgstr "Son teslim tarihi"
 
@@ -318,6 +326,7 @@ msgstr "tarih yok"
 #: src/Views/Today.vala:259 src/Views/Today.vala:260
 #: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:261
 #: src/Views/Today.vala:236 src/Widgets/ItemChangeHistoryRow.vala:176
+#: src/Views/Today.vala:135
 msgid "Completed"
 msgstr "Tamamlandı"
 
@@ -346,7 +355,9 @@ msgstr "kayıt defteri"
 #: src/Views/Project/Board.vala:243 src/Views/Project/List.vala:318
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
 #: src/Dialogs/ProjectPicker.vala:219 src/Widgets/ItemChangeHistoryRow.vala:159
-#: src/Widgets/ProjectItemRow.vala:140
+#: src/Widgets/ProjectItemRow.vala:140 src/Views/Project/Board.vala:245
+#: src/Views/Project/List.vala:225 src/Views/Project/Project.vala:131
+#: src/Views/Project/Project.vala:215 src/Widgets/ProjectItemRow.vala:132
 msgid "Inbox"
 msgstr "Gelen Kutusu"
 
@@ -463,6 +474,8 @@ msgstr "yaklaşan"
 #: src/Views/Today.vala:193 src/Layouts/ItemBoard.vala:675
 #: src/Layouts/ItemRow.vala:1267 src/Layouts/ItemBoard.vala:680
 #: src/Layouts/ItemRow.vala:1266 core/Utils/Datetime.vala:814
+#: core/Utils/Datetime.vala:820 src/Layouts/ItemSortFilter.vala:263
+#: src/Views/Today.vala:134 src/Widgets/TaskMenu.vala:57
 msgid "Today"
 msgstr "Bugün"
 
@@ -492,6 +505,7 @@ msgstr "bugün"
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemBoard.vala:678
 #: src/Layouts/ItemRow.vala:1270 src/Layouts/ItemBoard.vala:683
 #: src/Layouts/ItemRow.vala:1269 core/Utils/Datetime.vala:816
+#: core/Utils/Datetime.vala:822 src/Widgets/TaskMenu.vala:63
 msgid "Tomorrow"
 msgstr "Yarın"
 
@@ -526,7 +540,7 @@ msgstr "etiketsiz"
 #: core/Objects/Item.vala:1966 core/Objects/Item.vala:1984
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
-#: core/Objects/Item.vala:2030
+#: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
 msgid "Deadline:"
 msgstr "Bitiş tarihi:"
 
@@ -540,7 +554,7 @@ msgstr "Bitiş tarihi:"
 #: core/Objects/Item.vala:1991 core/Objects/Item.vala:2009
 #: core/Objects/Item.vala:2010 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:1997 core/Objects/Item.vala:2042
-#: core/Objects/Item.vala:2055
+#: core/Objects/Item.vala:2055 core/Objects/Item.vala:2071
 msgid "Task copied to clipboard"
 msgstr "Görev panoya kopyalandı"
 
@@ -554,7 +568,7 @@ msgstr "Görev panoya kopyalandı"
 #: core/Objects/Item.vala:2008 core/Objects/Item.vala:2026
 #: core/Objects/Item.vala:2027 core/Objects/Item.vala:2031
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:2059
-#: core/Objects/Item.vala:2072
+#: core/Objects/Item.vala:2072 core/Objects/Item.vala:2088
 msgid "iCalendar Files"
 msgstr "iCalendar dosyaları"
 
@@ -568,7 +582,7 @@ msgstr "iCalendar dosyaları"
 #: core/Objects/Item.vala:2024 core/Objects/Item.vala:2042
 #: core/Objects/Item.vala:2043 core/Objects/Item.vala:2047
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2075
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2088 core/Objects/Item.vala:2104
 msgid "Task exported successfully"
 msgstr "Görev başarıyla dışa aktarıldı"
 
@@ -592,7 +606,7 @@ msgstr "Görev başarıyla dışa aktarıldı"
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
-#: core/Objects/Item.vala:2549
+#: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #, c-format
 msgid "Moved to %s"
 msgstr "Görev %s projesine taşındı"
@@ -628,7 +642,7 @@ msgstr "%s Etiketini Sil"
 #: core/Objects/Project.vala:933 core/Objects/Section.vala:456
 #: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
-#: core/Objects/Section.vala:455
+#: core/Objects/Section.vala:455 core/Objects/Project.vala:924
 msgid "This can not be undone"
 msgstr "Bu geri alınamaz"
 
@@ -708,6 +722,10 @@ msgstr "Bu geri alınamaz"
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
 #: src/Layouts/ItemSidebarView.vala:619 src/Widgets/MultiSelectToolbar.vala:465
 #: core/Objects/Section.vala:458 core/Objects/Section.vala:509
+#: core/Objects/Project.vala:927 core/Objects/Project.vala:989
+#: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
+#: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
+#: src/Widgets/MultiSelectToolbar.vala:522
 msgid "Cancel"
 msgstr "İptal"
 
@@ -767,6 +785,9 @@ msgstr "İptal"
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:620 src/Widgets/MultiSelectToolbar.vala:352
 #: src/Widgets/MultiSelectToolbar.vala:466 core/Objects/Section.vala:459
+#: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
+#: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
+#: src/Widgets/MultiSelectToolbar.vala:523
 msgid "Delete"
 msgstr "Sil"
 
@@ -776,6 +797,7 @@ msgstr "Sil"
 #: core/Objects/Project.vala:875 core/Objects/Project.vala:879
 #: core/Objects/Project.vala:890 core/Objects/Project.vala:893
 #: core/Objects/Project.vala:896 core/Objects/Project.vala:897
+#: core/Objects/Project.vala:887
 msgid "The project was copied to the Clipboard."
 msgstr "Proje Panoya kopyalandı."
 
@@ -786,6 +808,7 @@ msgstr "Proje Panoya kopyalandı."
 #: core/Objects/Project.vala:911 core/Objects/Project.vala:915
 #: core/Objects/Project.vala:926 core/Objects/Project.vala:929
 #: core/Objects/Project.vala:932 core/Objects/Project.vala:933
+#: core/Objects/Project.vala:923
 #, c-format
 msgid "Delete Project %s?"
 msgstr "%s Projesi Silinsin mi?"
@@ -799,6 +822,7 @@ msgstr "%s Projesi Silinsin mi?"
 #: core/Objects/Project.vala:977 core/Objects/Section.vala:496
 #: core/Objects/Project.vala:994 core/Objects/Section.vala:506
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:505
+#: core/Objects/Project.vala:985 core/Objects/Section.vala:532
 msgid "Archive?"
 msgstr "Arşivlensin mi?"
 
@@ -812,6 +836,7 @@ msgstr "Arşivlensin mi?"
 #: core/Objects/Project.vala:978 core/Objects/Section.vala:497
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:507
 #: core/Objects/Project.vala:996 core/Objects/Section.vala:506
+#: core/Objects/Project.vala:986 core/Objects/Section.vala:533
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Bu, %s ve onun tüm görevlerini arşivleyecektir."
@@ -837,7 +862,10 @@ msgstr "Bu, %s ve onun tüm görevlerini arşivleyecektir."
 #: core/Objects/Project.vala:999 src/Layouts/ProjectRow.vala:747
 #: core/Objects/Section.vala:511 src/Layouts/SectionBoard.vala:634
 #: src/Layouts/SectionRow.vala:735 core/Objects/Project.vala:1000
-#: core/Objects/Section.vala:510
+#: core/Objects/Section.vala:510 core/Objects/Project.vala:990
+#: core/Objects/Section.vala:537 src/Layouts/ProjectRow.vala:685
+#: src/Layouts/SectionBoard.vala:278 src/Layouts/SectionRow.vala:167
+#: src/Views/Project/Project.vala:430
 msgid "Archive"
 msgstr "Arşiv"
 
@@ -874,7 +902,8 @@ msgstr "Görev başarıyla eklendi!"
 #: src/Layouts/ItemRow.vala:406 core/QuickAddCore.vala:171
 #: src/Layouts/ItemRow.vala:410 src/Layouts/ItemRow.vala:398
 #: src/Layouts/ItemRow.vala:396 core/QuickAddCore.vala:172
-#: src/Layouts/ItemSidebarView.vala:124
+#: src/Layouts/ItemSidebarView.vala:124 src/Widgets/ItemDetailCompleted.vala:53
+#: src/Widgets/TaskEditor.vala:91
 msgid "To-do name"
 msgstr "Yapılacak adı"
 
@@ -933,7 +962,9 @@ msgstr "Hatırlatıcı Ekle"
 #: src/Views/Scheduled/ScheduledMonth.vala:146
 #: src/Views/Scheduled/ScheduledRange.vala:156 core/QuickAddCore.vala:358
 #: src/Layouts/SectionBoard.vala:627 src/Layouts/SectionRow.vala:728
-#: core/QuickAddCore.vala:359
+#: core/QuickAddCore.vala:359 src/Layouts/SectionBoard.vala:271
+#: src/Layouts/SectionRow.vala:160
+#: src/Views/Scheduled/ScheduledSection.vala:101
 msgid "Add Task"
 msgstr "Görev Ekle"
 
@@ -1116,6 +1147,7 @@ msgstr "%d'deki %d görevleri senkronize ediliyor"
 #: core/Services/CalDAV/CalDAVClient.vala:1198
 #: core/Services/CalDAV/CalDAVClient.vala:1224
 #: core/Services/CalDAV/CalDAVClient.vala:1325
+#: core/Services/CalDAV/CalDAVClient.vala:1322
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
@@ -1134,6 +1166,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1270
 #: core/Services/CalDAV/CalDAVClient.vala:1296
 #: core/Services/CalDAV/CalDAVClient.vala:1397
+#: core/Services/CalDAV/CalDAVClient.vala:1394
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
@@ -1152,6 +1185,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1274
 #: core/Services/CalDAV/CalDAVClient.vala:1300
 #: core/Services/CalDAV/CalDAVClient.vala:1401
+#: core/Services/CalDAV/CalDAVClient.vala:1398
 msgid ""
 "This server does not support deleting projects via CalDAV. Please delete it "
 "from the server directly."
@@ -1182,6 +1216,8 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1460
 #: core/Services/CalDAV/CalDAVClient.vala:1515
 #: core/Services/CalDAV/CalDAVClient.vala:1526
+#: core/Services/CalDAV/CalDAVClient.vala:1457
+#: core/Services/CalDAV/CalDAVClient.vala:1523
 msgid ""
 "Task was modified on another device. Please sync to get the latest version."
 msgstr ""
@@ -1276,6 +1312,7 @@ msgstr "Bu bilgisayarda"
 #: core/Services/Todoist/Todoist.vala:1020
 #: core/Services/Todoist/Todoist.vala:1054
 #: core/Services/Todoist/Todoist.vala:1056
+#: core/Services/Todoist/Todoist.vala:1045
 msgid "The request was incorrect."
 msgstr "İstek yanlış."
 
@@ -1289,6 +1326,7 @@ msgstr "İstek yanlış."
 #: core/Services/Todoist/Todoist.vala:1021
 #: core/Services/Todoist/Todoist.vala:1055
 #: core/Services/Todoist/Todoist.vala:1057
+#: core/Services/Todoist/Todoist.vala:1046
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "Kimlik doğrulama gerekiyor ve başarısız oldu veya henüz sağlanmadı."
@@ -1303,6 +1341,7 @@ msgstr "Kimlik doğrulama gerekiyor ve başarısız oldu veya henüz sağlanmad�
 #: core/Services/Todoist/Todoist.vala:1022
 #: core/Services/Todoist/Todoist.vala:1056
 #: core/Services/Todoist/Todoist.vala:1058
+#: core/Services/Todoist/Todoist.vala:1047
 msgid "The request was valid, but for something that is forbidden."
 msgstr "Talep geçerliydi, ancak yasaklanmış bir şeyle ilgiliydi."
 
@@ -1316,6 +1355,7 @@ msgstr "Talep geçerliydi, ancak yasaklanmış bir şeyle ilgiliydi."
 #: core/Services/Todoist/Todoist.vala:1023
 #: core/Services/Todoist/Todoist.vala:1057
 #: core/Services/Todoist/Todoist.vala:1059
+#: core/Services/Todoist/Todoist.vala:1048
 msgid "The requested resource could not be found."
 msgstr "İstenen kaynak bulunamadı."
 
@@ -1329,6 +1369,7 @@ msgstr "İstenen kaynak bulunamadı."
 #: core/Services/Todoist/Todoist.vala:1024
 #: core/Services/Todoist/Todoist.vala:1058
 #: core/Services/Todoist/Todoist.vala:1060
+#: core/Services/Todoist/Todoist.vala:1049
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "Kullanıcı belirli bir süre içinde çok fazla istek gönderdi."
 
@@ -1342,6 +1383,7 @@ msgstr "Kullanıcı belirli bir süre içinde çok fazla istek gönderdi."
 #: core/Services/Todoist/Todoist.vala:1025
 #: core/Services/Todoist/Todoist.vala:1059
 #: core/Services/Todoist/Todoist.vala:1061
+#: core/Services/Todoist/Todoist.vala:1050
 msgid "The request failed due to a server error."
 msgstr "Sunucu hatası nedeniyle istek başarısız oldu."
 
@@ -1355,6 +1397,7 @@ msgstr "Sunucu hatası nedeniyle istek başarısız oldu."
 #: core/Services/Todoist/Todoist.vala:1026
 #: core/Services/Todoist/Todoist.vala:1060
 #: core/Services/Todoist/Todoist.vala:1062
+#: core/Services/Todoist/Todoist.vala:1051
 msgid "The server is currently unable to handle the request."
 msgstr "Sunucu şu anda isteği işleyemiyor."
 
@@ -1368,6 +1411,7 @@ msgstr "Sunucu şu anda isteği işleyemiyor."
 #: core/Services/Todoist/Todoist.vala:1027
 #: core/Services/Todoist/Todoist.vala:1061
 #: core/Services/Todoist/Todoist.vala:1063
+#: core/Services/Todoist/Todoist.vala:1052
 msgid "Unknown error"
 msgstr "Bilinmeyen hata"
 
@@ -1378,7 +1422,7 @@ msgstr "Geçersiz API tokeni"
 #: core/Services/Todoist/TodoistItems.vala:26
 #: core/Services/Todoist/TodoistProjects.vala:26
 #: src/Layouts/SidebarSourceRow.vala:81 src/Layouts/SidebarSourceRow.vala:83
-#: src/Layouts/SidebarSourceRow.vala:86
+#: src/Layouts/SidebarSourceRow.vala:86 src/Layouts/SidebarSourceRow.vala:87
 msgid ""
 "Todoist has updated their API. Please reconnect your account in Preferences "
 "to continue syncing."
@@ -1388,7 +1432,7 @@ msgstr ""
 
 #: core/Utils/Datetime.vala:64 core/Utils/Datetime.vala:778
 #: core/Utils/Datetime.vala:89 core/Utils/Datetime.vala:803
-#: core/Utils/Datetime.vala:818
+#: core/Utils/Datetime.vala:818 core/Utils/Datetime.vala:824
 msgid "Yesterday"
 msgstr "Dün"
 
@@ -1431,53 +1475,53 @@ msgid "%H:%M"
 msgstr "%H:%M"
 
 #: core/Utils/Datetime.vala:467 core/Utils/Datetime.vala:492
-#: core/Utils/Datetime.vala:507
+#: core/Utils/Datetime.vala:507 core/Utils/Datetime.vala:513
 msgid "Every last day of month"
 msgstr "Her ayın sonu günü"
 
 #: core/Utils/Datetime.vala:468 core/Utils/Datetime.vala:493
-#: core/Utils/Datetime.vala:508
+#: core/Utils/Datetime.vala:508 core/Utils/Datetime.vala:514
 #, c-format
 msgid "Every %d months (last day)"
 msgstr "Her ayın %d'si (son günü)"
 
 #: core/Utils/Datetime.vala:473 core/Utils/Datetime.vala:498
-#: core/Utils/Datetime.vala:513
+#: core/Utils/Datetime.vala:513 core/Utils/Datetime.vala:519
 msgid "Mo,"
 msgstr "Pzt,"
 
 #: core/Utils/Datetime.vala:477 core/Utils/Datetime.vala:502
-#: core/Utils/Datetime.vala:517
+#: core/Utils/Datetime.vala:517 core/Utils/Datetime.vala:523
 msgid "Tu,"
 msgstr "Sal,"
 
 #: core/Utils/Datetime.vala:481 core/Utils/Datetime.vala:506
-#: core/Utils/Datetime.vala:521
+#: core/Utils/Datetime.vala:521 core/Utils/Datetime.vala:527
 msgid "We,"
 msgstr "Çrş"
 
 #: core/Utils/Datetime.vala:485 core/Utils/Datetime.vala:510
-#: core/Utils/Datetime.vala:525
+#: core/Utils/Datetime.vala:525 core/Utils/Datetime.vala:531
 msgid "Th,"
 msgstr "Per,"
 
 #: core/Utils/Datetime.vala:489 core/Utils/Datetime.vala:514
-#: core/Utils/Datetime.vala:529
+#: core/Utils/Datetime.vala:529 core/Utils/Datetime.vala:535
 msgid "Fr,"
 msgstr "Cum,"
 
 #: core/Utils/Datetime.vala:493 core/Utils/Datetime.vala:518
-#: core/Utils/Datetime.vala:533
+#: core/Utils/Datetime.vala:533 core/Utils/Datetime.vala:539
 msgid "Sa,"
 msgstr "Cts,"
 
 #: core/Utils/Datetime.vala:497 core/Utils/Datetime.vala:522
-#: core/Utils/Datetime.vala:537
+#: core/Utils/Datetime.vala:537 core/Utils/Datetime.vala:543
 msgid "Su,"
 msgstr "Paz,"
 
 #: core/Utils/Datetime.vala:782 core/Utils/Datetime.vala:807
-#: core/Utils/Datetime.vala:822
+#: core/Utils/Datetime.vala:822 core/Utils/Datetime.vala:828
 #, c-format
 msgid "in %d day"
 msgid_plural "in %d days"
@@ -1485,7 +1529,7 @@ msgstr[0] "%d gün içinde"
 msgstr[1] "%d gün içinde"
 
 #: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
-#: core/Utils/Datetime.vala:824
+#: core/Utils/Datetime.vala:824 core/Utils/Datetime.vala:830
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -1503,6 +1547,7 @@ msgstr "%b %-e %Y"
 #: core/Utils/Datetime.vala:809 core/Widgets/Calendar/CalendarHeader.vala:36
 #: core/Widgets/Calendar/CalendarHeader.vala:57 core/Utils/Datetime.vala:853
 #: core/Utils/Datetime.vala:878 core/Utils/Datetime.vala:893
+#: core/Utils/Datetime.vala:899
 msgid "%Y"
 msgstr "%Y"
 
@@ -1512,11 +1557,13 @@ msgstr "%b %-e"
 
 #: core/Utils/Datetime.vala:815 core/Utils/Datetime.vala:858
 #: core/Utils/Datetime.vala:883 core/Utils/Datetime.vala:898
+#: core/Utils/Datetime.vala:904
 msgid "%a %Y"
 msgstr "%a %Y"
 
 #: core/Utils/Datetime.vala:818 core/Utils/Datetime.vala:861
 #: core/Utils/Datetime.vala:886 core/Utils/Datetime.vala:901
+#: core/Utils/Datetime.vala:907
 #, c-format
 msgid "%a"
 msgstr "%a"
@@ -1527,6 +1574,7 @@ msgstr "%a, %b %-e"
 
 #: core/Utils/Datetime.vala:824 core/Utils/Datetime.vala:866
 #: core/Utils/Datetime.vala:891 core/Utils/Datetime.vala:906
+#: core/Utils/Datetime.vala:912
 #, c-format
 msgid "%b"
 msgstr "%b"
@@ -1638,6 +1686,7 @@ msgstr "Koyu Mavi"
 #: core/Utils/Util.vala:257 src/Views/Today.vala:904 src/Views/Today.vala:909
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
+#: src/Views/Today.vala:398
 msgid "None"
 msgstr "Hiçbiri"
 
@@ -1878,6 +1927,7 @@ msgstr "🏃‍♀️️Takip Et"
 #: core/Utils/Util.vala:982 core/Utils/Util.vala:997 core/Utils/Util.vala:1032
 #: core/Utils/Util.vala:1044 core/Utils/Util.vala:1042
 #: core/Utils/Util.vala:1059 core/Utils/Util.vala:1063
+#: core/Utils/Util.vala:1061
 msgid "Task duplicated"
 msgstr "Görev çoğaltıldı"
 
@@ -1885,7 +1935,7 @@ msgstr "Görev çoğaltıldı"
 #: core/Utils/Util.vala:1018 core/Utils/Util.vala:1033
 #: core/Utils/Util.vala:1068 core/Utils/Util.vala:1080
 #: core/Utils/Util.vala:1078 core/Utils/Util.vala:1095
-#: core/Utils/Util.vala:1099
+#: core/Utils/Util.vala:1099 core/Utils/Util.vala:1097
 msgid "Section duplicated"
 msgstr "Bölüm Çoğaltıldı"
 
@@ -1898,6 +1948,7 @@ msgstr "Bölüm Çoğaltıldı"
 #: core/Utils/Util.vala:1104 core/Utils/Util.vala:1130
 #: core/Utils/Util.vala:1121 core/Utils/Util.vala:1147
 #: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
+#: core/Utils/Util.vala:1123 core/Utils/Util.vala:1149
 msgid "Project duplicated"
 msgstr "Proje Çoğaltıldı"
 
@@ -1907,6 +1958,7 @@ msgstr "Proje Çoğaltıldı"
 #: core/Utils/Util.vala:1162 core/Utils/Util.vala:1174
 #: core/Utils/Util.vala:1172 core/Utils/Util.vala:1189
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
+#: core/Utils/Util.vala:1191
 msgid "At due time"
 msgstr "Zamanı geldiğinde"
 
@@ -1916,6 +1968,7 @@ msgstr "Zamanı geldiğinde"
 #: core/Utils/Util.vala:1165 core/Utils/Util.vala:1177
 #: core/Utils/Util.vala:1175 core/Utils/Util.vala:1192
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
+#: core/Utils/Util.vala:1194
 msgid "10 minutes before"
 msgstr "10 dakika önce"
 
@@ -1925,6 +1978,7 @@ msgstr "10 dakika önce"
 #: core/Utils/Util.vala:1168 core/Utils/Util.vala:1180
 #: core/Utils/Util.vala:1178 core/Utils/Util.vala:1195
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
+#: core/Utils/Util.vala:1197
 msgid "30 minutes before"
 msgstr "30 dakika önce"
 
@@ -1934,6 +1988,7 @@ msgstr "30 dakika önce"
 #: core/Utils/Util.vala:1171 core/Utils/Util.vala:1183
 #: core/Utils/Util.vala:1181 core/Utils/Util.vala:1198
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
+#: core/Utils/Util.vala:1200
 msgid "45 minutes before"
 msgstr "45 dakika önce"
 
@@ -1943,6 +1998,7 @@ msgstr "45 dakika önce"
 #: core/Utils/Util.vala:1174 core/Utils/Util.vala:1186
 #: core/Utils/Util.vala:1184 core/Utils/Util.vala:1201
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
+#: core/Utils/Util.vala:1203
 msgid "1 hour before"
 msgstr "1 saat önce"
 
@@ -1952,6 +2008,7 @@ msgstr "1 saat önce"
 #: core/Utils/Util.vala:1177 core/Utils/Util.vala:1189
 #: core/Utils/Util.vala:1187 core/Utils/Util.vala:1204
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
+#: core/Utils/Util.vala:1206
 msgid "2 hours before"
 msgstr "2 saat önce"
 
@@ -1961,6 +2018,7 @@ msgstr "2 saat önce"
 #: core/Utils/Util.vala:1180 core/Utils/Util.vala:1192
 #: core/Utils/Util.vala:1190 core/Utils/Util.vala:1207
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
+#: core/Utils/Util.vala:1209
 msgid "3 hours before"
 msgstr "3 saat önce"
 
@@ -2154,6 +2212,7 @@ msgstr "Zaman"
 #: src/Layouts/ItemRow.vala:1243 src/Layouts/ItemRow.vala:1275
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:869
 msgid "until"
 msgstr "şu zamana kadar"
 
@@ -2181,6 +2240,7 @@ msgstr "şu zamana kadar"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:872
 msgid "for"
 msgstr "için"
 
@@ -2208,6 +2268,7 @@ msgstr "için"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:872
 msgid "times"
 msgstr "kere"
 
@@ -2236,6 +2297,7 @@ msgstr "kere"
 #: src/Layouts/ItemRow.vala:1246 src/Layouts/ItemRow.vala:1278
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:872
 msgid "time"
 msgstr "kere"
 
@@ -2409,6 +2471,7 @@ msgstr "Sonra"
 #: src/Layouts/ItemBoard.vala:751 src/Layouts/ItemRow.vala:1371
 #: src/Layouts/ItemBoard.vala:748 src/Layouts/ItemRow.vala:1365
 #: src/Layouts/ItemBoard.vala:746 src/Layouts/ItemRow.vala:1361
+#: src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Uygula"
 
@@ -2480,7 +2543,8 @@ msgstr[1] "Yıllar"
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:653
 #: src/Views/Project/Project.vala:666 src/Views/Project/Project.vala:623
 #: src/Views/Project/Project.vala:622 src/Views/Scheduled/Scheduled.vala:223
-#: src/Views/Today.vala:823
+#: src/Views/Today.vala:823 src/Views/Scheduled/Scheduled.vala:250
+#: src/Views/Today.vala:346
 msgid "Date"
 msgstr "Tarih"
 
@@ -2585,6 +2649,7 @@ msgstr "Filtre listeniz burada görünecek."
 #: src/Dialogs/CompletedTasks.vala:63
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:110
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:129
+#: src/Dialogs/CompletedTasks.vala:64
 msgid "Search"
 msgstr "Ara"
 
@@ -2608,6 +2673,8 @@ msgstr "Kullaılmayan etiketleri gizle"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:627
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:383
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:662
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:385
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:664
 msgid "No Labels"
 msgstr "Etiket Yok"
 
@@ -2615,6 +2682,7 @@ msgstr "Etiket Yok"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:494
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:495
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:522
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:524
 msgid "Label color"
 msgstr "Etiket rengi"
 
@@ -2622,6 +2690,7 @@ msgstr "Etiket rengi"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:616
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:652
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:654
 msgid "All Hidden"
 msgstr "Tümü gizlendi"
 
@@ -2629,6 +2698,7 @@ msgstr "Tümü gizlendi"
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:617
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:618
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:653
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:655
 msgid "All labels are hidden by the filter. Disable the filter to see them."
 msgstr ""
 "Tüm etiketler filtreler tarafından gizlendi. Etiketleri görmek için "
@@ -2638,6 +2708,7 @@ msgstr ""
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:624
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:625
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:660
+#: core/Widgets/LabelPicker/LabelsPickerCore.vala:662
 msgid "Press Enter to create and assign it"
 msgstr "Oluşturup atamak için Enter tuşuna basın"
 
@@ -2655,6 +2726,7 @@ msgstr "Oluşturup atamak için Enter tuşuna basın"
 #: src/Layouts/ItemRow.vala:2268 src/Layouts/ItemRow.vala:2017
 #: src/Layouts/ItemRow.vala:2015 src/Layouts/ItemRow.vala:2011
 #: src/Layouts/ItemRow.vala:2009 src/Layouts/ItemRow.vala:2010
+#: src/Widgets/TaskEditor.vala:337
 msgid "Task description"
 msgstr "Görev açıklaması"
 
@@ -2701,6 +2773,7 @@ msgstr "Hatırlatıcılar listeniz burada görünecek."
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 #: core/Widgets/SectionPicker/SectionButton.vala:89
 #: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
+#: src/Widgets/ItemDetailCompleted.vala:81
 msgid "No Section"
 msgstr "Bölüm Yok"
 
@@ -2829,7 +2902,7 @@ msgstr "Yapılacak"
 #: src/Services/Notification.vala:219 src/Layouts/ItemBoard.vala:693
 #: src/Layouts/ItemRow.vala:1290 src/Layouts/ItemBoard.vala:690
 #: src/Layouts/ItemRow.vala:1284 src/Layouts/ItemBoard.vala:695
-#: src/Layouts/ItemRow.vala:1283
+#: src/Layouts/ItemRow.vala:1283 src/Widgets/TaskMenu.vala:51
 msgid "Complete"
 msgstr "Tamamla"
 
@@ -2846,7 +2919,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:468 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:492 src/Views/Project/Project.vala:520
 #: src/Views/Project/Project.vala:533 src/Views/Project/Project.vala:490
-#: src/Views/Project/Project.vala:489
+#: src/Views/Project/Project.vala:489 src/Views/Project/Project.vala:491
 msgid "Calendar Sync"
 msgstr "Takvim Senkronizasyonu"
 
@@ -2901,6 +2974,7 @@ msgstr "Takvim senkronizasyonu devre dışı bırakıldı"
 
 #: src/Dialogs/CalendarSync.vala:223 src/Views/Project/Project.vala:62
 #: src/Views/Project/Project.vala:64 src/Views/Project/Project.vala:65
+#: src/Views/Project/Project.vala:66
 msgid "Calendar Sync Active"
 msgstr "Takvim Senkronizasyonu Etkin"
 
@@ -2938,10 +3012,11 @@ msgid "OK"
 msgstr "TMM"
 
 #: src/Dialogs/CompletedTasks.vala:39 src/Dialogs/CompletedTasks.vala:134
+#: src/Dialogs/CompletedTasks.vala:40
 msgid "Completed Tasks"
 msgstr "Tamamlanmış Görevler"
 
-#: src/Dialogs/CompletedTasks.vala:59
+#: src/Dialogs/CompletedTasks.vala:59 src/Dialogs/CompletedTasks.vala:60
 msgid "View Filter Menu"
 msgstr "Filtreler Menüsünü Göster"
 
@@ -2963,7 +3038,8 @@ msgstr "Henüz tamamlanmış görev yok."
 #: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:740
 #: src/Views/Project/Project.vala:575 src/Views/Project/Project.vala:697
 #: src/Views/Project/Project.vala:574 src/Views/Project/Project.vala:696
-#: src/Views/Filter.vala:773
+#: src/Views/Filter.vala:773 src/Dialogs/CompletedTasks.vala:166
+#: src/Views/Filter.vala:349
 msgid "Delete All Completed Tasks"
 msgstr "Tamamlanan Görevlerin Hepsini Sil"
 
@@ -2972,7 +3048,7 @@ msgstr "Tamamlanan Görevlerin Hepsini Sil"
 #: src/Views/Project/Project.vala:551 src/Views/Project/Project.vala:561
 #: src/Views/Project/Project.vala:580 src/Views/Project/Project.vala:608
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:578
-#: src/Views/Project/Project.vala:577
+#: src/Views/Project/Project.vala:577 src/Dialogs/CompletedTasks.vala:168
 #, c-format
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
@@ -2995,7 +3071,8 @@ msgstr[1] ""
 #: src/Views/Project/Project.vala:735 src/Views/Project/Project.vala:763
 #: src/Views/Project/Project.vala:776 src/Views/Project/Project.vala:733
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:267
-#: src/Views/Today.vala:891
+#: src/Views/Today.vala:891 src/Dialogs/CompletedTasks.vala:284
+#: src/Views/Scheduled/Scheduled.vala:294 src/Views/Today.vala:414
 msgid "Filter By"
 msgstr "Filtrele"
 
@@ -3028,7 +3105,8 @@ msgstr "Filtrele"
 #: src/Views/Project/Project.vala:841 src/Layouts/ItemBoard.vala:686
 #: src/Layouts/ItemRow.vala:1283 src/Layouts/ItemBoard.vala:683
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemBoard.vala:688
-#: src/Layouts/ItemRow.vala:1276
+#: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemSortFilter.vala:278
+#: src/Widgets/TaskMenu.vala:74
 msgid "No Date"
 msgstr "Tarih Yok"
 
@@ -3055,7 +3133,7 @@ msgstr "Sonraki Hafta"
 #: src/Layouts/ItemRow.vala:1505 src/Layouts/ItemRow.vala:1445
 #: src/Layouts/ItemRow.vala:1439 src/Dialogs/ItemChangeHistory.vala:41
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:521
-#: src/Layouts/ItemSidebarView.vala:522
+#: src/Layouts/ItemSidebarView.vala:522 src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "Değişiklik Geçmişi"
 
@@ -3122,11 +3200,13 @@ msgstr "Arşivlenmiş Projeler"
 #: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:452
 #: src/Views/Project/Project.vala:465 src/Views/Project/Project.vala:422
 #: src/Views/Project/Project.vala:421 src/Layouts/SectionBoard.vala:630
-#: src/Layouts/SectionRow.vala:731
+#: src/Layouts/SectionRow.vala:731 src/Dialogs/ManageSectionOrder.vala:40
+#: src/Layouts/SectionBoard.vala:274 src/Layouts/SectionRow.vala:163
 msgid "Manage Sections"
 msgstr "Bölümleri Yönet"
 
 #: src/Dialogs/ManageSectionOrder.vala:55
+#: src/Dialogs/ManageSectionOrder.vala:60
 msgid "You can sort your sections by dragging and dropping"
 msgstr "Bölümlerinizi sürükleyip bırakarak sıralayabilirsiniz"
 
@@ -3143,19 +3223,22 @@ msgstr "Bölümlerinizi sürükleyip bırakarak sıralayabilirsiniz"
 #: src/Views/Project/Project.vala:432 src/Views/Project/Project.vala:463
 #: src/Views/Project/Project.vala:280 src/Views/Project/Project.vala:389
 #: src/Views/Project/Project.vala:420 src/Views/Project/Project.vala:279
-#: src/Views/Project/Project.vala:388
+#: src/Views/Project/Project.vala:388 src/Dialogs/ManageSectionOrder.vala:86
 msgid "New Section"
 msgstr "Yeni Bölüm"
 
 #: src/Dialogs/ManageSectionOrder.vala:88
+#: src/Dialogs/ManageSectionOrder.vala:93
 msgid "No Sections"
 msgstr "Bölüm yok"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
+#: src/Dialogs/ManageSectionOrder.vala:94
 msgid "Add a section to organize your tasks"
 msgstr "Görevlerinizi organize etmek için bölüm ekleyin"
 
 #: src/Dialogs/ManageSectionOrder.vala:100
+#: src/Dialogs/ManageSectionOrder.vala:105
 msgid "Archived"
 msgstr "Arşivlendi"
 
@@ -3951,7 +4034,8 @@ msgstr "Özel Sıralama Düzeni"
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:652
 #: src/Views/Project/Project.vala:665 src/Views/Project/Project.vala:622
 #: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:222
-#: src/Views/Today.vala:822
+#: src/Views/Today.vala:822 src/Views/Scheduled/Scheduled.vala:249
+#: src/Views/Today.vala:345
 msgid "Alphabetically"
 msgstr "Alfabetik"
 
@@ -4638,6 +4722,7 @@ msgstr "Bekleniyor"
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:159
 #: src/Views/Today.vala:160 src/Views/Today.vala:161 src/Views/Today.vala:146
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:133
 msgid "Overdue"
 msgstr "Süresi Geçen"
 
@@ -4647,6 +4732,7 @@ msgstr "İlerleme"
 
 #: src/Dialogs/Project.vala:62 src/Layouts/Sidebar.vala:121
 #: src/Layouts/Sidebar.vala:123 src/Dialogs/Project.vala:64
+#: src/Layouts/Sidebar.vala:115
 msgid "New Project"
 msgstr "Yeni Proje"
 
@@ -4658,6 +4744,7 @@ msgstr "Yeni Proje"
 #: src/Views/Project/Project.vala:419 src/Views/Project/Project.vala:447
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:417
 #: src/Views/Project/Project.vala:416 src/Layouts/ProjectRow.vala:743
+#: src/Layouts/ProjectRow.vala:681
 msgid "Edit Project"
 msgstr "Projeyi Düzenle"
 
@@ -4671,6 +4758,7 @@ msgstr "Emoji kullan"
 
 #: src/Dialogs/Project.vala:220 src/Views/Label/LabelSourceRow.vala:56
 #: src/Dialogs/Project.vala:222 src/Layouts/SidebarSourceRow.vala:97
+#: src/Layouts/SidebarSourceRow.vala:98 src/Views/Label/LabelSourceRow.vala:55
 msgid "Add Project"
 msgstr "Proje Ekle"
 
@@ -4733,6 +4821,7 @@ msgstr "Proje başarıyla eklendi!"
 #: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemRow.vala:1428
 #: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemSidebarView.vala:516
+#: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "Taşı"
 
@@ -4759,7 +4848,8 @@ msgstr ""
 #: src/Dialogs/Section.vala:55 src/Layouts/SectionRow.vala:716
 #: src/Layouts/SectionRow.vala:720 src/Layouts/SectionBoard.vala:629
 #: src/Layouts/SectionRow.vala:730 src/Layouts/SectionBoard.vala:628
-#: src/Layouts/SectionRow.vala:729
+#: src/Layouts/SectionRow.vala:729 src/Layouts/SectionBoard.vala:272
+#: src/Layouts/SectionRow.vala:161
 msgid "Edit Section"
 msgstr "Bölümü Düzenle"
 
@@ -4816,6 +4906,7 @@ msgstr "Kenar Çubuğunu Aç/Kapat"
 #: src/Layouts/ItemBoard.vala:668 src/Layouts/ItemBoard.vala:681
 #: src/Layouts/ItemRow.vala:1275 src/Layouts/ItemBoard.vala:673
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1274
+#: src/Layouts/ItemBoard.vala:136 src/Widgets/TaskMenu.vala:80
 msgid "Unpin"
 msgstr "Sabitlemeden çıkar"
 
@@ -4828,6 +4919,7 @@ msgstr "Sabitlemeden çıkar"
 #: src/Layouts/ItemBoard.vala:569 src/Layouts/ItemBoard.vala:567
 #: src/Layouts/ItemSidebarView.vala:695 src/Layouts/ItemSidebarView.vala:693
 #: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Tamamlandı. Sonraki gerçekleşme: %s"
@@ -4845,6 +4937,7 @@ msgstr "Tamamlandı. Sonraki gerçekleşme: %s"
 #: src/Layouts/ItemBoard.vala:692 src/Layouts/ItemRow.vala:1289
 #: src/Layouts/ItemBoard.vala:689 src/Layouts/ItemRow.vala:1283
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1282
+#: src/Widgets/TaskMenu.vala:92
 msgid "Add Subtask"
 msgstr "Alt Görev Ekle"
 
@@ -4861,6 +4954,7 @@ msgstr "Alt Görev Ekle"
 #: src/Layouts/ItemBoard.vala:694 src/Layouts/ItemRow.vala:1291
 #: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1285
 #: src/Layouts/ItemBoard.vala:696 src/Layouts/ItemRow.vala:1284
+#: src/Widgets/TaskMenu.vala:52
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -4899,6 +4993,9 @@ msgstr "Düzenle"
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemSidebarView.vala:514 src/Layouts/ItemBoard.vala:697
 #: src/Layouts/ItemRow.vala:1285 src/Layouts/ItemSidebarView.vala:515
+#: src/Layouts/ProjectRow.vala:682 src/Layouts/SectionBoard.vala:275
+#: src/Layouts/SectionRow.vala:164 src/Widgets/TaskEditor.vala:453
+#: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "Çoğalt"
 
@@ -4924,7 +5021,8 @@ msgstr "Çoğalt"
 #: src/Layouts/ItemRow.vala:1288 src/Layouts/ItemRow.vala:1436
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemSidebarView.vala:518
 #: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
-#: src/Layouts/ItemSidebarView.vala:519
+#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "Görevi Sil"
 
@@ -4948,6 +5046,7 @@ msgstr "Görevi Sil"
 #: src/Layouts/ItemBoard.vala:1032 src/Layouts/ItemRow.vala:1844
 #: src/Layouts/ItemBoard.vala:1030 src/Layouts/ItemRow.vala:1840
 #: src/Layouts/ItemRow.vala:1838 src/Layouts/ItemRow.vala:1839
+#: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
 msgid "Order changed to 'Custom sort order'"
 msgstr "Sıralama 'Özel Sıralama Düzeni' olarak değiştirildi"
 
@@ -4966,6 +5065,7 @@ msgstr "Sıralama 'Özel Sıralama Düzeni' olarak değiştirildi"
 #: src/Layouts/ItemBoard.vala:1357 src/Layouts/ItemRow.vala:1733
 #: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
+#: src/Layouts/ItemBase.vala:801
 #, c-format
 msgid "%s was deleted"
 msgstr "%s silindi"
@@ -4984,6 +5084,7 @@ msgstr "%s silindi"
 #: src/Layouts/ItemBoard.vala:1358 src/Layouts/ItemRow.vala:1734
 #: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
+#: src/Layouts/ItemBase.vala:802
 msgid "Undo"
 msgstr "Geri Al"
 
@@ -4991,6 +5092,7 @@ msgstr "Geri Al"
 #: src/Layouts/ItemRow.vala:566 src/Layouts/ItemRow.vala:567
 #: src/Layouts/ItemRow.vala:571 src/Layouts/ItemRow.vala:559
 #: src/Layouts/ItemRow.vala:557 src/Layouts/ItemRow.vala:558
+#: src/Widgets/TaskEditor.vala:197
 msgid "Add Subtasks"
 msgstr "Alt Görevler Ekle"
 
@@ -5003,6 +5105,7 @@ msgstr "Alt Görevler Ekle"
 #: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1156
 #: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1153
 #: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
+#: src/Widgets/TaskEditor.vala:516
 msgid "Hide Sub-tasks"
 msgstr "Alt Görevleri Gizle"
 
@@ -5015,6 +5118,7 @@ msgstr "Alt Görevleri Gizle"
 #: src/Layouts/ItemRow.vala:1155 src/Layouts/ItemRow.vala:1156
 #: src/Layouts/ItemRow.vala:915 src/Layouts/ItemRow.vala:1153
 #: src/Layouts/ItemRow.vala:916 src/Layouts/ItemRow.vala:1154
+#: src/Widgets/TaskEditor.vala:519
 msgid "Show Sub-tasks"
 msgstr "Alt Görevleri Göster"
 
@@ -5034,6 +5138,7 @@ msgstr "Alt Görevleri Göster"
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1327
 #: src/Layouts/ItemRow.vala:1273 src/Layouts/ItemRow.vala:1321
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1320
+#: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
 msgstr "Bir Tarih Seç"
 
@@ -5046,7 +5151,7 @@ msgstr "Bir Tarih Seç"
 #: src/Layouts/ItemRow.vala:1461 src/Layouts/ItemRow.vala:1493
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
-#: src/Layouts/ItemSidebarView.vala:512
+#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Not olarak kullan"
 
@@ -5065,6 +5170,7 @@ msgstr "Not olarak kullan"
 #: src/Widgets/MultiSelectToolbar.vala:347 src/Layouts/ItemRow.vala:1426
 #: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 #: src/Widgets/MultiSelectToolbar.vala:348
+#: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Panoya Kopyala"
 
@@ -5077,7 +5183,7 @@ msgstr "Panoya Kopyala"
 #: src/Layouts/ItemRow.vala:1467 src/Layouts/ItemRow.vala:1499
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
-#: src/Layouts/ItemSidebarView.vala:517
+#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr ".ics olarak dışa aktar"
 
@@ -5090,7 +5196,7 @@ msgstr ".ics olarak dışa aktar"
 #: src/Layouts/ItemRow.vala:1475 src/Layouts/ItemRow.vala:1507
 #: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemRow.vala:1441
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:468
-#: src/Layouts/ItemSidebarView.vala:469
+#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr "Güncellendi: %s"
@@ -5104,7 +5210,7 @@ msgstr "Güncellendi: %s"
 #: src/Layouts/ItemRow.vala:1477 src/Layouts/ItemRow.vala:1509
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
-#: src/Layouts/ItemSidebarView.vala:471
+#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "Oluşturuldu: %s"
@@ -5127,6 +5233,7 @@ msgstr "Oluşturuldu: %s"
 #: src/Layouts/ItemRow.vala:2082 core/QuickAddCore.vala:300
 #: core/QuickAddCore.vala:976 src/Layouts/ItemRow.vala:2078
 #: src/Layouts/ItemRow.vala:2076 src/Layouts/ItemRow.vala:2077
+#: src/Widgets/TaskEditor.vala:141
 msgid "Add Attachments"
 msgstr "Ek Ekle"
 
@@ -5135,12 +5242,12 @@ msgid "Close Detail"
 msgstr "Ayrıntıları Kapat"
 
 #: src/Layouts/ItemSidebarView.vala:147 src/Widgets/ItemDetailCompleted.vala:64
-#: src/Layouts/ItemSidebarView.vala:148
+#: src/Layouts/ItemSidebarView.vala:148 src/Widgets/ItemDetailCompleted.vala:65
 msgid "Title"
 msgstr "Başlık"
 
 #: src/Layouts/ItemSidebarView.vala:179 src/Widgets/ItemDetailCompleted.vala:90
-#: src/Layouts/ItemSidebarView.vala:180
+#: src/Layouts/ItemSidebarView.vala:180 src/Widgets/ItemDetailCompleted.vala:91
 msgid "Properties"
 msgstr "Özellikler"
 
@@ -5162,6 +5269,7 @@ msgstr "Etiketi sil"
 #: src/Layouts/ProjectRow.vala:434 src/Layouts/SidebarSourceRow.vala:243
 #: src/Layouts/SidebarSourceRow.vala:246 src/Layouts/ProjectRow.vala:447
 #: src/Layouts/SidebarSourceRow.vala:250 src/Layouts/SidebarSourceRow.vala:251
+#: src/Layouts/ProjectRow.vala:449
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Proje sırası, 'Özel Sıralama Düzeni' olarak değiştirildi"
 
@@ -5169,7 +5277,8 @@ msgstr "Proje sırası, 'Özel Sıralama Düzeni' olarak değiştirildi"
 #: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
-#: src/Layouts/ProjectRow.vala:742
+#: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
 msgid "Remove From Favorites"
 msgstr "Favorilerden Kaldır"
 
@@ -5177,12 +5286,14 @@ msgstr "Favorilerden Kaldır"
 #: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:708
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
-#: src/Layouts/ProjectRow.vala:742
+#: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
 msgid "Add to Favorites"
 msgstr "Favorilere Ekle"
 
 #: src/Layouts/ProjectRow.vala:702 src/Layouts/ProjectRow.vala:705
 #: src/Layouts/ProjectRow.vala:738 src/Layouts/ProjectRow.vala:745
+#: src/Layouts/ProjectRow.vala:683
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -5194,42 +5305,46 @@ msgstr "Yenile"
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:473
 #: src/Views/Project/Project.vala:430 src/Views/Project/Project.vala:429
 #: src/Layouts/ProjectRow.vala:748 src/Widgets/ProjectItemRow.vala:155
+#: src/Layouts/ProjectRow.vala:686 src/Views/Project/Project.vala:431
+#: src/Widgets/ProjectItemRow.vala:138
 msgid "Delete Project"
 msgstr "Projeyi Sil"
 
 #: src/Layouts/ProjectRow.vala:708 src/Layouts/ProjectRow.vala:717
 #: src/Layouts/ProjectRow.vala:711 src/Layouts/ProjectRow.vala:744
-#: src/Layouts/ProjectRow.vala:751
+#: src/Layouts/ProjectRow.vala:751 src/Layouts/ProjectRow.vala:689
 msgid "Share"
 msgstr "Paylaş"
 
 #: src/Layouts/ProjectRow.vala:709 src/Layouts/ProjectRow.vala:718
 #: src/Layouts/ProjectRow.vala:712 src/Layouts/ProjectRow.vala:745
-#: src/Layouts/ProjectRow.vala:752
+#: src/Layouts/ProjectRow.vala:752 src/Layouts/ProjectRow.vala:690
 msgid "Send by E-Mail"
 msgstr "E-posta İle Gönder"
 
 #: src/Layouts/ProjectRow.vala:710 src/Layouts/ProjectRow.vala:719
 #: src/Layouts/ProjectRow.vala:713 src/Layouts/ProjectRow.vala:746
-#: src/Layouts/ProjectRow.vala:753
+#: src/Layouts/ProjectRow.vala:753 src/Layouts/ProjectRow.vala:691
 msgid "Export as PDF"
 msgstr "PDF olarak dışa aktar"
 
 #: src/Layouts/ProjectRow.vala:785 src/Layouts/ProjectRow.vala:794
 #: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
-#: src/Layouts/ProjectRow.vala:828
+#: src/Layouts/ProjectRow.vala:828 src/Layouts/ProjectRow.vala:765
 msgid "Project exported as PDF"
 msgstr "Proje PDF olarak dışa aktarıldı"
 
 #: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:89
 #: src/Layouts/SectionRow.vala:91 src/Layouts/SectionBoard.vala:76
-#: src/Layouts/SectionRow.vala:90
+#: src/Layouts/SectionRow.vala:90 core/Models/TaskList.vala:233
+#: src/Layouts/SectionBoard.vala:61
 msgid "(No Section)"
 msgstr "(Bölüm Yok)"
 
 #: src/Layouts/SectionBoard.vala:157 src/Layouts/SectionRow.vala:250
 #: src/Layouts/SectionRow.vala:252 src/Layouts/SectionBoard.vala:156
-#: src/Layouts/SectionRow.vala:251
+#: src/Layouts/SectionRow.vala:251 src/Layouts/SectionBoard.vala:137
+#: src/Layouts/SectionFooter.vala:36
 msgid "Add tasks"
 msgstr "Görevler Ekle"
 
@@ -5256,7 +5371,8 @@ msgstr "tamamlanan görevler"
 #: src/Layouts/SectionRow.vala:718 src/Layouts/SectionRow.vala:717
 #: src/Layouts/SectionRow.vala:721 src/Layouts/SectionBoard.vala:630
 #: src/Layouts/SectionRow.vala:731 src/Layouts/SectionBoard.vala:629
-#: src/Layouts/SectionRow.vala:730
+#: src/Layouts/SectionRow.vala:730 src/Layouts/SectionBoard.vala:273
+#: src/Layouts/SectionRow.vala:162
 msgid "Move Section"
 msgstr "Bölümü Taşı"
 
@@ -5265,7 +5381,8 @@ msgstr "Bölümü Taşı"
 #: src/Layouts/SectionRow.vala:721 src/Layouts/SectionRow.vala:720
 #: src/Layouts/SectionRow.vala:724 src/Layouts/SectionBoard.vala:633
 #: src/Layouts/SectionRow.vala:734 src/Layouts/SectionBoard.vala:632
-#: src/Layouts/SectionRow.vala:733
+#: src/Layouts/SectionRow.vala:733 src/Layouts/SectionBoard.vala:276
+#: src/Layouts/SectionRow.vala:165
 msgid "Show Completed Tasks"
 msgstr "Tamamlanan Görevleri Göster"
 
@@ -5275,7 +5392,8 @@ msgstr "Tamamlanan Görevleri Göster"
 #: src/Layouts/SectionRow.vala:723 src/Layouts/SectionRow.vala:727
 #: src/Layouts/SectionBoard.vala:636 src/Layouts/SectionRow.vala:737
 #: src/Layouts/SectionBoard.vala:635 src/Layouts/SectionRow.vala:736
-#: src/Widgets/SectionItemRow.vala:187
+#: src/Widgets/SectionItemRow.vala:187 src/Layouts/SectionBoard.vala:279
+#: src/Layouts/SectionRow.vala:168 src/Widgets/SectionItemRow.vala:169
 msgid "Delete Section"
 msgstr "Bölümü Sil"
 
@@ -5289,51 +5407,57 @@ msgid "No more tasks"
 msgstr "Başka görev yok, aferin"
 
 #: src/Layouts/Sidebar.vala:40 src/Layouts/Sidebar.vala:42
+#: src/Layouts/Sidebar.vala:44
 msgid "Favorites"
 msgstr "Favoriler"
 
 #: src/Layouts/Sidebar.vala:42 src/Layouts/Sidebar.vala:44
+#: src/Layouts/Sidebar.vala:46
 msgid "No favorites available. Create one by clicking on the '+' button"
 msgstr ""
 "Favori bulunamadı. '+' düğmesine tıklayarak bir tane oluşturabilirsiniz"
 
 #: src/Layouts/Sidebar.vala:122 src/Layouts/Sidebar.vala:124
+#: src/Layouts/Sidebar.vala:116
 msgid "Add Account"
 msgstr "Hesap Ekle"
 
 #: src/Layouts/Sidebar.vala:123 src/Layouts/Sidebar.vala:125
+#: src/Layouts/Sidebar.vala:117
 msgid "Customize Sidebar"
 msgstr "Kenar Çubuğunu Özelleştir"
 
 #: src/Layouts/Sidebar.vala:313 src/Layouts/Sidebar.vala:365
 #: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
-#: src/Layouts/Sidebar.vala:324
+#: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:296
 msgid "Go to Today"
 msgstr "Bugün'e git"
 
 #: src/Layouts/Sidebar.vala:317 src/Layouts/Sidebar.vala:369
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
-#: src/Layouts/Sidebar.vala:326
+#: src/Layouts/Sidebar.vala:326 src/Layouts/Sidebar.vala:298
 msgid "Go to Scheduled"
 msgstr "Zamanlanmış"
 
 #: src/Layouts/Sidebar.vala:321 src/Layouts/Sidebar.vala:373
 #: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:380
+#: src/Layouts/Sidebar.vala:300
 msgid "Go to Labels"
 msgstr "Etiketlere Git"
 
 #: src/Layouts/Sidebar.vala:325 src/Layouts/Sidebar.vala:377
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
-#: src/Layouts/Sidebar.vala:330
+#: src/Layouts/Sidebar.vala:330 src/Layouts/Sidebar.vala:302
 msgid "Go to Pinboard"
 msgstr "Pano'ya Git"
 
 #: src/Layouts/SidebarSourceRow.vala:43 src/Layouts/SidebarSourceRow.vala:45
+#: src/Layouts/SidebarSourceRow.vala:46
 msgid "No project available. Create one by clicking on the '+' button"
 msgstr "Proje bulunamadı. '+' düğmesine tıklayarak bir tane oluşturabilirsiniz"
 
 #: src/Layouts/SidebarSourceRow.vala:80 src/Layouts/SidebarSourceRow.vala:82
-#: src/Layouts/SidebarSourceRow.vala:85
+#: src/Layouts/SidebarSourceRow.vala:85 src/Layouts/SidebarSourceRow.vala:86
 msgid "Account Migration Required"
 msgstr "Hesap Taşıma Gerekli"
 
@@ -5504,7 +5628,8 @@ msgstr "1 saat ertele"
 #: src/Views/Filter.vala:864 src/Views/Filter.vala:120
 #: src/Views/Filter.vala:772 src/Views/Filter.vala:776
 #: src/Views/Filter.vala:777 src/Views/Filter.vala:104
-#: src/Views/Filter.vala:761
+#: src/Views/Filter.vala:761 src/Views/Filter.vala:310
+#: src/Views/Filter.vala:337
 msgid "All Projects"
 msgstr "Tüm Projeler"
 
@@ -5513,7 +5638,10 @@ msgstr "Tüm Projeler"
 #: src/Views/Today.vala:92 src/Views/Filter.vala:146
 #: src/Views/Label/Label.vala:78 src/Views/Today.vala:93
 #: src/Views/Project/Project.vala:121 src/Views/Project/Project.vala:122
-#: src/Views/Filter.vala:130
+#: src/Views/Filter.vala:130 src/Views/Filter.vala:75
+#: src/Views/Label/Label.vala:65 src/Views/Label/Labels.vala:46
+#: src/Views/Project/Project.vala:123 src/Views/Scheduled/Scheduled.vala:59
+#: src/Views/Today.vala:75
 msgid "View Option Menu"
 msgstr "Seçenekleri Görüntüle"
 
@@ -5529,6 +5657,8 @@ msgstr "Seçenekleri Görüntüle"
 #: src/Views/Filter.vala:752 src/Views/Label/Label.vala:136
 #: src/Views/Label/Label.vala:264 src/Views/Project/Board.vala:114
 #: src/Views/Project/List.vala:106 src/Views/Today.vala:277
+#: src/Views/Filter.vala:299 src/Views/Label/Label.vala:200
+#: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:98
 msgid "Add Some Tasks"
 msgstr "Birkaç Görev Ekle"
 
@@ -5544,6 +5674,8 @@ msgstr "Birkaç Görev Ekle"
 #: src/Views/Filter.vala:753 src/Views/Label/Label.vala:137
 #: src/Views/Label/Label.vala:265 src/Views/Project/Board.vala:115
 #: src/Views/Project/List.vala:107 src/Views/Today.vala:278
+#: src/Views/Filter.vala:300 src/Views/Label/Label.vala:201
+#: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:99
 msgid "Press 'a' to create a new task"
 msgstr "Yeni görev oluşturmak için 'a' tuşuna bas"
 
@@ -5556,24 +5688,28 @@ msgstr "görevler"
 #: src/Views/Filter.vala:811 src/Views/Filter.vala:818
 #: src/Views/Filter.vala:754 src/Views/Filter.vala:758
 #: src/Views/Filter.vala:759 src/Views/Filter.vala:743
+#: src/Views/Filter.vala:290
 msgid "No completed tasks"
 msgstr "Tamamlanmış görev yok"
 
 #: src/Views/Filter.vala:812 src/Views/Filter.vala:819
 #: src/Views/Filter.vala:755 src/Views/Filter.vala:759
 #: src/Views/Filter.vala:760 src/Views/Filter.vala:744
+#: src/Views/Filter.vala:291
 msgid "No tasks found for the selected projects"
 msgstr "Seçilen proje için görev bulunamadı"
 
 #: src/Views/Filter.vala:814 src/Views/Filter.vala:821
 #: src/Views/Filter.vala:757 src/Views/Filter.vala:761
 #: src/Views/Filter.vala:762 src/Views/Filter.vala:746
+#: src/Views/Filter.vala:293
 msgid "All tasks completed!"
 msgstr "Tüm görevler tamamlandı!"
 
 #: src/Views/Filter.vala:815 src/Views/Filter.vala:822
 #: src/Views/Filter.vala:758 src/Views/Filter.vala:762
 #: src/Views/Filter.vala:763 src/Views/Filter.vala:747
+#: src/Views/Filter.vala:294
 msgid "Great job, nothing left to do 🎉"
 msgstr "Eline sağlık, yapacak hiçbir iş kalmadı 🎉"
 
@@ -5582,6 +5718,7 @@ msgstr "Eline sağlık, yapacak hiçbir iş kalmadı 🎉"
 #: src/Views/Filter.vala:764 src/Views/Label/Label.vala:271
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:277
 #: src/Views/Filter.vala:749 src/Views/Label/Label.vala:261
+#: src/Views/Filter.vala:296 src/Views/Label/Label.vala:197
 msgid "No tasks found"
 msgstr "Hiç görev bulunamadı"
 
@@ -5590,12 +5727,14 @@ msgstr "Hiç görev bulunamadı"
 #: src/Views/Filter.vala:765 src/Views/Label/Label.vala:272
 #: src/Views/Filter.vala:766 src/Views/Label/Label.vala:278
 #: src/Views/Filter.vala:750 src/Views/Label/Label.vala:262
+#: src/Views/Filter.vala:297 src/Views/Label/Label.vala:198
 msgid "No tasks match the selected filters"
 msgstr "Seçilen filtreyle eşleşen görev bulunamadı"
 
 #: src/Views/Filter.vala:859 src/Views/Filter.vala:866
 #: src/Views/Filter.vala:774 src/Views/Filter.vala:778
 #: src/Views/Filter.vala:779 src/Views/Filter.vala:763
+#: src/Views/Filter.vala:339
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
@@ -5605,6 +5744,7 @@ msgstr[1] "%d Proje"
 #: src/Views/Filter.vala:888 src/Views/Filter.vala:895
 #: src/Views/Filter.vala:803 src/Views/Filter.vala:807
 #: src/Views/Filter.vala:808 src/Views/Filter.vala:792
+#: src/Views/Filter.vala:368
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "Tamamlanan Görevi Sil"
@@ -5613,6 +5753,7 @@ msgstr[1] "Tamamlanan Görevleri Sil"
 #: src/Views/Filter.vala:893 src/Views/Filter.vala:900
 #: src/Views/Filter.vala:808 src/Views/Filter.vala:812
 #: src/Views/Filter.vala:813 src/Views/Filter.vala:797
+#: src/Views/Filter.vala:373
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -5631,6 +5772,7 @@ msgstr[1] "Tamamlanmış %d görev ve alt görevleri silinecek"
 #: src/Views/Project/Project.vala:648 src/Views/Project/Project.vala:661
 #: src/Views/Project/Project.vala:618 src/Views/Project/Project.vala:617
 #: src/Views/Scheduled/Scheduled.vala:219 src/Views/Today.vala:819
+#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:342
 msgid "Sorting"
 msgstr "Sıralama"
 
@@ -5653,6 +5795,7 @@ msgstr "Proje"
 #: src/Views/Project/Project.vala:655 src/Views/Project/Project.vala:668
 #: src/Views/Project/Project.vala:625 src/Views/Project/Project.vala:624
 #: src/Views/Scheduled/Scheduled.vala:225 src/Views/Today.vala:825
+#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:348
 msgid "Date Added"
 msgstr "Eklenme tarihi"
 
@@ -5670,6 +5813,7 @@ msgstr "Eklenme tarihi"
 #: src/Views/Project/Project.vala:656 src/Views/Project/Project.vala:669
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:625
 #: src/Views/Scheduled/Scheduled.vala:226 src/Views/Today.vala:826
+#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:349
 msgid "Date Modified"
 msgstr "Gün Düzenlendi"
 
@@ -5705,6 +5849,7 @@ msgstr "Son Tarih"
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:640
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
 #: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:637
+#: src/Layouts/ItemSortFilter.vala:281
 msgid "All (default)"
 msgstr "Hepsi (varsayılan)"
 
@@ -5724,6 +5869,7 @@ msgstr "Hepsi (varsayılan)"
 #: src/Views/Project/Project.vala:683 src/Views/Project/Project.vala:877
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:834
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
+#: src/Layouts/ItemSortFilter.vala:266
 msgid "This Week"
 msgstr "Bu Hafta"
 
@@ -5743,6 +5889,7 @@ msgstr "Bu Hafta"
 #: src/Views/Project/Project.vala:684 src/Views/Project/Project.vala:879
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
+#: src/Layouts/ItemSortFilter.vala:269
 msgid "Next 7 Days"
 msgstr "Önümüzdeki 7 Gün"
 
@@ -5762,6 +5909,7 @@ msgstr "Önümüzdeki 7 Gün"
 #: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:881
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
+#: src/Layouts/ItemSortFilter.vala:272
 msgid "This Month"
 msgstr "Bu Ay"
 
@@ -5781,6 +5929,7 @@ msgstr "Bu Ay"
 #: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:883
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
+#: src/Layouts/ItemSortFilter.vala:275
 msgid "Next 30 Days"
 msgstr "Önümüzdeki 30 Gün"
 
@@ -5798,6 +5947,7 @@ msgstr "Önümüzdeki 30 Gün"
 #: src/Views/Project/Project.vala:680 src/Views/Project/Project.vala:693
 #: src/Views/Project/Project.vala:650 src/Views/Project/Project.vala:649
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:834
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:357
 msgid "P1"
 msgstr "Ö1"
 
@@ -5815,6 +5965,7 @@ msgstr "Ö1"
 #: src/Views/Project/Project.vala:686 src/Views/Project/Project.vala:699
 #: src/Views/Project/Project.vala:656 src/Views/Project/Project.vala:655
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:840
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:363
 msgid "P2"
 msgstr "Ö2"
 
@@ -5832,6 +5983,7 @@ msgstr "Ö2"
 #: src/Views/Project/Project.vala:692 src/Views/Project/Project.vala:705
 #: src/Views/Project/Project.vala:662 src/Views/Project/Project.vala:661
 #: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:846
+#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:369
 msgid "P3"
 msgstr "Ö3"
 
@@ -5849,6 +6001,7 @@ msgstr "Ö3"
 #: src/Views/Project/Project.vala:698 src/Views/Project/Project.vala:711
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:667
 #: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:852
+#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:375
 msgid "P4"
 msgstr "Ö4"
 
@@ -5866,6 +6019,7 @@ msgstr "Ö4"
 #: src/Views/Project/Project.vala:705 src/Views/Project/Project.vala:718
 #: src/Views/Project/Project.vala:675 src/Views/Project/Project.vala:674
 #: src/Views/Scheduled/Scheduled.vala:259 src/Views/Today.vala:859
+#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:382
 msgid "Filter by Labels"
 msgstr "Etiketlere Göre Filtrele"
 
@@ -5882,54 +6036,63 @@ msgstr "Sırala"
 
 #: src/Views/Label/LabelSourceRow.vala:49
 #: src/Views/Label/LabelSourceRow.vala:125
+#: src/Views/Label/LabelSourceRow.vala:102
 msgid "No labels available. Create one by clicking on the '+' button"
 msgstr ""
 "Etiket mevcut değil. '+' düğmesine tıklayarak bir tane oluşturabilirsiniz"
 
 #: src/Views/Label/LabelSourceRow.vala:122
+#: src/Views/Label/LabelSourceRow.vala:101
 msgid "All labels are hidden by the filter"
 msgstr "Tüm etiketler filtre tarafından gizlendi"
 
 #: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
-#: src/Views/Label/Labels.vala:136
+#: src/Views/Label/Labels.vala:136 src/Views/Label/Labels.vala:131
 msgid "Only Active Projects"
 msgstr "Sadece Aktif Projeler"
 
 #: src/Views/Label/Labels.vala:149 src/Views/Label/Labels.vala:150
-#: src/Views/Label/Labels.vala:137
+#: src/Views/Label/Labels.vala:137 src/Views/Label/Labels.vala:132
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 "Sadece aktif (arşivlenmemiş) görevler tarafından kullanılan etiketleri göster"
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 #: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:72
+#: src/Views/Project/List.vala:63
 msgid "Note"
 msgstr "Not"
 
 #: src/Views/Project/Board.vala:121 src/Views/Project/Board.vala:114
+#: src/Views/Project/Board.vala:116
 msgid "No Sections Yet"
 msgstr "Henüz Bölüm Yok"
 
 #: src/Views/Project/Board.vala:122 src/Views/Project/Board.vala:115
+#: src/Views/Project/Board.vala:117
 msgid "Create a section to start adding tasks to this board"
 msgstr "Bu panoya görev eklemeye başlamak için bir bölüm oluştur"
 
 #: src/Views/Project/Board.vala:327 src/Views/Project/Board.vala:320
+#: src/Views/Project/Board.vala:377
 msgid "Schedule"
 msgstr "Zamanla"
 
 #: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
 #: src/Views/Project/List.vala:401 src/Views/Project/Board.vala:358
-#: src/Views/Project/List.vala:390
+#: src/Views/Project/List.vala:390 src/Views/Project/Board.vala:415
+#: src/Views/Project/List.vala:297
 msgid "When?"
 msgstr "Ne zaman?"
 
 #: src/Views/Project/List.vala:122 src/Views/Project/List.vala:111
+#: src/Views/Project/List.vala:89
 msgid "Add Some Tasks. Press 'a' to create a new task"
 msgstr "Birkaç görev ekle. Görev eklemek için 'a' tuşuna bas"
 
 #: src/Views/Project/Project.vala:94 src/Views/Project/Project.vala:96
 #: src/Views/Project/Project.vala:97 src/Widgets/ProjectItemRow.vala:75
+#: src/Views/Project/Project.vala:98
 msgid "Project Actions"
 msgstr "Proje Faaliyetleri"
 
@@ -5956,7 +6119,7 @@ msgstr "Bu panoda görev oluşturabilmek için önce bir bölüm ekleyin"
 #: src/Views/Project/Project.vala:481 src/Views/Project/Project.vala:462
 #: src/Views/Project/Project.vala:494 src/Views/Project/Project.vala:419
 #: src/Views/Project/Project.vala:451 src/Views/Project/Project.vala:418
-#: src/Views/Project/Project.vala:450
+#: src/Views/Project/Project.vala:450 src/Views/Project/Project.vala:452
 msgid "Project Deadline"
 msgstr "Proje Bitiş Tarihi"
 
@@ -5994,6 +6157,7 @@ msgstr "Tümünü Genişlet"
 #: src/Views/Project/Project.vala:532 src/Views/Project/Project.vala:551
 #: src/Views/Project/Project.vala:579 src/Views/Project/Project.vala:592
 #: src/Views/Project/Project.vala:549 src/Views/Project/Project.vala:548
+#: src/Views/Project/Project.vala:429
 msgid "Collapse All"
 msgstr "Tümünü Daralt"
 
@@ -6033,7 +6197,7 @@ msgstr "Özel sıralama düzeni"
 #: src/Views/Project/Project.vala:662 src/Views/Project/Project.vala:681
 #: src/Views/Project/Project.vala:709 src/Views/Project/Project.vala:722
 #: src/Views/Project/Project.vala:679 src/Views/Project/Project.vala:678
-#: src/Views/Today.vala:883
+#: src/Views/Today.vala:883 src/Views/Today.vala:406
 msgid "Show Completed"
 msgstr "Tamamlananları Göster"
 
@@ -6046,7 +6210,7 @@ msgstr "Tamamlananları Göster"
 #: src/Views/Project/Project.vala:663 src/Views/Project/Project.vala:682
 #: src/Views/Project/Project.vala:710 src/Views/Project/Project.vala:723
 #: src/Views/Project/Project.vala:680 src/Views/Project/Project.vala:679
-#: src/Views/Today.vala:884
+#: src/Views/Today.vala:884 src/Views/Today.vala:407
 msgid "Display completed tasks in the list"
 msgstr "Tamamlanan görevleri listede gösterir"
 
@@ -6061,12 +6225,13 @@ msgstr "Tamamlanan görevleri ara"
 
 #: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:167
 #: src/Views/Today.vala:168 src/Views/Today.vala:169 src/Views/Today.vala:154
+#: src/Views/Scheduled/ScheduledOverdue.vala:51 src/Views/Today.vala:128
 msgid "Reschedule"
 msgstr "Yeniden zamanla"
 
 #: src/Views/Today.vala:884 src/Views/Today.vala:887 src/Views/Today.vala:888
 #: src/Views/Today.vala:889 src/Views/Today.vala:897 src/Views/Today.vala:902
-#: src/Views/Today.vala:868
+#: src/Views/Today.vala:868 src/Views/Today.vala:391
 msgid "Me"
 msgstr "Ben"
 
@@ -6084,6 +6249,7 @@ msgstr "Ekler"
 #: core/QuickAddCore.vala:1089 src/Layouts/ProjectRow.vala:823
 #: core/QuickAddCore.vala:1094 core/QuickAddCore.vala:1095
 #: src/Layouts/ProjectRow.vala:830 core/QuickAddCore.vala:1096
+#: src/Layouts/ProjectRow.vala:767
 msgid "Open"
 msgstr "Aç"
 
@@ -6091,7 +6257,7 @@ msgstr "Aç"
 #: src/Widgets/Attachments.vala:231 core/QuickAddCore.vala:981
 #: core/QuickAddCore.vala:972 core/QuickAddCore.vala:988
 #: core/QuickAddCore.vala:993 core/QuickAddCore.vala:994
-#: core/QuickAddCore.vala:995
+#: core/QuickAddCore.vala:995 src/Widgets/Attachments.vala:211
 msgid "No attachments found. Add files here."
 msgstr "Ek bulunamadı. Dosyaları buraya ekleyin."
 
@@ -6127,7 +6293,8 @@ msgstr "Yine de Devam Et"
 
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:130 src/Widgets/SubItems.vala:92
-#: src/Widgets/SubItems.vala:94
+#: src/Widgets/SubItems.vala:94 src/Widgets/ItemDetailCompleted.vala:131
+#: src/Widgets/ItemDetailSubtasks.vala:46
 msgid "Sub-tasks"
 msgstr "Alt Görevler"
 
@@ -6293,6 +6460,7 @@ msgid "Unknown task"
 msgstr "Bilinmeyen görev"
 
 #: src/Widgets/ItemDetailCompleted.vala:74
+#: src/Widgets/ItemDetailCompleted.vala:75
 msgid "Completed At"
 msgstr "Tamamlanma Zamanı"
 
@@ -6313,6 +6481,7 @@ msgstr "Projeye Taşı"
 #: src/Widgets/MultiSelectToolbar.vala:343
 #: src/Widgets/MultiSelectToolbar.vala:345
 #: src/Widgets/MultiSelectToolbar.vala:346
+#: src/Widgets/MultiSelectToolbar.vala:368
 msgid "Mark as Completed"
 msgstr "Tamamlandı Olarak İşaretle"
 
@@ -6324,6 +6493,7 @@ msgstr "Tamamlandı Olarak İşaretle"
 #: src/Widgets/MultiSelectToolbar.vala:383
 #: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:386
+#: src/Widgets/MultiSelectToolbar.vala:408
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -6339,6 +6509,7 @@ msgstr[1] "%d görev panoya kopyalandı"
 #: src/Widgets/MultiSelectToolbar.vala:443
 #: src/Widgets/MultiSelectToolbar.vala:445
 #: src/Widgets/MultiSelectToolbar.vala:446
+#: src/Widgets/MultiSelectToolbar.vala:503
 msgid "Delete To-Do"
 msgstr "Yapılacak'ı Sil"
 
@@ -6351,6 +6522,7 @@ msgstr "Yapılacak'ı Sil"
 #: src/Widgets/MultiSelectToolbar.vala:444
 #: src/Widgets/MultiSelectToolbar.vala:446
 #: src/Widgets/MultiSelectToolbar.vala:447
+#: src/Widgets/MultiSelectToolbar.vala:504
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Bu yapılacakʼı silmek istediğinize emin misiniz?"
 
@@ -6364,6 +6536,7 @@ msgstr "Bu yapılacakʼı silmek istediğinize emin misiniz?"
 #: src/Widgets/MultiSelectToolbar.vala:447
 #: src/Widgets/MultiSelectToolbar.vala:449
 #: src/Widgets/MultiSelectToolbar.vala:450
+#: src/Widgets/MultiSelectToolbar.vala:507
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -6379,6 +6552,7 @@ msgstr[1] "%d Yapılacakʼı Sil"
 #: src/Widgets/MultiSelectToolbar.vala:453
 #: src/Widgets/MultiSelectToolbar.vala:455
 #: src/Widgets/MultiSelectToolbar.vala:456
+#: src/Widgets/MultiSelectToolbar.vala:513
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -6419,11 +6593,12 @@ msgstr "Zamanlanmış görev yok"
 
 #: src/Widgets/ProjectItemRow.vala:153 src/Widgets/SectionItemRow.vala:185
 #: src/Widgets/ProjectItemRow.vala:154 src/Widgets/SectionItemRow.vala:186
+#: src/Widgets/ProjectItemRow.vala:137 src/Widgets/SectionItemRow.vala:168
 msgid "Unarchive"
 msgstr "Arşivden Çıkar"
 
 #: src/Widgets/SubItems.vala:525 src/Widgets/SubItems.vala:556
-#: src/Widgets/SubItems.vala:562
+#: src/Widgets/SubItems.vala:562 src/Widgets/ItemDetailSubtasks.vala:129
 msgid "No subtasks added yet. Get started!"
 msgstr "Henüz alt görev eklenmemiş. Hadi ekleyelim!"
 
@@ -6652,6 +6827,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1747 src/Layouts/ItemRow.vala:1577
 #: src/Layouts/ItemRow.vala:1571 src/Layouts/ItemRow.vala:1567
 #: src/Layouts/ItemRow.vala:1565 src/Layouts/ItemRow.vala:1566
+#: src/Layouts/ItemRow.vala:830
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Görev tamamlandı · Sonraki: %s"
@@ -6743,6 +6919,8 @@ msgstr "Yedekleme Konumu"
 #: src/Widgets/MultiSelectToolbar.vala:580 src/Layouts/ItemRow.vala:1704
 #: src/Layouts/ItemSidebarView.vala:597 src/Layouts/ItemRow.vala:1705
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
+#: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
+#: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Görevleri bir Nextcloud Deck panosuna veya panosundan taşımak henüz "
@@ -6758,6 +6936,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1944 src/Layouts/ItemRow.vala:1708
 #: src/Layouts/ItemRow.vala:1702 src/Layouts/ItemRow.vala:1698
 #: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
+#: src/Layouts/TaskDrag.vala:179
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 "Bir görev, yalnızca aynı hesap içindeki bir görevin alt görevi olabilir"
@@ -6810,6 +6989,7 @@ msgstr "Öneriler"
 #: src/Widgets/MultiSelectToolbar.vala:569
 #: src/Widgets/MultiSelectToolbar.vala:588
 #: src/Widgets/MultiSelectToolbar.vala:589
+#: src/Widgets/MultiSelectToolbar.vala:642
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -7009,6 +7189,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1465
 #: core/Services/CalDAV/CalDAVClient.vala:1566
 #: core/Services/CalDAV/CalDAVClient.vala:1582
+#: core/Services/CalDAV/CalDAVClient.vala:1579
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
@@ -7023,7 +7204,7 @@ msgid "No connection. Check your network and try again."
 msgstr ""
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
-#: src/Utils/TaskUtils.vala:153
+#: src/Utils/TaskUtils.vala:153 src/Utils/TaskUtils.vala:183
 msgid "A task with subtasks can't become a subtask in Google Tasks"
 msgstr ""
 
@@ -7242,24 +7423,29 @@ msgid ""
 msgstr ""
 
 #: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
+#: src/Views/Label/Labels.vala:136
 msgid "Remove Unused Labels…"
 msgstr ""
 
 #: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
+#: src/Views/Label/Labels.vala:215
 msgid "No unused labels"
 msgstr ""
 
 #: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
+#: src/Views/Label/Labels.vala:222
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
 msgstr ""
 
 #: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
+#: src/Views/Label/Labels.vala:233
 msgid "Remove"
 msgstr ""
 
 #: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
+#: src/Views/Label/Labels.vala:260
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
@@ -7267,6 +7453,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
+#: src/Views/Label/Labels.vala:280
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
@@ -7274,6 +7461,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
+#: src/Views/Label/Labels.vala:281
 msgid "Remove Unused Labels?"
 msgstr ""
 
@@ -7431,16 +7619,19 @@ msgid "Backup Actions"
 msgstr ""
 
 #: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
+#: src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
 msgstr ""
 
 #: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
-#: src/Widgets/SectionItemRow.vala:86
+#: src/Widgets/SectionItemRow.vala:86 src/Layouts/SectionBoard.vala:102
+#: src/Layouts/SectionRow.vala:77
 msgid "Section Actions"
 msgstr ""
 
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
+#: src/Views/Scheduled/ScheduledSection.vala:122
 msgid "More Actions"
 msgstr ""
 

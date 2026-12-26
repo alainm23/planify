@@ -19,221 +19,161 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-public abstract class Views.Scheduled.ScheduledSection : Gtk.ListBoxRow {
-    protected Gtk.ListBox listbox;
-    protected Gtk.Revealer listbox_revealer;
-    protected Gee.HashMap<string, Layouts.ItemRow> items = new Gee.HashMap<string, Layouts.ItemRow> ();
-    protected Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
-    private SortedByType sorted_by;
+public abstract class Views.Scheduled.ScheduledSection : Adw.Bin {
+    public GLib.DateTime start_date { get; construct; }
+    public GLib.DateTime end_date { get; construct; }
 
-    protected bool has_items {
+    public Gee.ArrayList<Objects.Item> items { get; set; default = new Gee.ArrayList<Objects.Item> (); }
+
+    public virtual bool hidden_when_empty {
         get {
-            return items.size > 0;
+            return false;
         }
     }
 
-    protected abstract void add_items ();
-    protected abstract bool valid_item_predicate (Objects.Item item);
-
-    protected void setup_listbox () {
-        read_sort_order ();
-        listbox.set_sort_func ((lbrow, lbbefore) => {
-            Objects.Item item1 = ((Layouts.ItemRow) lbrow).item;
-            Objects.Item item2 = ((Layouts.ItemRow) lbbefore).item;
-
-            return Util.get_default ().set_item_sort_func (
-                    item1,
-                    item2,
-                    sorted_by,
-                    SortOrderType.ASC
-            );
-        });
-
-        listbox.set_filter_func ((row) => {
-            var item = ((Layouts.ItemRow) row).item;
-            return Utils.TaskUtils.items_filter_func (item, Objects.Filters.Scheduled.get_default ().filters);
-        });
-
-        signal_map[Objects.Filters.Scheduled.get_default ().filter_added.connect (() => {
-            listbox.invalidate_filter ();
-        })] = Objects.Filters.Scheduled.get_default ();
-
-        signal_map[Objects.Filters.Scheduled.get_default ().filter_removed.connect (() => {
-            listbox.invalidate_filter ();
-        })] = Objects.Filters.Scheduled.get_default ();
-
-        signal_map[Objects.Filters.Scheduled.get_default ().filter_updated.connect (() => {
-            listbox.invalidate_filter ();
-        })] = Objects.Filters.Scheduled.get_default ();
-
-        signal_map[Services.Settings.get_default ().settings.changed["scheduled-sort-order"].connect (() => {
-            read_sort_order ();
-            listbox.invalidate_sort ();
-        })] = Services.Settings.get_default ().settings;
-    }
-
-    private void read_sort_order () {
-        sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
-    }
+    private Gtk.Box header_content;
+    private Gtk.Popover menu_popover;
+    private int first_day;
+    private int last_day;
 
 #if WITH_EVOLUTION
-    protected Widgets.EventsList? event_list;
-    protected Gtk.Revealer? event_list_revealer;
-
-    protected virtual Widgets.EventsList? create_events_list () {
-        return null;
-    }
-
-    protected void setup_events (Gtk.Box header_content) {
-        event_list = create_events_list ();
-        if (event_list == null) {
-            return;
-        }
-
-        event_list_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = event_list.has_items,
-            child = event_list
-        };
-
-        header_content.append (event_list_revealer);
-
-        signal_map[event_list.change.connect (() => {
-            event_list_revealer.reveal_child = event_list.has_items;
-        })] = event_list;
-    }
+    private Widgets.EventsList? event_list;
+    private Gtk.Revealer event_list_revealer;
 #endif
 
+    protected abstract Gtk.Widget build_title ();
 
-    protected Gtk.MenuButton header_menu_button;
-
-    protected Gtk.Box create_header (Gtk.Widget title_widget) {
-        header_menu_button = new Gtk.MenuButton () {
-            valign = Gtk.Align.CENTER,
-            halign = Gtk.Align.CENTER,
-            popover = build_header_context_menu (),
-            icon_name = "view-more-symbolic",
-            tooltip_text = _("More Actions"),
-            css_classes = { "flat" }
-        };
+    construct {
+        first_day = Utils.Datetime.calendar_day (start_date);
+        last_day = Utils.Datetime.calendar_day (end_date);
 
         var title_row = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0) {
             hexpand = true
         };
-        title_row.append (title_widget);
-        title_row.append (header_menu_button);
+        title_row.append (build_title ());
+        title_row.append (build_button ());
 
-        // Each section's header_content_wraper (ScheduledDay, ScheduledMonth, ScheduledRange,
-        // ScheduledOverdue) is indented 18 px already.
-        return new Widgets.ViewTitle.section (title_row) {
+        header_content = new Widgets.ViewTitle.section (title_row) {
             hexpand = true,
             valign = Gtk.Align.START,
             margin_start = Widgets.ViewTitle.SECTION_INDENT - 18,
             margin_top = 6
         };
+
+        margin_start = 18;
+        child = header_content;
+
+#if WITH_EVOLUTION
+        event_list = create_events_list ();
+        if (event_list != null) {
+            event_list.hexpand = true;
+            event_list.valign = Gtk.Align.START;
+            event_list.margin_top = 6;
+
+            event_list_revealer = new Gtk.Revealer () {
+                transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
+                reveal_child = event_list.has_items,
+                child = event_list
+            };
+
+            header_content.append (event_list_revealer);
+            event_list.change.connect (on_events_changed);
+        }
+#endif
+
+        Services.EventBus.get_default ().dim_content.connect (on_dim_content);
     }
 
-    protected void open_quick_add (GLib.DateTime date) {
-        var dialog = new Dialogs.QuickAdd ();
-        dialog.set_due (Utils.Datetime.get_date_only (date));
-        dialog.present (this);
+    public virtual bool contains (Objects.Item item) {
+        if (item.has_due) {
+            return is_in_range (item.due.datetime);
+        }
+
+        return item.has_deadline && is_in_range (item.deadline_datetime);
     }
 
-    protected virtual Gtk.Popover build_header_context_menu () {
+    protected bool is_in_range (GLib.DateTime date) {
+        int day = Utils.Datetime.calendar_day (date);
+        return day >= first_day && day <= last_day;
+    }
+
+    protected virtual Gtk.Widget build_button () {
+        var add_item = new Widgets.ContextMenu.MenuItem (_("Add Task"), "plus-large-symbolic");
+        add_item.clicked.connect (add_task);
+
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
+        menu_box.append (add_item);
 
-        return new Gtk.Popover () {
+        menu_popover = new Gtk.Popover () {
             has_arrow = false,
             child = menu_box,
             position = Gtk.PositionType.BOTTOM,
             width_request = 250
         };
+
+        build_drop_target ();
+
+        return new Gtk.MenuButton () {
+            valign = Gtk.Align.CENTER,
+            halign = Gtk.Align.CENTER,
+            popover = menu_popover,
+            icon_name = "view-more-symbolic",
+            tooltip_text = _("More Actions"),
+            css_classes = { "flat" }
+        };
     }
 
-    protected void add_item (Objects.Item item) {
-        if (!items.has_key (item.id)) {
-            items[item.id] = new Layouts.ItemRow (item);
-            items[item.id].disable_drag_and_drop ();
-            listbox.append (items[item.id]);
-        }
-    }
+    private void build_drop_target () {
+        var drop_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
+        add_controller (drop_target);
+        ViewWindow.accept_same_window (drop_target);
 
-    /*
-     * Tasks without a date but with a deadline are shown on their deadline day,
-     * so they are visible ahead of time and not only once the deadline is today.
-     */
-    protected bool valid_deadline_only_item (Objects.Item item, GLib.DateTime start_date, GLib.DateTime end_date) {
-        if (item == null || item.checked || item.was_archived () || item.has_due || !item.has_deadline) {
-            return false;
-        }
+        drop_target.enter.connect ((x, y) => {
+            add_css_class ("drop-target");
+            return Gdk.DragAction.MOVE;
+        });
 
-        var deadline = Utils.Datetime.get_date_only (item.deadline_datetime);
-        return deadline.compare (Utils.Datetime.get_date_only (start_date)) >= 0 &&
-               deadline.compare (Utils.Datetime.get_date_only (end_date)) <= 0;
-    }
+        drop_target.leave.connect (() => {
+            remove_css_class ("drop-target");
+        });
 
-    protected void add_deadline_only_items (GLib.DateTime start_date, GLib.DateTime end_date) {
-        foreach (Objects.Item item in Services.Store.instance ().items) {
-            if (valid_deadline_only_item (item, start_date, end_date)) {
-                add_item (item);
+        drop_target.drop.connect ((val, x, y) => {
+            if (!ViewWindow.same_window (this, val)) {
+                return false;
             }
+
+            remove_css_class ("drop-target");
+            add_task ();
+            return true;
+        });
+    }
+
+    private void add_task () {
+        menu_popover.popdown ();
+
+        var dialog = new Dialogs.QuickAdd ();
+        dialog.set_due (Utils.Datetime.get_date_only (start_date));
+        dialog.present (this);
+    }
+
+    private void on_dim_content (bool active, string focused_item_id) {
+        if (!active || Services.EventBus.get_default ().is_dim_target (this)) {
+            header_content.sensitive = !active;
         }
     }
 
-    protected virtual void valid_add_item (Objects.Item item) {
-        if (!items.has_key (item.id) && valid_item_predicate (item)) {
-            add_item (item);
-        }
-
-        listbox_revealer.reveal_child = has_items;
+#if WITH_EVOLUTION
+    protected virtual Widgets.EventsList? create_events_list () {
+        return null;
     }
 
-    protected virtual void valid_delete_item (Objects.Item item) {
-        if (items.has_key (item.id)) {
-            items[item.id].hide_destroy ();
-            items.unset (item.id);
-        }
-
-        listbox_revealer.reveal_child = has_items;
+    private void on_events_changed () {
+        event_list_revealer.reveal_child = event_list.has_items;
     }
-
-    protected virtual void valid_update_item (Objects.Item item, string? update_id = null) {
-        if (items.has_key (item.id) && items[item.id].update_id != update_id) {
-            items[item.id].update_request ();
-        }
-
-        listbox_revealer.reveal_child = has_items;
-    }
-
-    protected void setup_item_signals () {
-        signal_map[Services.Store.instance ().item_added.connect (valid_add_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_deleted.connect (valid_delete_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_updated.connect (valid_update_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_archived.connect (valid_delete_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_unarchived.connect (valid_add_item)] = Services.Store.instance ();
-    }
-
-    protected virtual void cleanup_signals () {
-        foreach (var entry in signal_map.entries) {
-            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
-                entry.value.disconnect (entry.key);
-            }
-        }
-
-        signal_map.clear ();
-    }
+#endif
 
     public virtual void clean_up () {
-        listbox.set_filter_func (null);
-        listbox.set_sort_func (null);
-
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            ((Layouts.ItemRow) row).clean_up ();
-        }
-
-        cleanup_signals ();
-
 #if WITH_EVOLUTION
         if (event_list != null) {
             event_list.clean_up ();

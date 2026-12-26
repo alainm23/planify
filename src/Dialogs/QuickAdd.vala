@@ -101,7 +101,6 @@ public class Dialogs.QuickAdd : Adw.Dialog {
             item.add_reminder (auto_reminder);
         }
 
-        Services.EventBus.get_default ().update_section_sort_func (item.project_id, item.section_id, false);
         quick_add_widget.added_successfully ();
     }
 

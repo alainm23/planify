@@ -94,8 +94,9 @@ public class ViewWindow : Adw.ApplicationWindow {
             return true;
         }
 
+        // A dragged row that is scrolled out of view has no root.
         var source = (Gtk.Widget) value.get_object ();
-        return source == null || source.get_root () == target.get_root ();
+        return source == null || source.get_root () == null || source.get_root () == target.get_root ();
     }
 
     /*
