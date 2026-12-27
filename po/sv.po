@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-22 11:29+0000\n"
+"PO-Revision-Date: 2026-12-27 14:52+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/planner/io-"
@@ -4959,36 +4959,36 @@ msgstr "Anpassad färg"
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "Skapad %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "Uppdaterad %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ändring"
+msgstr[1] "%d ändringar"
 
 #: src/Dialogs/ItemChangeHistory.vala:158
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "Datum"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "Skapad i %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "Skapad"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -4996,25 +4996,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s uppgiften"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "Återöppnad"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "Redigerad den %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "titel"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "beskrivning"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -5022,89 +5022,89 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "Ändrad den %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "Skapade denna uppgift %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "upprepa"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "Slutförde uppgiften %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "Ändrade hur uppgiften %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "upprepningar"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "förfallodatum"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "deadline"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "prioritet"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
-msgstr ""
+msgstr "Fäst"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "Avfäst"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "Inte längre en deluppgift"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "Gjorde en deluppgift av %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "Visa alla"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "Visa mindre"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "Säkerhetskopieringsåtgärder"
 
 #: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
 #: src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
-msgstr ""
+msgstr "Uppgift åtgärder"
 
 #: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
 #: src/Widgets/SectionItemRow.vala:86 src/Layouts/SectionBoard.vala:102
 #: src/Layouts/SectionRow.vala:77
 msgid "Section Actions"
-msgstr ""
+msgstr "Sektion åtgärder"
 
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
 #: src/Views/Scheduled/ScheduledSection.vala:122
 msgid "More Actions"
-msgstr ""
+msgstr "Mer åtgärder"
 
 #, c-format
 #~ msgid "Processing task %d of %d"
