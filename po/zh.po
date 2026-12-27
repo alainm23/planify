@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-27 14:51+0000\n"
+"PO-Revision-Date: 2026-12-28 05:06+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:264
@@ -171,7 +171,7 @@ msgstr "标签"
 #: src/Views/Project/Project.vala:594 src/Views/Today.vala:844
 #: core/Enum.vala:358
 msgid "Due Date"
-msgstr "截止日期"
+msgstr "计划日期"
 
 #: core/Enum.vala:354 core/Widgets/SectionPicker/SectionButton.vala:35
 #: src/Dialogs/CompletedTasks.vala:315 src/Widgets/ItemDetailCompleted.vala:80
@@ -249,7 +249,7 @@ msgstr "日程"
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1274
 #: src/Widgets/TaskMenu.vala:80
 msgid "Pin"
-msgstr "置顶"
+msgstr "标记"
 
 #: core/Enum.vala:554 core/Widgets/DeadlineButton.vala:152
 #: src/Services/ExportService.vala:57 core/Widgets/DeadlineButton.vala:158
@@ -346,7 +346,7 @@ msgstr "收集箱"
 
 #: core/Objects/Filters/Inbox.vala:34
 msgid "inbox"
-msgstr "收件箱"
+msgstr "收集箱"
 
 #: core/Objects/Filters/Labels.vala:34
 #: src/Widgets/ItemChangeHistoryRow.vala:192
@@ -355,7 +355,7 @@ msgstr "标签"
 
 #: core/Objects/Filters/Pinboard.vala:34
 msgid "Pinboard"
-msgstr "置顶任务"
+msgstr "标记板"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:117
 #: core/Objects/Item.vala:139 core/Objects/Item.vala:145
@@ -577,7 +577,7 @@ msgstr "任务导出成功"
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #, c-format
 msgid "Moved to %s"
-msgstr "任务已移动到%s"
+msgstr "已移至 %s"
 
 #: core/Objects/Label.vala:220
 #, c-format
@@ -865,7 +865,7 @@ msgstr "必填"
 #: src/Dialogs/Project.vala:141 core/QuickAddCore.vala:225
 #: core/QuickAddCore.vala:226
 msgid "Add a description…"
-msgstr "添加说明……"
+msgstr "添加描述…"
 
 #: core/QuickAddCore.vala:265 core/QuickAddCore.vala:266
 #: core/QuickAddCore.vala:267
@@ -954,8 +954,7 @@ msgstr "选择项目"
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
-msgstr ""
-"抱歉，快速添加功能找不到任何可用的项目，请先在 Planify 中创建一个项目。"
+msgstr "抱歉，快速添加功能找不到可用项目，请先在 Planify 中创建项目。"
 
 #: core/QuickAddCore.vala:944 src/Widgets/Attachments.vala:58
 #: core/QuickAddCore.vala:949 core/QuickAddCore.vala:940
@@ -1121,7 +1120,7 @@ msgstr "正在同步任务 %d / %d"
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
-msgstr "该服务器不允许经由 CalDAV 建立专案项目。请直接从日历提供者的网站建立。"
+msgstr "此服务器不允许通过 CalDAV 创建项目。请直接在日历提供方网站创建。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:818
 #: core/Services/CalDAV/CalDAVClient.vala:1019
@@ -1135,7 +1134,7 @@ msgstr "该服务器不允许经由 CalDAV 建立专案项目。请直接从日�
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
-msgstr "此服务器不允许通过 CalDAV 删除项目。请直接从您的日历服务商网站删除。"
+msgstr "此服务器不允许通过 CalDAV 删除项目。请直接在日历提供方网站删除。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:822
 #: core/Services/CalDAV/CalDAVClient.vala:1023
@@ -1275,7 +1274,7 @@ msgstr "所提请求不正确。"
 #: core/Services/Todoist/Todoist.vala:1046
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
-msgstr "需要身份验证：验证失败或未提供凭据。"
+msgstr "需要认证：认证失败或缺少凭据。"
 
 #: core/Services/Todoist/Todoist.vala:596 src/Widgets/ErrorView.vala:189
 #: core/Services/Todoist/Todoist.vala:608
@@ -1611,7 +1610,7 @@ msgstr "无"
 
 #: core/Utils/Util.vala:264 core/Utils/Util.vala:266 core/Utils/Util.vala:269
 msgid "Today + Inbox"
-msgstr "今天 + 收件箱"
+msgstr "今天 + 收集箱"
 
 #: core/Utils/Util.vala:480 core/Utils/Util.vala:483 core/Utils/Util.vala:481
 #: core/Utils/Util.vala:485
@@ -2312,7 +2311,7 @@ msgstr "从完成日期起重复"
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
-msgstr "下次发生的时间应从你完成任务之日算起，而不是从任务截止日期算起"
+msgstr "下次发生时间从任务完成之日算起，而不是从计划日期算起"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -2877,7 +2876,7 @@ msgstr "删除所有已完成的任务"
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
-msgstr[0] "此操作将从项目 %s 中删除 %d 个已完成的任务及其子任务"
+msgstr[0] "将删除 %d 个已完成任务及其子任务 (项目 %s)"
 
 #: src/Dialogs/CompletedTasks.vala:322 src/Views/Filter.vala:992
 #: src/Views/Project/Project.vala:656 src/Views/Scheduled/Scheduled.vala:276
@@ -3082,7 +3081,7 @@ msgstr "您同步的任务源。拖动即可重新排序。"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:99
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
-msgstr "收件箱页面"
+msgstr "收集箱页面"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:227
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:233
@@ -3129,7 +3128,7 @@ msgstr "SSL 验证已禁用"
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:500
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr "身份验证已过期"
+msgstr "认证已过期"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:512
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:518
@@ -3155,7 +3154,7 @@ msgstr "无法隐藏此账户"
 msgid ""
 "This account contains your current Inbox project. Please change your Inbox "
 "project first."
-msgstr "此账户包含您当前的收件箱项目。请先更改您的收件箱项目。"
+msgstr "此账户包含当前收集箱项目。请先更改收集箱项目。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:639
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:319
@@ -3166,7 +3165,7 @@ msgstr "此账户包含您当前的收件箱项目。请先更改您的收件箱
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 msgid "Change Inbox"
-msgstr "更改收件箱"
+msgstr "更改收集箱"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:748
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:754
@@ -3233,7 +3232,7 @@ msgstr "登录"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
-msgstr "收件箱项目"
+msgstr "收集箱项目"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:37
 msgid ""
@@ -3241,8 +3240,8 @@ msgid ""
 "Getting Things Done methodology, it's your capture point for quick ideas and "
 "tasks that you'll organize later"
 msgstr ""
-"收件箱是新任务默认存放的位置。基于 David Allen 的 GTD（Getting Things Done）"
-"方法，它是您快速捕捉想法和任务的地方，您可以稍后再进行整理"
+"收集箱是新任务的默认存放位置，基于 David Allen 的 Getting Things Done 方法，"
+"用于快速记录想法和任务，以便稍后整理"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:53
@@ -3395,7 +3394,7 @@ msgstr "无法删除此来源"
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
-msgstr "此来源包含您当前的收件箱项目。请先更改您的收件箱项目。"
+msgstr "此来源包含当前的收集箱项目。请先更改收集箱项目。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:89
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
@@ -3788,11 +3787,11 @@ msgstr "选择您偏好的平台"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:141
 msgid "Thank you for your support! 🙏"
-msgstr "感谢您的支持！🙏"
+msgstr "感谢支持！🙏"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:148
 msgid "Your contribution helps keep Planify alive and growing."
-msgstr "您的贡献帮助 Planify 持续发展。"
+msgstr "你的贡献将帮助 Planify 持续发展。"
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/Pages/TaskSetting.vala:36
@@ -3953,7 +3952,7 @@ msgstr "保存上次选中的项目"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:94
 msgid "If unchecked, the default project selected is Inbox"
-msgstr "如果取消勾选，默认选中的项目为收件箱"
+msgstr "禁用后，默认选中收集箱作为项目"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
@@ -3961,7 +3960,7 @@ msgstr "保留任务属性"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:105
 msgid "When 'Keep adding' is enabled, preserve date, labels, and pinned status"
-msgstr "启用'继续添加'时，保留日期、标签和置顶状态"
+msgstr "启用 '继续添加' 时，保留日期、标签和标记状态"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:134
 msgid "The command was copied to the clipboard"
@@ -4157,7 +4156,7 @@ msgstr "偏好设置"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:50
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
 msgid "Sync your favorite to-do providers"
-msgstr "同步您喜爱的待办事项服务商"
+msgstr "同步你喜爱的待办事项提供方"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:65
 #: src/Dialogs/Preferences/PreferencesWindow.vala:73
@@ -4514,7 +4513,7 @@ msgstr "编辑项目"
 
 #: src/Dialogs/Project.vala:115 src/Dialogs/Project.vala:117
 msgid "Give your project a name"
-msgstr "为您的项目命名"
+msgstr "命名项目"
 
 #: src/Dialogs/Project.vala:126 src/Dialogs/Project.vala:128
 msgid "Use Emoji"
@@ -4667,7 +4666,7 @@ msgstr "打开/关闭侧边栏"
 #: src/Layouts/ItemBoard.vala:686 src/Layouts/ItemRow.vala:1274
 #: src/Layouts/ItemBoard.vala:136 src/Widgets/TaskMenu.vala:80
 msgid "Unpin"
-msgstr "取消置顶"
+msgstr "取消标记"
 
 #: src/Layouts/ItemBoard.vala:646 src/Layouts/ItemSidebarView.vala:697
 #: src/Layouts/ItemBoard.vala:663 src/Layouts/ItemBoard.vala:664
@@ -5159,7 +5158,7 @@ msgstr "收藏"
 #: src/Layouts/Sidebar.vala:42 src/Layouts/Sidebar.vala:44
 #: src/Layouts/Sidebar.vala:46
 msgid "No favorites available. Create one by clicking on the '+' button"
-msgstr "暂无收藏。点击'+'按钮来创建一个。"
+msgstr "暂无收藏。请点击 ‘+’ 按钮创建"
 
 #: src/Layouts/Sidebar.vala:122 src/Layouts/Sidebar.vala:124
 #: src/Layouts/Sidebar.vala:116
@@ -5193,12 +5192,12 @@ msgstr "转到标签"
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
 #: src/Layouts/Sidebar.vala:330 src/Layouts/Sidebar.vala:302
 msgid "Go to Pinboard"
-msgstr "转到置顶板"
+msgstr "转到标记板"
 
 #: src/Layouts/SidebarSourceRow.vala:43 src/Layouts/SidebarSourceRow.vala:45
 #: src/Layouts/SidebarSourceRow.vala:46
 msgid "No project available. Create one by clicking on the '+' button"
-msgstr "暂无项目。点击'+'按钮来创建一个。"
+msgstr "暂无项目。请点击 ‘+’ 按钮创建"
 
 #: src/Layouts/SidebarSourceRow.vala:80 src/Layouts/SidebarSourceRow.vala:82
 #: src/Layouts/SidebarSourceRow.vala:85 src/Layouts/SidebarSourceRow.vala:86
@@ -5282,12 +5281,12 @@ msgid ""
 "After the reset, you’ll be able to restore any backup you’ve created "
 "previously. Thank you for your patience"
 msgstr ""
-"我们检测到数据库结构存在问题，可能导致应用无法正常运行。这可能是由于缺失表或"
-"列，通常由数据损坏或不完整的更新引起。\n"
+"检测到数据库结构问题，可能影响应用正常运行。原因可能是数据损坏或更新不完整，"
+"导致数据表或列缺失。\n"
 "\n"
-"数据库现在将被重置以恢复正常功能，所有现有数据将被删除。\n"
+"将重置数据库以修复问题，会清除现有数据。\n"
 "\n"
-"重置后，您可以恢复之前创建的任何备份。感谢您的耐心等待。"
+"重置后可恢复备份"
 
 #: src/MainWindow.vala:947 src/MainWindow.vala:948 src/MainWindow.vala:930
 #: src/MainWindow.vala:951 src/MainWindow.vala:977 src/MainWindow.vala:979
@@ -5553,7 +5552,7 @@ msgstr "升序"
 #: src/Views/Project/Project.vala:678 src/Views/Project/Project.vala:635
 #: src/Views/Project/Project.vala:634
 msgid "Duedate"
-msgstr "截止日期"
+msgstr "计划日期"
 
 #: src/Views/Filter.vala:943 src/Views/Filter.vala:1088
 #: src/Views/Project/Project.vala:572 src/Layouts/ItemSortFilter.vala:81
@@ -5743,7 +5742,7 @@ msgstr "排序方式"
 #: src/Views/Label/LabelSourceRow.vala:125
 #: src/Views/Label/LabelSourceRow.vala:102
 msgid "No labels available. Create one by clicking on the '+' button"
-msgstr "暂无标签。点击'+'按钮来创建一个。"
+msgstr "暂无标签。请点击 ‘+’ 按钮创建"
 
 #: src/Views/Label/LabelSourceRow.vala:122
 #: src/Views/Label/LabelSourceRow.vala:101
@@ -6102,17 +6101,17 @@ msgstr "无标签"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
-msgstr "未置顶"
+msgstr "未标记"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:304
 #: src/Widgets/ItemChangeHistoryRow.vala:305
 msgid "Pin: Active"
-msgstr "置顶：已激活"
+msgstr "标记：已启用"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:304
 #: src/Widgets/ItemChangeHistoryRow.vala:305
 msgid "Pin: Inactive"
-msgstr "置顶：未激活"
+msgstr "标记：已禁用"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:308
 #: src/Widgets/ItemChangeHistoryRow.vala:345
@@ -6229,7 +6228,7 @@ msgstr[0] "确定要删除这 %d 个待办事项吗？"
 #, c-format
 msgid "Task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "任务已移动到%s"
+msgstr[0] "%d 个任务已移至 %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
@@ -6410,7 +6409,7 @@ msgstr "打开主页"
 #: data/resources/ui/shortcuts.ui:191
 msgctxt "shortcut window"
 msgid "Open Inbox"
-msgstr "打开收件箱"
+msgstr "打开收集箱"
 
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
 #: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
@@ -6442,7 +6441,7 @@ msgstr "打开标签"
 #: data/resources/ui/shortcuts.ui:219
 msgctxt "shortcut window"
 msgid "Open Pinboard"
-msgstr "打开置顶板"
+msgstr "打开标记板"
 
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 #: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
@@ -6450,7 +6449,7 @@ msgstr "打开置顶板"
 #: data/resources/ui/shortcuts.ui:226
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
-msgstr "打开第N个项目"
+msgstr "打开第 N 个项目"
 
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 #: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
@@ -6757,11 +6756,11 @@ msgstr "系统"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
-msgstr ""
+msgstr "Planify 蓝"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
@@ -6773,7 +6772,7 @@ msgstr "配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "深灰"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
@@ -6785,15 +6784,15 @@ msgstr "GNOME 标准配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "粉色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "紫色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "蓝灰"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
@@ -6805,226 +6804,226 @@ msgstr "系统样式为浅色"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "任务详情"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "提醒时间"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "自动提醒"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
-msgstr ""
+msgstr "默认在任务到期前添加提醒"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "任务、提醒、日期和系统"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "随时添加任务"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "备份或从 Planner 迁移"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
+msgstr[0] "已连接 %d 个账户"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "选中项目内全部任务"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "删除选中任务"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "已选中任务"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "完成"
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "安排到今天"
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "设置优先级"
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 #: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "取消选择"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "撤销上次删除"
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
 #: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "关闭窗口"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "上下移动选中任务"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "在项目内切换任务"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
-msgstr ""
+msgstr "在看板列之间切换"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "打开选中任务"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "完成选中任务"
 
 #: core/Services/CalDAV/CalDAVClient.vala:81
 msgid "Task ID conflict"
-msgstr ""
+msgstr "任务 ID 冲突"
 
 #: core/Services/CalDAV/CalDAVClient.vala:82
 msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
-msgstr ""
+msgstr "部分任务 ID 重复。Planify 保留了原有任务，下次同步时将重试。"
 
 #: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
 #: src/Views/Label/Labels.vala:136
 msgid "Remove Unused Labels…"
-msgstr ""
+msgstr "移除未使用标签…"
 
 #: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
 #: src/Views/Label/Labels.vala:215
 msgid "No unused labels"
-msgstr ""
+msgstr "无未使用标签"
 
 #: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
 #: src/Views/Label/Labels.vala:222
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
-msgstr ""
+msgstr "以下标签无任务使用 (包括已完成任务)。将删除选中标签，且无法恢复"
 
 #: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
 #: src/Views/Label/Labels.vala:233
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
 #: src/Views/Label/Labels.vala:260
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
-msgstr[0] ""
+msgstr[0] "已移除 %d 个标签"
 
 #: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
 #: src/Views/Label/Labels.vala:280
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
+msgstr[0] "移除 %d 个未使用标签？"
 
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 #: src/Views/Label/Labels.vala:281
 msgid "Remove Unused Labels?"
-msgstr ""
+msgstr "移除未使用标签？"
 
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "当前"
 
 #: src/Dialogs/ProjectPicker.vala:235
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
+msgstr[0] "%d 个分区"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "自定义颜色…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "自定义颜色"
 
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "创建于 %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "更新于 %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
+msgstr[0] "%d 次变更"
 
 #: src/Dialogs/ItemChangeHistory.vala:158
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "日期"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "创建于 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "已创建"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -7032,25 +7031,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "恢复"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "已编辑 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "标题"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "描述"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -7058,89 +7057,89 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "已更改 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "已将任务设为%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "重复"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "已取消任务%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "已更改任务的%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "重复方式"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "计划日期"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "截止日期"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "优先级"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
-msgstr ""
+msgstr "已标记"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "已取消标记"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "已变为独立任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "设为 %s 的子任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "展开"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "收起"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "备份操作"
 
 #: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
 #: src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
-msgstr ""
+msgstr "任务操作"
 
 #: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
 #: src/Widgets/SectionItemRow.vala:86 src/Layouts/SectionBoard.vala:102
 #: src/Layouts/SectionRow.vala:77
 msgid "Section Actions"
-msgstr ""
+msgstr "分区操作"
 
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
 #: src/Views/Scheduled/ScheduledSection.vala:122
 msgid "More Actions"
-msgstr ""
+msgstr "更多操作"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%Y年%m月%d日 %a"
