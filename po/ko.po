@@ -369,7 +369,7 @@ msgstr "라벨 %s 삭제"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "이 작업은 취소할 수 없습니다"
 
@@ -386,7 +386,7 @@ msgstr "이 작업은 취소할 수 없습니다"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -401,7 +401,7 @@ msgstr "취소"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -1236,7 +1236,7 @@ msgstr "🏡️집"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍️️확인 필요"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1995,7 +1995,7 @@ msgstr "완료"
 msgid "Next Week"
 msgstr "다음 주"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:522
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr ""
@@ -3288,7 +3288,7 @@ msgid "Project added successfully!"
 msgstr "프로젝트가 성공적으로 추가되었습니다!"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:516
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "이동"
@@ -3363,7 +3363,7 @@ msgid "Unpin"
 msgstr ""
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "완료되었습니다. 다음 발생: %s"
@@ -3393,42 +3393,42 @@ msgstr "속성"
 msgid "Expand Description"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "날짜 선택"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "클립보드에 복사"
 
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "복제"
 
-#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "작업 삭제"
 
-#: src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "삭제하시겠습니까?"
 

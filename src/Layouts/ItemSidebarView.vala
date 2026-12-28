@@ -338,15 +338,12 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     }
 
     public void present_item (Objects.Item _item) {
-        bool always_show = Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar");
-        
-        if (always_show) {
-            clean_up ();
-        }
+        clean_up ();
 
         item = _item;
         update_id = Util.get_default ().generate_id ();
 
+        content_textview.set_text (item.content);
         build_markdown_editor ();
 
         label_button.source = item.project.source;

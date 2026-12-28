@@ -571,6 +571,7 @@ msgstr "Label %s löschen"
 #: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
+#: src/Layouts/ItemSidebarView.vala:613
 msgid "This can not be undone"
 msgstr "Dies kann nicht rückgängig gemacht werden"
 
@@ -634,7 +635,7 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 #: core/Objects/Project.vala:927 core/Objects/Project.vala:989
 #: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
 #: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
-#: src/Widgets/MultiSelectToolbar.vala:522
+#: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -682,7 +683,7 @@ msgstr "Abbrechen"
 #: src/Widgets/MultiSelectToolbar.vala:466 core/Objects/Section.vala:459
 #: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
 #: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
-#: src/Widgets/MultiSelectToolbar.vala:523
+#: src/Widgets/MultiSelectToolbar.vala:523 src/Layouts/ItemSidebarView.vala:617
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1772,6 +1773,7 @@ msgstr "🏃‍♀️️Nochmal aufgreifen"
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
+#: src/Layouts/ItemSidebarView.vala:595
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Aufgaben von oder zu Nextcloud Deck zu verschieben wird noch nicht "
@@ -2830,6 +2832,7 @@ msgstr "Nächste Woche"
 #: src/Layouts/ItemRow.vala:1439 src/Dialogs/ItemChangeHistory.vala:41
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:521
 #: src/Layouts/ItemSidebarView.vala:522 src/Widgets/TaskEditor.vala:482
+#: src/Layouts/ItemSidebarView.vala:519
 msgid "Change History"
 msgstr "Änderungsverlauf"
 
@@ -4484,7 +4487,7 @@ msgstr "Projekt erfolgreich hinzugefügt!"
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:515
 #: src/Layouts/ItemBoard.vala:691 src/Layouts/ItemRow.vala:1279
 #: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:465
-#: src/Widgets/TaskMenu.vala:83
+#: src/Widgets/TaskMenu.vala:83 src/Layouts/ItemSidebarView.vala:513
 msgid "Move"
 msgstr "Verschieben"
 
@@ -4576,6 +4579,7 @@ msgstr "Lösen"
 #: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
 #: src/Layouts/ItemSidebarView.vala:693 src/Layouts/ItemBoard.vala:572
 #: src/Layouts/ItemSidebarView.vala:694 src/Layouts/ItemBoard.vala:447
+#: src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Erledigt. Nächstes vorkommen: %s"
@@ -4643,6 +4647,7 @@ msgstr "Bearbeiten"
 #: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Widgets/TaskEditor.vala:453 src/Widgets/TaskMenu.vala:95
+#: src/Layouts/ItemSidebarView.vala:512
 msgid "Duplicate"
 msgstr "Duplizieren"
 
@@ -4667,6 +4672,7 @@ msgstr "Duplizieren"
 #: src/Layouts/ItemSidebarView.vala:518 src/Layouts/ItemBoard.vala:699
 #: src/Layouts/ItemRow.vala:1287 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:476 src/Widgets/TaskMenu.vala:100
+#: src/Layouts/ItemSidebarView.vala:516
 msgid "Delete Task"
 msgstr "Aufgabe löschen"
 
@@ -4782,6 +4788,7 @@ msgstr "Wähle ein Datum"
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
 #: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509
 msgid "Use as a Note"
 msgstr "Als Notiz verwenden"
 
@@ -4800,6 +4807,7 @@ msgstr "Als Notiz verwenden"
 #: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 #: src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
+#: src/Layouts/ItemSidebarView.vala:511
 msgid "Copy to Clipboard"
 msgstr "In die Zwischenablage kopieren"
 
@@ -4812,6 +4820,7 @@ msgstr "In die Zwischenablage kopieren"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514
 msgid "Export as .ics"
 msgstr "Exportiere als .ics"
 
@@ -4824,6 +4833,7 @@ msgstr "Exportiere als .ics"
 #: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemRow.vala:1441
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:468
 #: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466
 #, c-format
 msgid "Updated: %s"
 msgstr "Aktualisiert: %s"
@@ -4837,6 +4847,7 @@ msgstr "Aktualisiert: %s"
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468
 #, c-format
 msgid "Created: %s"
 msgstr "Erstellt: %s"
@@ -4889,6 +4900,7 @@ msgstr "Beschreibung ausklappen"
 
 #: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:614 src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "Bist du sicher, dass du löschen möchtest?"
 

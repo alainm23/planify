@@ -425,7 +425,7 @@ msgstr "Ta bort etikett %s"
 #: core/Objects/Section.vala:456 core/Objects/Project.vala:934
 #: src/Layouts/ItemSidebarView.vala:617 src/Layouts/ItemSidebarView.vala:615
 #: src/Layouts/ItemSidebarView.vala:616 core/Objects/Section.vala:455
-#: core/Objects/Project.vala:924
+#: core/Objects/Project.vala:924 src/Layouts/ItemSidebarView.vala:613
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
@@ -458,7 +458,7 @@ msgstr "Detta kan ej göras ogjort"
 #: core/Objects/Project.vala:927 core/Objects/Project.vala:989
 #: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
 #: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
-#: src/Widgets/MultiSelectToolbar.vala:522
+#: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -483,7 +483,7 @@ msgstr "Avbryt"
 #: src/Widgets/MultiSelectToolbar.vala:466 core/Objects/Section.vala:459
 #: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
 #: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
-#: src/Widgets/MultiSelectToolbar.vala:523
+#: src/Widgets/MultiSelectToolbar.vala:523 src/Layouts/ItemSidebarView.vala:617
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -1387,6 +1387,7 @@ msgstr "🏃‍♀️️Uppföljning"
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
+#: src/Layouts/ItemSidebarView.vala:595
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Det går ännu inte att flytta uppgifter till eller från en Nextcloud Deck-"
@@ -2209,6 +2210,7 @@ msgstr "Nästa vecka"
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemRow.vala:1435
 #: src/Layouts/ItemSidebarView.vala:521 src/Layouts/ItemRow.vala:1436
 #: src/Layouts/ItemSidebarView.vala:522 src/Widgets/TaskEditor.vala:482
+#: src/Layouts/ItemSidebarView.vala:519
 msgid "Change History"
 msgstr "Ändringshistorik"
 
@@ -3550,7 +3552,7 @@ msgstr "Projektet har lagts till!"
 #: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:465
-#: src/Widgets/TaskMenu.vala:83
+#: src/Widgets/TaskMenu.vala:83 src/Layouts/ItemSidebarView.vala:513
 msgid "Move"
 msgstr "Flytta"
 
@@ -3638,6 +3640,7 @@ msgstr "Lossa nål"
 #: src/Layouts/ItemBoard.vala:567 src/Layouts/ItemSidebarView.vala:695
 #: src/Layouts/ItemSidebarView.vala:693 src/Layouts/ItemBoard.vala:572
 #: src/Layouts/ItemSidebarView.vala:694 src/Layouts/ItemBoard.vala:447
+#: src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Slutförd. Nästa gång: %s"
@@ -3670,6 +3673,7 @@ msgstr "Redigera"
 #: src/Layouts/ProjectRow.vala:682 src/Layouts/SectionBoard.vala:275
 #: src/Layouts/SectionRow.vala:164 src/Views/Project/Project.vala:420
 #: src/Widgets/TaskEditor.vala:453 src/Widgets/TaskMenu.vala:95
+#: src/Layouts/ItemSidebarView.vala:512
 msgid "Duplicate"
 msgstr "Duplicera"
 
@@ -3681,6 +3685,7 @@ msgstr "Duplicera"
 #: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:476 src/Widgets/TaskMenu.vala:100
+#: src/Layouts/ItemSidebarView.vala:516
 msgid "Delete Task"
 msgstr "Ta bort uppgift"
 
@@ -3715,6 +3720,7 @@ msgstr "Välj ett datum"
 #: src/Layouts/ItemRow.vala:1425 src/Layouts/ItemRow.vala:1423
 #: src/Layouts/ItemSidebarView.vala:511 src/Layouts/ItemRow.vala:1424
 #: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509
 msgid "Use as a Note"
 msgstr "Använd som anteckning"
 
@@ -3724,6 +3730,7 @@ msgstr "Använd som anteckning"
 #: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
+#: src/Layouts/ItemSidebarView.vala:511
 msgid "Copy to Clipboard"
 msgstr "Kopiera till urklipp"
 
@@ -3731,6 +3738,7 @@ msgstr "Kopiera till urklipp"
 #: src/Layouts/ItemRow.vala:1431 src/Layouts/ItemRow.vala:1429
 #: src/Layouts/ItemSidebarView.vala:516 src/Layouts/ItemRow.vala:1430
 #: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514
 msgid "Export as .ics"
 msgstr "Exportera som .ics"
 
@@ -3738,6 +3746,7 @@ msgstr "Exportera som .ics"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1437
 #: src/Layouts/ItemSidebarView.vala:468 src/Layouts/ItemRow.vala:1438
 #: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466
 #, c-format
 msgid "Updated: %s"
 msgstr "Uppdaterad: %s"
@@ -3746,6 +3755,7 @@ msgstr "Uppdaterad: %s"
 #: src/Layouts/ItemRow.vala:1441 src/Layouts/ItemRow.vala:1439
 #: src/Layouts/ItemSidebarView.vala:470 src/Layouts/ItemRow.vala:1440
 #: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468
 #, c-format
 msgid "Created: %s"
 msgstr "Skapad: %s"
@@ -3783,6 +3793,7 @@ msgstr "Expandera beskrivningen"
 
 #: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:614 src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "Är du säker på att du vill ta bort?"
 
