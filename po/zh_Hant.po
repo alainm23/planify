@@ -366,7 +366,7 @@ msgstr "刪除標籤 %s"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "此項無法取消動作"
 
@@ -383,7 +383,7 @@ msgstr "此項無法取消動作"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -398,7 +398,7 @@ msgstr "取消"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -1201,7 +1201,7 @@ msgstr "🏡️家務"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟進"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1950,7 +1950,7 @@ msgstr "完成"
 msgid "Next Week"
 msgstr "下週"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:522
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "變更歷史記錄"
@@ -3234,7 +3234,7 @@ msgid "Project added successfully!"
 msgstr "專案已經添加成功！"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:516
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "移動"
@@ -3306,7 +3306,7 @@ msgstr "取消動作"
 msgid "Unpin"
 msgstr "解除釘貼"
 
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "已經完成。下次發生：%s"
@@ -3336,42 +3336,42 @@ msgstr "屬性"
 msgid "Expand Description"
 msgstr "展開說明"
 
-#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr "已經更新： %s"
 
-#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "已經建立： %s"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "用作為記事"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "複製至剪貼簿"
 
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "製作複本"
 
-#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr "匯出成為 .ics"
 
-#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "刪除任務"
 
-#: src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "您確定要刪除嗎？"
 
