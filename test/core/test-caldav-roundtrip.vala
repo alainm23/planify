@@ -240,6 +240,37 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_false (item.has_deadline);
     }
 
+    private void test_same_start_and_due_is_only_a_date () {
+        var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\nDUE;VALUE=DATE:20301030\r\n"));
+        assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
+        assert_false (item.has_deadline);
+
+        item = read_item (calendar ("DTSTART:20301030T140501Z\r\nDUE:20301030T140501Z\r\n"));
+        assert_true (item.has_due);
+        assert_false (item.has_deadline);
+    }
+
+    private void test_moving_a_task_with_same_start_and_due_moves_due () {
+        var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\nDUE;VALUE=DATE:20301030\r\n"));
+        item.due.date = local_date (2030, 10, 31);
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+
+        assert_null (saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
+        assert_cmpstr (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY).as_ical_string ().strip (),
+            CompareOperator.EQ, "DUE;VALUE=DATE:20301031");
+    }
+
+    private void test_same_start_and_due_clears_a_deadline_read_before () {
+        var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\nDUE;VALUE=DATE:20301105\r\n"));
+        assert_true (item.has_deadline);
+
+        item.update_from_vtodo (calendar ("DTSTART;VALUE=DATE:20301030\r\nDUE;VALUE=DATE:20301030\r\n"),
+                                "https://example.invalid/task.ics");
+
+        assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
+        assert_false (item.has_deadline);
+    }
+
     private void test_only_start_is_the_date () {
         var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\n"));
         assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
@@ -476,6 +507,11 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/reads_start_and_due_as_date_and_deadline",
             test_reads_start_and_due_as_date_and_deadline);
         Test.add_func ("/core/caldav_roundtrip/due_from_other_apps_stays_the_date", test_due_from_other_apps_stays_the_date);
+        Test.add_func ("/core/caldav_roundtrip/same_start_and_due_is_only_a_date", test_same_start_and_due_is_only_a_date);
+        Test.add_func ("/core/caldav_roundtrip/moving_a_task_with_same_start_and_due_moves_due",
+            test_moving_a_task_with_same_start_and_due_moves_due);
+        Test.add_func ("/core/caldav_roundtrip/same_start_and_due_clears_a_deadline_read_before",
+            test_same_start_and_due_clears_a_deadline_read_before);
         Test.add_func ("/core/caldav_roundtrip/only_start_is_the_date", test_only_start_is_the_date);
         Test.add_func ("/core/caldav_roundtrip/writes_date_and_deadline_as_start_and_due",
             test_writes_date_and_deadline_as_start_and_due);
