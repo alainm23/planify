@@ -187,6 +187,9 @@ public class Widgets.ReorderChild : Adw.Bin {
 
         var source_list = (Gtk.ListBox) picked_widget.row.parent;
         var target_list = (Gtk.ListBox) target_widget.row.parent;
+        if (source_list != target_list) {
+            return false;
+        }
 
         var picked_row = picked_widget.row;
         source_list.remove (picked_row);

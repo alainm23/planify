@@ -108,6 +108,8 @@ public class Views.Board : Adw.Bin {
 
         var flowbox_scrolled = new Widgets.ScrolledWindow (flowbox_grid, Gtk.Orientation.HORIZONTAL);
         flowbox_scrolled.margin = 100;
+        flowbox_scrolled.hadjustment.value_changed.connect (build_cards);
+        flowbox_scrolled.hadjustment.changed.connect (build_cards);
 
         var deck_placeholder = new Adw.StatusPage () {
             icon_name = project.is_deck ? "view-columns-symbolic" : "check-round-outline-symbolic",
@@ -281,11 +283,66 @@ public class Views.Board : Adw.Bin {
         }
     }
 
+    private void build_cards () {
+        columns ().foreach ((column) => {
+            column.build_cards ();
+            return true;
+        });
+    }
+
+    private Gee.ArrayList<Layouts.SectionBoard> columns () {
+        var columns = new Gee.ArrayList<Layouts.SectionBoard> ();
+        foreach (unowned Gtk.Widget child in Util.get_default ().get_flowbox_children (flowbox)) {
+            var column = (Layouts.SectionBoard) child;
+            if (column.get_mapped () && column.open_rows ().size > 0) {
+                columns.add (column);
+            }
+        }
+
+        return columns;
+    }
+
+    public Gee.ArrayList<Models.TaskRow> open_rows () {
+        var rows = new Gee.ArrayList<Models.TaskRow> ();
+        foreach (var column in columns ()) {
+            rows.add_all (column.open_rows ());
+        }
+
+        return rows;
+    }
+
+    public bool focus_row (Models.TaskRow row) {
+        return columns ().any_match ((column) => column.focus_row (row));
+    }
+
+    public bool focus_beside (Models.TaskRow row, int step) {
+        var columns = columns ();
+        for (int i = 0; i < columns.size; i++) {
+            int index = columns[i].open_rows ().index_of (row);
+            if (index < 0) {
+                continue;
+            }
+
+            if (i + step >= 0 && i + step < columns.size) {
+                var rows = columns[i + step].open_rows ();
+                columns[i + step].focus_row (rows[int.min (index, rows.size - 1)]);
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
     public void prepare_new_item (string content = "") {
-        var sections = project.sections;
-        if (sections.size > 0) {
-            sections_map[sections[0].id].prepare_new_item (content);
-        } else if (inbox_board != null) {
+        foreach (Objects.Section section in project.sections) {
+            if (sections_map.has_key (section.id)) {
+                sections_map[section.id].prepare_new_item (content);
+                return;
+            }
+        }
+
+        if (inbox_board != null) {
             inbox_board.prepare_new_item (content);
         }
     }

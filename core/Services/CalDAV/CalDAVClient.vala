@@ -769,7 +769,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             // Don't leave the project looking like it's still syncing
             project.loading = false;
             project.freeze_update = false;
-            project.sync_finished ();
             throw e;
         }
     }
@@ -806,7 +805,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
             project.loading = false;
-            project.sync_finished ();
             return;
         }
 
@@ -823,7 +821,6 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             project.freeze_update = false;
             yield etag_sync_project (project, cancellable);
             project.loading = false;
-            project.sync_finished ();
             return;
         }
         project.freeze_update = true;

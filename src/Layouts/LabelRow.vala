@@ -206,15 +206,6 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         return popover;
     }
 
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        clean_up ();
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
-    }
-
     public void clean_up () {
         foreach (var entry in signal_map.entries) {
             entry.value.disconnect (entry.key);

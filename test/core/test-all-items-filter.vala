@@ -20,32 +20,48 @@
 /**
  * All Items Filter Tests
  *
- * Covers Objects.Filters.AllItems.includes (), which decides whether a task added or edited
- * while the All Tasks view is open gets a row of its own there. The view lists top-level tasks
- * only; a subtask is shown inside its parent's row.
- *
- * includes () is static and reads only the item, so the fixtures never reach the database.
+ * Covers Services.Store.get_items_no_parent (), which the All Tasks view is filled from. The
+ * view lists open top-level tasks only; a subtask is shown below its parent's row.
  */
 
 namespace Planify.Tests.AllItemsFilter {
-    private Objects.Item make_item (bool checked, string parent_id) {
+    private Objects.Project make_project (string id) {
+        ScratchDatabase.open ();
+
+        var project = new Objects.Project ();
+        project.id = "all-items-" + id;
+        project.name = project.id;
+        Services.Store.instance ().insert_project (project);
+        return project;
+    }
+
+    private Objects.Item make_item (Objects.Project project, string name, bool checked, string parent_id = "") {
         var item = new Objects.Item ();
-        item.id = "all-items-%s-%s".printf (checked.to_string (), parent_id);
+        item.id = project.id + "-" + name;
+        item.content = name;
+        item.project_id = project.id;
         item.checked = checked;
         item.parent_id = parent_id;
+        Services.Store.instance ().insert_item (item);
         return item;
     }
 
+    private bool is_listed (Objects.Item item) {
+        return Services.Store.instance ().get_items_no_parent (false).contains (item);
+    }
+
     private void test_includes_an_open_top_level_task () {
-        assert_true (Objects.Filters.AllItems.includes (make_item (false, "")));
+        assert_true (is_listed (make_item (make_project ("open"), "task", false)));
     }
 
     private void test_excludes_a_completed_task () {
-        assert_false (Objects.Filters.AllItems.includes (make_item (true, "")));
+        assert_false (is_listed (make_item (make_project ("completed"), "task", true)));
     }
 
     private void test_excludes_a_subtask () {
-        assert_false (Objects.Filters.AllItems.includes (make_item (false, "some-parent")));
+        var project = make_project ("subtask");
+        var parent = make_item (project, "parent", false);
+        assert_false (is_listed (make_item (project, "child", false, parent.id)));
     }
 
     public void register_tests () {

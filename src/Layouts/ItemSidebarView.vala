@@ -36,7 +36,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     private Widgets.SectionPicker.SectionButton section_button;
     private Widgets.ReminderPicker.ReminderButton reminder_button;
     private Widgets.DeadlineButton deadline_button;
-    private Widgets.SubItems subitems;
+    private Widgets.ItemDetailSubtasks subitems;
     private Widgets.Attachments attachments;
 
     private uint destroy_editor_timeout_id = 0;
@@ -217,7 +217,7 @@ public class Layouts.ItemSidebarView : Adw.Bin {
             open_description_dialog ();
         });
 
-        subitems = new Widgets.SubItems.for_board () {
+        subitems = new Widgets.ItemDetailSubtasks () {
             margin_top = 12
         };
 
@@ -338,15 +338,12 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     }
 
     public void present_item (Objects.Item _item) {
-        bool always_show = Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar");
-        
-        if (always_show) {
-            clean_up ();
-        }
+        clean_up ();
 
         item = _item;
         update_id = Util.get_default ().generate_id ();
 
+        content_textview.set_text (item.content);
         build_markdown_editor ();
 
         label_button.source = item.project.source;

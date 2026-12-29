@@ -171,14 +171,6 @@ public class Objects.Project : Objects.BaseObject {
         }
     }
 
-    Gee.ArrayList<Objects.Section> _sections_archived;
-    public Gee.ArrayList<Objects.Section> sections_archived {
-        get {
-            _sections_archived = Services.Store.instance ().get_sections_archived_by_project (this);
-            return _sections_archived;
-        }
-    }
-
     Gee.ArrayList<Objects.Item> _items;
     public Gee.ArrayList<Objects.Item> items {
         get {
@@ -217,7 +209,7 @@ public class Objects.Project : Objects.BaseObject {
     }
 
     Gee.ArrayList<Objects.Project> _subprojects;
-    public Gee.ArrayList<Objects.Project> subprojects {
+    private Gee.ArrayList<Objects.Project> subprojects {
         get {
             _subprojects = Services.Store.instance ().get_subprojects (this);
             return _subprojects;
@@ -238,7 +230,6 @@ public class Objects.Project : Objects.BaseObject {
     }
 
     public signal void section_added (Objects.Section section);
-    public signal void subproject_added (Objects.Project project);
     public signal void item_added (Objects.Item item);
     public signal void item_deleted (Objects.Item item);
     public signal void show_completed_changed ();
@@ -247,7 +238,6 @@ public class Objects.Project : Objects.BaseObject {
     public signal void section_sort_order_changed ();
     public signal void view_style_changed ();
     public signal void sync_started ();
-    public signal void sync_finished ();
 
     private bool _show_multi_select = false;
     public bool show_multi_select {

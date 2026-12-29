@@ -22,10 +22,10 @@
 public class Views.Scheduled.Scheduled : Adw.Bin {
     private Gtk.Revealer indicator_revealer;
     Widgets.ContextMenu.MenuCheckPicker priority_filter;
-    private Gtk.ListBox listbox;
-    private Widgets.ScrolledWindow scrolled_window;
+    private Widgets.TaskPage page;
+    private Models.TaskList tasks;
+    private Gee.ArrayList<Views.Scheduled.ScheduledSection> sections = new Gee.ArrayList<Views.Scheduled.ScheduledSection> ();
 
-    public Gee.HashMap<string, Layouts.ItemRow> items;
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     ~Scheduled () {
@@ -33,8 +33,6 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
     }
 
     construct {
-        items = new Gee.HashMap<string, Layouts.ItemRow> ();
-
         var indicator_grid = new Gtk.Grid () {
             width_request = 9,
             height_request = 9,
@@ -71,20 +69,6 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         headerbar.pack_end (view_setting_overlay);
         headerbar.open_window_view_id = Objects.Filters.Scheduled.get_default ().view_id;
 
-        listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            activate_on_single_click = true,
-            selection_mode = Gtk.SelectionMode.NONE,
-            hexpand = true
-        };
-
-        listbox.add_css_class ("listbox-background");
-
-        var listbox_content = new Adw.Bin () {
-            margin_top = 12,
-            child = listbox
-        };
-
         var title_icon = Widgets.ViewTitle.create_icon (Objects.Filters.Scheduled.get_default ().icon_name);
 
         Util.get_default ().set_widget_color (Objects.Filters.Scheduled.get_default ().theme_color (), title_icon);
@@ -105,30 +89,21 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         filters.flowbox.margin_end = 12;
         filters.flowbox.margin_bottom = 3;
 
-        var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            hexpand = true,
-            vexpand = true
+        add_days ();
+        tasks = new Models.TaskList (fill_tasks);
+        page = new Widgets.TaskPage (tasks, false) {
+            drag_enabled = false,
+            empty = false
         };
-
-        content.append (title_box);
-        content.append (filters);
-        content.append (listbox_content);
-
-        var content_clamp = new Adw.Clamp () {
-            maximum_size = 864,
-            tightening_threshold = 600,
-            margin_bottom = 64,
-            child = content
-        };
-
-        scrolled_window = new Widgets.ScrolledWindow (content_clamp);
+        page.header.append (title_box);
+        page.header.append (filters);
 
         var magic_button = new Widgets.MagicButton ();
 
         var content_overlay = new Gtk.Overlay () {
             hexpand = true,
             vexpand = true,
-            child = scrolled_window
+            child = page
         };
 
         content_overlay.add_overlay (magic_button);
@@ -139,25 +114,40 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
         toolbar_view.add_top_bar (headerbar);
 
         child = toolbar_view;
-        add_days ();
 
         signal_map[magic_button.clicked.connect (() => {
             prepare_new_item ();
         })] = magic_button;
 
         signal_map[Services.EventBus.get_default ().day_changed.connect (() => {
-            foreach (var row in Util.get_default ().get_children (listbox)) {
-                if (row is Views.Scheduled.ScheduledSection) {
-                    ((Views.Scheduled.ScheduledSection) row).clean_up ();
-                }
-                listbox.remove (row);
-            }
+            var old_sections = sections;
             add_days ();
+            tasks.refresh ();
+
+            foreach (var section in old_sections) {
+                section.clean_up ();
+            }
         })] = Services.EventBus.get_default ();
 
-        signal_map[scrolled_window.vadjustment.value_changed.connect (() => {
-            headerbar.revealer_title_box (scrolled_window.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
-        })] = scrolled_window.vadjustment;
+        signal_map[page.vadjustment.value_changed.connect (() => {
+            headerbar.revealer_title_box (page.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
+        })] = page.vadjustment;
+
+        signal_map[Services.Settings.get_default ().settings.changed["scheduled-sort-order"].connect (() => {
+            page.refresh_from_top ();
+        })] = Services.Settings.get_default ().settings;
+
+        signal_map[Objects.Filters.Scheduled.get_default ().filter_added.connect (() => {
+            page.refresh_from_top ();
+        })] = Objects.Filters.Scheduled.get_default ();
+
+        signal_map[Objects.Filters.Scheduled.get_default ().filter_removed.connect (() => {
+            page.refresh_from_top ();
+        })] = Objects.Filters.Scheduled.get_default ();
+
+        signal_map[Objects.Filters.Scheduled.get_default ().filter_updated.connect (() => {
+            page.refresh_from_top ();
+        })] = Objects.Filters.Scheduled.get_default ();
 
         signal_map[Services.EventBus.get_default ().theme_changed.connect (() => {
             Util.get_default ().set_widget_color (Objects.Filters.Scheduled.get_default ().theme_color (), title_icon);
@@ -174,9 +164,10 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
     }
 
     private void add_days () {
-        listbox.append (new Views.Scheduled.ScheduledOverdue ());
-        
         var date = new GLib.DateTime.now_local ();
+        sections = new Gee.ArrayList<Views.Scheduled.ScheduledSection> ();
+        sections.add (new Views.Scheduled.ScheduledOverdue (date));
+
         var month_days = Utils.Datetime.get_days_of_month (date.get_month (), date.get_year ());
         var remaining_days = month_days - date.add_days (7).get_day_of_month ();
         var days_to_iterate = 7;
@@ -185,26 +176,62 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
             days_to_iterate += remaining_days;
         }
 
-        var row = new Views.Scheduled.ScheduledDay (date);
-        listbox.append (row);
+        sections.add (new Views.Scheduled.ScheduledDay (date));
 
         for (int i = 0; i < days_to_iterate; i++) {
             date = date.add_days (1);
-            row = new Views.Scheduled.ScheduledDay (date);
-            listbox.append (row);
+            sections.add (new Views.Scheduled.ScheduledDay (date));
         }
 
         month_days = Utils.Datetime.get_days_of_month (date.get_month (), date.get_year ());
         remaining_days = month_days - date.get_day_of_month ();
 
         if (remaining_days > 3) {
-            listbox.append (new Views.Scheduled.ScheduledRange (date.add_days (1), date.add_days (remaining_days)));
+            sections.add (new Views.Scheduled.ScheduledRange (date.add_days (1), date.add_days (remaining_days)));
         }
 
         for (int i = 0; i < 4; i++) {
             date = date.add_months (1);
-            var first_of_month = new GLib.DateTime.local (date.get_year (), date.get_month (), 1, 0, 0, 0);
-            listbox.append (new Views.Scheduled.ScheduledMonth (first_of_month));
+            sections.add (new Views.Scheduled.ScheduledMonth (date));
+        }
+    }
+
+    private void fill_tasks (Models.TaskList list) {
+        var items = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item item in Services.Store.instance ().items) {
+            if (!item.checked && (item.has_due || item.has_deadline) && !item.is_trash && !item.was_archived ()) {
+                items.add (item);
+            }
+        }
+
+        var sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("scheduled-sort-order"));
+        items.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, SortOrderType.ASC));
+
+        bool is_first = true;
+        foreach (var section in sections) {
+            var contents = new Gee.ArrayList<Objects.Item> ();
+            var shown = new Gee.ArrayList<Objects.Item> ();
+            foreach (Objects.Item item in items) {
+                if (section.contains (item)) {
+                    contents.add (item);
+
+                    if (Objects.Filters.FilterItem.matches (item, Objects.Filters.Scheduled.get_default ().filters)) {
+                        shown.add (item);
+                    }
+                }
+            }
+
+            section.items = contents;
+            if (contents.size == 0 && section.hidden_when_empty) {
+                continue;
+            }
+
+            section.margin_top = is_first ? 0 : 24;
+            section.margin_bottom = shown.size > 0 ? 6 : 0;
+            is_first = false;
+
+            list.add_header (section);
+            list.add_tasks (shown);
         }
     }
 
@@ -301,10 +328,10 @@ public class Views.Scheduled.Scheduled : Adw.Bin {
     }
 
     public void clean_up () {
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            if (row is Views.Scheduled.ScheduledSection) {
-                ((Views.Scheduled.ScheduledSection) row).clean_up ();
-            }
+        page.clean_up ();
+
+        foreach (var section in sections) {
+            section.clean_up ();
         }
 
         foreach (var entry in signal_map.entries) {

@@ -28,8 +28,6 @@ public class Objects.BaseObject : GLib.Object {
 
     public signal void deleted ();
     public signal void updated (string update_id = "");
-    public signal void archived ();
-    public signal void unarchived ();
 
     public uint update_timeout_id { get; set; default = 0; }
 

@@ -340,6 +340,9 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         var content = new Gtk.Box (VERTICAL, 6);
         content.append (icon);
         content.append (new Gtk.Label (label) {
+            wrap = true,
+            wrap_mode = Pango.WrapMode.WORD_CHAR,
+            justify = Gtk.Justification.CENTER,
             css_classes = { "caption" }
         });
 

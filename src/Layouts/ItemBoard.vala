@@ -20,9 +20,6 @@
  */
 
 public class Layouts.ItemBoard : Layouts.ItemBase {
-    private Gtk.Grid motion_top_grid;
-    private Gtk.Revealer motion_top_revealer;
-
     private Gtk.Revealer checked_button_revealer;
     private Gtk.Box content_box;
 
@@ -36,7 +33,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     private Gtk.Revealer deadline_revealer;
     private Gtk.Box deadline_box;
 
-    private Widgets.LabelsSummary labels_summary;
     private Gtk.Label subtaks_label;
     private Gtk.Revealer subtaks_revealer;
     private Gtk.Revealer footer_revealer;
@@ -44,11 +40,6 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     public Gtk.Box handle_grid;
     public Adw.Bin card_widget;
     public Gtk.Box footer_box;
-    private Gtk.Popover menu_handle_popover = null;
-    private Widgets.ContextMenu.MenuItem no_date_item;
-    private Widgets.ContextMenu.MenuItem pinboard_item;
-
-    private bool _syncing_checked = false;
 
     private bool _is_loading;
     public override bool is_loading {
@@ -64,36 +55,19 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         }
     }
 
-    private bool _pin_mode = false;
-    public bool pin_mode {
-        get {
-            return _pin_mode;
-        }
-        set {
-            _pin_mode = value;
+    public bool pin_mode { get; construct; default = false; }
 
-            if (_pin_mode) {
-                card_widget.margin_end = 6;
-                card_widget.margin_top = 6;
-                handle_grid.width_request = 200;
-                hide_loading_button.margin_end = 1;
-                hide_loading_button.margin_top = 1;
-            } else {
-                card_widget.margin_end = 0;
-                card_widget.margin_top = 0;
-                handle_grid.width_request = -1;
-                hide_loading_button.margin_end = 6;
-                hide_loading_button.margin_top = 6;
-            }
-        }
+    public ItemBoard (Models.TaskRow task_row) {
+        Object (
+            item: task_row.item,
+            task_row: task_row
+        );
     }
 
-
-    public bool on_drag = false;
-
-    public ItemBoard (Objects.Item item) {
+    public ItemBoard.pinned (Objects.Item item) {
         Object (
-            item: item
+            item: item,
+            pin_mode: true
         );
     }
 
@@ -153,6 +127,8 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             yalign = 0,
             use_markup = true
         };
+        content_label.has_tooltip = true;
+        content_label.query_tooltip.connect (query_content_tooltip);
 
         hide_loading_button = new Widgets.LoadingButton.with_icon ("pin-symbolic", 16) {
             valign = Gtk.Align.CENTER,
@@ -206,6 +182,11 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             margin_end = 6,
             css_classes = { "dimmed", "caption", "transition" }
         };
+        description_label.has_tooltip = true;
+        description_label.query_tooltip.connect ((x, y, keyboard, tooltip) => {
+            tooltip.set_text (item.description.strip ());
+            return true;
+        });
 
         description_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
@@ -235,6 +216,8 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         };
         due_box.append (due_label);
         due_box.append (repeat_revealer);
+        due_box.has_tooltip = true;
+        due_box.query_tooltip.connect (query_due_tooltip);
 
         due_box_revealer = new Gtk.Revealer () {
             transition_type = Gtk.RevealerTransitionType.SLIDE_LEFT,
@@ -363,86 +346,25 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         };
 
         child = main_revealer;
-        update_request ();
 
-        Timeout.add (main_revealer.transition_duration, () => {
+        apply_pin_mode ();
+        connect_signals ();
+        show_task ();
+
+        if (task_row != null) {
             main_revealer.reveal_child = true;
-            return GLib.Source.REMOVE;
-        });
-
-        update_request ();
-
-        if (!item.pinned && !item.checked) {
-            build_drag_and_drop ();
+        } else {
+            Timeout.add (main_revealer.transition_duration, () => {
+                main_revealer.reveal_child = true;
+                return GLib.Source.REMOVE;
+            });
         }
-
-        var checked_button_gesture = new Gtk.GestureClick ();
-        checked_button.add_controller (checked_button_gesture);
-        signals_map[checked_button_gesture.pressed.connect (() => {
-            checked_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        })] = checked_button_gesture;
-
-        signals_map[checked_button.toggled.connect (() => {
-            if (!checked_button_gesture.is_active () && !_recurrency_reset && !_syncing_checked) {
-                checked_toggled (checked_button.active);
-            }
-        })] = checked_button;
-
-        var select_button_gesture = new Gtk.GestureClick ();
-        select_checkbutton.add_controller (select_button_gesture);
-        signals_map[select_button_gesture.pressed.connect (() => {
-            select_button_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-
-            if ((select_button_gesture.get_current_event_state () & Gdk.ModifierType.SHIFT_MASK) != 0) {
-                Services.EventBus.get_default ().select_range (this);
-                return;
-            }
-
-            select_checkbutton.active = !select_checkbutton.active;
-            selected_toggled (select_checkbutton.active);
-        })] = select_button_gesture;
 
         var detail_gesture_click = new Gtk.GestureClick ();
         card_widget.add_controller (detail_gesture_click);
         signals_map[detail_gesture_click.released.connect ((n_press, x, y) => {
-            var modifier = detail_gesture_click.get_current_event_state ();
-            
-            if ((modifier & Gdk.ModifierType.SHIFT_MASK) != 0 &&
-                Services.EventBus.get_default ().multi_select_active_in (this)) {
-                Services.EventBus.get_default ().select_range (this);
-                return;
-            }
-
-            if ((modifier & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) != 0 &&
-                !Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
-                Idle.add (() => {
-                    if (item.project == null) {
-                        return GLib.Source.REMOVE;
-                    }
-
-                    if (!Services.EventBus.get_default ().multi_select_enabled) {
-                        Services.EventBus.get_default ().begin_multi_select_from (this);
-                        item.project.show_multi_select = true;
-                    }
-
-                    select_checkbutton.active = !select_checkbutton.active;
-                    selected_toggled (select_checkbutton.active);
-
-                    return GLib.Source.REMOVE;
-                });
-
-                return;
-            }
-
-            if (Services.EventBus.get_default ().multi_select_active_in (this)) {
-                select_checkbutton.active = !select_checkbutton.active;
-                selected_toggled (select_checkbutton.active);
-            } else {
-                if (!on_drag) {
-                    open_detail ();
-                }
+            if (!select_with_click (detail_gesture_click.get_current_event_state ()) && !is_dragged) {
+                open_details ();
             }
         })] = detail_gesture_click;
 
@@ -451,27 +373,9 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         card_widget.add_controller (menu_handle_gesture);
         signals_map[menu_handle_gesture.pressed.connect ((n_press, x, y) => {
             if (!item.completed) {
-                build_handle_context_menu (x, y);
+                open_menu (x, y);
             }
         })] = menu_handle_gesture;
-
-        signals_map[item.reminder_added.connect (() => {
-            update_request ();
-        })] = item;
-
-        signals_map[item.reminder_deleted.connect (() => {
-            update_request ();
-        })] = item;
-
-        signals_map[item.item_added.connect (() => {
-            update_request ();
-        })] = item;
-
-        signals_map[item.updated.connect ((_item, _update_id) => {
-            if (item.id == _item.id && update_id != _update_id) {
-                update_request ();
-            }
-        })] = item;
 
         signals_map[Services.Store.instance ().item_deleted.connect ((_item) => {
             if (item.id == _item.parent_id) {
@@ -480,11 +384,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         })] = Services.Store.instance ();
 
         signals_map[Services.EventBus.get_default ().item_moved.connect ((_item, old_project_id, old_section_id, old_parent_id) => {
-            if (item.id == old_parent_id) {
-                update_request ();
-            }
-
-            if (item.id == _item.parent_id) {
+            if (item.id == old_parent_id || item.id == _item.parent_id) {
                 update_request ();
             }
         })] = Services.EventBus.get_default ();
@@ -495,69 +395,44 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             }
         })] = Services.EventBus.get_default ();
 
-        signals_map[Services.EventBus.get_default ().show_multi_select.connect ((active) => {
-            if (active && !Services.EventBus.get_default ().is_multi_select_target (this)) {
-                return;
-            }
-
-            if (active) {
-                select_revealer.reveal_child = true;
-                checked_button.sensitive = false;
-            } else {
-                select_revealer.reveal_child = false;
-                checked_button.sensitive = true;
-                select_checkbutton.active = false;
-            }
-        })] = Services.EventBus.get_default ();
-
-        signals_map[item.show_item_changed.connect (() => {
-            main_revealer.reveal_child = item.show_item;
-        })] = item;
-
-        signals_map[item.loading_change.connect (() => {
-            is_loading = item.loading;
-        })] = item;
-
-        signals_map[item.sensitive_change.connect (() => {
-            sensitive = item.sensitive;
-        })] = item;
-
-        signals_map[map.connect (flash_if_duplicated)] = this;
-
-        signals_map[Services.EventBus.get_default ().drag_items_end.connect ((project_id) => {
-            if (item.project_id == project_id) {
-                motion_top_revealer.reveal_child = false;
-            }
-        })] = Services.EventBus.get_default ();
-
         signals_map[hide_loading_button.clicked.connect (() => {
             item.update_pin (false);
         })] = hide_loading_button;
 
         signals_map[hover_ctrl.enter.connect ((x, y) => {
-            if (_pin_mode) {
+            if (pin_mode) {
                 hide_loading_revealer.reveal_child = true;
             }
         })] = hover_ctrl;
         signals_map[hover_ctrl.leave.connect (() => {
-            if (_pin_mode) {
+            if (pin_mode) {
                 hide_loading_revealer.reveal_child = false;
             }
         })] = hover_ctrl;
-
-        signals_map[Services.EventBus.get_default ().day_changed.connect (() => {
-            update_request ();
-        })] = Services.EventBus.get_default ();
-
-        signals_map[activate.connect (() => {
-            open_detail ();
-        })] = this;
     }
 
-    private void open_detail () {
+    protected override void connect_item_signals () {
+        base.connect_item_signals ();
+        item_signals[item.reminder_added.connect (update_request)] = item;
+        item_signals[item.reminder_deleted.connect (update_request)] = item;
+        item_signals[item.item_added.connect (update_request)] = item;
+    }
+
+    protected override Gtk.Revealer[] revealers () {
+        return {
+            main_revealer, motion_top_revealer, checked_button_revealer, description_revealer, due_box_revealer,
+            repeat_revealer, reminder_revealer, subtaks_revealer, deadline_revealer, footer_revealer, select_revealer
+        };
+    }
+
+    public override void open_details () {
         Services.EventBus.get_default ().open_item_from (this, item);
     }
-    
+
+    protected override void open_row () {
+        open_details ();
+    }
+
     protected override void recurrency_update_complete (GLib.DateTime next_recurrency) {
         reset_after_recurrence ();
         check_due ();
@@ -580,21 +455,14 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
             return;
         }
 
-        if (complete_timeout <= 0) {
-            Util.get_default ().set_widget_priority (item.priority, checked_button);
-            _syncing_checked = true;
-            checked_button.active = item.completed;
-            _syncing_checked = false;
-        }
+        show_checked ();
 
         content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
-        content_label.tooltip_text = item.content.strip ();
 
         // ItemType
         verify_item_type ();
 
         description_label.label = Util.get_default ().line_break_to_space (item.description);
-        description_label.tooltip_text = item.description.strip ();
         description_revealer.reveal_child = description_label.label.length > 0;
 
         update_deadline ();
@@ -608,9 +476,7 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     }
 
     private void verify_item_type () {
-        bool is_task = item.item_type == ItemType.TASK && !item.content.has_prefix ("* ");
-
-        if (is_task) {
+        if (is_task ()) {
             checked_button_revealer.reveal_child = true;
             description_label.margin_start = 30;
             footer_box.margin_start = 30;
@@ -652,546 +518,38 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
     }
 
     private void update_subtasks () {
-        subtaks_revealer.reveal_child = item.items.size > 0;
+        var subtasks = Services.Store.instance ().get_subitems (item);
+        subtaks_revealer.reveal_child = subtasks.size > 0;
         int checked = 0;
-        foreach (Objects.Item item in item.items) {
-            if (item.checked) {
+        foreach (Objects.Item subtask in subtasks) {
+            if (subtask.checked) {
                 checked++;
             }
         }
-        subtaks_label.label = "%d/%d".printf (checked, item.items.size);
+        subtaks_label.label = "%d/%d".printf (checked, subtasks.size);
     }
 
-    private void build_handle_context_menu (double x, double y) {
-        if (menu_handle_popover != null) {
-            if (item.has_due) {
-                no_date_item.visible = true;
-            } else {
-                no_date_item.visible = false;
-            }
-
-            pinboard_item.title = item.pinned ? _ ("Unpin") : _ ("Pin");
-
-            menu_handle_popover.pointing_to = { (int) x, (int) y, 1, 1 };
-            menu_handle_popover.popup ();
+    private void apply_pin_mode () {
+        if (!pin_mode) {
             return;
         }
 
-        var today_item = new Widgets.ContextMenu.MenuItem (_ ("Today"), "star-outline-thick-symbolic");
-        today_item.secondary_text = new GLib.DateTime.now_local ().format ("%a");
-
-        var tomorrow_item = new Widgets.ContextMenu.MenuItem (_ ("Tomorrow"), "today-calendar-symbolic");
-        tomorrow_item.secondary_text = new GLib.DateTime.now_local ().add_days (1).format ("%a");
-
-        pinboard_item = new Widgets.ContextMenu.MenuItem (item.pinned ? _ ("Unpin") : _ ("Pin"), "pin-symbolic");
-
-        no_date_item = new Widgets.ContextMenu.MenuItem (_ ("No Date"), "cross-large-circle-filled-symbolic");
-        no_date_item.visible = item.has_due;
-
-        var move_item = new Widgets.ContextMenu.MenuItem (_ ("Move"), "arrow3-right-symbolic");
-        var labels_item = new Widgets.ContextMenu.MenuItem (_ ("Labels"), "tag-outline-symbolic");
-
-        var add_item = new Widgets.ContextMenu.MenuItem (_ ("Add Subtask"), "plus-large-symbolic");
-        var complete_item = new Widgets.ContextMenu.MenuItem (_ ("Complete"), "check-round-outline-symbolic");
-        var edit_item = new Widgets.ContextMenu.MenuItem (_ ("Edit"), "edit-symbolic");
-        var duplicate_item = new Widgets.ContextMenu.MenuItem (_ ("Duplicate"), "tabs-stack-symbolic");
-
-        var delete_item = new Widgets.ContextMenu.MenuItem (_ ("Delete Task"), "user-trash-symbolic");
-        delete_item.add_css_class ("menu-item-danger");
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-        menu_box.append (complete_item);
-        menu_box.append (edit_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (today_item);
-        menu_box.append (tomorrow_item);
-        menu_box.append (no_date_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (pinboard_item);
-        menu_box.append (move_item);
-        menu_box.append (labels_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (add_item);
-        menu_box.append (duplicate_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (delete_item);
-
-        menu_handle_popover = new Gtk.Popover () {
-            has_arrow = false,
-            child = menu_box,
-            halign = Gtk.Align.START,
-            width_request = 250
-        };
-
-        menu_handle_popover.set_parent (this);
-        menu_handle_popover.pointing_to = { (int) x, (int) y, 1, 1 };
-        menu_handle_popover.popup ();
-
-        move_item.activate_item.connect (() => {
-            Dialogs.ProjectPicker.ProjectPicker dialog;
-            if (item.project.is_inbox_project) {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
-            } else {
-                dialog = new Dialogs.ProjectPicker.ProjectPicker.for_source (item.source);
-            }
-
-            dialog.project = item.project;
-            dialog.show_sections = true;
-            dialog.current_section_id = item.section_id;
-            dialog.present (this);
-
-            dialog.destination_selected.connect ((project, section_id) => {
-                move (project, section_id);
-            });
-        });
-
-        labels_item.activate_item.connect (() => {
-            var dialog = new Dialogs.LabelPicker (LabelPickerType.FILTER_AND_CREATE) {
-                button_text = _("Apply")
-            };
-
-            dialog.add_labels (item.source);
-            dialog.labels = item.labels;
-
-            dialog.labels_changed.connect ((labels) => {
-                item.update_labels (labels);
-            });
-
-            dialog.present (this);
-        });
-
-        today_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ()));
-        });
-
-        tomorrow_item.activate_item.connect (() => {
-            update_date (Utils.Datetime.get_date_only (new DateTime.now_local ().add_days (1)));
-        });
-
-        pinboard_item.activate_item.connect (() => {
-            item.update_pin (!item.pinned);
-        });
-
-        no_date_item.activate_item.connect (() => {
-            update_date (null);
-        });
-
-        complete_item.activate_item.connect (() => {
-            checked_button.active = !checked_button.active;
-            checked_toggled (checked_button.active);
-        });
-
-        edit_item.activate_item.connect (() => {
-            open_detail ();
-        });
-
-        delete_item.activate_item.connect (() => {
-            delete_request ();
-        });
-
-        add_item.activate_item.connect (() => {
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-        });
-
-        duplicate_item.clicked.connect (() => {
-            Util.get_default ().duplicate_item.begin (item, item.project_id, item.section_id, item.parent_id);
-        });
-    }
-
-    private void build_drag_and_drop () {
-        // Drop Motion
-        build_drop_motion ();
-
-        // Drag Souyrce
-        build_drag_source ();
-
-        // Drop
-        build_drop_target ();
-
-        // Drop Magic Button
-        build_drop_magic_button_target ();
-
-        // Drop Order
-        build_drop_order_target ();
-    }
-
-    private void build_drop_motion () {
-        var drop_motion_ctrl = new Gtk.DropControllerMotion ();
-        add_controller (drop_motion_ctrl);
-
-        signals_map[drop_motion_ctrl.enter.connect ((x, y) => {
-            var drop = drop_motion_ctrl.get_drop ();
-            GLib.Value value = Value (typeof (Gtk.Widget));
-
-            try {
-                drop.drag.content.get_value (ref value);
-
-                if (!ViewWindow.same_window (this, value)) {
-                    return;
-                }
-
-                if (value.dup_object () is Layouts.ItemBoard) {
-                    var picked_widget = (Layouts.ItemBoard) value;
-
-                    if (picked_widget.item.id == item.parent_id) {
-                        return;
-                    }
-
-                    motion_top_grid.height_request = picked_widget.card_widget.get_height ();
-                    motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
-                } else if (value.dup_object () is Widgets.MagicButton) {
-                    motion_top_grid.height_request = 32;
-                    motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
-                }
-            } catch (Error e) {
-                debug (e.message);
-            }
-        })] = drop_motion_ctrl;
-
-        signals_map[drop_motion_ctrl.leave.connect (() => {
-            motion_top_revealer.reveal_child = false;
-        })] = drop_motion_ctrl;
-    }
-
-    private void build_drag_source () {
-        var drag_source = new Gtk.DragSource ();
-        drag_source.set_actions (Gdk.DragAction.MOVE);
-        card_widget.add_controller (drag_source);
-
-        signals_map[drag_source.prepare.connect ((source, x, y) => {
-            return new Gdk.ContentProvider.for_value (this);
-        })] = drag_source;
-
-        signals_map[drag_source.drag_begin.connect ((source, drag) => {
-            var paintable = new Gtk.WidgetPaintable (card_widget);
-            source.set_icon (paintable, 0, 0);
-            drag_begin ();
-        })] = drag_source;
-
-        signals_map[drag_source.drag_end.connect ((source, drag, delete_data) => {
-            drag_end ();
-        })] = drag_source;
-
-        signals_map[drag_source.drag_cancel.connect ((source, drag, reason) => {
-            drag_end ();
-            return false;
-        })] = drag_source;
-    }
-
-    private void build_drop_target () {
-        var drop_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
-        card_widget.add_controller (drop_target);
-
-        signals_map[drop_target.accept.connect ((drop) => {
-            if (item.project.is_deck) {
-                return false;
-            }
-
-            GLib.Value value = Value (typeof (Gtk.Widget));
-
-            try {
-                drop.drag.content.get_value (ref value);
-            } catch (Error e) {
-                debug (e.message);
-            }
-
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            if (value.dup_object () is Layouts.ItemBoard) {
-                var picked_widget = (Layouts.ItemBoard) value;
-                if (picked_widget.item.id != item.parent_id) {
-                    return true;
-                }
-            }
-
-            return false;
-        })] = drop_target;
-
-        signals_map[drop_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var picked_widget = (Layouts.ItemBase) value;
-            var target_widget = this;
-
-            var picked_item = picked_widget.item;
-            var target_item = target_widget.item;
-
-            Services.EventBus.get_default ().drag_items_end (item.project_id);
-
-            if (picked_widget == target_widget || target_widget == null) {
-                return false;
-            }
-
-            string old_parent_id = picked_item.parent_id;
-            string old_project_id = picked_item.project_id;
-            string old_section_id = picked_item.section_id;
-
-            picked_item.section_id = "";
-            picked_item.parent_id = target_item.id;
-
-            if (picked_item.project.source_type == SourceType.LOCAL) {
-                Services.Store.instance ().update_item (picked_item);
-                Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-            } else if (picked_item.project.source_type == SourceType.TODOIST) {
-                Services.Todoist.get_default ().move_item.begin (picked_item, "parent_id", picked_item.parent_id, (obj, res) => {
-                    if (Services.Todoist.get_default ().move_item.end (res).status) {
-                        Services.Store.instance ().update_item (picked_widget.item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            } else if (picked_item.project.source_type == SourceType.GOOGLE_TASKS) {
-                Utils.TaskUtils.google_make_subtask.begin (picked_item, target_item, old_parent_id, old_section_id, (obj, res) => {
-                    if (Utils.TaskUtils.google_make_subtask.end (res)) {
-                        Services.Store.instance ().update_item (picked_item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            } else if (picked_item.project.source_type == SourceType.CALDAV) {
-                var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_item.project.source);
-                caldav_client.add_item.begin (picked_item, true, (obj, res) => {
-                    if (caldav_client.add_item.end (res).status) {
-                        Services.Store.instance ().update_item (picked_widget.item);
-                        Services.EventBus.get_default ().item_moved (picked_item, old_project_id, old_section_id, old_parent_id);
-                    }
-                });
-            }
-
-            return true;
-        })] = drop_target;
-    }
-
-    private void build_drop_magic_button_target () {
-        var drop_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        card_widget.add_controller (drop_magic_button_target);
-        ViewWindow.accept_same_window (drop_magic_button_target);
-
-        signals_map[drop_magic_button_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var dialog = new Dialogs.QuickAdd ();
-            dialog.for_base_object (item);
-            dialog.present (this);
-
-            return true;
-        })] = drop_magic_button_target;
-
-        var drop_order_magic_button_target = new Gtk.DropTarget (typeof (Widgets.MagicButton), Gdk.DragAction.MOVE);
-        motion_top_grid.add_controller (drop_order_magic_button_target);
-        ViewWindow.accept_same_window (drop_order_magic_button_target);
-        signals_map[drop_order_magic_button_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var dialog = new Dialogs.QuickAdd () {
-                position = get_index ()
-            };
-
-            if (item.section_id != "") {
-                dialog.for_base_object (item.section);
-            } else {
-                dialog.for_base_object (item.project);
-            }
-
-            dialog.present (this);
-
-            return true;
-        })] = drop_order_magic_button_target;
-    }
-
-    private void build_drop_order_target () {
-        var drop_order_target = new Gtk.DropTarget (typeof (Layouts.ItemBoard), Gdk.DragAction.MOVE);
-        motion_top_grid.add_controller (drop_order_target);
-        ViewWindow.accept_same_window (drop_order_target);
-        signals_map[drop_order_target.drop.connect ((value, x, y) => {
-            if (!ViewWindow.same_window (this, value)) {
-                return false;
-            }
-
-            var picked_widget = (Layouts.ItemBoard) value;
-            var target_widget = this;
-
-            picked_widget.drag_end ();
-            target_widget.drag_end ();
-
-            Services.EventBus.get_default ().drag_items_end (item.project_id);
-
-            if (picked_widget == target_widget || target_widget == null) {
-                return false;
-            }
-
-            if (item.project.sort_order != 0) {
-                item.project.sort_order = 0;
-                Services.EventBus.get_default ().send_toast (
-                    Util.get_default ().create_toast (_ ("Order changed to 'Custom sort order'"))
-                );
-                item.project.update_local ();
-            }
-
-            string old_project_id = picked_widget.item.project_id;
-            string old_section_id = picked_widget.item.section_id;
-            string old_parent_id = picked_widget.item.parent_id;
-
-            if (picked_widget.item.project_id != target_widget.item.project_id ||
-                picked_widget.item.section_id != target_widget.item.section_id ||
-                picked_widget.item.parent_id != target_widget.item.parent_id) {
-
-                if (picked_widget.item.project_id != target_widget.item.project_id) {
-                    picked_widget.item.project_id = target_widget.item.project_id;
-                }
-
-                if (picked_widget.item.section_id != target_widget.item.section_id) {
-                    picked_widget.item.section_id = target_widget.item.section_id;
-                }
-
-                if (picked_widget.item.parent_id != target_widget.item.parent_id) {
-                    picked_widget.item.parent_id = target_widget.item.parent_id;
-                }
-
-                if (picked_widget.item.project.source_type == SourceType.TODOIST) {
-                    string move_id = picked_widget.item.project_id;
-                    string move_type = "project_id";
-
-                    if (picked_widget.item.section_id != "") {
-                        move_id = picked_widget.item.section_id;
-                        move_type = "section_id";
-                    }
-
-                    if (picked_widget.item.has_parent) {
-                        move_id = picked_widget.item.parent_id;
-                        move_type = "parent_id";
-                    }
-
-                    Services.Todoist.get_default ().move_item.begin (picked_widget.item, move_type, move_id, (obj, res) => {
-                        if (Services.Todoist.get_default ().move_item.end (res).status) {
-                            Services.Store.instance ().update_item (picked_widget.item);
-                        }
-                    });
-                } else if (picked_widget.item.project.source_type == SourceType.CALDAV) {
-                    if (picked_widget.item.project.is_deck) {
-                        picked_widget.item.move_deck.begin (old_section_id, (obj, res) => {
-                            picked_widget.item.move_deck.end (res);
-                        });
-                    } else {
-                        var source_list = (Gtk.ListBox) picked_widget.parent;
-                        source_list.remove (picked_widget);
-
-                        var target_list = (Gtk.ListBox) target_widget.parent;
-                        int new_index = target_widget.get_index ();
-
-                        target_list.insert (picked_widget, new_index);
-
-                        var caldav_client = Services.CalDAV.Core.get_default ().get_client (picked_widget.item.project.source);
-                        caldav_client.add_item.begin (picked_widget.item, true, (obj, res) => {
-                            if (caldav_client.add_item.end (res).status) {
-                                Services.Store.instance ().update_item (picked_widget.item);
-                                Utils.TaskUtils.update_single_item_order (target_list, picked_widget, new_index);
-                            }
-                        });
-                        Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-                        return true;
-                    }
-                } else if (picked_widget.item.project.source_type == SourceType.LOCAL) {
-                    Services.Store.instance ().update_item (picked_widget.item);
-                }
-            }
-
-            var source_list = (Gtk.ListBox) picked_widget.parent;
-            source_list.remove (picked_widget);
-
-            var target_list = (Gtk.ListBox) target_widget.parent;
-            int new_index = target_widget.get_index ();
-
-            target_list.insert (picked_widget, new_index);
-            Services.EventBus.get_default ().update_inserted_item_map (picked_widget, old_section_id, old_parent_id);
-
-            Utils.TaskUtils.update_single_item_order (
-                target_list, picked_widget, new_index, old_project_id, old_section_id, old_parent_id
-            );
-
-            // Update counters for source and target sections
-            if (old_section_id != picked_widget.item.section_id) {
-                var source_section = Services.Store.instance ().get_section (old_section_id);
-                if (source_section != null) {
-                    source_section.update_count ();
-                }
-                
-                var target_section = Services.Store.instance ().get_section (picked_widget.item.section_id);
-                if (target_section != null) {
-                    target_section.update_count ();
-                }
-            }
-
-            picked_widget.item.project.count_update ();
-
-            return true;
-        })] = drop_order_target;
+        card_widget.margin_end = 6;
+        card_widget.margin_top = 6;
+        handle_grid.width_request = 200;
+        hide_loading_button.margin_end = 1;
+        hide_loading_button.margin_top = 1;
+        disable_drag_and_drop ();
     }
 
     protected override GLib.DateTime completed_shown (GLib.DateTime completed) {
         return Utils.Datetime.get_date_only (completed);
     }
 
-    protected override Gtk.Widget frame {
+    public override Gtk.Widget frame {
         get {
             return card_widget;
         }
-    }
-
-    public void drag_begin () {
-        card_widget.add_css_class ("drop-begin");
-        on_drag = true;
-        main_revealer.reveal_child = false;
-    }
-
-    public void drag_end () {
-        card_widget.remove_css_class ("drop-begin");
-        on_drag = false;
-        main_revealer.reveal_child = item.show_item;
-    }
-
-    public void update_date (GLib.DateTime ? date) {
-        item.update_date (date);
-    }
-
-    public override void open_details () {
-        open_detail ();
-    }
-
-    public override void toggle_selected () {
-        select_checkbutton.active = !select_checkbutton.active;
-        selected_toggled (select_checkbutton.active);
-    }
-
-    public override void toggle_checked () {
-        if (checked_button.sensitive) {
-            checked_button.active = !checked_button.active;
-        }
-    }
-
-    public override void select_in_multi_select () {
-        if (!select_checkbutton.active) {
-            select_checkbutton.active = true;
-            selected_toggled (true);
-        }
-    }
-
-    public override void hide_destroy () {
-        main_revealer.reveal_child = false;
-        clean_up ();
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
     }
 
     public void hide_widget () {
@@ -1204,13 +562,5 @@ public class Layouts.ItemBoard : Layouts.ItemBase {
         } else {
             hide_loading_revealer.reveal_child = loading;
         }
-    }
-
-    public override void clean_up () {
-        foreach (var entry in signals_map.entries) {
-            entry.value.disconnect (entry.key);
-        }
-
-        signals_map.clear ();
     }
 }

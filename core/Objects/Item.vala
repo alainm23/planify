@@ -208,6 +208,24 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    private string completed_day_source = "";
+    private int64 completed_day_cache = 0;
+    public int64 completed_day {
+        get {
+            if (completed_at != completed_day_source) {
+                completed_day_source = completed_at;
+                completed_day_cache = 0;
+
+                var completed = completed_at == "" ? null : Utils.Datetime.get_date_from_string (completed_at);
+                if (completed != null) {
+                    completed_day_cache = Utils.Datetime.get_date_only (completed).to_unix ();
+                }
+            }
+
+            return completed_day_cache;
+        }
+    }
+
     GLib.DateTime _completed_date;
     public GLib.DateTime completed_date {
         get {
@@ -503,8 +521,6 @@ public class Objects.Item : Objects.BaseObject {
     public signal void reminder_deleted (Objects.Reminder reminder);
     public signal void show_item_changed ();
     public signal void collapsed_change ();
-    public signal void attachment_added (Objects.Attachment attachment);
-    public signal void attachment_deleted (Objects.Attachment attachment);
     public signal void pin_updated ();
 
     public Item.from_json (Json.Node node) {
@@ -743,7 +759,11 @@ public class Objects.Item : Objects.BaseObject {
         var due_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DUE_PROPERTY);
         bool has_start_time = start_time != null && !start_time.is_null_time ();
         bool has_due_time = due_time != null && !due_time.is_null_time ();
-        bool due_is_deadline = has_due_time &&
+        // Apple Reminders writes the same value in both, for a task that only has a date.
+        bool same_start_and_due = has_start_time && has_due_time &&
+            start_time.is_date () == due_time.is_date () &&
+            Utils.Datetime.ical_to_date_time_local (start_time).equal (Utils.Datetime.ical_to_date_time_local (due_time));
+        bool due_is_deadline = has_due_time && !same_start_and_due &&
             (has_start_time || find_x_property (ical_vtodo, DUE_IS_DEADLINE_PROPERTY) != null);
 
         string date_value = "";
@@ -2542,7 +2562,6 @@ public class Objects.Item : Objects.BaseObject {
 
         Services.Store.instance ().move_item (this, old_project_id, old_section_id, old_parent_id);
         Services.EventBus.get_default ().item_moved (this, old_project_id, old_section_id, old_parent_id);
-        Services.EventBus.get_default ().drag_n_drop_active (old_project_id, false);
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
@@ -2799,7 +2818,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // Moves the card to the stack of its current section. The caller sets section_id first.
-    public async void move_deck (string old_section_id) {
+    private async void move_deck (string old_section_id) {
         var response = yield Services.Deck.Core.get_default ().move_card (this);
         if (response.status) {
             Services.Store.instance ().move_item (this, project_id, old_section_id, "");

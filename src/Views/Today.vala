@@ -28,37 +28,19 @@ public class Views.Today : Adw.Bin {
     private Widgets.EventsList event_list;
     private Gtk.Revealer event_list_revealer;
     #endif
-    private Gtk.ListBox listbox;
-    private Gtk.Revealer today_revealer;
-    private Gtk.ListBox overdue_listbox;
-    private Gtk.Revealer overdue_revealer;
-    private Gtk.Grid listbox_grid;
-    private Gtk.ScrolledWindow scrolled_window;
-    private Gtk.Stack listbox_placeholder_stack;
+    private Widgets.TaskPage page;
+    private Models.TaskList tasks;
+    private Gtk.Box overdue_header;
+    private Gtk.Box today_header;
+    private Gtk.Box completed_header;
+    private Gee.ArrayList<Objects.Item> overdue_items = new Gee.ArrayList<Objects.Item> ();
+    private bool has_tasks = false;
     private Gtk.Revealer indicator_revealer;
     private Widgets.ContextMenu.MenuCheckPicker priority_filter;
     private Widgets.ContextMenu.MenuCheckPicker assignment_filter;
-    private Gtk.ListBox completed_listbox;
-    private Gtk.Revealer completed_revealer;
     private Widgets.ContextMenu.MenuSwitch show_completed_item;
 
-    public Gee.HashMap<string, Layouts.ItemRow> overdue_items = new Gee.HashMap<string, Layouts.ItemRow> ();
-    public Gee.HashMap<string, Layouts.ItemRow> items = new Gee.HashMap<string, Layouts.ItemRow> ();
-    public Gee.HashMap<string, Layouts.ItemRow> completed_items = new Gee.HashMap<string, Layouts.ItemRow> ();
-
     public GLib.DateTime date { get; set; default = new GLib.DateTime.now_local (); }
-
-    private bool overdue_has_children {
-        get {
-            return overdue_items.size > 0;
-        }
-    }
-
-    private bool today_has_children {
-        get {
-            return items.size > 0;
-        }
-    }
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
@@ -143,183 +125,31 @@ public class Views.Today : Adw.Bin {
         filters.flowbox.margin_end = 12;
         filters.flowbox.margin_bottom = 3;
 
-        var overdue_label = new Gtk.Label (_("Overdue")) {
-            halign = Gtk.Align.START,
-            valign = Gtk.Align.CENTER,
-            hexpand = true
-        };
-
-        overdue_label.add_css_class ("font-bold");
-
         reschedule_button = new Widgets.ScheduleButton (_("Reschedule")) {
             visible_clear_button = false,
             visible_no_date = true
         };
 
-        var overdue_header = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
-        overdue_header.append (overdue_label);
-        overdue_header.append (reschedule_button);
+        overdue_header = build_header (_("Overdue"), 0, reschedule_button);
+        today_header = build_header (_("Today"), 24);
+        completed_header = build_header (_("Completed"), 24);
 
-        var overdue_header_box = new Widgets.ViewTitle.section (overdue_header);
-
-        overdue_listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            activate_on_single_click = true,
-            selection_mode = Gtk.SelectionMode.SINGLE,
-            hexpand = true,
-            css_classes = { "listbox-background" },
-            margin_end = 24
+        tasks = new Models.TaskList (fill_tasks);
+        page = new Widgets.TaskPage (tasks, false) {
+            drag_enabled = false
         };
-        overdue_listbox.set_sort_func (set_sort_func);
-
-        var overdue_listbox_grid = new Gtk.Grid () {
-            margin_top = 6
-        };
-
-        overdue_listbox_grid.attach (overdue_listbox, 0, 0);
-
-        var overdue_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            margin_top = 12
-        };
-
-        overdue_box.append (overdue_header_box);
-        overdue_box.append (overdue_listbox_grid);
-
-        overdue_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = overdue_box
-        };
-
-        var today_label = new Gtk.Label (_("Today")) {
-            halign = Gtk.Align.START,
-            valign = Gtk.Align.CENTER,
-            hexpand = true
-        };
-
-        today_label.add_css_class ("font-bold");
-
-        var today_header_box = new Widgets.ViewTitle.section (today_label, 6) {
-            margin_top = 24
-        };
-
-        today_revealer = new Gtk.Revealer () {
-            transition_type = SLIDE_DOWN,
-            child = today_header_box
-        };
-
-        listbox = new Gtk.ListBox () {
-            valign = Gtk.Align.START,
-            activate_on_single_click = true,
-            selection_mode = Gtk.SelectionMode.SINGLE,
-            hexpand = true,
-            css_classes = { "listbox-background" }
-        };
-        listbox.set_sort_func (set_sort_func);
-
-        listbox_grid = new Gtk.Grid () {
-            margin_top = 6,
-            margin_start = 3,
-            margin_end = 24
-        };
-
-        listbox_grid.attach (listbox, 0, 0);
-
-        var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            hexpand = true,
-            vexpand = true
-        };
-
-        content.append (overdue_revealer);
-        content.append (today_revealer);
-        content.append (listbox_grid);
-
-        var completed_title = new Gtk.Label (_("Completed")) {
-            halign = START,
-            valign = CENTER,
-            hexpand = true,
-            css_classes = { "font-bold" }
-        };
-
-        var completed_header_box = new Widgets.ViewTitle.section (completed_title, 6) {
-            margin_top = 24
-        };
-
-        completed_listbox = new Gtk.ListBox () {
-            valign = START,
-            activate_on_single_click = true,
-            selection_mode = SINGLE,
-            hexpand = true,
-            css_classes = { "listbox-background" },
-            margin_end = 24
-        };
-
-        var completed_listbox_grid = new Gtk.Grid () {
-            margin_top = 6,
-            margin_start = 3
-        };
-        completed_listbox_grid.attach (completed_listbox, 0, 0);
-
-        var completed_content = new Gtk.Box (VERTICAL, 0);
-        completed_content.append (completed_header_box);
-        completed_content.append (completed_listbox_grid);
-
-        completed_revealer = new Gtk.Revealer () {
-            transition_type = SLIDE_DOWN,
-            child = completed_content
-        };
-
-        content.append (completed_revealer);
-
-
-
-        var listbox_placeholder = new Adw.StatusPage ();
-        listbox_placeholder.icon_name = "check-round-outline-symbolic";
-        listbox_placeholder.title = _("Add Some Tasks");
-        listbox_placeholder.description = _("Press 'a' to create a new task");
-
-        listbox_placeholder_stack = new Gtk.Stack () {
-            vexpand = true,
-            hexpand = true,
-            transition_type = CROSSFADE,
-            vhomogeneous = false,
-            hhomogeneous = false
-        };
-
-        listbox_placeholder_stack.add_named (content, "listbox");
-        listbox_placeholder_stack.add_named (listbox_placeholder, "placeholder");
-
-        var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            hexpand = true,
-            vexpand = true
-        };
-
-        content_box.append (title_box);
+        page.header.append (title_box);
         #if WITH_EVOLUTION
-        content_box.append (event_list_revealer);
+        page.header.append (event_list_revealer);
         #endif
-        content_box.append (filters);
-        content_box.append (listbox_placeholder_stack);
-
-        var content_clamp = new Adw.Clamp () {
-            maximum_size = 864,
-            tightening_threshold = 600,
-            margin_bottom = 64,
-            child = content_box
-        };
-
-        scrolled_window = new Gtk.ScrolledWindow () {
-            hscrollbar_policy = Gtk.PolicyType.NEVER,
-            hexpand = true,
-            vexpand = true,
-            child = content_clamp
-        };
+        page.header.append (filters);
 
         var magic_button = new Widgets.MagicButton ();
 
         var content_overlay = new Gtk.Overlay () {
             hexpand = true,
             vexpand = true,
-            child = scrolled_window
+            child = page
         };
         content_overlay.add_overlay (magic_button);
 
@@ -330,58 +160,18 @@ public class Views.Today : Adw.Bin {
 
         child = toolbar_view;
         update_today_label ();
-        add_today_items ();
-
-        Timeout.add (listbox_placeholder_stack.transition_duration, () => {
-            check_placeholder ();
-            return GLib.Source.REMOVE;
-        });
+        update_placeholder ();
 
         signal_map[Services.EventBus.get_default ().day_changed.connect (() => {
             date = new GLib.DateTime.now_local ();
             update_today_label ();
-            add_today_items ();
+            tasks.queue_refresh ();
             #if WITH_EVOLUTION
             event_list.refresh (date);
             #endif
         })] = Services.EventBus.get_default ();
 
-        signal_map[Services.Store.instance ().item_added.connect (valid_add_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_deleted.connect (valid_delete_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_updated.connect (valid_update_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_archived.connect (valid_delete_item)] = Services.Store.instance ();
-        signal_map[Services.Store.instance ().item_unarchived.connect (valid_add_item)] = Services.Store.instance ();
-
-        signal_map[Services.EventBus.get_default ().item_moved.connect ((item, old_project_id, old_section_id, old_parent_id) => {
-            if (items.has_key (item.id)) {
-                if (!Services.Store.instance ().valid_item_by_date (item, date, false)) {
-                    items[item.id].hide_destroy ();
-                    items.unset (item.id);
-                }
-            }
-
-            if (overdue_items.has_key (item.id)) {
-                if (!Services.Store.instance ().valid_item_by_overdue (item, date, false)) {
-                    overdue_items[item.id].hide_destroy ();
-                    overdue_items.unset (item.id);
-                }
-            }
-
-            if (!items.has_key (item.id) &&
-                Services.Store.instance ().valid_item_by_date (item, date, false)) {
-                add_item (item);
-            }
-
-            if (!overdue_items.has_key (item.id) &&
-                Services.Store.instance ().valid_item_by_overdue (item, date, false)) {
-                add_overdue_item (item);
-            }
-
-            update_headers ();
-            check_placeholder ();
-            listbox.invalidate_filter ();
-            overdue_listbox.invalidate_filter ();
-        })] = Services.EventBus.get_default ();
+        signal_map[tasks.refreshed.connect (update_placeholder)] = tasks;
 
         signal_map[magic_button.clicked.connect (() => {
             prepare_new_item ();
@@ -394,111 +184,11 @@ public class Views.Today : Adw.Bin {
         #endif
 
         signal_map[Services.Settings.get_default ().settings.changed["today-sort-order"].connect (() => {
-            listbox.invalidate_sort ();
-            overdue_listbox.invalidate_sort ();
+            page.refresh_from_top ();
         })] = Services.Settings.get_default ().settings;
 
-        listbox.set_filter_func ((row) => {
-            var item = ((Layouts.ItemRow) row).item;
-
-            if (Objects.Filters.Today.get_default ().filters.size <= 0) {
-                return true;
-            }
-
-            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
-                return false;
-            }
-
-            // Check assignment filters (AND logic - must pass if any are enabled)
-            bool has_assignment_filter = false;
-            bool passes_assignment_filter = false;
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.ASSIGNMENT) {
-                    has_assignment_filter = true;
-                    if (filter.value == "me") {
-                        passes_assignment_filter = passes_assignment_filter || is_item_assigned_to_me (item);
-                    } else if (filter.value == "none") {
-                        passes_assignment_filter = passes_assignment_filter || is_item_not_assigned (item);
-                    }
-                }
-            }
-
-            if (has_assignment_filter && !passes_assignment_filter) {
-                return false;
-            }
-
-            // Check priority and label filters (OR logic among themselves)
-            bool has_other_filters = false;
-            bool passes_other_filters = false;
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.PRIORITY) {
-                    has_other_filters = true;
-                    passes_other_filters = passes_other_filters || item.priority == int.parse (filter.value);
-                } else if (filter.filter_type == FilterItemType.LABEL) {
-                    has_other_filters = true;
-                    passes_other_filters = passes_other_filters || item.has_label (filter.value);
-                }
-            }
-
-            if (has_other_filters) {
-                return passes_other_filters;
-            }
-
-            return true;
-        });
-
-        overdue_listbox.set_filter_func ((row) => {
-            var item = ((Layouts.ItemRow) row).item;
-
-            if (Objects.Filters.Today.get_default ().filters.size <= 0) {
-                return true;
-            }
-
-            if (Utils.TaskUtils.has_excluded_label (item, Objects.Filters.Today.get_default ().filters)) {
-                return false;
-            }
-
-            // Check assignment filters (AND logic - must pass if any are enabled)
-            bool has_assignment_filter = false;
-            bool passes_assignment_filter = false;
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.ASSIGNMENT) {
-                    has_assignment_filter = true;
-                    if (filter.value == "me") {
-                        passes_assignment_filter = passes_assignment_filter || is_item_assigned_to_me (item);
-                    } else if (filter.value == "none") {
-                        passes_assignment_filter = passes_assignment_filter || is_item_not_assigned (item);
-                    }
-                }
-            }
-
-            if (has_assignment_filter && !passes_assignment_filter) {
-                return false;
-            }
-
-            // Check priority and label filters (OR logic among themselves)
-            bool has_other_filters = false;
-            bool passes_other_filters = false;
-            foreach (Objects.Filters.FilterItem filter in Objects.Filters.Today.get_default ().filters.values) {
-                if (filter.filter_type == FilterItemType.PRIORITY) {
-                    has_other_filters = true;
-                    passes_other_filters = passes_other_filters || item.priority == int.parse (filter.value);
-                } else if (filter.filter_type == FilterItemType.LABEL) {
-                    has_other_filters = true;
-                    passes_other_filters = passes_other_filters || item.has_label (filter.value);
-                }
-            }
-
-            if (has_other_filters) {
-                return passes_other_filters;
-            }
-
-            return true;
-        });
-
         signal_map[Objects.Filters.Today.get_default ().filter_added.connect (() => {
-            listbox.invalidate_filter ();
-            overdue_listbox.invalidate_filter ();
+            page.refresh_from_top ();
         })] = Objects.Filters.Today.get_default ();
 
         signal_map[Objects.Filters.Today.get_default ().filter_removed.connect ((filter) => {
@@ -506,27 +196,24 @@ public class Views.Today : Adw.Bin {
                 assignment_filter.unchecked (filter);
             }
 
-            listbox.invalidate_filter ();
-            overdue_listbox.invalidate_filter ();
+            page.refresh_from_top ();
         })] = Objects.Filters.Today.get_default ();
 
         signal_map[Objects.Filters.Today.get_default ().filter_updated.connect (() => {
-            listbox.invalidate_filter ();
-            overdue_listbox.invalidate_filter ();
+            page.refresh_from_top ();
         })] = Objects.Filters.Today.get_default ();
 
         signal_map[reschedule_button.duedate_changed.connect (() => {
-            foreach (unowned Gtk.Widget child in Util.get_default ().get_children (overdue_listbox)) {
-                var item = ((Layouts.ItemRow) child).item;
+            foreach (Objects.Item item in overdue_items.to_array ()) {
                 var new_due = item.due.duplicate ();
                 new_due.datetime = reschedule_button.duedate.datetime;
-                ((Layouts.ItemRow) child).update_due (new_due);
+                item.update_due (new_due);
             }
         })] = reschedule_button;
 
-        signal_map[scrolled_window.vadjustment.value_changed.connect (() => {
-            headerbar.revealer_title_box (scrolled_window.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
-        })] = scrolled_window.vadjustment;
+        signal_map[page.vadjustment.value_changed.connect (() => {
+            headerbar.revealer_title_box (page.vadjustment.value >= Constants.HEADERBAR_TITLE_SCROLL_THRESHOLD);
+        })] = page.vadjustment;
 
         signal_map[Services.EventBus.get_default ().dim_content.connect ((active) => {
             if (active && !Services.EventBus.get_default ().is_dim_target (this)) {
@@ -534,8 +221,9 @@ public class Views.Today : Adw.Bin {
             }
 
             title_box.sensitive = !active;
-            today_header_box.sensitive = !active;
-            overdue_header_box.sensitive = !active;
+            overdue_header.sensitive = !active;
+            today_header.sensitive = !active;
+            completed_header.sensitive = !active;
 
             #if WITH_EVOLUTION
             event_list.sensitive = !active;
@@ -543,223 +231,94 @@ public class Views.Today : Adw.Bin {
         })] = Services.EventBus.get_default ();
     }
 
-    private void check_placeholder () {
-        bool has_completed = show_completed_item != null && show_completed_item.active && completed_items.size > 0;
-        if (overdue_has_children || today_has_children || has_completed) {
-            listbox_placeholder_stack.visible_child_name = "listbox";
-        } else {
-            listbox_placeholder_stack.visible_child_name = "placeholder";
+    private static Gtk.Box build_header (string title, int margin_top, Gtk.Widget? button = null) {
+        var title_row = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
+        title_row.append (new Gtk.Label (title) {
+            halign = Gtk.Align.START,
+            valign = Gtk.Align.CENTER,
+            hexpand = true,
+            css_classes = { "font-bold" }
+        });
+
+        if (button != null) {
+            title_row.append (button);
         }
 
-        listbox.invalidate_sort ();
-        overdue_listbox.invalidate_sort ();
+        return new Widgets.ViewTitle.section (title_row, button != null ? 0 : 6) {
+            margin_top = margin_top,
+            margin_bottom = 6
+        };
     }
 
-    private void add_today_items () {
-        overdue_items.clear ();
+    private void fill_tasks (Models.TaskList list) {
+        var today_items = new Gee.ArrayList<Objects.Item> ();
+        var completed_items = new Gee.ArrayList<Objects.Item> ();
+        overdue_items = new Gee.ArrayList<Objects.Item> ();
 
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (overdue_listbox)) {
-            overdue_listbox.remove (child);
-        }
-
-        foreach (Objects.Item item in Services.Store.instance ().get_items_by_overdue_view (false)) {
-            add_overdue_item (item);
-        }
-
-        items.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            listbox.remove (child);
-        }
-
-        foreach (Objects.Item item in Services.Store.instance ().get_items_by_date (date, false)) {
-            add_item (item);
-        }
-
+        int today = Utils.Datetime.calendar_day (date);
         foreach (Objects.Item item in Services.Store.instance ().items) {
-            if (!item.checked && !item.was_archived () && item.has_deadline) {
-                var deadline_date = Utils.Datetime.get_date_only (item.deadline_datetime);
+            int due = item.has_due ? Utils.Datetime.calendar_day (item.due.datetime) : 0;
+            int deadline = item.has_deadline ? Utils.Datetime.calendar_day (item.deadline_datetime) : 0;
+            bool is_overdue = (due != 0 && due < today) || (deadline != 0 && deadline < today);
 
-                if (Utils.Datetime.is_today (deadline_date) && !items.has_key (item.id)) {
-                    add_item (item);
-                } else if (Utils.Datetime.is_overdue (deadline_date) && !overdue_items.has_key (item.id)) {
-                    add_overdue_item (item);
-                }
+            if ((!is_overdue && due != today && deadline != today) || (item.checked && due != today) ||
+                item.is_trash || item.was_archived ()) {
+                continue;
+            }
+
+            if (item.checked) {
+                completed_items.add (item);
+                continue;
+            }
+
+            if (is_overdue) {
+                overdue_items.add (item);
+            }
+
+            if (due == today || deadline == today) {
+                today_items.add (item);
             }
         }
 
-        completed_items.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (completed_listbox)) {
-            completed_listbox.remove (child);
+        if (!show_completed_item.active) {
+            completed_items.clear ();
         }
 
-        completed_revealer.reveal_child = false;
+        has_tasks = overdue_items.size + today_items.size + completed_items.size > 0;
 
-        foreach (Objects.Item item in Services.Store.instance ().get_items_by_date (date, true)) {
-            add_completed_item (item);
+        if (overdue_items.size > 0) {
+            list.add_header (overdue_header);
+            add_filtered (list, overdue_items);
+
+            if (today_items.size > 0) {
+                list.add_header (today_header);
+            }
         }
 
-        update_headers ();
+        add_filtered (list, today_items);
+
+        if (completed_items.size > 0) {
+            list.add_header (completed_header);
+            list.add_tasks (completed_items);
+        }
     }
 
-    private void add_completed_item (Objects.Item item) {
-        completed_items[item.id] = new Layouts.ItemRow (item);
-        completed_items[item.id].disable_drag_and_drop ();
-        completed_listbox.append (completed_items[item.id]);
+    private void add_filtered (Models.TaskList list, Gee.ArrayList<Objects.Item> items) {
+        var sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("today-sort-order"));
 
-        if (show_completed_item != null && show_completed_item.active) {
-            completed_revealer.reveal_child = true;
+        var shown = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item item in items) {
+            if (Objects.Filters.FilterItem.matches (item, Objects.Filters.Today.get_default ().filters)) {
+                shown.add (item);
+            }
         }
+
+        shown.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, SortOrderType.ASC));
+        list.add_tasks (shown);
     }
 
-    private void add_item (Objects.Item item) {
-        items[item.id] = new Layouts.ItemRow (item);
-        items[item.id].disable_drag_and_drop ();
-        listbox.append (items[item.id]);
-        update_headers ();
-        check_placeholder ();
-        listbox.invalidate_filter ();
-        overdue_listbox.invalidate_filter ();
-    }
-
-    private void add_overdue_item (Objects.Item item) {
-        overdue_items[item.id] = new Layouts.ItemRow (item);
-        overdue_items[item.id].disable_drag_and_drop ();
-        overdue_listbox.append (overdue_items[item.id]);
-        update_headers ();
-        check_placeholder ();
-        listbox.invalidate_filter ();
-        overdue_listbox.invalidate_filter ();
-    }
-
-    private void valid_add_item (Objects.Item item) {
-        bool valid_due_today = item.has_due && Services.Store.instance ().valid_item_by_date (item, date, false);
-        bool valid_deadline_today = item.has_deadline && Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
-
-        if (!items.has_key (item.id) && (valid_due_today || valid_deadline_today)) {
-            add_item (item);
-        }
-
-        bool valid_due_overdue = item.has_due && Services.Store.instance ().valid_item_by_overdue (item, date, false);
-        bool valid_deadline_overdue = item.has_deadline && Utils.Datetime.is_overdue (Utils.Datetime.get_date_only (item.deadline_datetime));
-
-        if (!overdue_items.has_key (item.id) && (valid_due_overdue || valid_deadline_overdue)) {
-            add_overdue_item (item);
-        }
-
-        if (item.checked && !completed_items.has_key (item.id) &&
-            item.has_due && Services.Store.instance ().valid_item_by_date (item, date, true)) {
-            add_completed_item (item);
-        }
-
-        update_headers ();
-        check_placeholder ();
-        listbox.invalidate_filter ();
-        overdue_listbox.invalidate_filter ();
-    }
-
-    private void valid_delete_item (Objects.Item item) {
-        if (items.has_key (item.id)) {
-            items[item.id].hide_destroy ();
-            items.unset (item.id);
-        }
-
-        if (overdue_items.has_key (item.id)) {
-            overdue_items[item.id].hide_destroy ();
-            overdue_items.unset (item.id);
-        }
-
-        if (completed_items.has_key (item.id)) {
-            completed_items[item.id].hide_destroy ();
-            completed_items.unset (item.id);
-            if (completed_items.size == 0) {
-                completed_revealer.reveal_child = false;
-            }
-        }
-        overdue_listbox.invalidate_filter ();
-    }
-
-    private void valid_update_item (Objects.Item item, string update_id) {
-        if (items.has_key (item.id)) {
-            if (items[item.id].update_id != update_id) {
-                items[item.id].update_request ();
-            }
-        }
-
-        if (overdue_items.has_key (item.id)) {
-            if (overdue_items[item.id].update_id != update_id) {
-                overdue_items[item.id].update_request ();
-            }
-        }
-
-        if (items.has_key (item.id) && !item.has_due && !item.has_deadline) {
-            items[item.id].hide_destroy ();
-            items.unset (item.id);
-            Services.EventBus.get_default ().unfocus_item ();
-        }
-
-        if (overdue_items.has_key (item.id) && !item.has_due && !item.has_deadline) {
-            overdue_items[item.id].hide_destroy ();
-            overdue_items.unset (item.id);
-            Services.EventBus.get_default ().unfocus_item ();
-        }
-
-        if (items.has_key (item.id) && (item.has_due || item.has_deadline)) {
-            bool valid_due = item.has_due && Services.Store.instance ().valid_item_by_date (item, date, false);
-            bool valid_deadline = item.has_deadline && Utils.Datetime.is_today (Utils.Datetime.get_date_only (item.deadline_datetime));
-
-            if (!valid_due && !valid_deadline) {
-                items[item.id].hide_destroy ();
-                items.unset (item.id);
-                Services.EventBus.get_default ().unfocus_item ();
-            }
-        }
-
-        if (overdue_items.has_key (item.id) && (item.has_due || item.has_deadline)) {
-            bool valid_due = item.has_due && Services.Store.instance ().valid_item_by_overdue (item, date, false);
-            bool valid_deadline = item.has_deadline && Utils.Datetime.is_overdue (Utils.Datetime.get_date_only (item.deadline_datetime));
-
-            if (!valid_due && !valid_deadline) {
-                overdue_items[item.id].hide_destroy ();
-                overdue_items.unset (item.id);
-                Services.EventBus.get_default ().unfocus_item ();
-            }
-        }
-
-        if (item.has_due || item.has_deadline) {
-            valid_add_item (item);
-        }
-
-        if (item.checked) {
-            if (items.has_key (item.id)) {
-                items[item.id].hide_destroy ();
-                items.unset (item.id);
-            }
-
-            if (overdue_items.has_key (item.id)) {
-                overdue_items[item.id].hide_destroy ();
-                overdue_items.unset (item.id);
-            }
-
-            if (!completed_items.has_key (item.id) &&
-                item.has_due && Services.Store.instance ().valid_item_by_date (item, date, true)) {
-                add_completed_item (item);
-            }
-        } else {
-            if (completed_items.has_key (item.id)) {
-                completed_items[item.id].hide_destroy ();
-                completed_items.unset (item.id);
-                if (completed_items.size == 0) {
-                    completed_revealer.reveal_child = false;
-                }
-            }
-        }
-
-        update_headers ();
-        check_placeholder ();
-        listbox.invalidate_filter ();
-        overdue_listbox.invalidate_filter ();
+    private void update_placeholder () {
+        page.empty = !has_tasks;
     }
 
     public void prepare_new_item (string content = "") {
@@ -767,18 +326,6 @@ public class Views.Today : Adw.Bin {
         dialog.update_content (content);
         dialog.set_due (Utils.Datetime.get_date_only (date));
         dialog.present (this);
-    }
-
-    private void update_headers () {
-        if (overdue_has_children) {
-            overdue_revealer.reveal_child = true;
-            today_revealer.reveal_child = today_has_children;
-            listbox_grid.margin_top = 6;
-        } else {
-            overdue_revealer.reveal_child = false;
-            today_revealer.reveal_child = false;
-            listbox_grid.margin_top = 12;
-        }
     }
 
     public void update_today_label () {
@@ -790,30 +337,6 @@ public class Views.Today : Adw.Bin {
         date_label.label = date_format;
         headerbar.subtitle = date_format;
     }
-
-    private bool is_item_assigned_to_me (Objects.Item item) {
-        if (item.responsible_uid == "") {
-            return false;
-        }
-
-        Objects.Project? project = Services.Store.instance ().get_project (item.project_id);
-        if (project == null) {
-            return false;
-        }
-
-        Objects.Source? source = Services.Store.instance ().get_source (project.source_id);
-        if (source == null || source.source_type != SourceType.TODOIST) {
-            return false;
-        }
-
-        return item.responsible_uid == source.todoist_data.user_id;
-    }
-
-    private bool is_item_not_assigned (Objects.Item item) {
-        return item.responsible_uid == "";
-    }
-
-
 
     private Gtk.Popover build_view_setting_popover () {
         var sorted_by_item = new Widgets.ContextMenu.MenuPicker (_ ("Sorting"), "vertical-arrows-long-symbolic") {
@@ -913,8 +436,8 @@ public class Views.Today : Adw.Bin {
         })] = sorted_by_item;
 
         signal_map[show_completed_item.activate_item.connect (() => {
-            completed_revealer.reveal_child = show_completed_item.active && completed_items.size > 0;
-            check_placeholder ();
+            tasks.refresh ();
+            update_placeholder ();
         })] = show_completed_item;
 
         signal_map[priority_filter.filter_change.connect ((filter, active) => {
@@ -940,39 +463,9 @@ public class Views.Today : Adw.Bin {
         return popover;
     }
 
-    private int set_sort_func (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow lbbefore) {
-        Objects.Item item1 = ((Layouts.ItemRow) lbrow).item;
-        Objects.Item item2 = ((Layouts.ItemRow) lbbefore).item;
-
-        SortedByType sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("today-sort-order"));
-
-        return Util.get_default ().set_item_sort_func (
-            item1,
-            item2,
-            sorted_by,
-            SortOrderType.ASC
-        );
-    }
-
     public void clean_up () {
         reschedule_button.clean_up ();
-        listbox.set_filter_func (null);
-        listbox.set_sort_func (null);
-
-        foreach (var row in Util.get_default ().get_children (listbox)) {
-            ((Layouts.ItemRow) row).clean_up ();
-        }
-
-        overdue_listbox.set_filter_func (null);
-        overdue_listbox.set_sort_func (null);
-
-        foreach (var row in Util.get_default ().get_children (overdue_listbox)) {
-            ((Layouts.ItemRow) row).clean_up ();
-        }
-
-        foreach (var row in Util.get_default ().get_children (completed_listbox)) {
-            ((Layouts.ItemRow) row).clean_up ();
-        }
+        page.clean_up ();
 
         foreach (var entry in signal_map.entries) {
             if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {

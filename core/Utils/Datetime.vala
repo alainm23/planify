@@ -145,6 +145,12 @@ public class Utils.Datetime {
         return day1.get_day_of_year () == day2.get_day_of_year () && day1.get_year () == day2.get_year ();
     }
 
+    public static int calendar_day (GLib.DateTime date) {
+        int year, month, day;
+        date.get_ymd (out year, out month, out day);
+        return year * 10000 + month * 100 + day;
+    }
+
     public static bool is_overdue (GLib.DateTime date) {
         if (get_date_only (date).compare (get_date_only (new DateTime.now_local ())) == -1) {
             return true;
