@@ -1049,11 +1049,31 @@ public class MainWindow : Adw.ApplicationWindow {
         dialog.application_name = "Planify";
         dialog.developer_name = "Alain";
         dialog.designers = { "Alain" };
-        dialog.website = "https://github.com/alainm23/planify";
         dialog.developers = { "Alain" };
+        dialog.comments = _("Forget about forgetting things");
+        dialog.copyright = "© Alain and the Planify contributors";
+        dialog.license_type = Gtk.License.GPL_3_0;
+        dialog.translator_credits = _("translator-credits");
+        dialog.website = "https://useplanify.com/";
         dialog.issue_url = "https://github.com/alainm23/planify/issues";
+        dialog.add_link (_("Source Code"), "https://github.com/alainm23/planify");
+        dialog.add_link (_("Help Translate"), Constants.WEBLATE_URL);
+        dialog.add_link (_("Contributors"), "https://github.com/alainm23/planify/graphs/contributors");
+        dialog.add_link (_("Support Planify"), "https://useplanify.com/donate");
+        dialog.debug_info = get_debug_info ();
+        dialog.debug_info_filename = "planify-debug-info.txt";
 
         dialog.present (Planify._instance.main_window);
+    }
+
+    private string get_debug_info () {
+        return "Planify %s (%s)\n".printf (Build.VERSION, Build.PROFILE) +
+               "GTK %u.%u.%u\n".printf (Gtk.get_major_version (), Gtk.get_minor_version (), Gtk.get_micro_version ()) +
+               "libadwaita %u.%u.%u\n".printf (Adw.get_major_version (), Adw.get_minor_version (), Adw.get_micro_version ()) +
+               "GLib %u.%u.%u\n".printf (GLib.Version.major, GLib.Version.minor, GLib.Version.micro) +
+               "Desktop: %s\n".printf (GLib.Environment.get_variable ("XDG_CURRENT_DESKTOP") ?? "unknown") +
+               "Session: %s\n".printf (GLib.Environment.get_variable ("XDG_SESSION_TYPE") ?? "unknown") +
+               "Language: %s\n".printf (GLib.Environment.get_variable ("LANG") ?? "unknown");
     }
 
     private Gtk.Widget build_error_db_page () {
