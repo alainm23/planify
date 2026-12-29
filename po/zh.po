@@ -516,6 +516,7 @@ msgstr "尚无标签"
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
+#: core/Objects/Item.vala:2050
 msgid "Deadline:"
 msgstr "截止日期："
 
@@ -528,7 +529,7 @@ msgstr "截止日期："
 #: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "任务已复制到剪贴板"
 
@@ -541,7 +542,7 @@ msgstr "任务已复制到剪贴板"
 #: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
 #: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "iCalendar 文件"
 
@@ -554,7 +555,7 @@ msgstr "iCalendar 文件"
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
 #: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
 #: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
@@ -575,6 +576,7 @@ msgstr "任务导出成功"
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
+#: core/Objects/Item.vala:2568
 #, c-format
 msgid "Moved to %s"
 msgstr "已移至 %s"
@@ -1705,7 +1707,8 @@ msgstr "新建项目"
 msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
-msgstr "让任务井井有条！请在左侧边栏的 '此电脑' 部分点击 '+' 按钮并添加自己的项目。"
+msgstr ""
+"让任务井井有条！请在左侧边栏的 '此电脑' 部分点击 '+' 按钮并添加自己的项目。"
 
 #: core/Utils/Util.vala:671 core/Utils/Util.vala:683 core/Utils/Util.vala:681
 #: core/Utils/Util.vala:685
@@ -2745,7 +2748,8 @@ msgstr "完成"
 msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
-msgstr "Planify 将在设备开机时自动启动，并在窗口关闭时继续运行，以便发送任务通知。"
+msgstr ""
+"Planify 将在设备开机时自动启动，并在窗口关闭时继续运行，以便发送任务通知。"
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:460 src/Views/Project/Project.vala:466
@@ -5262,6 +5266,7 @@ msgstr "查看"
 #: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
 #: src/MainWindow.vala:1047 src/MainWindow.vala:1067 src/MainWindow.vala:1071
 #: src/MainWindow.vala:1080 src/MainWindow.vala:1066 src/MainWindow.vala:1064
+#: src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr "数据库完整性检查失败"
 
@@ -5270,6 +5275,7 @@ msgstr "数据库完整性检查失败"
 #: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
 #: src/MainWindow.vala:1048 src/MainWindow.vala:1068 src/MainWindow.vala:1072
 #: src/MainWindow.vala:1081 src/MainWindow.vala:1067 src/MainWindow.vala:1065
+#: src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -5293,6 +5299,7 @@ msgstr ""
 #: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
 #: src/MainWindow.vala:1050 src/MainWindow.vala:1070 src/MainWindow.vala:1074
 #: src/MainWindow.vala:1083 src/MainWindow.vala:1069 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr "重置数据库"
 
@@ -7140,6 +7147,30 @@ msgstr "分区操作"
 #: src/Views/Scheduled/ScheduledSection.vala:122
 msgid "More Actions"
 msgstr "更多操作"
+
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
+msgstr ""
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%Y年%m月%d日 %a"

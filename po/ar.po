@@ -529,6 +529,7 @@ msgstr "غير مسمى"
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
+#: core/Objects/Item.vala:2050
 msgid "Deadline:"
 msgstr "الموعد النهائي:"
 
@@ -540,7 +541,7 @@ msgstr "الموعد النهائي:"
 #: core/Objects/Item.vala:2009 core/Objects/Item.vala:2010
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "تم نسخ المهمة الى الحافظة"
 
@@ -552,7 +553,7 @@ msgstr "تم نسخ المهمة الى الحافظة"
 #: core/Objects/Item.vala:2026 core/Objects/Item.vala:2027
 #: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "ملفات iCalendar"
 
@@ -564,7 +565,7 @@ msgstr "ملفات iCalendar"
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2043
 #: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
 #: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "تم تصدير المهمة بنجاح"
 
@@ -583,6 +584,7 @@ msgstr "تم تصدير المهمة بنجاح"
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
+#: core/Objects/Item.vala:2568
 #, fuzzy, c-format
 msgid "Moved to %s"
 msgstr "تم نسخ المهمة الى%s"
@@ -5332,7 +5334,7 @@ msgstr ""
 #: src/MainWindow.vala:974 src/MainWindow.vala:976 src/MainWindow.vala:1019
 #: src/MainWindow.vala:1041 src/MainWindow.vala:1049 src/MainWindow.vala:1047
 #: src/MainWindow.vala:1067 src/MainWindow.vala:1071 src/MainWindow.vala:1080
-#: src/MainWindow.vala:1066 src/MainWindow.vala:1064
+#: src/MainWindow.vala:1066 src/MainWindow.vala:1064 src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr ""
 
@@ -5340,7 +5342,7 @@ msgstr ""
 #: src/MainWindow.vala:975 src/MainWindow.vala:977 src/MainWindow.vala:1020
 #: src/MainWindow.vala:1042 src/MainWindow.vala:1050 src/MainWindow.vala:1048
 #: src/MainWindow.vala:1068 src/MainWindow.vala:1072 src/MainWindow.vala:1081
-#: src/MainWindow.vala:1067 src/MainWindow.vala:1065
+#: src/MainWindow.vala:1067 src/MainWindow.vala:1065 src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -5357,7 +5359,7 @@ msgstr ""
 #: src/MainWindow.vala:977 src/MainWindow.vala:979 src/MainWindow.vala:1022
 #: src/MainWindow.vala:1044 src/MainWindow.vala:1052 src/MainWindow.vala:1050
 #: src/MainWindow.vala:1070 src/MainWindow.vala:1074 src/MainWindow.vala:1083
-#: src/MainWindow.vala:1069 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1069 src/MainWindow.vala:1067 src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr ""
 
@@ -6896,6 +6898,30 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:102
 #: src/Views/Scheduled/ScheduledSection.vala:122
 msgid "More Actions"
+msgstr ""
+
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
 msgstr ""
 
 #, c-format

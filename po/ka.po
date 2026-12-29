@@ -549,6 +549,7 @@ msgstr "ჭდემოხსნილი"
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
+#: core/Objects/Item.vala:2050
 msgid "Deadline:"
 msgstr "ვადა:"
 
@@ -564,6 +565,7 @@ msgstr "ვადა:"
 #: core/Objects/Item.vala:2010 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:1997 core/Objects/Item.vala:2042
 #: core/Objects/Item.vala:2055 core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "ამოცანა დაკოპირდა ბუფერში"
 
@@ -579,6 +581,7 @@ msgstr "ამოცანა დაკოპირდა ბუფერში"
 #: core/Objects/Item.vala:2027 core/Objects/Item.vala:2031
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:2059
 #: core/Objects/Item.vala:2072 core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr ""
 
@@ -594,6 +597,7 @@ msgstr ""
 #: core/Objects/Item.vala:2043 core/Objects/Item.vala:2047
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2075
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr ""
 
@@ -618,6 +622,7 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
+#: core/Objects/Item.vala:2568
 #, c-format
 msgid "Moved to %s"
 msgstr "გადატანილია %s-ში"
@@ -5445,6 +5450,7 @@ msgstr "ხედი"
 #: src/MainWindow.vala:1019 src/MainWindow.vala:1041 src/MainWindow.vala:1049
 #: src/MainWindow.vala:1047 src/MainWindow.vala:1067 src/MainWindow.vala:1071
 #: src/MainWindow.vala:1080 src/MainWindow.vala:1066 src/MainWindow.vala:1064
+#: src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr "მონაცემთა ბაზის მთლიანობის შემოწმება ჩავარდა"
 
@@ -5454,6 +5460,7 @@ msgstr "მონაცემთა ბაზის მთლიანობი�
 #: src/MainWindow.vala:1020 src/MainWindow.vala:1042 src/MainWindow.vala:1050
 #: src/MainWindow.vala:1048 src/MainWindow.vala:1068 src/MainWindow.vala:1072
 #: src/MainWindow.vala:1081 src/MainWindow.vala:1067 src/MainWindow.vala:1065
+#: src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -5472,6 +5479,7 @@ msgstr ""
 #: src/MainWindow.vala:1022 src/MainWindow.vala:1044 src/MainWindow.vala:1052
 #: src/MainWindow.vala:1050 src/MainWindow.vala:1070 src/MainWindow.vala:1074
 #: src/MainWindow.vala:1083 src/MainWindow.vala:1069 src/MainWindow.vala:1067
+#: src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr "მონაცემთა ბაზის ჩამოყრა"
 
@@ -7553,6 +7561,30 @@ msgstr ""
 msgid "More Actions"
 msgstr ""
 
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
+msgstr "დაუჭირეთ ხმარი Planify-ს"
+
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
 #, fuzzy, c-format
 #~ msgid "Load more history from %d week ago…"
 #~ msgid_plural "Load more history from %d weeks ago…"
@@ -7699,9 +7731,6 @@ msgstr ""
 
 #~ msgid "Supporting Us"
 #~ msgstr "ჩვენი დახმარება"
-
-#~ msgid "Support Planify"
-#~ msgstr "დაუჭირეთ ხმარი Planify-ს"
 
 #, fuzzy
 #~ msgid "Clear Schedule"
