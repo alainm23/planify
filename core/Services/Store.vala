@@ -1735,14 +1735,36 @@ public class Services.Store : GLib.Object {
     }
 
     public void delete_reminder (Objects.Reminder reminder) {
-        if (Services.Database.get_default ().delete_reminder (reminder)) {
-            reminder.deleted ();
-            reminder_deleted (reminder);
-            _reminders.remove (reminder);
-            _reminders_by_item = null;
-
-            reminder.item.reminder_deleted (reminder);
+        if (!Services.Database.get_default ().delete_reminder (reminder)) {
+            return;
         }
+
+        var cached_copies = new Gee.ArrayList<Objects.Reminder> ();
+        lock (_reminders) {
+            // Match SQLite's identity without forcing a cold collection to load.
+            if (_reminders != null) {
+                var iter = _reminders.iterator ();
+                while (iter.next ()) {
+                    var cached = iter.get ();
+                    if (cached.id != reminder.id) {
+                        continue;
+                    }
+                    iter.remove ();
+                    if (cached != reminder && !cached_copies.contains (cached)) {
+                        cached_copies.add (cached);
+                    }
+                }
+            }
+            _reminders_by_item = null;
+        }
+
+        // Object listeners see their own instance; only this Store announces the deletion.
+        reminder.deleted ();
+        foreach (var cached in cached_copies) {
+            cached.deleted ();
+        }
+        reminder_deleted (reminder);
+        reminder.item?.reminder_deleted (reminder);
     }
 
     // Every task row asks for its reminders, so they are indexed rather than searched each time.
