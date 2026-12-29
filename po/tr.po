@@ -339,24 +339,24 @@ msgstr "etiket yok"
 msgid "unlabeled"
 msgstr "etiketsiz"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Bitiş tarihi:"
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "Görev panoya kopyalandı"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "iCalendar dosyaları"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "Görev başarıyla dışa aktarıldı"
 
 # c-format
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -3713,11 +3713,35 @@ msgstr "Görev tamamlandı"
 msgid "View"
 msgstr "Göz at"
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
+msgstr "Planify'ı Destekleyin"
+
+#: src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr "Veritabanı Uyumluluğu Geçersiz"
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3740,7 +3764,7 @@ msgstr ""
 "Sıfırlamadan sonra, daha önce yarattığınız herhangi bir yedeklemeyi geri "
 "yükleyebilirsiniz. Sabrınız için teşekkür ederiz"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr "Veritabanını Sıfırla"
 
@@ -5015,9 +5039,6 @@ msgstr "Önceki Projeyi Aç"
 #~ "Misyonumuz, tüm kullanıcılar için en iyi açık kaynak kodlu görev yönetim "
 #~ "uygulamasını sağlamaktır. Bağışlarınız bu çalışmayı destekler. Bağış "
 #~ "yapmak ister misiniz?"
-
-#~ msgid "Support Planify"
-#~ msgstr "Planify'ı Destekleyin"
 
 #, fuzzy
 #~ msgid "Clear Schedule"

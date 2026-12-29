@@ -340,23 +340,23 @@ msgstr "ingen etikett"
 msgid "unlabeled"
 msgstr "omärkt"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Sista datum:"
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "Uppgift kopierad till anslagstavla"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "iCalendar-filer"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "Uppgiften har exporterats"
 
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -3695,11 +3695,35 @@ msgstr "Uppgiften har slutförts"
 msgid "View"
 msgstr "Visa"
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
+msgstr ""
+
+#: src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr "Databasens integritetskontroll misslyckades"
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3721,7 +3745,7 @@ msgstr ""
 "Efter återställningen kan du läsa in en tidigare säkerhetskopia. Tack för "
 "ditt tålamod"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr "Återställ databas"
 

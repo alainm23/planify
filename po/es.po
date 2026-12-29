@@ -339,24 +339,24 @@ msgstr "sin etiqueta"
 msgid "unlabeled"
 msgstr "sin etiquetar"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Fecha límite:"
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "Tarea copiada al portapapeles"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "Archivos iCalendar"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "Tarea exportada correctamente"
 
 # # c-format
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -3731,11 +3731,35 @@ msgstr "Tarea completada"
 msgid "View"
 msgstr "Vista"
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1053
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1056
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1059
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1060
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Contributors"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Support Planify"
+msgstr "Apoya a Planify"
+
+#: src/MainWindow.vala:1084
 msgid "Database Integrity Check Failed"
 msgstr "Falló la verificación de integridad de la base de datos"
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1085
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3758,7 +3782,7 @@ msgstr ""
 "Después del reinicio, podrá restaurar cualquier copia de seguridad que haya "
 "creado previamente. Gracias por su paciencia"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1087
 msgid "Reset Database"
 msgstr "Reiniciar base de datos"
 
@@ -5024,9 +5048,6 @@ msgstr "Abrir Proyecto Anterior"
 #~ "Nuestra misión es ofrecer la mejor aplicación de gestión de tareas de "
 #~ "código abierto para usuarios de todo el mundo. Sus donaciones apoyan este "
 #~ "trabajo. ¿Le gustaría donar hoy?"
-
-#~ msgid "Support Planify"
-#~ msgstr "Apoya a Planify"
 
 #~ msgid "Personal Data"
 #~ msgstr "Datos personales"
