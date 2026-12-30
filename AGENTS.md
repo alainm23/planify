@@ -26,7 +26,8 @@ xvfb-run meson test -C build --suite widgets --print-errorlogs
 ```
 
 The Flatpak manifest used by CI is `build-aux/io.github.alainm23.planify.Devel.json`.
-New source files must be added to the right `meson.build`, and files with translatable strings to `po/POTFILES`.
+New source files must be added to the right `meson.build`. `po/POTFILES` and the translation files are updated by a GitHub Action, so pull requests don't need to touch `po/`.
+Tests in `test/` are welcome but not required.
 
 ## Conventions
 
@@ -51,8 +52,9 @@ When reviewing a pull request, focus on bugs and regressions rather than style. 
 - Changes that only work for one source, or that skip the Store and edit lists directly.
 - Data loss: database migrations, backups, deleting or moving tasks, conflicts during sync.
 - Credentials, tokens or task contents written to logs, and network requests that ignore errors.
-- Missing `_()` on new user-facing strings, missing tooltips on icon-only buttons, new files missing from `meson.build` or `po/POTFILES`.
-- New behavior without a test in `test/core` when it can be tested there.
+- Missing `_()` on new user-facing strings, missing tooltips on icon-only buttons, new files missing from `meson.build`.
+
+Don't ask for changes to `po/` or for new tests; both are optional for contributors.
 
 Point to the file and line, describe the scenario that fails, and say whether it is certain from the code or needs testing in the app.
 Don't comment on formatting that `vala-lint` (`.vala-lint.conf`) already checks.
