@@ -30,6 +30,9 @@ jobs:
           rm -rf /var/lib/flatpak
           mv /var/lib/flatpak.copy /var/lib/flatpak
 
+      - name: Provide gpg2
+        run: command -v gpg2 || ln -s "$(command -v gpg)" /usr/local/bin/gpg2
+
       - name: Setup GPG
         id: gpg
         uses: crazy-max/ghaction-import-gpg@v6
