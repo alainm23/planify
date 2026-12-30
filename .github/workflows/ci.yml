@@ -39,7 +39,6 @@ jobs:
 
   flatpak-flag-matrix:
     name: "Flatpak (${{ matrix.name }})"
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
