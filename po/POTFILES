@@ -3,6 +3,9 @@
 core/Constants.vala
 core/Enum.vala
 core/Layouts/HeaderItem.vala
+core/Models/StoreList.vala
+core/Models/TaskList.vala
+core/Models/TaskRow.vala
 core/Objects/Attachment.vala
 core/Objects/BaseObject.vala
 core/Objects/Color.vala
@@ -61,6 +64,7 @@ core/Utils/Datetime.vala
 core/Utils/JsonUtils.vala
 core/Utils/MarkdownProcessor.vala
 core/Utils/Util.vala
+core/Utils/Weak.vala
 core/Widgets/BounceBin.vala
 core/Widgets/Calendar/Calendar.vala
 core/Widgets/Calendar/CalendarDay.vala
@@ -80,6 +84,7 @@ core/Widgets/DateTimePicker/RepeatConfig.vala
 core/Widgets/DateTimePicker/ScheduleButton.vala
 core/Widgets/DateTimePicker/TimePicker.vala
 core/Widgets/DeadlineButton.vala
+core/Widgets/FilterChips.vala
 core/Widgets/IconColorProject.vala
 core/Widgets/ItemLabelChild.vala
 core/Widgets/ItemLabels.vala
@@ -88,6 +93,7 @@ core/Widgets/LabelPicker/LabelPicker.vala
 core/Widgets/LabelPicker/LabelQuickPicker.vala
 core/Widgets/LabelPicker/LabelRow.vala
 core/Widgets/LabelPicker/LabelsPickerCore.vala
+core/Widgets/ListBoxBinder.vala
 core/Widgets/LoadingButton.vala
 core/Widgets/MarkdownEditor.vala
 core/Widgets/PinButton.vala
@@ -156,12 +162,13 @@ src/Layouts/ItemRow.vala
 src/Layouts/ItemSidebarView.vala
 src/Layouts/ItemSortFilter.vala
 src/Layouts/LabelRow.vala
-src/Layouts/ProjectContainerRow.vala
 src/Layouts/ProjectRow.vala
 src/Layouts/SectionBoard.vala
+src/Layouts/SectionFooter.vala
 src/Layouts/SectionRow.vala
 src/Layouts/Sidebar.vala
 src/Layouts/SidebarSourceRow.vala
+src/Layouts/TaskDrag.vala
 src/MainWindow.vala
 src/Objects/Backup.vala
 src/Services/ActionManager.vala
@@ -206,6 +213,7 @@ src/Widgets/FilterFlowBoxChild.vala
 src/Widgets/IgnoreSSLSwitchRow.vala
 src/Widgets/ItemChangeHistoryRow.vala
 src/Widgets/ItemDetailCompleted.vala
+src/Widgets/ItemDetailSubtasks.vala
 src/Widgets/LabelsFlow.vala
 src/Widgets/LabelsSummary.vala
 src/Widgets/MagicButton.vala
@@ -217,10 +225,13 @@ src/Widgets/ProjectItemRow.vala
 src/Widgets/ReorderChild.vala
 src/Widgets/ScrolledWindow.vala
 src/Widgets/SectionItemRow.vala
-src/Widgets/SectionsOrderPopover.vala
-src/Widgets/SubItems.vala
 src/Widgets/SyncButton.vala
+src/Widgets/TaskEditor.vala
+src/Widgets/TaskHeader.vala
+src/Widgets/TaskMenu.vala
+src/Widgets/TaskPage.vala
 src/Widgets/TranslationRow.vala
+src/Widgets/ViewTitle.vala
 
 quick-add/App.vala
 quick-add/MainWindow.vala

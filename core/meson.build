@@ -8,6 +8,7 @@ core_files = files(
     'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
     'Utils/JsonUtils.vala',
+    'Utils/Weak.vala',
 
     'Services/Settings.vala',
     'Services/EventBus.vala',
@@ -31,10 +32,16 @@ core_files = files(
     'Services/Deck/Core.vala',
     'Services/CalDAV/Providers/Nextcloud.vala',
 
+    'Models/StoreList.vala',
+    'Models/TaskList.vala',
+    'Models/TaskRow.vala',
+
     'Layouts/HeaderItem.vala',
 
     'Widgets/BounceBin.vala',
+    'Widgets/ListBoxBinder.vala',
     'Widgets/LoadingButton.vala',
+    'Widgets/FilterChips.vala',
     'Widgets/TextView.vala',
     'Widgets/IconColorProject.vala',
     'Widgets/PinButton.vala',

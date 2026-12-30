@@ -288,7 +288,9 @@ public class Widgets.LabelsPickerCore : Adw.Bin {
         })] = search_entry_ctrl_key;
 
         signals_map[Services.Store.instance ().label_added.connect ((label) => {
-            add_label (label);
+            if (source == null || label.source_id == source.id) {
+                add_label (label);
+            }
         })] = Services.Store.instance ();
     }
 

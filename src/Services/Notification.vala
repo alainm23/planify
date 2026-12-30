@@ -162,7 +162,8 @@ public class Services.Notification : GLib.Object {
             return;
         }
 
-        bool is_past = datetime.compare (new GLib.DateTime.now_local ()) <= 0;
+        var now = Utils.Datetime.recent_now ();
+        bool is_past = datetime.compare (now) <= 0;
 
         if (is_muted (reminder) || (drop_past && is_past)) {
             // An automatic reminder that came due while reminders were off is
@@ -176,7 +177,7 @@ public class Services.Notification : GLib.Object {
 
         if (is_past) {
             fire_reminder (reminder);
-        } else if (Utils.Datetime.is_same_day (datetime, new GLib.DateTime.now_local ())) {
+        } else if (Utils.Datetime.is_same_day (datetime, now)) {
             uint interval = (uint) time_until_now (datetime);
             string uid = "%u-%u".printf (interval, GLib.Random.next_int ());
             reminders.set (reminder.id, uid);

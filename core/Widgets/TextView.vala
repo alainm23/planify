@@ -57,6 +57,8 @@ public class Widgets.TextView : Gtk.TextView {
             update_placeholder_visibility ();
         })] = gesture;
 
+        signal_map[vadjustment.changed.connect (fit_text)] = vadjustment;
+
         destroy.connect (() => {
             foreach (var entry in signal_map.entries) {
                 entry.value.disconnect (entry.key);
@@ -65,6 +67,13 @@ public class Widgets.TextView : Gtk.TextView {
         });
 
         update_placeholder_visibility ();
+    }
+
+    // GTK lays the text out while it allocates the view, when a request for more height gets lost.
+    private void fit_text () {
+        if (vadjustment.upper > vadjustment.page_size) {
+            Idle.add_once (queue_resize);
+        }
     }
 
     private void handle_focus_in () {

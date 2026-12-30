@@ -1,7 +1,7 @@
 project(
   'io.github.alainm23.planify',
   'vala', 'c',
-  version: '4.21.3'
+  version: '4.22.1'
 )
 
 ###########
@@ -128,7 +128,7 @@ localedir = prefix / get_option ('localedir')
 libexecdir = prefix / get_option('libexecdir')
 
 grep = find_program('grep')
-total_strings_res = run_command(grep, '-c', 'msgid', meson.project_source_root() + '/po/io.github.alainm23.planify.pot', check : true)
+total_strings_res = run_command(grep, '-c', '^msgid ', meson.project_source_root() + '/po/io.github.alainm23.planify.pot', check : true)
 total_strings = total_strings_res.stdout().strip().to_int() - 1
 
 # _NL_TIME_FIRST_WEEKDAY is a glibc-ism

@@ -30,8 +30,8 @@ public class MainWindow : Adw.ApplicationWindow {
     private Gtk.MenuButton settings_button;
     private Layouts.ItemSidebarView item_sidebar_view;
     private Gtk.Button fake_button;
-    private Widgets.ContextMenu.MenuItem archive_item;
-    private Widgets.ContextMenu.MenuSeparator archive_separator;
+    private GLib.Menu productivity_section;
+    private GLib.Menu archive_section;
     private Adw.ToastOverlay toast_overlay;
     private Adw.ViewStack view_stack;
     private Gtk.Widget error_db_page;
@@ -123,6 +123,15 @@ public class MainWindow : Adw.ApplicationWindow {
             }
         });
 
+        // Shown until the first view is there: without a header bar the window has no buttons.
+        // It stays in the stack: removing it while the stack switches away from it crashes.
+        var loading_view = new Adw.ToolbarView ();
+        loading_view.add_top_bar (new Adw.HeaderBar () {
+            show_title = false,
+            css_classes = { "flat" }
+        });
+        views_stack.add_named (loading_view, "loading");
+
         item_sidebar_view = new Layouts.ItemSidebarView ();
         if (Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar")) {
             item_sidebar_view.add_css_class ("sidebar");
@@ -133,6 +142,7 @@ public class MainWindow : Adw.ApplicationWindow {
             collapsed = !Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar"),
             max_sidebar_width = 360,
             min_sidebar_width = 360,
+            sidebar_width_unit = Adw.LengthUnit.PX,
             content = views_stack,
             sidebar = item_sidebar_view,
             show_sidebar = Services.Settings.get_default ().settings.get_boolean ("always-show-details-sidebar")
@@ -216,9 +226,7 @@ public class MainWindow : Adw.ApplicationWindow {
 
                 Services.Store.instance ().insert_item (item, true, false);
 
-                foreach (Objects.Reminder reminder in reminders) {
-                    item.add_reminder_events (reminder);
-                }
+                Services.Store.instance ().register_persisted_reminders (reminders);
             })] = Services.DBusServer.get_default ();
 
             global_signals[Services.DBusServer.get_default ().item_deleted.connect ((id) => {
@@ -593,8 +601,13 @@ public class MainWindow : Adw.ApplicationWindow {
     }
 
     private void check_archived () {
-        archive_item.visible = Services.Store.instance ().get_all_projects_archived ().size > 0;
-        archive_separator.visible = Services.Store.instance ().get_all_projects_archived ().size > 0;
+        archive_section.remove_all ();
+        if (Services.Store.instance ().get_all_projects_archived ().size > 0) {
+            archive_section.append (
+                _("Archived Projects"),
+                Services.ActionManager.ACTION_PREFIX + Services.ActionManager.ACTION_ARCHIVED_PROJECTS
+            );
+        }
     }
 
     private void add_inbox_view () {
@@ -852,91 +865,71 @@ public class MainWindow : Adw.ApplicationWindow {
         return null;
     }
 
-    private void update_productivity_visibility (Widgets.ContextMenu.MenuItem item, Widgets.ProductivityMiniWidget mini) {
-        bool show_mini = Services.ProductivityService.instance ().has_goals ();
-        item.visible = !show_mini;
-        mini.visible = show_mini;
+    private void update_productivity_section (Widgets.ProductivityMiniWidget productivity_mini) {
+        bool has_goals = Services.ProductivityService.instance ().has_goals ();
+        productivity_mini.visible = has_goals;
+
+        if (productivity_section.get_n_items () > 1) {
+            productivity_section.remove (1);
+        }
+
+        if (!has_goals) {
+            productivity_section.append (
+                _("Summary & Productivity"),
+                Services.ActionManager.ACTION_PREFIX + Services.ActionManager.ACTION_PRODUCTIVITY
+            );
+        }
     }
 
-    private Gtk.Popover build_menu_app () {
-        var preferences_item = new Widgets.ContextMenu.MenuItem (_("Preferences"));
-        preferences_item.secondary_text = "Ctrl+,";
+    private Gtk.PopoverMenu build_menu_app () {
+        productivity_section = new GLib.Menu ();
+        archive_section = new GLib.Menu ();
 
-        var productivity_item = new Widgets.ContextMenu.MenuItem (Markup.escape_text (_("Summary & Productivity")));
+        var app_section = new GLib.Menu ();
+        app_section.append (_("Preferences"), Services.ActionManager.ACTION_PREFIX + Services.ActionManager.ACTION_PREFERENCES);
+        app_section.append (_("Keyboard Shortcuts"), Services.ActionManager.ACTION_PREFIX + Services.ActionManager.ACTION_SHORTCUTS);
+        app_section.append (_("About Planify"), Services.ActionManager.ACTION_PREFIX + Services.ActionManager.ACTION_ABOUT);
+
+        var menu = new GLib.Menu ();
+        menu.append_section (null, productivity_section);
+        menu.append_section (null, archive_section);
+        menu.append_section (null, app_section);
+
+        var productivity_placeholder = new GLib.MenuItem (null, null);
+        productivity_placeholder.set_attribute_value ("custom", new Variant.string ("productivity"));
+        productivity_section.append_item (productivity_placeholder);
+
+        var popover = new Gtk.PopoverMenu.from_model (menu);
 
         var productivity_mini = new Widgets.ProductivityMiniWidget ();
-
-        var settings = Services.Settings.get_default ().settings;
-
-        update_productivity_visibility (productivity_item, productivity_mini);
-
-        settings.changed["daily-task-goal"].connect (() => {
-            update_productivity_visibility (productivity_item, productivity_mini);
-            productivity_mini.refresh ();
-        });
-
-        settings.changed["use-dynamic-goal"].connect (() => {
-            update_productivity_visibility (productivity_item, productivity_mini);
-            productivity_mini.refresh ();
-        });
-
-        var keyboard_shortcuts_item = new Widgets.ContextMenu.MenuItem (_("Keyboard Shortcuts"));
-        keyboard_shortcuts_item.secondary_text = "F1";
-
-        var about_item = new Widgets.ContextMenu.MenuItem (_("About Planify"));
-
-        archive_item = new Widgets.ContextMenu.MenuItem (_("Archived Projects"));
-        archive_separator = new Widgets.ContextMenu.MenuSeparator ();
-
-        var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
-        menu_box.margin_top = menu_box.margin_bottom = 3;
-        menu_box.append (preferences_item);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (productivity_item);
-        menu_box.append (productivity_mini);
-        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
-        menu_box.append (archive_item);
-        menu_box.append (archive_separator);
-        menu_box.append (keyboard_shortcuts_item);
-        menu_box.append (about_item);
-
-        var popover = new Gtk.Popover () {
-            has_arrow = true,
-            child = menu_box,
-            width_request = 250,
-            position = Gtk.PositionType.BOTTOM
-        };
-
-        productivity_item.clicked.connect (() => {
-            popover.popdown ();
-            var dialog = new Dialogs.ProductivityReport.ProductivityReportDialog ();
-            dialog.present (Planify._instance.main_window);
-        });
-
+        popover.add_child (productivity_mini, "productivity");
+        update_productivity_section (productivity_mini);
         productivity_mini.clicked.connect (() => {
             popover.popdown ();
-            var dialog = new Dialogs.ProductivityReport.ProductivityReportDialog ();
-            dialog.present (Planify._instance.main_window);
+            open_productivity_report ();
         });
 
-        preferences_item.clicked.connect (() => {
-            open_preferences_window ();
+        var settings = Services.Settings.get_default ().settings;
+        settings.changed["daily-task-goal"].connect (() => {
+            update_productivity_section (productivity_mini);
+            productivity_mini.refresh ();
         });
-
-        about_item.clicked.connect (() => {
-            about_dialog ();
-        });
-
-        keyboard_shortcuts_item.clicked.connect (() => {
-            open_shortcuts_window ();
-        });
-
-        archive_item.clicked.connect (() => {
-            var dialog = new Dialogs.ManageProjects ();
-            dialog.present (Planify._instance.main_window);
+        settings.changed["use-dynamic-goal"].connect (() => {
+            update_productivity_section (productivity_mini);
+            productivity_mini.refresh ();
         });
 
         return popover;
+    }
+
+    public void open_productivity_report () {
+        var dialog = new Dialogs.ProductivityReport.ProductivityReportDialog ();
+        dialog.present (this);
+    }
+
+    public void open_archived_projects () {
+        var dialog = new Dialogs.ManageProjects ();
+        dialog.present (this);
     }
 
     public void open_shortcuts_window () {
@@ -1041,7 +1034,7 @@ public class MainWindow : Adw.ApplicationWindow {
         add_toast (toast);
     }
 
-    private void about_dialog () {
+    public void about_dialog () {
         Adw.AboutDialog dialog;
 
         if (Build.PROFILE == "development") {
@@ -1056,11 +1049,31 @@ public class MainWindow : Adw.ApplicationWindow {
         dialog.application_name = "Planify";
         dialog.developer_name = "Alain";
         dialog.designers = { "Alain" };
-        dialog.website = "https://github.com/alainm23/planify";
         dialog.developers = { "Alain" };
+        dialog.comments = _("Forget about forgetting things");
+        dialog.copyright = "© Alain and the Planify contributors";
+        dialog.license_type = Gtk.License.GPL_3_0;
+        dialog.translator_credits = _("translator-credits");
+        dialog.website = "https://useplanify.com/";
         dialog.issue_url = "https://github.com/alainm23/planify/issues";
+        dialog.add_link (_("Source Code"), "https://github.com/alainm23/planify");
+        dialog.add_link (_("Help Translate"), Constants.WEBLATE_URL);
+        dialog.add_link (_("Contributors"), "https://github.com/alainm23/planify/graphs/contributors");
+        dialog.add_link (_("Support Planify"), "https://useplanify.com/donate");
+        dialog.debug_info = get_debug_info ();
+        dialog.debug_info_filename = "planify-debug-info.txt";
 
         dialog.present (Planify._instance.main_window);
+    }
+
+    private string get_debug_info () {
+        return "Planify %s (%s)\n".printf (Build.VERSION, Build.PROFILE) +
+               "GTK %u.%u.%u\n".printf (Gtk.get_major_version (), Gtk.get_minor_version (), Gtk.get_micro_version ()) +
+               "libadwaita %u.%u.%u\n".printf (Adw.get_major_version (), Adw.get_minor_version (), Adw.get_micro_version ()) +
+               "GLib %u.%u.%u\n".printf (GLib.Version.major, GLib.Version.minor, GLib.Version.micro) +
+               "Desktop: %s\n".printf (GLib.Environment.get_variable ("XDG_CURRENT_DESKTOP") ?? "unknown") +
+               "Session: %s\n".printf (GLib.Environment.get_variable ("XDG_SESSION_TYPE") ?? "unknown") +
+               "Language: %s\n".printf (GLib.Environment.get_variable ("LANG") ?? "unknown");
     }
 
     private Gtk.Widget build_error_db_page () {

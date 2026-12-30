@@ -82,18 +82,20 @@ public class Layouts.FilterPaneChild : Gtk.FlowBoxChild {
             valign = CENTER,
             child = overdue_label
         };
+        
+        var top_box = new Gtk.Box (HORIZONTAL, 6);
+        top_box.append (icon_bin);
+        top_box.append (count_revealer);
 
-        var main_grid = new Gtk.Grid () {
-            column_spacing = 6,
-            row_spacing = 6
-        };
+        var bottom_box = new Gtk.Box (HORIZONTAL, 6);
+        bottom_box.append (title_label);
+        bottom_box.append (overdue_revealer);
 
-        main_grid.attach (icon_bin, 0, 0, 1, 1);
-        main_grid.attach (count_revealer, 1, 0, 1, 1);
-        main_grid.attach (title_label, 0, 1, 1, 1);
-        main_grid.attach (overdue_revealer, 1, 1, 1, 1);
+        var main_box = new Gtk.Box (VERTICAL, 6);
+        main_box.append (top_box);
+        main_box.append (bottom_box);
 
-        child = main_grid;
+        child = main_box;
         add_css_class ("filter-pane-child");
 
         Services.Settings.get_default ().settings.bind ("show-tasks-count", count_revealer, "reveal_child", GLib.SettingsBindFlags.DEFAULT);

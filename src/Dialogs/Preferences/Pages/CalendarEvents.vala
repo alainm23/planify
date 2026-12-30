@@ -77,9 +77,10 @@ public class Dialogs.Preferences.Pages.CalendarEvents : Dialogs.Preferences.Page
             };
             Util.get_default ().set_widget_color (cal.dup_color (), color_grid);
 
-            var source_row = new Adw.ActionRow ();
+            var source_row = new Adw.ActionRow () {
+                use_markup = false
+            };
             source_row.title = source.dup_display_name ();
-            source_row.use_markup = false;
             source_row.set_activatable_widget (source_switch);
             source_row.add_prefix (color_grid);
             source_row.add_suffix (source_switch);

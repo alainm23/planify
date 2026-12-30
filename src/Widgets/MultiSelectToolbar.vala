@@ -34,11 +34,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
-    public Gee.HashMap<string, Layouts.ItemBase> items_selected = new Gee.HashMap<string, Layouts.ItemBase> ();
+    public Gee.HashMap<string, Objects.Item> items_selected = new Gee.HashMap<string, Objects.Item> ();
     public Gee.HashMap<string, Objects.Label> labels = new Gee.HashMap<string, Objects.Label> ();
     private Gee.HashMap<string, Objects.Label> _initial_labels = new Gee.HashMap<string, Objects.Label> ();
     public signal void closed ();
     
+    private const int MAX_PARENT_DEPTH = 1000;
+
     public bool has_selection {
         get {
             return items_selected.size > 0;
@@ -97,6 +99,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
             icon_name = "view-more-symbolic",
+            tooltip_text = _("More Actions"),
             popover = build_menu_popover ()
         };
 
@@ -139,11 +142,11 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 items_selected.unset (row.item.id);
                 row.select_row (false);
             } else {
-                items_selected[row.item.id] = row;
+                items_selected[row.item.id] = row.item;
                 row.select_row (true);
             }
 
-            check_labels (row.item, true);
+            check_labels ();
             check_select_bar ();
         });
 
@@ -159,7 +162,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 row.select_row (false);
             }
 
-            check_labels (row.item, false);
+            check_labels ();
             check_select_bar ();
         });
 
@@ -183,9 +186,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
 
             dialog.project = project;
+            dialog.show_sections = true;
 
-            dialog.changed.connect ((type, id) => {
-                move (Services.Store.instance ().get_project (id));
+            dialog.destination_selected.connect ((destination, section_id) => {
+                move (destination, section_id);
             });
 
             dialog.present (this);
@@ -207,6 +211,30 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         priority_button.changed.connect ((priority) => {
             set_priority (priority);
         });
+    }
+
+    public void select_tasks (Gee.List<GLib.Object> tasks) {
+        foreach (GLib.Object task in tasks) {
+            if (task is Models.TaskRow) {
+                var row = (Models.TaskRow) task;
+                row.selected = true;
+                items_selected[row.item.id] = row.item;
+            } else {
+                ((Layouts.ItemBase) task).select_in_multi_select ();
+            }
+        }
+
+        check_labels ();
+        check_select_bar ();
+    }
+
+    public void mark_selected (Gee.List<GLib.Object> tasks) {
+        foreach (GLib.Object task in tasks) {
+            var row = task as Models.TaskRow;
+            if (row != null) {
+                row.selected = items_selected.has_key (row.item.id);
+            }
+        }
     }
 
     public void clean_up () {
@@ -242,7 +270,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private void set_datetime (Objects.DueDate duedate) {
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
+            var item = items_selected[key];
             item.update_due (duedate);
             objects.add (item);
         }
@@ -252,11 +280,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
     private void set_deadline (GLib.DateTime? date) {
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
-        string deadline_date = date == null ? "" : date.to_string ();
 
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
-            item.deadline_date = deadline_date;
+            var item = items_selected[key];
+            item.set_deadline_from_picker (date);
             objects.add (item);
         }
 
@@ -268,13 +295,12 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         bool same = true;
         bool any = false;
 
-        foreach (Layouts.ItemBase item_base in items_selected.values) {
-            var item = item_base.item;
+        foreach (Objects.Item item in items_selected.values) {
             any = any || item.has_deadline;
 
             if (first == null) {
                 first = item;
-            } else if (first.deadline_date != item.deadline_date) {
+            } else if (!first.same_deadline_day (item)) {
                 same = false;
             }
         }
@@ -287,7 +313,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
 
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
+            var item = items_selected[key];
 
             if (item.priority != priority) {
                 item.priority = priority;
@@ -322,7 +348,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
+            var item = items_selected[key];
 
             foreach (var entry in added.entries) {
                 item.add_label_if_not_exists (entry.value);
@@ -368,7 +394,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         copy_item.clicked.connect (() => {
             var text = new StringBuilder ();
             foreach (string key in items_selected.keys) {
-                var item = items_selected[key].item;
+                var item = items_selected[key];
                 text.append (item.to_clipboard_text ());
                 text.append ("\n\n");
             }
@@ -395,11 +421,46 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     public void complete_selected () {
-        foreach (string key in items_selected.keys) {
-            items_selected[key].checked_toggled (true, 0);
+        if (Services.Settings.get_default ().settings.get_boolean ("task-complete-tone")) {
+            Util.get_default ().play_audio ();
+        }
+
+        foreach (Objects.Item item in items_selected.values.to_array ()) {
+            complete.begin (item);
         }
 
         unselect_all ();
+    }
+
+    private static async void complete (Objects.Item item) {
+        if (item.checked) {
+            return;
+        }
+
+        if (item.due.is_recurring && !item.due.is_recurrency_end) {
+            yield item.update_next_recurrency ();
+            return;
+        }
+
+        string old_completed_at = item.completed_at;
+        item.checked = true;
+        item.completed_at = new GLib.DateTime.now_local ().to_string ();
+
+        HttpResponse response = yield item.complete_item (false);
+        if (response.status) {
+            if (!item.project.show_completed) {
+                Services.EventBus.get_default ().send_task_completed_toast (item.project_id);
+            }
+
+            return;
+        }
+
+        item.checked = false;
+        item.completed_at = old_completed_at;
+        Services.Store.instance ().objects_changed (typeof (Objects.Item));
+        if (response.error_code != 412) {
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+        }
     }
 
     public void set_selected_priority (int priority) {
@@ -412,7 +473,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         Gee.ArrayList<Objects.Item> objects = new Gee.ArrayList<Objects.Item> ();
 
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
+            var item = items_selected[key];
             var duedate = item.due.duplicate ();
             var current = item.due.datetime;
 
@@ -466,7 +527,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         dialog.response.connect ((response) => {
             if (response == "delete") {
                 foreach (string key in items_selected.keys) {
-                    items_selected[key].item.delete_item ();
+                    items_selected[key].delete_item ();
                 }
 
                 unselect_all ();
@@ -475,10 +536,6 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     private void unselect_all () {
-        foreach (string key in items_selected.keys) {
-            items_selected[key].select_row (false);
-        }
-
         items_selected.clear ();
         labels.clear ();
         check_select_bar ();
@@ -487,8 +544,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
     private void check_select_bar () {
         bool active = items_selected.size > 0;
-        foreach (Layouts.ItemBase item_base in items_selected.values) {
-            if (item_base.item.checked) {
+        foreach (Objects.Item item in items_selected.values) {
+            if (item.checked) {
                 active = false;
                 break;
             }
@@ -508,10 +565,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         delete_item.sensitive = items_selected.size > 0;
     }
 
-    private void check_labels (Objects.Item item, bool active) {
+    private void check_labels () {
         labels.clear ();
         foreach (var entry in items_selected.entries) {
-            foreach (Objects.Label label in entry.value.item.get_labels_list ()) {
+            foreach (Objects.Label label in entry.value.get_labels_list ()) {
                 if (!labels.has_key (label.id)) {
                     labels[label.id] = label;
                 }
@@ -526,12 +583,30 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         label_button.labels = _labels;
     }
 
-    public void move (Objects.Project project) {
+    private bool has_selected_ancestor (Objects.Item item) {
+        var parent = item.parent;
+        for (int depth = 0; parent != null && depth < MAX_PARENT_DEPTH; depth++) {
+            if (items_selected.has_key (parent.id)) {
+                return true;
+            }
+
+            parent = parent.parent;
+        }
+
+        return false;
+    }
+
+    // section_id only applies to tasks of the same account; others move without a section.
+    public void move (Objects.Project project, string section_id = "") {
         int count = items_selected.size;
         bool skipped_deck = false;
 
         foreach (string key in items_selected.keys) {
-            var item = items_selected[key].item;
+            var item = items_selected[key];
+
+            if (has_selected_ancestor (item)) {
+                continue;
+            }
 
             string project_id = project.id;
 
@@ -547,8 +622,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
             if (item.project.source_id != project.source_id) {
                 Util.get_default ().move_backend_type_item.begin (item, project, "", false);
             } else {
-                if (item.project_id != project_id || item.section_id != "") {
-                    item.move (project, "", false);
+                if (item.project_id != project_id || item.section_id != section_id) {
+                    item.move (project, section_id, false);
                 }
             }
         }

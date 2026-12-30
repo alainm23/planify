@@ -38,8 +38,8 @@ public class Widgets.Attachments : Adw.Bin {
         }
     }
 
-    public Gee.HashMap<string, Widgets.AttachmentRow> attachments_map = new Gee.HashMap<string, Widgets.AttachmentRow> ();
-    private Gee.HashMap<ulong, GLib.Object> signals_map = new Gee.HashMap<ulong, GLib.Object> ();
+    private Models.StoreList? attachments = null;
+    private Widgets.ListBoxBinder? attachments_binder = null;
 
     public signal void update_count (int count);
     public signal void file_selector_opened (bool active);
@@ -188,43 +188,23 @@ public class Widgets.Attachments : Adw.Bin {
     }
 
     public void present_item (Objects.Item _item) {
+        clean_up ();
         item = _item;
 
-        add_attachments ();
-
-        signals_map[item.attachment_added.connect ((attachment) => {
-            add_attachment (attachment);
-        })] = item;
-
-        signals_map[item.attachment_deleted.connect ((attachment) => {
-            if (attachments_map.has_key (attachment.id)) {
-                attachments_map[attachment.id].hide_destroy ();
-                attachments_map.unset (attachment.id);
-            }
-
-            update_count_label (attachments_map.size);
-        })] = item;
+        attachments = new Models.StoreList (build_attachments, { typeof (Objects.Attachment) });
+        attachments_binder = new Widgets.ListBoxBinder (
+            listbox, attachments,
+            (object) => new Widgets.AttachmentRow ((Objects.Attachment) object),
+            () => {}
+        );
+        attachments.notify["size"].connect (update_count_label);
+        update_count_label ();
     }
 
-    public void add_attachments () {
-        attachments_map.clear ();
-
-        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
-            listbox.remove (child);
-        }
-
-        foreach (Objects.Attachment attachment in item.attachments) {
-            add_attachment (attachment);
-        }
-    }
-
-    public void add_attachment (Objects.Attachment attachment) {
-        if (!attachments_map.has_key (attachment.id)) {
-            attachments_map[attachment.id] = new Widgets.AttachmentRow (attachment);
-            listbox.append (attachments_map[attachment.id]);
-        }
-
-        update_count_label (attachments_map.size);
+    private Gee.ArrayList<GLib.Object> build_attachments () {
+        var attachments = new Gee.ArrayList<GLib.Object> ();
+        attachments.add_all (item.attachments);
+        return attachments;
     }
 
     private Gtk.Widget get_placeholder () {
@@ -254,14 +234,18 @@ public class Widgets.Attachments : Adw.Bin {
     }
 
     public void clean_up () {
-        foreach (var entry in signals_map.entries) {
-            entry.value.disconnect (entry.key);
+        if (attachments == null) {
+            return;
         }
 
-        signals_map.clear ();
+        attachments.notify["size"].disconnect (update_count_label);
+        attachments_binder.unbind ();
+        attachments.close ();
+        attachments = null;
     }
 
-    private void update_count_label (int count) {
+    private void update_count_label () {
+        int count = (int) attachments.size;
         count_label.label = count <= 0 ? "" : count.to_string ();
         update_count (count);
     }

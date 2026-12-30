@@ -30,6 +30,9 @@ public class Services.ActionManager : Object {
     public const string ACTION_QUIT_W = "action_quit_w";
     public const string ACTION_PREFERENCES = "action_preferences";
     public const string ACTION_SHORTCUTS = "action_shortcuts";
+    public const string ACTION_ABOUT = "action_about";
+    public const string ACTION_PRODUCTIVITY = "action_productivity";
+    public const string ACTION_ARCHIVED_PROJECTS = "action_archived_projects";
     public const string ACTION_ADD_TASK = "action_add_task";
     public const string ACTION_ADD_TASK_PASTE = "action_add_task_paste";
     public const string ACTION_OPEN_SEARCH = "action_open_search";
@@ -60,6 +63,9 @@ public class Services.ActionManager : Object {
         { ACTION_QUIT_W, action_quit },
         { ACTION_PREFERENCES, action_preferences },
         { ACTION_SHORTCUTS, action_shortcuts },
+        { ACTION_ABOUT, action_about },
+        { ACTION_PRODUCTIVITY, action_productivity },
+        { ACTION_ARCHIVED_PROJECTS, action_archived_projects },
         { ACTION_ADD_TASK, action_add_task },
         { ACTION_ADD_TASK_PASTE, action_add_task_paste },
         { ACTION_OPEN_SEARCH, action_open_search },
@@ -90,6 +96,7 @@ public class Services.ActionManager : Object {
         action_accelerators.set (ACTION_QUIT_Q, "<Control>q");
         action_accelerators.set (ACTION_QUIT_W, "<Control>w");
         action_accelerators.set (ACTION_PREFERENCES, "<Control>comma");
+        action_accelerators.set (ACTION_SHORTCUTS, "<Control>question");
         action_accelerators.set (ACTION_SHORTCUTS, "F1");
         action_accelerators.set (ACTION_OPEN_SEARCH, "<Control>f");
         action_accelerators.set (ACTION_SYNC_MANUALLY, "<Control>s");
@@ -254,6 +261,18 @@ public class Services.ActionManager : Object {
 
     private void action_shortcuts () {
         window.open_shortcuts_window ();
+    }
+
+    private void action_about () {
+        window.about_dialog ();
+    }
+
+    private void action_productivity () {
+        window.open_productivity_report ();
+    }
+
+    private void action_archived_projects () {
+        window.open_archived_projects ();
     }
 
     private void action_view_home () {

@@ -72,6 +72,7 @@ public class Widgets.ProjectItemRow : Gtk.ListBoxRow {
             halign = END,
             popover = build_context_menu (),
             icon_name = "view-more-symbolic",
+            tooltip_text = _("Project Actions"),
             css_classes = { "flat" }
         };
 
@@ -118,14 +119,6 @@ public class Widgets.ProjectItemRow : Gtk.ListBoxRow {
             selected_revealer.reveal_child = project.id == id;
         })] = Services.EventBus.get_default ();
 
-        signal_map[project.deleted.connect (() => {
-            hide_destroy ();
-        })] = project;
-
-        signal_map[project.unarchived.connect (() => {
-            hide_destroy ();
-        })] = project;
-
         destroy.connect (() => {            
             foreach (var entry in signal_map.entries) {
                 entry.value.disconnect (entry.key);
@@ -138,15 +131,6 @@ public class Widgets.ProjectItemRow : Gtk.ListBoxRow {
     public void update_request () {
         name_label.label = project.inbox_project ? _("Inbox") : project.name;
         icon_project.update_request ();
-    }
-
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        clean_up ();
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
-        });
     }
 
     private Gtk.Popover build_context_menu () {

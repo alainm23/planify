@@ -37,9 +37,12 @@ public class Widgets.ItemLabelChild : Gtk.Button {
 
     private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
 
-    public ItemLabelChild (Objects.Label label) {
+    public bool animate { get; construct; default = true; }
+
+    public ItemLabelChild (Objects.Label label, bool animate = true) {
         Object (
             label: label,
+            animate: animate,
             halign: Gtk.Align.START
         );
     }
@@ -60,6 +63,7 @@ public class Widgets.ItemLabelChild : Gtk.Button {
 
         main_revealer = new Gtk.Revealer () {
             transition_type = SLIDE_RIGHT,
+            reveal_child = !animate,
             child = label_container
         };
 
@@ -68,10 +72,12 @@ public class Widgets.ItemLabelChild : Gtk.Button {
         
         update_request ();
 
-        Timeout.add (main_revealer.transition_duration, () => {
-            main_revealer.reveal_child = true;
-            return GLib.Source.REMOVE;
-        });
+        if (animate) {
+            Timeout.add (main_revealer.transition_duration, () => {
+                main_revealer.reveal_child = true;
+                return GLib.Source.REMOVE;
+            });
+        }
 
         signal_map[label.deleted.connect (() => {
             hide_destroy ();

@@ -22,10 +22,17 @@
 public class Objects.Item : Objects.BaseObject {
     public string content { get; set; default = ""; }
     public string description { get; set; default = ""; }
-    public string added_at { get; set; default = new GLib.DateTime.now_local ().to_string (); }
+
+    string? _added_at = null;
+    public string added_at {
+        get { return _added_at ?? (_added_at = new GLib.DateTime.now_local ().to_string ()); }
+        set { _added_at = value ?? ""; }
+    }
+
     public string completed_at { get; set; default = ""; }
     public string updated_at { get; set; default = ""; }
     public string calendar_event_uid { get; set; default = ""; }
+    // Empty, a civil date (YYYY-MM-DD), or a local ISO 8601 timestamp with offset.
     public string deadline_date { get; set; default = ""; }
 
     string _section_id = "";
@@ -33,7 +40,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _section_id; }
         set {
             _section_id = value;
-            _section.set (null);
+            _section = null;
         }
     }
 
@@ -42,7 +49,7 @@ public class Objects.Item : Objects.BaseObject {
         get { return _project_id; }
         set {
             _project_id = value;
-            _project.set (null);
+            _project = null;
         }
     }
 
@@ -57,7 +64,7 @@ public class Objects.Item : Objects.BaseObject {
             }
 
             _parent_id = value;
-            _parent.set (null);
+            _parent = null;
         }
     }
     private string? _extra_data = "";
@@ -201,6 +208,24 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    private string completed_day_source = "";
+    private int64 completed_day_cache = 0;
+    public int64 completed_day {
+        get {
+            if (completed_at != completed_day_source) {
+                completed_day_source = completed_at;
+                completed_day_cache = 0;
+
+                var completed = completed_at == "" ? null : Utils.Datetime.get_date_from_string (completed_at);
+                if (completed != null) {
+                    completed_day_cache = Utils.Datetime.get_date_only (completed).to_unix ();
+                }
+            }
+
+            return completed_day_cache;
+        }
+    }
+
     GLib.DateTime _completed_date;
     public GLib.DateTime completed_date {
         get {
@@ -311,6 +336,19 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    string? _content_sort_key = null;
+    string? _content_cached = null;
+    // Compared with strcmp, sorts "Task 2" before "Task 10".
+    public string content_sort_key {
+        get {
+            if (_content_sort_key == null || _content_cached != content) {
+                _content_sort_key = (content ?? "").strip ().collate_key_for_filename ();
+                _content_cached = content;
+            }
+            return _content_sort_key;
+        }
+    }
+
     GLib.DateTime _updated_datetime;
     string _updated_at_cached = "";
     public GLib.DateTime updated_datetime {
@@ -323,6 +361,16 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // For display grouping only; serialization must compare the full value.
+    public bool same_deadline_day (Objects.Item other) {
+        if (!has_deadline || !other.has_deadline) {
+            return !has_deadline && !other.has_deadline;
+        }
+        var first = deadline_datetime;
+        var second = other.deadline_datetime;
+        return first != null && second != null && Utils.Datetime.is_same_day (first, second);
+    }
+
     GLib.DateTime? _deadline_datetime;
     string _deadline_date_cached = "";
     public GLib.DateTime? deadline_datetime {
@@ -331,7 +379,7 @@ public class Objects.Item : Objects.BaseObject {
                 return null;
             }
             if (_deadline_date_cached != deadline_date) {
-                _deadline_datetime = new GLib.DateTime.from_iso8601 (deadline_date, new GLib.TimeZone.local ());
+                _deadline_datetime = Utils.Datetime.parse_deadline (deadline_date);
                 _deadline_date_cached = deadline_date;
             }
             return _deadline_datetime;
@@ -342,6 +390,33 @@ public class Objects.Item : Objects.BaseObject {
         get {
             return deadline_date != "";
         }
+    }
+
+    public void set_deadline_from_picker (GLib.DateTime? date) {
+        var destination = project;
+        if (date != null && destination?.source_type == SourceType.CALDAV && !destination.is_deck) {
+            ICal.Component? calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
+            var original = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            if (!has_due && original != null &&
+                original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) == null &&
+                find_x_property (original, DUE_IS_DEADLINE_PROPERTY) != null) {
+                var server_due = get_caldav_time (calendar, original, ICal.PropertyKind.DUE_PROPERTY);
+                if (server_due != null && !server_due.is_null_time () && !server_due.is_date () &&
+                    Utils.Datetime.is_same_day (date, Utils.Datetime.ical_to_date_time_local (server_due))) {
+                    // This is a day selection, not the unchanged server timestamp.
+                    deadline_date = date.format ("%F");
+                    return;
+                }
+            } else if (has_due && deadline_datetime != null && Utils.Datetime.is_same_day (date, deadline_datetime)) {
+                var start = build_caldav_time_property (ICal.PropertyKind.DTSTART_PROPERTY, due.datetime, calendar, original);
+                var end = build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, calendar, original);
+                if (!start.get_dtstart ().is_date () && !end.get_due ().is_date ()) {
+                    // Reselecting the same day must not turn a timed pair into mixed types.
+                    return;
+                }
+            }
+        }
+        deadline_date = date == null ? "" : date.to_string ();
     }
 
     Json.Builder _builder;
@@ -356,37 +431,37 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // The Store owns related models; a back-reference must not retain their child caches.
-    GLib.WeakRef _parent = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _parent = null;
     public Objects.Item parent {
         owned get {
-            var related = (Objects.Item) _parent.get ();
+            var related = _parent != null ? (Objects.Item) _parent.get () : null;
             if (related == null && _parent_id != null && _parent_id != "") {
                 related = Services.Store.instance ().get_item (_parent_id);
-                _parent.set (related);
+                _parent = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _project = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _project = null;
     public Objects.Project project {
         owned get {
-            var related = (Objects.Project) _project.get ();
+            var related = _project != null ? (Objects.Project) _project.get () : null;
             if (related == null && _project_id != null && _project_id != "") {
                 related = Services.Store.instance ().get_project (_project_id);
-                _project.set (related);
+                _project = related != null ? related.get_weak () : null;
             }
             return related;
         }
     }
 
-    GLib.WeakRef _section = GLib.WeakRef (null);
+    Utils.Weak<Objects.BaseObject>? _section = null;
     public Objects.Section section {
         owned get {
-            var related = (Objects.Section) _section.get ();
+            var related = _section != null ? (Objects.Section) _section.get () : null;
             if (related == null && _section_id != null && _section_id != "") {
                 related = Services.Store.instance ().get_section (_section_id);
-                _section.set (related);
+                _section = related != null ? related.get_weak () : null;
             }
             return related;
         }
@@ -425,11 +500,9 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    Gee.ArrayList<Objects.Reminder> _reminders;
     public Gee.ArrayList<Objects.Reminder> reminders {
-        get {
-            _reminders = Services.Store.instance ().get_reminders_by_item (this);
-            return _reminders;
+        owned get {
+            return Services.Store.instance ().get_reminders_by_item (this);
         }
     }
 
@@ -448,8 +521,6 @@ public class Objects.Item : Objects.BaseObject {
     public signal void reminder_deleted (Objects.Reminder reminder);
     public signal void show_item_changed ();
     public signal void collapsed_change ();
-    public signal void attachment_added (Objects.Attachment attachment);
-    public signal void attachment_deleted (Objects.Attachment attachment);
     public signal void pin_updated ();
 
     public Item.from_json (Json.Node node) {
@@ -688,7 +759,11 @@ public class Objects.Item : Objects.BaseObject {
         var due_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DUE_PROPERTY);
         bool has_start_time = start_time != null && !start_time.is_null_time ();
         bool has_due_time = due_time != null && !due_time.is_null_time ();
-        bool due_is_deadline = has_due_time &&
+        // Apple Reminders writes the same value in both, for a task that only has a date.
+        bool same_start_and_due = has_start_time && has_due_time &&
+            start_time.is_date () == due_time.is_date () &&
+            Utils.Datetime.ical_to_date_time_local (start_time).equal (Utils.Datetime.ical_to_date_time_local (due_time));
+        bool due_is_deadline = has_due_time && !same_start_and_due &&
             (has_start_time || find_x_property (ical_vtodo, DUE_IS_DEADLINE_PROPERTY) != null);
 
         string date_value = "";
@@ -857,7 +932,7 @@ public class Objects.Item : Objects.BaseObject {
                             var dt = Utils.Datetime.ical_to_date_time_local (trigger_time);
                             // Past alarms still count as present on the server, so a
                             // fired reminder kept for a recurring task isn't deleted.
-                            server_datetimes.add (dt.to_string ());
+                            server_datetimes.add (dt.to_utc ().to_string ());
 
                             if (dt.compare (new GLib.DateTime.now_local ()) > 0) {
                                 var reminder = new Objects.Reminder ();
@@ -866,7 +941,7 @@ public class Objects.Item : Objects.BaseObject {
                                 reminder.id = Util.get_default ().generate_id (reminder);
                                 reminder.reminder_type = ReminderType.ABSOLUTE;
                                 reminder.due.date = dt.to_string ();
-                                add_reminder_if_not_exists (reminder, id != "");
+                                add_reminder_if_not_exists (reminder);
                             }
                         }
                     }
@@ -880,7 +955,7 @@ public class Objects.Item : Objects.BaseObject {
         current.add_all (reminders);
         foreach (var existing in current) {
             if (existing.reminder_type == ReminderType.ABSOLUTE && existing.datetime != null &&
-                !server_datetimes.contains (existing.datetime.to_string ())) {
+                !server_datetimes.contains (existing.datetime.to_utc ().to_string ())) {
                 existing.delete ();
             }
         }
@@ -890,20 +965,33 @@ public class Objects.Item : Objects.BaseObject {
         Gee.ArrayList<Objects.Label> return_value = new Gee.ArrayList<Objects.Label> ();
 
         foreach (string category in categories_list) {
-            Objects.Label label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
-            if (label == null) {
-                label = new Objects.Label ();
-                label.id = Util.get_default ().generate_id (label);
-                label.name = category;
-                label.color = Util.get_default ().get_random_color ();
-                label.source_id = project.source_id;
-                Services.Store.instance ().insert_label (label);
-            }
-
-            return_value.add (label);
+            return_value.add (get_caldav_label (category));
         }
 
         return return_value;
+    }
+    
+    private Objects.Label get_caldav_label (string category) {
+        Objects.Label? label = Services.Store.instance ().get_label_by_name (category, false, project.source_id);
+        if (label != null) {
+            return label;
+        }
+
+        label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
+        if (label != null) {
+            label.name = category;
+            Services.Store.instance ().update_label (label);
+            return label;
+        }
+
+        label = new Objects.Label ();
+        label.id = Util.get_default ().generate_id (label);
+        label.name = category;
+        label.color = Util.get_default ().get_random_color ();
+        label.source_id = project.source_id;
+        Services.Store.instance ().insert_label (label);
+
+        return label;
     }
 
     // Takes the fields another process (the CLI) may have saved for this task.
@@ -989,16 +1077,7 @@ public class Objects.Item : Objects.BaseObject {
         Gee.HashMap<string, Objects.Label> return_value = new Gee.HashMap<string, Objects.Label> ();
 
         foreach (string category in categories_list) {
-            Objects.Label label = Services.Store.instance ().get_label_by_name (category, true, project.source_id);
-            if (label == null) {
-                label = new Objects.Label ();
-                label.id = Util.get_default ().generate_id (label);
-                label.name = category;
-                label.color = Util.get_default ().get_random_color ();
-                label.source_id = project.source_id;
-                Services.Store.instance ().insert_label (label);
-            }
-
+            var label = get_caldav_label (category);
             return_value[label.id] = label;
         }
 
@@ -1037,11 +1116,11 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_section (Objects.Section section) {
-        _section.set (section);
+        _section = section.get_weak ();
     }
 
     public void set_parent (Objects.Item item) {
-        _parent.set (item);
+        _parent = item.get_weak ();
     }
 
     /**
@@ -1070,7 +1149,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public void set_project (Objects.Project project) {
-        _project.set (project);
+        _project = project.get_weak ();
     }
 
     public override string get_add_json (string temp_id, string uuid) {
@@ -1225,47 +1304,26 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder, bool insert_db = true) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            return_value = get_reminder (reminder);
-            if (return_value == null) {
-                if (insert_db) {
-                    Services.Store.instance ().insert_reminder (reminder);
-                } else {
-                    reminder_added (reminder);
-                }
-
-                _add_reminder (reminder);
-            }
-            return return_value;
+    public Objects.Reminder ? add_reminder_if_not_exists (Objects.Reminder reminder) {
+        var return_value = get_reminder (reminder);
+        if (return_value == null) {
+            Services.Store.instance ().insert_reminder (reminder);
         }
-    }
 
-    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
-        Objects.Reminder ? return_value = null;
-        lock (_reminders) {
-            // Use the getter: _reminders is null until the list is loaded (e.g. a task
-            // that was never shown gets a new reminder during sync).
-            // A null date compares equal to any other; a reminder without a time matches none.
-            var reminder_datetime = reminder.datetime;
-            foreach (var _reminder in reminders) {
-                var other = _reminder.datetime;
-                if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
-                    return_value = _reminder;
-                    break;
-                }
-            }
-        }
         return return_value;
     }
 
-    private void _add_reminder (Objects.Reminder reminder) {
-        if (_reminders == null) {
-            _reminders = new Gee.ArrayList<Objects.Reminder> ();
+    private Objects.Reminder ? get_reminder (Objects.Reminder reminder) {
+        // A null date compares equal to any other; a reminder without a time matches none.
+        var reminder_datetime = reminder.datetime;
+        foreach (var _reminder in reminders) {
+            var other = _reminder.datetime;
+            if (reminder_datetime != null && other != null && reminder_datetime.compare (other) == 0) {
+                return _reminder;
+            }
         }
 
-        _reminders.add (reminder);
+        return null;
     }
 
     public Objects.Attachment ? add_attachment_if_not_exists (Objects.Attachment attachment) {
@@ -1638,16 +1696,23 @@ public class Objects.Item : Objects.BaseObject {
         }
 
         // With a deadline, the date is the start (DTSTART) and the deadline is DUE, as Nextcloud Tasks shows them.
-        bool writes_deadline = has_deadline && deadline_datetime != null;
+        ICal.Time? civil_deadline = null;
+        if (!has_due && deadline_date != null && deadline_date.length == 10) {
+            // A civil day need not have a representable local midnight.
+            var parsed = new ICal.Time.from_string (deadline_date.replace ("-", ""));
+            if (parsed != null && parsed.is_date () && parsed.is_valid_time ()) {
+                civil_deadline = parsed;
+            }
+        }
+        bool writes_deadline = civil_deadline != null || (has_deadline && deadline_datetime != null);
         if (has_due) {
             var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
             ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
         }
 
         if (writes_deadline) {
-            ical.add_property (build_caldav_time_property (
-                ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original
-            ));
+            ical.add_property (civil_deadline != null ? new ICal.Property.due (civil_deadline) :
+                build_caldav_time_property (ICal.PropertyKind.DUE_PROPERTY, deadline_datetime, original_calendar, original));
 
             if (!has_due) {
                 var marker = new ICal.Property (ICal.PropertyKind.X_PROPERTY);
@@ -2497,7 +2562,6 @@ public class Objects.Item : Objects.BaseObject {
 
         Services.Store.instance ().move_item (this, old_project_id, old_section_id, old_parent_id);
         Services.EventBus.get_default ().item_moved (this, old_project_id, old_section_id, old_parent_id);
-        Services.EventBus.get_default ().drag_n_drop_active (old_project_id, false);
 
         if (notify) {
             Services.EventBus.get_default ().send_toast (
@@ -2506,35 +2570,33 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
+    // A parent chain this long is a loop, not a tree.
+    private const int MAX_PARENT_DEPTH = 1000;
+
     public bool was_archived () {
-        return was_archived_internal (null);
-    }
-
-    private bool was_archived_internal (Gee.Set<string>? visited) {
-        if (has_parent && _parent_id != id) { // Check for direct self-reference
-            var parent_item = parent;
-            if (parent_item != null) {
-                // Prevent infinite recursion with circular references; only tasks with a
-                // parent need to keep track of where they have been.
-                Gee.Set<string> seen = visited ?? new Gee.HashSet<string> ();
-                if (seen.contains (id)) {
-                    warning ("Item/Task %s has a circular reference", id);
-                    return false;
-                }
-
-                seen.add (id);
-                return parent_item.was_archived_internal (seen);
+        var item = this;
+        for (int depth = 0; item.has_parent && item._parent_id != item.id; depth++) { // Check for direct self-reference
+            if (depth >= MAX_PARENT_DEPTH) {
+                warning ("Item/Task %s has a circular reference", id);
+                return false;
             }
+
+            var parent_item = item.parent;
+            if (parent_item == null) {
+                break;
+            }
+
+            item = parent_item;
         }
 
-        if (has_section) {
-            var section_item = section;
+        if (item.has_section) {
+            var section_item = item.section;
             if (section_item != null) {
                 return section_item.was_archived ();
             }
         }
 
-        var project_item = project;
+        var project_item = item.project;
         if (project_item != null) {
             return project_item.is_archived;
         }
@@ -2627,13 +2689,6 @@ public class Objects.Item : Objects.BaseObject {
                 update_async ();
             }
         }
-    }
-
-    public void add_reminder_events (Objects.Reminder reminder) {
-        Services.Store.instance ().reminder_added (reminder);
-        Services.Store.instance ().reminders.add (reminder);
-        reminder.item.reminder_added (reminder);
-        _add_reminder (reminder);
     }
 
     private void remove_all_relative_reminders () {
@@ -2763,7 +2818,7 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     // Moves the card to the stack of its current section. The caller sets section_id first.
-    public async void move_deck (string old_section_id) {
+    private async void move_deck (string old_section_id) {
         var response = yield Services.Deck.Core.get_default ().move_card (this);
         if (response.status) {
             Services.Store.instance ().move_item (this, project_id, old_section_id, "");

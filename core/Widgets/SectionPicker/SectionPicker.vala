@@ -92,9 +92,7 @@ public class Widgets.SectionPicker.SectionPicker : Gtk.Popover {
             listbox.remove (child);
         }
 
-        var _section = new Objects.Section ();
-        _section.name = _("No Section");
-        listbox.append (new Widgets.SectionPicker.SectionPickerRow (_section));
+        listbox.append (new Widgets.SectionPicker.SectionPickerRow (new Objects.Section.no_section ()));
         foreach (Objects.Section section in sections) {
             listbox.append (new Widgets.SectionPicker.SectionPickerRow (section));
         }

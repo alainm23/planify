@@ -22,7 +22,32 @@
 public class Widgets.ItemChangeHistoryRow : Gtk.ListBoxRow {
     public Objects.ObjectEvent object_event { get; construct; }
 
-    private Gtk.Revealer main_revealer;
+    public enum Category {
+        DATES,
+        STATUS,
+        CONTENT
+    }
+
+    public Category category { get; private set; }
+
+    public bool connect_above {
+        set {
+            top_line.opacity = value ? 1 : 0;
+        }
+    }
+
+    public bool connect_below {
+        set {
+            bottom_line.opacity = value ? 1 : 0;
+            content_box.margin_bottom = value ? 12 : 6;
+        }
+    }
+
+    private const int MAX_DIFF_TOKENS = 400;
+
+    private Gtk.Box top_line;
+    private Gtk.Box bottom_line;
+    private Gtk.Box content_box;
 
     public ItemChangeHistoryRow (Objects.ObjectEvent object_event) {
         Object (
@@ -35,333 +60,483 @@ public class Widgets.ItemChangeHistoryRow : Gtk.ListBoxRow {
     }
 
     construct {
-        add_css_class ("no-selectable");
+        css_classes = { "no-selectable", "no-padding" };
+        activatable = false;
+        selectable = false;
 
-        var object_event_icon = new Gtk.Image.from_icon_name (object_event.icon_name) {
-            pixel_size = 16,
-            valign = START
+        string tone = "neutral";
+        category = Category.STATUS;
+        string title = build_title (ref tone);
+
+        add_css_class ("history-tone-%s".printf (tone));
+
+        top_line = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            css_classes = { "history-line" },
+            halign = Gtk.Align.CENTER,
+            height_request = 6
         };
 
+        var icon = new Gtk.Image.from_icon_name (object_event.icon_name) {
+            pixel_size = 14,
+            halign = Gtk.Align.CENTER,
+            valign = Gtk.Align.CENTER
+        };
 
-        string _type_string = "";
-        if (object_event.object_key == ObjectEventKeyType.CHECKED) {
-            _type_string = object_event.object_new_value == "1" ? _("Task completed") : _("Task uncompleted");
-        } else if (object_event.object_key == ObjectEventKeyType.PROJECT) {
-            var project = Services.Store.instance ().get_project (object_event.object_new_value);
-            _type_string = "%s: %s".printf (
-                _("Task moved to project"),
-                project != null ? project.name : _("Unknown project")
-            );
-        } else if (object_event.object_key == ObjectEventKeyType.SECTION) {
-            string section_name = Services.Store.instance ().get_item (object_event.object_id)?.project?.name ?? _("Unknown");
-            if (object_event.object_new_value != "") {
-                var section = Services.Store.instance ().get_section (object_event.object_new_value);
-                section_name = section != null ? section.name : _("Unknown section");
-            }
+        var icon_bin = new Adw.Bin () {
+            css_classes = { "history-icon" },
+            width_request = 26,
+            height_request = 26,
+            halign = Gtk.Align.CENTER,
+            child = icon
+        };
 
-            _type_string = "%s: %s".printf (
-                _("Task moved to"),
-                section_name
-            );
-        } else {
-            _type_string = "%s: %s".printf (object_event.event_type.get_label (), object_event.object_key.get_label ());
+        bottom_line = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            css_classes = { "history-line" },
+            halign = Gtk.Align.CENTER,
+            vexpand = true
+        };
+
+        var timeline_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            width_request = 26
+        };
+        timeline_box.append (top_line);
+        timeline_box.append (icon_bin);
+        timeline_box.append (bottom_line);
+
+        var title_label = new Gtk.Label (title) {
+            use_markup = true,
+            wrap = true,
+            xalign = 0,
+            hexpand = true
+        };
+
+        var time_label = new Gtk.Label (object_event.time) {
+            css_classes = { "dimmed", "caption" },
+            valign = Gtk.Align.START,
+            margin_top = 2
+        };
+
+        var title_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12) {
+            margin_top = 10
+        };
+        title_box.append (title_label);
+        title_box.append (time_label);
+
+        content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
+            hexpand = true,
+            margin_bottom = 12
+        };
+        content_box.append (title_box);
+
+        var detail = build_detail ();
+        if (detail != null) {
+            content_box.append (detail);
         }
 
-        var type_string = new Gtk.Label (_type_string) {
-            use_markup = true,
-            halign = Gtk.Align.START,
-            margin_bottom = 3,
-            ellipsize = Pango.EllipsizeMode.END
-        };
-
-        var datetime_string = new Gtk.Label (object_event.time) {
-            css_classes = { "dimmed", "caption" },
-            halign = Gtk.Align.END,
-            hexpand = true
-        };
-
-        var header_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            hexpand = true
-        };
-        header_box.append (type_string);
-        header_box.append (datetime_string);
-
-        var old_value_label = new Gtk.Label (null) {
-            css_classes = { "dimmed", "caption" },
-            selectable = true,
-            ellipsize = Pango.EllipsizeMode.END
-        };
-
-        var arrow_label = new Gtk.Label ("→") {
-            css_classes = { "dimmed", "caption" }
-        };
-
-        var new_value_label = new Gtk.Label (null) {
-            css_classes = { "caption" },
-            selectable = true,
-            ellipsize = Pango.EllipsizeMode.END
-        };
-
-        // Option 2 — chips with arrow (short values)
-        var chips_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-            halign = START
-        };
-        chips_box.append (old_value_label);
-        chips_box.append (arrow_label);
-        chips_box.append (new_value_label);
-
-        var chips_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = chips_box
-        };
-
-        // Option 3 — expandable (long values)
-        var expand_old_label = new Gtk.Label (null) {
-            css_classes = { "dimmed", "caption" },
-            selectable = true,
-            wrap = true,
-            xalign = 0,
-            lines = 2,
-            ellipsize = Pango.EllipsizeMode.END
-        };
-
-        var expand_old_label_full = new Gtk.Label (null) {
-            css_classes = { "dimmed", "caption" },
-            selectable = true,
-            wrap = true,
-            xalign = 0
-        };
-
-        var expand_old_full_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = expand_old_label_full
-        };
-
-        var expand_new_label = new Gtk.Label (null) {
-            css_classes = { "caption" },
-            selectable = true,
-            wrap = true,
-            xalign = 0,
-            lines = 2,
-            ellipsize = Pango.EllipsizeMode.END,
-            margin_top = 6
-        };
-
-        var expand_new_label_full = new Gtk.Label (null) {
-            css_classes = { "caption" },
-            selectable = true,
-            wrap = true,
-            xalign = 0
-        };
-
-        var expand_new_full_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = expand_new_label_full
-        };
-
-        var see_more_icon = new Gtk.Image.from_icon_name ("down-small-symbolic") {
-            pixel_size = 12,
-            css_classes = { "see-more-icon-collapsed" }
-        };
-
-        var see_more_label = new Gtk.Label (_("See more")) {
-            css_classes = { "caption" }
-        };
-
-        var see_more_box = new Gtk.Box (HORIZONTAL, 4) {
-            halign = CENTER
-        };
-        see_more_box.append (see_more_label);
-        see_more_box.append (see_more_icon);
-
-        var see_more_button = new Gtk.Button () {
-            css_classes = { "flat", "dimmed" },
-            halign = CENTER,
-            hexpand = true,
-            child = see_more_box
-        };
-
-        var see_more_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = see_more_button
-        };
-
-        bool _expanded = false;
-        see_more_button.clicked.connect (() => {
-            _expanded = !_expanded;
-            expand_old_label.visible = !_expanded;
-            expand_old_full_revealer.reveal_child = _expanded;
-            expand_new_label.visible = !_expanded;
-            expand_new_full_revealer.reveal_child = _expanded;
-            see_more_label.label = _expanded ? _("See less") : _("See more");
-            if (_expanded) {
-                see_more_icon.remove_css_class ("see-more-icon-collapsed");
-                see_more_icon.add_css_class ("see-more-icon-expanded");
-            } else {
-                see_more_icon.remove_css_class ("see-more-icon-expanded");
-                see_more_icon.add_css_class ("see-more-icon-collapsed");
-            }
-        });
-
-        var expand_old_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false
-        };
-        var expand_old_box = new Gtk.Box (VERTICAL, 3);
-        expand_old_box.append (expand_old_label);
-        expand_old_box.append (expand_old_full_revealer);
-        expand_old_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
-        expand_old_revealer.child = expand_old_box;
-
-        var expand_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 3);
-        expand_box.append (expand_old_revealer);
-        expand_box.append (expand_new_label);
-        expand_box.append (expand_new_full_revealer);
-        expand_box.append (see_more_revealer);
-
-        var expand_button_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            reveal_child = false,
-            child = expand_box
-        };
-
-        var detail_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            valign = Gtk.Align.START
-        };
-
-        detail_box.append (header_box);
-        detail_box.append (chips_revealer);
-        detail_box.append (expand_button_revealer);
-
-        var content_box = new Gtk.Grid () {
-            column_spacing = 9,
-            margin_top = 12,
-            margin_bottom = 12,
+        var main_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12) {
             margin_start = 12,
             margin_end = 12
         };
+        main_box.append (timeline_box);
+        main_box.append (content_box);
 
-        content_box.attach (object_event_icon, 0, 0, 1, 2);
-        content_box.attach (detail_box, 1, 0, 1, 2);
+        child = main_box;
+    }
 
-        var card = new Adw.Bin () {
-            child = content_box,
-            css_classes = { "card" },
-            margin_top = 3,
-            margin_bottom = 3,
-            margin_start = 3,
-            margin_end = 3
-        };
+    private Objects.Project? get_event_project () {
+        if (object_event.parent_project_id == "") {
+            return null;
+        }
 
-        main_revealer = new Gtk.Revealer () {
-            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
-            child = card
-        };
+        return Services.Store.instance ().get_project (object_event.parent_project_id);
+    }
 
-        child = main_revealer;
+    private static string project_name (Objects.Project? project) {
+        if (project == null) {
+            return _("Unknown project");
+        }
 
-        string _old_value_label = "";
-        string _new_value_label = "";
-        string _no_value_label = _("None");
-        bool use_chips = false;
+        return project.is_inbox_project ? _("Inbox") : project.name;
+    }
 
+    private static string bold (string text) {
+        return "<b>%s</b>".printf (GLib.Markup.escape_text (text));
+    }
+
+    private string build_title (ref string tone) {
         if (object_event.event_type == ObjectEventType.INSERT) {
-            _new_value_label = object_event.object_new_value;
-        } else if (object_event.event_type == ObjectEventType.UPDATE) {
-            if (object_event.object_key == ObjectEventKeyType.CONTENT ||
-                object_event.object_key == ObjectEventKeyType.DESCRIPTION) {
-                _no_value_label = _("Empty");
-                _old_value_label = object_event.object_old_value;
-                _new_value_label = object_event.object_new_value;
-            } else if (object_event.object_key == ObjectEventKeyType.DUE) {
-                use_chips = true;
-                _no_value_label = _("No date");
-                _old_value_label = Utils.Datetime.get_relative_date_from_date (
-                    object_event.get_due_value (object_event.object_old_value).datetime
-                );
-                _new_value_label = Utils.Datetime.get_relative_date_from_date (
-                    object_event.get_due_value (object_event.object_new_value).datetime
-                );
-            } else if (object_event.object_key == ObjectEventKeyType.PRIORITY) {
-                use_chips = true;
-                _no_value_label = _("No priority");
-                if (object_event.object_old_value != "") {
-                    _old_value_label = Objects.Filters.Priority.get_default (int.parse (object_event.object_old_value)).title;
-                }
-                if (object_event.object_new_value != "") {
-                    _new_value_label = Objects.Filters.Priority.get_default (int.parse (object_event.object_new_value)).title;
-                }
-            } else if (object_event.object_key == ObjectEventKeyType.LABELS) {
-                _no_value_label = _("No labels");
-                _old_value_label = object_event.get_labels_value (object_event.object_old_value);
-                _new_value_label = object_event.get_labels_value (object_event.object_new_value);
-            } else if (object_event.object_key == ObjectEventKeyType.PINNED) {
-                use_chips = true;
-                _no_value_label = _("Not pinned");
-                _old_value_label = object_event.object_old_value == "1" ? _("Pin: Active") : _("Pin: Inactive");
-                _new_value_label = object_event.object_new_value == "1" ? _("Pin: Active") : _("Pin: Inactive");
-            } else if (object_event.object_key == ObjectEventKeyType.DEADLINE) {
-                use_chips = true;
-                _no_value_label = _("No deadline");
-                if (object_event.object_old_value != "") {
-                    var old_dt = Utils.Datetime.get_date_from_string (object_event.object_old_value);
-                    if (old_dt != null) _old_value_label = Utils.Datetime.get_relative_date_from_date (old_dt);
-                }
-                if (object_event.object_new_value != "") {
-                    var new_dt = Utils.Datetime.get_date_from_string (object_event.object_new_value);
-                    if (new_dt != null) _new_value_label = Utils.Datetime.get_relative_date_from_date (new_dt);
-                }
-            } else if (object_event.object_key == ObjectEventKeyType.PARENT) {
-                use_chips = true;
-                _no_value_label = _("No parent");
-                if (object_event.object_old_value != "") {
-                    var old_item = Services.Store.instance ().get_item (object_event.object_old_value);
-                    _old_value_label = old_item != null ? old_item.content : _("Unknown task");
-                }
-                if (object_event.object_new_value != "") {
-                    var new_item = Services.Store.instance ().get_item (object_event.object_new_value);
-                    _new_value_label = new_item != null ? new_item.content : _("Unknown task");
-                }
-            }
+            var project = get_event_project ();
+            return project != null ? _("Created in %s").printf (bold (project_name (project))) : _("Created");
         }
 
-        if (use_chips) {
-            old_value_label.label = _old_value_label.length > 0 ? _old_value_label : _no_value_label;
-            if (_new_value_label.length > 0) new_value_label.label = _new_value_label;
-            chips_revealer.reveal_child = _new_value_label.length > 0;
-        } else {
-            string old_val = _old_value_label.length > 0 ? _old_value_label : _no_value_label;
-            expand_old_label.label = old_val;
-            expand_old_label_full.label = old_val;
-            expand_old_revealer.reveal_child = true;
-            if (_new_value_label.length > 0) {
-                expand_new_label.label = _new_value_label;
-                expand_new_label_full.label = _new_value_label;
-            }
-            expand_button_revealer.reveal_child = _new_value_label.length > 0;
+        switch (object_event.object_key) {
+            case ObjectEventKeyType.CHECKED:
+                tone = "success";
+                return object_event.object_new_value == "1"
+                    ? _("%s the task").printf (bold (_("Completed")))
+                    : _("%s the task").printf (bold (_("Reopened")));
 
-            Timeout.add (main_revealer.transition_duration + 100, () => {
-                bool old_truncated = expand_old_label.get_layout ().is_ellipsized ();
-                bool new_truncated = expand_new_label.get_layout ().is_ellipsized ();
-                see_more_revealer.reveal_child = old_truncated || new_truncated;
-                return GLib.Source.REMOVE;
-            });
+            case ObjectEventKeyType.CONTENT:
+                tone = "purple";
+                category = Category.CONTENT;
+                return _("Edited the %s").printf (bold (_("title")));
+
+            case ObjectEventKeyType.DESCRIPTION:
+                tone = "purple";
+                category = Category.CONTENT;
+                return _("Edited the %s").printf (bold (_("description")));
+
+            case ObjectEventKeyType.LABELS:
+                tone = "purple";
+                category = Category.CONTENT;
+                return _("Changed the %s").printf (bold (_("labels")));
+
+            case ObjectEventKeyType.DUE:
+                tone = "warning";
+                category = Category.DATES;
+
+                bool was_recurring = due_is_recurring (object_event.object_old_value);
+                bool is_recurring = due_is_recurring (object_event.object_new_value);
+                if (!was_recurring && is_recurring) {
+                    return _("Made the task %s").printf (bold (_("repeat")));
+                } else if (was_recurring && !is_recurring) {
+                    return _("Stopped the task %s").printf (bold (_("repeating")));
+                } else if (was_recurring && recurrence_changed ()) {
+                    return _("Changed how the task %s").printf (bold (_("repeats")));
+                }
+
+                return _("Changed the %s").printf (bold (_("due date")));
+
+            case ObjectEventKeyType.DEADLINE:
+                tone = "warning";
+                category = Category.DATES;
+                return _("Changed the %s").printf (bold (_("deadline")));
+
+            case ObjectEventKeyType.PRIORITY:
+                tone = "error";
+                return _("Changed the %s").printf (bold (_("priority")));
+
+            case ObjectEventKeyType.PINNED:
+                return object_event.object_new_value == "1"
+                    ? _("%s the task").printf (bold (_("Pinned")))
+                    : _("%s the task").printf (bold (_("Unpinned")));
+
+            case ObjectEventKeyType.PROJECT:
+                tone = "accent";
+                return _("Moved to %s").printf (
+                    bold (project_name (Services.Store.instance ().get_project (object_event.object_new_value)))
+                );
+
+            case ObjectEventKeyType.SECTION:
+                tone = "accent";
+                string project = project_name (get_event_project ());
+                if (object_event.object_new_value == "") {
+                    return _("Moved to %s").printf (bold (project));
+                }
+
+                var section = Services.Store.instance ().get_section (object_event.object_new_value);
+                return _("Moved to %s").printf ("%s › %s".printf (
+                    bold (project), bold (section != null ? section.name : _("Unknown section"))
+                ));
+
+            case ObjectEventKeyType.PARENT:
+                tone = "accent";
+                if (object_event.object_new_value == "") {
+                    return _("No longer a subtask");
+                }
+
+                var parent = Services.Store.instance ().get_item (object_event.object_new_value);
+                return _("Made a subtask of %s").printf (bold (parent != null ? parent.content : _("Unknown task")));
+
+            default:
+                return "%s: %s".printf (object_event.event_type.get_label (), object_event.object_key.get_label ());
+        }
+    }
+
+    private Gtk.Widget? build_detail () {
+        if (object_event.event_type != ObjectEventType.UPDATE) {
+            return null;
         }
 
-        Timeout.add (main_revealer.transition_duration, () => {
-            main_revealer.reveal_child = true;
-            return GLib.Source.REMOVE;
+        switch (object_event.object_key) {
+            case ObjectEventKeyType.CONTENT:
+            case ObjectEventKeyType.DESCRIPTION:
+                return build_text_diff (object_event.object_old_value, object_event.object_new_value);
+
+            case ObjectEventKeyType.DUE:
+                return build_chips (due_text (object_event.object_old_value), due_text (object_event.object_new_value));
+
+            case ObjectEventKeyType.DEADLINE:
+                return build_chips (deadline_text (object_event.object_old_value), deadline_text (object_event.object_new_value));
+
+            case ObjectEventKeyType.PRIORITY:
+                return build_chips (priority_text (object_event.object_old_value), priority_text (object_event.object_new_value));
+
+            case ObjectEventKeyType.LABELS:
+                return build_chips (labels_text (object_event.object_old_value), labels_text (object_event.object_new_value));
+
+            default:
+                return null;
+        }
+    }
+
+    private string due_text (string value) {
+        if (value == "") {
+            return _("No date");
+        }
+
+        var due = object_event.get_due_value (value);
+        if (due == null || due.datetime == null) {
+            return _("No date");
+        }
+
+        string date = Utils.Datetime.get_relative_date_from_date (due.datetime);
+        if (!due.is_recurring) {
+            return date;
+        }
+
+        return "%s · %s".printf (date, recurrence_text (due));
+    }
+
+    private static string recurrence_text (Objects.DueDate due) {
+        string end_label = "";
+        if (due.end_type == RecurrencyEndType.ON_DATE) {
+            var end_date = Utils.Datetime.get_date_from_string (due.recurrency_end);
+            if (end_date != null) {
+                end_label = _("until") + " " + Utils.Datetime.get_default_date_format_from_date (
+                    Utils.Datetime.get_date_only (end_date)
+                );
+            }
+        } else if (due.end_type == RecurrencyEndType.AFTER) {
+            int count = due.recurrency_count;
+            end_label = _("for") + " " + "%d %s".printf (count, count > 1 ? _("times") : _("time"));
+        }
+
+        return Utils.Datetime.get_recurrency_weeks (
+            due.recurrency_type,
+            due.recurrency_interval,
+            due.recurrency_weeks,
+            end_label,
+            due.recurrency_last_day_of_month
+        ).down ();
+    }
+
+    private bool recurrence_changed () {
+        var old_due = object_event.get_due_value (object_event.object_old_value);
+        var new_due = object_event.get_due_value (object_event.object_new_value);
+        if (old_due == null || new_due == null) {
+            return false;
+        }
+
+        return recurrence_text (old_due) != recurrence_text (new_due);
+    }
+
+    private bool due_is_recurring (string value) {
+        if (value == "") {
+            return false;
+        }
+
+        var due = object_event.get_due_value (value);
+        return due != null && due.is_recurring;
+    }
+
+    private static string deadline_text (string value) {
+        var datetime = Utils.Datetime.parse_deadline (value);
+        return datetime != null ? Utils.Datetime.get_relative_date_from_date (datetime) : _("No deadline");
+    }
+
+    private static string priority_text (string value) {
+        int priority = int.parse (value);
+        if (priority < 1 || priority > 4) {
+            return _("None");
+        }
+
+        return "P%d".printf (5 - priority);
+    }
+
+    private string labels_text (string value) {
+        string text = object_event.get_labels_value (value);
+        return text != "" ? text : _("No labels");
+    }
+
+    private Gtk.Widget build_chips (string old_value, string new_value) {
+        var old_chip = new Gtk.Label (old_value) {
+            css_classes = { "caption", "history-chip", "old" },
+            ellipsize = Pango.EllipsizeMode.END
+        };
+
+        var arrow = new Gtk.Label ("→") {
+            css_classes = { "caption", "dimmed" }
+        };
+
+        var new_chip = new Gtk.Label (new_value) {
+            css_classes = { "caption", "history-chip", "new" },
+            ellipsize = Pango.EllipsizeMode.END
+        };
+
+        set_tooltip_if_ellipsized (old_chip);
+        set_tooltip_if_ellipsized (new_chip);
+
+        var box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
+            halign = Gtk.Align.START
+        };
+        box.append (old_chip);
+        box.append (arrow);
+        box.append (new_chip);
+
+        return box;
+    }
+
+    private static void set_tooltip_if_ellipsized (Gtk.Label label) {
+        label.has_tooltip = true;
+        label.query_tooltip.connect ((x, y, keyboard, tooltip) => {
+            if (!label.get_layout ().is_ellipsized ()) {
+                return false;
+            }
+
+            tooltip.set_text (label.label);
+            return true;
         });
     }
 
-    public void hide_destroy () {
-        main_revealer.reveal_child = false;
-        Timeout.add (main_revealer.transition_duration, () => {
-            ((Gtk.ListBox) parent).remove (this);
-            return GLib.Source.REMOVE;
+    private Gtk.Widget build_text_diff (string old_text, string new_text) {
+        string old_markup, new_markup;
+        diff_markup (old_text, new_text, out old_markup, out new_markup);
+
+        var old_label = new Gtk.Label (old_text == "" ? GLib.Markup.escape_text (_("Empty")) : old_markup) {
+            css_classes = { "caption", "dimmed" },
+            use_markup = true,
+            selectable = true,
+            wrap = true,
+            xalign = 0,
+            lines = 2,
+            ellipsize = Pango.EllipsizeMode.END
+        };
+
+        var new_label = new Gtk.Label (new_text == "" ? GLib.Markup.escape_text (_("Empty")) : new_markup) {
+            css_classes = { "caption" },
+            use_markup = true,
+            selectable = true,
+            wrap = true,
+            xalign = 0,
+            lines = 2,
+            ellipsize = Pango.EllipsizeMode.END
+        };
+
+        var show_all_button = new Gtk.Button.with_label (_("Show All")) {
+            css_classes = { "flat", "caption", "history-show-all" },
+            halign = Gtk.Align.END
+        };
+
+        var show_all_revealer = new Gtk.Revealer () {
+            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN,
+            child = show_all_button
+        };
+
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 3) {
+            css_classes = { "history-diff" }
+        };
+        box.append (old_label);
+        box.append (new_label);
+        box.append (show_all_revealer);
+
+        bool expanded = false;
+        show_all_button.clicked.connect (() => {
+            expanded = !expanded;
+            int lines = expanded ? -1 : 2;
+            var ellipsize = expanded ? Pango.EllipsizeMode.NONE : Pango.EllipsizeMode.END;
+
+            old_label.lines = lines;
+            old_label.ellipsize = ellipsize;
+            new_label.lines = lines;
+            new_label.ellipsize = ellipsize;
+            show_all_button.label = expanded ? _("Show Less") : _("Show All");
         });
+
+        box.map.connect (() => {
+            Idle.add (() => {
+                show_all_revealer.reveal_child = old_label.get_layout ().is_ellipsized () ||
+                                                 new_label.get_layout ().is_ellipsized ();
+                return GLib.Source.REMOVE;
+            });
+        });
+
+        return box;
+    }
+
+    private static Gee.ArrayList<string> tokenize (string text) {
+        var tokens = new Gee.ArrayList<string> ();
+        try {
+            var regex = new GLib.Regex ("\\S+|\\s+");
+            GLib.MatchInfo match;
+            regex.match (text, 0, out match);
+            while (match.matches ()) {
+                tokens.add (match.fetch (0));
+                match.next ();
+            }
+        } catch (Error e) {
+            tokens.add (text);
+        }
+
+        return tokens;
+    }
+
+    private static void diff_markup (string old_text, string new_text, out string old_markup, out string new_markup) {
+        var old_tokens = tokenize (old_text);
+        var new_tokens = tokenize (new_text);
+        int n = old_tokens.size;
+        int m = new_tokens.size;
+
+        if (n == 0 || m == 0 || n > MAX_DIFF_TOKENS || m > MAX_DIFF_TOKENS) {
+            old_markup = GLib.Markup.escape_text (old_text);
+            new_markup = GLib.Markup.escape_text (new_text);
+            return;
+        }
+
+        int[,] lcs = new int[n + 1, m + 1];
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = m - 1; j >= 0; j--) {
+                lcs[i, j] = old_tokens[i] == new_tokens[j]
+                    ? lcs[i + 1, j + 1] + 1
+                    : int.max (lcs[i + 1, j], lcs[i, j + 1]);
+            }
+        }
+
+        bool dark = Adw.StyleManager.get_default ().dark;
+        string removed = dark ? "#ff7b63" : "#c01c28";
+        string added = dark ? "#8ff0a4" : "#26a269";
+
+        var old_builder = new GLib.StringBuilder ();
+        var new_builder = new GLib.StringBuilder ();
+        int a = 0, b = 0;
+
+        while (a < n || b < m) {
+            if (a < n && b < m && old_tokens[a] == new_tokens[b]) {
+                old_builder.append (GLib.Markup.escape_text (old_tokens[a]));
+                new_builder.append (GLib.Markup.escape_text (new_tokens[b]));
+                a++;
+                b++;
+            } else if (b < m && (a >= n || lcs[a, b + 1] >= lcs[a + 1, b])) {
+                new_builder.append (highlight (new_tokens[b], added, false));
+                b++;
+            } else {
+                old_builder.append (highlight (old_tokens[a], removed, true));
+                a++;
+            }
+        }
+
+        old_markup = old_builder.str;
+        new_markup = new_builder.str;
+    }
+
+    private static string highlight (string token, string color, bool strike) {
+        string escaped = GLib.Markup.escape_text (token);
+        if (token.strip () == "") {
+            return escaped;
+        }
+
+        return strike
+            ? "<span foreground=\"%s\" strikethrough=\"true\">%s</span>".printf (color, escaped)
+            : "<span foreground=\"%s\" weight=\"bold\">%s</span>".printf (color, escaped);
     }
 }

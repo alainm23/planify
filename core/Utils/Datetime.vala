@@ -20,6 +20,31 @@
  */
 
 public class Utils.Datetime {
+    private static GLib.TimeZone? _zone = null;
+    private static int64 _zone_read = 0;
+    private static GLib.DateTime? _now = null;
+    private static int64 _now_read = 0;
+
+    public static GLib.TimeZone local_zone () {
+        int64 monotonic = GLib.get_monotonic_time ();
+        if (_zone == null || monotonic - _zone_read > TimeSpan.SECOND) {
+            _zone = new GLib.TimeZone.local ();
+            _zone_read = monotonic;
+        }
+
+        return _zone;
+    }
+
+    public static GLib.DateTime recent_now () {
+        int64 monotonic = GLib.get_monotonic_time ();
+        if (_now == null || monotonic - _now_read > TimeSpan.SECOND) {
+            _now = new GLib.DateTime.now_local ();
+            _now_read = monotonic;
+        }
+
+        return _now;
+    }
+
     public static GLib.DateTime ? get_todoist_datetime (string? date) {
         if (date == null || date == "") {
             return null;
@@ -36,10 +61,10 @@ public class Utils.Datetime {
                 int year = int.parse (parts[0]);
                 if (year < 1970) return null;
 
-                datetime = new GLib.DateTime.local (year, int.parse (parts[1]), int.parse (parts[2]), 0, 0, 0);
+                datetime = new GLib.DateTime (local_zone (), year, int.parse (parts[1]), int.parse (parts[2]), 0, 0, 0);
             } else {
                 // YYYY-MM-DDTHH:MM:SS[...] — use from_iso8601 for full datetime strings
-                datetime = new GLib.DateTime.from_iso8601 (date, new GLib.TimeZone.local ());
+                datetime = new GLib.DateTime.from_iso8601 (date, local_zone ());
                 if (datetime == null || datetime.get_year () < 1970) return null;
             }
         } catch (Error e) {
@@ -118,6 +143,12 @@ public class Utils.Datetime {
 
     public static bool is_same_day (GLib.DateTime day1, GLib.DateTime day2) {
         return day1.get_day_of_year () == day2.get_day_of_year () && day1.get_year () == day2.get_year ();
+    }
+
+    public static int calendar_day (GLib.DateTime date) {
+        int year, month, day;
+        date.get_ymd (out year, out month, out day);
+        return year * 10000 + month * 100 + day;
     }
 
     public static bool is_overdue (GLib.DateTime date) {
@@ -217,6 +248,21 @@ public class Utils.Datetime {
 
     public static GLib.DateTime get_date_from_string (string date) {
         return new GLib.DateTime.from_iso8601 (date, new GLib.TimeZone.local ());
+    }
+
+    public static GLib.DateTime? parse_deadline (string? date) {
+        if (date == null || date == "") {
+            return null;
+        }
+        if (date.length != 10) {
+            return get_date_from_string (date);
+        }
+
+        string midnight = date + "T00:00:00";
+        var local = get_date_from_string (midnight);
+        // Keep the intended components for display even if the whole day was skipped locally.
+        return local != null && local.format ("%F") == date ? local :
+            new GLib.DateTime.from_iso8601 (midnight, new GLib.TimeZone.utc ());
     }
 
     public static void recurrence_to_due (ICal.Recurrence recurrence, Objects.DueDate due) {

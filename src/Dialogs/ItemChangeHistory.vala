@@ -22,11 +22,16 @@
 public class Dialogs.ItemChangeHistory : Adw.Dialog {
     public Objects.Item item { get; construct; }
 
+    private const int PAGE_SIZE = 50;
+
     private Gtk.ListBox listbox;
     private Gtk.ScrolledWindow listbox_scrolled;
-    private int start_week = 0;
-    private int end_week = 7;
+    private int loaded_count = 0;
+    private int total_count = 0;
     private bool _loading = false;
+
+    private Widgets.ItemChangeHistoryRow.Category? filter_category = null;
+    private Widgets.FilterChips filter_chips;
 
     private Gee.HashMap<ulong, GLib.Object> signal_map = new Gee.HashMap<ulong, GLib.Object> ();
 
@@ -35,7 +40,7 @@ public class Dialogs.ItemChangeHistory : Adw.Dialog {
             item: item,
             title: _("Change History"),
             content_width: 450,
-            content_height: 500
+            content_height: 560
         );
     }
 
@@ -47,27 +52,17 @@ public class Dialogs.ItemChangeHistory : Adw.Dialog {
         var headerbar = new Adw.HeaderBar ();
         headerbar.add_css_class ("flat");
 
-        var create_update_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12) {
-            margin_start = 6,
-            margin_end = 6,
-            valign = START,
-            homogeneous = true
-        };
-        create_update_box.append (build_card ("plus-large-symbolic", _("Added at"), Utils.Datetime.get_relative_date_from_date (item.added_datetime)));
-
-        string updated_date = "(" + _("Not available") + ")";
-        if (item.updated_at != "") {
-            updated_date = Utils.Datetime.get_relative_date_from_date (item.updated_datetime);
-        }
-        create_update_box.append (build_card ("update-symbolic", _("Updated at"), updated_date));
+        total_count = Services.Database.get_default ().count_events_by_item (item.id);
 
         listbox = new Gtk.ListBox () {
             hexpand = true,
             valign = START,
-            css_classes = { "listbox-background" }
+            css_classes = { "listbox-background" },
+            selection_mode = Gtk.SelectionMode.NONE
         };
 
-        listbox.set_header_func (header_completed_function);
+        listbox.set_header_func (header_function);
+        listbox.set_filter_func (filter_function);
         listbox.set_placeholder (new Gtk.Label (_("Your change history will be displayed here once you start making changes.")) {
             css_classes = { "dimmed" },
             margin_top = 24,
@@ -77,30 +72,24 @@ public class Dialogs.ItemChangeHistory : Adw.Dialog {
             justify = Gtk.Justification.CENTER
         });
 
-        var v_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
+        var v_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12) {
             hexpand = true,
-            valign = Gtk.Align.START
-        };
-
-        v_box.append (create_update_box);
-        v_box.append (listbox);
-
-        var v2_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
-            hexpand = true,
-            vexpand = true,
+            valign = Gtk.Align.START,
             margin_start = 12,
             margin_end = 12,
             margin_bottom = 12,
-            margin_top = 12
+            margin_top = 6
         };
 
-        v2_box.append (v_box);
+        v_box.append (build_summary ());
+        v_box.append (build_filters ());
+        v_box.append (listbox);
 
         listbox_scrolled = new Gtk.ScrolledWindow () {
             hscrollbar_policy = Gtk.PolicyType.NEVER,
             hexpand = true,
             vexpand = true,
-            child = v2_box
+            child = v_box
         };
 
         var toolbar_view = new Adw.ToolbarView ();
@@ -110,100 +99,187 @@ public class Dialogs.ItemChangeHistory : Adw.Dialog {
         child = toolbar_view;
         fetch_data ();
 
-        listbox_scrolled.vadjustment.value_changed.connect (() => {
+        signal_map[listbox_scrolled.map.connect (fill_page)] = listbox_scrolled;
+
+        signal_map[listbox_scrolled.vadjustment.value_changed.connect (() => {
             var adj = listbox_scrolled.vadjustment;
-            if (!_loading && adj.value >= adj.upper - adj.page_size - 50) {
-                _loading = true;
-                start_week = end_week;
-                end_week = end_week + 7;
+            if (adj.value >= adj.upper - adj.page_size - 50) {
                 fetch_data ();
-                _loading = false;
             }
-        });
+        })] = listbox_scrolled.vadjustment;
 
         closed.connect (() => {
             clean_up ();
         });
     }
 
-    private void fetch_data () {
-        var events = Services.Database.get_default ().get_events_by_item (item.id, start_week, end_week);
+    private Gtk.Widget build_summary () {
+        var title_label = new Gtk.Label (item.content) {
+            css_classes = { "title-4" },
+            halign = START,
+            xalign = 0,
+            wrap = true,
+            lines = 2,
+            ellipsize = Pango.EllipsizeMode.END
+        };
 
+        var parts = new Gee.ArrayList<string> ();
+        parts.add (_("Created %s").printf (Utils.Datetime.get_relative_date_from_date (item.added_datetime)));
+
+        if (item.updated_at != "") {
+            parts.add (_("Updated %s").printf (Utils.Datetime.get_relative_date_from_date (item.updated_datetime)));
+        }
+
+        parts.add (ngettext ("%d change", "%d changes", total_count).printf (total_count));
+
+        var subtitle_label = new Gtk.Label (string.joinv (" · ", parts.to_array ())) {
+            css_classes = { "caption", "dimmed" },
+            halign = START,
+            xalign = 0,
+            wrap = true
+        };
+
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 3) {
+            margin_start = 6,
+            margin_end = 6
+        };
+        box.append (title_label);
+        box.append (subtitle_label);
+
+        return box;
+    }
+
+    private Gtk.Widget build_filters () {
+        filter_chips = new Widgets.FilterChips () {
+            margin_start = 6,
+            margin_end = 6
+        };
+
+        filter_chips.add_option ("all", _("All"));
+        filter_chips.add_option ("dates", _("Dates"));
+        filter_chips.add_option ("status", _("Status"));
+        filter_chips.add_option ("content", _("Content"));
+
+        signal_map[filter_chips.changed.connect ((id) => {
+            filter_category = parse_category (id);
+            listbox.invalidate_filter ();
+            listbox.invalidate_headers ();
+            update_timeline ();
+
+            // A filter can leave few rows; keep loading so older matches show up.
+            fill_page ();
+        })] = filter_chips;
+
+        return filter_chips;
+    }
+
+    private static Widgets.ItemChangeHistoryRow.Category? parse_category (string id) {
+        switch (id) {
+            case "dates":
+                return Widgets.ItemChangeHistoryRow.Category.DATES;
+            case "status":
+                return Widgets.ItemChangeHistoryRow.Category.STATUS;
+            case "content":
+                return Widgets.ItemChangeHistoryRow.Category.CONTENT;
+            default:
+                return null;
+        }
+    }
+
+    private void fetch_data () {
+        if (_loading || loaded_count >= total_count) {
+            return;
+        }
+
+        _loading = true;
+
+        var events = Services.Database.get_default ().get_events_page_by_item (item.id, PAGE_SIZE, loaded_count);
         foreach (Objects.ObjectEvent object_event in events) {
             listbox.append (new Widgets.ItemChangeHistoryRow (object_event));
         }
 
+        loaded_count += events.size;
+        if (events.size == 0) {
+            loaded_count = total_count;
+        }
+
         listbox.invalidate_headers ();
+        update_timeline ();
+        _loading = false;
     }
 
-    private void header_completed_function (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow ? lbbefore) {
+    private void fill_page () {
+        Idle.add (() => {
+            var adj = listbox_scrolled.vadjustment;
+            if (adj.page_size > 0 && loaded_count < total_count && adj.upper <= adj.page_size) {
+                fetch_data ();
+                fill_page ();
+            }
+
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    private bool filter_function (Gtk.ListBoxRow row) {
+        if (filter_category == null) {
+            return true;
+        }
+
+        return ((Widgets.ItemChangeHistoryRow) row).category == filter_category;
+    }
+
+    private bool is_shown (Widgets.ItemChangeHistoryRow row) {
+        return filter_function (row);
+    }
+
+    private static bool same_day (Widgets.ItemChangeHistoryRow a, Widgets.ItemChangeHistoryRow b) {
+        return a.object_event.date.compare (b.object_event.date) == 0;
+    }
+
+    private void update_timeline () {
+        Widgets.ItemChangeHistoryRow? previous = null;
+
+        foreach (unowned Gtk.Widget child in Util.get_default ().get_children (listbox)) {
+            var row = (Widgets.ItemChangeHistoryRow) child;
+            if (!is_shown (row)) {
+                continue;
+            }
+
+            bool joined = previous != null && same_day (previous, row);
+            row.connect_above = joined;
+            row.connect_below = false;
+
+            if (joined) {
+                previous.connect_below = true;
+            }
+
+            previous = row;
+        }
+    }
+
+    private void header_function (Gtk.ListBoxRow lbrow, Gtk.ListBoxRow ? lbbefore) {
         var row = (Widgets.ItemChangeHistoryRow) lbrow;
         if (row.object_event.event_date == "") {
+            row.set_header (null);
             return;
         }
 
-        if (lbbefore != null) {
-            var before = (Widgets.ItemChangeHistoryRow) lbbefore;
-            if (before.object_event.date.compare (row.object_event.date) == 0) {
-                return;
-            }
+        if (lbbefore != null && same_day ((Widgets.ItemChangeHistoryRow) lbbefore, row)) {
+            row.set_header (null);
+            return;
         }
 
         row.set_header (get_header_box (Utils.Datetime.get_relative_date_from_date (row.object_event.date)));
     }
 
     private Gtk.Widget get_header_box (string title) {
-        var header_label = new Gtk.Label (title) {
-            css_classes = { "heading" },
-            halign = START
-        };
-
-        var header_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
+        return new Gtk.Label (title) {
+            css_classes = { "caption-heading", "dimmed" },
+            halign = START,
             margin_start = 12,
-            margin_top = 6,
+            margin_top = 12,
             margin_bottom = 6
         };
-
-        header_box.append (header_label);
-
-        return header_box;
-    }
-
-    private Gtk.Widget build_card (string icon_name, string header, string value) {
-        var image = new Gtk.Image.from_icon_name (icon_name);
-
-        var header_label = new Gtk.Label (header) {
-            halign = START,
-            css_classes = { "title-4", "caption", "font-bold" }
-        };
-
-        var value_label = new Gtk.Label (value) {
-            xalign = 0,
-            use_markup = true,
-            halign = START,
-            ellipsize = Pango.EllipsizeMode.END,
-            css_classes = { "caption" }
-        };
-
-        var card_content = new Gtk.Grid () {
-            column_spacing = 12,
-            vexpand = true,
-            hexpand = true,
-            margin_start = 12,
-            margin_end = 6,
-            margin_top = 6,
-            margin_bottom = 6,
-        };
-        card_content.attach (image, 0, 0, 1, 2);
-        card_content.attach (header_label, 1, 0, 1, 1);
-        card_content.attach (value_label, 1, 1, 1, 1);
-
-        var card = new Adw.Bin () {
-            child = card_content,
-            css_classes = { "card" }
-        };
-
-        return card;
     }
 
     public void clean_up () {
@@ -212,7 +288,11 @@ public class Dialogs.ItemChangeHistory : Adw.Dialog {
         }
 
         signal_map.clear ();
+        if (filter_chips != null) {
+            filter_chips.clean_up ();
+        }
 
         listbox.set_header_func (null);
+        listbox.set_filter_func (null);
     }
 }

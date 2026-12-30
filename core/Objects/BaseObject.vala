@@ -28,10 +28,18 @@ public class Objects.BaseObject : GLib.Object {
 
     public signal void deleted ();
     public signal void updated (string update_id = "");
-    public signal void archived ();
-    public signal void unarchived ();
 
     public uint update_timeout_id { get; set; default = 0; }
+
+    // One weak reference for everything that points at this object.
+    private Utils.Weak<Objects.BaseObject>? _weak = null;
+    public Utils.Weak<Objects.BaseObject> get_weak () {
+        if (_weak == null) {
+            _weak = new Utils.Weak<Objects.BaseObject> (this);
+        }
+
+        return _weak;
+    }
 
     construct {
         deleted.connect (cancel_pending_timers);

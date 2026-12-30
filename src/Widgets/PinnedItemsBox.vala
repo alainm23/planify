@@ -116,9 +116,8 @@ public class Widgets.PinnedItemsBox : Adw.Bin {
             return;
         }
 
-        items_map[item.id] = new Layouts.ItemBoard (item) {
-            hexpand = true,
-            pin_mode = true
+        items_map[item.id] = new Layouts.ItemBoard.pinned (item) {
+            hexpand = true
         };
 
         box_layout.append (items_map[item.id]);

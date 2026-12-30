@@ -220,13 +220,11 @@ public class Dialogs.Project : Adw.Dialog {
         color_box_revealer.child = color_group;
 
         submit_button = new Widgets.LoadingButton.with_label (is_creating ? _("Add Project") : _("Update Project")) {
-            vexpand = true,
             hexpand = true,
             margin_bottom = 12,
             margin_end = 12,
             margin_start = 12,
-            margin_top = 24,
-            valign = Gtk.Align.END
+            margin_top = 24
         };
 
         submit_button.add_css_class ("suggested-action");
@@ -282,14 +280,15 @@ public class Dialogs.Project : Adw.Dialog {
             child = deck_type_group
         };
 
-        var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
+        var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
+            valign = START
+        };
         content_box.append (emoji_picker_button);
         content_box.append (name_group);
         content_box.append (source_revealer);
         content_box.append (deck_type_revealer);
         content_box.append (color_box_revealer);
         content_box.append (settings_revealer);
-        content_box.append (submit_button);
 
         var content_clamp = new Adw.Clamp () {
             margin_start = 6,
@@ -302,6 +301,7 @@ public class Dialogs.Project : Adw.Dialog {
 
         var toolbar_view = new Adw.ToolbarView ();
         toolbar_view.add_top_bar (new Adw.HeaderBar ());
+        toolbar_view.add_bottom_bar (submit_button);
         toolbar_view.content = content_clamp;
 
         var main_page = new Adw.NavigationPage (toolbar_view, header_title);
@@ -317,6 +317,7 @@ public class Dialogs.Project : Adw.Dialog {
         Timeout.add (emoji_color_stack.transition_duration, () => {
             progress_bar.color = project.color;
             color_picker_row.color = project.color;
+            update_custom_color_allowed ();
 
             if (is_creating) {
                 name_entry.grab_focus ();
@@ -406,6 +407,7 @@ public class Dialogs.Project : Adw.Dialog {
 
                 signal_map[source_row.activated.connect (() => {
                     project.source_id = source.id;
+                    update_custom_color_allowed ();
 
                     source_selected_label.label = source.display_name;
                     source_selected_label.tooltip_text = source.subheader_text;
@@ -420,6 +422,7 @@ public class Dialogs.Project : Adw.Dialog {
 
                 signal_map[radio_button.toggled.connect (() => {
                     project.source_id = source.id;
+                    update_custom_color_allowed ();
 
                     source_selected_label.label = source.display_name;
                     source_selected_label.tooltip_text = source.subheader_text;
@@ -452,6 +455,12 @@ public class Dialogs.Project : Adw.Dialog {
         var navigation_page = new Adw.NavigationPage (toolbar_view, _("Sources"));
 
         return navigation_page;
+    }
+
+    private void update_custom_color_allowed () {
+        if (color_picker_row != null) {
+            color_picker_row.allow_custom = project.source_type != SourceType.TODOIST;
+        }
     }
 
     private void add_update_project () {

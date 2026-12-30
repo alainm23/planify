@@ -1,0 +1,104 @@
+name: Tests
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: "Tests"
+    runs-on: ubuntu-latest
+    # Fedora gets new GNOME libraries every six months, well before Debian stable.
+    container:
+      image: fedora:latest
+    steps:
+      - name: Install git
+        run: dnf install -y git
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      # File paths let dnf pick whichever package provides them.
+      - name: Install dependencies
+        run: |
+          dnf install -y gcc vala meson ninja-build gettext desktop-file-utils \
+            glib2-devel libgee-devel gtk4-devel pango-devel libsoup3-devel sqlite-devel \
+            libadwaita-devel json-glib-devel libical-devel libsecret-devel libspelling-devel \
+            gtksourceview5-devel libicu-devel libportal-devel libportal-gtk4-devel \
+            evolution-data-server-devel gnome-online-accounts-devel \
+            /usr/bin/dbus-run-session /usr/bin/xvfb-run /usr/bin/xauth /usr/bin/htpasswd /usr/bin/curl \
+            dejavu-sans-fonts pipx
+
+      - name: Configure and build
+        run: |
+          meson setup build
+          ninja -C build
+
+      - name: Run core and CLI tests
+        run: |
+          dbus-run-session -- meson test -C build --suite core --suite cli --print-errorlogs --num-processes 1 --logbase core-cli
+
+      # The runner sets its own PIPX_BIN_DIR; a fixed one keeps the radicale path known.
+      - name: Start Radicale
+        env:
+          PIPX_BIN_DIR: /tmp/radicale/bin
+        run: |
+          pipx install 'radicale[bcrypt]'
+          mkdir -p /tmp/radicale/collections/testuser/
+          htpasswd -nbB testuser testpass > /tmp/radicale/users
+          cat <<EOF > /tmp/radicale/config
+          [auth]
+          type = htpasswd
+          htpasswd_filename = /tmp/radicale/users
+          htpasswd_encryption = autodetect
+          [storage]
+          filesystem_folder = /tmp/radicale/collections
+          EOF
+          nohup "$PIPX_BIN_DIR/radicale" --config /tmp/radicale/config > /tmp/radicale/log 2>&1 &
+
+          # Radicale needs a moment to listen; any HTTP answer (401 without credentials) means it's up.
+          for attempt in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:5232/; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Radicale did not start:"
+          cat /tmp/radicale/log
+          exit 1
+
+      - name: Run CalDAV integration tests
+        env:
+          CALDAV_URL: http://localhost:5232/
+          CALDAV_USER: testuser
+          CALDAV_PASS: testpass
+        run: |
+          dbus-run-session -- meson test -C build --suite caldav-integration --print-errorlogs --num-processes 1 --logbase caldav
+
+      # Widget tests need a display; Xvfb with the Cairo renderer avoids depending on GL in the runner.
+      - name: Run widget tests
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+        run: |
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- meson test -C build --suite widgets --print-errorlogs --num-processes 1 --logbase widgets
+
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-logs
+          path: |
+            build/meson-logs/*.txt
+            /tmp/radicale/log
+          if-no-files-found: ignore

@@ -1038,8 +1038,6 @@ We hope you’ll enjoy using Planify!""");
             }
         }
 
-        Services.EventBus.get_default ().update_section_sort_func (new_item.project_id, new_item.section_id, false);
-
         foreach (Objects.Reminder reminder in item.reminders) {
             var _reminder = reminder.duplicate ();
             _reminder.id = Util.get_default ().generate_id (_reminder);
@@ -1225,44 +1223,6 @@ We hope you’ll enjoy using Planify!""");
         yield;
     }
 
-    public int natural_compare (string a, string b) {
-        Regex regex;
-
-        try {
-            regex = new Regex ("(\\d+)|(\\D+)");
-
-            MatchInfo ma = null;
-            MatchInfo mb = null;
-
-            if (!regex.match_full (a, a.length, 0, 0, out ma) || !regex.match_full (b, b.length, 0, 0, out mb)) {
-                return a.collate (b);
-            }
-
-            while (ma.matches () && mb.matches ()) {
-                string part_a = ma.fetch (0);
-                string part_b = mb.fetch (0);
-
-                if (Regex.match_simple ("^\\d+$", part_a, 0, 0) && Regex.match_simple ("^\\d+$", part_b, 0, 0)) {
-                    int na = int.parse (part_a);
-                    int nb = int.parse (part_b);
-                    if (na != nb)
-                        return na - nb;
-                } else {
-                    int result = part_a.collate (part_b);
-                    if (result != 0)
-                        return result;
-                }
-
-                if (!ma.next () || !mb.next ())
-                    break;
-            }
-
-            return a.collate (b);
-        } catch (RegexError e) {
-            return a.collate (b);
-        }
-    }
-
     /**
      * Compares two items for a view that groups tasks by project: by project name, then by
      * project id so two projects sharing a name never interleave, and finally by priority
@@ -1302,9 +1262,7 @@ We hope you’ll enjoy using Planify!""");
         if (sorted_by == SortedByType.MANUAL) {
             result = item1.child_order - item2.child_order;
         } else if (sorted_by == SortedByType.NAME) {
-            string content1 = item1.content ?? "";
-            string content2 = item2.content ?? "";
-            result = natural_compare (content1.strip (), content2.strip ());
+            result = strcmp (item1.content_sort_key, item2.content_sort_key);
         } else if (sorted_by == SortedByType.DUE_DATE) {
             if (item1.has_due && item2.has_due) {
                 var date1 = item1.due.datetime;

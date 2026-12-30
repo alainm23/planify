@@ -172,7 +172,7 @@ public class Services.BackupManager : Object {
 
                     if (is_backup_file (mime_type)) {
                         var file = File.new_for_uri (uri);
-                        var backup = new Objects.Backup.from_file (file);
+                        var backup = new Objects.Backup.from_header (file);
                         return_value.add (backup);
                     }
                 }
@@ -230,9 +230,10 @@ public class Services.BackupManager : Object {
             stream.close (null);
 
             if (file.query_exists ()) {
-                var backup = new Objects.Backup.from_file (file);
-                // Update the list before notifying, so listeners see the new backup.
-                backups.add (backup);
+                var backup = new Objects.Backup.from_header (file);
+                if (_backups != null) {
+                    _backups.add (backup);
+                }
                 backup_added (backup);
                 return file;
             }
