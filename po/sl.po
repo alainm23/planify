@@ -407,7 +407,7 @@ msgstr "Tega ni mogoče razveljaviti"
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:522
+#: src/Widgets/MultiSelectToolbar.vala:558
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -419,8 +419,8 @@ msgstr "Prekliči"
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
-#: src/Widgets/MultiSelectToolbar.vala:523
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:379
+#: src/Widgets/MultiSelectToolbar.vala:559
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -1254,7 +1254,7 @@ msgstr "🏃‍♀️️Nadaljnji koraki"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:634
+#: src/Widgets/MultiSelectToolbar.vala:672
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
@@ -2028,7 +2028,7 @@ msgstr "Filtriraj po"
 msgid "No Date"
 msgstr "Brez datuma"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:109
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:110
 msgid "Done"
 msgstr "Končano"
 
@@ -3420,11 +3420,12 @@ msgstr "Posodobljeno: %s"
 msgid "Created: %s"
 msgstr "Ustvarjeno: %s"
 
-#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/MultiSelectToolbar.vala:371
+#: src/Widgets/MultiSelectToolbar.vala:599 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Uporabi kot zapisek"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:375
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Kopiraj v odložišče"
@@ -3981,7 +3982,7 @@ msgid "Reschedule"
 msgstr "Prestavi datum"
 
 #: src/Views/Scheduled/ScheduledSection.vala:122
-#: src/Widgets/MultiSelectToolbar.vala:102
+#: src/Widgets/MultiSelectToolbar.vala:103
 msgid "More Actions"
 msgstr ""
 
@@ -4302,15 +4303,15 @@ msgstr "Dodaj podnalogo"
 msgid "No subtasks added yet. Get started!"
 msgstr "Ni še podnalog. Dodajte prvo!"
 
-#: src/Widgets/MultiSelectToolbar.vala:82
+#: src/Widgets/MultiSelectToolbar.vala:83
 msgid "Move to Project"
 msgstr "Premakni v projekt"
 
-#: src/Widgets/MultiSelectToolbar.vala:368
+#: src/Widgets/MultiSelectToolbar.vala:369
 msgid "Mark as Completed"
 msgstr "Označi kot dokončano"
 
-#: src/Widgets/MultiSelectToolbar.vala:408
+#: src/Widgets/MultiSelectToolbar.vala:419
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -4319,15 +4320,15 @@ msgstr[1] "%d nalogi sta kopirani v odložišče"
 msgstr[2] "%d naloge so kopirane v odložišče"
 msgstr[3] "%d nalog je kopiranih v odložišče"
 
-#: src/Widgets/MultiSelectToolbar.vala:503
+#: src/Widgets/MultiSelectToolbar.vala:539
 msgid "Delete To-Do"
 msgstr "Izbriši opravilo"
 
-#: src/Widgets/MultiSelectToolbar.vala:504
+#: src/Widgets/MultiSelectToolbar.vala:540
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ali ste prepričani, da želite izbrisati to opravilo?"
 
-#: src/Widgets/MultiSelectToolbar.vala:507
+#: src/Widgets/MultiSelectToolbar.vala:543
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -4336,7 +4337,7 @@ msgstr[1] "Izbriši %d opravili"
 msgstr[2] "Izbriši %d opravila"
 msgstr[3] "Izbriši %d opravil"
 
-#: src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:549
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -4345,7 +4346,11 @@ msgstr[1] "Ali ste prepričani, da želite izbrisati ti %d opravili?"
 msgstr[2] "Ali ste prepričani, da želite izbrisati te %d opravila?"
 msgstr[3] "Ali ste prepričani, da želite izbrisati teh %d opravil?"
 
-#: src/Widgets/MultiSelectToolbar.vala:642
+#: src/Widgets/MultiSelectToolbar.vala:599
+msgid "Use as a Task"
+msgstr ""
+
+#: src/Widgets/MultiSelectToolbar.vala:680
 #, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4531,105 +4536,110 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
-msgid "Set Priority"
+msgid "Use as a Note or a Task"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
-msgid "Delete"
+msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
+msgid "Delete"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:127
+msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Iskanje"
 
-#: data/resources/ui/shortcuts.ui:133
+#: data/resources/ui/shortcuts.ui:139
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Odpri hitro iskanje"
 
-#: data/resources/ui/shortcuts.ui:141
+#: data/resources/ui/shortcuts.ui:147
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Upravljanje oken"
 
-#: data/resources/ui/shortcuts.ui:145
+#: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Izhod"
 
-#: data/resources/ui/shortcuts.ui:151
+#: data/resources/ui/shortcuts.ui:157
 msgctxt "shortcut window"
 msgid "Close Window"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:158
+#: data/resources/ui/shortcuts.ui:164
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Odpri nastavitve"
 
-#: data/resources/ui/shortcuts.ui:165
+#: data/resources/ui/shortcuts.ui:171
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Preklopi prikaz stranske vrstice"
 
-#: data/resources/ui/shortcuts.ui:172
+#: data/resources/ui/shortcuts.ui:178
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Odpri tipkovne bližnjice"
 
-#: data/resources/ui/shortcuts.ui:180
+#: data/resources/ui/shortcuts.ui:186
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Krmarjenje"
 
-#: data/resources/ui/shortcuts.ui:184
+#: data/resources/ui/shortcuts.ui:190
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Odpri začetno stran"
 
-#: data/resources/ui/shortcuts.ui:191
+#: data/resources/ui/shortcuts.ui:197
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Odpri Prejeto"
 
-#: data/resources/ui/shortcuts.ui:198
+#: data/resources/ui/shortcuts.ui:204
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Odpri Danes"
 
-#: data/resources/ui/shortcuts.ui:205
+#: data/resources/ui/shortcuts.ui:211
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Odpri Načrtovano"
 
-#: data/resources/ui/shortcuts.ui:212
+#: data/resources/ui/shortcuts.ui:218
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Odpri Oznake"
 
-#: data/resources/ui/shortcuts.ui:219
+#: data/resources/ui/shortcuts.ui:225
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Odpri tablo pripetih nalog"
 
-#: data/resources/ui/shortcuts.ui:226
+#: data/resources/ui/shortcuts.ui:232
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr "Odpri n-ti projekt"
 
-#: data/resources/ui/shortcuts.ui:233
+#: data/resources/ui/shortcuts.ui:239
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr "Odpri naslednji projekt"
 
-#: data/resources/ui/shortcuts.ui:240
+#: data/resources/ui/shortcuts.ui:246
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Odpri prejšnji projekt"

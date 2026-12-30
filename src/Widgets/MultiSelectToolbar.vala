@@ -31,6 +31,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gtk.MenuButton menu_button;
     private Widgets.LoadingButton done_button;
     private Widgets.ContextMenu.MenuItem complete_item;
+    private Widgets.ContextMenu.MenuItem note_item;
     private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
@@ -367,6 +368,10 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Gtk.Popover build_menu_popover () {
         complete_item = new Widgets.ContextMenu.MenuItem (_ ("Mark as Completed"), "check-round-outline-symbolic");
 
+        note_item = new Widgets.ContextMenu.MenuItem (_ ("Use as a Note"), "paper-symbolic") {
+            secondary_text = "N"
+        };
+
         copy_item = new Widgets.ContextMenu.MenuItem (_ ("Copy to Clipboard"), "edit-copy-symbolic") {
             sensitive = false
         };
@@ -379,6 +384,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
         menu_box.append (complete_item);
+        menu_box.append (note_item);
         menu_box.append (copy_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
         menu_box.append (delete_item);
@@ -390,6 +396,11 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         };
 
         complete_item.clicked.connect (complete_selected);
+
+        note_item.clicked.connect (() => {
+            menu_button.popover.popdown ();
+            toggle_selected_note ();
+        });
 
         copy_item.clicked.connect (() => {
             var text = new StringBuilder ();
@@ -461,6 +472,31 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         if (response.error_code != 412) {
             Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
         }
+    }
+
+    private bool all_selected_are_notes () {
+        foreach (Objects.Item item in items_selected.values) {
+            if (item.item_type != ItemType.NOTE) {
+                return false;
+            }
+        }
+
+        return items_selected.size > 0;
+    }
+
+    public void toggle_selected_note () {
+        var item_type = all_selected_are_notes () ? ItemType.TASK : ItemType.NOTE;
+
+        foreach (Objects.Item item in items_selected.values.to_array ()) {
+            if (item.checked || item.item_type == item_type) {
+                continue;
+            }
+
+            item.item_type = item_type;
+            item.update_local ();
+        }
+
+        check_select_bar ();
     }
 
     public void set_selected_priority (int priority) {
@@ -559,6 +595,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         priority_button.sensitive = active;
         label_button.sensitive = active;
         complete_item.sensitive = active;
+        note_item.sensitive = active;
+        note_item.title = all_selected_are_notes () ? _("Use as a Task") : _("Use as a Note");
 
         // Completed tasks can still be copied and deleted.
         copy_item.sensitive = items_selected.size > 0;
