@@ -4394,6 +4394,7 @@ msgstr "Tercihler"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:50
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr "Favori yapılacaklar sağlayıcılarınızla senkronize edin"
 
@@ -4449,18 +4450,21 @@ msgstr "Bana bir içecek ısmarlamak ister misin?"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:187
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
 #: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "Sorun Bildir veya Özellik Rica et"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:188
 #: src/Dialogs/Preferences/PreferencesWindow.vala:178
 #: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "Github'da hatalar veya fikirler paylaşın"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
 #: src/Dialogs/Preferences/PreferencesWindow.vala:204
 #: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "Topluluğa Katılın"
 
@@ -4472,18 +4476,21 @@ msgstr "Bize Ulaşın"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:230
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "İletişime Geç"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:231
 #: src/Dialogs/Preferences/PreferencesWindow.vala:221
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "Özellik talep edin ya da bize bir şey sorun"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:247
 #: src/Dialogs/Preferences/PreferencesWindow.vala:237
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "Bize Tweet Atın"
 
@@ -4493,30 +4500,36 @@ msgstr "Bize Tweet Atın"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:268
 #: src/Dialogs/Preferences/PreferencesWindow.vala:250
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "Sevginizi paylaşın"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:262
 #: src/Dialogs/Preferences/PreferencesWindow.vala:252
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:263
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "Tartışın ve görüşlerinizi paylaşın"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:277
 #: src/Dialogs/Preferences/PreferencesWindow.vala:267
 #: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:296
 #: src/Dialogs/Preferences/PreferencesWindow.vala:286
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "Gizlilik"
 
@@ -4524,36 +4537,42 @@ msgstr "Gizlilik"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:292
 #: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "Gizlilik İlkesi"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
 #: src/Dialogs/Preferences/PreferencesWindow.vala:293
 #: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "Sana karşı hiçbir şeyimiz yok"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:309
 #: src/Dialogs/Preferences/PreferencesWindow.vala:299
 #: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "Planify Verilerini Sil"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:318
 #: src/Dialogs/Preferences/PreferencesWindow.vala:308
 #: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "Öğretici proje oluşturuldu"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:334
 #: src/Dialogs/Preferences/PreferencesWindow.vala:324
 #: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "Tüm Veriyi Sil?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
 #: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 "Tüm listelerinizi, görevlerinizi ve hatırlatıcılarınızı geri döndürülemez "
@@ -7339,6 +7358,7 @@ msgid "Back up or migrate from Planner"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"

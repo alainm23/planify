@@ -2983,6 +2983,7 @@ msgstr "Vos tâches sont stockées sur votre machine et sur votre compte Google"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
 #: src/Dialogs/Preferences/PreferencesWindow.vala:292
 #: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "Politique de confidentialité"
 
@@ -3864,6 +3865,7 @@ msgstr "Préférences"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:50
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr "Synchronisez vos fournisseurs de tâches favoris"
 
@@ -3920,18 +3922,21 @@ msgstr "Me payer un verre ?"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:187
 #: src/Dialogs/Preferences/PreferencesWindow.vala:177
 #: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "Rapporter un problème ou demander une fonctionnalité"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:188
 #: src/Dialogs/Preferences/PreferencesWindow.vala:178
 #: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "Soumettre des bugs ou des idées sur GitHub"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:214
 #: src/Dialogs/Preferences/PreferencesWindow.vala:204
 #: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "Contribuer"
 
@@ -3943,18 +3948,21 @@ msgstr "Nous joindre"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:230
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "Contactez-nous"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:231
 #: src/Dialogs/Preferences/PreferencesWindow.vala:221
 #: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "Demandez une fonctionnalité ou posez-nous une question"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:247
 #: src/Dialogs/Preferences/PreferencesWindow.vala:237
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "Tweetez-nous"
 
@@ -3964,60 +3972,71 @@ msgstr "Tweetez-nous"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:268
 #: src/Dialogs/Preferences/PreferencesWindow.vala:250
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "Partagez de l’amour"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:262
 #: src/Dialogs/Preferences/PreferencesWindow.vala:252
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:263
 #: src/Dialogs/Preferences/PreferencesWindow.vala:253
 #: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "Échanger et partager vos impressions"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:277
 #: src/Dialogs/Preferences/PreferencesWindow.vala:267
 #: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:296
 #: src/Dialogs/Preferences/PreferencesWindow.vala:286
 #: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "Confidentialité"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:303
 #: src/Dialogs/Preferences/PreferencesWindow.vala:293
 #: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "Nous n’avons rien sur vous"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:309
 #: src/Dialogs/Preferences/PreferencesWindow.vala:299
 #: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "Supprimer les données de l’application"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:318
 #: src/Dialogs/Preferences/PreferencesWindow.vala:308
 #: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "Un projet tutoriel a été créé"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:334
 #: src/Dialogs/Preferences/PreferencesWindow.vala:324
 #: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "Supprimer toutes les données ?"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:335
 #: src/Dialogs/Preferences/PreferencesWindow.vala:325
 #: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Supprime toutes vos listes, tâches et rappels de manière irréversible"
 
@@ -6131,6 +6150,7 @@ msgid "Back up or migrate from Planner"
 msgstr ""
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
