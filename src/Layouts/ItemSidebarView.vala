@@ -329,8 +329,9 @@ public class Layouts.ItemSidebarView : Adw.Bin {
     private void update_content_description () {
         if (item.content != content_textview.get_text () ||
             item.description != markdown_editor.get_text ().chomp ()) {
+            string previous_content = item.content;
             item.content = content_textview.get_text ();
-            item.item_type = item.content.has_prefix ("* ") ? ItemType.NOTE : ItemType.TASK;
+            item.update_item_type_from_content (previous_content);
             use_note_item.active = item.item_type == ItemType.NOTE;
             item.description = markdown_editor.get_text ().chomp ();
             item.update_async_timeout (update_id);

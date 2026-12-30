@@ -377,24 +377,28 @@ msgstr "Pano"
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:117
 #: core/Objects/Item.vala:139 core/Objects/Item.vala:145
 #: core/Objects/Item.vala:151 core/Objects/Item.vala:152
+#: core/Objects/Item.vala:164
 msgid "Priority 1: high"
 msgstr "Öncelik 1: yüksek"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:119
 #: core/Objects/Item.vala:141 core/Objects/Item.vala:147
 #: core/Objects/Item.vala:153 core/Objects/Item.vala:154
+#: core/Objects/Item.vala:166
 msgid "Priority 2: medium"
 msgstr "Öncelik 2: orta"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:121
 #: core/Objects/Item.vala:143 core/Objects/Item.vala:149
 #: core/Objects/Item.vala:155 core/Objects/Item.vala:156
+#: core/Objects/Item.vala:168
 msgid "Priority 3: low"
 msgstr "Öncelik 3: düşük"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:123
 #: core/Objects/Item.vala:145 core/Objects/Item.vala:151
 #: core/Objects/Item.vala:157 core/Objects/Item.vala:158
+#: core/Objects/Item.vala:170
 msgid "Priority 4: none"
 msgstr "Öncelik 4: yok"
 
@@ -541,7 +545,7 @@ msgstr "etiketsiz"
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
-#: core/Objects/Item.vala:2050
+#: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
 msgid "Deadline:"
 msgstr "Bitiş tarihi:"
 
@@ -556,7 +560,7 @@ msgstr "Bitiş tarihi:"
 #: core/Objects/Item.vala:2010 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:1997 core/Objects/Item.vala:2042
 #: core/Objects/Item.vala:2055 core/Objects/Item.vala:2071
-#: core/Objects/Item.vala:2075
+#: core/Objects/Item.vala:2075 core/Objects/Item.vala:2087
 msgid "Task copied to clipboard"
 msgstr "Görev panoya kopyalandı"
 
@@ -571,7 +575,7 @@ msgstr "Görev panoya kopyalandı"
 #: core/Objects/Item.vala:2027 core/Objects/Item.vala:2031
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:2059
 #: core/Objects/Item.vala:2072 core/Objects/Item.vala:2088
-#: core/Objects/Item.vala:2092
+#: core/Objects/Item.vala:2092 core/Objects/Item.vala:2104
 msgid "iCalendar Files"
 msgstr "iCalendar dosyaları"
 
@@ -586,7 +590,7 @@ msgstr "iCalendar dosyaları"
 #: core/Objects/Item.vala:2043 core/Objects/Item.vala:2047
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2075
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2104
-#: core/Objects/Item.vala:2108
+#: core/Objects/Item.vala:2108 core/Objects/Item.vala:2120
 msgid "Task exported successfully"
 msgstr "Görev başarıyla dışa aktarıldı"
 
@@ -611,7 +615,7 @@ msgstr "Görev başarıyla dışa aktarıldı"
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
-#: core/Objects/Item.vala:2568
+#: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
 #, c-format
 msgid "Moved to %s"
 msgstr "Görev %s projesine taşındı"
@@ -648,7 +652,7 @@ msgstr "%s Etiketini Sil"
 #: core/Objects/Project.vala:934 src/Layouts/ItemSidebarView.vala:617
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
-#: src/Layouts/ItemSidebarView.vala:613
+#: src/Layouts/ItemSidebarView.vala:613 src/Layouts/ItemSidebarView.vala:614
 msgid "This can not be undone"
 msgstr "Bu geri alınamaz"
 
@@ -732,6 +736,7 @@ msgstr "Bu geri alınamaz"
 #: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
 #: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
+#: src/Layouts/ItemSidebarView.vala:617
 msgid "Cancel"
 msgstr "İptal"
 
@@ -794,6 +799,7 @@ msgstr "İptal"
 #: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
 #: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523 src/Layouts/ItemSidebarView.vala:617
+#: src/Layouts/ItemSidebarView.vala:618
 msgid "Delete"
 msgstr "Sil"
 
@@ -3140,7 +3146,7 @@ msgstr "Sonraki Hafta"
 #: src/Layouts/ItemRow.vala:1439 src/Dialogs/ItemChangeHistory.vala:41
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:521
 #: src/Layouts/ItemSidebarView.vala:522 src/Widgets/TaskEditor.vala:482
-#: src/Layouts/ItemSidebarView.vala:519
+#: src/Layouts/ItemSidebarView.vala:519 src/Layouts/ItemSidebarView.vala:520
 msgid "Change History"
 msgstr "Değişiklik Geçmişi"
 
@@ -4848,7 +4854,7 @@ msgstr "Proje başarıyla eklendi!"
 #: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemSidebarView.vala:516
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
-#: src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 msgid "Move"
 msgstr "Taşı"
 
@@ -4947,6 +4953,7 @@ msgstr "Sabitlemeden çıkar"
 #: src/Layouts/ItemSidebarView.vala:695 src/Layouts/ItemSidebarView.vala:693
 #: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:694
 #: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
+#: src/Layouts/ItemSidebarView.vala:692
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Tamamlandı. Sonraki gerçekleşme: %s"
@@ -5023,6 +5030,7 @@ msgstr "Düzenle"
 #: src/Layouts/ProjectRow.vala:682 src/Layouts/SectionBoard.vala:275
 #: src/Layouts/SectionRow.vala:164 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95 src/Layouts/ItemSidebarView.vala:512
+#: src/Layouts/ItemSidebarView.vala:513
 msgid "Duplicate"
 msgstr "Çoğalt"
 
@@ -5050,6 +5058,7 @@ msgstr "Çoğalt"
 #: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
 #: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemSidebarView.vala:517
 msgid "Delete Task"
 msgstr "Görevi Sil"
 
@@ -5180,7 +5189,7 @@ msgstr "Bir Tarih Seç"
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
 #: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
-#: src/Layouts/ItemSidebarView.vala:509
+#: src/Layouts/ItemSidebarView.vala:509 src/Layouts/ItemSidebarView.vala:510
 msgid "Use as a Note"
 msgstr "Not olarak kullan"
 
@@ -5200,7 +5209,7 @@ msgstr "Not olarak kullan"
 #: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 #: src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
-#: src/Layouts/ItemSidebarView.vala:511
+#: src/Layouts/ItemSidebarView.vala:511 src/Layouts/ItemSidebarView.vala:512
 msgid "Copy to Clipboard"
 msgstr "Panoya Kopyala"
 
@@ -5214,7 +5223,7 @@ msgstr "Panoya Kopyala"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
-#: src/Layouts/ItemSidebarView.vala:514
+#: src/Layouts/ItemSidebarView.vala:514 src/Layouts/ItemSidebarView.vala:515
 msgid "Export as .ics"
 msgstr ".ics olarak dışa aktar"
 
@@ -5228,7 +5237,7 @@ msgstr ".ics olarak dışa aktar"
 #: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemRow.vala:1441
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:468
 #: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
-#: src/Layouts/ItemSidebarView.vala:466
+#: src/Layouts/ItemSidebarView.vala:466 src/Layouts/ItemSidebarView.vala:467
 #, c-format
 msgid "Updated: %s"
 msgstr "Güncellendi: %s"
@@ -5243,7 +5252,7 @@ msgstr "Güncellendi: %s"
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
-#: src/Layouts/ItemSidebarView.vala:468
+#: src/Layouts/ItemSidebarView.vala:468 src/Layouts/ItemSidebarView.vala:469
 #, c-format
 msgid "Created: %s"
 msgstr "Oluşturuldu: %s"
@@ -5291,6 +5300,7 @@ msgstr "Açıklamayı Genişlet"
 #: src/Layouts/ItemSidebarView.vala:603 src/Layouts/ItemSidebarView.vala:618
 #: src/Layouts/ItemSidebarView.vala:616 src/Layouts/ItemSidebarView.vala:614
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:612
+#: src/Layouts/ItemSidebarView.vala:613
 msgid "Are you sure you want to delete?"
 msgstr "Silmek istediğinizden emin misiniz?"
 
@@ -6863,7 +6873,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1747 src/Layouts/ItemRow.vala:1577
 #: src/Layouts/ItemRow.vala:1571 src/Layouts/ItemRow.vala:1567
 #: src/Layouts/ItemRow.vala:1565 src/Layouts/ItemRow.vala:1566
-#: src/Layouts/ItemRow.vala:830
+#: src/Layouts/ItemRow.vala:830 src/Layouts/ItemRow.vala:831
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr "Görev tamamlandı · Sonraki: %s"
@@ -6957,7 +6967,7 @@ msgstr "Yedekleme Konumu"
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
-#: src/Layouts/ItemSidebarView.vala:595
+#: src/Layouts/ItemSidebarView.vala:595 src/Layouts/ItemSidebarView.vala:596
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Görevleri bir Nextcloud Deck panosuna veya panosundan taşımak henüz "

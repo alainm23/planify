@@ -329,21 +329,25 @@ msgstr "Oglasna ploča"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 #: core/Objects/Item.vala:151 core/Objects/Item.vala:152
+#: core/Objects/Item.vala:164
 msgid "Priority 1: high"
 msgstr "Prioritet 1: visoki"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 #: core/Objects/Item.vala:153 core/Objects/Item.vala:154
+#: core/Objects/Item.vala:166
 msgid "Priority 2: medium"
 msgstr "Prioritet 2: srednji"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 #: core/Objects/Item.vala:155 core/Objects/Item.vala:156
+#: core/Objects/Item.vala:168
 msgid "Priority 3: low"
 msgstr "Prioritet 3: niski"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 #: core/Objects/Item.vala:157 core/Objects/Item.vala:158
+#: core/Objects/Item.vala:170
 msgid "Priority 4: none"
 msgstr "Prioritet 4.: bez"
 
@@ -460,7 +464,7 @@ msgstr "bez etikete"
 #: core/Objects/Item.vala:1985 core/Objects/Item.vala:1989
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
-#: core/Objects/Item.vala:2050
+#: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
 msgid "Deadline:"
 msgstr "Rok:"
 
@@ -469,6 +473,7 @@ msgstr "Rok:"
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
 #: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
+#: core/Objects/Item.vala:2087
 msgid "Task copied to clipboard"
 msgstr "Zadatak je kopiran u međuspremnik"
 
@@ -477,6 +482,7 @@ msgstr "Zadatak je kopiran u međuspremnik"
 #: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
+#: core/Objects/Item.vala:2104
 msgid "iCalendar Files"
 msgstr "iCalendar datoteke"
 
@@ -485,6 +491,7 @@ msgstr "iCalendar datoteke"
 #: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
 #: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
+#: core/Objects/Item.vala:2120
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
@@ -496,7 +503,7 @@ msgstr "Zadatak je uspješno izvezen"
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
-#: core/Objects/Item.vala:2568
+#: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
@@ -517,6 +524,7 @@ msgstr "Izbriši etiketu %s"
 #: src/Layouts/ItemSidebarView.vala:617 src/Layouts/ItemSidebarView.vala:615
 #: src/Layouts/ItemSidebarView.vala:616 core/Objects/Section.vala:455
 #: core/Objects/Project.vala:924 src/Layouts/ItemSidebarView.vala:613
+#: src/Layouts/ItemSidebarView.vala:614
 msgid "This can not be undone"
 msgstr "Ovo se ne može poništiti"
 
@@ -561,6 +569,7 @@ msgstr "Ovo se ne može poništiti"
 #: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
 #: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
+#: src/Layouts/ItemSidebarView.vala:617
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -596,6 +605,7 @@ msgstr "Odustani"
 #: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
 #: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523 src/Layouts/ItemSidebarView.vala:617
+#: src/Layouts/ItemSidebarView.vala:618
 msgid "Delete"
 msgstr "Izbriži"
 
@@ -1549,7 +1559,7 @@ msgstr "🏃‍♀️️Daljnje postupanje"
 #: src/Layouts/ItemSidebarView.vala:598 src/Widgets/MultiSelectToolbar.vala:581
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
-#: src/Layouts/ItemSidebarView.vala:595
+#: src/Layouts/ItemSidebarView.vala:595 src/Layouts/ItemSidebarView.vala:596
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -2485,7 +2495,7 @@ msgstr "Sljedeći tjedan"
 #: src/Layouts/ItemRow.vala:1439 src/Dialogs/ItemChangeHistory.vala:41
 #: src/Layouts/ItemRow.vala:1435 src/Layouts/ItemSidebarView.vala:521
 #: src/Layouts/ItemSidebarView.vala:522 src/Widgets/TaskEditor.vala:482
-#: src/Layouts/ItemSidebarView.vala:519
+#: src/Layouts/ItemSidebarView.vala:519 src/Layouts/ItemSidebarView.vala:520
 msgid "Change History"
 msgstr "Povijest promjena"
 
@@ -4002,7 +4012,7 @@ msgstr "Projekt je uspješno dodan!"
 #: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ItemBoard.vala:691
 #: src/Layouts/ItemRow.vala:1279 src/Layouts/ItemSidebarView.vala:516
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
-#: src/Layouts/ItemSidebarView.vala:513
+#: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 msgid "Move"
 msgstr "Premjesti"
 
@@ -4082,6 +4092,7 @@ msgstr "Otkvači"
 #: src/Layouts/ItemSidebarView.vala:695 src/Layouts/ItemSidebarView.vala:693
 #: src/Layouts/ItemBoard.vala:572 src/Layouts/ItemSidebarView.vala:694
 #: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
+#: src/Layouts/ItemSidebarView.vala:692
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Završeno. Sljedeće pojavljivanje: %s"
@@ -4140,6 +4151,7 @@ msgstr "Uredi"
 #: src/Layouts/ProjectRow.vala:682 src/Layouts/SectionBoard.vala:275
 #: src/Layouts/SectionRow.vala:164 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95 src/Layouts/ItemSidebarView.vala:512
+#: src/Layouts/ItemSidebarView.vala:513
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
@@ -4161,6 +4173,7 @@ msgstr "Dupliciraj"
 #: src/Layouts/ItemBoard.vala:699 src/Layouts/ItemRow.vala:1287
 #: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100 src/Layouts/ItemSidebarView.vala:516
+#: src/Layouts/ItemSidebarView.vala:517
 msgid "Delete Task"
 msgstr "Izbriši zadatak"
 
@@ -4257,7 +4270,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1433 src/Layouts/ItemRow.vala:1427
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
 #: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
-#: src/Layouts/ItemSidebarView.vala:509
+#: src/Layouts/ItemSidebarView.vala:509 src/Layouts/ItemSidebarView.vala:510
 msgid "Use as a Note"
 msgstr "Koristi kao bilješku"
 
@@ -4273,7 +4286,7 @@ msgstr "Koristi kao bilješku"
 #: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ItemSidebarView.vala:514
 #: src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
-#: src/Layouts/ItemSidebarView.vala:511
+#: src/Layouts/ItemSidebarView.vala:511 src/Layouts/ItemSidebarView.vala:512
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u međuspremnik"
 
@@ -4285,7 +4298,7 @@ msgstr "Kopiraj u međuspremnik"
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemRow.vala:1433
 #: src/Layouts/ItemRow.vala:1429 src/Layouts/ItemSidebarView.vala:516
 #: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
-#: src/Layouts/ItemSidebarView.vala:514
+#: src/Layouts/ItemSidebarView.vala:514 src/Layouts/ItemSidebarView.vala:515
 msgid "Export as .ics"
 msgstr "Izvezi kao .ics"
 
@@ -4297,7 +4310,7 @@ msgstr "Izvezi kao .ics"
 #: src/Layouts/ItemRow.vala:1447 src/Layouts/ItemRow.vala:1441
 #: src/Layouts/ItemRow.vala:1437 src/Layouts/ItemSidebarView.vala:468
 #: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
-#: src/Layouts/ItemSidebarView.vala:466
+#: src/Layouts/ItemSidebarView.vala:466 src/Layouts/ItemSidebarView.vala:467
 #, c-format
 msgid "Updated: %s"
 msgstr ""
@@ -4310,7 +4323,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1449 src/Layouts/ItemRow.vala:1443
 #: src/Layouts/ItemRow.vala:1439 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
-#: src/Layouts/ItemSidebarView.vala:468
+#: src/Layouts/ItemSidebarView.vala:468 src/Layouts/ItemSidebarView.vala:469
 #, c-format
 msgid "Created: %s"
 msgstr ""
@@ -4322,7 +4335,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:1747 src/Layouts/ItemRow.vala:1577
 #: src/Layouts/ItemRow.vala:1571 src/Layouts/ItemRow.vala:1567
 #: src/Layouts/ItemRow.vala:1565 src/Layouts/ItemRow.vala:1566
-#: src/Layouts/ItemRow.vala:830
+#: src/Layouts/ItemRow.vala:830 src/Layouts/ItemRow.vala:831
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -4359,7 +4372,7 @@ msgstr "Proširi opis"
 
 #: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:614 src/Layouts/ItemSidebarView.vala:615
-#: src/Layouts/ItemSidebarView.vala:612
+#: src/Layouts/ItemSidebarView.vala:612 src/Layouts/ItemSidebarView.vala:613
 msgid "Are you sure you want to delete?"
 msgstr "Stvarno želiš izbrisati?"
 
