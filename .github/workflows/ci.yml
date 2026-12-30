@@ -35,7 +35,8 @@ jobs:
         with:
           bundle: planify.Devel.flatpak
           manifest-path: build-aux/io.github.alainm23.planify.Devel.json
-          cache-key: flatpak-builder-${{ github.sha }}
+          # Keyed by the manifest, not the commit, so the dependencies are reused until the manifest changes.
+          cache-key: flatpak-builder-${{ hashFiles('build-aux/io.github.alainm23.planify.Devel.json') }}
 
   flatpak-flag-matrix:
     name: "Flatpak (${{ matrix.name }})"
@@ -79,7 +80,7 @@ jobs:
         with:
           bundle: planify-${{ matrix.name }}.Devel.flatpak
           manifest-path: build-aux/ci-matrix-${{ matrix.name }}.json
-          cache-key: flatpak-builder-${{ matrix.name }}-${{ github.sha }}
+          cache-key: flatpak-builder-${{ matrix.name }}-${{ hashFiles('build-aux/io.github.alainm23.planify.Devel.json') }}
 
   lint:
     name: "Vala Lint"
