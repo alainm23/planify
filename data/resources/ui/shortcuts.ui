@@ -105,6 +105,12 @@
             </child>
             <child>
               <object class="GtkShortcutsShortcut">
+                <property name="accelerator">n</property>
+                <property name="title" translatable="yes" context="shortcut window">Use as a Note or a Task</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
                 <property name="accelerator">1 2 3 4</property>
                 <property name="title" translatable="yes" context="shortcut window">Set Priority</property>
               </object>
