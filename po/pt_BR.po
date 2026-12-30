@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-25 03:11+0000\n"
+"PO-Revision-Date: 2026-12-30 17:26+0000\n"
 "Last-Translator: Davi B C Silva "
 "<davibarbosa91@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -7358,7 +7358,7 @@ msgstr "Suporte ao Planify"
 
 #: src/MainWindow.vala:1053 src/MainWindow.vala:1055
 msgid "Forget about forgetting things"
-msgstr ""
+msgstr "Pare de esquecer as coisas"
 
 #: src/MainWindow.vala:1056 src/MainWindow.vala:1058
 msgid "translator-credits"
@@ -7366,15 +7366,15 @@ msgstr ""
 
 #: src/MainWindow.vala:1059 src/MainWindow.vala:1061
 msgid "Source Code"
-msgstr ""
+msgstr "Código-fonte"
 
 #: src/MainWindow.vala:1060 src/MainWindow.vala:1062
 msgid "Help Translate"
-msgstr ""
+msgstr "Ajude a traduzir"
 
 #: src/MainWindow.vala:1061 src/MainWindow.vala:1063
 msgid "Contributors"
-msgstr ""
+msgstr "Colaboradores"
 
 #, c-format
 #~ msgid "Backup files are stored in: %s"
