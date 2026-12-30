@@ -339,23 +339,23 @@ msgstr "kein Label"
 msgid "unlabeled"
 msgstr "nicht gelabelt"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Frist:"
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "Aufgabe in die Zwischenablage kopiert"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "iCalendar-Dateien"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "Aufgabe erfolgreich exportiert"
 
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -373,7 +373,7 @@ msgstr "Label %s löschen"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Dies kann nicht rückgängig gemacht werden"
 
@@ -390,7 +390,7 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -405,7 +405,7 @@ msgstr "Abbrechen"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -1262,7 +1262,7 @@ msgstr "🏡️Zuhause"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Nochmal aufgreifen"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -2041,7 +2041,7 @@ msgstr "Fertig"
 msgid "Next Week"
 msgstr "Nächste Woche"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:522
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "Änderungsverlauf"
@@ -2280,7 +2280,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
@@ -2682,70 +2682,6 @@ msgstr "Kalenderereignisse anzeigen"
 msgid "Display events from your calendars in Planify"
 msgstr "Zeige Ereignisse von deinen Kalendern in Planify an"
 
-#: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:173
-msgid "Donate"
-msgstr "Spenden"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:52
-msgid "Support Planify Development"
-msgstr "Unterstütze die Entwicklung von Planify"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:57
-msgid ""
-"Help keep Planify free and open source! Your donations directly support "
-"development, new features, and maintenance. Every contribution, no matter "
-"the size, makes a difference."
-msgstr ""
-"Hilf dabei, Planify kostenlos und als Open Source verfügbar zu halten! Deine "
-"Spende unterstützt direkt die Entwicklung, neue Funktionen und "
-"Wartungsarbeiten. Jeder Beitrag, egal in welcher Höhe, macht einen "
-"Unterschied."
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:73
-msgid "Patreon"
-msgstr "Patreon"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:74
-msgid "Monthly recurring support"
-msgstr "Monatliche Unterstützung"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:87
-msgid "PayPal"
-msgstr "PayPal"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:88
-msgid "One-time donation"
-msgstr "Einmalige Spende"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:101
-msgid "Liberapay"
-msgstr "Liberapay"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:102
-msgid "Weekly recurring donations"
-msgstr "Wöchentliche Spende"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:115
-msgid "Ko-fi"
-msgstr "Ko-fi"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:116
-msgid "Buy me a coffee ☕"
-msgstr "Kauf mir einen Kaffee ☕"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:127
-msgid "Choose Your Preferred Platform"
-msgstr "Wähle deine bevorzugte Plattform"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:141
-msgid "Thank you for your support! 🙏"
-msgstr "Danke für deine Unterstützung! 🙏"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:148
-msgid "Your contribution helps keep Planify alive and growing."
-msgstr "Dein Beitrag hilft dabei, dass Planify weiter wächst und gedeiht."
-
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
@@ -3085,80 +3021,84 @@ msgstr ""
 "Entdecke die Funktionen der App Schritt für Schritt mit einem kurzen "
 "Tutorial-Projekt"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
+msgid "Donate"
+msgstr "Spenden"
+
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "Willst du mir einen Drink ausgeben?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "Berichte Problem oder schlage Funktionen vor"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "Teile Bugs oder Ideen auf GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "Beteilige dich"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "Wir besitzen keine Daten über dich"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "App-Daten löschen"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "Kontaktiere uns"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "Schlage eine Funktion vor oder frage uns etwas"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "Teile etwas Liebe"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "Tweete uns"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "Diskutiere und teile dein Feedback"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "Es wurde ein Tutorial-Projekt erstellt"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "Alle Daten löschen?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "Löscht alle Listen, Aufgaben und Erinnerungen unwiderruflich"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr "Synchronisiere mit deinen Lieblings-ToDo-Anbietern"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
@@ -3371,7 +3311,7 @@ msgid "Project added successfully!"
 msgstr "Projekt erfolgreich hinzugefügt!"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:516
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "Verschieben"
@@ -3449,7 +3389,7 @@ msgid "Unpin"
 msgstr "Lösen"
 
 # # c-format
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Erledigt. Nächstes vorkommen: %s"
@@ -3479,42 +3419,42 @@ msgstr "Eigenschaften"
 msgid "Expand Description"
 msgstr "Beschreibung ausklappen"
 
-#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr "Aktualisiert: %s"
 
-#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "Erstellt: %s"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Als Notiz verwenden"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "In die Zwischenablage kopieren"
 
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr "Exportiere als .ics"
 
-#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "Aufgabe löschen"
 
-#: src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "Bist du sicher, dass du löschen möchtest?"
 
@@ -3743,11 +3683,35 @@ msgstr "Aufgabe erledigt"
 msgid "View"
 msgstr "Ansicht"
 
+#: src/MainWindow.vala:1055
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1058
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1063
+msgid "Contributors"
+msgstr ""
+
 #: src/MainWindow.vala:1064
+msgid "Support Planify"
+msgstr "Unterstütze Planify"
+
+#: src/MainWindow.vala:1086
 msgid "Database Integrity Check Failed"
 msgstr "Integritätsprüfung der Datenbank fehlgeschlagen"
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1087
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3771,7 +3735,7 @@ msgstr ""
 "Nach dem Zurücksetzen können alle zuvor erstellten Sicherungen "
 "wiederherstellen. Danke für dein Verständnis"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1089
 msgid "Reset Database"
 msgstr "Datenbank zurücksetzen"
 
@@ -4676,17 +4640,51 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Öffne das vorherige Projekt"
 
-#~ msgid "Load more"
-#~ msgstr "Mehr laden"
+#~ msgid "Support Planify Development"
+#~ msgstr "Unterstütze die Entwicklung von Planify"
 
-#~ msgid "completed tasks"
-#~ msgstr "abgeschlossene Aufgaben"
+#~ msgid ""
+#~ "Help keep Planify free and open source! Your donations directly support "
+#~ "development, new features, and maintenance. Every contribution, no matter "
+#~ "the size, makes a difference."
+#~ msgstr ""
+#~ "Hilf dabei, Planify kostenlos und als Open Source verfügbar zu halten! "
+#~ "Deine Spende unterstützt direkt die Entwicklung, neue Funktionen und "
+#~ "Wartungsarbeiten. Jeder Beitrag, egal in welcher Höhe, macht einen "
+#~ "Unterschied."
 
-#~ msgid "No more tasks"
-#~ msgstr "Keine Aufgaben mehr"
+#~ msgid "Patreon"
+#~ msgstr "Patreon"
 
-#~ msgid "tasks"
-#~ msgstr "Aufgaben"
+#~ msgid "Monthly recurring support"
+#~ msgstr "Monatliche Unterstützung"
+
+#~ msgid "PayPal"
+#~ msgstr "PayPal"
+
+#~ msgid "One-time donation"
+#~ msgstr "Einmalige Spende"
+
+#~ msgid "Liberapay"
+#~ msgstr "Liberapay"
+
+#~ msgid "Weekly recurring donations"
+#~ msgstr "Wöchentliche Spende"
+
+#~ msgid "Ko-fi"
+#~ msgstr "Ko-fi"
+
+#~ msgid "Buy me a coffee ☕"
+#~ msgstr "Kauf mir einen Kaffee ☕"
+
+#~ msgid "Choose Your Preferred Platform"
+#~ msgstr "Wähle deine bevorzugte Plattform"
+
+#~ msgid "Thank you for your support! 🙏"
+#~ msgstr "Danke für deine Unterstützung! 🙏"
+
+#~ msgid "Your contribution helps keep Planify alive and growing."
+#~ msgstr "Dein Beitrag hilft dabei, dass Planify weiter wächst und gedeiht."
 
 #~ msgid "Added at"
 #~ msgstr "Hinzugefügt am"
@@ -4795,6 +4793,18 @@ msgstr "Öffne das vorherige Projekt"
 
 #~ msgid "S"
 #~ msgstr "S"
+
+#~ msgid "Load more"
+#~ msgstr "Mehr laden"
+
+#~ msgid "completed tasks"
+#~ msgstr "abgeschlossene Aufgaben"
+
+#~ msgid "No more tasks"
+#~ msgstr "Keine Aufgaben mehr"
+
+#~ msgid "tasks"
+#~ msgstr "Aufgaben"
 
 #~ msgid "Task uncompleted"
 #~ msgstr "Aufgabe unerledigt"
@@ -5104,9 +5114,6 @@ msgstr "Öffne das vorherige Projekt"
 #~ "Unser Ziel ist es, die beste Open Source Aufgaben Management Anwendung "
 #~ "für Menschen rund um den Globus bereitzustellen. Deine Spenden "
 #~ "unterstützen diese Arbeit. Möchtest du heute spenden?"
-
-#~ msgid "Support Planify"
-#~ msgstr "Unterstütze Planify"
 
 #~ msgid "Clear Schedule"
 #~ msgstr "Terminplan löschen"

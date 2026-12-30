@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-19 20:18+0000\n"
+"PO-Revision-Date: 2026-12-29 12:51+0000\n"
 "Last-Translator: Stephnie Klim <klidd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/it/>\n"
@@ -339,23 +339,23 @@ msgstr "nessuna etichetta"
 msgid "unlabeled"
 msgstr "senza etichetta"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Scadenza:"
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "Attività copiata negli appunti"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "Documenti iCalendar"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "Attività esportata con successo"
 
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -372,7 +372,7 @@ msgstr "Cancella Etichetta %s"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "L'operazione non può essere annullata"
 
@@ -389,7 +389,7 @@ msgstr "L'operazione non può essere annullata"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -404,7 +404,7 @@ msgstr "Annulla"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -468,7 +468,7 @@ msgstr "Todoist"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google Tasks"
 
 #: core/QuickAddCore.vala:156
 msgid "Task added successfully!"
@@ -548,7 +548,7 @@ msgstr "Nessun allegato trovato. Aggiungi i file qui."
 #: core/QuickAddCore.vala:1096 src/Layouts/ProjectRow.vala:767
 #: src/Widgets/Attachments.vala:144
 msgid "Open"
-msgstr ""
+msgstr "Apri"
 
 #: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
 msgid "Keyboard Shortcuts"
@@ -615,6 +615,7 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
 msgstr ""
+"Non riesco a raggiungere il server. Controlla la tua connessione e riprova."
 
 #: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
@@ -731,7 +732,7 @@ msgstr "Su questo computer"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "Questo account Google è già stato aggiunto"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
@@ -739,13 +740,15 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Nessuna connessione. Controlla la tua rete e riprova."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
 msgstr ""
+"La tua sessione Google è scaduta. Per favore, rimuovi ed aggiungi nuovamente "
+"il tuo account nelle preferenze."
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
@@ -753,7 +756,7 @@ msgstr ""
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "L'accesso è stato negato"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
@@ -869,12 +872,12 @@ msgstr "%H:%M"
 
 #: core/Utils/Datetime.vala:513
 msgid "Every last day of month"
-msgstr ""
+msgstr "Ogni ultimo giorno del mese"
 
 #: core/Utils/Datetime.vala:514
 #, c-format
 msgid "Every %d months (last day)"
-msgstr ""
+msgstr "Ogni %d mesi (ultimo giorno)"
 
 #: core/Utils/Datetime.vala:519
 msgid "Mo,"
@@ -1024,7 +1027,7 @@ msgstr "Chiaro"
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
@@ -1032,7 +1035,7 @@ msgstr "Scuro"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
@@ -1131,7 +1134,7 @@ msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
 msgstr ""
-"Organizza i tuoi compiti al meglio! Vai al pannello di sinistra e clicca il "
+"Organizza le tue attività al meglio! Vai al pannello di sinistra e clicca il "
 "tasto '+' nella sezione 'Su questo Computer' e aggiungi il tuo progetto."
 
 #: core/Utils/Util.vala:685
@@ -1241,7 +1244,7 @@ msgstr "🏡Casa"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Prossimi"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1540,7 +1543,7 @@ msgstr "Anno(i)"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:284
 msgid "Last day of month"
-msgstr ""
+msgstr "Ultimo giorno del mese"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
@@ -1717,7 +1720,7 @@ msgstr "Nessuna Etichetta"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:524
 msgid "Label color"
-msgstr ""
+msgstr "Colore etichetta"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:654
 msgid "All Hidden"
@@ -1735,7 +1738,7 @@ msgstr "Premi Invio per creare e assegnare"
 
 #: core/Widgets/MarkdownEditor.vala:104 src/Widgets/TaskEditor.vala:337
 msgid "Task description"
-msgstr ""
+msgstr "Descrizione attività"
 
 #: core/Widgets/MarkdownEditor.vala:1447
 msgid "Remove link"
@@ -1824,7 +1827,7 @@ msgstr "Tra 6 ore"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:242
 msgid "Suggestions"
-msgstr ""
+msgstr "Suggerimenti"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
@@ -1832,7 +1835,7 @@ msgstr ""
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr ""
+msgstr "Hai già un promemoria per quell'orario"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
@@ -2014,7 +2017,7 @@ msgstr "Fatto"
 msgid "Next Week"
 msgstr "Settimana prossima"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:522
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "Cronologia delle Modifiche"
@@ -2145,12 +2148,13 @@ msgstr[1] ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
-msgstr ""
+msgstr "Importa"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:419
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:784
 msgid "Planify is syncing your tasks, this may take a few moments"
 msgstr ""
+"Planify sta sincronizzando le tue attività, potrebbe volerci qualche momento"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:492
 msgid "SSL verification is disabled"
@@ -2158,7 +2162,7 @@ msgstr "La verifica SSL è disattivata"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr ""
+msgstr "Autenticazione scaduta"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
@@ -2189,11 +2193,13 @@ msgstr "Sincronizzazione…"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:57
 msgid "Connect to CalDAV"
-msgstr ""
+msgstr "Connettiti a CalDAV"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
+"Connettiti a qualsiasi server compatibile con CalDAV per sincronizzare le "
+"tue attività"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:78
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:73
@@ -2219,11 +2225,11 @@ msgstr "Avanzate"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Show advanced options"
-msgstr ""
+msgstr "Mostra opzioni avanzate"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:140
 msgid "Hide advanced options"
-msgstr ""
+msgstr "Nascondi opzioni avanzate"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:144
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:110
@@ -2232,7 +2238,7 @@ msgstr "Accedi"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "Connettiti a Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
@@ -2249,7 +2255,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "Informativa sulla privacy"
 
@@ -2276,7 +2282,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
-msgstr ""
+msgstr "Connettiti a Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
@@ -2386,7 +2392,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
-msgstr ""
+msgstr "Connettiti a Todoist"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:93
 msgid "Sign in with your Todoist account to sync your tasks"
@@ -2439,15 +2445,15 @@ msgstr "Aspetto"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "Stile"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "Colori"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "Grigio Scuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:98
 msgid "Dark Blue"
@@ -2455,19 +2461,19 @@ msgstr "Blu Scuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Colori chiari e scuri di Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "Colori standard di GNOME"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
-msgstr ""
+msgstr "Usa colore d'accento di sistema"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
-msgstr ""
+msgstr "Colore d'accento"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:187
 msgid "Font Size"
@@ -2487,11 +2493,11 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "Il tuo sistema sta usando lo stile scuro"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "Il tuo sistema sta usando lo stile chiaro"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:146
@@ -2508,19 +2514,21 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
+msgstr "Backup giornaliero automatico"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "Crea un backup ogni giorno a mezzanotte"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:66
 msgid "Backups to Keep"
-msgstr ""
+msgstr "Backup da mantenere"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
 msgstr ""
+"I vecchi backup vengono rimossi in automatico. Il valore Zero li conserva "
+"tutti"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:75
 msgid "Create Backup"
@@ -2532,7 +2540,7 @@ msgstr "Importa Backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:81
 msgid "Backup Files"
-msgstr ""
+msgstr "File di backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:84
 msgid "No backups found, create one clicking the button above."
@@ -2540,7 +2548,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
 msgid "Open backup folder"
-msgstr ""
+msgstr "Apri cartella di backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:98
 msgid "Backup Location"
@@ -2548,17 +2556,19 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:137
 msgid "Extra Backup Locations"
-msgstr ""
+msgstr "Posizioni extra di backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:140
 msgid "No extra locations added yet."
-msgstr ""
+msgstr "Ancora nessuna posizione extra aggiunta."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:152
 msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
 msgstr ""
+"Le copie di backup verranno salvate anche in queste cartelle dopo la "
+"creazione di ogni backup."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:161
 msgid "Migrate"
@@ -2586,11 +2596,11 @@ msgstr "Il file selezionato non è valido"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "Azioni di backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Download"
-msgstr "Download"
+msgstr "Scarica"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:671
 #: src/Dialogs/Preferences/Pages/Backup.vala:712
@@ -2600,15 +2610,15 @@ msgstr "Ripristina il Backup"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:683 src/Dialogs/Project.vala:455
 msgid "Sources"
-msgstr ""
+msgstr "Fonti"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:695
 msgid "To-Dos"
-msgstr ""
+msgstr "Attività"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:756
 msgid "This will replace all your current data"
-msgstr ""
+msgstr "Questo sostituirà tutti i tuoi dati attuali"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:765
 msgid "Restore backup"
@@ -2629,71 +2639,11 @@ msgstr "Eventi del Calendario"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:41
 msgid "Show Calendar Events"
-msgstr ""
+msgstr "Mostra eventi del calendario"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:42
 msgid "Display events from your calendars in Planify"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:173
-msgid "Donate"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:52
-msgid "Support Planify Development"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:57
-msgid ""
-"Help keep Planify free and open source! Your donations directly support "
-"development, new features, and maintenance. Every contribution, no matter "
-"the size, makes a difference."
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:73
-msgid "Patreon"
-msgstr "Patreon"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:74
-msgid "Monthly recurring support"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:87
-msgid "PayPal"
-msgstr "PayPal"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:88
-msgid "One-time donation"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:101
-msgid "Liberapay"
-msgstr "Liberapay"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:102
-msgid "Weekly recurring donations"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:115
-msgid "Ko-fi"
-msgstr "Ko-fi"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:116
-msgid "Buy me a coffee ☕"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:127
-msgid "Choose Your Preferred Platform"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:141
-msgid "Thank you for your support! 🙏"
-msgstr ""
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:148
-msgid "Your contribution helps keep Planify alive and growing."
-msgstr ""
+msgstr "Visualizza eventi dai tuoi calendari in Planify"
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
@@ -2773,7 +2723,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "Dettagli attività"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "Open Tasks in Sidebar View"
@@ -2814,15 +2764,17 @@ msgstr "Controllo ortografico nella descrizione dell'attività e nelle note"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "Ricordami"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "Promemoria automatici"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
 msgstr ""
+"Aggiungi un promemoria prima della scadenza dell'attività per impostazione "
+"predefinita"
 
 #: src/Dialogs/Preferences/Pages/General.vala:147
 msgid "Date and Time"
@@ -2868,21 +2820,24 @@ msgstr "Esegui in Background"
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr ""
+"Tieni aperto Planify nell'area di notifica quando si chiude la finestra"
 
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
-msgstr ""
+msgstr "Ricerca GNOME Shell"
 
 #: src/Dialogs/Preferences/Pages/General.vala:178
 msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
+"Cerca attività e progetti direttamente da GNOME Shell. Attivalo in "
+"Impostazioni → Cerca"
 
 #: src/Dialogs/Preferences/Pages/HomeView.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:72
 msgid "Home View"
-msgstr ""
+msgstr "Schermata iniziale"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:135
@@ -2894,12 +2849,17 @@ msgid ""
 "Use Quick Add to create to-dos from anywhere on your desktop with just a few "
 "keystrokes. You don’t even have to leave the app you’re currently in."
 msgstr ""
+"Usa l'aggiunta rapida per creare attività da dove vuoi tu premendo solo "
+"pochi tasti. Non devi nemmeno lasciare l'app che stai usando in quel momento."
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:56
 msgid ""
 "Head to System Settings → Keyboard → Shortcuts → Custom, then add a new "
 "shortcut with the following:"
 msgstr ""
+"Vai a Impostazioni di Sistema → Tastiera → Scorciatoie da tastiera → "
+"Scorciatoie Personalizzate, poi aggiungi una nuova scorciatoia con il "
+"comando:"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:85 src/Dialogs/Project.vala:249
 msgid "Settings"
@@ -2907,11 +2867,11 @@ msgstr "Impostazioni"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:93
 msgid "Save Last Selected Project"
-msgstr ""
+msgstr "Memorizza l'ultimo progetto selezionato"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:94
 msgid "If unchecked, the default project selected is Inbox"
-msgstr ""
+msgstr "Se disattivato, il progetto predefinito sarà Posta in arrivo"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
@@ -2940,11 +2900,11 @@ msgstr "Larghezza barra laterale"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:48
 msgid "List View for Filters"
-msgstr ""
+msgstr "Visualizzazione a elenco per i filtri"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:49
 msgid "Show filters in a simple list instead of a grid"
-msgstr ""
+msgstr "Mostra filtri in una lista semplice al posto della vista a griglia"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:62
 msgid "Show in Sidebar"
@@ -2986,11 +2946,11 @@ msgstr "Preferenze"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:73
 msgid "Set the view shown at first launch"
-msgstr ""
+msgstr "Imposta la schermata da mostrare al primo avvio"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "Attività, promemoria, date e sistema"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
@@ -2998,11 +2958,11 @@ msgstr "Personalizza la tua barra laterale"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
-msgstr ""
+msgstr "Gestisci quali calendari vengono mostrati"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "Aggiungi attività da dove vuoi tu"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
@@ -3016,80 +2976,84 @@ msgstr "Crea Progetto Tutorial"
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Impara a usare l'app passo dopo passo con un breve progetto tutorial"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
+msgid "Donate"
+msgstr ""
+
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "Segnala un Problema o Richiedi Funzione"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "Condividi bug o idee su GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "Partecipa"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "Non abbiamo nulla su di te"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "Elimina Dati dell'Applicazione"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "Contattaci"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "Richiedi una funzione o chiedici qualsiasi cosa"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "È stato creato un progetto tutorial"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "Eliminare Tutti i Dati?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr ""
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
@@ -3305,7 +3269,7 @@ msgid "Project added successfully!"
 msgstr "Progetto aggiunto con successo!"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:516
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "Sposta"
@@ -3361,7 +3325,7 @@ msgstr "Apri/Chiudi Barra Laterale"
 
 #: src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
-msgstr ""
+msgstr "Apri in nuova finestra"
 
 #: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
@@ -3380,7 +3344,7 @@ msgstr "Annulla"
 msgid "Unpin"
 msgstr "Rilascia"
 
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr ""
@@ -3410,42 +3374,42 @@ msgstr "Proprietà"
 msgid "Expand Description"
 msgstr "Espandi Descrizione"
 
-#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "Creato: %s"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Usa come nota"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Copia negli Appunti"
 
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "Duplica"
 
-#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "Elimina Attività"
 
-#: src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr ""
 
@@ -3669,11 +3633,35 @@ msgstr ""
 msgid "View"
 msgstr ""
 
+#: src/MainWindow.vala:1055
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1058
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1063
+msgid "Contributors"
+msgstr ""
+
 #: src/MainWindow.vala:1064
+msgid "Support Planify"
+msgstr ""
+
+#: src/MainWindow.vala:1086
 msgid "Database Integrity Check Failed"
 msgstr ""
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1087
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3686,7 +3674,7 @@ msgid ""
 "previously. Thank you for your patience"
 msgstr ""
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1089
 msgid "Reset Database"
 msgstr ""
 
@@ -4569,6 +4557,18 @@ msgstr ""
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
+
+#~ msgid "Patreon"
+#~ msgstr "Patreon"
+
+#~ msgid "PayPal"
+#~ msgstr "PayPal"
+
+#~ msgid "Liberapay"
+#~ msgstr "Liberapay"
+
+#~ msgid "Ko-fi"
+#~ msgstr "Ko-fi"
 
 #~ msgid "Load more"
 #~ msgstr "Carica di più"

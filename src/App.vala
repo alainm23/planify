@@ -167,7 +167,7 @@ public class Planify : Adw.Application {
         }
 
         if (n_version) {
-            debug ("%s\n".printf (Build.VERSION));
+            debug ("%s\n".printf (Build.DISPLAY_VERSION));
             return;
         }
 

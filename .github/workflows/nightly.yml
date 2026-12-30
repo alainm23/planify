@@ -1,0 +1,64 @@
+name: Nightly
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'po/**'
+  workflow_dispatch:
+
+# Only one build at a time can use the shared repository cache and the Pages deployment.
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  flatter:
+    name: Build repository
+    if: github.repository == 'alainm23/planify'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Work around overlayfs EXDEV in the flatpak install
+        run: |
+          cp -a /var/lib/flatpak /var/lib/flatpak.copy
+          rm -rf /var/lib/flatpak
+          mv /var/lib/flatpak.copy /var/lib/flatpak
+
+      - name: Provide gpg2
+        run: |
+          GPG="$(command -v gpg)"
+          command -v gpg2 || ln -s "$GPG" "$(dirname "$GPG")/gpg2"
+
+      - name: Setup GPG
+        id: gpg
+        uses: crazy-max/ghaction-import-gpg@v6
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+      - name: Build
+        uses: andyholmes/flatter@main
+        with:
+          files: build-aux/io.github.alainm23.planify.Devel.json
+          gpg-sign: ${{ steps.gpg.outputs.fingerprint }}
+          upload-pages-artifact: true
+
+  deploy:
+    name: Deploy
+    needs: flatter
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

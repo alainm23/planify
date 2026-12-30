@@ -759,7 +759,11 @@ public class Objects.Item : Objects.BaseObject {
         var due_time = get_caldav_time (ical, ical_vtodo, ICal.PropertyKind.DUE_PROPERTY);
         bool has_start_time = start_time != null && !start_time.is_null_time ();
         bool has_due_time = due_time != null && !due_time.is_null_time ();
-        bool due_is_deadline = has_due_time &&
+        // Apple Reminders writes the same value in both, for a task that only has a date.
+        bool same_start_and_due = has_start_time && has_due_time &&
+            start_time.is_date () == due_time.is_date () &&
+            Utils.Datetime.ical_to_date_time_local (start_time).equal (Utils.Datetime.ical_to_date_time_local (due_time));
+        bool due_is_deadline = has_due_time && !same_start_and_due &&
             (has_start_time || find_x_property (ical_vtodo, DUE_IS_DEADLINE_PROPERTY) != null);
 
         string date_value = "";

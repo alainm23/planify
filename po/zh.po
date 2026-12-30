@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"Last-Translator: 提及 <arcere@qq.com>\n"
+"Last-Translator: Jiahao Li <42709836+TheJiahao@users.noreply.github.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/planner/io-github-alainm23-planify/zh_Hans/>\n"
 "Language: zh\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-18 16:07+0000\n"
+"PO-Revision-Date: 2026-12-29 12:51+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
@@ -110,16 +110,16 @@ msgstr "标签"
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "无标签"
 
 #: core/Enum.vala:358
 msgid "Due Date"
-msgstr "截止日期"
+msgstr "计划日期"
 
 #: core/Enum.vala:361 core/Widgets/SectionPicker/SectionButton.vala:35
 #: src/Dialogs/CompletedTasks.vala:277 src/Widgets/ItemDetailCompleted.vala:81
 msgid "Section"
-msgstr "部分"
+msgstr "分区"
 
 #: core/Enum.vala:364 src/Views/Today.vala:403
 msgid "Assignment"
@@ -150,7 +150,7 @@ msgstr "日程"
 #: core/Enum.vala:561 core/Widgets/PinButton.vala:47
 #: src/Widgets/TaskMenu.vala:80
 msgid "Pin"
-msgstr "置顶"
+msgstr "标记"
 
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
@@ -198,7 +198,7 @@ msgstr "过滤器"
 
 #: core/Objects/Filters/Anytime.vala:34
 msgid "no date"
-msgstr "日期未设定"
+msgstr "无日期"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
@@ -229,7 +229,7 @@ msgstr "收集箱"
 
 #: core/Objects/Filters/Inbox.vala:34
 msgid "inbox"
-msgstr "收件箱"
+msgstr "收集箱"
 
 #: core/Objects/Filters/Labels.vala:34
 #: src/Widgets/ItemChangeHistoryRow.vala:192
@@ -238,7 +238,7 @@ msgstr "标签"
 
 #: core/Objects/Filters/Pinboard.vala:34
 msgid "Pinboard"
-msgstr "置顶任务"
+msgstr "标记板"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:152
 msgid "Priority 1: high"
@@ -333,29 +333,29 @@ msgstr "无标签"
 msgid "unlabeled"
 msgstr "尚无标签"
 
-#: core/Objects/Item.vala:2046 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:2071
+#: core/Objects/Item.vala:2075
 msgid "Task copied to clipboard"
 msgstr "任务已复制到剪贴板"
 
-#: core/Objects/Item.vala:2088
+#: core/Objects/Item.vala:2092
 msgid "iCalendar Files"
 msgstr "iCalendar 文件"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
-#: core/Objects/Item.vala:2564 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
 #, c-format
 msgid "Moved to %s"
-msgstr "任务已移动到%s"
+msgstr "已移至 %s"
 
 #: core/Objects/Label.vala:220
 #, c-format
@@ -366,7 +366,7 @@ msgstr "已删除标签%s"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:616 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "无法撤销"
 
@@ -383,7 +383,7 @@ msgstr "无法撤销"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:619
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -398,7 +398,7 @@ msgstr "取消"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:620 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -432,7 +432,7 @@ msgstr "归档"
 #: core/Objects/Reminder.vala:97
 #, c-format
 msgid "%s · Next occurrence"
-msgstr ""
+msgstr "%s · 下次发生"
 
 #: core/Objects/Section.vala:186
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
@@ -446,7 +446,7 @@ msgstr "无分区"
 #: core/Objects/Section.vala:454
 #, c-format
 msgid "Delete Section %s"
-msgstr "删除部分%s"
+msgstr "删除分区 %s"
 
 #: core/Objects/Source.vala:85
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:44
@@ -462,7 +462,7 @@ msgstr "Todoist"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr ""
+msgstr "Google Tasks"
 
 #: core/QuickAddCore.vala:156
 msgid "Task added successfully!"
@@ -471,7 +471,7 @@ msgstr "任务添加成功！"
 #: core/QuickAddCore.vala:172 src/Layouts/ItemSidebarView.vala:124
 #: src/Widgets/ItemDetailCompleted.vala:53 src/Widgets/TaskEditor.vala:91
 msgid "To-do name"
-msgstr "待办事项名称"
+msgstr "任务名称"
 
 #: core/QuickAddCore.vala:202
 msgid "This field is required"
@@ -479,11 +479,11 @@ msgstr "必填"
 
 #: core/QuickAddCore.vala:226 src/Dialogs/Project.vala:141
 msgid "Add a description…"
-msgstr "添加说明……"
+msgstr "添加描述…"
 
 #: core/QuickAddCore.vala:267
 msgid "Set date"
-msgstr "设定日期"
+msgstr "设置日期"
 
 #: core/QuickAddCore.vala:279 core/Widgets/LabelPicker/LabelButton.vala:57
 #: core/Widgets/LabelPicker/LabelButton.vala:64
@@ -527,8 +527,7 @@ msgstr "选择项目"
 msgid ""
 "I'm sorry, Quick Add can't find any project available, try creating a "
 "project from Planify."
-msgstr ""
-"抱歉，快速添加功能找不到任何可用的项目，请先在 Planify 中创建一个项目。"
+msgstr "抱歉，快速添加功能找不到可用项目，请先在 Planify 中创建项目。"
 
 #: core/QuickAddCore.vala:963 src/Widgets/Attachments.vala:58
 msgid "Attachments"
@@ -597,17 +596,17 @@ msgstr "在标题栏配合快捷指令，实现快速创建"
 
 #: core/Services/CalDAV/CalDAVClient.vala:81
 msgid "Task ID conflict"
-msgstr ""
+msgstr "任务 ID 冲突"
 
 #: core/Services/CalDAV/CalDAVClient.vala:82
 msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
-msgstr ""
+msgstr "部分任务 ID 重复。Planify 保留了原有任务，下次同步时将重试。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:151
 msgid "Couldn't reach the server. Check your connection and try again."
-msgstr ""
+msgstr "无法访问服务器。请检查连接并重试。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:694
 #, c-format
@@ -629,13 +628,13 @@ msgstr "正在同步任务 %d / %d"
 msgid ""
 "This server does not allow creating projects via CalDAV. Please create it "
 "directly from your calendar provider's website."
-msgstr "该服务器不允许经由 CalDAV 建立专案项目。请直接从日历提供者的网站建立。"
+msgstr "此服务器不允许通过 CalDAV 创建项目。请直接在日历提供方网站创建。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1394
 msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
-msgstr "此服务器不允许通过 CalDAV 删除项目。请直接从您的日历服务商网站删除。"
+msgstr "此服务器不允许通过 CalDAV 删除项目。请直接在日历提供方网站删除。"
 
 #: core/Services/CalDAV/CalDAVClient.vala:1398
 msgid ""
@@ -655,6 +654,8 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"服务器不允许将任务移至其他列表。若使用反向代理，请检查代理是否传递 Host 和 X-"
+"Forwarded-* 标头且允许 MOVE 请求。"
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -664,7 +665,7 @@ msgstr "该来源已存在"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr ""
+msgstr "无法加载客户端证书：%s"
 
 #: core/Services/CalDAV/Core.vala:216 core/Services/CalDAV/Core.vala:267
 msgid "Failed to resolve principal url"
@@ -672,7 +673,7 @@ msgstr "无法解析主体 URL"
 
 #: core/Services/CalDAV/Core.vala:276
 msgid "Starting sync…"
-msgstr "开始进行同步…"
+msgstr "开始同步…"
 
 #: core/Services/CalDAV/Core.vala:291
 #, c-format
@@ -681,12 +682,12 @@ msgstr "正在同步 %s…"
 
 #: core/Services/CalDAV/Core.vala:313
 msgid "Sync completed"
-msgstr "同步已经完成"
+msgstr "同步完成"
 
 #: core/Services/CalDAV/Core.vala:379
 #: core/Services/GoogleTasks/GoogleTasks.vala:649
 msgid "Authentication Expired"
-msgstr "身份验证已过期"
+msgstr "认证已过期"
 
 #: core/Services/CalDAV/Core.vala:380
 msgid ""
@@ -710,45 +711,45 @@ msgstr "此电脑"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:77
 msgid "This Google account is already added"
-msgstr ""
+msgstr "已添加此 Google 账户"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google 未删除此列表，无法删除默认列表。"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "无网络连接，请检查网络后重试。"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:650
 msgid ""
 "Your Google session has expired. Please remove and re-add your account in "
 "Preferences."
-msgstr ""
+msgstr "Google 会话已过期，请在偏好设置中删除并重新添加账户。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:91
 msgid "This sign-in link isn't valid anymore. Please try again from Planify."
-msgstr ""
+msgstr "登录链接已失效，请在 Planify 中重试。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:97
 msgid "Access was denied"
-msgstr ""
+msgstr "拒绝访问"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:99
 msgid "Sign-in was cancelled. You can close this tab."
-msgstr ""
+msgstr "已取消登录，可关闭此标签页。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:102
 msgid "Something went wrong. Please try again from Planify."
-msgstr ""
+msgstr "出现问题，请在 Planify 中重试。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:105
 msgid "You're signed in. You can close this tab and go back to Planify."
-msgstr ""
+msgstr "已登录，可关闭此标签页并返回 Planify。"
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr ""
+msgstr "登录超时"
 
 #: core/Services/Todoist/Todoist.vala:159
 #, c-format
@@ -758,6 +759,10 @@ msgid ""
 "Changes you make in the meantime are saved\n"
 "and will be synced then."
 msgstr ""
+"Todoist 限制了 Planify 的同步频率。\n"
+"将于 %s 自动恢复同步。\n"
+"期间变更将保留，\n"
+"届时一并同步。"
 
 #: core/Services/Todoist/Todoist.vala:1045 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
@@ -766,7 +771,7 @@ msgstr "所提请求不正确。"
 #: core/Services/Todoist/Todoist.vala:1046 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
-msgstr "需要身份验证：验证失败或未提供凭据。"
+msgstr "需要认证：认证失败或缺少凭据。"
 
 #: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
@@ -844,7 +849,7 @@ msgstr "%H:%M"
 
 #: core/Utils/Datetime.vala:513
 msgid "Every last day of month"
-msgstr "每个月的最后一天"
+msgstr "每月末"
 
 #: core/Utils/Datetime.vala:514
 #, c-format
@@ -997,19 +1002,19 @@ msgstr "浅色"
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: core/Utils/Util.vala:222 src/Dialogs/Preferences/Pages/Appearance.vala:70
 msgid "Dark"
-msgstr "暗色"
+msgstr "深色"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: core/Utils/Util.vala:230
 msgid "Planify Blue"
-msgstr ""
+msgstr "Planify 蓝"
 
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:398 src/Widgets/ItemChangeHistoryRow.vala:351
@@ -1018,7 +1023,7 @@ msgstr "无"
 
 #: core/Utils/Util.vala:269
 msgid "Today + Inbox"
-msgstr "今天 + 收件箱"
+msgstr "今天 + 收集箱"
 
 #: core/Utils/Util.vala:485
 msgid "Delete All"
@@ -1034,7 +1039,7 @@ msgstr "好"
 
 #: core/Utils/Util.vala:620
 msgid "On This Computer"
-msgstr "在此台电脑"
+msgstr "此电脑"
 
 #: core/Utils/Util.vala:645
 msgid "Meet Planify"
@@ -1056,7 +1061,7 @@ msgstr "点击此任务"
 #: core/Utils/Util.vala:656
 msgid ""
 "You're looking at a to-do! Complete it by tapping the checkbox on the left. "
-msgstr "您正在查看一个待办事项！点击左侧的复选框即可完成。"
+msgstr "正在查看任务！点击左侧复选框即可完成。 "
 
 #: core/Utils/Util.vala:661
 msgid "Create a new task"
@@ -1071,22 +1076,22 @@ msgstr ""
 
 #: core/Utils/Util.vala:667
 msgid "Plan this to-do for today or later"
-msgstr "计划此待办事项为今天或以后"
+msgstr "将此任务安排到今天或之后"
 
 #: core/Utils/Util.vala:668
 msgid ""
 "Tap the calendar button at the bottom to decide when to complete this to-do."
-msgstr "点击底部的日历按钮来决定何时完成此待办事项。"
+msgstr "点击下方日历按钮以设置完成时间。"
 
 #: core/Utils/Util.vala:673
 msgid "Reorder your to-dos"
-msgstr "重新排序您的待办事项"
+msgstr "重新排序任务"
 
 #: core/Utils/Util.vala:674
 msgid ""
 "To reorder your list, tap and hold a to-do, then drag it to where it should "
 "go."
-msgstr "长按并拖动待办事项，即可调整顺序。"
+msgstr "长按并拖动任务以调整顺序。"
 
 #: core/Utils/Util.vala:679
 msgid "Create a project"
@@ -1097,12 +1102,11 @@ msgid ""
 "Organize your to-dos better! Go to the left panel and click the '+' button "
 "in the 'On This Computer' section and add a project of your own."
 msgstr ""
-"更好地组织您的待办事项！前往左侧面板，在'此电脑'部分点击'+'按钮，添加您自己的"
-"项目。"
+"让任务井井有条！请在左侧边栏的 '此电脑' 部分点击 '+' 按钮并添加自己的项目。"
 
 #: core/Utils/Util.vala:685
 msgid "You’re done!"
-msgstr "您已完成！"
+msgstr "大功告成！"
 
 #: core/Utils/Util.vala:686
 msgid ""
@@ -1112,9 +1116,9 @@ msgid ""
 "below.\n"
 "We hope you’ll enjoy using Planify!"
 msgstr ""
-"这就是您真正需要了解的全部内容。您可以开始添加自己的项目和待办事项了。\n"
-"您以后可以随时返回此项目学习下面的高级功能。\n"
-"希望您喜欢使用 Planify！"
+"就这些了。开始添加项目和任务吧。\n"
+"如需更多功能，可回到这个项目。\n"
+"动手试试吧！"
 
 #: core/Utils/Util.vala:700
 msgid "Tune your setup"
@@ -1200,7 +1204,7 @@ msgstr "🏡️家庭"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟进"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:598
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1212,7 +1216,7 @@ msgstr "任务已复制"
 
 #: core/Utils/Util.vala:1097
 msgid "Section duplicated"
-msgstr "分区已复制"
+msgstr "已复制分区"
 
 #: core/Utils/Util.vala:1123 core/Utils/Util.vala:1149
 msgid "Project duplicated"
@@ -1499,7 +1503,7 @@ msgstr "年"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:284
 msgid "Last day of month"
-msgstr "每月最后一天"
+msgstr "月末"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
 msgid "Repeat from completion date"
@@ -1509,7 +1513,7 @@ msgstr "从完成日期起重复"
 msgid ""
 "Calculate the next occurrence from the day you complete the task instead of "
 "its due date"
-msgstr "下次发生的时间应从你完成任务之日算起，而不是从任务截止日期算起"
+msgstr "下次发生时间从任务完成之日算起，而不是从计划日期算起"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:305
 msgid "Never"
@@ -1629,7 +1633,7 @@ msgstr "未找到标签：创建 '%s'"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "已排除"
 
 #: core/Widgets/LabelPicker/LabelsPickerCore.vala:103
 msgid ""
@@ -1717,7 +1721,7 @@ msgstr "优先级 1：低"
 
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:63
 msgid "Your list of section will show up here."
-msgstr "您的分区列表将显示在此处。"
+msgstr "此处将显示分区列表。"
 
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:60
 msgid "Type a search"
@@ -1726,7 +1730,7 @@ msgstr "输入搜索"
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "当前"
 
 #: core/Widgets/ReminderPicker/ReminderButton.vala:62
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:98
@@ -1783,7 +1787,7 @@ msgstr "届时您已经有一个提醒"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
 msgid "Will remind you again when the task repeats"
-msgstr ""
+msgstr "任务下次发生时将再次提醒"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -1816,8 +1820,7 @@ msgid ""
 "Planify will automatically start when this device turns on and run when its "
 "window is closed so that it can send to-do notifications."
 msgstr ""
-"Planify 将在设备开机时自动启动，并在窗口关闭时继续运行，以便发送待办事项通"
-"知。"
+"Planify 将在设备开机时自动启动，并在窗口关闭时继续运行，以便发送任务通知。"
 
 #: src/Dialogs/CalendarSync.vala:33 src/Dialogs/CalendarSync.vala:39
 #: src/Views/Project/Project.vala:491
@@ -1922,7 +1925,7 @@ msgstr "删除所有已完成的任务"
 msgid "This will delete %d completed task and its subtasks from project %s"
 msgid_plural ""
 "This will delete %d completed tasks and their subtasks from project %s"
-msgstr[0] "此操作将从项目 %s 中删除 %d 个已完成的任务及其子任务"
+msgstr[0] "将删除 %d 个已完成任务及其子任务 (项目 %s)"
 
 #: src/Dialogs/CompletedTasks.vala:284 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:294
@@ -1944,7 +1947,7 @@ msgstr "完成"
 msgid "Next Week"
 msgstr "下周"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:522
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "变更历史"
@@ -1957,26 +1960,26 @@ msgstr "当您开始进行更改后，变更历史将显示在此处。"
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "创建于 %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "更新于 %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
+msgstr[0] "%d 次变更"
 
 #: src/Dialogs/ItemChangeHistory.vala:158
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "日期"
 
 #: src/Dialogs/Label.vala:45
 msgid "New Label"
@@ -2004,7 +2007,7 @@ msgstr "筛选"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "右击标签以排除"
 
 #: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:607
 msgid "Archived Projects"
@@ -2017,7 +2020,7 @@ msgstr "管理分区"
 
 #: src/Dialogs/ManageSectionOrder.vala:60
 msgid "You can sort your sections by dragging and dropping"
-msgstr "您可以通过拖放来排序分区"
+msgstr "拖放以排序分区"
 
 #: src/Dialogs/ManageSectionOrder.vala:86 src/Dialogs/Section.vala:48
 #: src/Views/Project/Project.vala:282 src/Views/Project/Project.vala:391
@@ -2053,7 +2056,7 @@ msgstr "您同步的任务源。拖动即可重新排序。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:101
 msgid "Inbox Page"
-msgstr "收件箱页面"
+msgstr "收集箱页面"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:235
 msgid "Detected Accounts"
@@ -2084,7 +2087,7 @@ msgstr "SSL 验证已禁用"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:502
 msgid "Authentication expired"
-msgstr "身份验证已过期"
+msgstr "认证已过期"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:520
 msgid "Account migration required"
@@ -2102,12 +2105,12 @@ msgstr "无法隐藏此账户"
 msgid ""
 "This account contains your current Inbox project. Please change your Inbox "
 "project first."
-msgstr "此账户包含您当前的收件箱项目。请先更改您的收件箱项目。"
+msgstr "此账户包含当前收集箱项目。请先更改收集箱项目。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:647
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:440
 msgid "Change Inbox"
-msgstr "更改收件箱"
+msgstr "更改收集箱"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:754
 msgid "Syncing…"
@@ -2158,12 +2161,12 @@ msgstr "登录"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
-msgstr ""
+msgstr "连接到 Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
 msgid "Sign in with your Google account in the browser to sync your tasks"
-msgstr ""
+msgstr "在浏览器中登录 Google 账户以同步任务"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
@@ -2172,10 +2175,10 @@ msgstr "使用浏览器登录"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "任务存储在此设备和 Google 账户中。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "隐私政策"
 
@@ -2187,11 +2190,11 @@ msgstr "等待登录…"
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "请在浏览器中完成登录，完成后可关闭标签页。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:28
 msgid "Inbox Project"
-msgstr "收件箱项目"
+msgstr "收集箱项目"
 
 #: src/Dialogs/Preferences/Pages/Accounts/InboxPage.vala:37
 msgid ""
@@ -2199,8 +2202,8 @@ msgid ""
 "Getting Things Done methodology, it's your capture point for quick ideas and "
 "tasks that you'll organize later"
 msgstr ""
-"收件箱是新任务默认存放的位置。基于 David Allen 的 GTD（Getting Things Done）"
-"方法，它是您快速捕捉想法和任务的地方，您可以稍后再进行整理"
+"收集箱是新任务的默认存放位置，基于 David Allen 的 Getting Things Done 方法，"
+"用于快速记录想法和任务，以便稍后整理"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:52
 msgid "Connect to Nextcloud"
@@ -2259,7 +2262,7 @@ msgstr "同步服务器"
 msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
-msgstr ""
+msgstr "启用后，Planify 将每 15 分钟自动与账户同步"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -2289,20 +2292,20 @@ msgstr "删除来源？"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
-msgstr ""
+msgstr "应用证书"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
-msgstr ""
+msgstr "无效证书：%s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "已更新客户端证书"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "已移除客户端证书"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
 msgid "Cannot Delete This Source"
@@ -2312,7 +2315,7 @@ msgstr "无法删除此来源"
 msgid ""
 "This source contains your current Inbox project. Please change your Inbox "
 "project first."
-msgstr "此来源包含您当前的收件箱项目。请先更改您的收件箱项目。"
+msgstr "此来源包含当前的收集箱项目。请先更改收集箱项目。"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
@@ -2369,15 +2372,15 @@ msgstr "外观"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "样式"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "深灰"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:98
 msgid "Dark Blue"
@@ -2385,11 +2388,11 @@ msgstr "深蓝"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Planify 的深浅配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "GNOME 标准配色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
@@ -2405,23 +2408,23 @@ msgstr "字体大小"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "粉色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "紫色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "蓝灰"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "系统样式为深色"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "系统样式为浅色"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:146
@@ -2511,11 +2514,11 @@ msgstr "数据库文件不存在。"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:420
 msgid "Selected file is invalid"
-msgstr "所选文件无效"
+msgstr "已选中文件无效"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "备份操作"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:526
 msgid "Download"
@@ -2533,7 +2536,7 @@ msgstr "来源"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:695
 msgid "To-Dos"
-msgstr "待办事项"
+msgstr "任务"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:756
 msgid "This will replace all your current data"
@@ -2561,68 +2564,6 @@ msgstr "显示日历事件"
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:42
 msgid "Display events from your calendars in Planify"
 msgstr "在Planify里显示你的日历事件"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:173
-msgid "Donate"
-msgstr "捐赠"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:52
-msgid "Support Planify Development"
-msgstr "支持 Planify 开发"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:57
-msgid ""
-"Help keep Planify free and open source! Your donations directly support "
-"development, new features, and maintenance. Every contribution, no matter "
-"the size, makes a difference."
-msgstr ""
-"帮助保持 Planify 免费和开源！您的捐赠直接支持开发、新功能和维护。无论金额大"
-"小，每一份贡献都很重要。"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:73
-msgid "Patreon"
-msgstr "Patreon"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:74
-msgid "Monthly recurring support"
-msgstr "每月定期支持"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:87
-msgid "PayPal"
-msgstr "PayPal"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:88
-msgid "One-time donation"
-msgstr "一次性捐赠"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:101
-msgid "Liberapay"
-msgstr "Liberapay"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:102
-msgid "Weekly recurring donations"
-msgstr "每周定期捐赠"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:115
-msgid "Ko-fi"
-msgstr "Ko-fi"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:116
-msgid "Buy me a coffee ☕"
-msgstr "请我喝杯咖啡 ☕"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:127
-msgid "Choose Your Preferred Platform"
-msgstr "选择您偏好的平台"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:141
-msgid "Thank you for your support! 🙏"
-msgstr "感谢您的支持！🙏"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:148
-msgid "Your contribution helps keep Planify alive and growing."
-msgstr "您的贡献帮助 Planify 持续发展。"
 
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
@@ -2699,7 +2640,7 @@ msgstr "列表视图中一次只允许展开一个任务"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "任务详情"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 msgid "Open Tasks in Sidebar View"
@@ -2738,15 +2679,15 @@ msgstr "在任务描述和备注中检查拼写"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "提醒时间"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "自动提醒"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
-msgstr ""
+msgstr "默认在任务到期前添加提醒"
 
 #: src/Dialogs/Preferences/Pages/General.vala:147
 msgid "Date and Time"
@@ -2816,9 +2757,7 @@ msgstr "快速添加"
 msgid ""
 "Use Quick Add to create to-dos from anywhere on your desktop with just a few "
 "keystrokes. You don’t even have to leave the app you’re currently in."
-msgstr ""
-"使用快速添加功能，只需按几下键即可从桌面的任何位置创建待办事项。您甚至无需离"
-"开当前使用的应用。"
+msgstr "使用快速添加可在桌面任意位置敲几个键创建任务，无需离开当前应用。"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:56
 msgid ""
@@ -2837,7 +2776,7 @@ msgstr "保存上次选中的项目"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:94
 msgid "If unchecked, the default project selected is Inbox"
-msgstr "如果取消勾选，默认选中的项目为收件箱"
+msgstr "禁用后，默认选中收集箱作为项目"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:104
 msgid "Keep Task Properties"
@@ -2845,7 +2784,7 @@ msgstr "保留任务属性"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:105
 msgid "When 'Keep adding' is enabled, preserve date, labels, and pinned status"
-msgstr "启用'继续添加'时，保留日期、标签和置顶状态"
+msgstr "启用 '继续添加' 时，保留日期、标签和标记状态"
 
 #: src/Dialogs/Preferences/Pages/QuickAdd.vala:134
 msgid "The command was copied to the clipboard"
@@ -2916,7 +2855,7 @@ msgstr "设置首次启动时显示的视图"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "任务、提醒、日期和系统"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:100
 msgid "Customize your sidebar"
@@ -2928,11 +2867,11 @@ msgstr "管理要显示的日历"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "随时添加任务"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "备份或从 Planner 迁移"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:152
 msgid "Create Tutorial Project"
@@ -2942,84 +2881,88 @@ msgstr "创建教程项目"
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "通过简短的教程项目逐步学习应用"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
+msgid "Donate"
+msgstr "捐赠"
+
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "想请我喝一杯吗？"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "报告问题或请求功能"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "在 GitHub 上分享错误或想法"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "参与贡献"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "隐私"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "我们不会收集您的任何信息"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "删除应用数据"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "联系我们"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "请求功能或向我们提问"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "分享您的喜爱"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "在 Twitter 上联系我们"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "讨论并分享您的反馈"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "教程项目已创建"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "删除所有数据？"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "不可逆地删除所有列表、任务和提醒"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
-msgstr "同步您喜爱的待办事项服务商"
+msgstr "同步常用的任务服务"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
+msgstr[0] "已连接 %d 个账户"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
@@ -3178,7 +3121,7 @@ msgstr "编辑项目"
 
 #: src/Dialogs/Project.vala:117
 msgid "Give your project a name"
-msgstr "为您的项目命名"
+msgstr "命名项目"
 
 #: src/Dialogs/Project.vala:128
 msgid "Use Emoji"
@@ -3226,7 +3169,7 @@ msgid "Project added successfully!"
 msgstr "项目添加成功！"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:516
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "移动"
@@ -3235,7 +3178,7 @@ msgstr "移动"
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
+msgstr[0] "%d 个分区"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:51
 msgid "Quick Find"
@@ -3279,7 +3222,7 @@ msgstr "打开/关闭侧边栏"
 
 #: src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
-msgstr ""
+msgstr "在新窗口中打开"
 
 #: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
 msgid "Order changed to 'Custom sort order'"
@@ -3296,9 +3239,9 @@ msgstr "撤销"
 
 #: src/Layouts/ItemBoard.vala:136 src/Widgets/TaskMenu.vala:80
 msgid "Unpin"
-msgstr "取消置顶"
+msgstr "取消标记"
 
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:694
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "已完成。下次出现：%s"
@@ -3314,7 +3257,7 @@ msgstr "关闭详情"
 
 #: src/Layouts/ItemSidebarView.vala:87 src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
-msgstr ""
+msgstr "任务操作"
 
 #: src/Layouts/ItemSidebarView.vala:148 src/Widgets/ItemDetailCompleted.vala:65
 msgid "Title"
@@ -3328,42 +3271,42 @@ msgstr "属性"
 msgid "Expand Description"
 msgstr "展开描述"
 
-#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr "更新于：%s"
 
-#: src/Layouts/ItemSidebarView.vala:471 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "创建于：%s"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "用作备注"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "复制到剪贴板"
 
-#: src/Layouts/ItemSidebarView.vala:515 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "复制"
 
-#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr "导出为 .ics"
 
-#: src/Layouts/ItemSidebarView.vala:519 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "删除任务"
 
-#: src/Layouts/ItemSidebarView.vala:615
+#: src/Layouts/ItemSidebarView.vala:612
 msgid "Are you sure you want to delete?"
 msgstr "确定要删除吗？"
 
@@ -3392,7 +3335,7 @@ msgstr "升序"
 
 #: src/Layouts/ItemSortFilter.vala:79 src/Views/Project/Project.vala:634
 msgid "Duedate"
-msgstr "截止日期"
+msgstr "计划日期"
 
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:281
 #: src/Views/Project/Project.vala:637
@@ -3492,7 +3435,7 @@ msgstr "项目已导出为 PDF"
 #: src/Layouts/SectionBoard.vala:102 src/Layouts/SectionRow.vala:77
 #: src/Widgets/SectionItemRow.vala:86
 msgid "Section Actions"
-msgstr ""
+msgstr "分区操作"
 
 #: src/Layouts/SectionBoard.vala:137 src/Layouts/SectionFooter.vala:36
 msgid "Add tasks"
@@ -3517,7 +3460,7 @@ msgstr "收藏"
 
 #: src/Layouts/Sidebar.vala:46
 msgid "No favorites available. Create one by clicking on the '+' button"
-msgstr "暂无收藏。点击'+'按钮来创建一个。"
+msgstr "暂无收藏。请点击 ‘+’ 按钮创建"
 
 #: src/Layouts/Sidebar.vala:116
 msgid "Add Account"
@@ -3541,11 +3484,11 @@ msgstr "转到标签"
 
 #: src/Layouts/Sidebar.vala:302
 msgid "Go to Pinboard"
-msgstr "转到置顶板"
+msgstr "转到标记板"
 
 #: src/Layouts/SidebarSourceRow.vala:46
 msgid "No project available. Create one by clicking on the '+' button"
-msgstr "暂无项目。点击'+'按钮来创建一个。"
+msgstr "暂无项目。请点击 ‘+’ 按钮创建"
 
 #: src/Layouts/SidebarSourceRow.vala:86
 msgid "Account Migration Required"
@@ -3587,11 +3530,35 @@ msgstr "任务已完成"
 msgid "View"
 msgstr "查看"
 
+#: src/MainWindow.vala:1055
+msgid "Forget about forgetting things"
+msgstr ""
+
+#: src/MainWindow.vala:1058
+msgid "translator-credits"
+msgstr ""
+
+#: src/MainWindow.vala:1061
+msgid "Source Code"
+msgstr ""
+
+#: src/MainWindow.vala:1062
+msgid "Help Translate"
+msgstr ""
+
+#: src/MainWindow.vala:1063
+msgid "Contributors"
+msgstr ""
+
 #: src/MainWindow.vala:1064
+msgid "Support Planify"
+msgstr ""
+
+#: src/MainWindow.vala:1086
 msgid "Database Integrity Check Failed"
 msgstr "数据库完整性检查失败"
 
-#: src/MainWindow.vala:1065
+#: src/MainWindow.vala:1087
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3603,14 +3570,14 @@ msgid ""
 "After the reset, you’ll be able to restore any backup you’ve created "
 "previously. Thank you for your patience"
 msgstr ""
-"我们检测到数据库结构存在问题，可能导致应用无法正常运行。这可能是由于缺失表或"
-"列，通常由数据损坏或不完整的更新引起。\n"
+"检测到数据库结构问题，可能影响应用正常运行。原因可能是数据损坏或更新不完整，"
+"导致数据表或列缺失。\n"
 "\n"
-"数据库现在将被重置以恢复正常功能，所有现有数据将被删除。\n"
+"将重置数据库以修复问题，会清除现有数据。\n"
 "\n"
-"重置后，您可以恢复之前创建的任何备份。感谢您的耐心等待。"
+"重置后可恢复备份"
 
-#: src/MainWindow.vala:1067
+#: src/MainWindow.vala:1089
 msgid "Reset Database"
 msgstr "重置数据库"
 
@@ -3657,7 +3624,7 @@ msgstr "推迟 1 小时"
 
 #: src/Utils/TaskUtils.vala:183
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Google Tasks 不支持子任务嵌套"
 
 #: src/Views/Filter.vala:75 src/Views/Label/Label.vala:65
 #: src/Views/Label/Labels.vala:46 src/Views/Project/Project.vala:123
@@ -3726,7 +3693,7 @@ msgstr "所有标签已被筛选器隐藏"
 
 #: src/Views/Label/LabelSourceRow.vala:102
 msgid "No labels available. Create one by clicking on the '+' button"
-msgstr "暂无标签。点击'+'按钮来创建一个。"
+msgstr "暂无标签。请点击 ‘+’ 按钮创建"
 
 #: src/Views/Label/Labels.vala:131
 msgid "Only Active Projects"
@@ -3738,37 +3705,37 @@ msgstr "仅显示活跃（未归档）项目中任务使用的标签"
 
 #: src/Views/Label/Labels.vala:136
 msgid "Remove Unused Labels…"
-msgstr ""
+msgstr "移除未使用标签…"
 
 #: src/Views/Label/Labels.vala:215
 msgid "No unused labels"
-msgstr ""
+msgstr "无未使用标签"
 
 #: src/Views/Label/Labels.vala:222
 msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
-msgstr ""
+msgstr "以下标签无任务使用 (包括已完成任务)。将删除选中标签，且无法恢复"
 
 #: src/Views/Label/Labels.vala:233
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: src/Views/Label/Labels.vala:260
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
-msgstr[0] ""
+msgstr[0] "已移除 %d 个标签"
 
 #: src/Views/Label/Labels.vala:280
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
+msgstr[0] "移除 %d 个未使用标签？"
 
 #: src/Views/Label/Labels.vala:281
 msgid "Remove Unused Labels?"
-msgstr ""
+msgstr "移除未使用标签？"
 
 #: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:63
 msgid "Note"
@@ -3857,7 +3824,7 @@ msgstr "重新计划"
 #: src/Views/Scheduled/ScheduledSection.vala:122
 #: src/Widgets/MultiSelectToolbar.vala:102
 msgid "More Actions"
-msgstr ""
+msgstr "更多操作"
 
 #: src/Views/Today.vala:391
 msgid "Me"
@@ -3893,56 +3860,56 @@ msgstr "仍然继续"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
-msgstr ""
+msgstr "客户端证书 (mTLS)"
 
 #: src/Widgets/ClientCertificateRow.vala:50
 msgid "Authenticate to the server with a client certificate"
-msgstr ""
+msgstr "使用客户端证书向服务器认证"
 
 #: src/Widgets/ClientCertificateRow.vala:55
 msgid "Certificate file"
-msgstr ""
+msgstr "证书文件"
 
 #: src/Widgets/ClientCertificateRow.vala:56
 #: src/Widgets/ClientCertificateRow.vala:100
 msgid "No file selected"
-msgstr ""
+msgstr "未选中文件"
 
 #: src/Widgets/ClientCertificateRow.vala:60
 msgid "Choose…"
-msgstr ""
+msgstr "选择…"
 
 #: src/Widgets/ClientCertificateRow.vala:68
 msgid "Certificate password (PKCS#12)"
-msgstr ""
+msgstr "证书密码 (PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:96
 msgid "PKCS#12 certificate stored"
-msgstr ""
+msgstr "已保存 PKCS#12 证书"
 
 #: src/Widgets/ClientCertificateRow.vala:97
 msgid "PEM certificate stored"
-msgstr ""
+msgstr "已保存 PEM 证书"
 
 #: src/Widgets/ClientCertificateRow.vala:106
 msgid "Select client certificate"
-msgstr ""
+msgstr "选择客户端证书"
 
 #: src/Widgets/ClientCertificateRow.vala:111
 msgid "Certificates (PEM, PKCS#12)"
-msgstr ""
+msgstr "证书 (PEM、PKCS#12)"
 
 #: src/Widgets/ClientCertificateRow.vala:149
 msgid "Failed to read file"
-msgstr ""
+msgstr "无法读取文件"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "自定义颜色…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "自定义颜色"
 
 #: src/Widgets/CompletedTaskRow.vala:95
 #: src/Widgets/ItemDetailCompleted.vala:131
@@ -4034,11 +4001,11 @@ msgstr "未知项目"
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "创建于 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "已创建"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -4046,25 +4013,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "恢复"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "已编辑 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "标题"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "描述"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -4072,50 +4039,50 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "已更改 %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "已将任务设为%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "重复"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "已取消任务%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "已更改任务的%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "重复方式"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "计划日期"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "截止日期"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "优先级"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
-msgstr ""
+msgstr "已标记"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "已取消标记"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:239
 msgid "Unknown section"
@@ -4123,12 +4090,12 @@ msgstr "未知分区"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "已变为独立任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "设为 %s 的子任务"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 msgid "Unknown task"
@@ -4150,11 +4117,11 @@ msgstr "空"
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "展开"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "收起"
 
 #: src/Widgets/ItemDetailCompleted.vala:75
 msgid "Completed At"
@@ -4184,29 +4151,29 @@ msgstr[0] "%d 个任务已复制到剪贴板"
 
 #: src/Widgets/MultiSelectToolbar.vala:503
 msgid "Delete To-Do"
-msgstr "删除待办"
+msgstr "删除任务"
 
 #: src/Widgets/MultiSelectToolbar.vala:504
 msgid "Are you sure you want to delete this to-do?"
-msgstr "确定要删除此待办事项吗？"
+msgstr "是否删除此任务？"
 
 #: src/Widgets/MultiSelectToolbar.vala:507
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
-msgstr[0] "删除 %d 个待办事项"
+msgstr[0] "删除 %d 个任务"
 
 #: src/Widgets/MultiSelectToolbar.vala:513
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
-msgstr[0] "确定要删除这 %d 个待办事项吗？"
+msgstr[0] "是否删除这 %d 个任务？"
 
 #: src/Widgets/MultiSelectToolbar.vala:642
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "任务已移动到%s"
+msgstr[0] "已将 %d 个任务移至 %s"
 
 #: src/Widgets/NewVersionPopup.vala:42
 msgid "New version available!"
@@ -4328,72 +4295,72 @@ msgstr "在项目中创建新分区"
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "撤销上次删除"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "上下移动选中任务"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "在项目内切换任务"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
-msgstr ""
+msgstr "在看板列之间切换"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "打开选中任务"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "完成选中任务"
 
 #: data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "删除选中任务"
 
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "选中项目内全部任务"
 
 #: data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "已选中任务"
 
 #: data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "完成"
 
 #: data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "安排到今天"
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "设置优先级"
 
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "取消选择"
 
 #: data/resources/ui/shortcuts.ui:129
 msgctxt "shortcut window"
@@ -4418,7 +4385,7 @@ msgstr "退出"
 #: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "关闭窗口"
 
 #: data/resources/ui/shortcuts.ui:158
 msgctxt "shortcut window"
@@ -4448,7 +4415,7 @@ msgstr "打开主页"
 #: data/resources/ui/shortcuts.ui:191
 msgctxt "shortcut window"
 msgid "Open Inbox"
-msgstr "打开收件箱"
+msgstr "打开收集箱"
 
 #: data/resources/ui/shortcuts.ui:198
 msgctxt "shortcut window"
@@ -4468,12 +4435,12 @@ msgstr "打开标签"
 #: data/resources/ui/shortcuts.ui:219
 msgctxt "shortcut window"
 msgid "Open Pinboard"
-msgstr "打开置顶板"
+msgstr "打开标记板"
 
 #: data/resources/ui/shortcuts.ui:226
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
-msgstr "打开第N个项目"
+msgstr "打开第 N 个项目"
 
 #: data/resources/ui/shortcuts.ui:233
 msgctxt "shortcut window"
@@ -4485,17 +4452,49 @@ msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "打开上一个项目"
 
-#~ msgid "Load more"
-#~ msgstr "加载更多"
+#~ msgid "Support Planify Development"
+#~ msgstr "支持 Planify 开发"
 
-#~ msgid "completed tasks"
-#~ msgstr "已完成的任务"
+#~ msgid ""
+#~ "Help keep Planify free and open source! Your donations directly support "
+#~ "development, new features, and maintenance. Every contribution, no matter "
+#~ "the size, makes a difference."
+#~ msgstr ""
+#~ "帮助保持 Planify 免费和开源！您的捐赠直接支持开发、新功能和维护。无论金额"
+#~ "大小，每一份贡献都很重要。"
 
-#~ msgid "No more tasks"
-#~ msgstr "没有更多任务"
+#~ msgid "Patreon"
+#~ msgstr "Patreon"
 
-#~ msgid "tasks"
-#~ msgstr "任务"
+#~ msgid "Monthly recurring support"
+#~ msgstr "每月定期支持"
+
+#~ msgid "PayPal"
+#~ msgstr "PayPal"
+
+#~ msgid "One-time donation"
+#~ msgstr "一次性捐赠"
+
+#~ msgid "Liberapay"
+#~ msgstr "Liberapay"
+
+#~ msgid "Weekly recurring donations"
+#~ msgstr "每周定期捐赠"
+
+#~ msgid "Ko-fi"
+#~ msgstr "Ko-fi"
+
+#~ msgid "Buy me a coffee ☕"
+#~ msgstr "请我喝杯咖啡 ☕"
+
+#~ msgid "Choose Your Preferred Platform"
+#~ msgstr "选择您偏好的平台"
+
+#~ msgid "Thank you for your support! 🙏"
+#~ msgstr "感谢支持！🙏"
+
+#~ msgid "Your contribution helps keep Planify alive and growing."
+#~ msgstr "你的贡献将帮助 Planify 持续发展。"
 
 #~ msgid "Added at"
 #~ msgstr "添加于"
@@ -4521,22 +4520,22 @@ msgstr "打开上一个项目"
 #~ msgstr "使用 Adwaita 主题颜色"
 
 #~ msgid "Use the standard GNOME colors in light and dark mode"
-#~ msgstr "在亮色与暗色模式中使用标准 GNOME 颜色"
+#~ msgstr "在浅色与深色模式中使用 GNOME 标准颜色"
 
 #~ msgid "Light Style"
-#~ msgstr "浅色风格"
+#~ msgstr "浅色样式"
 
 #~ msgid "Clean light theme"
 #~ msgstr "简洁的浅色主题"
 
 #~ msgid "Dark Style"
-#~ msgstr "深色风格"
+#~ msgstr "深色样式"
 
 #~ msgid "Elegant dark theme"
 #~ msgstr "优雅的深色主题"
 
 #~ msgid "Dark Blue Style"
-#~ msgstr "深蓝风格"
+#~ msgstr "深蓝样式"
 
 #~ msgid "Professional blue theme"
 #~ msgstr "专业的蓝色主题"
@@ -4565,7 +4564,7 @@ msgstr "打开上一个项目"
 #~ msgstr "根据您的喜好自定义"
 
 #~ msgid "Adding to-do's from anywhere"
-#~ msgstr "从任何地方添加待办事项"
+#~ msgstr "随处添加任务"
 
 #~ msgid "Backup or migrate from Planner."
 #~ msgstr "备份或从 Planner 迁移。"
@@ -4588,6 +4587,15 @@ msgstr "打开上一个项目"
 #~ msgid "S"
 #~ msgstr "S"
 
+#~ msgid "Load more"
+#~ msgstr "加载更多"
+
+#~ msgid "completed tasks"
+#~ msgstr "已完成的任务"
+
+#~ msgid "No more tasks"
+#~ msgstr "没有更多任务"
+
 #~ msgid "Snooze for 10 minutes"
 #~ msgstr "暂停 10 分钟"
 
@@ -4596,6 +4604,9 @@ msgstr "打开上一个项目"
 
 #~ msgid "Snooze for 1 hour"
 #~ msgstr "暂停 1 小时"
+
+#~ msgid "tasks"
+#~ msgstr "任务"
 
 #~ msgid "Task uncompleted"
 #~ msgstr "任务已取消完成"
@@ -4619,13 +4630,13 @@ msgstr "打开上一个项目"
 #~ msgstr "无优先级"
 
 #~ msgid "Not pinned"
-#~ msgstr "未置顶"
+#~ msgstr "未标记"
 
 #~ msgid "Pin: Active"
-#~ msgstr "置顶：已激活"
+#~ msgstr "标记：已启用"
 
 #~ msgid "Pin: Inactive"
-#~ msgstr "置顶：未激活"
+#~ msgstr "标记：已禁用"
 
 #~ msgid "No parent"
 #~ msgstr "无父任务"
@@ -4633,7 +4644,15 @@ msgstr "打开上一个项目"
 #, c-format
 #~ msgid "Task moved to %s"
 #~ msgid_plural "%d tasks moved to %s"
-#~ msgstr[0] "任务已移动到%s"
+#~ msgstr[0] "%d 个任务已移至 %s"
+
+#~ msgid "Client Certificate (mTLS)"
+#~ msgstr "客户端证书 (mTLS)"
+
+#~ msgid ""
+#~ "Use a client certificate to authenticate with servers that require mutual "
+#~ "TLS"
+#~ msgstr "请使用客户端证书向要求 mutual TLS 的服务器认证"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%Y年%m月%d日 %a"

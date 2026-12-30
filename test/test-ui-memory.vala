@@ -890,6 +890,7 @@ namespace PlanifyUITests {
         Test.add_func ("/ui/memory/open_row_survives_sorting_and_scrolling", test_open_row_survives_sorting_and_scrolling);
         Test.add_func ("/ui/memory/cancel_project_loading", test_cancel_project_loading);
         Test.add_func ("/ui/memory/navigation_keeps_previous_and_releases_older_page", test_navigation_keeps_previous_and_releases_older_page);
+        PlanifyTaskUtilsTests.register ();
         return Test.run ();
     }
 }
