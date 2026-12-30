@@ -1061,7 +1061,7 @@ public class MainWindow : Adw.ApplicationWindow {
         dialog.add_link (_("Source Code"), "https://github.com/alainm23/planify");
         dialog.add_link (_("Help Translate"), Constants.WEBLATE_URL);
         dialog.add_link (_("Contributors"), "https://github.com/alainm23/planify/graphs/contributors");
-        dialog.add_link (_("Support Planify"), "https://useplanify.com/donate");
+        dialog.add_link (_("Support Planify"), Constants.DONATE_URL);
         dialog.debug_info = get_debug_info ();
         dialog.debug_info_filename = "planify-debug-info.txt";
 
