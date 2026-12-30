@@ -10,14 +10,13 @@ project(
 
 profile = get_option('profile')
 if profile == 'development'
-  find_program('git')
-  rev_txt = run_command('git','rev-parse','--short','HEAD').stdout().strip()
-  rev = '-@0@'.format(rev_txt)
+  git_rev = run_command('git', 'rev-parse', '--short', 'HEAD', check: false).stdout().strip()
+  display_version = meson.project_version() + (git_rev == '' ? '-devel' : '-' + git_rev)
   application_id = 'io.github.alainm23.planify.Devel'
   application_path = '/io/github/alainm23/planify/Devel'
   add_project_arguments(['--define=DEVELOPMENT'], language: 'vala')
 else
-  rev = ''
+  display_version = meson.project_version()
   application_id = 'io.github.alainm23.planify'
   application_path = '/io/github/alainm23/planify'
 endif
@@ -148,6 +147,7 @@ conf_data.set_quoted('APPLICATION_ID', application_id)
 conf_data.set_quoted('GETTEXT_PACKAGE', application_id)
 conf_data.set_quoted('GNOMELOCALEDIR', localedir)
 conf_data.set_quoted('VERSION', meson.project_version())
+conf_data.set_quoted('DISPLAY_VERSION', display_version)
 conf_data.set_quoted('LOCALEDIR', localedir)
 conf_data.set_quoted('PACKAGE_VERSION', meson.project_version())
 conf_data.set_quoted('PREFIX', prefix)
