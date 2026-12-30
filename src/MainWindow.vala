@@ -1038,7 +1038,9 @@ public class MainWindow : Adw.ApplicationWindow {
         Adw.AboutDialog dialog;
 
         if (Build.PROFILE == "development") {
-            dialog = new Adw.AboutDialog ();
+            dialog = new Adw.AboutDialog () {
+                version = Build.DISPLAY_VERSION
+            };
         } else {
             dialog = new Adw.AboutDialog.from_appdata (
                 "/io/github/alainm23/planify/" + Build.APPLICATION_ID + ".metainfo.xml.in.in", Build.VERSION
@@ -1067,7 +1069,7 @@ public class MainWindow : Adw.ApplicationWindow {
     }
 
     private string get_debug_info () {
-        return "Planify %s (%s)\n".printf (Build.VERSION, Build.PROFILE) +
+        return "Planify %s (%s)\n".printf (Build.DISPLAY_VERSION, Build.PROFILE) +
                "GTK %u.%u.%u\n".printf (Gtk.get_major_version (), Gtk.get_minor_version (), Gtk.get_micro_version ()) +
                "libadwaita %u.%u.%u\n".printf (Adw.get_major_version (), Adw.get_minor_version (), Adw.get_micro_version ()) +
                "GLib %u.%u.%u\n".printf (GLib.Version.major, GLib.Version.minor, GLib.Version.micro) +
