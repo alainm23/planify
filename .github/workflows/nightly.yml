@@ -31,7 +31,9 @@ jobs:
           mv /var/lib/flatpak.copy /var/lib/flatpak
 
       - name: Provide gpg2
-        run: command -v gpg2 || ln -s "$(command -v gpg)" /usr/local/bin/gpg2
+        run: |
+          GPG="$(command -v gpg)"
+          command -v gpg2 || ln -s "$GPG" "$(dirname "$GPG")/gpg2"
 
       - name: Setup GPG
         id: gpg
