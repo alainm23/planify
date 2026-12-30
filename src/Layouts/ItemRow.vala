@@ -658,8 +658,9 @@ public class Layouts.ItemRow : Layouts.ItemBase {
 
     private void update_content_description () {
         if (item.content != editor.title) {
+            string previous_content = item.content;
             item.content = editor.title;
-            item.item_type = item.content.has_prefix ("* ") ? ItemType.NOTE : ItemType.TASK;
+            item.update_item_type_from_content (previous_content);
             content_label.label = MarkdownProcessor.get_default ().markup_string (item.content);
             content_label.update_property (Gtk.AccessibleProperty.LABEL, item.content, -1);
             _verify_item_type ();
