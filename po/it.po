@@ -2879,7 +2879,8 @@ msgstr "Esegui in Background"
 
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
-msgstr "Tieni aperto Planify nell'area di notifica quando si chiude la finestra"
+msgstr ""
+"Tieni aperto Planify nell'area di notifica quando si chiude la finestra"
 
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
