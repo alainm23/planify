@@ -256,7 +256,7 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
             "navigate-symbolic", _("Discord"), _("Discuss and share your feedback"), Constants.DISCORD_URL
         ));
 
-        var version_label = new Gtk.Label ("Planify %s".printf (Build.VERSION)) {
+        var version_label = new Gtk.Label ("Planify %s".printf (Build.DISPLAY_VERSION)) {
             halign = CENTER,
             margin_top = 12,
             selectable = true,
