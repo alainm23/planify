@@ -169,12 +169,16 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
         var supporting_us_row = new Adw.ActionRow ();
         supporting_us_row.activatable = true;
         supporting_us_row.add_prefix (generate_icon ("heart-outline-thick-symbolic"));
-        supporting_us_row.add_suffix (generate_icon ("go-next-symbolic"));
+        supporting_us_row.add_suffix (generate_icon ("external-link-symbolic"));
         supporting_us_row.title = _("Donate");
         supporting_us_row.subtitle = _("Want to buy me a drink?");
 
         signal_map[supporting_us_row.activated.connect (() => {
-            push_subpage (build_page ("donate"));
+            try {
+                AppInfo.launch_default_for_uri (Constants.DONATE_URL, null);
+            } catch (Error e) {
+                warning ("%s\n", e.message);
+            }
         })] = supporting_us_row;
 
         var issue_row = new Adw.ActionRow ();
@@ -400,9 +404,6 @@ public class Dialogs.Preferences.PreferencesWindow : Adw.PreferencesDialog {
                 break;
             case "quick-add":
                 page_map[page] = new Dialogs.Preferences.Pages.QuickAdd (this);
-                break;
-            case "donate":
-                page_map[page] = new Dialogs.Preferences.Pages.Donate (this);
                 break;
             default:
                 warning ("The page %s does not exist\n", page);
