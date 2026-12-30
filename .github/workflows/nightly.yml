@@ -19,10 +19,16 @@ jobs:
     if: github.repository == 'alainm23/planify'
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/andyholmes/flatter/gnome:50
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
       options: --privileged
     steps:
       - uses: actions/checkout@v7
+
+      - name: Work around overlayfs EXDEV in the flatpak install
+        run: |
+          cp -a /var/lib/flatpak /var/lib/flatpak.copy
+          rm -rf /var/lib/flatpak
+          mv /var/lib/flatpak.copy /var/lib/flatpak
 
       - name: Setup GPG
         id: gpg
