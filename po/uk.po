@@ -737,7 +737,7 @@ msgstr "Це не можна скасувати"
 #: core/Objects/Section.vala:536 src/Dialogs/CompletedTasks.vala:175
 #: src/Views/Filter.vala:380 src/Views/Label/Labels.vala:232
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
-#: src/Layouts/ItemSidebarView.vala:617
+#: src/Layouts/ItemSidebarView.vala:617 src/Widgets/MultiSelectToolbar.vala:558
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -801,7 +801,8 @@ msgstr "Скасувати"
 #: core/Objects/Project.vala:928 src/Dialogs/CompletedTasks.vala:176
 #: src/Views/Filter.vala:381 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523 src/Layouts/ItemSidebarView.vala:617
-#: src/Layouts/ItemSidebarView.vala:618
+#: src/Layouts/ItemSidebarView.vala:618 src/Widgets/MultiSelectToolbar.vala:379
+#: src/Widgets/MultiSelectToolbar.vala:559
 msgid "Delete"
 msgstr "Видалити"
 
@@ -3100,6 +3101,7 @@ msgstr "Без дати"
 #: src/Widgets/MultiSelectToolbar.vala:106
 #: src/Widgets/MultiSelectToolbar.vala:108
 #: src/Widgets/MultiSelectToolbar.vala:109
+#: src/Widgets/MultiSelectToolbar.vala:110
 msgid "Done"
 msgstr "Готово"
 
@@ -5171,6 +5173,8 @@ msgstr "Вибрати дату"
 #: src/Layouts/ItemRow.vala:1423 src/Layouts/ItemSidebarView.vala:511
 #: src/Layouts/ItemSidebarView.vala:512 src/Widgets/TaskEditor.vala:442
 #: src/Layouts/ItemSidebarView.vala:509 src/Layouts/ItemSidebarView.vala:510
+#: src/Widgets/MultiSelectToolbar.vala:371
+#: src/Widgets/MultiSelectToolbar.vala:599
 msgid "Use as a Note"
 msgstr "Використати як нотатку"
 
@@ -5191,6 +5195,7 @@ msgstr "Використати як нотатку"
 #: src/Widgets/MultiSelectToolbar.vala:348
 #: src/Widgets/MultiSelectToolbar.vala:370 src/Widgets/TaskEditor.vala:450
 #: src/Layouts/ItemSidebarView.vala:511 src/Layouts/ItemSidebarView.vala:512
+#: src/Widgets/MultiSelectToolbar.vala:375
 msgid "Copy to Clipboard"
 msgstr "Копіювати в буфер обміну"
 
@@ -6516,6 +6521,7 @@ msgstr "Завершено"
 #: src/Widgets/MultiSelectToolbar.vala:74
 #: src/Widgets/MultiSelectToolbar.vala:80
 #: src/Widgets/MultiSelectToolbar.vala:82
+#: src/Widgets/MultiSelectToolbar.vala:83
 msgid "Move to Project"
 msgstr "Перемістити до проєкту"
 
@@ -6529,6 +6535,7 @@ msgstr "Перемістити до проєкту"
 #: src/Widgets/MultiSelectToolbar.vala:345
 #: src/Widgets/MultiSelectToolbar.vala:346
 #: src/Widgets/MultiSelectToolbar.vala:368
+#: src/Widgets/MultiSelectToolbar.vala:369
 msgid "Mark as Completed"
 msgstr "Позначити як завершене"
 
@@ -6541,6 +6548,7 @@ msgstr "Позначити як завершене"
 #: src/Widgets/MultiSelectToolbar.vala:385
 #: src/Widgets/MultiSelectToolbar.vala:386
 #: src/Widgets/MultiSelectToolbar.vala:408
+#: src/Widgets/MultiSelectToolbar.vala:419
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
@@ -6557,6 +6565,7 @@ msgstr[1] "%d завдань скопійовано"
 #: src/Widgets/MultiSelectToolbar.vala:445
 #: src/Widgets/MultiSelectToolbar.vala:446
 #: src/Widgets/MultiSelectToolbar.vala:503
+#: src/Widgets/MultiSelectToolbar.vala:539
 msgid "Delete To-Do"
 msgstr "Видалити завдання"
 
@@ -6570,6 +6579,7 @@ msgstr "Видалити завдання"
 #: src/Widgets/MultiSelectToolbar.vala:446
 #: src/Widgets/MultiSelectToolbar.vala:447
 #: src/Widgets/MultiSelectToolbar.vala:504
+#: src/Widgets/MultiSelectToolbar.vala:540
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ви впевнені, що хочете видалити це завдання?"
 
@@ -6584,6 +6594,7 @@ msgstr "Ви впевнені, що хочете видалити це завд�
 #: src/Widgets/MultiSelectToolbar.vala:449
 #: src/Widgets/MultiSelectToolbar.vala:450
 #: src/Widgets/MultiSelectToolbar.vala:507
+#: src/Widgets/MultiSelectToolbar.vala:543
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
@@ -6600,6 +6611,7 @@ msgstr[1] "Видалити %d завдань"
 #: src/Widgets/MultiSelectToolbar.vala:455
 #: src/Widgets/MultiSelectToolbar.vala:456
 #: src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:549
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
@@ -6725,6 +6737,7 @@ msgstr "Створити новий розділ в проєкті"
 #: data/resources/ui/shortcuts.ui:45 data/resources/ui/shortcuts.ui:51
 #: data/resources/ui/shortcuts.ui:93 data/resources/ui/shortcuts.ui:99
 #: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Пошук"
@@ -6732,6 +6745,7 @@ msgstr "Пошук"
 #: data/resources/ui/shortcuts.ui:49 data/resources/ui/shortcuts.ui:55
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:103
 #: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:133
+#: data/resources/ui/shortcuts.ui:139
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Швидкий пошук"
@@ -6739,6 +6753,7 @@ msgstr "Швидкий пошук"
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:105 data/resources/ui/shortcuts.ui:111
 #: data/resources/ui/shortcuts.ui:117 data/resources/ui/shortcuts.ui:141
+#: data/resources/ui/shortcuts.ui:147
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Керування вікнами"
@@ -6746,6 +6761,7 @@ msgstr "Керування вікнами"
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:109 data/resources/ui/shortcuts.ui:115
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:145
+#: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Вийти"
@@ -6753,7 +6769,7 @@ msgstr "Вийти"
 #: data/resources/ui/shortcuts.ui:68 data/resources/ui/shortcuts.ui:74
 #: data/resources/ui/shortcuts.ui:116 data/resources/ui/shortcuts.ui:122
 #: data/resources/ui/shortcuts.ui:128 data/resources/ui/shortcuts.ui:134
-#: data/resources/ui/shortcuts.ui:158
+#: data/resources/ui/shortcuts.ui:158 data/resources/ui/shortcuts.ui:164
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Налаштування"
@@ -6761,7 +6777,7 @@ msgstr "Налаштування"
 #: data/resources/ui/shortcuts.ui:75 data/resources/ui/shortcuts.ui:81
 #: data/resources/ui/shortcuts.ui:123 data/resources/ui/shortcuts.ui:129
 #: data/resources/ui/shortcuts.ui:135 data/resources/ui/shortcuts.ui:141
-#: data/resources/ui/shortcuts.ui:165
+#: data/resources/ui/shortcuts.ui:165 data/resources/ui/shortcuts.ui:171
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Бічна панель"
@@ -6769,7 +6785,7 @@ msgstr "Бічна панель"
 #: data/resources/ui/shortcuts.ui:82 data/resources/ui/shortcuts.ui:88
 #: data/resources/ui/shortcuts.ui:130 data/resources/ui/shortcuts.ui:136
 #: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
-#: data/resources/ui/shortcuts.ui:172
+#: data/resources/ui/shortcuts.ui:172 data/resources/ui/shortcuts.ui:178
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Клавіатурні скорочення"
@@ -6777,7 +6793,7 @@ msgstr "Клавіатурні скорочення"
 #: data/resources/ui/shortcuts.ui:90 data/resources/ui/shortcuts.ui:96
 #: data/resources/ui/shortcuts.ui:138 data/resources/ui/shortcuts.ui:144
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
-#: data/resources/ui/shortcuts.ui:180
+#: data/resources/ui/shortcuts.ui:180 data/resources/ui/shortcuts.ui:186
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Навігація"
@@ -6785,7 +6801,7 @@ msgstr "Навігація"
 #: data/resources/ui/shortcuts.ui:94 data/resources/ui/shortcuts.ui:100
 #: data/resources/ui/shortcuts.ui:142 data/resources/ui/shortcuts.ui:148
 #: data/resources/ui/shortcuts.ui:154 data/resources/ui/shortcuts.ui:160
-#: data/resources/ui/shortcuts.ui:184
+#: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Відкрити домашню сторінку"
@@ -6793,7 +6809,7 @@ msgstr "Відкрити домашню сторінку"
 #: data/resources/ui/shortcuts.ui:101 data/resources/ui/shortcuts.ui:107
 #: data/resources/ui/shortcuts.ui:149 data/resources/ui/shortcuts.ui:155
 #: data/resources/ui/shortcuts.ui:161 data/resources/ui/shortcuts.ui:167
-#: data/resources/ui/shortcuts.ui:191
+#: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Відкрити «Вхідні»"
@@ -6801,7 +6817,7 @@ msgstr "Відкрити «Вхідні»"
 #: data/resources/ui/shortcuts.ui:108 data/resources/ui/shortcuts.ui:114
 #: data/resources/ui/shortcuts.ui:156 data/resources/ui/shortcuts.ui:162
 #: data/resources/ui/shortcuts.ui:168 data/resources/ui/shortcuts.ui:174
-#: data/resources/ui/shortcuts.ui:198
+#: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Відкрити «Сьогодні»"
@@ -6809,7 +6825,7 @@ msgstr "Відкрити «Сьогодні»"
 #: data/resources/ui/shortcuts.ui:115 data/resources/ui/shortcuts.ui:121
 #: data/resources/ui/shortcuts.ui:163 data/resources/ui/shortcuts.ui:169
 #: data/resources/ui/shortcuts.ui:175 data/resources/ui/shortcuts.ui:181
-#: data/resources/ui/shortcuts.ui:205
+#: data/resources/ui/shortcuts.ui:205 data/resources/ui/shortcuts.ui:211
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Відкрити «Заплановані»"
@@ -6817,7 +6833,7 @@ msgstr "Відкрити «Заплановані»"
 #: data/resources/ui/shortcuts.ui:122 data/resources/ui/shortcuts.ui:128
 #: data/resources/ui/shortcuts.ui:170 data/resources/ui/shortcuts.ui:176
 #: data/resources/ui/shortcuts.ui:182 data/resources/ui/shortcuts.ui:188
-#: data/resources/ui/shortcuts.ui:212
+#: data/resources/ui/shortcuts.ui:212 data/resources/ui/shortcuts.ui:218
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Відкрити «Мітки»"
@@ -6825,7 +6841,7 @@ msgstr "Відкрити «Мітки»"
 #: data/resources/ui/shortcuts.ui:129 data/resources/ui/shortcuts.ui:135
 #: data/resources/ui/shortcuts.ui:177 data/resources/ui/shortcuts.ui:183
 #: data/resources/ui/shortcuts.ui:189 data/resources/ui/shortcuts.ui:195
-#: data/resources/ui/shortcuts.ui:219
+#: data/resources/ui/shortcuts.ui:219 data/resources/ui/shortcuts.ui:225
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Відкрити «Закріплені»"
@@ -6859,7 +6875,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:136 data/resources/ui/shortcuts.ui:142
 #: data/resources/ui/shortcuts.ui:184 data/resources/ui/shortcuts.ui:190
 #: data/resources/ui/shortcuts.ui:196 data/resources/ui/shortcuts.ui:202
-#: data/resources/ui/shortcuts.ui:226
+#: data/resources/ui/shortcuts.ui:226 data/resources/ui/shortcuts.ui:232
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
@@ -6867,7 +6883,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:143 data/resources/ui/shortcuts.ui:149
 #: data/resources/ui/shortcuts.ui:191 data/resources/ui/shortcuts.ui:197
 #: data/resources/ui/shortcuts.ui:203 data/resources/ui/shortcuts.ui:209
-#: data/resources/ui/shortcuts.ui:233
+#: data/resources/ui/shortcuts.ui:233 data/resources/ui/shortcuts.ui:239
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
@@ -6875,7 +6891,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:150 data/resources/ui/shortcuts.ui:156
 #: data/resources/ui/shortcuts.ui:198 data/resources/ui/shortcuts.ui:204
 #: data/resources/ui/shortcuts.ui:210 data/resources/ui/shortcuts.ui:216
-#: data/resources/ui/shortcuts.ui:240
+#: data/resources/ui/shortcuts.ui:240 data/resources/ui/shortcuts.ui:246
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
@@ -6938,6 +6954,7 @@ msgstr ""
 #: src/Layouts/TaskDrag.vala:187 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
 #: src/Layouts/ItemSidebarView.vala:595 src/Layouts/ItemSidebarView.vala:596
+#: src/Widgets/MultiSelectToolbar.vala:672
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -7007,6 +7024,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:588
 #: src/Widgets/MultiSelectToolbar.vala:589
 #: src/Widgets/MultiSelectToolbar.vala:642
+#: src/Widgets/MultiSelectToolbar.vala:680
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -7376,18 +7394,21 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
+#: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 #: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
+#: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
+#: data/resources/ui/shortcuts.ui:127
 msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
@@ -7398,7 +7419,7 @@ msgid "Undo the Last Delete"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
-#: data/resources/ui/shortcuts.ui:151
+#: data/resources/ui/shortcuts.ui:151 data/resources/ui/shortcuts.ui:157
 msgctxt "shortcut window"
 msgid "Close Window"
 msgstr ""
@@ -7648,6 +7669,7 @@ msgstr ""
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
 #: src/Views/Scheduled/ScheduledSection.vala:122
+#: src/Widgets/MultiSelectToolbar.vala:103
 msgid "More Actions"
 msgstr ""
 
@@ -7673,6 +7695,15 @@ msgstr ""
 
 #: src/MainWindow.vala:1061 src/MainWindow.vala:1063
 msgid "Contributors"
+msgstr ""
+
+#: src/Widgets/MultiSelectToolbar.vala:599
+msgid "Use as a Task"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:109
+msgctxt "shortcut window"
+msgid "Use as a Note or a Task"
 msgstr ""
 
 #~ msgid "You can sort your accounts by dragging and dropping"

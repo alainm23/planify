@@ -51,6 +51,9 @@ public class Views.ProjectShortcuts : GLib.Object {
         add_selection_shortcut (controller, "t", (view) => {
             view.multiselect_toolbar.schedule_selected_today ();
         });
+        add_selection_shortcut (controller, "n", (view) => {
+            view.multiselect_toolbar.toggle_selected_note ();
+        });
         add_selection_shortcut (controller, "1", (view) => {
             view.multiselect_toolbar.set_selected_priority (Constants.PRIORITY_1);
         });

@@ -399,7 +399,7 @@ msgstr "Това не може да бъде върнато"
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:522
+#: src/Widgets/MultiSelectToolbar.vala:558
 msgid "Cancel"
 msgstr "Отказване"
 
@@ -411,8 +411,8 @@ msgstr "Отказване"
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
-#: src/Widgets/MultiSelectToolbar.vala:523
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:379
+#: src/Widgets/MultiSelectToolbar.vala:559
 msgid "Delete"
 msgstr "Изтриване"
 
@@ -1257,7 +1257,7 @@ msgstr "🏃‍♀️️Следващо"
 
 #: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:634
+#: src/Widgets/MultiSelectToolbar.vala:672
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -2014,7 +2014,7 @@ msgstr "Филтриране по"
 msgid "No Date"
 msgstr "Без дата"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:109
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:110
 msgid "Done"
 msgstr "Приключили, Готово"
 
@@ -3391,11 +3391,12 @@ msgstr ""
 msgid "Created: %s"
 msgstr ""
 
-#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/MultiSelectToolbar.vala:371
+#: src/Widgets/MultiSelectToolbar.vala:599 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Избиране на дата"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:375
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Копиране в буфера за обмен"
@@ -3951,7 +3952,7 @@ msgid "Reschedule"
 msgstr "Изместване"
 
 #: src/Views/Scheduled/ScheduledSection.vala:122
-#: src/Widgets/MultiSelectToolbar.vala:102
+#: src/Widgets/MultiSelectToolbar.vala:103
 msgid "More Actions"
 msgstr ""
 
@@ -4264,47 +4265,51 @@ msgstr "Добавяне на подзадача"
 msgid "No subtasks added yet. Get started!"
 msgstr "Все още няма добавени подзадачи. Започнете!"
 
-#: src/Widgets/MultiSelectToolbar.vala:82
+#: src/Widgets/MultiSelectToolbar.vala:83
 msgid "Move to Project"
 msgstr ""
 
-#: src/Widgets/MultiSelectToolbar.vala:368
+#: src/Widgets/MultiSelectToolbar.vala:369
 msgid "Mark as Completed"
 msgstr "Маркиране като завършено"
 
-#: src/Widgets/MultiSelectToolbar.vala:408
+#: src/Widgets/MultiSelectToolbar.vala:419
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Widgets/MultiSelectToolbar.vala:503
+#: src/Widgets/MultiSelectToolbar.vala:539
 msgid "Delete To-Do"
 msgstr "Премахване на задачата"
 
-#: src/Widgets/MultiSelectToolbar.vala:504
+#: src/Widgets/MultiSelectToolbar.vala:540
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Сигурни ли сте, че искате да премахнете задачата?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:507
+#: src/Widgets/MultiSelectToolbar.vala:543
 #, fuzzy, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "Премахване на %d задачи"
 msgstr[1] "Премахване на %d задачи"
 
-#: src/Widgets/MultiSelectToolbar.vala:513
+#: src/Widgets/MultiSelectToolbar.vala:549
 #, fuzzy, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "Сигурни ли сте, че искате да премахнете задачата?"
 msgstr[1] "Сигурни ли сте, че искате да премахнете задачата?"
 
+#: src/Widgets/MultiSelectToolbar.vala:599
+msgid "Use as a Task"
+msgstr ""
+
 # c-format
 # c-format
-#: src/Widgets/MultiSelectToolbar.vala:642
+#: src/Widgets/MultiSelectToolbar.vala:680
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
@@ -4487,105 +4492,110 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
-msgid "Set Priority"
+msgid "Use as a Note or a Task"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
-msgid "Delete"
+msgid "Set Priority"
 msgstr ""
 
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
+msgid "Delete"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:127
+msgctxt "shortcut window"
 msgid "Cancel Selection"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:129
+#: data/resources/ui/shortcuts.ui:135
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Търсене"
 
-#: data/resources/ui/shortcuts.ui:133
+#: data/resources/ui/shortcuts.ui:139
 msgctxt "shortcut window"
 msgid "Open Quick Find"
 msgstr "Отваряне на „Бързо Търсене“"
 
-#: data/resources/ui/shortcuts.ui:141
+#: data/resources/ui/shortcuts.ui:147
 msgctxt "shortcut window"
 msgid "Control Windows"
 msgstr "Управление на прозорци"
 
-#: data/resources/ui/shortcuts.ui:145
+#: data/resources/ui/shortcuts.ui:151
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Спиране на програмата"
 
-#: data/resources/ui/shortcuts.ui:151
+#: data/resources/ui/shortcuts.ui:157
 msgctxt "shortcut window"
 msgid "Close Window"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:158
+#: data/resources/ui/shortcuts.ui:164
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Отваряне на настройките"
 
-#: data/resources/ui/shortcuts.ui:165
+#: data/resources/ui/shortcuts.ui:171
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Превключване на страничната лента"
 
-#: data/resources/ui/shortcuts.ui:172
+#: data/resources/ui/shortcuts.ui:178
 msgctxt "shortcut window"
 msgid "Open Keyboard Shortcuts"
 msgstr "Отваряне на клавишните комбинации"
 
-#: data/resources/ui/shortcuts.ui:180
+#: data/resources/ui/shortcuts.ui:186
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Навигация"
 
-#: data/resources/ui/shortcuts.ui:184
+#: data/resources/ui/shortcuts.ui:190
 msgctxt "shortcut window"
 msgid "Open Homepage"
 msgstr "Отваряне на началната страница"
 
-#: data/resources/ui/shortcuts.ui:191
+#: data/resources/ui/shortcuts.ui:197
 msgctxt "shortcut window"
 msgid "Open Inbox"
 msgstr "Отваряне на „Входящи“"
 
-#: data/resources/ui/shortcuts.ui:198
+#: data/resources/ui/shortcuts.ui:204
 msgctxt "shortcut window"
 msgid "Open Today"
 msgstr "Отваряне на „Днес“"
 
-#: data/resources/ui/shortcuts.ui:205
+#: data/resources/ui/shortcuts.ui:211
 msgctxt "shortcut window"
 msgid "Open Scheduled"
 msgstr "Отваряне на „Насрочени“"
 
-#: data/resources/ui/shortcuts.ui:212
+#: data/resources/ui/shortcuts.ui:218
 msgctxt "shortcut window"
 msgid "Open Labels"
 msgstr "Отваряне на „Етикети“"
 
-#: data/resources/ui/shortcuts.ui:219
+#: data/resources/ui/shortcuts.ui:225
 msgctxt "shortcut window"
 msgid "Open Pinboard"
 msgstr "Отваряне на „Закачени“"
 
-#: data/resources/ui/shortcuts.ui:226
+#: data/resources/ui/shortcuts.ui:232
 msgctxt "shortcut window"
 msgid "Open the Nth Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:233
+#: data/resources/ui/shortcuts.ui:239
 msgctxt "shortcut window"
 msgid "Open Next Project"
 msgstr ""
 
-#: data/resources/ui/shortcuts.ui:240
+#: data/resources/ui/shortcuts.ui:246
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr ""
