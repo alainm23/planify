@@ -61,7 +61,7 @@
   <url type="donation">https://useplanify.com/donate</url>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <releases>
-    <release version="4.22.1" date="2026-10-13" urgency="medium">
+    <release version="4.22.1" date="2026-12-25" urgency="medium">
       <description translate="no">
         <p>Planify 4.22.1 fixes several Todoist sync issues, speeds up sorting tasks by name and keeps the window usable with large text.</p>
         <p>Improvements:</p>
