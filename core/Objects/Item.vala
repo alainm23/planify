@@ -91,6 +91,18 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public ItemType item_type { get; set; default = ItemType.TASK; }
+
+    public void update_item_type_from_content (string previous_content) {
+        bool had_prefix = previous_content.has_prefix ("* ");
+        bool has_prefix = content.has_prefix ("* ");
+
+        if (has_prefix && !had_prefix) {
+            item_type = ItemType.NOTE;
+        } else if (!has_prefix && had_prefix) {
+            item_type = ItemType.TASK;
+        }
+    }
+
     public string responsible_uid { get; set; default = ""; }
 
     public Objects.DueDate due { get; set; default = new Objects.DueDate (); }
