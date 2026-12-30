@@ -240,19 +240,19 @@ msgstr "label"
 msgid "Pinboard"
 msgstr "Papan sematan"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:152
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
 msgid "Priority 1: high"
 msgstr "Prioritas 1: tinggi"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:154
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
 msgid "Priority 2: medium"
 msgstr "Prioritas 2: sedang"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:156
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
 msgid "Priority 3: low"
 msgstr "Prioritas 3: rendah"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:158
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
 msgid "Priority 4: none"
 msgstr "Prioritas 4: tidak ada"
 
@@ -333,23 +333,23 @@ msgstr "tanpa label"
 msgid "unlabeled"
 msgstr "tanpa label"
 
-#: core/Objects/Item.vala:2050 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2062 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Tenggat:"
 
-#: core/Objects/Item.vala:2075
+#: core/Objects/Item.vala:2087
 msgid "Task copied to clipboard"
 msgstr "Tugas disalin ke papan klip"
 
-#: core/Objects/Item.vala:2092
+#: core/Objects/Item.vala:2104
 msgid "iCalendar Files"
 msgstr "File iCalendar"
 
-#: core/Objects/Item.vala:2108
+#: core/Objects/Item.vala:2120
 msgid "Task exported successfully"
 msgstr "Tugas berhasil diekspor"
 
-#: core/Objects/Item.vala:2568 core/Utils/Util.vala:937
+#: core/Objects/Item.vala:2580 core/Utils/Util.vala:937
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -366,7 +366,7 @@ msgstr "Hapus label %s"
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
-#: src/Layouts/ItemSidebarView.vala:613 src/Services/BackupManager.vala:286
+#: src/Layouts/ItemSidebarView.vala:614 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Ini tidak dapat dibatalkan"
 
@@ -383,7 +383,7 @@ msgstr "Ini tidak dapat dibatalkan"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:439
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
-#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:616
+#: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:617
 #: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
@@ -398,7 +398,7 @@ msgstr "Batal"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
-#: src/Layouts/ItemSidebarView.vala:617 src/Services/BackupManager.vala:290
+#: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:374
 #: src/Widgets/MultiSelectToolbar.vala:523
@@ -1232,7 +1232,7 @@ msgstr "🏡️Rumah"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Tindak Lanjut"
 
-#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:595
+#: core/Utils/Util.vala:857 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:634
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1993,7 +1993,7 @@ msgstr "Selesai"
 msgid "Next Week"
 msgstr "Minggu Depan"
 
-#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:519
+#: src/Dialogs/ItemChangeHistory.vala:41 src/Layouts/ItemSidebarView.vala:520
 #: src/Widgets/TaskEditor.vala:482
 msgid "Change History"
 msgstr "Riwayat Perubahan"
@@ -3248,7 +3248,7 @@ msgid "Project added successfully!"
 msgstr "Proyek berhasil ditambahkan!"
 
 #: src/Dialogs/ProjectPicker.vala:67 src/Dialogs/ProjectPicker.vala:76
-#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:513
+#: src/Dialogs/ProjectPicker.vala:95 src/Layouts/ItemSidebarView.vala:514
 #: src/Widgets/TaskEditor.vala:465 src/Widgets/TaskMenu.vala:83
 msgid "Move"
 msgstr "Pindahkan"
@@ -3322,12 +3322,12 @@ msgstr "Batalkan"
 msgid "Unpin"
 msgstr "Lepas sematan"
 
-#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:691
+#: src/Layouts/ItemBoard.vala:447 src/Layouts/ItemSidebarView.vala:692
 #, c-format
 msgid "Completed. Next occurrence: %s"
 msgstr "Selesai. Kemunculan berikutnya: %s"
 
-#: src/Layouts/ItemRow.vala:830
+#: src/Layouts/ItemRow.vala:831
 #, c-format
 msgid "Task completed · Next: %s"
 msgstr ""
@@ -3352,42 +3352,42 @@ msgstr "Properti"
 msgid "Expand Description"
 msgstr "Perluas Deskripsi"
 
-#: src/Layouts/ItemSidebarView.vala:466 src/Widgets/TaskEditor.vala:484
+#: src/Layouts/ItemSidebarView.vala:467 src/Widgets/TaskEditor.vala:484
 #, c-format
 msgid "Updated: %s"
 msgstr "Diperbarui: %s"
 
-#: src/Layouts/ItemSidebarView.vala:468 src/Widgets/TaskEditor.vala:485
+#: src/Layouts/ItemSidebarView.vala:469 src/Widgets/TaskEditor.vala:485
 #, c-format
 msgid "Created: %s"
 msgstr "Dibuat: %s"
 
-#: src/Layouts/ItemSidebarView.vala:509 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Gunakan sebagai Catatan"
 
-#: src/Layouts/ItemSidebarView.vala:511 src/Widgets/MultiSelectToolbar.vala:370
+#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:370
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Salin ke Papan Klip"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Layouts/ProjectRow.vala:682
+#: src/Layouts/ItemSidebarView.vala:513 src/Layouts/ProjectRow.vala:682
 #: src/Layouts/SectionBoard.vala:275 src/Layouts/SectionRow.vala:164
 #: src/Views/Project/Project.vala:420 src/Widgets/TaskEditor.vala:453
 #: src/Widgets/TaskMenu.vala:95
 msgid "Duplicate"
 msgstr "Duplikasi"
 
-#: src/Layouts/ItemSidebarView.vala:514 src/Widgets/TaskEditor.vala:458
+#: src/Layouts/ItemSidebarView.vala:515 src/Widgets/TaskEditor.vala:458
 msgid "Export as .ics"
 msgstr "Ekspor sebagai .ics"
 
-#: src/Layouts/ItemSidebarView.vala:516 src/Widgets/TaskEditor.vala:476
+#: src/Layouts/ItemSidebarView.vala:517 src/Widgets/TaskEditor.vala:476
 #: src/Widgets/TaskMenu.vala:100
 msgid "Delete Task"
 msgstr "Hapus Tugas"
 
-#: src/Layouts/ItemSidebarView.vala:612
+#: src/Layouts/ItemSidebarView.vala:613
 msgid "Are you sure you want to delete?"
 msgstr "Apakah Anda yakin ingin menghapus?"
 
