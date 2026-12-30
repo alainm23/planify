@@ -35,7 +35,6 @@ jobs:
         with:
           bundle: planify.Devel.flatpak
           manifest-path: build-aux/io.github.alainm23.planify.Devel.json
-          # Keyed by the manifest, not the commit, so the dependencies are reused until the manifest changes.
           cache-key: flatpak-builder-${{ hashFiles('build-aux/io.github.alainm23.planify.Devel.json') }}
 
   flatpak-flag-matrix:
