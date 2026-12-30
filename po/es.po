@@ -2278,7 +2278,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr "Tus tareas se guardan en este dispositivo y en tu cuenta de Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "Política de privacidad"
 
@@ -2681,69 +2681,6 @@ msgstr "Mostrar Eventos del Calendario"
 msgid "Display events from your calendars in Planify"
 msgstr "Mostrar eventos de tus calendarios en Planify"
 
-#: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:173
-msgid "Donate"
-msgstr "Donar"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:52
-msgid "Support Planify Development"
-msgstr "Apoyar el desarrollo de Planify"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:57
-msgid ""
-"Help keep Planify free and open source! Your donations directly support "
-"development, new features, and maintenance. Every contribution, no matter "
-"the size, makes a difference."
-msgstr ""
-"¡Ayuda a mantener Planify gratuito y de código abierto! Tus donaciones "
-"apoyan directamente el desarrollo, las nuevas funciones y el mantenimiento. "
-"Cada contribución, sin importar su cuantía, marca la diferencia."
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:73
-msgid "Patreon"
-msgstr "Patreon"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:74
-msgid "Monthly recurring support"
-msgstr "Soporte mensual recurrente"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:87
-msgid "PayPal"
-msgstr "PayPal"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:88
-msgid "One-time donation"
-msgstr "Donación única"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:101
-msgid "Liberapay"
-msgstr "Liberapay"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:102
-msgid "Weekly recurring donations"
-msgstr "Donaciones semanales recurrentes"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:115
-msgid "Ko-fi"
-msgstr "Ko-fi"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:116
-msgid "Buy me a coffee ☕"
-msgstr "Comprame un café ☕"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:127
-msgid "Choose Your Preferred Platform"
-msgstr "Elige tu plataforma favorita"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:141
-msgid "Thank you for your support! 🙏"
-msgstr "Gracias por tu apoyo! 🙏"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:148
-msgid "Your contribution helps keep Planify alive and growing."
-msgstr "Tu contribución ayuda a mantener vivo y en crecimiento a Planify."
-
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
@@ -3075,81 +3012,85 @@ msgstr "Crear proyecto tutorial"
 msgid "Learn the app step by step with a short tutorial project"
 msgstr "Aprende a usar la app paso a paso con un breve proyecto tutorial"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
+msgid "Donate"
+msgstr "Donar"
+
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "¿Quieres invitarme una bebida?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "Reportar un problema o solicitar una función"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "Comparte errores o ideas en GitHub"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "Involúcrate"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "Privacidad"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "No tenemos nada tuyo"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "Borrar datos de la app"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "Contáctanos"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "Solicita una función o pregúntanos lo que quieras"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "Comparte un poco de amor"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "Escríbenos en Twitter"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "Habla con nosotros y comparte tu opinión"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "Se creó un proyecto tutorial"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "¿Borrar todos los datos?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr ""
 "Se borrarán todas tus listas, tareas y recordatorios de forma irreversible"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr "Sincroniza tus servicios de tareas favoritos"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
@@ -4678,6 +4619,52 @@ msgstr "Abrir Proyecto Siguiente"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "Abrir Proyecto Anterior"
+
+#~ msgid "Support Planify Development"
+#~ msgstr "Apoyar el desarrollo de Planify"
+
+#~ msgid ""
+#~ "Help keep Planify free and open source! Your donations directly support "
+#~ "development, new features, and maintenance. Every contribution, no matter "
+#~ "the size, makes a difference."
+#~ msgstr ""
+#~ "¡Ayuda a mantener Planify gratuito y de código abierto! Tus donaciones "
+#~ "apoyan directamente el desarrollo, las nuevas funciones y el "
+#~ "mantenimiento. Cada contribución, sin importar su cuantía, marca la "
+#~ "diferencia."
+
+#~ msgid "Patreon"
+#~ msgstr "Patreon"
+
+#~ msgid "Monthly recurring support"
+#~ msgstr "Soporte mensual recurrente"
+
+#~ msgid "PayPal"
+#~ msgstr "PayPal"
+
+#~ msgid "One-time donation"
+#~ msgstr "Donación única"
+
+#~ msgid "Liberapay"
+#~ msgstr "Liberapay"
+
+#~ msgid "Weekly recurring donations"
+#~ msgstr "Donaciones semanales recurrentes"
+
+#~ msgid "Ko-fi"
+#~ msgstr "Ko-fi"
+
+#~ msgid "Buy me a coffee ☕"
+#~ msgstr "Comprame un café ☕"
+
+#~ msgid "Choose Your Preferred Platform"
+#~ msgstr "Elige tu plataforma favorita"
+
+#~ msgid "Thank you for your support! 🙏"
+#~ msgstr "Gracias por tu apoyo! 🙏"
+
+#~ msgid "Your contribution helps keep Planify alive and growing."
+#~ msgstr "Tu contribución ayuda a mantener vivo y en crecimiento a Planify."
 
 #~ msgid "Added at"
 #~ msgstr "Agregada el"

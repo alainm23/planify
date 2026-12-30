@@ -2170,7 +2170,7 @@ msgid "Your tasks are stored on this device and in your Google account."
 msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
-#: src/Dialogs/Preferences/PreferencesWindow.vala:226
+#: src/Dialogs/Preferences/PreferencesWindow.vala:230
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
 
@@ -2561,69 +2561,6 @@ msgstr "カレンダーの予定を表示"
 msgid "Display events from your calendars in Planify"
 msgstr "カレンダーの予定を Planify に表示します"
 
-#: src/Dialogs/Preferences/Pages/Donate.vala:26
-#: src/Dialogs/Preferences/PreferencesWindow.vala:173
-msgid "Donate"
-msgstr "寄付"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:52
-msgid "Support Planify Development"
-msgstr "Planify の開発を支援"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:57
-msgid ""
-"Help keep Planify free and open source! Your donations directly support "
-"development, new features, and maintenance. Every contribution, no matter "
-"the size, makes a difference."
-msgstr ""
-"Planify が無料かつオープンソースであり続けるために、ご協力をお願いいたしま"
-"す。皆様からの寄付は、開発や新機能の追加、そしてメンテナンスを直接支える力と"
-"なります。金額の大小にかかわらず、どのようなご支援も大きな助けとなります。"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:73
-msgid "Patreon"
-msgstr "Patreon"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:74
-msgid "Monthly recurring support"
-msgstr "毎月の継続的なご支援"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:87
-msgid "PayPal"
-msgstr "PayPal"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:88
-msgid "One-time donation"
-msgstr "単発寄付"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:101
-msgid "Liberapay"
-msgstr "Liberapay"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:102
-msgid "Weekly recurring donations"
-msgstr "毎週の継続的なご支援"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:115
-msgid "Ko-fi"
-msgstr "Ko-fi"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:116
-msgid "Buy me a coffee ☕"
-msgstr "コーヒーをご馳走してください ☕"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:127
-msgid "Choose Your Preferred Platform"
-msgstr "お好みのプラットフォームを選択してください"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:141
-msgid "Thank you for your support! 🙏"
-msgstr "ご支援いただきありがとうございます! 🙏"
-
-#: src/Dialogs/Preferences/Pages/Donate.vala:148
-msgid "Your contribution helps keep Planify alive and growing."
-msgstr "皆様のご支援が、Planify の持続と成長を支えています。"
-
 #: src/Dialogs/Preferences/Pages/General.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:87
 msgid "General"
@@ -2951,80 +2888,84 @@ msgstr ""
 "簡単なチュートリアルプロジェクトを使って、アプリの操作方法を段階的に学びま"
 "しょう"
 
+#: src/Dialogs/Preferences/PreferencesWindow.vala:173
+msgid "Donate"
+msgstr "寄付"
+
 #: src/Dialogs/Preferences/PreferencesWindow.vala:174
 msgid "Want to buy me a drink?"
 msgstr "飲み物をご馳走してくださいませんか?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:184
+#: src/Dialogs/Preferences/PreferencesWindow.vala:188
 msgid "Report Issue or Request Feature"
 msgstr "不具合の報告/追加機能のリクエスト"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:185
+#: src/Dialogs/Preferences/PreferencesWindow.vala:189
 msgid "Share bugs or ideas on GitHub"
 msgstr "バグやアイデアを GitHub で共有しましょう"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:211
+#: src/Dialogs/Preferences/PreferencesWindow.vala:215
 msgid "Get Involved"
 msgstr "開発に参加"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:220
+#: src/Dialogs/Preferences/PreferencesWindow.vala:224
 msgid "Privacy"
 msgstr "プライバシー"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:227
+#: src/Dialogs/Preferences/PreferencesWindow.vala:231
 msgid "We have nothing on you"
 msgstr "あなたに関する情報は一切収集しません"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:232
+#: src/Dialogs/Preferences/PreferencesWindow.vala:236
 msgid "Delete App Data"
 msgstr "アプリのデータを削除"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Contact Us"
 msgstr "メール"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:246
+#: src/Dialogs/Preferences/PreferencesWindow.vala:250
 msgid "Request a feature or ask us anything"
 msgstr "追加機能のリクエストなど、何でもお問い合わせください"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:250
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:254
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Share some love"
 msgstr "好意的な意見をぜひ共有してください"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:253
+#: src/Dialogs/Preferences/PreferencesWindow.vala:257
 msgid "Tweet Us"
 msgstr "ポストする"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discord"
 msgstr "Discord"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:256
+#: src/Dialogs/Preferences/PreferencesWindow.vala:260
 msgid "Discuss and share your feedback"
 msgstr "議論したりフィードバックを共有したりしましょう"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:274
+#: src/Dialogs/Preferences/PreferencesWindow.vala:278
 msgid "A tutorial project has been created"
 msgstr "チュートリアルプロジェクトを作成しました"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:290
+#: src/Dialogs/Preferences/PreferencesWindow.vala:294
 msgid "Delete All Data?"
 msgstr "すべてのデータを削除しますか?"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:291
+#: src/Dialogs/Preferences/PreferencesWindow.vala:295
 msgid "Deletes all your lists, tasks, and reminders irreversibly"
 msgstr "すべてのリスト、タスク、リマインダーを完全に削除します"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:325
+#: src/Dialogs/Preferences/PreferencesWindow.vala:329
 msgid "Sync your favorite to-do providers"
 msgstr "お使いの ToDo 管理サービスと同期します"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:327
+#: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
@@ -4509,6 +4450,52 @@ msgstr "次のプロジェクトを開く"
 msgctxt "shortcut window"
 msgid "Open Previous Project"
 msgstr "前のプロジェクトを開く"
+
+#~ msgid "Support Planify Development"
+#~ msgstr "Planify の開発を支援"
+
+#~ msgid ""
+#~ "Help keep Planify free and open source! Your donations directly support "
+#~ "development, new features, and maintenance. Every contribution, no matter "
+#~ "the size, makes a difference."
+#~ msgstr ""
+#~ "Planify が無料かつオープンソースであり続けるために、ご協力をお願いいたしま"
+#~ "す。皆様からの寄付は、開発や新機能の追加、そしてメンテナンスを直接支える力"
+#~ "となります。金額の大小にかかわらず、どのようなご支援も大きな助けとなりま"
+#~ "す。"
+
+#~ msgid "Patreon"
+#~ msgstr "Patreon"
+
+#~ msgid "Monthly recurring support"
+#~ msgstr "毎月の継続的なご支援"
+
+#~ msgid "PayPal"
+#~ msgstr "PayPal"
+
+#~ msgid "One-time donation"
+#~ msgstr "単発寄付"
+
+#~ msgid "Liberapay"
+#~ msgstr "Liberapay"
+
+#~ msgid "Weekly recurring donations"
+#~ msgstr "毎週の継続的なご支援"
+
+#~ msgid "Ko-fi"
+#~ msgstr "Ko-fi"
+
+#~ msgid "Buy me a coffee ☕"
+#~ msgstr "コーヒーをご馳走してください ☕"
+
+#~ msgid "Choose Your Preferred Platform"
+#~ msgstr "お好みのプラットフォームを選択してください"
+
+#~ msgid "Thank you for your support! 🙏"
+#~ msgstr "ご支援いただきありがとうございます! 🙏"
+
+#~ msgid "Your contribution helps keep Planify alive and growing."
+#~ msgstr "皆様のご支援が、Planify の持続と成長を支えています。"
 
 #~ msgid "Added at"
 #~ msgstr "追加日時"
