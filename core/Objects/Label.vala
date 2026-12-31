@@ -215,6 +215,23 @@ public class Objects.Label : Objects.BaseObject {
         return generator.to_data (null);
     }
 
+    public async void update_favorite (bool favorite) {
+        bool old_favorite = is_favorite;
+        is_favorite = favorite;
+        Services.Store.instance ().update_label (this);
+
+        if (source_type != SourceType.TODOIST) {
+            return;
+        }
+
+        var response = yield Services.Todoist.get_default ().update (this);
+        if (!response.status) {
+            is_favorite = old_favorite;
+            Services.Store.instance ().update_label (this);
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+        }
+    }
+
     public async void delete_label (Gtk.Window window) {
         var dialog = new Adw.AlertDialog (
             _("Delete Label %s").printf (name),

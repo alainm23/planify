@@ -1210,7 +1210,7 @@ public class Layouts.QuickAddCore : Adw.Bin {
                 deadline_button_detail.reveal_content = item.has_deadline;
             } else {
                 deadline_button.datetime = null;
-                deadline_button.reveal_content = false;
+                deadline_button.reveal_content = true;
                 deadline_button_detail.datetime = null;
                 deadline_button_detail.reveal_content = false;
             }
