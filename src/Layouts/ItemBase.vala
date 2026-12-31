@@ -381,8 +381,22 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         dialog.present (this);
     }
 
+    unowned Widgets.SelectionView? _selection_view = null;
+    public unowned Widgets.SelectionView? selection_view {
+        get {
+            return _selection_view;
+        }
+
+        set {
+            _selection_view = value;
+            if (select_revealer.reveal_child && !can_be_selected ()) {
+                set_selecting (false);
+            }
+        }
+    }
+
     private bool can_be_selected () {
-        return !today_order || Utils.TaskUtils.is_in_today_order (item);
+        return selection_view == null || selection_view.can_select_item (item);
     }
 
     protected virtual void set_selecting (bool selecting) {
@@ -485,9 +499,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             return;
         }
 
-        var today = today_order ? get_ancestor (typeof (Views.Today)) as Views.Today : null;
-        if (today != null) {
-            today.start_multi_select ();
+        if (selection_view != null) {
+            selection_view.selection.start ();
             toggle_selected ();
             return;
         }

@@ -75,6 +75,7 @@ sources = files(
   'Widgets/TaskHeader.vala',
   'Widgets/TaskMenu.vala',
   'Widgets/TaskPage.vala',
+  'Widgets/TaskSelection.vala',
   'Widgets/LabelsFlow.vala',
   'Widgets/LabelsSummary.vala',
   'Widgets/ScrolledWindow.vala',

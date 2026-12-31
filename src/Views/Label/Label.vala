@@ -19,7 +19,7 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-public class Views.Label : Adw.Bin {
+public class Views.Label : Adw.Bin, Widgets.SelectionView {
     private Layouts.HeaderBar headerbar;
     private Gtk.Image title_icon;
     private Gtk.Label title_label;
@@ -28,12 +28,18 @@ public class Views.Label : Adw.Bin {
     private Gtk.Revealer indicator_revealer;
     private Widgets.FilterFlowBox filters_flowbox;
 
-    // Shared by every label, as one view instance is reused for each.
     private Layouts.ItemSortFilter sort_filter;
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     private bool filtered_out = false;
+
+    private Widgets.TaskSelection _selection;
+    public Widgets.TaskSelection selection {
+        get {
+            return _selection;
+        }
+    }
 
     Objects.Label _label;
     public Objects.Label label {
@@ -42,9 +48,17 @@ public class Views.Label : Adw.Bin {
         }
 
         set {
+            selection.stop ();
             _label = value;
+            selection.toolbar.labels_source = value.source;
             update_request ();
             page.refresh_from_top ();
+        }
+    }
+
+    public bool show_back {
+        set {
+            headerbar.back_revealer = value;
         }
     }
 
@@ -53,13 +67,19 @@ public class Views.Label : Adw.Bin {
     }
 
     construct {
-        sort_filter = new Layouts.ItemSortFilter (Objects.Filters.Labels.get_default (), "label");
+        sort_filter = new Layouts.ItemSortFilter (Objects.Filters.Labels.get_default (), "label", false);
+
+        var popover = sort_filter.build_popover ();
+        var select_item = new Widgets.ContextMenu.MenuItem (_("Select"), "list-large-symbolic");
+        var menu_box = (Gtk.Box) popover.child;
+        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
+        menu_box.append (select_item);
 
         var view_setting_button = new Gtk.MenuButton () {
             valign = Gtk.Align.CENTER,
             halign = Gtk.Align.CENTER,
             margin_end = 12,
-            popover = sort_filter.build_popover (),
+            popover = popover,
             icon_name = "view-sort-descending-rtl-symbolic",
             css_classes = { "flat" },
             tooltip_text = _("View Option Menu")
@@ -108,7 +128,8 @@ public class Views.Label : Adw.Bin {
 
         tasks = new Models.TaskList (fill_tasks);
         page = new Widgets.TaskPage (tasks, false) {
-            drag_enabled = false
+            drag_enabled = false,
+            selection_view = this
         };
         page.header.append (title_box);
         page.header.append (filters_flowbox);
@@ -127,7 +148,19 @@ public class Views.Label : Adw.Bin {
         toolbar_view.add_top_bar (headerbar);
         toolbar_view.content = content_overlay;
 
+        _selection = new Widgets.TaskSelection (this, tasks, new Widgets.MultiSelectToolbar.across_projects ());
+        selection.attach (toolbar_view);
+
         child = toolbar_view;
+
+        signal_map[select_item.clicked.connect (() => {
+            popover.popdown ();
+            selection.start ();
+        })] = select_item;
+
+        signal_map[popover.show.connect (() => {
+            select_item.visible = !Services.EventBus.get_default ().multi_select_active_elsewhere (this);
+        })] = popover;
 
         signal_map[tasks.refreshed.connect (update_placeholder)] = tasks;
 
@@ -212,13 +245,6 @@ public class Views.Label : Adw.Bin {
         Util.get_default ().set_widget_color (Util.get_default ().get_color (label.color), title_icon);
     }
 
-    // False in a label's own window, where there is no list to go back to.
-    public bool show_back {
-        set {
-            headerbar.back_revealer = value;
-        }
-    }
-
     public void prepare_new_item (string content = "") {
         var dialog = new Dialogs.QuickAdd ();
         dialog.update_content (content);
@@ -230,8 +256,13 @@ public class Views.Label : Adw.Bin {
         dialog.present (this);
     }
 
+    public bool can_select_item (Objects.Item item) {
+        return true;
+    }
+
     public void clean_up () {
         sort_filter.clean_up ();
+        selection.clean_up ();
         page.clean_up ();
 
         foreach (var entry in signal_map.entries) {

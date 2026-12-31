@@ -19,7 +19,7 @@
  * Authored by: Alain M. <alainmh23@gmail.com>
  */
 
-public class Views.Today : Adw.Bin {
+public class Views.Today : Adw.Bin, Widgets.SelectionView {
     private Layouts.HeaderBar headerbar;
     private Widgets.ScheduleButton reschedule_button;
     private Gtk.Label title_label;
@@ -39,10 +39,12 @@ public class Views.Today : Adw.Bin {
     private Widgets.ContextMenu.MenuCheckPicker priority_filter;
     private Widgets.ContextMenu.MenuCheckPicker assignment_filter;
     private Widgets.ContextMenu.MenuSwitch show_completed_item;
-    private Widgets.MultiSelectToolbar multiselect_toolbar;
-    private Adw.ToolbarView toolbar_view;
-    private bool selecting = false;
-    private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
+    private Widgets.TaskSelection _selection;
+    public Widgets.TaskSelection selection {
+        get {
+            return _selection;
+        }
+    }
 
     public GLib.DateTime date { get; set; default = new GLib.DateTime.now_local (); }
 
@@ -140,7 +142,8 @@ public class Views.Today : Adw.Bin {
 
         tasks = new Models.TaskList (fill_tasks);
         page = new Widgets.TaskPage (tasks, false) {
-            today_order = true
+            today_order = true,
+            selection_view = this
         };
         page.header.append (title_box);
         #if WITH_EVOLUTION
@@ -157,17 +160,15 @@ public class Views.Today : Adw.Bin {
         };
         content_overlay.add_overlay (magic_button);
 
-        multiselect_toolbar = new Widgets.MultiSelectToolbar.across_projects ();
-
-        toolbar_view = new Adw.ToolbarView () {
-            content = content_overlay,
-            reveal_bottom_bars = false
+        var toolbar_view = new Adw.ToolbarView () {
+            content = content_overlay
         };
         toolbar_view.add_top_bar (headerbar);
-        toolbar_view.add_bottom_bar (multiselect_toolbar);
+
+        _selection = new Widgets.TaskSelection (this, tasks, new Widgets.MultiSelectToolbar.across_projects ());
+        selection.attach (toolbar_view);
 
         child = toolbar_view;
-        add_controller (create_shortcuts ());
         update_today_label ();
         update_placeholder ();
 
@@ -181,24 +182,6 @@ public class Views.Today : Adw.Bin {
         })] = Services.EventBus.get_default ();
 
         signal_map[tasks.refreshed.connect (update_placeholder)] = tasks;
-
-        signal_map[multiselect_toolbar.closed.connect (() => {
-            set_multi_select (false);
-        })] = multiselect_toolbar;
-
-        signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
-            var item_row = row as Layouts.ItemBase;
-            if (item_row != null && item_row.task_row != null && row.is_ancestor (this)) {
-                selection_anchor.set (item_row.task_row);
-            }
-        })] = Services.EventBus.get_default ();
-
-        signal_map[Services.EventBus.get_default ().select_range.connect ((row) => {
-            var item_row = row as Layouts.ItemBase;
-            if (item_row != null && item_row.task_row != null && row.is_ancestor (this) && get_mapped ()) {
-                select_range_to (item_row.task_row);
-            }
-        })] = Services.EventBus.get_default ();
 
         signal_map[magic_button.clicked.connect (() => {
             prepare_new_item ();
@@ -352,95 +335,8 @@ public class Views.Today : Adw.Bin {
         list.add_tasks (shown);
     }
 
-    private static Gtk.ShortcutController create_shortcuts () {
-        var controller = new Gtk.ShortcutController () {
-            scope = Gtk.ShortcutScope.MANAGED,
-            propagation_phase = Gtk.PropagationPhase.CAPTURE
-        };
-
-        controller.add_shortcut (new Gtk.Shortcut (
-            Gtk.ShortcutTrigger.parse_string ("<Control>a"),
-            new Gtk.CallbackAction ((widget, args) => {
-                return ((Views.Today) widget).select_all ();
-            })
-        ));
-
-        return controller;
-    }
-
-    private bool select_all () {
-        var focus = (get_root () as Gtk.Window)?.get_focus ();
-        if (!get_mapped () || focus is Gtk.Editable || focus is Gtk.TextView ||
-            Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
-            return false;
-        }
-
-        var rows = new Gee.ArrayList<GLib.Object> ();
-        foreach (Models.TaskRow row in tasks.open_rows ()) {
-            if (Utils.TaskUtils.is_in_today_order (row.item)) {
-                rows.add (row);
-            }
-        }
-
-        if (rows.is_empty) {
-            return false;
-        }
-
-        start_multi_select ();
-        multiselect_toolbar.select_tasks (rows);
-        return true;
-    }
-
-    public void start_multi_select () {
-        var event_bus = Services.EventBus.get_default ();
-        if (selecting || event_bus.multi_select_active_elsewhere (this)) {
-            return;
-        }
-
-        event_bus.begin_multi_select_from (this);
-        set_multi_select (true);
-    }
-
-    private void set_multi_select (bool active) {
-        if (selecting == active) {
-            return;
-        }
-
-        selecting = active;
-        toolbar_view.reveal_bottom_bars = active;
-
-        var event_bus = Services.EventBus.get_default ();
-        event_bus.multi_select_enabled = active;
-        event_bus.show_multi_select (active);
-        event_bus.magic_button_visible (!active);
-        if (active) {
-            event_bus.disconnect_typing_accel ();
-        } else {
-            event_bus.connect_typing_accel ();
-        }
-    }
-
-    private void select_range_to (Models.TaskRow target) {
-        var rows = new Gee.ArrayList<GLib.Object> ();
-        foreach (Models.TaskRow row in tasks.open_rows ()) {
-            if (Utils.TaskUtils.is_in_today_order (row.item)) {
-                rows.add (row);
-            }
-        }
-
-        int end = rows.index_of (target);
-        if (end < 0) {
-            return;
-        }
-
-        var anchor = selection_anchor.get ();
-        int start = anchor != null ? rows.index_of (anchor) : -1;
-        if (start < 0) {
-            start = end;
-        }
-
-        multiselect_toolbar.select_tasks (rows.slice (int.min (start, end), int.max (start, end) + 1));
-        selection_anchor.set (target);
+    public bool can_select_item (Objects.Item item) {
+        return Utils.TaskUtils.is_in_today_order (item);
     }
 
     private void update_placeholder () {
@@ -568,7 +464,7 @@ public class Views.Today : Adw.Bin {
 
         signal_map[select_item.clicked.connect (() => {
             popover.popdown ();
-            start_multi_select ();
+            selection.start ();
         })] = select_item;
 
         signal_map[popover.show.connect (() => {
@@ -605,7 +501,7 @@ public class Views.Today : Adw.Bin {
 
     public void clean_up () {
         reschedule_button.clean_up ();
-        multiselect_toolbar.clean_up ();
+        selection.clean_up ();
         page.clean_up ();
 
         foreach (var entry in signal_map.entries) {

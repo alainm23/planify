@@ -229,6 +229,7 @@ src/Widgets/TaskEditor.vala
 src/Widgets/TaskHeader.vala
 src/Widgets/TaskMenu.vala
 src/Widgets/TaskPage.vala
+src/Widgets/TaskSelection.vala
 src/Widgets/TranslationRow.vala
 src/Widgets/ViewTitle.vala
 
