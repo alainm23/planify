@@ -167,6 +167,7 @@ public class Views.Today : Adw.Bin {
         toolbar_view.add_bottom_bar (multiselect_toolbar);
 
         child = toolbar_view;
+        add_controller (create_shortcuts ());
         update_today_label ();
         update_placeholder ();
 
@@ -349,6 +350,45 @@ public class Views.Today : Adw.Bin {
         }
 
         list.add_tasks (shown);
+    }
+
+    private static Gtk.ShortcutController create_shortcuts () {
+        var controller = new Gtk.ShortcutController () {
+            scope = Gtk.ShortcutScope.MANAGED,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+
+        controller.add_shortcut (new Gtk.Shortcut (
+            Gtk.ShortcutTrigger.parse_string ("<Control>a"),
+            new Gtk.CallbackAction ((widget, args) => {
+                return ((Views.Today) widget).select_all ();
+            })
+        ));
+
+        return controller;
+    }
+
+    private bool select_all () {
+        var focus = (get_root () as Gtk.Window)?.get_focus ();
+        if (!get_mapped () || focus is Gtk.Editable || focus is Gtk.TextView ||
+            Services.EventBus.get_default ().multi_select_active_elsewhere (this)) {
+            return false;
+        }
+
+        var rows = new Gee.ArrayList<GLib.Object> ();
+        foreach (Models.TaskRow row in tasks.open_rows ()) {
+            if (Utils.TaskUtils.is_in_today_order (row.item)) {
+                rows.add (row);
+            }
+        }
+
+        if (rows.is_empty) {
+            return false;
+        }
+
+        start_multi_select ();
+        multiselect_toolbar.select_tasks (rows);
+        return true;
     }
 
     public void start_multi_select () {
