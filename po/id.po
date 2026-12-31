@@ -349,7 +349,7 @@ msgstr "File iCalendar"
 msgid "Task exported successfully"
 msgstr "Tugas berhasil diekspor"
 
-#: core/Objects/Item.vala:2580 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -1416,7 +1416,7 @@ msgstr "Waktu"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:875 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "sampai"
 
@@ -1424,7 +1424,7 @@ msgstr "sampai"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "selama"
 
@@ -1432,7 +1432,7 @@ msgstr "selama"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "kali"
 
@@ -1440,7 +1440,7 @@ msgstr "kali"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "kali"
 
@@ -3309,12 +3309,12 @@ msgstr ""
 msgid "Order changed to 'Custom sort order'"
 msgstr "Urutan diubah menjadi 'Urutan pengurutan kustom'"
 
-#: src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "%s telah dihapus"
 
-#: src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Batalkan"
 

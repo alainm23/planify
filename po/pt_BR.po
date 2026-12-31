@@ -357,7 +357,7 @@ msgid "Task exported successfully"
 msgstr "Suas tarefas foram exportadas"
 
 # c-format
-#: core/Objects/Item.vala:2580 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -1451,7 +1451,7 @@ msgstr "Hora"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:875 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "até"
 
@@ -1459,7 +1459,7 @@ msgstr "até"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "por"
 
@@ -1467,7 +1467,7 @@ msgstr "por"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "vezes"
 
@@ -1475,7 +1475,7 @@ msgstr "vezes"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "vez"
 
@@ -3371,12 +3371,12 @@ msgid "Order changed to 'Custom sort order'"
 msgstr "Ordem alterada para 'Ordem de classificação personalizada'"
 
 # # c-format
-#: src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "%s foi excluído"
 
-#: src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Desfazer"
 

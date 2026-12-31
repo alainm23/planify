@@ -356,7 +356,7 @@ msgid "Task exported successfully"
 msgstr "Görev başarıyla dışa aktarıldı"
 
 # c-format
-#: core/Objects/Item.vala:2580 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -1430,7 +1430,7 @@ msgstr "Zaman"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:873 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:875 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "şu zamana kadar"
 
@@ -1438,7 +1438,7 @@ msgstr "şu zamana kadar"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "için"
 
@@ -1446,7 +1446,7 @@ msgstr "için"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "kere"
 
@@ -1454,7 +1454,7 @@ msgstr "kere"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:876 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "kere"
 
@@ -3348,12 +3348,12 @@ msgid "Order changed to 'Custom sort order'"
 msgstr "Sıralama 'Özel Sıralama Düzeni' olarak değiştirildi"
 
 # # c-format
-#: src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "%s silindi"
 
-#: src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Geri Al"
 
