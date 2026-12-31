@@ -88,6 +88,7 @@ public class Layouts.ItemSortFilter : GLib.Object {
         due_date_item.add_item (_("This Month"), "4");
         due_date_item.add_item (_("Next 30 Days"), "5");
         due_date_item.add_item (_("No Date"), "6");
+        due_date_item.add_item (_("Started"), "7", _("Hide tasks whose date hasn't come yet"));
 
         var priority_items = new Gee.ArrayList<Objects.Filters.FilterItem> ();
         priority_items.add (new Objects.Filters.FilterItem () {
@@ -280,6 +281,9 @@ public class Layouts.ItemSortFilter : GLib.Object {
 
             case 6:
                 return _("No Date");
+
+            case 7:
+                return _("Started");
 
             default:
                 return _("All (default)");

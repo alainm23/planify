@@ -126,6 +126,7 @@ msgstr "CalDAV"
 #: src/Views/Today.vala:466 src/Views/Today.vala:477 src/Views/Today.vala:506
 #: src/Layouts/ItemSortFilter.vala:75 src/Layouts/ItemSortFilter.vala:114
 #: src/Views/Today.vala:373 src/Views/Today.vala:402
+#: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:672
 msgid "Priority"
 msgstr "Prioritet"
 
@@ -357,7 +358,8 @@ msgstr "uppkommande"
 #: src/Views/Today.vala:134 src/Widgets/TaskMenu.vala:57
 #: core/Utils/Util.vala:272 src/Views/Today.vala:138
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:267
-#: src/Views/Today.vala:140
+#: src/Views/Today.vala:140 src/Layouts/ItemSortFilter.vala:268
+#: src/Views/Project/Project.vala:832
 msgid "Today"
 msgstr "Idag"
 
@@ -2239,7 +2241,7 @@ msgstr "Inga slutförda uppgifter ännu."
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:163
 #: src/Views/Filter.vala:773 src/Views/Project/Project.vala:574
 #: src/Views/Project/Project.vala:696 src/Dialogs/CompletedTasks.vala:166
-#: src/Views/Filter.vala:349
+#: src/Views/Filter.vala:349 src/Views/Project/Project.vala:697
 msgid "Delete All Completed Tasks"
 msgstr "Ta bort alla slutförda uppgifter"
 
@@ -2261,6 +2263,7 @@ msgstr[1] ""
 #: src/Views/Scheduled/Scheduled.vala:294 src/Views/Today.vala:414
 #: src/Views/Today.vala:423 src/Views/Today.vala:501 src/Views/Today.vala:541
 #: src/Layouts/ItemSortFilter.vala:133 src/Views/Today.vala:437
+#: src/Layouts/ItemSortFilter.vala:134 src/Views/Project/Project.vala:733
 msgid "Filter By"
 msgstr "Filtrera efter"
 
@@ -2272,6 +2275,7 @@ msgstr "Filtrera efter"
 #: src/Layouts/ItemBoard.vala:688 src/Layouts/ItemRow.vala:1276
 #: src/Layouts/ItemSortFilter.vala:278 src/Widgets/TaskMenu.vala:74
 #: src/Layouts/ItemSortFilter.vala:90 src/Layouts/ItemSortFilter.vala:282
+#: src/Layouts/ItemSortFilter.vala:283 src/Views/Project/Project.vala:842
 msgid "No Date"
 msgstr "Inget datum"
 
@@ -3964,34 +3968,39 @@ msgstr "Förfallodatum"
 #: src/Layouts/ItemSortFilter.vala:82 src/Layouts/ItemSortFilter.vala:283
 #: src/Views/Project/Project.vala:637 src/Layouts/ItemSortFilter.vala:281
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:285
+#: src/Layouts/ItemSortFilter.vala:289
 msgid "All (default)"
 msgstr "Alla (standard)"
 
 #: src/Layouts/ItemSortFilter.vala:84 src/Layouts/ItemSortFilter.vala:268
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
 #: src/Layouts/ItemSortFilter.vala:266 src/Layouts/ItemSortFilter.vala:86
-#: src/Layouts/ItemSortFilter.vala:270
+#: src/Layouts/ItemSortFilter.vala:270 src/Layouts/ItemSortFilter.vala:271
+#: src/Views/Project/Project.vala:834
 msgid "This Week"
 msgstr "Den här veckan"
 
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:271
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
 #: src/Layouts/ItemSortFilter.vala:269 src/Layouts/ItemSortFilter.vala:87
-#: src/Layouts/ItemSortFilter.vala:273
+#: src/Layouts/ItemSortFilter.vala:273 src/Layouts/ItemSortFilter.vala:274
+#: src/Views/Project/Project.vala:836
 msgid "Next 7 Days"
 msgstr "Nästa 7 dagar"
 
 #: src/Layouts/ItemSortFilter.vala:86 src/Layouts/ItemSortFilter.vala:274
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
 #: src/Layouts/ItemSortFilter.vala:272 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:276
+#: src/Layouts/ItemSortFilter.vala:276 src/Layouts/ItemSortFilter.vala:277
+#: src/Views/Project/Project.vala:838
 msgid "This Month"
 msgstr "Den här månaden"
 
 #: src/Layouts/ItemSortFilter.vala:87 src/Layouts/ItemSortFilter.vala:277
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
 #: src/Layouts/ItemSortFilter.vala:275 src/Layouts/ItemSortFilter.vala:89
-#: src/Layouts/ItemSortFilter.vala:279
+#: src/Layouts/ItemSortFilter.vala:279 src/Layouts/ItemSortFilter.vala:280
+#: src/Views/Project/Project.vala:840
 msgid "Next 30 Days"
 msgstr "Nästa 30 dagar"
 
@@ -4000,6 +4009,7 @@ msgstr "Nästa 30 dagar"
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:357
 #: src/Views/Today.vala:366 src/Views/Today.vala:444 src/Views/Today.vala:484
 #: src/Layouts/ItemSortFilter.vala:95 src/Views/Today.vala:380
+#: src/Layouts/ItemSortFilter.vala:96 src/Views/Project/Project.vala:650
 msgid "P1"
 msgstr "P1"
 
@@ -4008,6 +4018,7 @@ msgstr "P1"
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:363
 #: src/Views/Today.vala:372 src/Views/Today.vala:450 src/Views/Today.vala:490
 #: src/Layouts/ItemSortFilter.vala:100 src/Views/Today.vala:386
+#: src/Layouts/ItemSortFilter.vala:101 src/Views/Project/Project.vala:656
 msgid "P2"
 msgstr "P2"
 
@@ -4016,6 +4027,7 @@ msgstr "P2"
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:369
 #: src/Views/Today.vala:378 src/Views/Today.vala:456 src/Views/Today.vala:496
 #: src/Layouts/ItemSortFilter.vala:105 src/Views/Today.vala:392
+#: src/Layouts/ItemSortFilter.vala:106 src/Views/Project/Project.vala:662
 msgid "P3"
 msgstr "P3"
 
@@ -4024,6 +4036,7 @@ msgstr "P3"
 #: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:375
 #: src/Views/Today.vala:384 src/Views/Today.vala:462 src/Views/Today.vala:502
 #: src/Layouts/ItemSortFilter.vala:110 src/Views/Today.vala:398
+#: src/Layouts/ItemSortFilter.vala:111 src/Views/Project/Project.vala:668
 msgid "P4"
 msgstr "P4"
 
@@ -4032,11 +4045,13 @@ msgstr "P4"
 #: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:382
 #: src/Views/Today.vala:391 src/Views/Today.vala:469 src/Views/Today.vala:509
 #: src/Layouts/ItemSortFilter.vala:117 src/Views/Today.vala:405
+#: src/Layouts/ItemSortFilter.vala:118 src/Views/Project/Project.vala:675
 msgid "Filter by Labels"
 msgstr "Filtrera efter etiketter"
 
 #: src/Layouts/ItemSortFilter.vala:121 src/Views/Project/Project.vala:723
-#: src/Layouts/ItemSortFilter.vala:123
+#: src/Layouts/ItemSortFilter.vala:123 src/Layouts/ItemSortFilter.vala:124
+#: src/Views/Project/Project.vala:724
 msgid "Sort By"
 msgstr "Sortera efter"
 
@@ -4519,16 +4534,18 @@ msgstr "Anpassad sorteringsordning"
 #: src/Views/Project/Project.vala:678 src/Views/Today.vala:883
 #: src/Views/Today.vala:406 src/Views/Today.vala:415 src/Views/Today.vala:493
 #: src/Views/Today.vala:533 src/Views/Today.vala:429
+#: src/Views/Project/Project.vala:679
 msgid "Show Completed"
 msgstr "Visa slutförda"
 
 #: src/Views/Project/Project.vala:679 src/Views/Today.vala:884
 #: src/Views/Today.vala:407 src/Views/Today.vala:416 src/Views/Today.vala:494
 #: src/Views/Today.vala:534 src/Views/Today.vala:430
+#: src/Views/Project/Project.vala:680
 msgid "Display completed tasks in the list"
 msgstr "Visa slutförda uppgifter i listan"
 
-#: src/Views/Project/Project.vala:685
+#: src/Views/Project/Project.vala:685 src/Views/Project/Project.vala:686
 msgid "Search completed tasks"
 msgstr "Sök bland slutförda uppgifter"
 
@@ -5350,6 +5367,15 @@ msgstr "Använd som en uppgift"
 msgctxt "shortcut window"
 msgid "Use as a Note or a Task"
 msgstr "Använd som en anteckning eller en uppgift"
+
+#: src/Layouts/ItemSortFilter.vala:91 src/Layouts/ItemSortFilter.vala:286
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:844
+msgid "Started"
+msgstr ""
+
+#: src/Layouts/ItemSortFilter.vala:91 src/Views/Project/Project.vala:644
+msgid "Hide tasks whose date hasn't come yet"
+msgstr ""
 
 #, c-format
 #~ msgid "Processing task %d of %d"

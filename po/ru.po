@@ -179,6 +179,7 @@ msgstr "Протокол CalDAV"
 #: src/Views/Today.vala:466 src/Views/Today.vala:477 src/Views/Today.vala:506
 #: src/Layouts/ItemSortFilter.vala:75 src/Layouts/ItemSortFilter.vala:114
 #: src/Views/Today.vala:373 src/Views/Today.vala:402
+#: src/Layouts/ItemSortFilter.vala:115
 msgid "Priority"
 msgstr "По приоритету"
 
@@ -507,7 +508,7 @@ msgstr "запланировано"
 #: src/Views/Today.vala:134 src/Widgets/TaskMenu.vala:57
 #: core/Utils/Util.vala:272 src/Views/Today.vala:138
 #: src/Layouts/ItemSortFilter.vala:85 src/Layouts/ItemSortFilter.vala:267
-#: src/Views/Today.vala:140
+#: src/Views/Today.vala:140 src/Layouts/ItemSortFilter.vala:268
 msgid "Today"
 msgstr "Сегодня"
 
@@ -3216,7 +3217,7 @@ msgstr[1] ""
 #: src/Dialogs/CompletedTasks.vala:284 src/Views/Scheduled/Scheduled.vala:294
 #: src/Views/Today.vala:414 src/Views/Today.vala:423 src/Views/Today.vala:501
 #: src/Views/Today.vala:541 src/Layouts/ItemSortFilter.vala:133
-#: src/Views/Today.vala:437
+#: src/Views/Today.vala:437 src/Layouts/ItemSortFilter.vala:134
 msgid "Filter By"
 msgstr "Фильтровать по"
 
@@ -3258,7 +3259,7 @@ msgstr "Следующая неделя"
 #: src/Layouts/ItemRow.vala:1277 src/Layouts/ItemBoard.vala:688
 #: src/Layouts/ItemRow.vala:1276 src/Layouts/ItemSortFilter.vala:278
 #: src/Widgets/TaskMenu.vala:74 src/Layouts/ItemSortFilter.vala:90
-#: src/Layouts/ItemSortFilter.vala:282
+#: src/Layouts/ItemSortFilter.vala:282 src/Layouts/ItemSortFilter.vala:283
 msgid "No Date"
 msgstr "Без срока"
 
@@ -4847,7 +4848,7 @@ msgstr ""
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:834
 #: src/Views/Project/Project.vala:639 src/Views/Project/Project.vala:833
 #: src/Layouts/ItemSortFilter.vala:266 src/Layouts/ItemSortFilter.vala:86
-#: src/Layouts/ItemSortFilter.vala:270
+#: src/Layouts/ItemSortFilter.vala:270 src/Layouts/ItemSortFilter.vala:271
 msgid "This Week"
 msgstr "На этой неделе"
 
@@ -4871,7 +4872,7 @@ msgstr "На этой неделе"
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:838
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:837
 #: src/Layouts/ItemSortFilter.vala:272 src/Layouts/ItemSortFilter.vala:88
-#: src/Layouts/ItemSortFilter.vala:276
+#: src/Layouts/ItemSortFilter.vala:276 src/Layouts/ItemSortFilter.vala:277
 msgid "This Month"
 msgstr "В этом месяце"
 
@@ -6240,7 +6241,7 @@ msgstr "Срок выполнения"
 #: src/Views/Project/Project.vala:668 src/Views/Project/Project.vala:681
 #: src/Views/Project/Project.vala:638 src/Views/Project/Project.vala:637
 #: src/Layouts/ItemSortFilter.vala:281 src/Layouts/ItemSortFilter.vala:84
-#: src/Layouts/ItemSortFilter.vala:285
+#: src/Layouts/ItemSortFilter.vala:285 src/Layouts/ItemSortFilter.vala:289
 msgid "All (default)"
 msgstr "Все (по умолчанию)"
 
@@ -6263,7 +6264,7 @@ msgstr "Все (по умолчанию)"
 #: src/Views/Project/Project.vala:641 src/Views/Project/Project.vala:836
 #: src/Views/Project/Project.vala:640 src/Views/Project/Project.vala:835
 #: src/Layouts/ItemSortFilter.vala:269 src/Layouts/ItemSortFilter.vala:87
-#: src/Layouts/ItemSortFilter.vala:273
+#: src/Layouts/ItemSortFilter.vala:273 src/Layouts/ItemSortFilter.vala:274
 msgid "Next 7 Days"
 msgstr "Следующие 7 дней"
 
@@ -6286,7 +6287,7 @@ msgstr "Следующие 7 дней"
 #: src/Views/Project/Project.vala:643 src/Views/Project/Project.vala:840
 #: src/Views/Project/Project.vala:642 src/Views/Project/Project.vala:839
 #: src/Layouts/ItemSortFilter.vala:275 src/Layouts/ItemSortFilter.vala:89
-#: src/Layouts/ItemSortFilter.vala:279
+#: src/Layouts/ItemSortFilter.vala:279 src/Layouts/ItemSortFilter.vala:280
 msgid "Next 30 Days"
 msgstr "Следующие 30 дней"
 
@@ -6307,7 +6308,7 @@ msgstr "Следующие 30 дней"
 #: src/Views/Today.vala:834 src/Views/Scheduled/Scheduled.vala:261
 #: src/Views/Today.vala:357 src/Views/Today.vala:366 src/Views/Today.vala:444
 #: src/Views/Today.vala:484 src/Layouts/ItemSortFilter.vala:95
-#: src/Views/Today.vala:380
+#: src/Views/Today.vala:380 src/Layouts/ItemSortFilter.vala:96
 msgid "P1"
 msgstr "П1"
 
@@ -6328,7 +6329,7 @@ msgstr "П1"
 #: src/Views/Today.vala:840 src/Views/Scheduled/Scheduled.vala:267
 #: src/Views/Today.vala:363 src/Views/Today.vala:372 src/Views/Today.vala:450
 #: src/Views/Today.vala:490 src/Layouts/ItemSortFilter.vala:100
-#: src/Views/Today.vala:386
+#: src/Views/Today.vala:386 src/Layouts/ItemSortFilter.vala:101
 msgid "P2"
 msgstr "П2"
 
@@ -6349,7 +6350,7 @@ msgstr "П2"
 #: src/Views/Today.vala:846 src/Views/Scheduled/Scheduled.vala:273
 #: src/Views/Today.vala:369 src/Views/Today.vala:378 src/Views/Today.vala:456
 #: src/Views/Today.vala:496 src/Layouts/ItemSortFilter.vala:105
-#: src/Views/Today.vala:392
+#: src/Views/Today.vala:392 src/Layouts/ItemSortFilter.vala:106
 msgid "P3"
 msgstr "П3"
 
@@ -6370,7 +6371,7 @@ msgstr "П3"
 #: src/Views/Today.vala:852 src/Views/Scheduled/Scheduled.vala:279
 #: src/Views/Today.vala:375 src/Views/Today.vala:384 src/Views/Today.vala:462
 #: src/Views/Today.vala:502 src/Layouts/ItemSortFilter.vala:110
-#: src/Views/Today.vala:398
+#: src/Views/Today.vala:398 src/Layouts/ItemSortFilter.vala:111
 msgid "P4"
 msgstr "П4"
 
@@ -6391,7 +6392,7 @@ msgstr "П4"
 #: src/Views/Today.vala:859 src/Views/Scheduled/Scheduled.vala:286
 #: src/Views/Today.vala:382 src/Views/Today.vala:391 src/Views/Today.vala:469
 #: src/Views/Today.vala:509 src/Layouts/ItemSortFilter.vala:117
-#: src/Views/Today.vala:405
+#: src/Views/Today.vala:405 src/Layouts/ItemSortFilter.vala:118
 msgid "Filter by Labels"
 msgstr "Фильтровать по меткам"
 
@@ -6441,6 +6442,7 @@ msgstr "Найти завершённые задачи"
 #: src/Views/Project/Project.vala:726 src/Views/Project/Project.vala:754
 #: src/Views/Project/Project.vala:767 src/Views/Project/Project.vala:724
 #: src/Views/Project/Project.vala:723 src/Layouts/ItemSortFilter.vala:123
+#: src/Layouts/ItemSortFilter.vala:124
 msgid "Sort By"
 msgstr "Сортировать по"
 
@@ -8106,6 +8108,15 @@ msgstr ""
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Use as a Note or a Task"
+msgstr ""
+
+#: src/Layouts/ItemSortFilter.vala:91 src/Layouts/ItemSortFilter.vala:286
+#: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:844
+msgid "Started"
+msgstr ""
+
+#: src/Layouts/ItemSortFilter.vala:91 src/Views/Project/Project.vala:644
+msgid "Hide tasks whose date hasn't come yet"
 msgstr ""
 
 # # c-format
