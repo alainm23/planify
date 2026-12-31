@@ -641,6 +641,7 @@ public class Views.Project : Adw.Bin {
         due_date_item.add_item (_ ("This Month"), "4");
         due_date_item.add_item (_ ("Next 30 Days"), "5");
         due_date_item.add_item (_ ("No Date"), "6");
+        due_date_item.add_item (_ ("Started"), "7", _ ("Hide tasks whose date hasn't come yet"));
 
         var priority_items = new Gee.ArrayList<Objects.Filters.FilterItem> ();
 
@@ -839,6 +840,8 @@ public class Views.Project : Adw.Bin {
                     filter.name = _ ("Next 30 Days");
                 } else if (selected == 6) {
                     filter.name = _ ("No Date");
+                } else if (selected == 7) {
+                    filter.name = _ ("Started");
                 }
 
                 filter.value = selected.to_string ();

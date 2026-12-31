@@ -150,13 +150,14 @@ public class Widgets.ContextMenu.MenuPicker : Adw.Bin {
         }
     }
 
-    public void add_item (string title, string value) {
+    public void add_item (string title, string value, string? tooltip = null) {
         if (item_map.has_key (value)) {
             return;
         }
 
         var row = new MenuItemPicker (title, value) {
-            group = group_radio
+            group = group_radio,
+            tooltip_text = tooltip
         };
 
         if (value == selected) {
