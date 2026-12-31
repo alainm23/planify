@@ -178,7 +178,6 @@ public class MainWindow : Adw.ApplicationWindow {
 
         Timeout.add (250, () => {
             init_backend ();
-            overlay_split_view.show_sidebar = true;
             fake_button.grab_focus ();
             return GLib.Source.REMOVE;
         });
