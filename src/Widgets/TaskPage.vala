@@ -25,6 +25,7 @@ public class Widgets.TaskPage : Adw.Bin {
     public bool one_project { get; construct; default = true; }
     public bool drag_enabled { get; set; default = true; }
     public bool today_order { get; set; default = false; }
+    public unowned Widgets.SelectionView? selection_view { get; set; default = null; }
 
     public bool cards { get; construct; default = false; }
 
@@ -427,7 +428,8 @@ public class Widgets.TaskPage : Adw.Bin {
         }
 
         var item_row = new Layouts.ItemRow (row, one_project) {
-            margin_end = 24
+            margin_end = 24,
+            selection_view = selection_view
         };
 
         if (today_order) {

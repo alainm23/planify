@@ -43,6 +43,21 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     
     private const int MAX_PARENT_DEPTH = 1000;
 
+    Objects.Source? _labels_source = null;
+    public Objects.Source? labels_source {
+        get {
+            return _labels_source;
+        }
+
+        set {
+            _labels_source = value;
+            label_button.visible = value != null;
+            if (value != null) {
+                label_button.source = value;
+            }
+        }
+    }
+
     public bool has_selection {
         get {
             return items_selected.size > 0;
@@ -93,13 +108,9 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         move_button.add_css_class ("flat");
 
         label_button = new Widgets.LabelPicker.LabelButton () {
-            sensitive = false,
-            visible = project != null
+            sensitive = false
         };
-
-        if (project != null) {
-            label_button.source = project.source;
-        }
+        labels_source = project != null ? project.source : null;
 
         priority_button = new Widgets.PriorityButton () {
             sensitive = false
