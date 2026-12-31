@@ -24,6 +24,7 @@ public class Widgets.TaskPage : Adw.Bin {
 
     public bool one_project { get; construct; default = true; }
     public bool drag_enabled { get; set; default = true; }
+    public bool today_order { get; set; default = false; }
 
     public bool cards { get; construct; default = false; }
 
@@ -429,7 +430,9 @@ public class Widgets.TaskPage : Adw.Bin {
             margin_end = 24
         };
 
-        if (!drag_enabled) {
+        if (today_order) {
+            item_row.enable_today_order ();
+        } else if (!drag_enabled) {
             item_row.disable_drag_and_drop ();
         } else if (!one_project) {
             item_row.disable_reorder ();

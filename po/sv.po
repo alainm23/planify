@@ -122,6 +122,7 @@ msgstr "CalDAV"
 #: src/Views/Scheduled/Scheduled.vala:254
 #: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:350
 #: src/Views/Today.vala:379 src/Widgets/ItemDetailCompleted.vala:83
+#: src/Views/Today.vala:359 src/Views/Today.vala:388
 msgid "Priority"
 msgstr "Prioritet"
 
@@ -144,6 +145,7 @@ msgid "Section"
 msgstr "Avsnitt"
 
 #: core/Enum.vala:364 src/Views/Today.vala:880 src/Views/Today.vala:403
+#: src/Views/Today.vala:412
 msgid "Assignment"
 msgstr "Uppgift"
 
@@ -189,7 +191,7 @@ msgstr "Nål"
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:224
 #: src/Views/Today.vala:824 src/Views/Scheduled/Scheduled.vala:251
-#: src/Views/Today.vala:347
+#: src/Views/Today.vala:347 src/Views/Today.vala:356
 msgid "Deadline"
 msgstr "Sista datum"
 
@@ -1204,7 +1206,7 @@ msgstr "Planify-blå"
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:268
 #: src/Widgets/ItemChangeHistoryRow.vala:351 src/Views/Today.vala:398
-#: core/Utils/Util.vala:266
+#: core/Utils/Util.vala:266 src/Views/Today.vala:407
 msgid "None"
 msgstr "Ingen"
 
@@ -1416,6 +1418,7 @@ msgstr "🏃‍♀️️Uppföljning"
 #: src/Widgets/MultiSelectToolbar.vala:634 src/Layouts/TaskDrag.vala:191
 #: src/Layouts/ItemSidebarView.vala:595 src/Layouts/ItemSidebarView.vala:596
 #: src/Widgets/MultiSelectToolbar.vala:672 core/Utils/Util.vala:863
+#: src/Layouts/TaskDrag.vala:194
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Det går ännu inte att flytta uppgifter till eller från en Nextcloud Deck-"
@@ -1613,6 +1616,7 @@ msgstr "Tid"
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:480
 #: src/Widgets/ItemChangeHistoryRow.vala:306 src/Layouts/ItemBase.vala:869
 #: src/Layouts/ItemBase.vala:873 src/Layouts/ItemBase.vala:875
+#: src/Layouts/ItemBase.vala:901
 msgid "until"
 msgstr "till"
 
@@ -1623,6 +1627,7 @@ msgstr "till"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
+#: src/Layouts/ItemBase.vala:904
 msgid "for"
 msgstr "i"
 
@@ -1633,6 +1638,7 @@ msgstr "i"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
+#: src/Layouts/ItemBase.vala:904
 msgid "times"
 msgstr "gånger"
 
@@ -1643,6 +1649,7 @@ msgstr "gånger"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:483
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
+#: src/Layouts/ItemBase.vala:904
 msgid "time"
 msgstr "gång"
 
@@ -1819,6 +1826,7 @@ msgstr[1] "År"
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
 #: src/Views/Scheduled/Scheduled.vala:223 src/Views/Today.vala:823
 #: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:346
+#: src/Views/Today.vala:355
 msgid "Date"
 msgstr "Datum"
 
@@ -2213,6 +2221,7 @@ msgstr[1] ""
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:267
 #: src/Views/Today.vala:891 src/Dialogs/CompletedTasks.vala:284
 #: src/Views/Scheduled/Scheduled.vala:294 src/Views/Today.vala:414
+#: src/Views/Today.vala:423
 msgid "Filter By"
 msgstr "Filtrera efter"
 
@@ -3225,6 +3234,7 @@ msgstr "Anpassad sorteringsordning"
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
 #: src/Views/Scheduled/Scheduled.vala:222 src/Views/Today.vala:822
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:345
+#: src/Views/Today.vala:354
 msgid "Alphabetically"
 msgstr "Alfabetiskt"
 
@@ -3665,19 +3675,21 @@ msgstr "Öppna i nytt fönster"
 #: src/Layouts/ItemRow.vala:1838 src/Layouts/ItemRow.vala:1839
 #: src/Layouts/ItemBase.vala:605 src/Layouts/TaskDrag.vala:279
 #: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
+#: src/Layouts/ItemBase.vala:635 src/Layouts/TaskDrag.vala:295
+#: src/Utils/TaskUtils.vala:308
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordningen har ändrats till ”Anpassad sorteringsordning”"
 
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
 #: src/Layouts/ItemBase.vala:801 src/Layouts/ItemBase.vala:805
-#: src/Layouts/ItemBase.vala:807
+#: src/Layouts/ItemBase.vala:807 src/Layouts/ItemBase.vala:833
 #, c-format
 msgid "%s was deleted"
 msgstr "%s har tagits bort"
 
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
 #: src/Layouts/ItemBase.vala:802 src/Layouts/ItemBase.vala:806
-#: src/Layouts/ItemBase.vala:808
+#: src/Layouts/ItemBase.vala:808 src/Layouts/ItemBase.vala:834
 msgid "Undo"
 msgstr "Ångra"
 
@@ -3830,6 +3842,7 @@ msgstr "Uppgiften slutförd · Nästa: %s"
 #: src/Layouts/ItemRow.vala:1708 src/Layouts/ItemRow.vala:1698
 #: src/Layouts/ItemRow.vala:1696 src/Layouts/ItemRow.vala:1697
 #: src/Layouts/TaskDrag.vala:179 src/Layouts/TaskDrag.vala:183
+#: src/Layouts/TaskDrag.vala:186
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "En uppgift kan bara bli en deluppgift till en uppgift på samma konto"
 
@@ -3860,6 +3873,7 @@ msgstr "Är du säker på att du vill ta bort?"
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
 #: src/Views/Scheduled/Scheduled.vala:219 src/Views/Today.vala:819
 #: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:342
+#: src/Views/Today.vala:350
 msgid "Sorting"
 msgstr "Sortering"
 
@@ -3870,12 +3884,14 @@ msgstr "Projekt"
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
 #: src/Views/Scheduled/Scheduled.vala:225 src/Views/Today.vala:825
 #: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:348
+#: src/Views/Today.vala:357
 msgid "Date Added"
 msgstr "Tillagd den"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
 #: src/Views/Scheduled/Scheduled.vala:226 src/Views/Today.vala:826
 #: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:349
+#: src/Views/Today.vala:358
 msgid "Date Modified"
 msgstr "Ändringsdatum"
 
@@ -3919,30 +3935,35 @@ msgstr "Nästa 30 dagar"
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
 #: src/Views/Scheduled/Scheduled.vala:234 src/Views/Today.vala:834
 #: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:357
+#: src/Views/Today.vala:366
 msgid "P1"
 msgstr "P1"
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
 #: src/Views/Scheduled/Scheduled.vala:240 src/Views/Today.vala:840
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:363
+#: src/Views/Today.vala:372
 msgid "P2"
 msgstr "P2"
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
 #: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:846
 #: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:369
+#: src/Views/Today.vala:378
 msgid "P3"
 msgstr "P3"
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
 #: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:852
 #: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:375
+#: src/Views/Today.vala:384
 msgid "P4"
 msgstr "P4"
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
 #: src/Views/Scheduled/Scheduled.vala:259 src/Views/Today.vala:859
 #: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:382
+#: src/Views/Today.vala:391
 msgid "Filter by Labels"
 msgstr "Filtrera efter etiketter"
 
@@ -4221,7 +4242,7 @@ msgstr "Vyinställningar"
 #: src/Views/Project/Board.vala:114 src/Views/Project/List.vala:106
 #: src/Views/Today.vala:277 src/Views/Filter.vala:299
 #: src/Views/Label/Label.vala:200 src/Views/Project/Board.vala:116
-#: src/Widgets/TaskPage.vala:98
+#: src/Widgets/TaskPage.vala:98 src/Widgets/TaskPage.vala:99
 msgid "Add Some Tasks"
 msgstr "Lägg till några uppgifter"
 
@@ -4230,7 +4251,7 @@ msgstr "Lägg till några uppgifter"
 #: src/Views/Project/Board.vala:115 src/Views/Project/List.vala:107
 #: src/Views/Today.vala:278 src/Views/Filter.vala:300
 #: src/Views/Label/Label.vala:201 src/Views/Project/Board.vala:117
-#: src/Widgets/TaskPage.vala:99
+#: src/Widgets/TaskPage.vala:99 src/Widgets/TaskPage.vala:100
 msgid "Press 'a' to create a new task"
 msgstr "Tryck på ”a” för att skapa en ny uppgift"
 
@@ -4411,17 +4432,17 @@ msgstr "Lista"
 msgid "Board"
 msgstr "Tavla"
 
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:620 src/Views/Today.vala:353
 msgid "Custom sort order"
 msgstr "Anpassad sorteringsordning"
 
 #: src/Views/Project/Project.vala:678 src/Views/Today.vala:883
-#: src/Views/Today.vala:406
+#: src/Views/Today.vala:406 src/Views/Today.vala:415
 msgid "Show Completed"
 msgstr "Visa slutförda"
 
 #: src/Views/Project/Project.vala:679 src/Views/Today.vala:884
-#: src/Views/Today.vala:407
+#: src/Views/Today.vala:407 src/Views/Today.vala:416
 msgid "Display completed tasks in the list"
 msgstr "Visa slutförda uppgifter i listan"
 
@@ -4434,7 +4455,7 @@ msgstr "Sök bland slutförda uppgifter"
 msgid "Reschedule"
 msgstr "Schemalägg om"
 
-#: src/Views/Today.vala:868 src/Views/Today.vala:391
+#: src/Views/Today.vala:868 src/Views/Today.vala:391 src/Views/Today.vala:400
 msgid "Me"
 msgstr "Jag"
 

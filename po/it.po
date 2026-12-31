@@ -105,8 +105,8 @@ msgstr "CalDAV"
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:671
 #: src/Views/Scheduled/Scheduled.vala:254
-#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:350
-#: src/Views/Today.vala:379 src/Widgets/ItemDetailCompleted.vala:83
+#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:359
+#: src/Views/Today.vala:388 src/Widgets/ItemDetailCompleted.vala:83
 msgid "Priority"
 msgstr "Priorità"
 
@@ -127,7 +127,7 @@ msgstr "Scadenza"
 msgid "Section"
 msgstr "Sezione"
 
-#: core/Enum.vala:364 src/Views/Today.vala:403
+#: core/Enum.vala:364 src/Views/Today.vala:412
 msgid "Assignment"
 msgstr "Incarico"
 
@@ -161,7 +161,7 @@ msgstr "Appunta"
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:251
-#: src/Views/Today.vala:347
+#: src/Views/Today.vala:356
 msgid "Deadline"
 msgstr "Scadenza"
 
@@ -1042,7 +1042,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:266 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:398 src/Widgets/ItemChangeHistoryRow.vala:351
+#: src/Views/Today.vala:407 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Nessuna"
 
@@ -1245,7 +1245,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Prossimi"
 
 #: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
-#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:672
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
@@ -1428,7 +1428,7 @@ msgstr "Ora"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:875 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:901 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "fino a"
 
@@ -1436,7 +1436,7 @@ msgstr "fino a"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "per"
 
@@ -1444,7 +1444,7 @@ msgstr "per"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "volte"
 
@@ -1452,7 +1452,7 @@ msgstr "volte"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "volta"
 
@@ -1621,7 +1621,7 @@ msgstr[1] "Anni"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
-#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:346
+#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:355
 msgid "Date"
 msgstr "Data"
 
@@ -1999,7 +1999,7 @@ msgstr[1] ""
 
 #: src/Dialogs/CompletedTasks.vala:284 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:294
-#: src/Views/Today.vala:414
+#: src/Views/Today.vala:423
 msgid "Filter By"
 msgstr "Filtra per"
 
@@ -2916,7 +2916,7 @@ msgstr "Ordine personalizzato"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:345
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:354
 msgid "Alphabetically"
 msgstr "In ordine alfabetico"
 
@@ -3327,16 +3327,17 @@ msgstr "Apri/Chiudi Barra Laterale"
 msgid "Open in New Window"
 msgstr "Apri in nuova finestra"
 
-#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
+#: src/Layouts/ItemBase.vala:635 src/Layouts/TaskDrag.vala:295
+#: src/Utils/TaskUtils.vala:308
 msgid "Order changed to 'Custom sort order'"
 msgstr "Ordine cambiato in 'Ordine personalizzato'"
 
-#: src/Layouts/ItemBase.vala:807
+#: src/Layouts/ItemBase.vala:833
 #, c-format
 msgid "%s was deleted"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:808
+#: src/Layouts/ItemBase.vala:834
 msgid "Undo"
 msgstr "Annulla"
 
@@ -3415,7 +3416,7 @@ msgid "Are you sure you want to delete?"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
-#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:342
+#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:350
 msgid "Sorting"
 msgstr "Ordinamento"
 
@@ -3424,12 +3425,12 @@ msgid "Project"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
-#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:348
+#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:357
 msgid "Date Added"
 msgstr "Data di aggiunta"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
-#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:349
+#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:358
 msgid "Date Modified"
 msgstr "Data di modifica"
 
@@ -3467,27 +3468,27 @@ msgid "Next 30 Days"
 msgstr "Prossimi 30 Giorni"
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:357
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:366
 msgid "P1"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
-#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:363
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:372
 msgid "P2"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
-#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:369
+#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:378
 msgid "P3"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
-#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:375
+#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:384
 msgid "P4"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
-#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:382
+#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:391
 msgid "Filter by Labels"
 msgstr "Filtra per Etichette"
 
@@ -3598,7 +3599,7 @@ msgstr "Nessun progetto disponibile. Creane uno cliccando sul pulsante '+'"
 msgid "Account Migration Required"
 msgstr ""
 
-#: src/Layouts/TaskDrag.vala:183
+#: src/Layouts/TaskDrag.vala:186
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
 
@@ -3755,12 +3756,12 @@ msgid "No tasks match the selected filters"
 msgstr ""
 
 #: src/Views/Filter.vala:299 src/Views/Label/Label.vala:200
-#: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:98
+#: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:99
 msgid "Add Some Tasks"
 msgstr "Aggiungi qualche attività"
 
 #: src/Views/Filter.vala:300 src/Views/Label/Label.vala:201
-#: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:99
+#: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:100
 msgid "Press 'a' to create a new task"
 msgstr "Premi 'a' per creare una nuova attività"
 
@@ -3906,15 +3907,15 @@ msgstr "Elenco"
 msgid "Board"
 msgstr "Tabella"
 
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:620 src/Views/Today.vala:353
 msgid "Custom sort order"
 msgstr "Ordine personalizzato"
 
-#: src/Views/Project/Project.vala:678 src/Views/Today.vala:406
+#: src/Views/Project/Project.vala:678 src/Views/Today.vala:415
 msgid "Show Completed"
 msgstr "Mostra completati"
 
-#: src/Views/Project/Project.vala:679 src/Views/Today.vala:407
+#: src/Views/Project/Project.vala:679 src/Views/Today.vala:416
 msgid "Display completed tasks in the list"
 msgstr "Mostra attività completate nella lista"
 
@@ -3931,7 +3932,7 @@ msgstr ""
 msgid "More Actions"
 msgstr ""
 
-#: src/Views/Today.vala:391
+#: src/Views/Today.vala:400
 msgid "Me"
 msgstr ""
 

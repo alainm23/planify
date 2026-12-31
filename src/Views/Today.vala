@@ -136,7 +136,7 @@ public class Views.Today : Adw.Bin {
 
         tasks = new Models.TaskList (fill_tasks);
         page = new Widgets.TaskPage (tasks, false) {
-            drag_enabled = false
+            today_order = true
         };
         page.header.append (title_box);
         #if WITH_EVOLUTION
@@ -288,14 +288,14 @@ public class Views.Today : Adw.Bin {
 
         if (overdue_items.size > 0) {
             list.add_header (overdue_header);
-            add_filtered (list, overdue_items);
+            add_filtered (list, overdue_items, false);
 
             if (today_items.size > 0) {
                 list.add_header (today_header);
             }
         }
 
-        add_filtered (list, today_items);
+        add_filtered (list, today_items, true);
 
         if (completed_items.size > 0) {
             list.add_header (completed_header);
@@ -303,8 +303,11 @@ public class Views.Today : Adw.Bin {
         }
     }
 
-    private void add_filtered (Models.TaskList list, Gee.ArrayList<Objects.Item> items) {
+    private void add_filtered (Models.TaskList list, Gee.ArrayList<Objects.Item> items, bool can_be_arranged) {
         var sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("today-sort-order"));
+        if (sorted_by == SortedByType.MANUAL && !can_be_arranged) {
+            sorted_by = SortedByType.DUE_DATE;
+        }
 
         var shown = new Gee.ArrayList<Objects.Item> ();
         foreach (Objects.Item item in items) {
@@ -313,7 +316,12 @@ public class Views.Today : Adw.Bin {
             }
         }
 
-        shown.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, SortOrderType.ASC));
+        if (sorted_by == SortedByType.MANUAL) {
+            shown.sort (Utils.TaskUtils.compare_day_order);
+        } else {
+            shown.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, SortOrderType.ASC));
+        }
+
         list.add_tasks (shown);
     }
 
@@ -342,6 +350,7 @@ public class Views.Today : Adw.Bin {
         var sorted_by_item = new Widgets.ContextMenu.MenuPicker (_ ("Sorting"), "vertical-arrows-long-symbolic") {
             selected = Services.Settings.get_default ().settings.get_string ("today-sort-order")
         };
+        sorted_by_item.add_item (_("Custom sort order"), SortedByType.MANUAL.to_string ());
         sorted_by_item.add_item (_("Alphabetically"), SortedByType.NAME.to_string ());
         sorted_by_item.add_item (_("Date"), SortedByType.DUE_DATE.to_string ());
         sorted_by_item.add_item (_("Deadline"), SortedByType.DEADLINE.to_string ());
