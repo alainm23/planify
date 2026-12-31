@@ -222,7 +222,7 @@ public class Utils.TaskUtils {
     }
 
     public static bool is_in_today_order (Objects.Item item) {
-        if (item.checked || item.is_trash || item.was_archived ()) {
+        if (item.has_parent || item.checked || item.is_trash || item.was_archived ()) {
             return false;
         }
 
@@ -260,16 +260,25 @@ public class Utils.TaskUtils {
     }
 
     public static void move_by_in_today (Objects.Item item, int step) {
-        var shown = today_order ();
+        var ordered = today_order ();
+        var shown = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item other in ordered) {
+            if (Objects.Filters.FilterItem.matches (other, Objects.Filters.Today.get_default ().filters)) {
+                shown.add (other);
+            }
+        }
+
         int index = shown.index_of (item);
         int target = index + step;
         if (index < 0 || target < 0 || target >= shown.size) {
             return;
         }
 
-        shown.remove_at (index);
-        shown.insert (target, item);
-        save_today_order (shown);
+        var neighbour = shown[target];
+        ordered.remove (item);
+        int position = ordered.index_of (neighbour);
+        ordered.insert (step < 0 ? position : position + 1, item);
+        save_today_order (ordered);
     }
 
     private static Gee.ArrayList<Objects.Item> today_order () {
@@ -277,8 +286,7 @@ public class Utils.TaskUtils {
         var shown = new Gee.ArrayList<Objects.Item> ();
 
         foreach (Objects.Item item in Services.Store.instance ().items) {
-            if (!item.has_parent && is_in_today_order (item) &&
-                Objects.Filters.FilterItem.matches (item, Objects.Filters.Today.get_default ().filters)) {
+            if (is_in_today_order (item)) {
                 shown.add (item);
             }
         }
