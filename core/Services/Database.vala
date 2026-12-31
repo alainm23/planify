@@ -1843,6 +1843,39 @@ public class Services.Database : GLib.Object {
         return true;
     }
 
+    public bool update_items_day_order (Gee.Collection<Objects.Item> items) {
+        Sqlite.Statement stmt;
+        const string query = "UPDATE Items SET day_order=$day_order WHERE id=$id;";
+
+        if (db.exec ("BEGIN TRANSACTION;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            return false;
+        }
+
+        db.prepare_v2 (query, query.length, out stmt);
+
+        foreach (Objects.Item item in items) {
+            set_parameter_int (stmt, "$day_order", item.day_order);
+            set_parameter_str (stmt, "$id", item.id);
+
+            if (stmt.step () != Sqlite.DONE) {
+                warning ("Error: %d: %s", db.errcode (), db.errmsg ());
+                db.exec ("ROLLBACK;");
+                return false;
+            }
+
+            stmt.reset ();
+        }
+
+        if (db.exec ("COMMIT;", null, out errormsg) != Sqlite.OK) {
+            warning (errormsg);
+            db.exec ("ROLLBACK;");
+            return false;
+        }
+
+        return true;
+    }
+
     public bool update_items_collapsed (Gee.Collection<Objects.Item> items) {
         if (db.exec ("BEGIN TRANSACTION;", null, out errormsg) != Sqlite.OK) {
             warning (errormsg);
