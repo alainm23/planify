@@ -35,6 +35,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
+    private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
     public Gee.HashMap<string, Objects.Item> items_selected = new Gee.HashMap<string, Objects.Item> ();
     public Gee.HashMap<string, Objects.Label> labels = new Gee.HashMap<string, Objects.Label> ();
     private Gee.HashMap<string, Objects.Label> _initial_labels = new Gee.HashMap<string, Objects.Label> ();
@@ -143,12 +144,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         
         child = content_box;
 
-        Services.EventBus.get_default ().select_item.connect ((_row) => {
+        var event_bus = Services.EventBus.get_default ();
+
+        signal_map[event_bus.select_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
             if (row.get_root () != get_root ()) {
                 return;
             }
-
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -160,14 +162,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
             check_labels ();
             check_select_bar ();
-        });
+        })] = event_bus;
 
-        Services.EventBus.get_default ().unselect_item.connect ((_row) => {
+        signal_map[event_bus.unselect_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
             if (row.get_root () != get_root ()) {
                 return;
             }
-
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -176,11 +177,11 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
             check_labels ();
             check_select_bar ();
-        });
+        })] = event_bus;
 
-        Services.EventBus.get_default ().unselect_all.connect (() => {
+        signal_map[event_bus.unselect_all.connect (() => {
             unselect_all ();
-        });
+        })] = event_bus;
 
         done_button.clicked.connect (() => {
             unselect_all ();
@@ -252,6 +253,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     public void clean_up () {
+        foreach (var entry in signal_map.entries) {
+            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                entry.value.disconnect (entry.key);
+            }
+        }
+        signal_map.clear ();
+
         schedule_button.clean_up ();
         label_button.clean_up ();
         priority_button.clean_up ();
@@ -265,7 +273,8 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         foreach (Objects.Item item in objects) {
             var source_type = item.project.source_type;
-            if (source_type == SourceType.LOCAL || source_type == SourceType.CALDAV) {
+            if (source_type == SourceType.LOCAL || source_type == SourceType.CALDAV ||
+                source_type == SourceType.GOOGLE_TASKS) {
                 item.update_async ("");
             } else if (source_type == SourceType.TODOIST) {
                 if (!todoist_batches.has_key (item.project.source_id)) {

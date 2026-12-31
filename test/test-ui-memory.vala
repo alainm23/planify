@@ -428,6 +428,12 @@ namespace PlanifyUITests {
         // Only disables transitions until the next frames after a rebind; under a slow display
         // it can still be there when the rows are compared.
         classes.remove ("rebinding");
+        // Gtk.Overlay only adds the position classes to its overlays once it allocates them.
+        if (widget.parent is Gtk.Overlay && widget != ((Gtk.Overlay) widget.parent).child) {
+            foreach (string side in new string[] { "left", "right", "top", "bottom" }) {
+                classes.remove (side);
+            }
+        }
         classes.sort ();
         var text = new StringBuilder (widget.get_type ().name ());
         foreach (string name in classes) {
