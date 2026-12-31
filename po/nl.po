@@ -534,7 +534,7 @@ msgstr "Taak succesvol geëxporteerd"
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
-#: core/Utils/Util.vala:943
+#: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -1950,6 +1950,7 @@ msgstr "Tijd"
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 #: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
+#: src/Layouts/ItemBase.vala:875
 msgid "until"
 msgstr "tot"
 
@@ -1970,6 +1971,7 @@ msgstr "tot"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "for"
 msgstr "voor"
 
@@ -1990,6 +1992,7 @@ msgstr "voor"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "times"
 msgstr "tijden"
 
@@ -2010,6 +2013,7 @@ msgstr "tijden"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "time"
 msgstr "tijd"
 
@@ -4608,7 +4612,7 @@ msgstr "Volgorde aangepast naar 'Aangepaste volgorde'"
 #: src/Layouts/ItemRow.vala:1733 src/Layouts/ItemRow.vala:1739
 #: src/Layouts/ItemRow.vala:1771 src/Layouts/ItemBase.vala:414
 #: src/Layouts/ItemBase.vala:416 src/Layouts/ItemBase.vala:801
-#: src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:805 src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "%s werd verwijderd"
@@ -4623,7 +4627,7 @@ msgstr "%s werd verwijderd"
 #: src/Layouts/ItemRow.vala:1734 src/Layouts/ItemRow.vala:1740
 #: src/Layouts/ItemRow.vala:1772 src/Layouts/ItemBase.vala:415
 #: src/Layouts/ItemBase.vala:417 src/Layouts/ItemBase.vala:802
-#: src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:806 src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Ongedaan maken"
 

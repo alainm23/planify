@@ -602,7 +602,7 @@ msgstr "Naloga je bila uspešno izvožena"
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
-#: core/Utils/Util.vala:943
+#: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
 #, c-format
 msgid "Moved to %s"
 msgstr "Premaknjeno v %s"
@@ -2162,6 +2162,7 @@ msgstr "Čas"
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 #: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
+#: src/Layouts/ItemBase.vala:875
 msgid "until"
 msgstr "do"
 
@@ -2186,6 +2187,7 @@ msgstr "do"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "for"
 msgstr "za"
 
@@ -2210,6 +2212,7 @@ msgstr "za"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "times"
 msgstr "krat"
 
@@ -2234,6 +2237,7 @@ msgstr "krat"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "time"
 msgstr "krat"
 
@@ -4959,6 +4963,7 @@ msgstr "Vrstni red je spremenjen v »Vrstni red po meri«"
 #: src/Layouts/ItemRow.vala:1739 src/Layouts/ItemRow.vala:1771
 #: src/Layouts/ItemBase.vala:414 src/Layouts/ItemBase.vala:416
 #: src/Layouts/ItemBase.vala:801 src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "Izbrisano: %s"
@@ -4976,6 +4981,7 @@ msgstr "Izbrisano: %s"
 #: src/Layouts/ItemRow.vala:1740 src/Layouts/ItemRow.vala:1772
 #: src/Layouts/ItemBase.vala:415 src/Layouts/ItemBase.vala:417
 #: src/Layouts/ItemBase.vala:802 src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Razveljavi"
 

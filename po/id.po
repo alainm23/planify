@@ -638,7 +638,7 @@ msgstr "Tugas berhasil diekspor"
 #: src/Widgets/ItemChangeHistoryRow.vala:238 core/Objects/Item.vala:2536
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
-#: core/Utils/Util.vala:943
+#: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
 #, c-format
 msgid "Moved to %s"
 msgstr "Dipindahkan ke %s"
@@ -2273,6 +2273,7 @@ msgstr "Waktu"
 #: src/Layouts/ItemBase.vala:467 src/Layouts/ItemBase.vala:472
 #: src/Layouts/ItemBase.vala:480 src/Widgets/ItemChangeHistoryRow.vala:306
 #: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
+#: src/Layouts/ItemBase.vala:875
 msgid "until"
 msgstr "sampai"
 
@@ -2303,6 +2304,7 @@ msgstr "sampai"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "for"
 msgstr "selama"
 
@@ -2333,6 +2335,7 @@ msgstr "selama"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "times"
 msgstr "kali"
 
@@ -2363,6 +2366,7 @@ msgstr "kali"
 #: src/Layouts/ItemBase.vala:470 src/Layouts/ItemBase.vala:475
 #: src/Layouts/ItemBase.vala:483 src/Widgets/ItemChangeHistoryRow.vala:312
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
+#: src/Layouts/ItemBase.vala:878
 msgid "time"
 msgstr "kali"
 
@@ -5201,7 +5205,7 @@ msgstr "Urutan diubah menjadi 'Urutan pengurutan kustom'"
 #: src/Layouts/ItemRow.vala:1733 src/Layouts/ItemRow.vala:1739
 #: src/Layouts/ItemRow.vala:1771 src/Layouts/ItemBase.vala:414
 #: src/Layouts/ItemBase.vala:416 src/Layouts/ItemBase.vala:801
-#: src/Layouts/ItemBase.vala:805
+#: src/Layouts/ItemBase.vala:805 src/Layouts/ItemBase.vala:807
 #, c-format
 msgid "%s was deleted"
 msgstr "%s telah dihapus"
@@ -5222,7 +5226,7 @@ msgstr "%s telah dihapus"
 #: src/Layouts/ItemRow.vala:1734 src/Layouts/ItemRow.vala:1740
 #: src/Layouts/ItemRow.vala:1772 src/Layouts/ItemBase.vala:415
 #: src/Layouts/ItemBase.vala:417 src/Layouts/ItemBase.vala:802
-#: src/Layouts/ItemBase.vala:806
+#: src/Layouts/ItemBase.vala:806 src/Layouts/ItemBase.vala:808
 msgid "Undo"
 msgstr "Batalkan"
 
