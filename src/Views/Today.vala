@@ -39,6 +39,10 @@ public class Views.Today : Adw.Bin {
     private Widgets.ContextMenu.MenuCheckPicker priority_filter;
     private Widgets.ContextMenu.MenuCheckPicker assignment_filter;
     private Widgets.ContextMenu.MenuSwitch show_completed_item;
+    private Widgets.MultiSelectToolbar multiselect_toolbar;
+    private Adw.ToolbarView toolbar_view;
+    private bool selecting = false;
+    private GLib.WeakRef selection_anchor = GLib.WeakRef (null);
 
     public GLib.DateTime date { get; set; default = new GLib.DateTime.now_local (); }
 
@@ -153,10 +157,14 @@ public class Views.Today : Adw.Bin {
         };
         content_overlay.add_overlay (magic_button);
 
-        var toolbar_view = new Adw.ToolbarView () {
-            content = content_overlay
+        multiselect_toolbar = new Widgets.MultiSelectToolbar.across_projects ();
+
+        toolbar_view = new Adw.ToolbarView () {
+            content = content_overlay,
+            reveal_bottom_bars = false
         };
         toolbar_view.add_top_bar (headerbar);
+        toolbar_view.add_bottom_bar (multiselect_toolbar);
 
         child = toolbar_view;
         update_today_label ();
@@ -172,6 +180,24 @@ public class Views.Today : Adw.Bin {
         })] = Services.EventBus.get_default ();
 
         signal_map[tasks.refreshed.connect (update_placeholder)] = tasks;
+
+        signal_map[multiselect_toolbar.closed.connect (() => {
+            set_multi_select (false);
+        })] = multiselect_toolbar;
+
+        signal_map[Services.EventBus.get_default ().select_item.connect ((row) => {
+            var item_row = row as Layouts.ItemBase;
+            if (item_row != null && item_row.task_row != null && row.is_ancestor (this)) {
+                selection_anchor.set (item_row.task_row);
+            }
+        })] = Services.EventBus.get_default ();
+
+        signal_map[Services.EventBus.get_default ().select_range.connect ((row) => {
+            var item_row = row as Layouts.ItemBase;
+            if (item_row != null && item_row.task_row != null && row.is_ancestor (this) && get_mapped ()) {
+                select_range_to (item_row.task_row);
+            }
+        })] = Services.EventBus.get_default ();
 
         signal_map[magic_button.clicked.connect (() => {
             prepare_new_item ();
@@ -325,6 +351,58 @@ public class Views.Today : Adw.Bin {
         list.add_tasks (shown);
     }
 
+    public void start_multi_select () {
+        var event_bus = Services.EventBus.get_default ();
+        if (selecting || event_bus.multi_select_active_elsewhere (this)) {
+            return;
+        }
+
+        event_bus.begin_multi_select_from (this);
+        set_multi_select (true);
+    }
+
+    private void set_multi_select (bool active) {
+        if (selecting == active) {
+            return;
+        }
+
+        selecting = active;
+        toolbar_view.reveal_bottom_bars = active;
+
+        var event_bus = Services.EventBus.get_default ();
+        event_bus.multi_select_enabled = active;
+        event_bus.show_multi_select (active);
+        event_bus.magic_button_visible (!active);
+        if (active) {
+            event_bus.disconnect_typing_accel ();
+        } else {
+            event_bus.connect_typing_accel ();
+        }
+    }
+
+    private void select_range_to (Models.TaskRow target) {
+        var rows = new Gee.ArrayList<GLib.Object> ();
+        foreach (Models.TaskRow row in tasks.open_rows ()) {
+            if (Utils.TaskUtils.is_in_today_order (row.item)) {
+                rows.add (row);
+            }
+        }
+
+        int end = rows.index_of (target);
+        if (end < 0) {
+            return;
+        }
+
+        var anchor = selection_anchor.get ();
+        int start = anchor != null ? rows.index_of (anchor) : -1;
+        if (start < 0) {
+            start = end;
+        }
+
+        multiselect_toolbar.select_tasks (rows.slice (int.min (start, end), int.max (start, end) + 1));
+        selection_anchor.set (target);
+    }
+
     private void update_placeholder () {
         page.empty = !has_tasks;
     }
@@ -433,6 +511,10 @@ public class Views.Today : Adw.Bin {
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
         menu_box.append (show_completed_item);
 
+        var select_item = new Widgets.ContextMenu.MenuItem (_("Select"), "list-large-symbolic");
+        menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
+        menu_box.append (select_item);
+
         var popover = new Gtk.Popover () {
             has_arrow = false,
             position = Gtk.PositionType.BOTTOM,
@@ -443,6 +525,15 @@ public class Views.Today : Adw.Bin {
         signal_map[sorted_by_item.notify["selected"].connect (() => {
             Services.Settings.get_default ().settings.set_string ("today-sort-order", sorted_by_item.selected);
         })] = sorted_by_item;
+
+        signal_map[select_item.clicked.connect (() => {
+            popover.popdown ();
+            start_multi_select ();
+        })] = select_item;
+
+        signal_map[popover.show.connect (() => {
+            select_item.visible = !Services.EventBus.get_default ().multi_select_active_elsewhere (this);
+        })] = popover;
 
         signal_map[show_completed_item.activate_item.connect (() => {
             tasks.refresh ();
@@ -474,6 +565,7 @@ public class Views.Today : Adw.Bin {
 
     public void clean_up () {
         reschedule_button.clean_up ();
+        multiselect_toolbar.clean_up ();
         page.clean_up ();
 
         foreach (var entry in signal_map.entries) {
