@@ -45,6 +45,8 @@ public class Widgets.TaskSelection : GLib.Object {
     construct {
         view.add_controller (create_shortcuts ());
 
+        signal_map[view.unmap.connect (stop)] = view;
+
         var event_bus = Services.EventBus.get_default ();
 
         signal_map[toolbar.closed.connect (() => {

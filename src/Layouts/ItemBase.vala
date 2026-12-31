@@ -389,7 +389,9 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
         set {
             _selection_view = value;
-            set_selecting (select_revealer.reveal_child);
+            if (select_revealer.reveal_child && !can_be_selected ()) {
+                set_selecting (false);
+            }
         }
     }
 
