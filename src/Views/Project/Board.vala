@@ -201,11 +201,7 @@ public class Views.Board : Adw.Bin {
             Layouts.SectionBoard item = ((Layouts.SectionBoard) child);
 
             if (item.is_inbox_section) {
-                bool has_uncompleted = project.items.any_match ((i) => !i.checked);
-                if (project.show_completed) {
-                    return has_uncompleted || project.items_checked.size > 0;
-                }
-                return has_uncompleted;
+                return project.items.any_match ((i) => !i.is_trash && (!i.checked || project.show_completed));
             }
 
             return !item.section.was_archived ();
