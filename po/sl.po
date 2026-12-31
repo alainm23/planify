@@ -118,8 +118,8 @@ msgstr "CalDAV"
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:671
 #: src/Views/Scheduled/Scheduled.vala:254
-#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:350
-#: src/Views/Today.vala:379 src/Widgets/ItemDetailCompleted.vala:83
+#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:359
+#: src/Views/Today.vala:388 src/Widgets/ItemDetailCompleted.vala:83
 msgid "Priority"
 msgstr "Prednost"
 
@@ -140,7 +140,7 @@ msgstr "Datum zapadlosti"
 msgid "Section"
 msgstr "Razdelek"
 
-#: core/Enum.vala:364 src/Views/Today.vala:403
+#: core/Enum.vala:364 src/Views/Today.vala:412
 msgid "Assignment"
 msgstr "Dodelitev"
 
@@ -174,7 +174,7 @@ msgstr "Pripni"
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:251
-#: src/Views/Today.vala:347
+#: src/Views/Today.vala:356
 msgid "Deadline"
 msgstr "Skrajni rok"
 
@@ -1051,7 +1051,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:266 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:398 src/Widgets/ItemChangeHistoryRow.vala:351
+#: src/Views/Today.vala:407 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Brez"
 
@@ -1253,7 +1253,7 @@ msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Nadaljnji koraki"
 
 #: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
-#: src/Layouts/TaskDrag.vala:191 src/Utils/TaskUtils.vala:27
+#: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:672
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
@@ -1436,7 +1436,7 @@ msgstr "Čas"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:875 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:901 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "do"
 
@@ -1444,7 +1444,7 @@ msgstr "do"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "za"
 
@@ -1452,7 +1452,7 @@ msgstr "za"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "krat"
 
@@ -1460,7 +1460,7 @@ msgstr "krat"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:878 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "krat"
 
@@ -1643,7 +1643,7 @@ msgstr[3] "Let"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
-#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:346
+#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:355
 msgid "Date"
 msgstr "Datum"
 
@@ -2018,7 +2018,7 @@ msgstr[3] ""
 
 #: src/Dialogs/CompletedTasks.vala:284 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:294
-#: src/Views/Today.vala:414
+#: src/Views/Today.vala:423
 msgid "Filter By"
 msgstr "Filtriraj po"
 
@@ -2945,7 +2945,7 @@ msgstr "Vrstni red po meri"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:345
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:354
 msgid "Alphabetically"
 msgstr "Po abecedi"
 
@@ -3363,16 +3363,17 @@ msgstr "Odpri/zapri stransko vrstico"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:609 src/Layouts/TaskDrag.vala:283
+#: src/Layouts/ItemBase.vala:635 src/Layouts/TaskDrag.vala:295
+#: src/Utils/TaskUtils.vala:308
 msgid "Order changed to 'Custom sort order'"
 msgstr "Vrstni red je spremenjen v »Vrstni red po meri«"
 
-#: src/Layouts/ItemBase.vala:807
+#: src/Layouts/ItemBase.vala:833
 #, c-format
 msgid "%s was deleted"
 msgstr "Izbrisano: %s"
 
-#: src/Layouts/ItemBase.vala:808
+#: src/Layouts/ItemBase.vala:834
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -3451,7 +3452,7 @@ msgid "Are you sure you want to delete?"
 msgstr "Ali ste prepričani, da želite izbrisati?"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
-#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:342
+#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:350
 msgid "Sorting"
 msgstr "Razvrščanje"
 
@@ -3460,12 +3461,12 @@ msgid "Project"
 msgstr "Projekt"
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
-#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:348
+#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:357
 msgid "Date Added"
 msgstr "Datum dodajanja"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
-#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:349
+#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:358
 msgid "Date Modified"
 msgstr "Datum spremembe"
 
@@ -3503,27 +3504,27 @@ msgid "Next 30 Days"
 msgstr "Naslednjih 30 dni"
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:357
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:366
 msgid "P1"
 msgstr "P1"
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
-#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:363
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:372
 msgid "P2"
 msgstr "P2"
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
-#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:369
+#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:378
 msgid "P3"
 msgstr "P3"
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
-#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:375
+#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:384
 msgid "P4"
 msgstr "P4"
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
-#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:382
+#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:391
 msgid "Filter by Labels"
 msgstr "Filtriraj po oznakah"
 
@@ -3634,7 +3635,7 @@ msgstr "Ni razpoložljivih projektov. Ustvarite ga s klikom na gumb »+«"
 msgid "Account Migration Required"
 msgstr "Potrebna je selitev računa"
 
-#: src/Layouts/TaskDrag.vala:183
+#: src/Layouts/TaskDrag.vala:186
 msgid "A task can only become a subtask of a task in the same account"
 msgstr "Naloga lahko postane podnaloga samo naloge v istem računu"
 
@@ -3800,12 +3801,12 @@ msgid "No tasks match the selected filters"
 msgstr "Nobena naloga ne ustreza izbranim filtrom"
 
 #: src/Views/Filter.vala:299 src/Views/Label/Label.vala:200
-#: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:98
+#: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:99
 msgid "Add Some Tasks"
 msgstr "Dodajte nekaj nalog"
 
 #: src/Views/Filter.vala:300 src/Views/Label/Label.vala:201
-#: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:99
+#: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:100
 msgid "Press 'a' to create a new task"
 msgstr "Pritisnite »a«, da ustvarite novo nalogo"
 
@@ -3961,15 +3962,15 @@ msgstr "Seznam"
 msgid "Board"
 msgstr "Tabla"
 
-#: src/Views/Project/Project.vala:620
+#: src/Views/Project/Project.vala:620 src/Views/Today.vala:353
 msgid "Custom sort order"
 msgstr "Vrstni red po meri"
 
-#: src/Views/Project/Project.vala:678 src/Views/Today.vala:406
+#: src/Views/Project/Project.vala:678 src/Views/Today.vala:415
 msgid "Show Completed"
 msgstr "Prikaži dokončano"
 
-#: src/Views/Project/Project.vala:679 src/Views/Today.vala:407
+#: src/Views/Project/Project.vala:679 src/Views/Today.vala:416
 msgid "Display completed tasks in the list"
 msgstr "Prikaži dokončane naloge na seznamu"
 
@@ -3986,7 +3987,7 @@ msgstr "Prestavi datum"
 msgid "More Actions"
 msgstr ""
 
-#: src/Views/Today.vala:391
+#: src/Views/Today.vala:400
 msgid "Me"
 msgstr "Jaz"
 
