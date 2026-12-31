@@ -955,7 +955,7 @@ msgstr ""
 #: core/QuickAddCore.vala:1744 src/MainWindow.vala:840 src/MainWindow.vala:883
 #: src/MainWindow.vala:869 src/MainWindow.vala:877 core/QuickAddCore.vala:1750
 #: core/QuickAddCore.vala:1757 src/MainWindow.vala:879 src/MainWindow.vala:892
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:890 src/MainWindow.vala:889
 msgid "Keyboard Shortcuts"
 msgstr "Atallos do teclado"
 
@@ -3048,7 +3048,7 @@ msgstr "Filtro"
 #: src/MainWindow.vala:817 src/MainWindow.vala:843 src/MainWindow.vala:845
 #: src/MainWindow.vala:888 src/MainWindow.vala:874 src/MainWindow.vala:882
 #: src/MainWindow.vala:884 src/MainWindow.vala:897 src/MainWindow.vala:609
-#: src/MainWindow.vala:607
+#: src/MainWindow.vala:607 src/MainWindow.vala:606
 msgid "Archived Projects"
 msgstr "Proxectos arquivados"
 
@@ -4229,7 +4229,7 @@ msgstr ""
 #: src/MainWindow.vala:791 src/MainWindow.vala:817 src/MainWindow.vala:819
 #: src/MainWindow.vala:862 src/MainWindow.vala:848 src/MainWindow.vala:856
 #: src/MainWindow.vala:858 src/MainWindow.vala:871 src/MainWindow.vala:891
-#: src/MainWindow.vala:889
+#: src/MainWindow.vala:889 src/MainWindow.vala:888
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -4435,7 +4435,7 @@ msgstr[1] "%d tarefas"
 #: src/MainWindow.vala:773 src/MainWindow.vala:794 src/MainWindow.vala:820
 #: src/MainWindow.vala:822 src/MainWindow.vala:865 src/MainWindow.vala:851
 #: src/MainWindow.vala:859 src/MainWindow.vala:861 src/MainWindow.vala:874
-#: src/MainWindow.vala:880 src/MainWindow.vala:878
+#: src/MainWindow.vala:880 src/MainWindow.vala:878 src/MainWindow.vala:877
 msgid "Summary & Productivity"
 msgstr "Resumo e produtividade"
 
@@ -4494,7 +4494,7 @@ msgstr "Produtividade"
 #: src/MainWindow.vala:872 src/MainWindow.vala:893 src/MainWindow.vala:919
 #: src/MainWindow.vala:921 src/MainWindow.vala:964 src/MainWindow.vala:950
 #: src/MainWindow.vala:958 src/MainWindow.vala:960 src/MainWindow.vala:973
-#: src/MainWindow.vala:959 src/MainWindow.vala:957
+#: src/MainWindow.vala:959 src/MainWindow.vala:957 src/MainWindow.vala:956
 msgid "See More"
 msgstr "Ver máis"
 
@@ -5346,12 +5346,14 @@ msgstr "Abrir Busca rápida"
 #: src/MainWindow.vala:342 src/MainWindow.vala:343 src/MainWindow.vala:349
 #: src/MainWindow.vala:370 src/MainWindow.vala:374 src/MainWindow.vala:379
 #: src/MainWindow.vala:388 src/MainWindow.vala:389 src/MainWindow.vala:387
+#: src/MainWindow.vala:386
 msgid "Task was modified on another device"
 msgstr "A tarefa foi modificada noutro dispositivo"
 
 #: src/MainWindow.vala:344 src/MainWindow.vala:345 src/MainWindow.vala:351
 #: src/MainWindow.vala:372 src/MainWindow.vala:376 src/MainWindow.vala:381
 #: src/MainWindow.vala:390 src/MainWindow.vala:391 src/MainWindow.vala:389
+#: src/MainWindow.vala:388
 msgid "Sync Now"
 msgstr "Sincronizar agora"
 
@@ -5359,7 +5361,7 @@ msgstr "Sincronizar agora"
 #: src/MainWindow.vala:794 src/MainWindow.vala:815 src/MainWindow.vala:841
 #: src/MainWindow.vala:843 src/MainWindow.vala:886 src/MainWindow.vala:872
 #: src/MainWindow.vala:880 src/MainWindow.vala:882 src/MainWindow.vala:895
-#: src/MainWindow.vala:893 src/MainWindow.vala:891
+#: src/MainWindow.vala:893 src/MainWindow.vala:891 src/MainWindow.vala:890
 msgid "About Planify"
 msgstr "Sobre o Planify"
 
@@ -5367,7 +5369,7 @@ msgstr "Sobre o Planify"
 #: src/MainWindow.vala:869 src/MainWindow.vala:890 src/MainWindow.vala:916
 #: src/MainWindow.vala:918 src/MainWindow.vala:961 src/MainWindow.vala:947
 #: src/MainWindow.vala:955 src/MainWindow.vala:957 src/MainWindow.vala:970
-#: src/MainWindow.vala:956 src/MainWindow.vala:954
+#: src/MainWindow.vala:956 src/MainWindow.vala:954 src/MainWindow.vala:953
 msgid "Oops! Something happened"
 msgstr "Vaites! Pasou algo"
 
@@ -5377,6 +5379,7 @@ msgstr "Vaites! Pasou algo"
 #: src/MainWindow.vala:980 src/MainWindow.vala:1002 src/MainWindow.vala:1010
 #: src/MainWindow.vala:1008 src/MainWindow.vala:1028 src/MainWindow.vala:1032
 #: src/MainWindow.vala:1041 src/MainWindow.vala:1027 src/MainWindow.vala:1025
+#: src/MainWindow.vala:1024
 msgid "Task completed"
 msgstr "Tarefa concluída"
 
@@ -5385,7 +5388,7 @@ msgstr "Tarefa concluída"
 #: src/MainWindow.vala:938 src/MainWindow.vala:981 src/MainWindow.vala:1003
 #: src/MainWindow.vala:1011 src/MainWindow.vala:1009 src/MainWindow.vala:1029
 #: src/MainWindow.vala:1033 src/MainWindow.vala:1042 src/MainWindow.vala:1028
-#: src/MainWindow.vala:1026
+#: src/MainWindow.vala:1026 src/MainWindow.vala:1025
 msgid "View"
 msgstr "Vista"
 
@@ -5395,6 +5398,7 @@ msgstr "Vista"
 #: src/MainWindow.vala:1049 src/MainWindow.vala:1047 src/MainWindow.vala:1067
 #: src/MainWindow.vala:1071 src/MainWindow.vala:1080 src/MainWindow.vala:1066
 #: src/MainWindow.vala:1064 src/MainWindow.vala:1084 src/MainWindow.vala:1086
+#: src/MainWindow.vala:1085
 msgid "Database Integrity Check Failed"
 msgstr "Fallou a comprobación da integridade da base de datos"
 
@@ -5404,6 +5408,7 @@ msgstr "Fallou a comprobación da integridade da base de datos"
 #: src/MainWindow.vala:1050 src/MainWindow.vala:1048 src/MainWindow.vala:1068
 #: src/MainWindow.vala:1072 src/MainWindow.vala:1081 src/MainWindow.vala:1067
 #: src/MainWindow.vala:1065 src/MainWindow.vala:1085 src/MainWindow.vala:1087
+#: src/MainWindow.vala:1086
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -5432,6 +5437,7 @@ msgstr ""
 #: src/MainWindow.vala:1052 src/MainWindow.vala:1050 src/MainWindow.vala:1070
 #: src/MainWindow.vala:1074 src/MainWindow.vala:1083 src/MainWindow.vala:1069
 #: src/MainWindow.vala:1067 src/MainWindow.vala:1087 src/MainWindow.vala:1089
+#: src/MainWindow.vala:1088
 msgid "Reset Database"
 msgstr "Restaurar base de datos"
 
@@ -7307,27 +7313,27 @@ msgstr ""
 msgid "More Actions"
 msgstr ""
 
-#: src/MainWindow.vala:1053 src/MainWindow.vala:1055
+#: src/MainWindow.vala:1053 src/MainWindow.vala:1055 src/MainWindow.vala:1054
 msgid "Forget about forgetting things"
 msgstr ""
 
-#: src/MainWindow.vala:1056 src/MainWindow.vala:1058
+#: src/MainWindow.vala:1056 src/MainWindow.vala:1058 src/MainWindow.vala:1057
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.vala:1059 src/MainWindow.vala:1061
+#: src/MainWindow.vala:1059 src/MainWindow.vala:1061 src/MainWindow.vala:1060
 msgid "Source Code"
 msgstr ""
 
-#: src/MainWindow.vala:1060 src/MainWindow.vala:1062
+#: src/MainWindow.vala:1060 src/MainWindow.vala:1062 src/MainWindow.vala:1061
 msgid "Help Translate"
 msgstr ""
 
-#: src/MainWindow.vala:1061 src/MainWindow.vala:1063
+#: src/MainWindow.vala:1061 src/MainWindow.vala:1063 src/MainWindow.vala:1062
 msgid "Contributors"
 msgstr ""
 
-#: src/MainWindow.vala:1062 src/MainWindow.vala:1064
+#: src/MainWindow.vala:1062 src/MainWindow.vala:1064 src/MainWindow.vala:1063
 msgid "Support Planify"
 msgstr ""
 
