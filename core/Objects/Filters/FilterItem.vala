@@ -78,6 +78,10 @@ public class Objects.Filters.FilterItem : GLib.Object {
                     return_value = return_value || (item.has_due && Utils.Datetime.is_next_x_week (item.due.datetime, 30));
                 } else if (filter.value == "6") {
                     return_value = return_value || !item.has_due;
+                } else if (filter.value == "7") {
+                    // Started: the date, which is DTSTART on CalDAV, isn't later than today.
+                    return_value = return_value || !item.has_due ||
+                        Utils.Datetime.calendar_day (item.due.datetime) <= Utils.Datetime.calendar_day (new GLib.DateTime.now_local ());
                 }
             }
         }
