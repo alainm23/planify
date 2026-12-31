@@ -226,7 +226,7 @@ msgstr "Logbuch"
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
 #: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
-#: src/Views/Project/Board.vala:245 src/Views/Project/List.vala:225
+#: src/Views/Project/Board.vala:241 src/Views/Project/List.vala:225
 #: src/Views/Project/Project.vala:131 src/Views/Project/Project.vala:215
 #: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:132
@@ -3926,11 +3926,11 @@ msgstr "Noch keine Abschnitte vorhanden"
 msgid "Create a section to start adding tasks to this board"
 msgstr "Erstelle einen Abschnitt, um Aufgaben zu diesem Board hinzuzufügen"
 
-#: src/Views/Project/Board.vala:377
+#: src/Views/Project/Board.vala:373
 msgid "Schedule"
 msgstr "Terminplan"
 
-#: src/Views/Project/Board.vala:415 src/Views/Project/List.vala:297
+#: src/Views/Project/Board.vala:411 src/Views/Project/List.vala:297
 msgid "When?"
 msgstr "Wann?"
 

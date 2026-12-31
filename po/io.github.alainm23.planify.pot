@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:50+0000\n"
+"POT-Creation-Date: 2026-12-31 17:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -230,7 +230,7 @@ msgstr ""
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:157
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:174
 #: src/Dialogs/ProjectPicker.vala:219 src/ViewWindow.vala:45
-#: src/Views/Project/Board.vala:245 src/Views/Project/List.vala:225
+#: src/Views/Project/Board.vala:241 src/Views/Project/List.vala:225
 #: src/Views/Project/Project.vala:131 src/Views/Project/Project.vala:215
 #: src/Widgets/ItemChangeHistoryRow.vala:159
 #: src/Widgets/ProjectItemRow.vala:132
@@ -3752,11 +3752,11 @@ msgstr ""
 msgid "Create a section to start adding tasks to this board"
 msgstr ""
 
-#: src/Views/Project/Board.vala:377
+#: src/Views/Project/Board.vala:373
 msgid "Schedule"
 msgstr ""
 
-#: src/Views/Project/Board.vala:415 src/Views/Project/List.vala:297
+#: src/Views/Project/Board.vala:411 src/Views/Project/List.vala:297
 msgid "When?"
 msgstr ""
 
