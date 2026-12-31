@@ -20,7 +20,7 @@
  */
 
 public class Widgets.MultiSelectToolbar : Adw.Bin {
-    public Objects.Project project { get; construct; }
+    public Objects.Project? project { get; construct; default = null; }
 
     private Gtk.Label size_label;
     private Widgets.ScheduleButton schedule_button;
@@ -56,6 +56,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         );
     }
 
+    public MultiSelectToolbar.across_projects () {
+        Object (
+            hexpand: true,
+            valign: Gtk.Align.END
+        );
+    }
+
     construct {
         css_classes = { "sidebar" };
 
@@ -86,8 +93,12 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         label_button = new Widgets.LabelPicker.LabelButton () {
             sensitive = false,
-            source = project.source
+            visible = project != null
         };
+
+        if (project != null) {
+            label_button.source = project.source;
+        }
 
         priority_button = new Widgets.PriorityButton () {
             sensitive = false
@@ -186,7 +197,9 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         move_button.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
 
-            dialog.project = project;
+            if (project != null) {
+                dialog.project = project;
+            }
             dialog.show_sections = true;
 
             dialog.destination_selected.connect ((destination, section_id) => {
@@ -248,20 +261,34 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     private void update_items (Gee.ArrayList<Objects.Item> objects) {
-        if (project.source_type == SourceType.LOCAL || project.source_type == SourceType.CALDAV) {
-            foreach (Objects.Item item in objects) {
+        var todoist_batches = new Gee.HashMap<string, Gee.ArrayList<Objects.Item>> ();
+
+        foreach (Objects.Item item in objects) {
+            var source_type = item.project.source_type;
+            if (source_type == SourceType.LOCAL || source_type == SourceType.CALDAV) {
                 item.update_async ("");
-            }            
-        } else if (project.source_type == SourceType.TODOIST) {
-            done_button.is_loading = true;
-            Services.Todoist.get_default ().update_items.begin (objects, (obj, res) => {
+            } else if (source_type == SourceType.TODOIST) {
+                if (!todoist_batches.has_key (item.project.source_id)) {
+                    todoist_batches[item.project.source_id] = new Gee.ArrayList<Objects.Item> ();
+                }
+
+                todoist_batches[item.project.source_id].add (item);
+            }
+        }
+
+        int pending = todoist_batches.size;
+        done_button.is_loading = pending > 0;
+        foreach (var batch in todoist_batches.values) {
+            Services.Todoist.get_default ().update_items.begin (batch, (obj, res) => {
                 Services.Todoist.get_default ().update_items.end (res);
 
-                foreach (Objects.Item item in objects) {
+                foreach (Objects.Item item in batch) {
                     item.update_local ();
                 }
 
-                done_button.is_loading = false;
+                if (--pending == 0) {
+                    done_button.is_loading = false;
+                }
             });
         }
 
