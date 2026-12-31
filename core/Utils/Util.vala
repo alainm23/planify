@@ -21,7 +21,8 @@
 
 public class Util : GLib.Object {
     public delegate void DatabaseClearedFunc ();
-
+    private const string[] DATE_PARSER_LANGUAGES = { "en", "es" };
+    
     private static Util? _instance;
     public static Util get_default () {
         if (_instance == null) {
@@ -249,6 +250,11 @@ public class Util : GLib.Object {
         }
         
         return "en";
+    }
+
+    public static string get_date_parser_language () {
+        string lang = get_user_language ();
+        return lang in DATE_PARSER_LANGUAGES ? lang : "en";
     }
 
     public string get_badge_name () {

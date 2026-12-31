@@ -80,6 +80,7 @@ body:
         - None (local only)
         - Todoist
         - Nextcloud (CalDAV)
+        - Nextcloud Deck
         - Other CalDAV
         - Not relevant
     validations:

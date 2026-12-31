@@ -882,6 +882,15 @@ public class Services.Store : GLib.Object {
         objects_changed (typeof (Objects.Item));
     }
 
+    public void save_items_day_order (Gee.Collection<Objects.Item> items) {
+        if (items.is_empty) {
+            return;
+        }
+
+        Services.Database.get_default ().update_items_day_order (items);
+        objects_changed (typeof (Objects.Item));
+    }
+
     public void update_item_pin (Objects.Item item) {
         if (Services.Database.get_default ().update_item (item)) {
             item_pin_change (item);

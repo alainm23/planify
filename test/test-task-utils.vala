@@ -215,7 +215,46 @@ namespace PlanifyTaskUtilsTests {
         assert_cmpint (k2.child_order, CompareOperator.EQ, 2000);
     }
 
+    private Objects.Item make_today_item (Objects.Project project, string name) {
+        var item = make_item (project, name, 1000);
+        item.due.date = Utils.Datetime.get_todoist_datetime_format (
+            Utils.Datetime.get_date_only (new GLib.DateTime.now_local ())
+        );
+        return item;
+    }
+
+    private void test_today_order_puts_unarranged_tasks_last () {
+        var project = make_project ();
+        var arranged = make_today_item (project, "arranged");
+        var unarranged = make_today_item (project, "unarranged");
+        arranged.day_order = 2000;
+
+        assert_true (Utils.TaskUtils.compare_day_order (arranged, unarranged) < 0);
+        assert_true (Utils.TaskUtils.compare_day_order (unarranged, arranged) > 0);
+    }
+
+    private void test_move_before_in_today_keeps_project_order () {
+        var project = make_project ();
+        var a = make_today_item (project, "a");
+        var b = make_today_item (project, "b");
+        var c = make_today_item (project, "c");
+        a.day_order = 1;
+        b.day_order = 2;
+        c.day_order = 3;
+        Services.Settings.get_default ().settings.set_string ("today-sort-order", SortedByType.MANUAL.to_string ());
+
+        Utils.TaskUtils.move_before_in_today (c, a);
+        settle ();
+
+        assert_true (c.day_order < a.day_order && a.day_order < b.day_order);
+        assert_cmpint (a.child_order, CompareOperator.EQ, 1000);
+        assert_cmpint (c.child_order, CompareOperator.EQ, 1000);
+        assert_cmpstr (c.project_id, CompareOperator.EQ, project.id);
+    }
+
     public void register () {
+        Test.add_func ("/ui/task-utils/today_order_puts_unarranged_tasks_last", test_today_order_puts_unarranged_tasks_last);
+        Test.add_func ("/ui/task-utils/move_before_in_today_keeps_project_order", test_move_before_in_today_keeps_project_order);
         Test.add_func ("/ui/task-utils/move_before_first", test_move_before_first);
         Test.add_func ("/ui/task-utils/move_before_between_neighbours", test_move_before_between_neighbours);
         Test.add_func ("/ui/task-utils/move_before_renumbers_without_a_gap", test_move_before_renumbers_without_a_gap);

@@ -97,7 +97,10 @@ public class Layouts.TaskDrag : GLib.Object {
                     }
 
                     row.motion_top_grid.height_request = picked_widget.frame.get_height ();
-                    row.motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
+                    row.motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer &&
+                        (row.today_order || item.project.sorted_by == SortedByType.MANUAL);
+                } else if (row.today_order) {
+                    return;
                 } else if (value.dup_object () is Widgets.MagicButton) {
                     row.motion_top_grid.height_request = 30;
                     row.motion_top_revealer.reveal_child = drop_motion_ctrl.contains_pointer && item.project.sorted_by == SortedByType.MANUAL;
@@ -275,6 +278,15 @@ public class Layouts.TaskDrag : GLib.Object {
 
             if (picked_widget == row) {
                 return false;
+            }
+
+            if (row.today_order) {
+                if (!picked_widget.today_order) {
+                    return false;
+                }
+
+                Utils.TaskUtils.move_before_in_today (picked_widget.item, item);
+                return true;
             }
 
             if (item.project.sorted_by != SortedByType.MANUAL) {

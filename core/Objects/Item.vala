@@ -2348,6 +2348,14 @@ public class Objects.Item : Objects.BaseObject {
     public async GLib.DateTime? update_next_recurrency () {
         GLib.DateTime base_datetime = due.datetime;
 
+        string old_due_date = due.date;
+        int old_recurrency_count = due.recurrency_count;
+        string old_deadline_date = deadline_date;
+        var old_reminder_dates = new Gee.HashMap<Objects.Reminder, string> ();
+        foreach (Objects.Reminder reminder in reminders) {
+            old_reminder_dates[reminder] = reminder.due.date;
+        }
+
         if (due.recurrency_from_completion) {
             // Repeat from the completion date: anchor the next occurrence to today,
             // keeping the original due time-of-day so a task due at 09:00 stays at 09:00.
@@ -2386,34 +2394,45 @@ public class Objects.Item : Objects.BaseObject {
 
         if (project.source_type == SourceType.LOCAL) {
             Services.Store.instance ().update_item (this);
-        } else if (project.source_type == SourceType.TODOIST) {
-            loading = true;
-            var response = yield Services.Todoist.get_default ().close_item (this);
-            loading = false;
-            if (response.status) {
-                Services.Store.instance ().update_item (this);
-            } else {
-                return null;
-            }
-        } else if (project.source_type == SourceType.CALDAV) {
-            loading = true;
-            if (project.is_deck) {
-                yield _update_deck ();
-                Services.Store.instance ().update_item (this);
-            } else {
-                var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
-                var response = yield caldav_client.add_item (this, true);
-                if (response.status) {
-                    Services.Store.instance ().update_item (this);
-                } else {
-                    loading = false;
-                    return null;
-                }
-            }
-            loading = false;
+            return due.datetime;
         }
 
+        HttpResponse? response = null;
+        loading = true;
+        if (project.source_type == SourceType.TODOIST) {
+            response = yield Services.Todoist.get_default ().close_item (this);
+        } else if (project.source_type == SourceType.CALDAV && project.is_deck) {
+            response = yield Services.Deck.Core.get_default ().save_card (this);
+        } else if (project.source_type == SourceType.CALDAV) {
+            var caldav_client = Services.CalDAV.Core.get_default ().get_client (project.source);
+            response = yield caldav_client.add_item (this, true);
+        }
+        loading = false;
+
+        if (response != null && !response.status) {
+            restore_recurrency (old_due_date, old_recurrency_count, old_deadline_date, old_reminder_dates);
+            Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            return null;
+        }
+
+        Services.Store.instance ().update_item (this);
         return due.datetime;
+    }
+
+    private void restore_recurrency (string old_due_date, int old_recurrency_count, string old_deadline_date,
+                                     Gee.HashMap<Objects.Reminder, string> old_reminder_dates) {
+        due.date = old_due_date;
+        due.recurrency_count = old_recurrency_count;
+        deadline_date = old_deadline_date;
+
+        foreach (var entry in old_reminder_dates.entries) {
+            if (entry.key.due.date != entry.value) {
+                entry.key.due.date = entry.value;
+                Services.Store.instance ().update_reminder (entry.key);
+            }
+        }
+
+        Services.Store.instance ().objects_changed (typeof (Objects.Item));
     }
 
     /*
