@@ -128,7 +128,7 @@ msgstr "CalDAV"
 #: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:350
 #: src/Views/Today.vala:379 src/Widgets/ItemDetailCompleted.vala:83
 #: src/Views/Today.vala:359 src/Views/Today.vala:388 src/Views/Today.vala:437
-#: src/Views/Today.vala:466
+#: src/Views/Today.vala:466 src/Views/Today.vala:477 src/Views/Today.vala:506
 msgid "Priority"
 msgstr "優先度"
 
@@ -152,6 +152,7 @@ msgstr "セクション"
 
 #: core/Enum.vala:364 src/Views/Today.vala:914 src/Views/Today.vala:880
 #: src/Views/Today.vala:403 src/Views/Today.vala:412 src/Views/Today.vala:490
+#: src/Views/Today.vala:530
 msgid "Assignment"
 msgstr "担当"
 
@@ -212,7 +213,7 @@ msgstr "ピン止め"
 #: src/Views/Project/Project.vala:624 src/Views/Project/Project.vala:623
 #: src/Views/Scheduled/Scheduled.vala:224 src/Views/Today.vala:824
 #: src/Views/Scheduled/Scheduled.vala:251 src/Views/Today.vala:347
-#: src/Views/Today.vala:356 src/Views/Today.vala:434
+#: src/Views/Today.vala:356 src/Views/Today.vala:434 src/Views/Today.vala:474
 msgid "Deadline"
 msgstr "期限"
 
@@ -1268,7 +1269,7 @@ msgstr "ダークブルー"
 #: core/Utils/Util.vala:260 src/Dialogs/Preferences/Pages/General.vala:44
 #: src/Views/Today.vala:875 src/Widgets/ItemChangeHistoryRow.vala:351
 #: src/Views/Today.vala:398 core/Utils/Util.vala:266 src/Views/Today.vala:407
-#: src/Views/Today.vala:485
+#: src/Views/Today.vala:485 src/Views/Today.vala:525
 msgid "None"
 msgstr "なし"
 
@@ -1907,6 +1908,7 @@ msgstr[0] "年"
 #: src/Views/Project/Project.vala:622 src/Views/Scheduled/Scheduled.vala:223
 #: src/Views/Today.vala:823 src/Views/Scheduled/Scheduled.vala:250
 #: src/Views/Today.vala:346 src/Views/Today.vala:355 src/Views/Today.vala:433
+#: src/Views/Today.vala:473
 msgid "Date"
 msgstr "日付"
 
@@ -2308,6 +2310,7 @@ msgstr[0] ""
 #: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:891
 #: src/Dialogs/CompletedTasks.vala:284 src/Views/Scheduled/Scheduled.vala:294
 #: src/Views/Today.vala:414 src/Views/Today.vala:423 src/Views/Today.vala:501
+#: src/Views/Today.vala:541
 msgid "Filter By"
 msgstr "フィルター"
 
@@ -3105,6 +3108,7 @@ msgstr "カスタマイズした並び順"
 #: src/Views/Project/Project.vala:621 src/Views/Scheduled/Scheduled.vala:222
 #: src/Views/Today.vala:822 src/Views/Scheduled/Scheduled.vala:249
 #: src/Views/Today.vala:345 src/Views/Today.vala:354 src/Views/Today.vala:432
+#: src/Views/Today.vala:472
 msgid "Alphabetically"
 msgstr "アルファベット順"
 
@@ -4206,6 +4210,7 @@ msgstr "削除してもよろしいですか?"
 #: src/Views/Project/Project.vala:617 src/Views/Scheduled/Scheduled.vala:219
 #: src/Views/Today.vala:819 src/Views/Scheduled/Scheduled.vala:246
 #: src/Views/Today.vala:342 src/Views/Today.vala:350 src/Views/Today.vala:428
+#: src/Views/Today.vala:468
 msgid "Sorting"
 msgstr "並べ替え"
 
@@ -4220,6 +4225,7 @@ msgstr "プロジェクト"
 #: src/Views/Project/Project.vala:624 src/Views/Scheduled/Scheduled.vala:225
 #: src/Views/Today.vala:825 src/Views/Scheduled/Scheduled.vala:252
 #: src/Views/Today.vala:348 src/Views/Today.vala:357 src/Views/Today.vala:435
+#: src/Views/Today.vala:475
 msgid "Date Added"
 msgstr "追加日"
 
@@ -4230,6 +4236,7 @@ msgstr "追加日"
 #: src/Views/Project/Project.vala:625 src/Views/Scheduled/Scheduled.vala:226
 #: src/Views/Today.vala:826 src/Views/Scheduled/Scheduled.vala:253
 #: src/Views/Today.vala:349 src/Views/Today.vala:358 src/Views/Today.vala:436
+#: src/Views/Today.vala:476
 msgid "Date Modified"
 msgstr "変更日"
 
@@ -4306,6 +4313,7 @@ msgstr "今後 30 日間"
 #: src/Views/Project/Project.vala:649 src/Views/Scheduled/Scheduled.vala:234
 #: src/Views/Today.vala:834 src/Views/Scheduled/Scheduled.vala:261
 #: src/Views/Today.vala:357 src/Views/Today.vala:366 src/Views/Today.vala:444
+#: src/Views/Today.vala:484
 msgid "P1"
 msgstr "P1"
 
@@ -4316,6 +4324,7 @@ msgstr "P1"
 #: src/Views/Project/Project.vala:655 src/Views/Scheduled/Scheduled.vala:240
 #: src/Views/Today.vala:840 src/Views/Scheduled/Scheduled.vala:267
 #: src/Views/Today.vala:363 src/Views/Today.vala:372 src/Views/Today.vala:450
+#: src/Views/Today.vala:490
 msgid "P2"
 msgstr "P2"
 
@@ -4326,6 +4335,7 @@ msgstr "P2"
 #: src/Views/Project/Project.vala:661 src/Views/Scheduled/Scheduled.vala:246
 #: src/Views/Today.vala:846 src/Views/Scheduled/Scheduled.vala:273
 #: src/Views/Today.vala:369 src/Views/Today.vala:378 src/Views/Today.vala:456
+#: src/Views/Today.vala:496
 msgid "P3"
 msgstr "P3"
 
@@ -4336,6 +4346,7 @@ msgstr "P3"
 #: src/Views/Project/Project.vala:667 src/Views/Scheduled/Scheduled.vala:252
 #: src/Views/Today.vala:852 src/Views/Scheduled/Scheduled.vala:279
 #: src/Views/Today.vala:375 src/Views/Today.vala:384 src/Views/Today.vala:462
+#: src/Views/Today.vala:502
 msgid "P4"
 msgstr "P4"
 
@@ -4346,6 +4357,7 @@ msgstr "P4"
 #: src/Views/Project/Project.vala:674 src/Views/Scheduled/Scheduled.vala:259
 #: src/Views/Today.vala:859 src/Views/Scheduled/Scheduled.vala:286
 #: src/Views/Today.vala:382 src/Views/Today.vala:391 src/Views/Today.vala:469
+#: src/Views/Today.vala:509
 msgid "Filter by Labels"
 msgstr "ラベルでフィルター"
 
@@ -4804,7 +4816,7 @@ msgstr "プロジェクトの期日"
 #: src/Views/Project/Project.vala:407 src/Views/Project/Project.vala:426
 #: src/Views/Project/Project.vala:454 src/Views/Project/Project.vala:467
 #: src/Views/Project/Project.vala:424 src/Views/Project/Project.vala:423
-#: src/Views/Today.vala:514
+#: src/Views/Today.vala:514 src/Views/Today.vala:554
 msgid "Select"
 msgstr "選択"
 
@@ -4845,7 +4857,7 @@ msgstr "ボード"
 #: src/Views/Project/Project.vala:604 src/Views/Project/Project.vala:623
 #: src/Views/Project/Project.vala:651 src/Views/Project/Project.vala:664
 #: src/Views/Project/Project.vala:621 src/Views/Project/Project.vala:620
-#: src/Views/Today.vala:353 src/Views/Today.vala:431
+#: src/Views/Today.vala:353 src/Views/Today.vala:431 src/Views/Today.vala:471
 msgid "Custom sort order"
 msgstr "カスタマイズした並び順"
 
@@ -4854,6 +4866,7 @@ msgstr "カスタマイズした並び順"
 #: src/Views/Project/Project.vala:722 src/Views/Project/Project.vala:679
 #: src/Views/Project/Project.vala:678 src/Views/Today.vala:883
 #: src/Views/Today.vala:406 src/Views/Today.vala:415 src/Views/Today.vala:493
+#: src/Views/Today.vala:533
 msgid "Show Completed"
 msgstr "実行済みを表示"
 
@@ -4862,6 +4875,7 @@ msgstr "実行済みを表示"
 #: src/Views/Project/Project.vala:723 src/Views/Project/Project.vala:680
 #: src/Views/Project/Project.vala:679 src/Views/Today.vala:884
 #: src/Views/Today.vala:407 src/Views/Today.vala:416 src/Views/Today.vala:494
+#: src/Views/Today.vala:534
 msgid "Display completed tasks in the list"
 msgstr "リストに実行済みのタスクを表示します"
 
@@ -4878,7 +4892,7 @@ msgid "Reschedule"
 msgstr "再スケジュール"
 
 #: src/Views/Today.vala:902 src/Views/Today.vala:868 src/Views/Today.vala:391
-#: src/Views/Today.vala:400 src/Views/Today.vala:478
+#: src/Views/Today.vala:400 src/Views/Today.vala:478 src/Views/Today.vala:518
 msgid "Me"
 msgstr "自分"
 
