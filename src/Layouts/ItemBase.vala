@@ -300,6 +300,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             if (update_id != this.update_id) {
                 update_request ();
             }
+
+            if (today_order) {
+                update_drag_and_drop ();
+            }
         })] = item;
 
         if (task_row != null) {
