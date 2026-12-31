@@ -1293,8 +1293,8 @@ msgid "%OB"
 msgstr "%월"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:64
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:730
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:765
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:733
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:768
 #: src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "뒤로"
@@ -1411,13 +1411,13 @@ msgstr "토요일"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:529
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:532
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "시간"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:867
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBase.vala:917 src/Widgets/ItemChangeHistoryRow.vala:306
@@ -1425,7 +1425,7 @@ msgid "until"
 msgstr "까지"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1433,7 +1433,7 @@ msgid "for"
 msgstr "동안"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1441,7 +1441,7 @@ msgid "times"
 msgstr "횟수"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1464,42 +1464,42 @@ msgstr ""
 msgid "Next week"
 msgstr "다음 주"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:547
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:550
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
 msgid "Save"
 msgstr ""
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:583
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:586
 msgid "Daily"
 msgstr "매일"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:587
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:590
 #, fuzzy
 msgid "Weekdays"
 msgstr "매주"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:591
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:594
 #, fuzzy
 msgid "Weekends"
 msgstr "주"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:595
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:598
 msgid "Weekly"
 msgstr "매주"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:599
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:602
 msgid "Monthly"
 msgstr "매월"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:603
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:606
 msgid "Yearly"
 msgstr "매년"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:607
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:610
 msgid "Custom"
 msgstr "사용자 정의"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:894
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:897
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"

@@ -1299,8 +1299,8 @@ msgid "%OB"
 msgstr "%OB"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:64
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:730
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:765
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:733
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:768
 #: src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "Wstecz"
@@ -1417,13 +1417,13 @@ msgstr "Sobota"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:529
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:532
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "Godzina"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:867
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBase.vala:917 src/Widgets/ItemChangeHistoryRow.vala:306
@@ -1431,7 +1431,7 @@ msgid "until"
 msgstr "do"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1439,7 +1439,7 @@ msgid "for"
 msgstr "powtarzaj"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1447,7 +1447,7 @@ msgid "times"
 msgstr "razy"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1470,40 +1470,40 @@ msgstr "Wpisz datę…"
 msgid "Next week"
 msgstr "Następny tydzień"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:547
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:550
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
 msgid "Save"
 msgstr "Zapisz"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:583
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:586
 msgid "Daily"
 msgstr "Codziennie"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:587
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:590
 msgid "Weekdays"
 msgstr "W dni robocze"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:591
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:594
 msgid "Weekends"
 msgstr "W weekendy"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:595
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:598
 msgid "Weekly"
 msgstr "Co tydzień"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:599
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:602
 msgid "Monthly"
 msgstr "Co miesiąc"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:603
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:606
 msgid "Yearly"
 msgstr "Co rok"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:607
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:610
 msgid "Custom"
 msgstr "Niestandardowe"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:894
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:897
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"

@@ -1251,8 +1251,8 @@ msgid "%OB"
 msgstr "%OB"
 
 #: core/Widgets/Calendar/CalendarHeader.vala:64
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:730
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:765
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:733
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:768
 #: src/Layouts/HeaderBar.vala:103
 msgid "Back"
 msgstr "戻る"
@@ -1369,13 +1369,13 @@ msgstr "土曜日"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:83
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:529
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:532
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:132
 msgid "Time"
 msgstr "時刻"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:94
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:867
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
 #: src/Layouts/ItemBase.vala:917 src/Widgets/ItemChangeHistoryRow.vala:306
@@ -1383,7 +1383,7 @@ msgid "until"
 msgstr "を次の日まで"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1391,7 +1391,7 @@ msgid "for"
 msgstr "を"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1399,7 +1399,7 @@ msgid "times"
 msgstr "回"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:97
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
 #: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
@@ -1422,40 +1422,40 @@ msgstr "日付を入力…"
 msgid "Next week"
 msgstr "来週"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:547
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:550
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
 msgid "Save"
 msgstr "保存"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:583
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:586
 msgid "Daily"
 msgstr "毎日"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:587
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:590
 msgid "Weekdays"
 msgstr "平日"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:591
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:594
 msgid "Weekends"
 msgstr "週末"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:595
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:598
 msgid "Weekly"
 msgstr "毎週"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:599
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:602
 msgid "Monthly"
 msgstr "毎月"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:603
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:606
 msgid "Yearly"
 msgstr "毎年"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:607
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:610
 msgid "Custom"
 msgstr "カスタム"
 
-#: core/Widgets/DateTimePicker/DateTimePicker.vala:894
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:897
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
 msgid "No date"
