@@ -105,8 +105,8 @@ msgstr "CalDAV"
 #: src/Layouts/ItemSortFilter.vala:73 src/Layouts/ItemSortFilter.vala:112
 #: src/Views/Project/Project.vala:626 src/Views/Project/Project.vala:671
 #: src/Views/Scheduled/Scheduled.vala:254
-#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:359
-#: src/Views/Today.vala:388 src/Widgets/ItemDetailCompleted.vala:83
+#: src/Views/Scheduled/Scheduled.vala:283 src/Views/Today.vala:477
+#: src/Views/Today.vala:506 src/Widgets/ItemDetailCompleted.vala:83
 msgid "Priority"
 msgstr "Пріоритет"
 
@@ -127,7 +127,7 @@ msgstr "Дата виконання"
 msgid "Section"
 msgstr "Розділ"
 
-#: core/Enum.vala:364 src/Views/Today.vala:412
+#: core/Enum.vala:364 src/Views/Today.vala:530
 msgid "Assignment"
 msgstr "Призначення"
 
@@ -161,7 +161,7 @@ msgstr "Закріпити"
 #: core/Enum.vala:564 core/Widgets/DeadlineButton.vala:160
 #: src/Layouts/ItemSortFilter.vala:70 src/Services/ExportService.vala:57
 #: src/Views/Project/Project.vala:623 src/Views/Scheduled/Scheduled.vala:251
-#: src/Views/Today.vala:356
+#: src/Views/Today.vala:474
 msgid "Deadline"
 msgstr "Кінцевий термін"
 
@@ -208,7 +208,7 @@ msgstr "без дати"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:135
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:139
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Виконані"
@@ -302,7 +302,7 @@ msgstr "майбутні"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:391
 #: src/Dialogs/DatePicker.vala:209 src/Layouts/ItemSortFilter.vala:83
 #: src/Layouts/ItemSortFilter.vala:263 src/Views/Project/Project.vala:638
-#: src/Views/Project/Project.vala:831 src/Views/Today.vala:134
+#: src/Views/Project/Project.vala:831 src/Views/Today.vala:138
 #: src/Widgets/TaskMenu.vala:57
 msgid "Today"
 msgstr "Сьогодні"
@@ -396,7 +396,7 @@ msgstr "Це не можна скасувати"
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
-#: src/Widgets/MultiSelectToolbar.vala:558
+#: src/Widgets/MultiSelectToolbar.vala:594
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -408,8 +408,8 @@ msgstr "Скасувати"
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
 #: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
-#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:379
-#: src/Widgets/MultiSelectToolbar.vala:559
+#: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:415
+#: src/Widgets/MultiSelectToolbar.vala:595
 msgid "Delete"
 msgstr "Видалити"
 
@@ -1038,7 +1038,7 @@ msgid "Planify Blue"
 msgstr ""
 
 #: core/Utils/Util.vala:266 src/Dialogs/Preferences/Pages/General.vala:44
-#: src/Views/Today.vala:407 src/Widgets/ItemChangeHistoryRow.vala:351
+#: src/Views/Today.vala:525 src/Widgets/ItemChangeHistoryRow.vala:351
 msgid "None"
 msgstr "Немає"
 
@@ -1241,7 +1241,7 @@ msgstr "🏃‍♀️️ Відстежити"
 
 #: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
-#: src/Widgets/MultiSelectToolbar.vala:672
+#: src/Widgets/MultiSelectToolbar.vala:708
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 
@@ -1423,7 +1423,7 @@ msgstr "Час"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:867
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:610
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:265
-#: src/Layouts/ItemBase.vala:901 src/Widgets/ItemChangeHistoryRow.vala:306
+#: src/Layouts/ItemBase.vala:917 src/Widgets/ItemChangeHistoryRow.vala:306
 msgid "until"
 msgstr "до"
 
@@ -1431,7 +1431,7 @@ msgstr "до"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "for"
 msgstr "до"
 
@@ -1439,7 +1439,7 @@ msgstr "до"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "times"
 msgstr "раз(ів)"
 
@@ -1447,7 +1447,7 @@ msgstr "раз(ів)"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:614
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:268
-#: src/Layouts/ItemBase.vala:904 src/Widgets/ItemChangeHistoryRow.vala:312
+#: src/Layouts/ItemBase.vala:920 src/Widgets/ItemChangeHistoryRow.vala:312
 msgid "time"
 msgstr "раз"
 
@@ -1623,7 +1623,7 @@ msgstr[1] "Років"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:76
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:85
 #: src/Layouts/ItemSortFilter.vala:69 src/Views/Project/Project.vala:622
-#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:355
+#: src/Views/Scheduled/Scheduled.vala:250 src/Views/Today.vala:473
 msgid "Date"
 msgstr "Дата"
 
@@ -2000,7 +2000,7 @@ msgstr[1] ""
 
 #: src/Dialogs/CompletedTasks.vala:284 src/Layouts/ItemSortFilter.vala:131
 #: src/Views/Project/Project.vala:732 src/Views/Scheduled/Scheduled.vala:294
-#: src/Views/Today.vala:423
+#: src/Views/Today.vala:541
 msgid "Filter By"
 msgstr "Фільтр"
 
@@ -2010,7 +2010,7 @@ msgstr "Фільтр"
 msgid "No Date"
 msgstr "Без дати"
 
-#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:110
+#: src/Dialogs/DatePicker.vala:106 src/Widgets/MultiSelectToolbar.vala:122
 msgid "Done"
 msgstr "Готово"
 
@@ -2922,7 +2922,7 @@ msgstr "Вручну"
 
 #: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 #: src/Layouts/ItemSortFilter.vala:68 src/Views/Project/Project.vala:621
-#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:354
+#: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:472
 msgid "Alphabetically"
 msgstr "Алфавітом"
 
@@ -3208,7 +3208,7 @@ msgid "Pending"
 msgstr "Очікує на розгляд"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
-#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:133
+#: src/Views/Scheduled/ScheduledOverdue.vala:43 src/Views/Today.vala:137
 msgid "Overdue"
 msgstr "Прострочено"
 
@@ -3334,18 +3334,18 @@ msgstr "Відкрити/Закрити бічну панель"
 msgid "Open in New Window"
 msgstr ""
 
-#: src/Layouts/ItemBase.vala:635 src/Layouts/TaskDrag.vala:295
+#: src/Layouts/ItemBase.vala:651 src/Layouts/TaskDrag.vala:295
 #: src/Utils/TaskUtils.vala:308
 msgid "Order changed to 'Custom sort order'"
 msgstr "Порядок змінено на «Власний порядок сортування»"
 
 # # c-format
-#: src/Layouts/ItemBase.vala:833
+#: src/Layouts/ItemBase.vala:849
 #, c-format
 msgid "%s was deleted"
 msgstr "%s було видалено"
 
-#: src/Layouts/ItemBase.vala:834
+#: src/Layouts/ItemBase.vala:850
 msgid "Undo"
 msgstr "Скасувати"
 
@@ -3394,12 +3394,12 @@ msgstr "Оновлено: %s"
 msgid "Created: %s"
 msgstr "Створено: %s"
 
-#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/MultiSelectToolbar.vala:371
-#: src/Widgets/MultiSelectToolbar.vala:599 src/Widgets/TaskEditor.vala:442
+#: src/Layouts/ItemSidebarView.vala:510 src/Widgets/MultiSelectToolbar.vala:407
+#: src/Widgets/MultiSelectToolbar.vala:635 src/Widgets/TaskEditor.vala:442
 msgid "Use as a Note"
 msgstr "Використати як нотатку"
 
-#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:375
+#: src/Layouts/ItemSidebarView.vala:512 src/Widgets/MultiSelectToolbar.vala:411
 #: src/Widgets/TaskEditor.vala:450
 msgid "Copy to Clipboard"
 msgstr "Копіювати в буфер обміну"
@@ -3425,7 +3425,7 @@ msgid "Are you sure you want to delete?"
 msgstr "Ви впевнені, що хочете видалити?"
 
 #: src/Layouts/ItemSortFilter.vala:63 src/Views/Project/Project.vala:617
-#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:350
+#: src/Views/Scheduled/Scheduled.vala:246 src/Views/Today.vala:468
 msgid "Sorting"
 msgstr "Сортування"
 
@@ -3434,12 +3434,12 @@ msgid "Project"
 msgstr ""
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:624
-#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:357
+#: src/Views/Scheduled/Scheduled.vala:252 src/Views/Today.vala:475
 msgid "Date Added"
 msgstr "Датою додавання"
 
 #: src/Layouts/ItemSortFilter.vala:72 src/Views/Project/Project.vala:625
-#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:358
+#: src/Views/Scheduled/Scheduled.vala:253 src/Views/Today.vala:476
 msgid "Date Modified"
 msgstr "За датою зміни"
 
@@ -3477,27 +3477,27 @@ msgid "Next 30 Days"
 msgstr "Наступні 30 днів"
 
 #: src/Layouts/ItemSortFilter.vala:93 src/Views/Project/Project.vala:649
-#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:366
+#: src/Views/Scheduled/Scheduled.vala:261 src/Views/Today.vala:484
 msgid "P1"
 msgstr "П1"
 
 #: src/Layouts/ItemSortFilter.vala:98 src/Views/Project/Project.vala:655
-#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:372
+#: src/Views/Scheduled/Scheduled.vala:267 src/Views/Today.vala:490
 msgid "P2"
 msgstr "П2"
 
 #: src/Layouts/ItemSortFilter.vala:103 src/Views/Project/Project.vala:661
-#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:378
+#: src/Views/Scheduled/Scheduled.vala:273 src/Views/Today.vala:496
 msgid "P3"
 msgstr "П3"
 
 #: src/Layouts/ItemSortFilter.vala:108 src/Views/Project/Project.vala:667
-#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:384
+#: src/Views/Scheduled/Scheduled.vala:279 src/Views/Today.vala:502
 msgid "P4"
 msgstr "П4"
 
 #: src/Layouts/ItemSortFilter.vala:115 src/Views/Project/Project.vala:674
-#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:391
+#: src/Views/Scheduled/Scheduled.vala:286 src/Views/Today.vala:509
 msgid "Filter by Labels"
 msgstr "Фільтрувати за мітками"
 
@@ -3748,7 +3748,7 @@ msgstr ""
 
 #: src/Views/Filter.vala:75 src/Views/Label/Label.vala:65
 #: src/Views/Label/Labels.vala:46 src/Views/Project/Project.vala:123
-#: src/Views/Scheduled/Scheduled.vala:59 src/Views/Today.vala:75
+#: src/Views/Scheduled/Scheduled.vala:59 src/Views/Today.vala:79
 msgid "View Option Menu"
 msgstr "Показати меню параметрів"
 
@@ -3905,7 +3905,7 @@ msgstr ""
 msgid "Project Deadline"
 msgstr "Кінцевий термін проєкту"
 
-#: src/Views/Project/Project.vala:426
+#: src/Views/Project/Project.vala:426 src/Views/Today.vala:554
 msgid "Select"
 msgstr "Вибрати"
 
@@ -3929,15 +3929,15 @@ msgstr "Список"
 msgid "Board"
 msgstr "Дошка"
 
-#: src/Views/Project/Project.vala:620 src/Views/Today.vala:353
+#: src/Views/Project/Project.vala:620 src/Views/Today.vala:471
 msgid "Custom sort order"
 msgstr "Вручну"
 
-#: src/Views/Project/Project.vala:678 src/Views/Today.vala:415
+#: src/Views/Project/Project.vala:678 src/Views/Today.vala:533
 msgid "Show Completed"
 msgstr "Показати виконані"
 
-#: src/Views/Project/Project.vala:679 src/Views/Today.vala:416
+#: src/Views/Project/Project.vala:679 src/Views/Today.vala:534
 msgid "Display completed tasks in the list"
 msgstr "Відображати виконані завдання у списку"
 
@@ -3945,16 +3945,16 @@ msgstr "Відображати виконані завдання у списку
 msgid "Search completed tasks"
 msgstr "Пошук виконаних завдань"
 
-#: src/Views/Scheduled/ScheduledOverdue.vala:51 src/Views/Today.vala:128
+#: src/Views/Scheduled/ScheduledOverdue.vala:51 src/Views/Today.vala:132
 msgid "Reschedule"
 msgstr "Перенести"
 
 #: src/Views/Scheduled/ScheduledSection.vala:122
-#: src/Widgets/MultiSelectToolbar.vala:103
+#: src/Widgets/MultiSelectToolbar.vala:115
 msgid "More Actions"
 msgstr ""
 
-#: src/Views/Today.vala:400
+#: src/Views/Today.vala:518
 msgid "Me"
 msgstr "Я"
 
@@ -4268,50 +4268,50 @@ msgstr "Додати підзавдання"
 msgid "No subtasks added yet. Get started!"
 msgstr "Підзавдань ще не додано. Почніть зараз!"
 
-#: src/Widgets/MultiSelectToolbar.vala:83
+#: src/Widgets/MultiSelectToolbar.vala:91
 msgid "Move to Project"
 msgstr "Перемістити до проєкту"
 
-#: src/Widgets/MultiSelectToolbar.vala:369
+#: src/Widgets/MultiSelectToolbar.vala:405
 msgid "Mark as Completed"
 msgstr "Позначити як завершене"
 
-#: src/Widgets/MultiSelectToolbar.vala:419
+#: src/Widgets/MultiSelectToolbar.vala:455
 #, c-format
 msgid "%d task copied to clipboard"
 msgid_plural "%d tasks copied to clipboard"
 msgstr[0] "%d завдання скопійовано"
 msgstr[1] "%d завдань скопійовано"
 
-#: src/Widgets/MultiSelectToolbar.vala:539
+#: src/Widgets/MultiSelectToolbar.vala:575
 msgid "Delete To-Do"
 msgstr "Видалити завдання"
 
-#: src/Widgets/MultiSelectToolbar.vala:540
+#: src/Widgets/MultiSelectToolbar.vala:576
 msgid "Are you sure you want to delete this to-do?"
 msgstr "Ви впевнені, що хочете видалити це завдання?"
 
 # # c-format
-#: src/Widgets/MultiSelectToolbar.vala:543
+#: src/Widgets/MultiSelectToolbar.vala:579
 #, c-format
 msgid "Delete %d To-Do"
 msgid_plural "Delete %d To-Dos"
 msgstr[0] "Видалити %d завдання"
 msgstr[1] "Видалити %d завдань"
 
-#: src/Widgets/MultiSelectToolbar.vala:549
+#: src/Widgets/MultiSelectToolbar.vala:585
 #, c-format
 msgid "Are you sure you want to delete this %d to-do?"
 msgid_plural "Are you sure you want to delete these %d to-dos?"
 msgstr[0] "Ви впевнені, що хочете видалити це %d завдання?"
 msgstr[1] "Ви впевнені, що хочете видалити ці %d завданнь?"
 
-#: src/Widgets/MultiSelectToolbar.vala:599
+#: src/Widgets/MultiSelectToolbar.vala:635
 msgid "Use as a Task"
 msgstr ""
 
 # c-format
-#: src/Widgets/MultiSelectToolbar.vala:680
+#: src/Widgets/MultiSelectToolbar.vala:716
 #, fuzzy, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
