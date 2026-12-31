@@ -267,6 +267,7 @@ msgstr "logbok"
 #: src/Views/Project/List.vala:225 src/Views/Project/Project.vala:131
 #: src/Views/Project/Project.vala:215 src/Widgets/ProjectItemRow.vala:132
 #: core/Utils/Util.vala:269 core/Utils/Util.vala:635
+#: src/Views/Project/Board.vala:241
 msgid "Inbox"
 msgstr "Inkorg"
 
@@ -4451,11 +4452,13 @@ msgid "Create a section to start adding tasks to this board"
 msgstr "Skapa ett avsnitt för att börja lägga till uppgifter på tavlan"
 
 #: src/Views/Project/Board.vala:320 src/Views/Project/Board.vala:377
+#: src/Views/Project/Board.vala:373
 msgid "Schedule"
 msgstr "Schemalägg"
 
 #: src/Views/Project/Board.vala:358 src/Views/Project/List.vala:390
 #: src/Views/Project/Board.vala:415 src/Views/Project/List.vala:297
+#: src/Views/Project/Board.vala:411
 msgid "When?"
 msgstr "När?"
 

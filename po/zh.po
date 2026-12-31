@@ -350,6 +350,7 @@ msgstr "记录在册"
 #: src/Views/Project/List.vala:225 src/Views/Project/Project.vala:131
 #: src/Views/Project/Project.vala:215 src/Widgets/ProjectItemRow.vala:132
 #: core/Utils/Util.vala:269 core/Utils/Util.vala:635
+#: src/Views/Project/Board.vala:241
 msgid "Inbox"
 msgstr "收集箱"
 
@@ -5935,14 +5936,14 @@ msgid "Create a section to start adding tasks to this board"
 msgstr "创建分区以开始向此看板添加任务"
 
 #: src/Views/Project/Board.vala:327 src/Views/Project/Board.vala:320
-#: src/Views/Project/Board.vala:377
+#: src/Views/Project/Board.vala:377 src/Views/Project/Board.vala:373
 msgid "Schedule"
 msgstr "计划"
 
 #: src/Views/Project/Board.vala:365 src/Views/Project/List.vala:397
 #: src/Views/Project/List.vala:401 src/Views/Project/Board.vala:358
 #: src/Views/Project/List.vala:390 src/Views/Project/Board.vala:415
-#: src/Views/Project/List.vala:297
+#: src/Views/Project/List.vala:297 src/Views/Project/Board.vala:411
 msgid "When?"
 msgstr "何时？"
 
