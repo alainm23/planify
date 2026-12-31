@@ -28,7 +28,6 @@ public class Views.Label : Adw.Bin, Widgets.SelectionView {
     private Gtk.Revealer indicator_revealer;
     private Widgets.FilterFlowBox filters_flowbox;
 
-    // Shared by every label, as one view instance is reused for each.
     private Layouts.ItemSortFilter sort_filter;
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
@@ -54,6 +53,12 @@ public class Views.Label : Adw.Bin, Widgets.SelectionView {
             selection.toolbar.labels_source = value.source;
             update_request ();
             page.refresh_from_top ();
+        }
+    }
+
+    public bool show_back {
+        set {
+            headerbar.back_revealer = value;
         }
     }
 
@@ -238,13 +243,6 @@ public class Views.Label : Adw.Bin, Widgets.SelectionView {
         headerbar.title = label.name;
         headerbar.open_window_view_id = ViewWindow.label_view_id (label);
         Util.get_default ().set_widget_color (Util.get_default ().get_color (label.color), title_icon);
-    }
-
-    // False in a label's own window, where there is no list to go back to.
-    public bool show_back {
-        set {
-            headerbar.back_revealer = value;
-        }
     }
 
     public void prepare_new_item (string content = "") {
