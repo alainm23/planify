@@ -1054,6 +1054,7 @@ public class MainWindow : Adw.ApplicationWindow {
         dialog.comments = _("Forget about forgetting things");
         dialog.copyright = "© Alain and the Planify contributors";
         dialog.license_type = Gtk.License.GPL_3_0;
+        // TRANSLATORS: Credits for the translators of your language, shown in About Planify. Put one person per line, as "Name" or "Name <email or website>". Keep everyone who translated before you, and use real names or usernames, as each person prefers.
         dialog.translator_credits = _("translator-credits");
         dialog.website = "https://useplanify.com/";
         dialog.issue_url = "https://github.com/alainm23/planify/issues";
