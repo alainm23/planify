@@ -1495,6 +1495,8 @@ msgstr "%OB"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:730
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:765
 #: src/Layouts/HeaderBar.vala:103
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:733
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:768
 msgid "Back"
 msgstr "Bakåt"
 
@@ -1612,6 +1614,7 @@ msgstr "Lördag"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:132
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:532
 msgid "Time"
 msgstr "Tid"
 
@@ -1623,6 +1626,7 @@ msgstr "Tid"
 #: src/Widgets/ItemChangeHistoryRow.vala:306 src/Layouts/ItemBase.vala:869
 #: src/Layouts/ItemBase.vala:873 src/Layouts/ItemBase.vala:875
 #: src/Layouts/ItemBase.vala:901 src/Layouts/ItemBase.vala:917
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 msgid "until"
 msgstr "till"
 
@@ -1634,6 +1638,7 @@ msgstr "till"
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
 #: src/Layouts/ItemBase.vala:904 src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "for"
 msgstr "i"
 
@@ -1645,6 +1650,7 @@ msgstr "i"
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
 #: src/Layouts/ItemBase.vala:904 src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "times"
 msgstr "gånger"
 
@@ -1656,6 +1662,7 @@ msgstr "gånger"
 #: src/Widgets/ItemChangeHistoryRow.vala:312 src/Layouts/ItemBase.vala:872
 #: src/Layouts/ItemBase.vala:876 src/Layouts/ItemBase.vala:878
 #: src/Layouts/ItemBase.vala:904 src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "time"
 msgstr "gång"
 
@@ -1677,34 +1684,42 @@ msgstr "Nästa vecka"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:547
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:550
 msgid "Save"
 msgstr "Spara"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:583
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:586
 msgid "Daily"
 msgstr "Dagligen"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:587
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:590
 msgid "Weekdays"
 msgstr "Vardagar"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:591
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:594
 msgid "Weekends"
 msgstr "Helger"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:595
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:598
 msgid "Weekly"
 msgstr "Varje vecka"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:599
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:602
 msgid "Monthly"
 msgstr "Varje månad"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:603
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:606
 msgid "Yearly"
 msgstr "Varje år"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:607
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:610
 msgid "Custom"
 msgstr "Anpassat"
 
@@ -1712,6 +1727,7 @@ msgstr "Anpassat"
 #: src/Widgets/ItemChangeHistoryRow.vala:281
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:897
 msgid "No date"
 msgstr "Inget datum"
 

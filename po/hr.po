@@ -1658,6 +1658,8 @@ msgstr "%OB"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:730
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:765
 #: src/Layouts/HeaderBar.vala:88 src/Layouts/HeaderBar.vala:103
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:733
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:768
 msgid "Back"
 msgstr "Natrag"
 
@@ -1782,6 +1784,7 @@ msgstr "Subota"
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:199
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:529
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:132
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:532
 msgid "Time"
 msgstr "Vrijeme"
 
@@ -1800,6 +1803,7 @@ msgstr "Vrijeme"
 #: src/Layouts/ItemBase.vala:869 src/Layouts/ItemBase.vala:873
 #: src/Layouts/ItemBase.vala:875 src/Layouts/ItemBase.vala:901
 #: src/Layouts/ItemBase.vala:917
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:870
 msgid "until"
 msgstr "do"
 
@@ -1818,6 +1822,7 @@ msgstr "do"
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 #: src/Layouts/ItemBase.vala:878 src/Layouts/ItemBase.vala:904
 #: src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "for"
 msgstr "za"
 
@@ -1836,6 +1841,7 @@ msgstr "za"
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 #: src/Layouts/ItemBase.vala:878 src/Layouts/ItemBase.vala:904
 #: src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "times"
 msgstr "puta"
 
@@ -1854,6 +1860,7 @@ msgstr "puta"
 #: src/Layouts/ItemBase.vala:872 src/Layouts/ItemBase.vala:876
 #: src/Layouts/ItemBase.vala:878 src/Layouts/ItemBase.vala:904
 #: src/Layouts/ItemBase.vala:920
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:873
 msgid "time"
 msgstr "puta"
 
@@ -1875,34 +1882,42 @@ msgstr "Sljedeći tjedan"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:547
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:116
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:550
 msgid "Save"
 msgstr "Spremi"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:583
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:586
 msgid "Daily"
 msgstr "Dnevno"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:587
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:590
 msgid "Weekdays"
 msgstr "Dani tjedna"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:591
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:594
 msgid "Weekends"
 msgstr "Vikendi"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:595
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:598
 msgid "Weekly"
 msgstr "Tjedno"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:599
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:602
 msgid "Monthly"
 msgstr "Mjesečno"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:603
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:606
 msgid "Yearly"
 msgstr "Godišnje"
 
 #: core/Widgets/DateTimePicker/DateTimePicker.vala:607
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:610
 msgid "Custom"
 msgstr "Prilagođeno"
 
@@ -1910,6 +1925,7 @@ msgstr "Prilagođeno"
 #: src/Widgets/ItemChangeHistoryRow.vala:281
 #: src/Widgets/ItemChangeHistoryRow.vala:285
 #: src/Widgets/ItemChangeHistoryRow.vala:290
+#: core/Widgets/DateTimePicker/DateTimePicker.vala:897
 msgid "No date"
 msgstr "Bez datuma"
 

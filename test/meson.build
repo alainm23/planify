@@ -86,3 +86,14 @@ test_calendar_memory = executable(
 test('calendar-memory', test_calendar_memory, timeout: 30, suite: ['widgets'], depends: test_schemas,
     env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
           'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
+
+test_date_time_picker = executable(
+    'test-date-time-picker',
+    'test-date-time-picker.vala',
+    dependencies: [ core_dep, glib_dep ],
+    install: false
+)
+
+test('date-time-picker', test_date_time_picker, timeout: 30, suite: ['widgets'], depends: test_schemas,
+    env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
+          'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
