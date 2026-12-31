@@ -556,7 +556,7 @@ msgstr "Aucune pièce-jointe trouvée. Ajoutez des fichiers ici."
 msgid "Open"
 msgstr "Ouvrir"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:889
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
@@ -2112,7 +2112,7 @@ msgstr "Filtrer"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:607
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:606
 msgid "Archived Projects"
 msgstr "Projets archivés"
 
@@ -2987,7 +2987,7 @@ msgstr "Trié"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Vous pouvez trier vos aperçus par glisser-déposer"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:889
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:888
 msgid "Preferences"
 msgstr "Préférences"
 
@@ -3121,7 +3121,7 @@ msgstr[1] ""
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:878
+#: src/MainWindow.vala:877
 msgid "Summary & Productivity"
 msgstr ""
 
@@ -3176,7 +3176,7 @@ msgstr ""
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:957
+#: src/MainWindow.vala:956
 msgid "See More"
 msgstr "Créer plus"
 
@@ -3660,59 +3660,59 @@ msgstr "Menu principal"
 msgid "Open Quick Find"
 msgstr "Ouvrir la recherche rapide"
 
-#: src/MainWindow.vala:387
+#: src/MainWindow.vala:386
 msgid "Task was modified on another device"
 msgstr ""
 
-#: src/MainWindow.vala:389
+#: src/MainWindow.vala:388
 msgid "Sync Now"
 msgstr ""
 
-#: src/MainWindow.vala:891
+#: src/MainWindow.vala:890
 msgid "About Planify"
 msgstr "À propos de Planify"
 
-#: src/MainWindow.vala:954
+#: src/MainWindow.vala:953
 msgid "Oops! Something happened"
 msgstr "Oups ! Il s’est passé quelque chose"
 
-#: src/MainWindow.vala:1025
+#: src/MainWindow.vala:1024
 msgid "Task completed"
 msgstr "Tache accomplie"
 
-#: src/MainWindow.vala:1026
+#: src/MainWindow.vala:1025
 msgid "View"
 msgstr "Afficher"
 
-#: src/MainWindow.vala:1055
+#: src/MainWindow.vala:1054
 msgid "Forget about forgetting things"
 msgstr ""
 
-#: src/MainWindow.vala:1058
+#: src/MainWindow.vala:1057
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.vala:1061
+#: src/MainWindow.vala:1060
 msgid "Source Code"
 msgstr ""
 
-#: src/MainWindow.vala:1062
+#: src/MainWindow.vala:1061
 msgid "Help Translate"
 msgstr ""
 
-#: src/MainWindow.vala:1063
+#: src/MainWindow.vala:1062
 msgid "Contributors"
 msgstr ""
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1063
 msgid "Support Planify"
 msgstr "Soutenir Planify"
 
-#: src/MainWindow.vala:1086
+#: src/MainWindow.vala:1085
 msgid "Database Integrity Check Failed"
 msgstr "Échec de la vérification de l'intégrité de la base de données"
 
-#: src/MainWindow.vala:1087
+#: src/MainWindow.vala:1086
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3735,7 +3735,7 @@ msgstr ""
 "Après la réinitialisation, vous pourrez restaurer toute sauvegarde que vous "
 "avez créée auparavant. Merci de votre compréhension."
 
-#: src/MainWindow.vala:1089
+#: src/MainWindow.vala:1088
 msgid "Reset Database"
 msgstr "Réinitialisez la base de données"
 

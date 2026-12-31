@@ -555,7 +555,7 @@ msgstr "Ek bulunamadı. Dosyaları buraya ekleyin."
 msgid "Open"
 msgstr "Aç"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:890
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:889
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
@@ -2087,7 +2087,7 @@ msgstr "Filtre"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:607
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:606
 msgid "Archived Projects"
 msgstr "Arşivlenmiş Projeler"
 
@@ -2955,7 +2955,7 @@ msgstr "Sıralı"
 msgid "You can sort your views by dragging and dropping"
 msgstr "Görünümlerinizi sürükleyip bırakarak sıralayabilirsiniz"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:889
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:888
 msgid "Preferences"
 msgstr "Tercihler"
 
@@ -3090,7 +3090,7 @@ msgstr[1] "%d görevleri"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:878
+#: src/MainWindow.vala:877
 msgid "Summary & Productivity"
 msgstr "Özet & Verimlilik"
 
@@ -3145,7 +3145,7 @@ msgstr "Üretkenlik"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:957
+#: src/MainWindow.vala:956
 msgid "See More"
 msgstr "Daha Fazla"
 
@@ -3630,59 +3630,59 @@ msgstr "Ana Menü"
 msgid "Open Quick Find"
 msgstr "Hızlı Bul'u Aç"
 
-#: src/MainWindow.vala:387
+#: src/MainWindow.vala:386
 msgid "Task was modified on another device"
 msgstr "Görev başka bir cihazda değiştirildi"
 
-#: src/MainWindow.vala:389
+#: src/MainWindow.vala:388
 msgid "Sync Now"
 msgstr "Senkronize Et"
 
-#: src/MainWindow.vala:891
+#: src/MainWindow.vala:890
 msgid "About Planify"
 msgstr "Planify Hakkında"
 
-#: src/MainWindow.vala:954
+#: src/MainWindow.vala:953
 msgid "Oops! Something happened"
 msgstr "Amanın! Bir şeyler oldu"
 
-#: src/MainWindow.vala:1025
+#: src/MainWindow.vala:1024
 msgid "Task completed"
 msgstr "Görev tamamlandı"
 
-#: src/MainWindow.vala:1026
+#: src/MainWindow.vala:1025
 msgid "View"
 msgstr "Göz at"
 
-#: src/MainWindow.vala:1055
+#: src/MainWindow.vala:1054
 msgid "Forget about forgetting things"
 msgstr ""
 
-#: src/MainWindow.vala:1058
+#: src/MainWindow.vala:1057
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.vala:1061
+#: src/MainWindow.vala:1060
 msgid "Source Code"
 msgstr ""
 
-#: src/MainWindow.vala:1062
+#: src/MainWindow.vala:1061
 msgid "Help Translate"
 msgstr ""
 
-#: src/MainWindow.vala:1063
+#: src/MainWindow.vala:1062
 msgid "Contributors"
 msgstr ""
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1063
 msgid "Support Planify"
 msgstr "Planify'ı Destekleyin"
 
-#: src/MainWindow.vala:1086
+#: src/MainWindow.vala:1085
 msgid "Database Integrity Check Failed"
 msgstr "Veritabanı Uyumluluğu Geçersiz"
 
-#: src/MainWindow.vala:1087
+#: src/MainWindow.vala:1086
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3705,7 +3705,7 @@ msgstr ""
 "Sıfırlamadan sonra, daha önce yarattığınız herhangi bir yedeklemeyi geri "
 "yükleyebilirsiniz. Sabrınız için teşekkür ederiz"
 
-#: src/MainWindow.vala:1089
+#: src/MainWindow.vala:1088
 msgid "Reset Database"
 msgstr "Veritabanını Sıfırla"
 
