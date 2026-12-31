@@ -363,12 +363,12 @@ msgstr ""
 msgid "Moved to %s"
 msgstr "המטלה הועברה אל %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "מחק תווית %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:924
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -376,7 +376,7 @@ msgstr "מחק תווית %s"
 msgid "This can not be undone"
 msgstr "לא ניתן לבטל"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:989 core/Objects/Section.vala:458
 #: core/Objects/Section.vala:536 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
@@ -398,7 +398,7 @@ msgstr "לא ניתן לבטל"
 msgid "Cancel"
 msgstr "ביטול"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:928
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
 #: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -1980,7 +1980,8 @@ msgstr ""
 msgid "New Label"
 msgstr "תווית חדשה"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "עריכת תווית"
 
@@ -3396,20 +3397,22 @@ msgstr ""
 msgid "Sort By"
 msgstr ""
 
-#: src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
+msgstr ""
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/SidebarLabelRow.vala:145
+msgid "Remove From Favorites"
+msgstr ""
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
+msgid "Add to Favorites"
 msgstr ""
 
 #: src/Layouts/ProjectRow.vala:449
 msgid "Projects sort changed to 'Custom sort order'"
-msgstr ""
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Remove From Favorites"
-msgstr ""
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Add to Favorites"
 msgstr ""
 
 #: src/Layouts/ProjectRow.vala:683
@@ -3475,19 +3478,19 @@ msgstr ""
 msgid "Customize Sidebar"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:300
+#: src/Layouts/Sidebar.vala:321
 msgid "Go to Labels"
 msgstr ""
 
-#: src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr ""
 

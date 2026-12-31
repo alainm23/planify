@@ -357,12 +357,12 @@ msgstr "Xuất nhiệm vụ thành công"
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "Xóa Nhãn %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:924
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -370,7 +370,7 @@ msgstr "Xóa Nhãn %s"
 msgid "This can not be undone"
 msgstr "Không thể hoàn tác"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:989 core/Objects/Section.vala:458
 #: core/Objects/Section.vala:536 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
@@ -392,7 +392,7 @@ msgstr "Không thể hoàn tác"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:928
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
 #: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -2017,7 +2017,8 @@ msgstr ""
 msgid "New Label"
 msgstr "Nhãn Mới"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "Chỉnh Sửa Nhãn"
 
@@ -3454,21 +3455,23 @@ msgstr "Lọc theo Nhãn"
 msgid "Sort By"
 msgstr "Sắp Xếp Theo"
 
-#: src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "Xóa Nhãn"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/SidebarLabelRow.vala:145
+msgid "Remove From Favorites"
+msgstr "Xóa Khỏi Mục Ưa Thích"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
+msgid "Add to Favorites"
+msgstr "Thêm Vào Mục Ưa Thích"
 
 #: src/Layouts/ProjectRow.vala:449
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Sắp xếp dự án đã thay đổi thành 'Thứ tự sắp xếp tùy chỉnh'"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Remove From Favorites"
-msgstr "Xóa Khỏi Mục Ưa Thích"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Add to Favorites"
-msgstr "Thêm Vào Mục Ưa Thích"
 
 #: src/Layouts/ProjectRow.vala:683
 msgid "Refresh"
@@ -3533,19 +3536,19 @@ msgstr "Thêm Tài Khoản"
 msgid "Customize Sidebar"
 msgstr "Tùy Chỉnh Thanh Bên"
 
-#: src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "Đi đến Hôm Nay"
 
-#: src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "Đi đến Đã Lên Lịch"
 
-#: src/Layouts/Sidebar.vala:300
+#: src/Layouts/Sidebar.vala:321
 msgid "Go to Labels"
 msgstr "Đi đến Nhãn"
 
-#: src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "Đi đến Bảng Ghim"
 

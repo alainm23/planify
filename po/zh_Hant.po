@@ -357,12 +357,12 @@ msgstr "任務匯出成功"
 msgid "Moved to %s"
 msgstr "已經移至 %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "刪除標籤 %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:924
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -370,7 +370,7 @@ msgstr "刪除標籤 %s"
 msgid "This can not be undone"
 msgstr "此項無法取消動作"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:989 core/Objects/Section.vala:458
 #: core/Objects/Section.vala:536 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
@@ -392,7 +392,7 @@ msgstr "此項無法取消動作"
 msgid "Cancel"
 msgstr "取消"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:928
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
 #: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -1988,7 +1988,8 @@ msgstr ""
 msgid "New Label"
 msgstr "新建標籤"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "編輯標籤"
 
@@ -3409,21 +3410,23 @@ msgstr "篩選 依照標籤"
 msgid "Sort By"
 msgstr "排序依照"
 
-#: src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "刪除標籤"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/SidebarLabelRow.vala:145
+msgid "Remove From Favorites"
+msgstr "從最愛項目中移除"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
+msgid "Add to Favorites"
+msgstr "添加至最愛項目"
 
 #: src/Layouts/ProjectRow.vala:449
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "專案排序變更至〔自訂排列順序〕"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Remove From Favorites"
-msgstr "從最愛項目中移除"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Add to Favorites"
-msgstr "添加至最愛項目"
 
 #: src/Layouts/ProjectRow.vala:683
 msgid "Refresh"
@@ -3488,19 +3491,19 @@ msgstr "添加帳戶"
 msgid "Customize Sidebar"
 msgstr "自訂側邊列"
 
-#: src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "前往今日"
 
-#: src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "前往行程"
 
-#: src/Layouts/Sidebar.vala:300
+#: src/Layouts/Sidebar.vala:321
 msgid "Go to Labels"
 msgstr "前往標籤"
 
-#: src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "前往釘貼看板"
 

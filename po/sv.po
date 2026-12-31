@@ -364,12 +364,12 @@ msgstr "Uppgiften har exporterats"
 msgid "Moved to %s"
 msgstr "Flyttad till %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "Ta bort etikett %s"
 
-#: core/Objects/Label.vala:221 core/Objects/Project.vala:924
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
 #: core/Objects/Section.vala:455
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
@@ -377,7 +377,7 @@ msgstr "Ta bort etikett %s"
 msgid "This can not be undone"
 msgstr "Detta kan ej göras ogjort"
 
-#: core/Objects/Label.vala:224 core/Objects/Project.vala:927
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
 #: core/Objects/Project.vala:989 core/Objects/Section.vala:458
 #: core/Objects/Section.vala:536 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
@@ -399,7 +399,7 @@ msgstr "Detta kan ej göras ogjort"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: core/Objects/Label.vala:225 core/Objects/Project.vala:928
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
 #: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
@@ -2057,7 +2057,8 @@ msgstr "Datum"
 msgid "New Label"
 msgstr "Ny etikett"
 
-#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:180
+#: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "Redigera etikett"
 
@@ -3508,21 +3509,23 @@ msgstr "Filtrera efter etiketter"
 msgid "Sort By"
 msgstr "Sortera efter"
 
-#: src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "Ta bort etikett"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/SidebarLabelRow.vala:145
+msgid "Remove From Favorites"
+msgstr "Ta bort från favoriter"
+
+#: src/Layouts/LabelRow.vala:220 src/Layouts/ProjectRow.vala:674
+#: src/Layouts/ProjectRow.vala:680
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
 
 #: src/Layouts/ProjectRow.vala:449
 msgid "Projects sort changed to 'Custom sort order'"
 msgstr "Projektens sortering har ändrats till ”Anpassad sorteringsordning”"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Remove From Favorites"
-msgstr "Ta bort från favoriter"
-
-#: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
-msgid "Add to Favorites"
-msgstr "Lägg till i favoriter"
 
 #: src/Layouts/ProjectRow.vala:683
 msgid "Refresh"
@@ -3587,19 +3590,19 @@ msgstr "Lägg till konto"
 msgid "Customize Sidebar"
 msgstr "Anpassa sidopanelen"
 
-#: src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "Gå till I dag"
 
-#: src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "Gå till Schemalagt"
 
-#: src/Layouts/Sidebar.vala:300
+#: src/Layouts/Sidebar.vala:321
 msgid "Go to Labels"
 msgstr "Gå till Etiketter"
 
-#: src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "Gå till Anslagstavlan"
 
