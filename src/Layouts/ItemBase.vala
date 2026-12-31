@@ -381,7 +381,12 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         dialog.present (this);
     }
 
+    private bool can_be_selected () {
+        return !today_order || Utils.TaskUtils.is_in_today_order (item);
+    }
+
     protected virtual void set_selecting (bool selecting) {
+        selecting = selecting && can_be_selected ();
         select_revealer.reveal_child = selecting;
         checked_button.sensitive = !selecting;
 
@@ -445,6 +450,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     protected bool select_with_click (Gdk.ModifierType modifier) {
         var event_bus = Services.EventBus.get_default ();
+        if (!can_be_selected ()) {
+            return false;
+        }
+
         bool selecting = event_bus.multi_select_active_in (this);
         if (selecting) {
             grab_focus ();
@@ -473,6 +482,13 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
 
     private void start_selecting () {
         if (item.project == null) {
+            return;
+        }
+
+        var today = today_order ? get_ancestor (typeof (Views.Today)) as Views.Today : null;
+        if (today != null) {
+            today.start_multi_select ();
+            toggle_selected ();
             return;
         }
 

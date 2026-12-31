@@ -20,7 +20,7 @@
  */
 
 public class Widgets.MultiSelectToolbar : Adw.Bin {
-    public Objects.Project project { get; construct; }
+    public Objects.Project? project { get; construct; default = null; }
 
     private Gtk.Label size_label;
     private Widgets.ScheduleButton schedule_button;
@@ -35,6 +35,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     private Widgets.ContextMenu.MenuItem copy_item;
     private Widgets.ContextMenu.MenuItem delete_item;
 
+    private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
     public Gee.HashMap<string, Objects.Item> items_selected = new Gee.HashMap<string, Objects.Item> ();
     public Gee.HashMap<string, Objects.Label> labels = new Gee.HashMap<string, Objects.Label> ();
     private Gee.HashMap<string, Objects.Label> _initial_labels = new Gee.HashMap<string, Objects.Label> ();
@@ -51,6 +52,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     public MultiSelectToolbar (Objects.Project project) {
         Object (
             project: project,
+            hexpand: true,
+            valign: Gtk.Align.END
+        );
+    }
+
+    public MultiSelectToolbar.across_projects () {
+        Object (
             hexpand: true,
             valign: Gtk.Align.END
         );
@@ -86,8 +94,12 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
         label_button = new Widgets.LabelPicker.LabelButton () {
             sensitive = false,
-            source = project.source
+            visible = project != null
         };
+
+        if (project != null) {
+            label_button.source = project.source;
+        }
 
         priority_button = new Widgets.PriorityButton () {
             sensitive = false
@@ -132,12 +144,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         
         child = content_box;
 
-        Services.EventBus.get_default ().select_item.connect ((_row) => {
+        var event_bus = Services.EventBus.get_default ();
+
+        signal_map[event_bus.select_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
             if (row.get_root () != get_root ()) {
                 return;
             }
-
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -149,14 +162,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
             check_labels ();
             check_select_bar ();
-        });
+        })] = event_bus;
 
-        Services.EventBus.get_default ().unselect_item.connect ((_row) => {
+        signal_map[event_bus.unselect_item.connect ((_row) => {
             var row = (Layouts.ItemBase) _row;
             if (row.get_root () != get_root ()) {
                 return;
             }
-
 
             if (items_selected.has_key (row.item.id)) {
                 items_selected.unset (row.item.id);
@@ -165,11 +177,11 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
 
             check_labels ();
             check_select_bar ();
-        });
+        })] = event_bus;
 
-        Services.EventBus.get_default ().unselect_all.connect (() => {
+        signal_map[event_bus.unselect_all.connect (() => {
             unselect_all ();
-        });
+        })] = event_bus;
 
         done_button.clicked.connect (() => {
             unselect_all ();
@@ -186,7 +198,9 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
         move_button.clicked.connect (() => {
             var dialog = new Dialogs.ProjectPicker.ProjectPicker.for_projects ();
 
-            dialog.project = project;
+            if (project != null) {
+                dialog.project = project;
+            }
             dialog.show_sections = true;
 
             dialog.destination_selected.connect ((destination, section_id) => {
@@ -239,6 +253,13 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     public void clean_up () {
+        foreach (var entry in signal_map.entries) {
+            if (entry.value != null && GLib.SignalHandler.is_connected (entry.value, entry.key)) {
+                entry.value.disconnect (entry.key);
+            }
+        }
+        signal_map.clear ();
+
         schedule_button.clean_up ();
         label_button.clean_up ();
         priority_button.clean_up ();
@@ -248,20 +269,35 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
     }
 
     private void update_items (Gee.ArrayList<Objects.Item> objects) {
-        if (project.source_type == SourceType.LOCAL || project.source_type == SourceType.CALDAV) {
-            foreach (Objects.Item item in objects) {
+        var todoist_batches = new Gee.HashMap<string, Gee.ArrayList<Objects.Item>> ();
+
+        foreach (Objects.Item item in objects) {
+            var source_type = item.project.source_type;
+            if (source_type == SourceType.LOCAL || source_type == SourceType.CALDAV ||
+                source_type == SourceType.GOOGLE_TASKS) {
                 item.update_async ("");
-            }            
-        } else if (project.source_type == SourceType.TODOIST) {
-            done_button.is_loading = true;
-            Services.Todoist.get_default ().update_items.begin (objects, (obj, res) => {
+            } else if (source_type == SourceType.TODOIST) {
+                if (!todoist_batches.has_key (item.project.source_id)) {
+                    todoist_batches[item.project.source_id] = new Gee.ArrayList<Objects.Item> ();
+                }
+
+                todoist_batches[item.project.source_id].add (item);
+            }
+        }
+
+        int pending = todoist_batches.size;
+        done_button.is_loading = pending > 0;
+        foreach (var batch in todoist_batches.values) {
+            Services.Todoist.get_default ().update_items.begin (batch, (obj, res) => {
                 Services.Todoist.get_default ().update_items.end (res);
 
-                foreach (Objects.Item item in objects) {
+                foreach (Objects.Item item in batch) {
                     item.update_local ();
                 }
 
-                done_button.is_loading = false;
+                if (--pending == 0) {
+                    done_button.is_loading = false;
+                }
             });
         }
 
