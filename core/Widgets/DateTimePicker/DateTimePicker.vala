@@ -422,6 +422,9 @@ public class Widgets.DateTimePicker.DateTimePicker : Gtk.Popover {
     private void connect_suggested_date (SuggestedDate suggested_date) {
         suggested_date.clicked.connect ((date) => {
             _duedate.datetime = date.datetime;
+            if (Utils.Datetime.has_time (date.datetime)) {
+                duedate = _duedate;
+            }
             visible_no_date = true;
             duedate_changed ();
             popdown ();
