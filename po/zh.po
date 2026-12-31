@@ -603,7 +603,7 @@ msgstr "任务导出成功"
 msgid "Moved to %s"
 msgstr "已移至 %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:220 core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "已删除标签%s"
@@ -634,6 +634,7 @@ msgstr "已删除标签%s"
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
 #: src/Layouts/ItemSidebarView.vala:613 src/Layouts/ItemSidebarView.vala:614
+#: core/Objects/Label.vala:238
 msgid "This can not be undone"
 msgstr "无法撤销"
 
@@ -714,7 +715,7 @@ msgstr "无法撤销"
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:617 src/Widgets/MultiSelectToolbar.vala:558
 #: core/Utils/Util.vala:490 src/Widgets/MultiSelectToolbar.vala:594
-#: src/Widgets/MultiSelectToolbar.vala:605
+#: src/Widgets/MultiSelectToolbar.vala:605 core/Objects/Label.vala:241
 msgid "Cancel"
 msgstr "取消"
 
@@ -778,7 +779,7 @@ msgstr "取消"
 #: src/Widgets/MultiSelectToolbar.vala:415
 #: src/Widgets/MultiSelectToolbar.vala:595
 #: src/Widgets/MultiSelectToolbar.vala:426
-#: src/Widgets/MultiSelectToolbar.vala:606
+#: src/Widgets/MultiSelectToolbar.vala:606 core/Objects/Label.vala:242
 msgid "Delete"
 msgstr "删除"
 
@@ -3056,7 +3057,8 @@ msgid "New Label"
 msgstr "新建标签"
 
 #: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
-#: src/Layouts/LabelRow.vala:180
+#: src/Layouts/LabelRow.vala:180 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "编辑标签"
 
@@ -5137,6 +5139,7 @@ msgid "Are you sure you want to delete?"
 msgstr "确定要删除吗？"
 
 #: src/Layouts/LabelRow.vala:162 src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "删除标签"
 
@@ -5152,7 +5155,8 @@ msgstr "项目排序已更改为'自定义排序'"
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
 #: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
-#: src/Layouts/ProjectRow.vala:680
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/LabelRow.vala:220
+#: src/Layouts/SidebarLabelRow.vala:145
 msgid "Remove From Favorites"
 msgstr "从收藏中移除"
 
@@ -5160,7 +5164,7 @@ msgstr "从收藏中移除"
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
 #: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
-#: src/Layouts/ProjectRow.vala:680
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/LabelRow.vala:220
 msgid "Add to Favorites"
 msgstr "添加到收藏"
 
@@ -5301,12 +5305,14 @@ msgstr "自定义侧边栏"
 #: src/Layouts/Sidebar.vala:313 src/Layouts/Sidebar.vala:365
 #: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "转到今天"
 
 #: src/Layouts/Sidebar.vala:317 src/Layouts/Sidebar.vala:369
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
 #: src/Layouts/Sidebar.vala:326 src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "转到计划"
 
@@ -5319,6 +5325,7 @@ msgstr "转到标签"
 #: src/Layouts/Sidebar.vala:325 src/Layouts/Sidebar.vala:377
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
 #: src/Layouts/Sidebar.vala:330 src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "转到标记板"
 

@@ -193,11 +193,23 @@ public class Layouts.Sidebar : Adw.Bin {
     }
 
     public void init () {
-        favorites = new Models.StoreList (build_favorites, { typeof (Objects.Project) });
+        favorites = new Models.StoreList (build_favorites, { typeof (Objects.Project), typeof (Objects.Label) });
         favorites_binder = new Widgets.ListBoxBinder (
             favorites_header.listbox, favorites,
-            (object) => new Layouts.ProjectRow ((Objects.Project) object, false, false),
-            (row) => ((Layouts.ProjectRow) row).clean_up ()
+            (object) => {
+                if (object is Objects.Label) {
+                    return new Layouts.SidebarLabelRow ((Objects.Label) object);
+                }
+
+                return new Layouts.ProjectRow ((Objects.Project) object, false, false);
+            },
+            (row) => {
+                if (row is Layouts.SidebarLabelRow) {
+                    ((Layouts.SidebarLabelRow) row).clean_up ();
+                } else {
+                    ((Layouts.ProjectRow) row).clean_up ();
+                }
+            }
         );
         favorites.notify["size"].connect (reveal_favorites);
         reveal_favorites ();
@@ -217,14 +229,23 @@ public class Layouts.Sidebar : Adw.Bin {
     }
 
     private Gee.ArrayList<GLib.Object> build_favorites () {
-        var projects = new Gee.ArrayList<GLib.Object> ();
+        var return_value = new Gee.ArrayList<GLib.Object> ();
+
         foreach (Objects.Project project in Services.Store.instance ().projects) {
             if (project.is_favorite && !project.is_archived) {
-                projects.add (project);
+                return_value.add (project);
             }
         }
 
-        return projects;
+        foreach (Objects.Source source in Services.Store.instance ().get_sources_in_order ()) {
+            foreach (Objects.Label label in Services.Store.instance ().get_labels_by_source (source.id)) {
+                if (label.is_favorite) {
+                    return_value.add (label);
+                }
+            }
+        }
+
+        return return_value;
     }
 
     private Gee.ArrayList<GLib.Object> build_sources () {
@@ -402,5 +423,4 @@ public class Layouts.Sidebar : Adw.Bin {
         }
         signal_map.clear ();
     }
-
 }

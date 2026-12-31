@@ -611,7 +611,7 @@ msgstr "Xuất nhiệm vụ thành công"
 msgid "Moved to %s"
 msgstr "%d nhiệm vụ đã di chuyển đến %s"
 
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:220 core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "Xóa Nhãn %s"
@@ -642,6 +642,7 @@ msgstr "Xóa Nhãn %s"
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
 #: src/Layouts/ItemSidebarView.vala:613 src/Layouts/ItemSidebarView.vala:614
+#: core/Objects/Label.vala:238
 msgid "This can not be undone"
 msgstr "Không thể hoàn tác"
 
@@ -724,7 +725,7 @@ msgstr "Không thể hoàn tác"
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:617 src/Widgets/MultiSelectToolbar.vala:558
 #: core/Utils/Util.vala:490 src/Widgets/MultiSelectToolbar.vala:594
-#: src/Widgets/MultiSelectToolbar.vala:605
+#: src/Widgets/MultiSelectToolbar.vala:605 core/Objects/Label.vala:241
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -789,7 +790,7 @@ msgstr "Hủy"
 #: src/Widgets/MultiSelectToolbar.vala:415
 #: src/Widgets/MultiSelectToolbar.vala:595
 #: src/Widgets/MultiSelectToolbar.vala:426
-#: src/Widgets/MultiSelectToolbar.vala:606
+#: src/Widgets/MultiSelectToolbar.vala:606 core/Objects/Label.vala:242
 msgid "Delete"
 msgstr "Xóa"
 
@@ -3099,7 +3100,8 @@ msgid "New Label"
 msgstr "Nhãn Mới"
 
 #: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
-#: src/Layouts/LabelRow.vala:180
+#: src/Layouts/LabelRow.vala:180 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "Chỉnh Sửa Nhãn"
 
@@ -5210,6 +5212,7 @@ msgid "Are you sure you want to delete?"
 msgstr "Bạn có chắc chắn muốn xóa không?"
 
 #: src/Layouts/LabelRow.vala:162 src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "Xóa Nhãn"
 
@@ -5226,7 +5229,8 @@ msgstr "Sắp xếp dự án đã thay đổi thành 'Thứ tự sắp xếp tù
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
 #: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
-#: src/Layouts/ProjectRow.vala:680
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/LabelRow.vala:220
+#: src/Layouts/SidebarLabelRow.vala:145
 msgid "Remove From Favorites"
 msgstr "Xóa Khỏi Mục Ưa Thích"
 
@@ -5235,7 +5239,7 @@ msgstr "Xóa Khỏi Mục Ưa Thích"
 #: src/Layouts/ProjectRow.vala:696 src/Layouts/ProjectRow.vala:729
 #: src/Layouts/ProjectRow.vala:735 src/Layouts/ProjectRow.vala:736
 #: src/Layouts/ProjectRow.vala:742 src/Layouts/ProjectRow.vala:674
-#: src/Layouts/ProjectRow.vala:680
+#: src/Layouts/ProjectRow.vala:680 src/Layouts/LabelRow.vala:220
 msgid "Add to Favorites"
 msgstr "Thêm Vào Mục Ưa Thích"
 
@@ -5388,12 +5392,14 @@ msgstr "Tùy Chỉnh Thanh Bên"
 #: src/Layouts/Sidebar.vala:313 src/Layouts/Sidebar.vala:365
 #: src/Layouts/Sidebar.vala:320 src/Layouts/Sidebar.vala:372
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "Đi đến Hôm Nay"
 
 #: src/Layouts/Sidebar.vala:317 src/Layouts/Sidebar.vala:369
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:376
 #: src/Layouts/Sidebar.vala:326 src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "Đi đến Đã Lên Lịch"
 
@@ -5406,6 +5412,7 @@ msgstr "Đi đến Nhãn"
 #: src/Layouts/Sidebar.vala:325 src/Layouts/Sidebar.vala:377
 #: src/Layouts/Sidebar.vala:332 src/Layouts/Sidebar.vala:384
 #: src/Layouts/Sidebar.vala:330 src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "Đi đến Bảng Ghim"
 

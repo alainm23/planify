@@ -541,7 +541,7 @@ msgid "Moved to %s"
 msgstr "Déplacé vers %s"
 
 # # c-format
-#: core/Objects/Label.vala:220
+#: core/Objects/Label.vala:220 core/Objects/Label.vala:237
 #, c-format
 msgid "Delete Label %s"
 msgstr "Supprimer l’étiquette %s"
@@ -560,6 +560,7 @@ msgstr "Supprimer l’étiquette %s"
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
 #: src/Layouts/ItemSidebarView.vala:613 src/Layouts/ItemSidebarView.vala:614
+#: core/Objects/Label.vala:238
 msgid "This can not be undone"
 msgstr "Action irréversible"
 
@@ -613,7 +614,7 @@ msgstr "Action irréversible"
 #: src/Widgets/MultiSelectToolbar.vala:522 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:617 src/Widgets/MultiSelectToolbar.vala:558
 #: core/Utils/Util.vala:490 src/Widgets/MultiSelectToolbar.vala:594
-#: src/Widgets/MultiSelectToolbar.vala:605
+#: src/Widgets/MultiSelectToolbar.vala:605 core/Objects/Label.vala:241
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -660,7 +661,7 @@ msgstr "Annuler"
 #: src/Widgets/MultiSelectToolbar.vala:415
 #: src/Widgets/MultiSelectToolbar.vala:595
 #: src/Widgets/MultiSelectToolbar.vala:426
-#: src/Widgets/MultiSelectToolbar.vala:606
+#: src/Widgets/MultiSelectToolbar.vala:606 core/Objects/Label.vala:242
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -2818,7 +2819,8 @@ msgid "New Label"
 msgstr "Nouvelle étiquette"
 
 #: src/Dialogs/Label.vala:52 src/Layouts/LabelRow.vala:161
-#: src/Layouts/LabelRow.vala:180
+#: src/Layouts/LabelRow.vala:180 src/Layouts/LabelRow.vala:184
+#: src/Layouts/SidebarLabelRow.vala:146
 msgid "Edit Label"
 msgstr "Modifier l’étiquette"
 
@@ -4970,6 +4972,7 @@ msgid "Sort By"
 msgstr "Trier par"
 
 #: src/Layouts/LabelRow.vala:162 src/Layouts/LabelRow.vala:181
+#: src/Layouts/LabelRow.vala:185
 msgid "Delete Label"
 msgstr "Supprimer l’étiquette"
 
@@ -4983,6 +4986,7 @@ msgstr "Mode de tri des projets changé pour 'Ordre de tri personnalisé'"
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 #: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 #: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
+#: src/Layouts/LabelRow.vala:220 src/Layouts/SidebarLabelRow.vala:145
 msgid "Remove From Favorites"
 msgstr "Retirer des favoris"
 
@@ -4990,6 +4994,7 @@ msgstr "Retirer des favoris"
 #: src/Layouts/ProjectRow.vala:729 src/Layouts/ProjectRow.vala:735
 #: src/Layouts/ProjectRow.vala:736 src/Layouts/ProjectRow.vala:742
 #: src/Layouts/ProjectRow.vala:674 src/Layouts/ProjectRow.vala:680
+#: src/Layouts/LabelRow.vala:220
 msgid "Add to Favorites"
 msgstr "Ajouter aux favoris"
 
@@ -5107,18 +5112,22 @@ msgid "Customize Sidebar"
 msgstr "Personnalisez la barre latérale"
 
 #: src/Layouts/Sidebar.vala:324 src/Layouts/Sidebar.vala:296
+#: src/Layouts/Sidebar.vala:317
 msgid "Go to Today"
 msgstr "Aller à la vue du jour"
 
 #: src/Layouts/Sidebar.vala:326 src/Layouts/Sidebar.vala:298
+#: src/Layouts/Sidebar.vala:319
 msgid "Go to Scheduled"
 msgstr "Voir les éléments prévus"
 
 #: src/Layouts/Sidebar.vala:328 src/Layouts/Sidebar.vala:300
+#: src/Layouts/Sidebar.vala:321
 msgid "Go to Labels"
 msgstr "Voir les étiquettes"
 
 #: src/Layouts/Sidebar.vala:330 src/Layouts/Sidebar.vala:302
+#: src/Layouts/Sidebar.vala:323
 msgid "Go to Pinboard"
 msgstr "Aller aux éléments épinglés"
 
