@@ -221,6 +221,106 @@ public class Utils.TaskUtils {
         return true;
     }
 
+    public static bool is_in_today_order (Objects.Item item) {
+        if (item.has_parent || item.checked || item.is_trash || item.was_archived ()) {
+            return false;
+        }
+
+        int today = Utils.Datetime.calendar_day (new GLib.DateTime.now_local ());
+        int due = item.has_due ? Utils.Datetime.calendar_day (item.due.datetime) : 0;
+        int deadline = item.has_deadline ? Utils.Datetime.calendar_day (item.deadline_datetime) : 0;
+
+        if ((due != 0 && due < today) || (deadline != 0 && deadline < today)) {
+            return false;
+        }
+
+        return due == today || deadline == today;
+    }
+
+    public static int compare_day_order (Objects.Item a, Objects.Item b) {
+        if (a.day_order > 0 && b.day_order > 0 && a.day_order != b.day_order) {
+            return a.day_order - b.day_order;
+        }
+
+        if ((a.day_order > 0) != (b.day_order > 0)) {
+            return a.day_order > 0 ? -1 : 1;
+        }
+
+        return Util.get_default ().set_item_sort_func (a, b, SortedByType.DUE_DATE, SortOrderType.ASC);
+    }
+
+    public static void move_before_in_today (Objects.Item item, Objects.Item target) {
+        var shown = today_order ();
+        if (!shown.remove (item) || !(target in shown)) {
+            return;
+        }
+
+        shown.insert (shown.index_of (target), item);
+        save_today_order (shown);
+    }
+
+    public static void move_by_in_today (Objects.Item item, int step) {
+        var ordered = today_order ();
+        var shown = new Gee.ArrayList<Objects.Item> ();
+        foreach (Objects.Item other in ordered) {
+            if (Objects.Filters.FilterItem.matches (other, Objects.Filters.Today.get_default ().filters)) {
+                shown.add (other);
+            }
+        }
+
+        int index = shown.index_of (item);
+        int target = index + step;
+        if (index < 0 || target < 0 || target >= shown.size) {
+            return;
+        }
+
+        var neighbour = shown[target];
+        ordered.remove (item);
+        int position = ordered.index_of (neighbour);
+        ordered.insert (step < 0 ? position : position + 1, item);
+        save_today_order (ordered);
+    }
+
+    private static Gee.ArrayList<Objects.Item> today_order () {
+        var sorted_by = SortedByType.parse (Services.Settings.get_default ().settings.get_string ("today-sort-order"));
+        var shown = new Gee.ArrayList<Objects.Item> ();
+
+        foreach (Objects.Item item in Services.Store.instance ().items) {
+            if (is_in_today_order (item)) {
+                shown.add (item);
+            }
+        }
+
+        if (sorted_by == SortedByType.MANUAL) {
+            shown.sort (compare_day_order);
+        } else {
+            shown.sort ((a, b) => Util.get_default ().set_item_sort_func (a, b, sorted_by, SortOrderType.ASC));
+        }
+
+        return shown;
+    }
+
+    private static void save_today_order (Gee.ArrayList<Objects.Item> shown) {
+        var settings = Services.Settings.get_default ().settings;
+        if (settings.get_string ("today-sort-order") != SortedByType.MANUAL.to_string ()) {
+            settings.set_string ("today-sort-order", SortedByType.MANUAL.to_string ());
+            Services.EventBus.get_default ().send_toast (
+                Util.get_default ().create_toast (_("Order changed to 'Custom sort order'"))
+            );
+        }
+
+        var changed = new Gee.ArrayList<Objects.Item> ();
+        for (int i = 0; i < shown.size; i++) {
+            int order = (i + 1) * 1000;
+            if (shown[i].day_order != order) {
+                shown[i].day_order = order;
+                changed.add (shown[i]);
+            }
+        }
+
+        Services.Store.instance ().save_items_day_order (changed);
+    }
+
     public static Gee.ArrayList<Objects.Item> open_siblings (Objects.Item item) {
         var siblings = new Gee.ArrayList<Objects.Item> ();
         foreach (Objects.Item other in Services.Store.instance ().items) {

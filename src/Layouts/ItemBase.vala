@@ -72,6 +72,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
     protected Gtk.Label reminder_count;
     private string due_tooltip = "";
 
+    public bool today_order { get; private set; default = false; }
+
     // Filled in when it is shown: every new tooltip_text makes GTK search for the widget under the pointer.
     protected bool query_content_tooltip (int x, int y, bool keyboard, Gtk.Tooltip tooltip) {
         tooltip.set_text (item.content.strip ());
@@ -298,6 +300,10 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             if (update_id != this.update_id) {
                 update_request ();
             }
+
+            if (today_order) {
+                update_drag_and_drop ();
+            }
         })] = item;
 
         if (task_row != null) {
@@ -405,8 +411,19 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         update_drag_and_drop ();
     }
 
+    public void enable_today_order () {
+        today_order = true;
+        update_drag_and_drop ();
+    }
+
     protected void update_drag_and_drop () {
         bool enabled = drag_enabled && !item.checked;
+        if (today_order) {
+            enabled = enabled && task_row != null && task_row.depth == 0 && Utils.TaskUtils.is_in_today_order (item);
+            drag.update (enabled && !is_editing && !select_revealer.reveal_child, false, enabled);
+            return;
+        }
+
         drag.update (enabled && !is_editing && !select_revealer.reveal_child, enabled, enabled && reorder_enabled);
     }
 
@@ -601,6 +618,15 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         if (!has_keyboard_focus () || !can_reorder || item.checked || item.project == null ||
             Services.EventBus.get_default ().multi_select_enabled) {
             return false;
+        }
+
+        if (today_order) {
+            if (task_row == null || task_row.depth != 0 || !Utils.TaskUtils.is_in_today_order (item)) {
+                return false;
+            }
+
+            Utils.TaskUtils.move_by_in_today (item, step);
+            return true;
         }
 
         if (item.project.sorted_by != SortedByType.MANUAL) {
