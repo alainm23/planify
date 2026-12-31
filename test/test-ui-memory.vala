@@ -425,6 +425,9 @@ namespace PlanifyUITests {
 
     private string describe (Gtk.Widget widget) {
         var classes = new Gee.ArrayList<string>.wrap (widget.css_classes);
+        // Only disables transitions until the next frames after a rebind; under a slow display
+        // it can still be there when the rows are compared.
+        classes.remove ("rebinding");
         classes.sort ();
         var text = new StringBuilder (widget.get_type ().name ());
         foreach (string name in classes) {
