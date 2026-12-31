@@ -31,6 +31,7 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
     private Gtk.Stack count_stack;
     private Adw.Spinner loading_spinner;
     private Gtk.Popover? menu_popover = null;
+    private Widgets.ContextMenu.MenuItem favorite_item;
     private Widgets.ReorderChild reorder;
 
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
@@ -165,6 +166,8 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         if (menu_popover == null) {
             menu_popover = build_context_menu ();
             menu_popover.set_parent (this);
+        } else {
+            favorite_item.title = favorite_title ();
         }
 
         Graphene.Point point;
@@ -177,12 +180,14 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
     }
 
     private Gtk.Popover build_context_menu () {
+        favorite_item = new Widgets.ContextMenu.MenuItem (favorite_title (), "star-outline-thick-symbolic");
         var edit_item = new Widgets.ContextMenu.MenuItem (_("Edit Label"), "edit-symbolic");
         var delete_item = new Widgets.ContextMenu.MenuItem (_("Delete Label"), "user-trash-symbolic");
         delete_item.add_css_class ("menu-item-danger");
 
         var menu_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         menu_box.margin_top = menu_box.margin_bottom = 3;
+        menu_box.append (favorite_item);
         menu_box.append (edit_item);
         menu_box.append (new Widgets.ContextMenu.MenuSeparator ());
         menu_box.append (delete_item);
@@ -194,6 +199,11 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
             width_request = 250
         };
 
+        signal_map[favorite_item.clicked.connect (() => {
+            popover.popdown ();
+            label.update_favorite.begin (!label.is_favorite);
+        })] = favorite_item;
+
         signal_map[edit_item.clicked.connect (() => {
             var dialog = new Dialogs.Label (label);
             dialog.present (this);
@@ -204,6 +214,10 @@ public class Layouts.LabelRow : Gtk.ListBoxRow {
         })] = delete_item;
 
         return popover;
+    }
+
+    private string favorite_title () {
+        return label.is_favorite ? _("Remove From Favorites") : _("Add to Favorites");
     }
 
     public void clean_up () {

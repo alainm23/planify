@@ -65,6 +65,7 @@ sources = files(
   'Layouts/SectionBoard.vala',
   'Layouts/HeaderBar.vala',
   'Layouts/SidebarSourceRow.vala',
+  'Layouts/SidebarLabelRow.vala',
   
   'Widgets/ColorPickerRow.vala',
   'Widgets/MagicButton.vala',
