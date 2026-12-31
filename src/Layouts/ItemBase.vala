@@ -735,6 +735,8 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
             _recurrency_reset = false;
             if (next_recurrency != null) {
                 recurrency_update_complete (next_recurrency);
+            } else {
+                reset_after_recurrence ();
             }
         });
     }
