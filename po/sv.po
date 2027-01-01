@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2026-12-31 13:13+0000\n"
+"PO-Revision-Date: 2027-01-01 12:31+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/planner/io-"
@@ -5378,11 +5378,11 @@ msgstr "Använd som en anteckning eller en uppgift"
 #: src/Layouts/ItemSortFilter.vala:91 src/Layouts/ItemSortFilter.vala:286
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:844
 msgid "Started"
-msgstr ""
+msgstr "Startad"
 
 #: src/Layouts/ItemSortFilter.vala:91 src/Views/Project/Project.vala:644
 msgid "Hide tasks whose date hasn't come yet"
-msgstr ""
+msgstr "Dölj uppgifter vars datum ännu inte har infallit"
 
 #, c-format
 #~ msgid "Processing task %d of %d"
