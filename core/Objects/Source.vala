@@ -584,8 +584,19 @@ public class Objects.SourceCalDAVData : Objects.SourceData {
     public string deck_base_url {
         owned get {
             try {
+                // server_url is the CalDAV endpoint. What comes before /remote.php is where Nextcloud is
+                // installed. Any other path, such as a /dav alias, says nothing about that.
                 var uri = GLib.Uri.parse (server_url, GLib.UriFlags.NONE);
-                return "%s://%s/index.php/apps/deck/api/v1.0".printf (uri.get_scheme (), uri.get_host () + (uri.get_port () > 0 ? ":%d".printf (uri.get_port ()) : ""));
+                string path = uri.get_path ();
+                string folder = path.substring (0, int.max (path.last_index_of ("/remote.php"), 0));
+                while (folder.has_suffix ("/")) {
+                    folder = folder.substring (0, folder.length - 1);
+                }
+
+                return GLib.Uri.join (
+                    GLib.UriFlags.NONE, uri.get_scheme (), null, uri.get_host (), uri.get_port (),
+                    folder + "/index.php/apps/deck/api/v1.0", null, null
+                );
             } catch (Error e) {
                 return "";
             }
