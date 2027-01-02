@@ -31,6 +31,7 @@ namespace Constants {
     public const string TODOIST_CLIENT_SECRET = "a86dfeb12139459da3e5e2a8c197c678";
     public const string TODOIST_SCOPE = "data:read_write,data:delete,project:delete";
     public const string TODOIST_REDIRECT_URI = "planify://auth";
+    public const string TODOIST_TOKEN_URL = "https://app.todoist.com/app/settings/integrations/developer";
 
     public const string GOOGLE_CLIENT_ID = "201400688647-v61vqd1tvstdggveebdu0r3o30o41flf.apps.googleusercontent.com";
     public const string GOOGLE_CLIENT_SECRET = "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";
