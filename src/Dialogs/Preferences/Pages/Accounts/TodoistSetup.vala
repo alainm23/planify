@@ -23,7 +23,7 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
     public Accounts accounts_page { get; construct; }
 
     private Gtk.Stack stack;
-    private Adw.EntryRow token_entry;
+    private Adw.PasswordEntryRow token_entry;
     private Widgets.LoadingButton login_button;
     private Widgets.LoadingButton oauth_button;
     private Gtk.Button cancel_button;
@@ -171,10 +171,17 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
         header_box.append (title_label);
         header_box.append (description_label);
 
-        token_entry = new Adw.EntryRow ();
+        var open_settings_row = new Adw.ActionRow () {
+            title = _("Open Todoist Settings"),
+            activatable = true
+        };
+        open_settings_row.add_suffix (new Gtk.Image.from_icon_name ("external-link-symbolic"));
+
+        token_entry = new Adw.PasswordEntryRow ();
         token_entry.title = _("Paste your API token");
 
         var entries_group = new Adw.PreferencesGroup ();
+        entries_group.add (open_settings_row);
         entries_group.add (token_entry);
 
         login_button = new Widgets.LoadingButton.with_label (_("Connect")) {
@@ -212,7 +219,7 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
         var instructions_group = new Adw.PreferencesGroup () {
             margin_top = 18
         };
-        instructions_group.title = _("How to get your token");
+        instructions_group.title = _("Or find your token manually");
         instructions_group.add (steps_box);
 
         var content_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
@@ -227,8 +234,22 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
         content_box.append (login_button);
         content_box.append (instructions_group);
 
+        signal_map[open_settings_row.activated.connect (() => {
+            try {
+                AppInfo.launch_default_for_uri (Constants.TODOIST_TOKEN_URL, null);
+            } catch (Error e) {
+                warning ("Error opening browser: %s", e.message);
+            }
+        })] = open_settings_row;
+
         signal_map[token_entry.changed.connect (() => {
-            login_button.sensitive = token_entry.text != null && token_entry.text != "";
+            login_button.sensitive = token_entry.text.strip () != "";
+        })] = token_entry;
+
+        signal_map[token_entry.entry_activated.connect (() => {
+            if (login_button.sensitive) {
+                on_token_login_clicked ();
+            }
         })] = token_entry;
 
         signal_map[login_button.clicked.connect (() => {
@@ -303,7 +324,7 @@ public class Dialogs.Preferences.Pages.TodoistSetup : Dialogs.Preferences.Pages.
     private void on_token_login_clicked () {
         stack.visible_child_name = "loading";
 
-        Services.Todoist.get_default ().login_token.begin (token_entry.text, migrate_source, (obj, res) => {
+        Services.Todoist.get_default ().login_token.begin (token_entry.text.strip (), migrate_source, (obj, res) => {
             HttpResponse response = Services.Todoist.get_default ().login_token.end (res);
             preferences_dialog.pop_subpage ();
             verify_response (response);
