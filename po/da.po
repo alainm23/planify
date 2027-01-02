@@ -1561,7 +1561,7 @@ msgid "After"
 msgstr "Efter"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Anvend"
 
@@ -1731,7 +1731,7 @@ msgstr "Tryk Enter for at oprette og tildele"
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Fjern link"
 

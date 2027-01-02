@@ -2011,6 +2011,7 @@ msgstr "Nakon"
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1361 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393
 msgid "Apply"
 msgstr "Primijeni"
 
@@ -2211,7 +2212,7 @@ msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1447 core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Ukloni poveznicu"
 

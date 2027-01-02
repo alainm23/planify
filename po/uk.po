@@ -2513,6 +2513,7 @@ msgstr "Після"
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1361 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -2767,6 +2768,7 @@ msgid "Task description"
 msgstr "Опис завдання"
 
 #: core/Widgets/MarkdownEditor.vala:1427 core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Видалити посилання"
 

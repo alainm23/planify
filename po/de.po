@@ -2289,6 +2289,7 @@ msgstr "Nach"
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1361 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -2528,6 +2529,7 @@ msgid "Task description"
 msgstr "Aufgabenbeschreibung"
 
 #: core/Widgets/MarkdownEditor.vala:1427 core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Link entfernen"
 

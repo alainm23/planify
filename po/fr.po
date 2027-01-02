@@ -2187,6 +2187,7 @@ msgstr "Après"
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:748
 #: src/Layouts/ItemRow.vala:1365 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1361 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -2417,7 +2418,7 @@ msgstr "Appuyez sur Entrée pour la créer et l'assigner"
 msgid "Task description"
 msgstr "Description de la tâche"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1447 core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Supprimer le lien"
 

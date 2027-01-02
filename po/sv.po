@@ -1811,6 +1811,7 @@ msgstr "Efter"
 #: src/Layouts/ItemRow.vala:1371 src/Layouts/ItemBoard.vala:746
 #: src/Layouts/ItemRow.vala:1363 src/Layouts/ItemRow.vala:1361
 #: src/Layouts/ItemRow.vala:1362 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393
 msgid "Apply"
 msgstr "Tillämpa"
 
@@ -1990,7 +1991,7 @@ msgstr "Tryck på Enter för att skapa och tilldela den"
 msgid "Task description"
 msgstr "Uppgiftsbeskrivning"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1447 core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Ta bort länk"
 
