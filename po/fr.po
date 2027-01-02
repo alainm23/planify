@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2027-01-02 17:38+0000\n"
+"PO-Revision-Date: 2027-01-02 18:43+0000\n"
 "Last-Translator: Gwendal Janssoone "
 "<gwendalj@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
@@ -1045,15 +1045,14 @@ msgstr ""
 #: core/Services/CalDAV/CalDAVClient.vala:1566
 #: core/Services/CalDAV/CalDAVClient.vala:1582
 #: core/Services/CalDAV/CalDAVClient.vala:1579
-#, fuzzy
 msgid ""
 "The server did not accept moving the task to another list. If you connect "
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
 "Le serveur a refusé le déplacement de la tâche sur une autre liste. Si vous "
-"vous êtes connecté à travers un proxy inverse, vérifier qu'il autorise les "
-"en-têtes Host et X-Forwarded-*et qu'il autorise le déplacement."
+"vous connectez via un proxy inverse, vérifiez qu'il autorise les en-têtes "
+"Host et X-Forwarded-*et qu'il autorise le MOVE."
 
 #: core/Services/CalDAV/Core.vala:191
 msgid "Source already exists"
@@ -1154,7 +1153,7 @@ msgid "Sign-in took too long"
 msgstr "La connexion a pris trop de temps"
 
 #: core/Services/Todoist/Todoist.vala:159
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Todoist is limiting how often Planify can sync.\n"
 "Syncing will resume automatically at %s.\n"
@@ -1164,7 +1163,7 @@ msgstr ""
 "Todoist limite la fréquence à laquelle Planify peut se synchroniser. \n"
 "La synchronisation reprendra automatiquement à %s. \n"
 "Les changements effectués pendant ce temps sont sauvegardés \n"
-"et sera synchronisé lorsque ce sera possible."
+"et seront synchronisés lorsque ce sera possible."
 
 #: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:187
 #: core/Services/Todoist/Todoist.vala:1045
@@ -2173,9 +2172,8 @@ msgid "Last day of month"
 msgstr "Dernier jour du mois"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:288
-#, fuzzy
 msgid "Repeat from completion date"
-msgstr "Répété à partir de la date de complétion"
+msgstr "Répéter à partir de la date de complétion"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:290
 msgid ""
@@ -2552,9 +2550,8 @@ msgid "You already have a reminder at that time"
 msgstr "Vous avez déjà un rappel à ce moment-là"
 
 #: core/Widgets/ReminderPicker/ReminderRow.vala:76
-#, fuzzy
 msgid "Will remind you again when the task repeats"
-msgstr "Vous sera notifié lorsque la tâche se répétera"
+msgstr "Vous serez notifié lorsque la tâche se répétera"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -2949,13 +2946,11 @@ msgid "Accounts configured in GNOME Online Accounts"
 msgstr "Comptes configurés dans GNOME Online Accounts"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:290
-#, fuzzy, c-format
+#, c-format
 msgid "%d account available to import from GNOME Online Accounts"
 msgid_plural "%d accounts available to import from GNOME Online Accounts"
-msgstr[0] ""
-"%d compte disponible pour importation depuis les comptes en ligne GNOME"
-msgstr[1] ""
-"%d comptes disponibles pour importation depuis les comptes en ligne GNOME"
+msgstr[0] "%d compte disponible pour importer depuis les comptes en ligne GNOME"
+msgstr[1] "%d comptes disponibles pour importer depuis les comptes en ligne GNOME"
 
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:334
 msgid "Import"
@@ -3057,7 +3052,6 @@ msgstr "Se connecter à Google Tasks"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:50
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:143
-#, fuzzy
 msgid "Sign in with your Google account in the browser to sync your tasks"
 msgstr ""
 "Connectez-vous sur votre compte Google avec votre navigateur pour "
@@ -3065,14 +3059,12 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:57
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:100
-#, fuzzy
 msgid "Sign in with Browser"
 msgstr "Se connecter avec le navigateur"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
-#, fuzzy
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr "Vos tâches sont stockées sur votre machine et sur votre compte Google"
+msgstr "Vos tâches sont stockées sur cet appareil et sur votre compte Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:79
 #: src/Dialogs/Preferences/PreferencesWindow.vala:302
@@ -3114,7 +3106,6 @@ msgid "Connect to Nextcloud"
 msgstr "Se connecter à Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:57
-#, fuzzy
 msgid "Sign in with your Nextcloud account to sync tasks via CalDAV"
 msgstr ""
 "Connectez-vous avec votre compte Nextcloud pour synchroniser les tâches via "
@@ -3154,7 +3145,7 @@ msgstr "Plus tard"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
-msgstr ""
+msgstr "Activer Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:31
 #: src/Dialogs/Project.vala:183
@@ -3174,6 +3165,8 @@ msgid ""
 "Activate this setting so that Planify automatically synchronizes with your "
 "account every 15 minutes"
 msgstr ""
+"Ce paramètre permet de synchroniser automatiquement Planify avec votre "
+"compte toutes les 15 minutes"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:104
 msgid "Last Sync"
@@ -3181,15 +3174,15 @@ msgstr "Dernière synchronisation"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr ""
+msgstr "Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr ""
+msgstr "Synchroniser les tableaux et les cartes depuis Nextcloud Deck"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr ""
+msgstr "Nextcloud Deck n'est pas disponible sur ce serveur"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:185
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:250
@@ -3207,23 +3200,23 @@ msgstr "Supprimer la source ?"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:364
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:382
 msgid "Apply Certificate"
-msgstr ""
+msgstr "Appliquer le certificat"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:393
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:411
 #, c-format
 msgid "Invalid certificate: %s"
-msgstr ""
+msgstr "Certificat invalide : %s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr ""
+msgstr "Certificat client mis à jour"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr ""
+msgstr "Certificat client retiré"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:417
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:435
@@ -3241,7 +3234,7 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:88
 msgid "Connect to Todoist"
-msgstr ""
+msgstr "Se connecter à Todoist"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:93
 msgid "Sign in with your Todoist account to sync your tasks"
@@ -3249,23 +3242,23 @@ msgstr "Connectez-vous avec votre compte Todoist pour synchroniser vos tâches"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:112
 msgid "Use API Token instead"
-msgstr ""
+msgstr "Utiliser un jeton API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:154
 msgid "API Token"
-msgstr ""
+msgstr "Jeton API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:159
 msgid "Connect using your personal Todoist API token"
-msgstr ""
+msgstr "Se connecter avec votre jeton API Todoist personnel"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:175
 msgid "Paste your API token"
-msgstr ""
+msgstr "Coller votre jeton API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:180
 msgid "Connect"
-msgstr ""
+msgstr "Se connecter"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:187
 msgid "1. Go to Todoist → Settings → Integrations → Developer"
@@ -3273,7 +3266,7 @@ msgstr "1. Allez sur Todoist → Réglages → Intégrations → Développeur"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:192
 msgid "2. Copy your API token"
-msgstr ""
+msgstr "2. Copiez votre jeton API"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:197
 msgid "3. Paste it in the field above"
@@ -3281,7 +3274,7 @@ msgstr "3. Collez-le dans le champ ci-dessus"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:215
 msgid "How to get your token"
-msgstr ""
+msgstr "Comment obtenir votre jeton"
 
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:291
 msgid "Synchronizing…"
@@ -3302,7 +3295,7 @@ msgstr "Utiliser les paramètres système"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:69
 #: src/Dialogs/Preferences/Pages/Appearance.vala:133
 msgid "Use System Accent Color"
-msgstr ""
+msgstr "Utiliser la couleur d'accentuation du système"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:79
 msgid "Select theme"
@@ -3310,11 +3303,11 @@ msgstr "Sélectionner un thème"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:89
 msgid "Use Adwaita Colors"
-msgstr ""
+msgstr "Utiliser les couleurs Adwaita"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:90
 msgid "Use the standard GNOME colors in light and dark mode"
-msgstr ""
+msgstr "Utiliser les couleurs standard GNOME en mode clair et sombre"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:106
 msgid "Light Style"
@@ -3344,7 +3337,7 @@ msgstr "Thème bleu professionnel"
 #: src/Dialogs/Preferences/Pages/Appearance.vala:157
 #: src/Dialogs/Preferences/Pages/Appearance.vala:151
 msgid "Accent Color"
-msgstr ""
+msgstr "Couleur d'accentuation"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:163
 msgid "Custom themes are not available when using the system light theme"
@@ -3359,7 +3352,7 @@ msgstr "Taille de la police"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:297
 msgid "Not available with Adwaita colors"
-msgstr ""
+msgstr "Non disponible avec les couleurs Adwaita"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:39
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
@@ -3379,19 +3372,21 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:60
 msgid "Automatic Daily Backup"
-msgstr ""
+msgstr "Sauvegarde journalière automatique"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:61
 msgid "Creates a backup every day at midnight"
-msgstr ""
+msgstr "Créer une sauvegarde tous les jours à minuit"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:66
 msgid "Backups to Keep"
-msgstr ""
+msgstr "Nombre de sauvegardes à conserver"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:67
 msgid "Older backups are removed automatically. Zero keeps them all"
 msgstr ""
+"Les sauvegardes plus anciennes sont automatiquement supprimées. Une valeur "
+"de 0 permet de toutes les conserver"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:75
 msgid "Create Backup"
@@ -3412,25 +3407,27 @@ msgstr ""
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:93
 msgid "Open backup folder"
-msgstr ""
+msgstr "Ouvrir le dossier de sauvegardes"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:98
 msgid "Backup Location"
-msgstr ""
+msgstr "Emplacement des sauvegardes"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:137
 msgid "Extra Backup Locations"
-msgstr ""
+msgstr "Emplacements de sauvegardes supplémentaire"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:140
 msgid "No extra locations added yet."
-msgstr ""
+msgstr "Aucun emplacement de sauvegarde supplémentaire n'a été ajouté."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:152
 msgid ""
 "Backup copies will also be saved to these folders after each backup is "
 "created."
 msgstr ""
+"Les sauvegardes seront aussi enregistrées dans ces dossiers lors de chaque "
+"sauvegarde."
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:161
 msgid "Migrate"
@@ -3491,7 +3488,7 @@ msgstr "Tâches"
 #: src/Dialogs/Preferences/Pages/Backup.vala:755
 #: src/Dialogs/Preferences/Pages/Backup.vala:756
 msgid "This will replace all your current data"
-msgstr ""
+msgstr "Cela remplacera toutes vos données actuelles"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:763
 #: src/Dialogs/Preferences/Pages/Backup.vala:764
@@ -3518,11 +3515,11 @@ msgstr "Évènements de calendrier"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:41
 msgid "Show Calendar Events"
-msgstr ""
+msgstr "Afficher les événements du calendrier"
 
 #: src/Dialogs/Preferences/Pages/CalendarEvents.vala:42
 msgid "Display events from your calendars in Planify"
-msgstr ""
+msgstr "Affiche les événements de vos calendrier dans Planify"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:26
 #: src/Dialogs/Preferences/PreferencesWindow.vala:176
@@ -3651,7 +3648,7 @@ msgstr "Lancer au démarrage"
 #: src/Dialogs/Preferences/Pages/General.vala:70
 #: src/Dialogs/Preferences/Pages/General.vala:168
 msgid "Launch Planify automatically when you start your computer"
-msgstr ""
+msgstr "Ouvrir automatiquement Planify au démarrage de l'ordinateur"
 
 #: src/Dialogs/Preferences/Pages/General.vala:82
 #: src/Dialogs/Preferences/Pages/General.vala:171
@@ -3662,11 +3659,13 @@ msgstr "Exécuter en arrière-plan"
 #: src/Dialogs/Preferences/Pages/General.vala:171
 msgid "Keep Planify running in the system tray when closing the window"
 msgstr ""
+"Gardez Planify actif dans la barre d'état système lors de la fermeture de la "
+"fenêtre"
 
 #: src/Dialogs/Preferences/Pages/General.vala:91
 #: src/Dialogs/Preferences/Pages/General.vala:177
 msgid "GNOME Shell Search"
-msgstr ""
+msgstr "Recherche GNOME Shell"
 
 #: src/Dialogs/Preferences/Pages/General.vala:92
 #: src/Dialogs/Preferences/Pages/General.vala:178
@@ -3674,6 +3673,8 @@ msgid ""
 "Search tasks and projects directly from GNOME Shell. Enable it in Settings → "
 "Search"
 msgstr ""
+"Recherchez des tâches et des projets directement depuis GNOME Shell. Activez "
+"cette fonctionnalité dans Paramètres → Recherche"
 
 #: src/Dialogs/Preferences/Pages/General.vala:97
 #: src/Dialogs/Preferences/Pages/General.vala:147
@@ -3988,7 +3989,7 @@ msgstr "Personnalisez votre barre latérale"
 #: src/Dialogs/Preferences/PreferencesWindow.vala:113
 #: src/Dialogs/Preferences/PreferencesWindow.vala:121
 msgid "Manage which calendars are shown"
-msgstr ""
+msgstr "Gérer quels calendriers sont affichés"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:137
 #: src/Dialogs/Preferences/PreferencesWindow.vala:128
@@ -4142,14 +4143,14 @@ msgstr "Supprime toutes vos listes, tâches et rappels de manière irréversible
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:57
 msgid "Last 8 weeks"
-msgstr ""
+msgstr "Les 8 dernières semaines"
 
 #: src/Dialogs/ProductivityReport/HeatMap.vala:119
 #, c-format
 msgid "%d task"
 msgid_plural "%d tasks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d tâche"
+msgstr[1] "%d tâches"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
@@ -4158,38 +4159,39 @@ msgstr[1] ""
 #: src/MainWindow.vala:861 src/MainWindow.vala:874 src/MainWindow.vala:880
 #: src/MainWindow.vala:878 src/MainWindow.vala:877
 msgid "Summary & Productivity"
-msgstr ""
+msgstr "Résumé & productivité"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:87
 msgid "Use Scheduled Tasks as Goal"
-msgstr ""
+msgstr "Utiliser les tâches programmées comme objectif"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:88
 msgid "Use today's scheduled tasks as your daily goal"
 msgstr ""
+"Utilisez les tâches que vous avez programmées d'aujourd'hui comme objectif"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:93
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:235
 #: src/Widgets/ProductivityMiniWidget.vala:31
 msgid "Daily Goal"
-msgstr ""
+msgstr "Objectif journalier"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:98
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:263
 msgid "Weekly Goal"
-msgstr ""
+msgstr "Objectif hebdomadaire"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:103
 msgid "Fixed Goals"
-msgstr ""
+msgstr "Objectifs fixes"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:207
 msgid "Summary Details"
-msgstr ""
+msgstr "Résumés détaillés"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:208
 msgid "Detailed summary will appear here"
-msgstr ""
+msgstr "Les résumés détaillés apparaîtront ici"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:216
 #: src/Dialogs/ProductivityReport/SummarySection.vala:33
@@ -4198,16 +4200,16 @@ msgstr "Résumé"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:224
 msgid "Productivity Details"
-msgstr ""
+msgstr "Statistiques de productivité"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:225
 msgid "Detailed productivity stats will appear here"
-msgstr ""
+msgstr "Les statistiques de productivité détaillées apparaîtront ici"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:233
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:38
 msgid "Productivity"
-msgstr ""
+msgstr "Productivité"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
@@ -4222,67 +4224,69 @@ msgstr "Créer plus"
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
 #: src/Widgets/ProductivityMiniWidget.vala:76
 msgid "(scheduled)"
-msgstr ""
+msgstr "(programmé)"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:165
 msgid "All goals achieved! You're unstoppable"
-msgstr ""
+msgstr "Toues les objectifs ont été atteints ! Tu es inarrêtable"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:169
 msgid "Daily goal crushed! Keep the momentum going"
-msgstr ""
+msgstr "Objectif du jour atteint ! Continue sur ta lancée"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:173
 msgid "Weekly goal achieved! Enjoy the rest of your week"
-msgstr ""
+msgstr "Objectif hebdomadaire atteint ! Profite bien du reste de ta semaine"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:177
 msgid "Start your day, your first task awaits"
-msgstr ""
+msgstr "Commencez votre journée, votre première tâche vous attend"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:181
 msgid "Almost there! Just a few more tasks today"
-msgstr ""
+msgstr "Tu y est presque ! Encore quelques tâches restantes aujourd'hui"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:185
 msgid "Great pace this week, you're almost at your goal"
-msgstr ""
+msgstr "Excellent rythme cette semaine, tu as presque atteint ton objectif"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:189
 msgid "Halfway through your daily goal, nice progress"
-msgstr ""
+msgstr "À mi-chemin de ton objectif quotidien, bravo pour l'avancée"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:193
 msgid "Solid week so far, keep it up"
-msgstr ""
+msgstr "Bonne semaine jusqu'à présent, continue comme ça"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:196
 msgid "Every task completed is a step forward"
-msgstr ""
+msgstr "Chaque tâche accomplie est un pas en avant"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:200
 msgid "Set your daily and weekly goals to start tracking your productivity"
 msgstr ""
+"Définissez vos objectifs quotidiens et hebdomadaires pour commencer à suivre "
+"votre productivité"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:207
 msgid "Set Up Goals"
-msgstr ""
+msgstr "Définir les objectifs"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:313
 msgid "Goals"
-msgstr ""
+msgstr "Objectifs"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:321
 msgid "Edit Goals"
-msgstr ""
+msgstr "Modifier les objectifs"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:56
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:57
 msgid "Pending"
-msgstr ""
+msgstr "En attente"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:59
 #: src/Views/Scheduled/ScheduledOverdue.vala:38 src/Views/Today.vala:160
@@ -4294,7 +4298,7 @@ msgstr "En retard"
 
 #: src/Dialogs/ProductivityReport/SummarySection.vala:73
 msgid "Progress"
-msgstr ""
+msgstr "Progression"
 
 #: src/Dialogs/Project.vala:64 src/Layouts/Sidebar.vala:123
 #: src/Layouts/Sidebar.vala:115
@@ -4331,27 +4335,27 @@ msgstr "Mettre le projet à jour"
 
 #: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:234
 msgid "Global Default"
-msgstr ""
+msgstr "Valeur par défaut globale"
 
 #: src/Dialogs/Project.vala:238 src/Dialogs/Project.vala:236
 msgid "Disabled"
-msgstr ""
+msgstr "Désactivé"
 
 #: src/Dialogs/Project.vala:241 src/Dialogs/Project.vala:239
 msgid "Markdown Formatting"
-msgstr ""
+msgstr "Formatage Markdown"
 
 #: src/Dialogs/Project.vala:242 src/Dialogs/Project.vala:240
 msgid "Override the global markdown setting for this project"
-msgstr ""
+msgstr "Remplacer le paramètre global Markdown pour ce projet"
 
 #: src/Dialogs/Project.vala:266 src/Dialogs/Project.vala:264
 msgid "Create as Deck Board"
-msgstr ""
+msgstr "Créer un tableau Deck"
 
 #: src/Dialogs/Project.vala:267 src/Dialogs/Project.vala:265
 msgid "Create a Nextcloud Deck board instead of a task list"
-msgstr ""
+msgstr "Créez un tableau Nextcloud Deck au lieu d'une liste de tâches"
 
 #: src/Dialogs/Project.vala:575 src/Dialogs/Project.vala:592
 #: src/Dialogs/Project.vala:601
@@ -4392,8 +4396,8 @@ msgstr "Recherche rapide"
 #, c-format
 msgid "%u result"
 msgid_plural "%u results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u résultat"
+msgstr[1] "%u résultats"
 
 #: src/Dialogs/QuickFind/QuickFind.vala:352
 msgid "Quickly switch projects and views, find tasks, search by labels"
@@ -4650,7 +4654,7 @@ msgstr "Montrer les sous-tâches"
 #: src/Layouts/ItemRow.vala:1272 src/Layouts/ItemRow.vala:1320
 #: src/Widgets/TaskMenu.vala:69 src/Widgets/TaskMenu.vala:119
 msgid "Pick a Date"
-msgstr ""
+msgstr "Choisir une date"
 
 #: src/Layouts/ItemRow.vala:1414 src/Layouts/ItemSidebarView.vala:513
 #: src/Layouts/ItemRow.vala:1416 src/Layouts/ItemRow.vala:1425
@@ -4701,7 +4705,7 @@ msgstr "Copier vers le presse-papiers"
 #: src/Widgets/TaskEditor.vala:458 src/Layouts/ItemSidebarView.vala:514
 #: src/Layouts/ItemSidebarView.vala:515
 msgid "Export as .ics"
-msgstr ""
+msgstr "Exporter en .ics"
 
 #: src/Layouts/ItemRow.vala:1428 src/Layouts/ItemSidebarView.vala:470
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemRow.vala:1439
@@ -4715,7 +4719,7 @@ msgstr ""
 #: src/Layouts/ItemSidebarView.vala:467
 #, c-format
 msgid "Updated: %s"
-msgstr ""
+msgstr "Mis à jour : %s"
 
 #: src/Layouts/ItemRow.vala:1430 src/Layouts/ItemSidebarView.vala:472
 #: src/Layouts/ItemRow.vala:1432 src/Layouts/ItemRow.vala:1441
@@ -4729,7 +4733,7 @@ msgstr ""
 #: src/Layouts/ItemSidebarView.vala:469
 #, c-format
 msgid "Created: %s"
-msgstr ""
+msgstr "Créé : %s"
 
 #: src/Layouts/ItemRow.vala:1668 src/Layouts/ItemRow.vala:1670
 #: src/Layouts/ItemRow.vala:1679 src/Layouts/ItemRow.vala:1678
@@ -4742,7 +4746,7 @@ msgstr ""
 #: src/Layouts/ItemRow.vala:831
 #, c-format
 msgid "Task completed · Next: %s"
-msgstr ""
+msgstr "Tâche terminée · Suivant : %s"
 
 #: src/Layouts/ItemRow.vala:1851 src/Layouts/ItemRow.vala:1853
 #: src/Layouts/ItemRow.vala:1867 src/Layouts/ItemRow.vala:1866
@@ -4756,6 +4760,7 @@ msgstr ""
 #: src/Layouts/TaskDrag.vala:186
 msgid "A task can only become a subtask of a task in the same account"
 msgstr ""
+"Une tâche ne peut devenir une sous-tâche d'une tâche que dans le même compte"
 
 #: src/Layouts/ItemSidebarView.vala:80
 msgid "Close Detail"
@@ -4773,7 +4778,7 @@ msgstr "Propriétés"
 
 #: src/Layouts/ItemSidebarView.vala:195 src/Layouts/ItemSidebarView.vala:196
 msgid "Expand Description"
-msgstr ""
+msgstr "Développer la description"
 
 #: src/Layouts/ItemSidebarView.vala:618 src/Layouts/ItemSidebarView.vala:616
 #: src/Layouts/ItemSidebarView.vala:614 src/Layouts/ItemSidebarView.vala:615
@@ -4798,7 +4803,7 @@ msgstr "Tri"
 
 #: src/Layouts/ItemSortFilter.vala:67 src/Layouts/ItemSortFilter.vala:69
 msgid "Project"
-msgstr ""
+msgstr "Projet"
 
 #: src/Layouts/ItemSortFilter.vala:71 src/Views/Project/Project.vala:596
 #: src/Views/Scheduled/Scheduled.vala:235 src/Views/Today.vala:846
@@ -4827,8 +4832,9 @@ msgstr "Date d’ajout"
 #: src/Views/Today.vala:349 src/Views/Today.vala:358 src/Views/Today.vala:436
 #: src/Views/Today.vala:476 src/Layouts/ItemSortFilter.vala:74
 #: src/Views/Today.vala:372
+#, fuzzy
 msgid "Date Modified"
-msgstr ""
+msgstr "Date de modification"
 
 #: src/Layouts/ItemSortFilter.vala:75 src/Views/Project/Project.vala:600
 #: src/Views/Project/Project.vala:602 src/Views/Project/Project.vala:612
@@ -5052,12 +5058,12 @@ msgstr "Envoyer par courriel"
 #: src/Layouts/ProjectRow.vala:713 src/Layouts/ProjectRow.vala:746
 #: src/Layouts/ProjectRow.vala:753 src/Layouts/ProjectRow.vala:691
 msgid "Export as PDF"
-msgstr ""
+msgstr "Exporter en PDF"
 
 #: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
 #: src/Layouts/ProjectRow.vala:828 src/Layouts/ProjectRow.vala:765
 msgid "Project exported as PDF"
-msgstr ""
+msgstr "Projet exporté en PDF"
 
 #: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:91
 #: src/Layouts/SectionBoard.vala:76 src/Layouts/SectionRow.vala:90
@@ -5116,7 +5122,7 @@ msgstr "Supprimer la section"
 #: src/Views/Filter.vala:547 src/Layouts/SectionRow.vala:689
 #: src/Views/Filter.vala:531 src/Layouts/SectionRow.vala:688
 msgid "No more tasks"
-msgstr ""
+msgstr "Plus de tâches"
 
 #: src/Layouts/Sidebar.vala:42 src/Layouts/Sidebar.vala:44
 msgid "Favorites"
@@ -5176,13 +5182,13 @@ msgstr "Ouvrir la recherche rapide"
 #: src/MainWindow.vala:388 src/MainWindow.vala:389 src/MainWindow.vala:387
 #: src/MainWindow.vala:386
 msgid "Task was modified on another device"
-msgstr ""
+msgstr "La tâche a été modifiée sur un autre appareil"
 
 #: src/MainWindow.vala:372 src/MainWindow.vala:376 src/MainWindow.vala:381
 #: src/MainWindow.vala:390 src/MainWindow.vala:391 src/MainWindow.vala:389
 #: src/MainWindow.vala:388
 msgid "Sync Now"
-msgstr ""
+msgstr "Synchroniser maintenant"
 
 #: src/MainWindow.vala:815 src/MainWindow.vala:841 src/MainWindow.vala:843
 #: src/MainWindow.vala:886 src/MainWindow.vala:872 src/MainWindow.vala:880
@@ -5259,7 +5265,7 @@ msgstr "Réinitialisez la base de données"
 
 #: src/Services/BackupManager.vala:213
 msgid "Automatic backup failed"
-msgstr ""
+msgstr "La sauvegarde automatique a échoué"
 
 #: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
