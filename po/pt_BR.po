@@ -542,6 +542,7 @@ msgstr "sem rótulo"
 #: core/Objects/Item.vala:1972 core/Objects/Item.vala:2017
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
 #: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
+#: core/Objects/Item.vala:2066
 msgid "Deadline:"
 msgstr "Prazo:"
 
@@ -555,7 +556,7 @@ msgstr "Prazo:"
 #: core/Objects/Item.vala:2014 core/Objects/Item.vala:1997
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
 #: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
-#: core/Objects/Item.vala:2087
+#: core/Objects/Item.vala:2087 core/Objects/Item.vala:2091
 msgid "Task copied to clipboard"
 msgstr "Tarefa copiada para a área de transferência"
 
@@ -569,7 +570,7 @@ msgstr "Tarefa copiada para a área de transferência"
 #: core/Objects/Item.vala:2031 core/Objects/Item.vala:2014
 #: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 msgid "iCalendar Files"
 msgstr "Arquivos do iCalendar"
 
@@ -583,7 +584,7 @@ msgstr "Arquivos do iCalendar"
 #: core/Objects/Item.vala:2047 core/Objects/Item.vala:2030
 #: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
-#: core/Objects/Item.vala:2120
+#: core/Objects/Item.vala:2120 core/Objects/Item.vala:2124
 msgid "Task exported successfully"
 msgstr "Suas tarefas foram exportadas"
 
@@ -607,6 +608,7 @@ msgstr "Suas tarefas foram exportadas"
 #: core/Objects/Item.vala:2549 core/Objects/Item.vala:2564
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
 #: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
+#: core/Objects/Item.vala:2603
 #, c-format
 msgid "Moved to %s"
 msgstr "Tarefas movidas para <b>%s</b>"

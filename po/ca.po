@@ -339,23 +339,23 @@ msgstr "sense etiqueta"
 msgid "unlabeled"
 msgstr "sense etiquetar"
 
-#: core/Objects/Item.vala:2062 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2066 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2087
+#: core/Objects/Item.vala:2091
 msgid "Task copied to clipboard"
 msgstr "Tasca copiada al porta-retalls"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2120
+#: core/Objects/Item.vala:2124
 msgid "Task exported successfully"
 msgstr "Tasca exportada amb èxit"
 
-#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2603 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
