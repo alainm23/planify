@@ -169,7 +169,9 @@ public class Dialogs.CalendarSync : Adw.Dialog {
                 
                 if (success) {
                     item.calendar_event_uid = "";
-                    item.update_local ();
+                    // Saved without the Store, which would create the event again while the project is still linked.
+                    Services.Database.get_default ().update_item (item);
+                    item.updated ();
                     deleted_count++;
                 }
             }
