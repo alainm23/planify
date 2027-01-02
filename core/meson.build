@@ -115,6 +115,7 @@ core_files = files(
     'Objects/Filters/Labels.vala',
     'Objects/Filters/Tomorrow.vala',
     'Objects/Filters/Anytime.vala',
+    'Objects/Filters/InProgress.vala',
     'Objects/Filters/Repeating.vala',
     'Objects/Filters/Unlabeled.vala',
     'Objects/Filters/FilterItem.vala',

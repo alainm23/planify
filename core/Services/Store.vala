@@ -1300,6 +1300,28 @@ public class Services.Store : GLib.Object {
         }
     }
 
+    // Tasks whose date has come and whose deadline hasn't passed yet.
+    public Gee.ArrayList<Objects.Item> get_items_in_progress (bool checked = true) {
+        Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
+        int today = Utils.Datetime.calendar_day (new GLib.DateTime.now_local ());
+        lock (_items) {
+            foreach (Objects.Item item in items) {
+                if (item == null || !item.has_due || !item.has_deadline || item.checked != checked ||
+                    item.was_archived ()) {
+                    continue;
+                }
+
+                int start = Utils.Datetime.calendar_day (item.due.datetime);
+                int deadline = Utils.Datetime.calendar_day (item.deadline_datetime);
+                if (start <= today && today <= deadline && start < deadline) {
+                    return_value.add (item);
+                }
+            }
+
+            return return_value;
+        }
+    }
+
     public Gee.ArrayList<Objects.Item> get_items_by_date_range (GLib.DateTime start_date, GLib.DateTime end_date, bool checked = true) {
         Gee.ArrayList<Objects.Item> return_value = new Gee.ArrayList<Objects.Item> ();
         lock (_items) {
