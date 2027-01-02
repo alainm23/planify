@@ -3,8 +3,9 @@ msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-21 05:51+0000\n"
-"Last-Translator: WortN <wortn@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 17:38+0000\n"
+"Last-Translator: Andres Blasco Arnáiz "
+"<andresbarnaiz@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/planner/io-"
 "github-alainm23-planify/es/>\n"
 "Language: es\n"
@@ -424,12 +425,12 @@ msgstr "ninguna"
 
 #: core/Objects/Filters/Repeating.vala:33
 msgid "Repeating"
-msgstr "Repitiendo"
+msgstr "Recurrentes"
 
 #: core/Objects/Filters/Repeating.vala:34
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 msgid "repeating"
-msgstr "repitiendo"
+msgstr "recurrentes"
 
 #: core/Objects/Filters/Scheduled.vala:49
 msgid "scheduled"
@@ -7465,22 +7466,22 @@ msgstr "¿Remover Etiquetas Sin Usar?"
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "Actual"
 
 #: src/Dialogs/ProjectPicker.vala:235
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d sección"
+msgstr[1] "%d secciones"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "Color personalizado…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "Color personalizado"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
@@ -7493,32 +7494,32 @@ msgstr "Todas"
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "Creada %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "Actualizada %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d cambio"
+msgstr[1] "%d cambios"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "Fechas"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "Creadas el %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "Creada"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -7526,25 +7527,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s la tarea"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "Reabierto"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "Editada el %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "título"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "descripción"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -7552,79 +7553,79 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "Cambiado el %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "Realizó la tarea%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "repetir"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "Paró la tarea%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "Cambió la tarea%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "se repite"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "fecha de fin"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "fin de plazo"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "prioridad"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "Desanclada"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "Ya no es una subtarea"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "Convertir en subtarea%s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "Mostrar Todas"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "Mostrar Menos"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "Acciones de la Copia"
 
 #: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
 #: src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
-msgstr ""
+msgstr "Acciones de Tareas"
 
 #: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
 #: src/Widgets/SectionItemRow.vala:86 src/Layouts/SectionBoard.vala:102
 #: src/Layouts/SectionRow.vala:77
 msgid "Section Actions"
-msgstr ""
+msgstr "Acciones de Sección"
 
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
@@ -7633,7 +7634,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:115
 #: src/Widgets/MultiSelectToolbar.vala:126
 msgid "More Actions"
-msgstr ""
+msgstr "Más Acciones"
 
 #: src/MainWindow.vala:1062 src/MainWindow.vala:1064 src/MainWindow.vala:1063
 msgid "Support Planify"
@@ -7641,43 +7642,43 @@ msgstr "Apoya a Planify"
 
 #: src/MainWindow.vala:1053 src/MainWindow.vala:1055 src/MainWindow.vala:1054
 msgid "Forget about forgetting things"
-msgstr ""
+msgstr "Olvídate de olvidar las cosas"
 
 #: src/MainWindow.vala:1056 src/MainWindow.vala:1058 src/MainWindow.vala:1057
 msgid "translator-credits"
-msgstr ""
+msgstr "Andrés Blasco"
 
 #: src/MainWindow.vala:1059 src/MainWindow.vala:1061 src/MainWindow.vala:1060
 msgid "Source Code"
-msgstr ""
+msgstr "Código Fuente"
 
 #: src/MainWindow.vala:1060 src/MainWindow.vala:1062 src/MainWindow.vala:1061
 msgid "Help Translate"
-msgstr ""
+msgstr "Ayuda a traducir"
 
 #: src/MainWindow.vala:1061 src/MainWindow.vala:1063 src/MainWindow.vala:1062
 msgid "Contributors"
-msgstr ""
+msgstr "Colaboradores"
 
 #: src/Widgets/MultiSelectToolbar.vala:599
 #: src/Widgets/MultiSelectToolbar.vala:635
 #: src/Widgets/MultiSelectToolbar.vala:646
 msgid "Use as a Task"
-msgstr ""
+msgstr "Utilizar como Tarea"
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Use as a Note or a Task"
-msgstr ""
+msgstr "Utilizar como Nota o Tarea"
 
 #: src/Layouts/ItemSortFilter.vala:91 src/Layouts/ItemSortFilter.vala:286
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:844
 msgid "Started"
-msgstr ""
+msgstr "Empezadas"
 
 #: src/Layouts/ItemSortFilter.vala:91 src/Views/Project/Project.vala:644
 msgid "Hide tasks whose date hasn't come yet"
-msgstr ""
+msgstr "Oculta tareas con fecha futura"
 
 #~ msgid "%a, %b %-e, %Y"
 #~ msgstr "%a, %b %-e, %Y"
