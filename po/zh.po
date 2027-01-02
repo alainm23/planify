@@ -1528,7 +1528,7 @@ msgid "After"
 msgstr "之后"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "应用"
 
@@ -1690,7 +1690,7 @@ msgstr "按回车键创建并分配"
 msgid "Task description"
 msgstr "任务描述"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "移除链接"
 

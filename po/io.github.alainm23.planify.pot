@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 19:41+0000\n"
+"POT-Creation-Date: 2027-01-02 10:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1521,7 +1521,7 @@ msgid "After"
 msgstr ""
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr ""
 
@@ -1689,7 +1689,7 @@ msgstr ""
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr ""
 

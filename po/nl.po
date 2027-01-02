@@ -1584,7 +1584,7 @@ msgid "After"
 msgstr "Na"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Toepassen"
 
@@ -1757,7 +1757,7 @@ msgstr "Druk op Enter om het aan te maken en toe te voegen"
 msgid "Task description"
 msgstr "Taakomschrijving"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Link verwijderen"
 

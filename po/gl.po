@@ -1561,7 +1561,7 @@ msgid "After"
 msgstr "Despois"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -1733,7 +1733,7 @@ msgstr "Prema Intro para a crear e asignar"
 msgid "Task description"
 msgstr "Descrición da tarefa"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Retirar ligazón"
 

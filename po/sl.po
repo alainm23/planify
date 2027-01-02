@@ -1578,7 +1578,7 @@ msgid "After"
 msgstr "Po"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Uveljavi"
 
@@ -1760,7 +1760,7 @@ msgstr "Pritisnite Enter, da jo ustvarite in dodelite"
 msgid "Task description"
 msgstr "Opis naloge"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Odstrani povezavo"
 
