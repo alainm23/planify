@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-10-16 13:11+0200\n"
-"PO-Revision-Date: 2027-01-02 18:43+0000\n"
+"PO-Revision-Date: 2027-01-02 18:52+0000\n"
 "Last-Translator: Gwendal Janssoone "
 "<gwendalj@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/planner/io-github-"
@@ -5293,7 +5293,7 @@ msgstr "La sauvegarde automatique a échoué"
 #: src/Services/BackupManager.vala:260 src/Services/BackupManager.vala:261
 #, c-format
 msgid "Failed to copy backup to %s"
-msgstr ""
+msgstr "Échec de la copie de la sauvegarde vers %s"
 
 #: src/Services/BackupManager.vala:284 src/Services/BackupManager.vala:285
 msgid "Delete Backup"
@@ -5317,28 +5317,25 @@ msgstr "Fichiers de sauvegarde Planify"
 
 #: src/Services/Notification.vala:203 src/Services/Notification.vala:204
 #: src/Services/Notification.vala:222 src/Services/Notification.vala:223
-#, fuzzy
 msgid "10m Snooze"
-msgstr "Remettre à dans 10 minutes"
+msgstr "Rappeler dans 10 minutes"
 
 #: src/Services/Notification.vala:205 src/Services/Notification.vala:206
 #: src/Services/Notification.vala:224 src/Services/Notification.vala:225
-#, fuzzy
 msgid "30m Snooze"
-msgstr "Remettre à dans 30 minutes"
+msgstr "Rappeler dans 30 minutes"
 
 #: src/Services/Notification.vala:207 src/Services/Notification.vala:208
 #: src/Services/Notification.vala:226 src/Services/Notification.vala:227
-#, fuzzy
 msgid "1h Snooze"
-msgstr "Remettre à dans 1 heure"
+msgstr "Rappeler dans 1 heure"
 
 #: src/Views/Filter.vala:120 src/Views/Filter.vala:772
 #: src/Views/Filter.vala:776 src/Views/Filter.vala:777
 #: src/Views/Filter.vala:104 src/Views/Filter.vala:761
 #: src/Views/Filter.vala:310 src/Views/Filter.vala:337
 msgid "All Projects"
-msgstr ""
+msgstr "Tous les projets"
 
 #: src/Views/Filter.vala:146 src/Views/Label/Label.vala:78
 #: src/Views/Label/Labels.vala:45 src/Views/Project/Project.vala:119
@@ -5395,13 +5392,13 @@ msgstr "tâche"
 #: src/Views/Filter.vala:759 src/Views/Filter.vala:743
 #: src/Views/Filter.vala:290
 msgid "No completed tasks"
-msgstr ""
+msgstr "Pas de tâches terminées"
 
 #: src/Views/Filter.vala:755 src/Views/Filter.vala:759
 #: src/Views/Filter.vala:760 src/Views/Filter.vala:744
 #: src/Views/Filter.vala:291
 msgid "No tasks found for the selected projects"
-msgstr ""
+msgstr "Aucune tâche trouvée pour les projets sélectionnés"
 
 #: src/Views/Filter.vala:757 src/Views/Filter.vala:761
 #: src/Views/Filter.vala:762 src/Views/Filter.vala:746
@@ -5431,7 +5428,7 @@ msgstr "Aucune tâche trouvée"
 #: src/Views/Filter.vala:297 src/Views/Label/Label.vala:198
 #: src/Views/Label/Label.vala:231
 msgid "No tasks match the selected filters"
-msgstr ""
+msgstr "Aucune tâche ne correspond aux filtres sélectionnés"
 
 #: src/Views/Filter.vala:774 src/Views/Filter.vala:778
 #: src/Views/Filter.vala:779 src/Views/Filter.vala:763
@@ -5439,8 +5436,8 @@ msgstr ""
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Projet"
+msgstr[1] "%d Projets"
 
 #: src/Views/Filter.vala:803 src/Views/Filter.vala:807
 #: src/Views/Filter.vala:808 src/Views/Filter.vala:792
@@ -5470,7 +5467,7 @@ msgstr ""
 #: src/Views/Label/LabelSourceRow.vala:122
 #: src/Views/Label/LabelSourceRow.vala:101
 msgid "All labels are hidden by the filter"
-msgstr ""
+msgstr "Tous les libellés sont masqués par le filtre"
 
 #: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
 #: src/Views/Label/Labels.vala:136 src/Views/Label/Labels.vala:131
