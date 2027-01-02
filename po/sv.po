@@ -18,7 +18,7 @@ msgstr ""
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 #: src/Dialogs/Preferences/Pages/Backup.vala:687
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:126
 msgid "Projects"
 msgstr "Projekt"
 
@@ -195,8 +195,9 @@ msgid "anytime"
 msgstr "när som helst"
 
 #: core/Objects/Filters/Anytime.vala:34 core/Objects/Filters/Completed.vala:34
-#: core/Objects/Filters/Inbox.vala:34 core/Objects/Filters/Labels.vala:34
-#: core/Objects/Filters/Pinboard.vala:34 core/Objects/Filters/Priority.vala:139
+#: core/Objects/Filters/InProgress.vala:34 core/Objects/Filters/Inbox.vala:34
+#: core/Objects/Filters/Labels.vala:34 core/Objects/Filters/Pinboard.vala:34
+#: core/Objects/Filters/Priority.vala:139
 #: core/Objects/Filters/Repeating.vala:34
 #: core/Objects/Filters/Scheduled.vala:49 core/Objects/Filters/Today.vala:50
 #: core/Objects/Filters/Tomorrow.vala:34 core/Objects/Filters/Unlabeled.vala:34
@@ -209,7 +210,7 @@ msgstr "inget datum"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:141
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:289 src/Views/Today.vala:141
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Avklarad"
@@ -221,6 +222,23 @@ msgstr "avklarad"
 #: core/Objects/Filters/Completed.vala:34
 msgid "logbook"
 msgstr "logbok"
+
+#: core/Objects/Filters/InProgress.vala:33
+msgid "In Progress"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+msgid "in progress"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+msgid "started"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr "deadline"
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:269
 #: core/Utils/Util.vala:635
@@ -391,7 +409,7 @@ msgstr "Detta kan ej göras ogjort"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:617
-#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
+#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:382
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
@@ -406,7 +424,7 @@ msgstr "Avbryt"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
-#: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
+#: src/Views/Filter.vala:383 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:426
 #: src/Widgets/MultiSelectToolbar.vala:606
 msgid "Delete"
@@ -551,7 +569,7 @@ msgstr "Inga bilagor hittades. Lägg till filer här."
 msgid "Open"
 msgstr "Öppna"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:889
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:891
 msgid "Keyboard Shortcuts"
 msgstr "Kortkommandon"
 
@@ -1982,7 +2000,7 @@ msgid "No completed tasks yet."
 msgstr "Inga slutförda uppgifter ännu."
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:166
-#: src/Views/Filter.vala:349 src/Views/Project/Project.vala:574
+#: src/Views/Filter.vala:351 src/Views/Project/Project.vala:574
 #: src/Views/Project/Project.vala:697
 msgid "Delete All Completed Tasks"
 msgstr "Ta bort alla slutförda uppgifter"
@@ -2082,7 +2100,7 @@ msgstr "Filter"
 msgid "Right-click a label to exclude it"
 msgstr "Högerklicka på en etikett för att utesluta den"
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:606
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:608
 msgid "Archived Projects"
 msgstr "Arkiverade projekt"
 
@@ -2916,37 +2934,37 @@ msgstr "Visa filter i en enkel lista i stället för i ett rutnät"
 msgid "Show in Sidebar"
 msgstr "Visa i sidopanelen"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 msgid "Custom Sort Order"
 msgstr "Anpassad sorteringsordning"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:106
 #: src/Layouts/ItemSortFilter.vala:70 src/Views/Project/Project.vala:621
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:368
 msgid "Alphabetically"
 msgstr "Alfabetiskt"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:109
 msgid "Sort by"
 msgstr "Sortera efter"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
 msgid "Ascending"
 msgstr "Stigande"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:116
 msgid "Descending"
 msgstr "Fallande"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:119
 msgid "Ordered"
 msgstr "Ordnad"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:142
 msgid "You can sort your views by dragging and dropping"
 msgstr "Du kan sortera vyerna genom att dra och släppa dem"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:888
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:890
 msgid "Preferences"
 msgstr "Inställningar"
 
@@ -3079,7 +3097,7 @@ msgstr[1] "%d uppgifter"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:877
+#: src/MainWindow.vala:879
 msgid "Summary & Productivity"
 msgstr "Sammanfattning och produktivitet"
 
@@ -3134,7 +3152,7 @@ msgstr "Produktivitet"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:956
+#: src/MainWindow.vala:958
 msgid "See More"
 msgstr "Visa mer"
 
@@ -3296,7 +3314,7 @@ msgid_plural "%u results"
 msgstr[0] "%u resultat"
 msgstr[1] "%u resultat"
 
-#: src/Dialogs/QuickFind/QuickFind.vala:352
+#: src/Dialogs/QuickFind/QuickFind.vala:353
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "Växla snabbt mellan projekt och vyer, hitta uppgifter och sök efter etiketter"
@@ -3590,19 +3608,19 @@ msgstr "Lägg till konto"
 msgid "Customize Sidebar"
 msgstr "Anpassa sidopanelen"
 
-#: src/Layouts/Sidebar.vala:317
+#: src/Layouts/Sidebar.vala:318
 msgid "Go to Today"
 msgstr "Gå till I dag"
 
-#: src/Layouts/Sidebar.vala:319
+#: src/Layouts/Sidebar.vala:320
 msgid "Go to Scheduled"
 msgstr "Gå till Schemalagt"
 
-#: src/Layouts/Sidebar.vala:321
+#: src/Layouts/Sidebar.vala:322
 msgid "Go to Labels"
 msgstr "Gå till Etiketter"
 
-#: src/Layouts/Sidebar.vala:323
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Pinboard"
 msgstr "Gå till Anslagstavlan"
 
@@ -3626,59 +3644,59 @@ msgstr "Huvudmeny"
 msgid "Open Quick Find"
 msgstr "Öppna snabbsökning"
 
-#: src/MainWindow.vala:386
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "Uppgiften ändrades på en annan enhet"
 
-#: src/MainWindow.vala:388
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "Synkronisera nu"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:892
 msgid "About Planify"
 msgstr "Om Planify"
 
-#: src/MainWindow.vala:953
+#: src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Hoppsan! Något hände"
 
-#: src/MainWindow.vala:1024
+#: src/MainWindow.vala:1026
 msgid "Task completed"
 msgstr "Uppgiften har slutförts"
 
-#: src/MainWindow.vala:1025
+#: src/MainWindow.vala:1027
 msgid "View"
 msgstr "Visa"
 
-#: src/MainWindow.vala:1054
+#: src/MainWindow.vala:1056
 msgid "Forget about forgetting things"
 msgstr "Glöm bort att glömma saker"
 
-#: src/MainWindow.vala:1058
+#: src/MainWindow.vala:1060
 msgid "translator-credits"
 msgstr "Luna Jernberg"
 
-#: src/MainWindow.vala:1061
+#: src/MainWindow.vala:1063
 msgid "Source Code"
 msgstr "Källkod"
 
-#: src/MainWindow.vala:1062
+#: src/MainWindow.vala:1064
 msgid "Help Translate"
 msgstr "Hjälp till att översätta"
 
-#: src/MainWindow.vala:1063
+#: src/MainWindow.vala:1065
 msgid "Contributors"
 msgstr "Bidragsgivare"
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1066
 msgid "Support Planify"
 msgstr "Stöd Planify"
 
-#: src/MainWindow.vala:1086
+#: src/MainWindow.vala:1088
 msgid "Database Integrity Check Failed"
 msgstr "Databasens integritetskontroll misslyckades"
 
-#: src/MainWindow.vala:1087
+#: src/MainWindow.vala:1089
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3700,7 +3718,7 @@ msgstr ""
 "Efter återställningen kan du läsa in en tidigare säkerhetskopia. Tack för "
 "ditt tålamod"
 
-#: src/MainWindow.vala:1089
+#: src/MainWindow.vala:1091
 msgid "Reset Database"
 msgstr "Återställ databas"
 
@@ -3755,58 +3773,58 @@ msgstr "En uppgift med deluppgifter kan inte bli en deluppgift i Google Tasks"
 msgid "View Option Menu"
 msgstr "Vyinställningar"
 
-#: src/Views/Filter.vala:290
+#: src/Views/Filter.vala:292
 msgid "No completed tasks"
 msgstr "Inga slutförda uppgifter"
 
-#: src/Views/Filter.vala:291
+#: src/Views/Filter.vala:293
 msgid "No tasks found for the selected projects"
 msgstr "Inga uppgifter hittades för de valda projekten"
 
-#: src/Views/Filter.vala:293
+#: src/Views/Filter.vala:295
 msgid "All tasks completed!"
 msgstr "Alla uppgifter är slutförda!"
 
-#: src/Views/Filter.vala:294
+#: src/Views/Filter.vala:296
 msgid "Great job, nothing left to do 🎉"
 msgstr "Bra jobbat, inget återstår att göra 🎉"
 
-#: src/Views/Filter.vala:296 src/Views/Label/Label.vala:230
+#: src/Views/Filter.vala:298 src/Views/Label/Label.vala:230
 msgid "No tasks found"
 msgstr "Inga uppgifter hittades"
 
-#: src/Views/Filter.vala:297 src/Views/Label/Label.vala:231
+#: src/Views/Filter.vala:299 src/Views/Label/Label.vala:231
 msgid "No tasks match the selected filters"
 msgstr "Inga uppgifter matchar de valda filtren"
 
-#: src/Views/Filter.vala:299 src/Views/Label/Label.vala:233
+#: src/Views/Filter.vala:301 src/Views/Label/Label.vala:233
 #: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:100
 msgid "Add Some Tasks"
 msgstr "Lägg till några uppgifter"
 
-#: src/Views/Filter.vala:300 src/Views/Label/Label.vala:234
+#: src/Views/Filter.vala:302 src/Views/Label/Label.vala:234
 #: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:101
 msgid "Press 'a' to create a new task"
 msgstr "Tryck på ”a” för att skapa en ny uppgift"
 
-#: src/Views/Filter.vala:310 src/Views/Filter.vala:337
+#: src/Views/Filter.vala:312 src/Views/Filter.vala:339
 msgid "All Projects"
 msgstr "Alla projekt"
 
-#: src/Views/Filter.vala:339
+#: src/Views/Filter.vala:341
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
 msgstr[0] "%d projekt"
 msgstr[1] "%d projekt"
 
-#: src/Views/Filter.vala:368
+#: src/Views/Filter.vala:370
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "Ta bort slutförd uppgift"
 msgstr[1] "Ta bort slutförda uppgifter"
 
-#: src/Views/Filter.vala:373
+#: src/Views/Filter.vala:375
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -4203,10 +4221,6 @@ msgstr "upprepningar"
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
 msgstr "förfallodatum"
-
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-msgid "deadline"
-msgstr "deadline"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"

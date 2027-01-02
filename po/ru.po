@@ -18,7 +18,7 @@ msgstr ""
 #: core/Enum.vala:168 core/Widgets/ProjectPicker/ProjectPickerCore.vala:296
 #: core/Widgets/ProjectPicker/ProjectPickerCore.vala:314
 #: src/Dialogs/Preferences/Pages/Backup.vala:687
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:125
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:126
 msgid "Projects"
 msgstr "Проекты"
 
@@ -195,8 +195,9 @@ msgid "anytime"
 msgstr "в любое время"
 
 #: core/Objects/Filters/Anytime.vala:34 core/Objects/Filters/Completed.vala:34
-#: core/Objects/Filters/Inbox.vala:34 core/Objects/Filters/Labels.vala:34
-#: core/Objects/Filters/Pinboard.vala:34 core/Objects/Filters/Priority.vala:139
+#: core/Objects/Filters/InProgress.vala:34 core/Objects/Filters/Inbox.vala:34
+#: core/Objects/Filters/Labels.vala:34 core/Objects/Filters/Pinboard.vala:34
+#: core/Objects/Filters/Priority.vala:139
 #: core/Objects/Filters/Repeating.vala:34
 #: core/Objects/Filters/Scheduled.vala:49 core/Objects/Filters/Today.vala:50
 #: core/Objects/Filters/Tomorrow.vala:34 core/Objects/Filters/Unlabeled.vala:34
@@ -209,7 +210,7 @@ msgstr "по сроку выполнения"
 
 #: core/Objects/Filters/Completed.vala:33
 #: src/Dialogs/ProductivityReport/SummarySection.vala:58
-#: src/Dialogs/QuickFind/QuickFindFactory.vala:288 src/Views/Today.vala:141
+#: src/Dialogs/QuickFind/QuickFindFactory.vala:289 src/Views/Today.vala:141
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 msgid "Completed"
 msgstr "Выполнено"
@@ -221,6 +222,23 @@ msgstr "выполнено"
 #: core/Objects/Filters/Completed.vala:34
 msgid "logbook"
 msgstr "журнал действий"
+
+#: core/Objects/Filters/InProgress.vala:33
+msgid "In Progress"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+msgid "in progress"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+msgid "started"
+msgstr ""
+
+#: core/Objects/Filters/InProgress.vala:34
+#: src/Widgets/ItemChangeHistoryRow.vala:213
+msgid "deadline"
+msgstr ""
 
 #: core/Objects/Filters/Inbox.vala:33 core/Utils/Util.vala:269
 #: core/Utils/Util.vala:635
@@ -393,7 +411,7 @@ msgstr "Это действие не может быть отменено"
 #: src/Dialogs/Preferences/Pages/Accounts/TodoistSetup.vala:106
 #: src/Dialogs/Preferences/Pages/Backup.vala:770
 #: src/Dialogs/QuickFind/QuickFind.vala:56 src/Layouts/ItemSidebarView.vala:617
-#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:380
+#: src/Services/BackupManager.vala:289 src/Views/Filter.vala:382
 #: src/Views/Label/Labels.vala:232 src/Views/Project/Project.vala:584
 #: src/Widgets/BypassResolveSwitchRow.vala:48
 #: src/Widgets/IgnoreSSLSwitchRow.vala:48
@@ -408,7 +426,7 @@ msgstr "Отмена"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Backup.vala:527
 #: src/Layouts/ItemSidebarView.vala:618 src/Services/BackupManager.vala:290
-#: src/Views/Filter.vala:381 src/Views/Project/Project.vala:585
+#: src/Views/Filter.vala:383 src/Views/Project/Project.vala:585
 #: src/Widgets/AttachmentRow.vala:52 src/Widgets/MultiSelectToolbar.vala:426
 #: src/Widgets/MultiSelectToolbar.vala:606
 msgid "Delete"
@@ -556,7 +574,7 @@ msgstr "Вложения не найдены. Добавьте файлы зде
 msgid "Open"
 msgstr "Открыть"
 
-#: core/QuickAddCore.vala:1774 src/MainWindow.vala:889
+#: core/QuickAddCore.vala:1774 src/MainWindow.vala:891
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
@@ -1992,7 +2010,7 @@ msgid "No completed tasks yet."
 msgstr "Выполненных задач ещё нет."
 
 #: src/Dialogs/CompletedTasks.vala:122 src/Dialogs/CompletedTasks.vala:166
-#: src/Views/Filter.vala:349 src/Views/Project/Project.vala:574
+#: src/Views/Filter.vala:351 src/Views/Project/Project.vala:574
 #: src/Views/Project/Project.vala:697
 msgid "Delete All Completed Tasks"
 msgstr "Удалять все выполненные задачи"
@@ -2094,7 +2112,7 @@ msgstr "Фильтр"
 msgid "Right-click a label to exclude it"
 msgstr ""
 
-#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:606
+#: src/Dialogs/ManageProjects.vala:29 src/MainWindow.vala:608
 msgid "Archived Projects"
 msgstr "Архивированные проекты"
 
@@ -2933,37 +2951,37 @@ msgstr "Отображение фильтров в виде простого с�
 msgid "Show in Sidebar"
 msgstr "Отображать на боковой панели"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:104
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
 msgid "Custom Sort Order"
 msgstr "Ручной порядок сортировки"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:105
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:106
 #: src/Layouts/ItemSortFilter.vala:70 src/Views/Project/Project.vala:621
 #: src/Views/Scheduled/Scheduled.vala:249 src/Views/Today.vala:368
 msgid "Alphabetically"
 msgstr "По алфавиту"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:108
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:109
 msgid "Sort by"
 msgstr "Сортировать по"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:114
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
 msgid "Ascending"
 msgstr "По возрастанию"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:115
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:116
 msgid "Descending"
 msgstr "По убыванию"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:118
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:119
 msgid "Ordered"
 msgstr "Упорядочить"
 
-#: src/Dialogs/Preferences/Pages/Sidebar.vala:141
+#: src/Dialogs/Preferences/Pages/Sidebar.vala:142
 msgid "You can sort your views by dragging and dropping"
 msgstr "Вы можете менять порядок списков, перетаскивая их"
 
-#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:888
+#: src/Dialogs/Preferences/PreferencesWindow.vala:40 src/MainWindow.vala:890
 msgid "Preferences"
 msgstr "Параметры"
 
@@ -3096,7 +3114,7 @@ msgstr[1] "%d задач (-и)"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:30
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:199
-#: src/MainWindow.vala:877
+#: src/MainWindow.vala:879
 msgid "Summary & Productivity"
 msgstr "Сводка и продуктивность"
 
@@ -3151,7 +3169,7 @@ msgstr "Продуктивность"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:43
 #: src/Dialogs/ProductivityReport/SummarySection.vala:38
-#: src/MainWindow.vala:956
+#: src/MainWindow.vala:958
 msgid "See More"
 msgstr "Подробнее"
 
@@ -3315,7 +3333,7 @@ msgid_plural "%u results"
 msgstr[0] "%u результат"
 msgstr[1] "%u результата (ов)"
 
-#: src/Dialogs/QuickFind/QuickFind.vala:352
+#: src/Dialogs/QuickFind/QuickFind.vala:353
 msgid "Quickly switch projects and views, find tasks, search by labels"
 msgstr ""
 "Быстро переключайте проекты и списки, находите задачи, осуществляйте поиск "
@@ -3612,19 +3630,19 @@ msgstr "Добавить учётную запись"
 msgid "Customize Sidebar"
 msgstr "Настройте боковую панель"
 
-#: src/Layouts/Sidebar.vala:317
+#: src/Layouts/Sidebar.vala:318
 msgid "Go to Today"
 msgstr "Перейти в «Сегодня»"
 
-#: src/Layouts/Sidebar.vala:319
+#: src/Layouts/Sidebar.vala:320
 msgid "Go to Scheduled"
 msgstr "Перейти в «Предстоящее»"
 
-#: src/Layouts/Sidebar.vala:321
+#: src/Layouts/Sidebar.vala:322
 msgid "Go to Labels"
 msgstr "Перейти в «Метки»"
 
-#: src/Layouts/Sidebar.vala:323
+#: src/Layouts/Sidebar.vala:324
 msgid "Go to Pinboard"
 msgstr "Перейти в «Закреплённые»"
 
@@ -3650,59 +3668,59 @@ msgstr "Главное меню"
 msgid "Open Quick Find"
 msgstr "Открыть быстрый поиск"
 
-#: src/MainWindow.vala:386
+#: src/MainWindow.vala:388
 msgid "Task was modified on another device"
 msgstr "Задача была изменена на другом устройстве"
 
-#: src/MainWindow.vala:388
+#: src/MainWindow.vala:390
 msgid "Sync Now"
 msgstr "Синхронизировать сейчас"
 
-#: src/MainWindow.vala:890
+#: src/MainWindow.vala:892
 msgid "About Planify"
 msgstr "О Planify"
 
-#: src/MainWindow.vala:953
+#: src/MainWindow.vala:955
 msgid "Oops! Something happened"
 msgstr "Произошла ошибка"
 
-#: src/MainWindow.vala:1024
+#: src/MainWindow.vala:1026
 msgid "Task completed"
 msgstr "Задача выполнена"
 
-#: src/MainWindow.vala:1025
+#: src/MainWindow.vala:1027
 msgid "View"
 msgstr "Обзор"
 
-#: src/MainWindow.vala:1054
+#: src/MainWindow.vala:1056
 msgid "Forget about forgetting things"
 msgstr ""
 
-#: src/MainWindow.vala:1058
+#: src/MainWindow.vala:1060
 msgid "translator-credits"
 msgstr ""
 
-#: src/MainWindow.vala:1061
+#: src/MainWindow.vala:1063
 msgid "Source Code"
 msgstr ""
 
-#: src/MainWindow.vala:1062
+#: src/MainWindow.vala:1064
 msgid "Help Translate"
 msgstr ""
 
-#: src/MainWindow.vala:1063
+#: src/MainWindow.vala:1065
 msgid "Contributors"
 msgstr ""
 
-#: src/MainWindow.vala:1064
+#: src/MainWindow.vala:1066
 msgid "Support Planify"
 msgstr "Поддержите Planify"
 
-#: src/MainWindow.vala:1086
+#: src/MainWindow.vala:1088
 msgid "Database Integrity Check Failed"
 msgstr "Проверка целостности базы данных не выполнена"
 
-#: src/MainWindow.vala:1087
+#: src/MainWindow.vala:1089
 msgid ""
 "We've detected issues with the database structure that may prevent the "
 "application from functioning properly. This may be due to missing tables or "
@@ -3725,7 +3743,7 @@ msgstr ""
 "После сброса вы сможете восстановить любую резервную копию, созданную ранее. "
 "Благодарим вас за терпение"
 
-#: src/MainWindow.vala:1089
+#: src/MainWindow.vala:1091
 msgid "Reset Database"
 msgstr "Сбросить базу данных"
 
@@ -3780,59 +3798,59 @@ msgstr ""
 msgid "View Option Menu"
 msgstr "Показать меню параметров"
 
-#: src/Views/Filter.vala:290
+#: src/Views/Filter.vala:292
 msgid "No completed tasks"
 msgstr "Выполненных задач нет"
 
-#: src/Views/Filter.vala:291
+#: src/Views/Filter.vala:293
 msgid "No tasks found for the selected projects"
 msgstr "Для выбранных проектов задач не найдено"
 
-#: src/Views/Filter.vala:293
+#: src/Views/Filter.vala:295
 msgid "All tasks completed!"
 msgstr "Все задачи выполнены!"
 
-#: src/Views/Filter.vala:294
+#: src/Views/Filter.vala:296
 msgid "Great job, nothing left to do 🎉"
 msgstr "Отличная работа, больше ничего не нужно делать 🎉"
 
-#: src/Views/Filter.vala:296 src/Views/Label/Label.vala:230
+#: src/Views/Filter.vala:298 src/Views/Label/Label.vala:230
 msgid "No tasks found"
 msgstr "Задачи не найдены"
 
-#: src/Views/Filter.vala:297 src/Views/Label/Label.vala:231
+#: src/Views/Filter.vala:299 src/Views/Label/Label.vala:231
 msgid "No tasks match the selected filters"
 msgstr "Задач, соответствующих выбранным фильтрам, нет"
 
-#: src/Views/Filter.vala:299 src/Views/Label/Label.vala:233
+#: src/Views/Filter.vala:301 src/Views/Label/Label.vala:233
 #: src/Views/Project/Board.vala:116 src/Widgets/TaskPage.vala:100
 msgid "Add Some Tasks"
 msgstr "Добавить несколько задач"
 
-#: src/Views/Filter.vala:300 src/Views/Label/Label.vala:234
+#: src/Views/Filter.vala:302 src/Views/Label/Label.vala:234
 #: src/Views/Project/Board.vala:117 src/Widgets/TaskPage.vala:101
 msgid "Press 'a' to create a new task"
 msgstr "Нажмите клавишу «a», чтобы создать новую задачу"
 
-#: src/Views/Filter.vala:310 src/Views/Filter.vala:337
+#: src/Views/Filter.vala:312 src/Views/Filter.vala:339
 msgid "All Projects"
 msgstr "Все проекты"
 
-#: src/Views/Filter.vala:339
+#: src/Views/Filter.vala:341
 #, c-format
 msgid "%d Project"
 msgid_plural "%d Projects"
 msgstr[0] "%d проект"
 msgstr[1] "%d проекта (-ов)"
 
-#: src/Views/Filter.vala:368
+#: src/Views/Filter.vala:370
 msgid "Delete Completed Task"
 msgid_plural "Delete Completed Tasks"
 msgstr[0] "Удалять выполненную задачу"
 msgstr[1] "Удалять выполненные задачи"
 
 # # c-format
-#: src/Views/Filter.vala:373
+#: src/Views/Filter.vala:375
 #, c-format
 msgid "This will delete %d completed task and its subtasks"
 msgid_plural "This will delete %d completed tasks and their subtasks"
@@ -4227,10 +4245,6 @@ msgstr ""
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
-
-#: src/Widgets/ItemChangeHistoryRow.vala:213
-msgid "deadline"
 msgstr ""
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
