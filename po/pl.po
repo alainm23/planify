@@ -346,23 +346,23 @@ msgstr "bez etykiety"
 msgid "unlabeled"
 msgstr "nieoznaczone"
 
-#: core/Objects/Item.vala:2066 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Termin:"
 
-#: core/Objects/Item.vala:2091
+#: core/Objects/Item.vala:2106
 msgid "Task copied to clipboard"
 msgstr "Zadanie skopiowane do schowka"
 
-#: core/Objects/Item.vala:2108
+#: core/Objects/Item.vala:2123
 msgid "iCalendar Files"
 msgstr "Pliki iCalendar"
 
-#: core/Objects/Item.vala:2124
+#: core/Objects/Item.vala:2139
 msgid "Task exported successfully"
 msgstr "Zadanie wyeksportowane pomyślnie"
 
-#: core/Objects/Item.vala:2603 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
