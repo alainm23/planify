@@ -261,6 +261,7 @@ public class Dialogs.QuickFind.QuickFindFactory : GLib.Object {
         base_object is Objects.Filters.Labels ||
         base_object is Objects.Filters.Pinboard ||
         base_object is Objects.Filters.Anytime ||
+        base_object is Objects.Filters.InProgress ||
         base_object is Objects.Filters.Repeating ||
         base_object is Objects.Filters.Unlabeled ||
         base_object is Objects.Filters.AllItems ||

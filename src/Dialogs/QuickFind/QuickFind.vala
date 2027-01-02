@@ -285,6 +285,7 @@ public class Dialogs.QuickFind.QuickFind : Adw.Dialog {
             Objects.Filters.Completed.get_default (),
             Objects.Filters.Tomorrow.get_default (),
             Objects.Filters.Anytime.get_default (),
+            Objects.Filters.InProgress.get_default (),
             Objects.Filters.Repeating.get_default (),
             Objects.Filters.Unlabeled.get_default (),
             Objects.Filters.AllItems.get_default ()

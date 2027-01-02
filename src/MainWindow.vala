@@ -355,6 +355,8 @@ public class MainWindow : Adw.ApplicationWindow {
                     add_filter_view (Objects.Filters.Tomorrow.get_default ());
                 } else if (id == Objects.Filters.Anytime.get_default ().view_id) {
                     add_filter_view (Objects.Filters.Anytime.get_default ());
+                } else if (id == Objects.Filters.InProgress.get_default ().view_id) {
+                    add_filter_view (Objects.Filters.InProgress.get_default ());
                 } else if (id == Objects.Filters.Repeating.get_default ().view_id) {
                     add_filter_view (Objects.Filters.Repeating.get_default ());
                 } else if (id == Objects.Filters.Unlabeled.get_default ().view_id) {
