@@ -277,6 +277,52 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_false (item.has_deadline);
     }
 
+    private void test_renaming_preserves_start_only_dates () {
+        string[] properties = {
+            "DTSTART;VALUE=DATE:20301030",
+            "DTSTART:20301030T140501Z",
+            "DTSTART:20301030T140501",
+            "DTSTART;TZID=America/New_York:20301030T140501"
+        };
+        foreach (var property in properties) {
+            var item = read_item (calendar (property + "\r\n"));
+            item.content = "Renamed";
+            var saved = ICal.Parser.parse_string (item.to_vtodo ()).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+            var start = saved.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY);
+            assert_nonnull (start);
+            assert_cmpstr (start.as_ical_string ().strip (), CompareOperator.EQ, property);
+            assert_null (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+            assert_cmpstr (saved.get_summary (), CompareOperator.EQ, "Renamed");
+        }
+    }
+
+    private void test_changing_a_recurring_start_only_date () {
+        var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\nRRULE:FREQ=DAILY;INTERVAL=2\r\n"));
+        item.due.date = local_date (2030, 10, 31);
+        var saved = saved_calendar (item);
+        var todo = saved.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        var start = todo.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY);
+        assert_nonnull (start);
+        assert_cmpstr (start.as_ical_string ().strip (), CompareOperator.EQ, "DTSTART;VALUE=DATE:20301031");
+        assert_null (todo.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+        assert_cmpstr (todo.get_first_property (ICal.PropertyKind.RRULE_PROPERTY).get_value_as_string (),
+            CompareOperator.EQ, "FREQ=DAILY;INTERVAL=2");
+
+        var reloaded = read_item (saved.as_ical_string ());
+        reloaded.due.reset ();
+        todo = saved_calendar (reloaded).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_null (todo.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY));
+        assert_null (todo.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+    }
+
+    private void test_keeps_an_end_for_a_duration_task_alarm () {
+        var item = read_item (calendar ("DTSTART:20301030T140501Z\r\nDURATION:PT1H\r\n" +
+            "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT10M\r\nACTION:DISPLAY\r\n" +
+            "DESCRIPTION:Before the task ends\r\nEND:VALARM\r\n"));
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_nonnull (saved.get_first_property (ICal.PropertyKind.DUE_PROPERTY));
+    }
+
     private void test_writes_date_and_deadline_as_start_and_due () {
         var item = read_item (calendar ("DUE;VALUE=DATE:20301030\r\n"));
         item.deadline_date = local_date (2030, 11, 5);
@@ -513,6 +559,9 @@ namespace Planify.Tests.CalDAVRoundtrip {
         Test.add_func ("/core/caldav_roundtrip/same_start_and_due_clears_a_deadline_read_before",
             test_same_start_and_due_clears_a_deadline_read_before);
         Test.add_func ("/core/caldav_roundtrip/only_start_is_the_date", test_only_start_is_the_date);
+        Test.add_func ("/core/caldav_roundtrip/renaming_preserves_start_only_dates", test_renaming_preserves_start_only_dates);
+        Test.add_func ("/core/caldav_roundtrip/changing_a_recurring_start_only_date", test_changing_a_recurring_start_only_date);
+        Test.add_func ("/core/caldav_roundtrip/keeps_an_end_for_a_duration_task_alarm", test_keeps_an_end_for_a_duration_task_alarm);
         Test.add_func ("/core/caldav_roundtrip/writes_date_and_deadline_as_start_and_due",
             test_writes_date_and_deadline_as_start_and_due);
         Test.add_func ("/core/caldav_roundtrip/deadline_without_date_survives_a_roundtrip",
