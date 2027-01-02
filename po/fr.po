@@ -1736,6 +1736,7 @@ msgstr "Tâche dupliquée"
 #: core/Utils/Util.vala:1080 core/Utils/Util.vala:1078
 #: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1103
+#: core/Utils/Util.vala:1116
 msgid "Section duplicated"
 msgstr "Section dupliquée"
 
@@ -1748,7 +1749,8 @@ msgstr "Section dupliquée"
 #: core/Utils/Util.vala:1147 core/Utils/Util.vala:1125
 #: core/Utils/Util.vala:1151 core/Utils/Util.vala:1123
 #: core/Utils/Util.vala:1149 core/Utils/Util.vala:1129
-#: core/Utils/Util.vala:1155
+#: core/Utils/Util.vala:1155 core/Utils/Util.vala:1142
+#: core/Utils/Util.vala:1174
 msgid "Project duplicated"
 msgstr "Projet dupliqué"
 
@@ -1758,6 +1760,7 @@ msgstr "Projet dupliqué"
 #: core/Utils/Util.vala:1172 core/Utils/Util.vala:1189
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 #: core/Utils/Util.vala:1191 core/Utils/Util.vala:1197
+#: core/Utils/Util.vala:1216
 msgid "At due time"
 msgstr "À l’échéance"
 
@@ -1767,6 +1770,7 @@ msgstr "À l’échéance"
 #: core/Utils/Util.vala:1175 core/Utils/Util.vala:1192
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 #: core/Utils/Util.vala:1194 core/Utils/Util.vala:1200
+#: core/Utils/Util.vala:1219
 msgid "10 minutes before"
 msgstr "10 minutes avant"
 
@@ -1776,6 +1780,7 @@ msgstr "10 minutes avant"
 #: core/Utils/Util.vala:1178 core/Utils/Util.vala:1195
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 #: core/Utils/Util.vala:1197 core/Utils/Util.vala:1203
+#: core/Utils/Util.vala:1222
 msgid "30 minutes before"
 msgstr "30 minutes avant"
 
@@ -1785,6 +1790,7 @@ msgstr "30 minutes avant"
 #: core/Utils/Util.vala:1181 core/Utils/Util.vala:1198
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 #: core/Utils/Util.vala:1200 core/Utils/Util.vala:1206
+#: core/Utils/Util.vala:1225
 msgid "45 minutes before"
 msgstr "45 minutes avant"
 
@@ -1794,6 +1800,7 @@ msgstr "45 minutes avant"
 #: core/Utils/Util.vala:1184 core/Utils/Util.vala:1201
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 #: core/Utils/Util.vala:1203 core/Utils/Util.vala:1209
+#: core/Utils/Util.vala:1228
 msgid "1 hour before"
 msgstr "1 heure avant"
 
@@ -1803,6 +1810,7 @@ msgstr "1 heure avant"
 #: core/Utils/Util.vala:1187 core/Utils/Util.vala:1204
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 #: core/Utils/Util.vala:1206 core/Utils/Util.vala:1212
+#: core/Utils/Util.vala:1231
 msgid "2 hours before"
 msgstr "2 heures avant"
 
@@ -1812,6 +1820,7 @@ msgstr "2 heures avant"
 #: core/Utils/Util.vala:1190 core/Utils/Util.vala:1207
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 #: core/Utils/Util.vala:1209 core/Utils/Util.vala:1215
+#: core/Utils/Util.vala:1234
 msgid "3 hours before"
 msgstr "3 heures avant"
 

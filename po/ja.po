@@ -1487,6 +1487,7 @@ msgstr "タスクを複製しました"
 
 #: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1103
+#: core/Utils/Util.vala:1116
 msgid "Section duplicated"
 msgstr "セクションを複製しました"
 
@@ -1494,48 +1495,56 @@ msgstr "セクションを複製しました"
 #: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 #: core/Utils/Util.vala:1123 core/Utils/Util.vala:1149
 #: core/Utils/Util.vala:1129 core/Utils/Util.vala:1155
+#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
 msgid "Project duplicated"
 msgstr "プロジェクトを複製しました"
 
 #: core/Utils/Util.vala:1189 src/Dialogs/Preferences/Pages/TaskSetting.vala:155
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 #: core/Utils/Util.vala:1191 core/Utils/Util.vala:1197
+#: core/Utils/Util.vala:1216
 msgid "At due time"
 msgstr "期限時刻"
 
 #: core/Utils/Util.vala:1192 src/Dialogs/Preferences/Pages/TaskSetting.vala:156
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 #: core/Utils/Util.vala:1194 core/Utils/Util.vala:1200
+#: core/Utils/Util.vala:1219
 msgid "10 minutes before"
 msgstr "10 分前"
 
 #: core/Utils/Util.vala:1195 src/Dialogs/Preferences/Pages/TaskSetting.vala:157
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 #: core/Utils/Util.vala:1197 core/Utils/Util.vala:1203
+#: core/Utils/Util.vala:1222
 msgid "30 minutes before"
 msgstr "30 分前"
 
 #: core/Utils/Util.vala:1198 src/Dialogs/Preferences/Pages/TaskSetting.vala:158
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 #: core/Utils/Util.vala:1200 core/Utils/Util.vala:1206
+#: core/Utils/Util.vala:1225
 msgid "45 minutes before"
 msgstr "45 分前"
 
 #: core/Utils/Util.vala:1201 src/Dialogs/Preferences/Pages/TaskSetting.vala:159
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 #: core/Utils/Util.vala:1203 core/Utils/Util.vala:1209
+#: core/Utils/Util.vala:1228
 msgid "1 hour before"
 msgstr "1 時間前"
 
 #: core/Utils/Util.vala:1204 src/Dialogs/Preferences/Pages/TaskSetting.vala:160
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 #: core/Utils/Util.vala:1206 core/Utils/Util.vala:1212
+#: core/Utils/Util.vala:1231
 msgid "2 hours before"
 msgstr "2 時間前"
 
 #: core/Utils/Util.vala:1207 src/Dialogs/Preferences/Pages/TaskSetting.vala:161
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 #: core/Utils/Util.vala:1209 core/Utils/Util.vala:1215
+#: core/Utils/Util.vala:1234
 msgid "3 hours before"
 msgstr "3 時間前"
 

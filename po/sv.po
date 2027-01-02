@@ -1449,48 +1449,56 @@ msgid "Task duplicated"
 msgstr "Uppgiften har duplicerats"
 
 #: core/Utils/Util.vala:1099 core/Utils/Util.vala:1097
-#: core/Utils/Util.vala:1103
+#: core/Utils/Util.vala:1103 core/Utils/Util.vala:1116
 msgid "Section duplicated"
 msgstr "Avsnittet har duplicerats"
 
 #: core/Utils/Util.vala:1125 core/Utils/Util.vala:1151
 #: core/Utils/Util.vala:1123 core/Utils/Util.vala:1149
 #: core/Utils/Util.vala:1129 core/Utils/Util.vala:1155
+#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
 msgid "Project duplicated"
 msgstr "Projektet har duplicerats"
 
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 #: core/Utils/Util.vala:1191 core/Utils/Util.vala:1197
+#: core/Utils/Util.vala:1216
 msgid "At due time"
 msgstr "Vid förfallotiden"
 
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 #: core/Utils/Util.vala:1194 core/Utils/Util.vala:1200
+#: core/Utils/Util.vala:1219
 msgid "10 minutes before"
 msgstr "10 minuter före"
 
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 #: core/Utils/Util.vala:1197 core/Utils/Util.vala:1203
+#: core/Utils/Util.vala:1222
 msgid "30 minutes before"
 msgstr "30 minuter före"
 
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 #: core/Utils/Util.vala:1200 core/Utils/Util.vala:1206
+#: core/Utils/Util.vala:1225
 msgid "45 minutes before"
 msgstr "45 minuter före"
 
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 #: core/Utils/Util.vala:1203 core/Utils/Util.vala:1209
+#: core/Utils/Util.vala:1228
 msgid "1 hour before"
 msgstr "1 timme före"
 
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 #: core/Utils/Util.vala:1206 core/Utils/Util.vala:1212
+#: core/Utils/Util.vala:1231
 msgid "2 hours before"
 msgstr "2 timmar före"
 
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 #: core/Utils/Util.vala:1209 core/Utils/Util.vala:1215
+#: core/Utils/Util.vala:1234
 msgid "3 hours before"
 msgstr "3 timmar före"
 
