@@ -860,6 +860,7 @@ public abstract class Layouts.ItemBase : Gtk.ListBoxRow {
         Services.Store.instance ().set_item_trash (deleted, true);
 
         var toast = new Adw.Toast (_("%s was deleted").printf (Util.get_default ().get_short_name (deleted.content)));
+        toast.use_markup = false;
         toast.button_label = _("Undo");
         toast.priority = HIGH;
         toast.timeout = 3;

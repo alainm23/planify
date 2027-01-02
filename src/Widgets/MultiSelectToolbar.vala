@@ -727,7 +727,7 @@ public class Widgets.MultiSelectToolbar : Adw.Bin {
                 "%d task moved to %s",
                 "%d tasks moved to %s",
                 count
-            ).printf (count, project.name);
+            ).printf (count, GLib.Markup.escape_text (project.name));
 
         Services.EventBus.get_default ().send_toast (
             Util.get_default ().create_toast (message)
