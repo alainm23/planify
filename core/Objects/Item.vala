@@ -20,6 +20,11 @@
  */
 
 public class Objects.Item : Objects.BaseObject {
+    static construct {
+        // Keep properties libical doesn't know.
+        ICal.set_unknown_token_handling_setting (ICal.Unknowntokenhandling.ASSUME_IANA_TOKEN);
+    }
+
     public string content { get; set; default = ""; }
     public string description { get; set; default = ""; }
 
@@ -1933,7 +1938,10 @@ public class Objects.Item : Objects.BaseObject {
         var vtodo_string = ical.as_ical_string ();
         var valarms = build_valarm_strings (original);
         if (valarms != "") {
-            vtodo_string = vtodo_string.replace ("END:VTODO", valarms + "END:VTODO");
+            int end = vtodo_string.last_index_of ("\nEND:VTODO");
+            if (end >= 0) {
+                vtodo_string = vtodo_string.splice (end + 1, end + 1, valarms);
+            }
         }
 
         var timezones = new StringBuilder ();
