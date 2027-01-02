@@ -1211,39 +1211,39 @@ msgstr ""
 msgid "Task duplicated"
 msgstr "ამოცანა დუბლირებულია"
 
-#: core/Utils/Util.vala:1103
+#: core/Utils/Util.vala:1116
 msgid "Section duplicated"
 msgstr "სექცია დუბლირებულია"
 
-#: core/Utils/Util.vala:1129 core/Utils/Util.vala:1155
+#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
 msgid "Project duplicated"
 msgstr "პროექტი დუბლირებულია"
 
-#: core/Utils/Util.vala:1197 src/Dialogs/Preferences/Pages/General.vala:112
+#: core/Utils/Util.vala:1216 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "ზუსტ დროს"
 
-#: core/Utils/Util.vala:1200 src/Dialogs/Preferences/Pages/General.vala:113
+#: core/Utils/Util.vala:1219 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 წუთით ადრე"
 
-#: core/Utils/Util.vala:1203 src/Dialogs/Preferences/Pages/General.vala:114
+#: core/Utils/Util.vala:1222 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 წუთით ადრე"
 
-#: core/Utils/Util.vala:1206 src/Dialogs/Preferences/Pages/General.vala:115
+#: core/Utils/Util.vala:1225 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 წუთით ადრე"
 
-#: core/Utils/Util.vala:1209 src/Dialogs/Preferences/Pages/General.vala:116
+#: core/Utils/Util.vala:1228 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 საათით ადრე"
 
-#: core/Utils/Util.vala:1212 src/Dialogs/Preferences/Pages/General.vala:117
+#: core/Utils/Util.vala:1231 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 საათით ადრე"
 
-#: core/Utils/Util.vala:1215 src/Dialogs/Preferences/Pages/General.vala:118
+#: core/Utils/Util.vala:1234 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 საათით ადრე"
 
@@ -1525,7 +1525,7 @@ msgid "After"
 msgstr "შემდეგ"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgstr ""
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "ბმულის წაშლა"
 

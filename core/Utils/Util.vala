@@ -1085,6 +1085,19 @@ We hope you’ll enjoy using Planify!""");
                 new_section.id = response.data;
                 yield insert_duplicate_section (new_section, section, notify);
             }
+        } else if (new_section.project.source_type == SourceType.CALDAV && !new_section.project.is_deck) {
+            new_section.id = Util.get_default ().generate_id (new_section);
+
+            var caldav_client = Services.CalDAV.Core.get_default ().get_client (new_section.project.source);
+            HttpResponse response = yield caldav_client.add_section (new_section);
+
+            if (response.status) {
+                yield insert_duplicate_section (new_section, section, notify);
+            } else {
+                section.loading = false;
+                section.sensitive = true;
+                Services.EventBus.get_default ().send_error_toast (response.error_code, response.error);
+            }
         }
     }
 
@@ -1147,6 +1160,12 @@ We hope you’ll enjoy using Planify!""");
             
                 foreach (Objects.Item item in project.items) {
                     yield duplicate_item (item, new_project.id, "", item.parent_id, false, true);
+                }
+
+                if (!project.is_deck) {
+                    foreach (Objects.Section section in project.sections) {
+                        yield duplicate_section (section, new_project.id, false);
+                    }
                 }
     
                 project.loading = false;
