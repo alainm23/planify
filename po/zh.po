@@ -333,23 +333,23 @@ msgstr "无标签"
 msgid "unlabeled"
 msgstr "尚无标签"
 
-#: core/Objects/Item.vala:2062 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2066 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:2087
+#: core/Objects/Item.vala:2091
 msgid "Task copied to clipboard"
 msgstr "任务已复制到剪贴板"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "iCalendar Files"
 msgstr "iCalendar 文件"
 
-#: core/Objects/Item.vala:2120
+#: core/Objects/Item.vala:2124
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
-#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2603 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238

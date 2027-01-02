@@ -340,23 +340,23 @@ msgstr "ingen etikett"
 msgid "unlabeled"
 msgstr "omärkt"
 
-#: core/Objects/Item.vala:2062 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2066 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Sista datum:"
 
-#: core/Objects/Item.vala:2087
+#: core/Objects/Item.vala:2091
 msgid "Task copied to clipboard"
 msgstr "Uppgift kopierad till anslagstavla"
 
-#: core/Objects/Item.vala:2104
+#: core/Objects/Item.vala:2108
 msgid "iCalendar Files"
 msgstr "iCalendar-filer"
 
-#: core/Objects/Item.vala:2120
+#: core/Objects/Item.vala:2124
 msgid "Task exported successfully"
 msgstr "Uppgiften har exporterats"
 
-#: core/Objects/Item.vala:2599 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2603 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
