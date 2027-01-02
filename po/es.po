@@ -246,19 +246,19 @@ msgstr "etiquetas"
 msgid "Pinboard"
 msgstr "Importantes"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:169
 msgid "Priority 1: high"
 msgstr "Prioridad 1: alta"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:171
 msgid "Priority 2: medium"
 msgstr "Prioridad 2: media"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:173
 msgid "Priority 3: low"
 msgstr "Prioridad 3: baja"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:175
 msgid "Priority 4: none"
 msgstr "Prioridad 4: ninguna"
 
@@ -339,24 +339,24 @@ msgstr "sin etiqueta"
 msgid "unlabeled"
 msgstr "sin etiquetar"
 
-#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2089 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Fecha límite:"
 
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2114
 msgid "Task copied to clipboard"
 msgstr "Tarea copiada al portapapeles"
 
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2131
 msgid "iCalendar Files"
 msgstr "Archivos iCalendar"
 
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2147
 msgid "Task exported successfully"
 msgstr "Tarea exportada correctamente"
 
 # # c-format
-#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2626 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238

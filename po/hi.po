@@ -247,19 +247,19 @@ msgstr "लेबल"
 msgid "Pinboard"
 msgstr "पिनबोर्ड"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:169
 msgid "Priority 1: high"
 msgstr "वरीयता 1: उच्च"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:171
 msgid "Priority 2: medium"
 msgstr "वरीयता 2: मध्यम"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:173
 msgid "Priority 3: low"
 msgstr "वरीयता 3: निम्न"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:175
 msgid "Priority 4: none"
 msgstr "वरीयता 4: कोई नहीं"
 
@@ -340,24 +340,24 @@ msgstr "कोई लेबल नहीं"
 msgid "unlabeled"
 msgstr "लेबल नहीं किया गया"
 
-#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2089 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2114
 msgid "Task copied to clipboard"
 msgstr "कार्य को क्लिपबोर्ड पर कॉपी किया गया"
 
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2131
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2147
 msgid "Task exported successfully"
 msgstr ""
 
 # # c-format
-#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2626 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
