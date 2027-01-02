@@ -1564,7 +1564,7 @@ msgid "After"
 msgstr "Nakon"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Primijeni"
 
@@ -1741,7 +1741,7 @@ msgstr "Pritisni tipku Enter za stvaranje i dodjelu"
 msgid "Task description"
 msgstr ""
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Ukloni poveznicu"
 

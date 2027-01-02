@@ -1590,7 +1590,7 @@ msgid "After"
 msgstr "Nach"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -1763,7 +1763,7 @@ msgstr "Drücke Enter, um das Label zu erstellen und zuzuweisen"
 msgid "Task description"
 msgstr "Aufgabenbeschreibung"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Link entfernen"
 

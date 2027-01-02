@@ -1572,7 +1572,7 @@ msgid "After"
 msgstr "Sonra"
 
 #: core/Widgets/DateTimePicker/RepeatConfig.vala:386
-#: core/Widgets/MarkdownEditor.vala:1442 src/Widgets/TaskMenu.vala:150
+#: core/Widgets/MarkdownEditor.vala:1393 src/Widgets/TaskMenu.vala:150
 msgid "Apply"
 msgstr "Uygula"
 
@@ -1745,7 +1745,7 @@ msgstr "Oluşturup atamak için Enter tuşuna basın"
 msgid "Task description"
 msgstr "Görev açıklaması"
 
-#: core/Widgets/MarkdownEditor.vala:1447
+#: core/Widgets/MarkdownEditor.vala:1398
 msgid "Remove link"
 msgstr "Bağlantıyı kaldır"
 
