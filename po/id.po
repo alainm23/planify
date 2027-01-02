@@ -333,23 +333,23 @@ msgstr "tanpa label"
 msgid "unlabeled"
 msgstr "tanpa label"
 
-#: core/Objects/Item.vala:2066 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Tenggat:"
 
-#: core/Objects/Item.vala:2091
+#: core/Objects/Item.vala:2106
 msgid "Task copied to clipboard"
 msgstr "Tugas disalin ke papan klip"
 
-#: core/Objects/Item.vala:2108
+#: core/Objects/Item.vala:2123
 msgid "iCalendar Files"
 msgstr "File iCalendar"
 
-#: core/Objects/Item.vala:2124
+#: core/Objects/Item.vala:2139
 msgid "Task exported successfully"
 msgstr "Tugas berhasil diekspor"
 
-#: core/Objects/Item.vala:2603 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
