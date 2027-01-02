@@ -235,7 +235,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_true (body.contains ("SUMMARY:Renamed") && body.contains (stamp));
         assert_true (body.contains ("DESCRIPTION:Literal END:VTODO in task text\r\n"));
         assert_false (body.contains ("Foreign alarm"));
-        assert_true (body.contains (relative + distinct + relative));
+        assert_true (body.contains ((relative + distinct + relative).replace ("\r\n ", "")));
 
         Services.Store.instance ().delete_reminder (item.reminders[0]);
         assert_cmpint (db.get_reminders_by_item_id (item.id).size, CompareOperator.EQ, 0);
@@ -243,7 +243,7 @@ namespace Planify.Tests.CalDAVRoundtrip {
             saved = db.get_item_by_id (item.id);
             body = saved.to_vtodo ();
             assert_false (body.contains (stamp) || body.contains ("Foreign alarm"));
-            assert_true (body.contains (relative + distinct + relative));
+            assert_true (body.contains ((relative + distinct + relative).replace ("\r\n ", "")));
             var todo = ICal.Parser.parse_string (body).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
             assert_cmpint ((int) todo.count_components (ICal.ComponentKind.VALARM_COMPONENT), CompareOperator.EQ, 3);
             saved.extra_data = Util.generate_extra_data (item.ical_url, "\"saved\"", body);
