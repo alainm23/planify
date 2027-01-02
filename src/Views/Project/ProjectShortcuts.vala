@@ -73,6 +73,9 @@ public class Views.ProjectShortcuts : GLib.Object {
         add_shortcut (controller, "Left", (view) => move_task_column (view, -1));
         add_shortcut (controller, "Right", (view) => move_task_column (view, 1));
 
+        add_shortcut (controller, "<Alt>Left", (view) => move_task_to_column (view, -1));
+        add_shortcut (controller, "<Alt>Right", (view) => move_task_to_column (view, 1));
+
         return controller;
     }
 
@@ -251,5 +254,30 @@ public class Views.ProjectShortcuts : GLib.Object {
         var current = focus as Layouts.ItemBase ??
             focus.get_ancestor (typeof (Layouts.ItemBase)) as Layouts.ItemBase;
         return current != null && current.task_row != null && board.focus_beside (current.task_row, step);
+    }
+
+    private static bool move_task_to_column (Views.Project view, int step) {
+        var board = view.tasks_container.child as Views.Board;
+        if (!view.get_mapped () || board == null || Services.EventBus.get_default ().multi_select_enabled) {
+            return false;
+        }
+
+        var focus = get_focus (view);
+        if (focus == null || is_typing (focus) || !focus.is_ancestor (view)) {
+            return false;
+        }
+
+        var current = focus as Layouts.ItemBase ??
+            focus.get_ancestor (typeof (Layouts.ItemBase)) as Layouts.ItemBase;
+        if (current == null || current.is_editing || current.task_row == null || !current.can_reorder) {
+            return false;
+        }
+
+        var item = current.item;
+        if (item.checked || item.has_parent || item.pinned) {
+            return false;
+        }
+
+        return board.move_beside (current.task_row, step);
     }
 }
