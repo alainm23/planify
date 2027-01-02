@@ -117,7 +117,7 @@ public class Services.Deck.Core : GLib.Object {
     private Gee.HashSet<int> pending_deleted_board_ids = new Gee.HashSet<int> ();
 
     private static int board_id_of_project (Objects.Project project) {
-        return (int) Utils.JsonUtils.get_int (project.extra_data, "deck_board_id");
+        return project.deck_board_id;
     }
 
     private void add_board_row (string kind, Objects.Project project, string args) {
@@ -209,28 +209,28 @@ public class Services.Deck.Core : GLib.Object {
     }
 
     private static int stack_id_of_section (Objects.Section section) {
-        return (int) Utils.JsonUtils.get_int (section.extra_data, "deck_stack_id");
+        return section.deck_stack_id;
     }
 
     private static int board_id_of_section (Objects.Section section) {
-        return (int) Utils.JsonUtils.get_int (section.project.extra_data, "deck_board_id");
+        return section.project.deck_board_id;
     }
 
     private static int card_id_of (Objects.Item item) {
-        return (int) Utils.JsonUtils.get_int (item.extra_data, "deck_card_id");
+        return item.deck_card_id;
     }
 
     private static int stack_id_of (Objects.Item item) {
-        return (int) Utils.JsonUtils.get_int (item.extra_data, "deck_stack_id");
+        return item.deck_stack_id;
     }
 
     private static int board_id_of (Objects.Item item) {
-        return (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
+        return item.project.deck_board_id;
     }
 
     private static int target_stack_id_of (Objects.Item item) {
         if (item.section_id != "" && item.section != null) {
-            return (int) Utils.JsonUtils.get_int (item.section.extra_data, "deck_stack_id");
+            return item.section.deck_stack_id;
         }
 
         return stack_id_of (item);
@@ -286,7 +286,7 @@ public class Services.Deck.Core : GLib.Object {
             return;
         }
 
-        queue_card_delete_ids (item, (int) Utils.JsonUtils.get_int (item.extra_data, "deck_board_id"), stack_id_of (item), card_id);
+        queue_card_delete_ids (item, item.deck_board_id, stack_id_of (item), card_id);
     }
 
     private void queue_card_delete_ids (Objects.Item item, int board_id, int stack_id, int card_id) {
@@ -340,15 +340,15 @@ public class Services.Deck.Core : GLib.Object {
             if (q.query == PENDING_BOARD_PUT) {
                 pending_board_project_ids.add (q.object_id);
             } else if (q.query == PENDING_BOARD_DELETE) {
-                pending_deleted_board_ids.add ((int) Utils.JsonUtils.get_int (q.args, "deck_board_id"));
+                pending_deleted_board_ids.add ((int) Util.parse_json_object (q.args).get_int_member_with_default ("deck_board_id", 0));
             } else if (q.query == PENDING_CARD_PUT) {
                 pending_card_item_ids.add (q.object_id);
             } else if (q.query == PENDING_CARD_DELETE) {
-                pending_deleted_card_ids.add ((int) Utils.JsonUtils.get_int (q.args, "deck_card_id"));
+                pending_deleted_card_ids.add ((int) Util.parse_json_object (q.args).get_int_member_with_default ("deck_card_id", 0));
             } else if (q.query == PENDING_STACK_PUT) {
                 pending_stack_section_ids.add (q.object_id);
             } else if (q.query == PENDING_STACK_DELETE) {
-                pending_deleted_stack_ids.add ((int) Utils.JsonUtils.get_int (q.args, "deck_stack_id"));
+                pending_deleted_stack_ids.add ((int) Util.parse_json_object (q.args).get_int_member_with_default ("deck_stack_id", 0));
             }
         }
     }
@@ -424,7 +424,7 @@ public class Services.Deck.Core : GLib.Object {
         int board_id = board_id_of (item);
         int stack_id = target_stack_id_of (item);
         int card_id = card_id_of (item);
-        string etag = Utils.JsonUtils.get_string (item.extra_data, "deck_etag");
+        string etag = item.deck_etag;
 
         if (card_id <= 0) {
             var card = yield client.create_card (board_id, stack_id, item.content, item.description, duedate_of (item), item.child_order);
@@ -487,7 +487,8 @@ public class Services.Deck.Core : GLib.Object {
         var client = get_client (item.project.source);
         try {
             yield client.move_card (board_id_of (item), stack_id_of (item), card_id, target_stack_id, item.child_order);
-            item.extra_data = Utils.JsonUtils.set_int (item.extra_data, "deck_stack_id", target_stack_id);
+            item.extra_data = build_card_extra_data (
+                card_id, target_stack_id, item.deck_board_id, item.deck_etag);
             return new HttpResponse () { status = true };
         } catch (Error e) {
             if (Services.CalDAV.CalDAVClient.is_offline_error (e)) {
@@ -509,7 +510,7 @@ public class Services.Deck.Core : GLib.Object {
 
         var client = get_client (item.project.source);
         try {
-            yield client.delete_card ((int) Utils.JsonUtils.get_int (item.extra_data, "deck_board_id"), stack_id_of (item), card_id);
+            yield client.delete_card (item.deck_board_id, stack_id_of (item), card_id);
             forget_card_put (item);
             return new HttpResponse () { status = true };
         } catch (Error e) {
@@ -524,14 +525,14 @@ public class Services.Deck.Core : GLib.Object {
     }
 
     public async HttpResponse move_card_to_board (Objects.Item item, Objects.Project target_project, string target_section_id) {
-        int old_board_id = (int) Utils.JsonUtils.get_int (item.extra_data, "deck_board_id");
+        int old_board_id = item.deck_board_id;
         int old_stack_id = stack_id_of (item);
         int old_card_id = card_id_of (item);
         string old_project_id = item.project_id;
         string old_section_id = item.section_id;
         string old_extra_data = item.extra_data;
 
-        int new_board_id = (int) Utils.JsonUtils.get_int (target_project.extra_data, "deck_board_id");
+        int new_board_id = target_project.deck_board_id;
         int new_stack_id = 0;
         if (target_section_id != "") {
             var target_section = Services.Store.instance ().get_section (target_section_id);
@@ -630,7 +631,7 @@ public class Services.Deck.Core : GLib.Object {
 
         if (q.query == PENDING_BOARD_DELETE) {
             try {
-                yield client.delete_board ((int) Utils.JsonUtils.get_int (q.args, "deck_board_id"));
+                yield client.delete_board ((int) Util.parse_json_object (q.args).get_int_member_with_default ("deck_board_id", 0));
             } catch (Error e) {
                 if (Services.CalDAV.CalDAVClient.is_offline_error (e)) {
                     return FlushResult.OFFLINE;
@@ -663,11 +664,12 @@ public class Services.Deck.Core : GLib.Object {
         }
 
         if (q.query == PENDING_CARD_DELETE || q.query == PENDING_STACK_DELETE) {
-            int board_id = (int) Utils.JsonUtils.get_int (q.args, "deck_board_id");
-            int stack_id = (int) Utils.JsonUtils.get_int (q.args, "deck_stack_id");
+            var args = Util.parse_json_object (q.args);
+            int board_id = (int) args.get_int_member_with_default ("deck_board_id", 0);
+            int stack_id = (int) args.get_int_member_with_default ("deck_stack_id", 0);
             try {
                 if (q.query == PENDING_CARD_DELETE) {
-                    yield client.delete_card (board_id, stack_id, (int) Utils.JsonUtils.get_int (q.args, "deck_card_id"));
+                    yield client.delete_card (board_id, stack_id, (int) args.get_int_member_with_default ("deck_card_id", 0));
                 } else {
                     yield client.delete_stack (board_id, stack_id);
                 }
@@ -732,7 +734,7 @@ public class Services.Deck.Core : GLib.Object {
     }
 
     public async void sync_card_labels (Services.Deck.DeckClient deck_client, Objects.Item item) throws Error {
-        int board_id = (int) Utils.JsonUtils.get_int (item.extra_data, "deck_board_id");
+        int board_id = item.deck_board_id;
         int stack_id = stack_id_of (item);
         int card_id = card_id_of (item);
 
@@ -856,7 +858,7 @@ public class Services.Deck.Core : GLib.Object {
                 }
             });
             foreach (var local_project in Services.Store.instance ().get_projects_by_source (source.id)) {
-                int local_board_id = (int) Utils.JsonUtils.get_int (local_project.extra_data, "deck_board_id");
+                int local_board_id = local_project.deck_board_id;
                 if (local_board_id > 0 && !server_board_ids.contains (local_board_id)) {
                     Services.Store.instance ().delete_project (local_project);
                 }
@@ -929,7 +931,7 @@ public class Services.Deck.Core : GLib.Object {
                     if (local_item.section_id != section.id) continue;
                     // A card moved here offline is still in its old stack on the server.
                     if (local_item.id in pending_card_item_ids) continue;
-                    int local_card_id = (int) Utils.JsonUtils.get_int (local_item.extra_data, "deck_card_id");
+                    int local_card_id = local_item.deck_card_id;
                     if (local_card_id > 0 && !server_card_ids.contains (local_card_id)) {
                         Services.Store.instance ().delete_item (local_item);
                     }
@@ -938,7 +940,7 @@ public class Services.Deck.Core : GLib.Object {
 
             // Delete local sections no longer on server
             foreach (var local_section in Services.Store.instance ().get_sections_by_project (project)) {
-                int local_stack_id = (int) Utils.JsonUtils.get_int (local_section.extra_data, "deck_stack_id");
+                int local_stack_id = local_section.deck_stack_id;
                 if (local_stack_id > 0 && !server_stack_ids.contains (local_stack_id)) {
                     Services.Store.instance ().delete_section (local_section);
                 }
@@ -1045,7 +1047,7 @@ public class Services.Deck.Core : GLib.Object {
     // Helpers to find objects by Deck IDs
     public Objects.Project? get_project_by_board_id (Objects.Source source, int board_id) {
         foreach (var project in Services.Store.instance ().get_projects_by_source (source.id)) {
-            if ((int) Utils.JsonUtils.get_int (project.extra_data, "deck_board_id") == board_id) {
+            if (project.deck_board_id == board_id) {
                 return project;
             }
         }
@@ -1054,7 +1056,7 @@ public class Services.Deck.Core : GLib.Object {
 
     public Objects.Section? get_section_by_stack_id (Objects.Project project, int stack_id) {
         foreach (var section in Services.Store.instance ().get_sections_by_project (project)) {
-            if ((int) Utils.JsonUtils.get_int (section.extra_data, "deck_stack_id") == stack_id) {
+            if (section.deck_stack_id == stack_id) {
                 return section;
             }
         }
@@ -1063,7 +1065,7 @@ public class Services.Deck.Core : GLib.Object {
 
     public Objects.Item? get_item_by_card_id (Objects.Project project, int card_id) {
         foreach (var item in Services.Store.instance ().get_items_by_project (project)) {
-            if ((int) Utils.JsonUtils.get_int (item.extra_data, "deck_card_id") == card_id) {
+            if (item.deck_card_id == card_id) {
                 return item;
             }
         }
