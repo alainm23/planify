@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: com.github.alainm23.planner\n"
 "Report-Msgid-Bugs-To: alainmh23@gmail.com\n"
 "POT-Creation-Date: 2026-07-16 18:38-0500\n"
-"PO-Revision-Date: 2026-12-18 16:28+0000\n"
+"PO-Revision-Date: 2027-01-02 10:40+0000\n"
 "Last-Translator: Fraxinus Acer "
 "<fraxinusacer78e5ab13325b4bf0@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/planner/io-"
@@ -579,7 +579,7 @@ msgstr "непомеченн"
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
 #: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
 msgid "Deadline:"
-msgstr "Срок:"
+msgstr "Крайний срок:"
 
 #: core/Objects/Item.vala:1499 core/Objects/Item.vala:1517
 #: core/Objects/Item.vala:1527 core/Objects/Item.vala:1528
@@ -1246,8 +1246,8 @@ msgid ""
 "This server does not allow deleting projects via CalDAV. Please delete it "
 "directly from your calendar provider's website."
 msgstr ""
-"Этот сервер не позволяет удалять проекты через CalDAV. Удалите его "
-"непосредственно с сайта вашего поставщика услуг календаря."
+"Этот сервер не позволяет удалять проекты через CalDAV. Пожалуйста, удалите "
+"его непосредственно с веб-сайта вашего поставщика услуг календаря."
 
 #: core/Services/CalDAV/CalDAVClient.vala:832
 #: core/Services/CalDAV/CalDAVClient.vala:833
@@ -1613,7 +1613,7 @@ msgstr "Вс,"
 msgid "in %d day"
 msgid_plural "in %d days"
 msgstr[0] "через %d день"
-msgstr[1] "через %d дн."
+msgstr[1] "через %d дней"
 
 #: core/Utils/Datetime.vala:784 core/Utils/Datetime.vala:809
 #: core/Utils/Datetime.vala:824 core/Utils/Datetime.vala:830
@@ -1738,7 +1738,7 @@ msgstr "Ярко-розовый"
 
 #: core/Utils/Util.vala:57 core/Utils/Util.vala:59 core/Utils/Util.vala:60
 msgid "Salmon"
-msgstr "Розовый"
+msgstr "Лососевый"
 
 #: core/Utils/Util.vala:58 core/Utils/Util.vala:60 core/Utils/Util.vala:61
 msgid "Charcoal"
@@ -1797,7 +1797,7 @@ msgstr "Процесс завершён, нужно снова запустит�
 #: core/Utils/Util.vala:474 core/Utils/Util.vala:496 core/Utils/Util.vala:508
 #: core/Utils/Util.vala:506 core/Utils/Util.vala:510 core/Utils/Util.vala:516
 msgid "Ok"
-msgstr "ОК"
+msgstr "Ок"
 
 #: core/Utils/Util.vala:584 core/Utils/Util.vala:606 core/Utils/Util.vala:618
 #: core/Utils/Util.vala:616 core/Utils/Util.vala:620 core/Utils/Util.vala:626
@@ -2707,7 +2707,7 @@ msgstr "Удалить дату"
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:186
 #: core/Widgets/DateTimePicker/ScheduleButton.vala:224
 msgid "When do you plan to work on this?"
-msgstr "Когда вы планируете над этим работать?"
+msgstr "Когда вы планируете приступить работать?"
 
 #: core/Widgets/DeadlineButton.vala:54 core/Widgets/DeadlineButton.vala:135
 #: core/Widgets/DeadlineButton.vala:141
@@ -2992,13 +2992,13 @@ msgstr "Через 6 часов"
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:257
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:258
 msgid "Choose a time in the future"
-msgstr "Выбрать время на будущее"
+msgstr "Выберите время в будущем"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:279
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:268
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:269
 msgid "You already have a reminder at that time"
-msgstr "У вас уже есть напоминание в это время"
+msgstr "На это время у Вас уже установлено напоминание"
 
 #: core/Widgets/SectionPicker/SectionButton.vala:30
 msgid "Set Section"
@@ -3490,7 +3490,7 @@ msgstr "Подключение к CalDAV"
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:62
 msgid "Connect to any CalDAV-compatible server to sync your tasks"
 msgstr ""
-"Подключение к любому CalDAV-совместимому серверу для синхронизации ваших "
+"Подключение к любому CalDAV совместимому серверу для синхронизации ваших "
 "задач"
 
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:77
@@ -3587,7 +3587,7 @@ msgstr "Примеры ссылок"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:275
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:284
 msgid "Nextcloud Deck Detected"
-msgstr "Обнаружено приложение Nextcloud Deck"
+msgstr "Карточки Nextcloud Обнаружены"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:266
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:270
@@ -3598,8 +3598,8 @@ msgid ""
 "Nextcloud Deck is available on this server. Would you like to enable Deck "
 "integration to manage your boards and cards directly in Planify?"
 msgstr ""
-"На вашем сервере доступно приложение Nextcloud Deck. Хотите включить "
-"интеграцию с Deck, чтобы управлять досками и карточками прямо в Planify?"
+"Nextcloud Карточки доступны на вашем сервере. Хотите включить интеграцию с "
+"Карточками, чтобы управлять досками и карточками прямо в Planify?"
 
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:269
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:273
@@ -3615,7 +3615,7 @@ msgstr "Не сейчас"
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:280
 #: src/Dialogs/Preferences/Pages/Accounts/NextcloudSetup.vala:289
 msgid "Enable Deck"
-msgstr "Включить Deck"
+msgstr "Включить Карточки"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:29
 #: src/Dialogs/Project.vala:181 src/Dialogs/Project.vala:183
@@ -3656,21 +3656,21 @@ msgstr "Последняя синхронизация"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:123
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:129
 msgid "Nextcloud Deck"
-msgstr "Nextcloud Deck"
+msgstr "Карточки Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:117
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:122
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:124
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:130
 msgid "Sync boards and cards from Nextcloud Deck"
-msgstr "Синхронизировать доски и карточки из Nextcloud Deck"
+msgstr "Синхронизировать доски и карточки из Карточек Nextcloud"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:136
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:141
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:164
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:170
 msgid "Nextcloud Deck is not available on this server"
-msgstr "Приложение Nextcloud Deck недоступно на этом сервере"
+msgstr "Карточки Nextcloud недоступны на этом сервере"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:152
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:214
@@ -4127,7 +4127,7 @@ msgstr "Ko-fi"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:116
 msgid "Buy me a coffee ☕"
-msgstr "Buy me a coffee ☕"
+msgstr "Купите мне кофе ☕"
 
 #: src/Dialogs/Preferences/Pages/Donate.vala:127
 msgid "Choose Your Preferred Platform"
@@ -4954,7 +4954,7 @@ msgstr "Обновить проект"
 
 #: src/Dialogs/Project.vala:234 src/Dialogs/Project.vala:236
 msgid "Global Default"
-msgstr "Глобальные по умолчанию"
+msgstr "Глобальные значение по умолчанию"
 
 #: src/Dialogs/Project.vala:236 src/Dialogs/Project.vala:238
 msgid "Disabled"
@@ -4970,11 +4970,11 @@ msgstr "Переопределить глобальные параметры Mar
 
 #: src/Dialogs/Project.vala:264 src/Dialogs/Project.vala:266
 msgid "Create as Deck Board"
-msgstr "Создать в виде доски Deck"
+msgstr "Создать в виде Доски Карточек"
 
 #: src/Dialogs/Project.vala:265 src/Dialogs/Project.vala:267
 msgid "Create a Nextcloud Deck board instead of a task list"
-msgstr "Создать доску в Nextcloud Deck вместо списка задач"
+msgstr "Создать доску в Карточках Nextcloud вместо списка задач"
 
 #: src/Dialogs/Project.vala:576 src/Dialogs/Project.vala:581
 #: src/Dialogs/Project.vala:585 src/Dialogs/Project.vala:575
@@ -5561,7 +5561,7 @@ msgstr "Экспортировать как PDF"
 #: src/Layouts/ProjectRow.vala:788 src/Layouts/ProjectRow.vala:821
 #: src/Layouts/ProjectRow.vala:828 src/Layouts/ProjectRow.vala:765
 msgid "Project exported as PDF"
-msgstr "Проект экспортирован как PDF"
+msgstr "Проект экспортирован в формате PDF"
 
 #: src/Layouts/SectionBoard.vala:77 src/Layouts/SectionRow.vala:88
 #: src/Layouts/SectionRow.vala:89 src/Layouts/SectionRow.vala:91
@@ -5999,7 +5999,7 @@ msgstr "Нет доступных меток. Создайте, нажав кн�
 #: src/Views/Label/LabelSourceRow.vala:122
 #: src/Views/Label/LabelSourceRow.vala:101
 msgid "All labels are hidden by the filter"
-msgstr "Фильтр скрывает все метки"
+msgstr "Все метки скрыты фильтром"
 
 #: src/Views/Label/Labels.vala:148 src/Views/Label/Labels.vala:149
 #: src/Views/Label/Labels.vala:136 src/Views/Label/Labels.vala:131
@@ -6011,7 +6011,7 @@ msgstr "Только активные проекты"
 msgid "Only show labels used by tasks in active (non-archived) projects"
 msgstr ""
 "Показывать только метки, используемые в задачах активных (неархивированных) "
-"проектов"
+"проектах"
 
 #: src/Views/Project/Board.vala:76 src/Views/Project/List.vala:83
 #: src/Views/Project/Board.vala:69 src/Views/Project/List.vala:72
@@ -6022,7 +6022,7 @@ msgstr "Примечание"
 #: src/Views/Project/Board.vala:121 src/Views/Project/Board.vala:114
 #: src/Views/Project/Board.vala:116
 msgid "No Sections Yet"
-msgstr "Разделов ещё нет"
+msgstr "Разделов пока нет"
 
 #: src/Views/Project/Board.vala:122 src/Views/Project/Board.vala:115
 #: src/Views/Project/Board.vala:117
@@ -6207,7 +6207,7 @@ msgstr "По дате добавления"
 #: src/Views/Today.vala:358 src/Views/Today.vala:436 src/Views/Today.vala:476
 #: src/Layouts/ItemSortFilter.vala:74 src/Views/Today.vala:372
 msgid "Date Modified"
-msgstr "По дате изменения"
+msgstr "Дата изменения"
 
 #: src/Views/Project/Project.vala:563 src/Views/Filter.vala:907
 #: src/Views/Filter.vala:924 src/Views/Filter.vala:929
@@ -6546,7 +6546,7 @@ msgstr "Скопировать сообщение об ошибке"
 #: src/Widgets/ErrorView.vala:129
 #, c-format
 msgid "For more details, share your log file: %s"
-msgstr "Для получения более подробной информации пришлите файл журнала: %s"
+msgstr "Для получения подробной информации поделитесь своим файлом журнала: %s"
 
 #: src/Widgets/ErrorView.vala:148
 msgid "Report Issue"
@@ -6660,7 +6660,7 @@ msgstr "Нет приоритета"
 #: src/Widgets/ItemChangeHistoryRow.vala:298
 #: src/Widgets/ItemChangeHistoryRow.vala:359
 msgid "No labels"
-msgstr "Нет меток"
+msgstr "Без меток"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:303
 msgid "Not pinned"
@@ -6679,7 +6679,7 @@ msgstr "Закрепить: неактивный"
 #: src/Widgets/ItemChangeHistoryRow.vala:308
 #: src/Widgets/ItemChangeHistoryRow.vala:345
 msgid "No deadline"
-msgstr "Нет крайнего срока"
+msgstr "Без крайнего срока"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:319
 msgid "No parent"
@@ -7039,7 +7039,7 @@ msgstr "Открыть «Закреплённые»"
 #: src/Dialogs/ManageSectionOrder.vala:88
 #: src/Dialogs/ManageSectionOrder.vala:93
 msgid "No Sections"
-msgstr "Разделов нет"
+msgstr "Без разделов"
 
 #: src/Dialogs/ManageSectionOrder.vala:89
 #: src/Dialogs/ManageSectionOrder.vala:94
@@ -7083,7 +7083,9 @@ msgstr "Использовать запланированные задачи в 
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:88
 msgid "Use today's scheduled tasks as your daily goal"
-msgstr "Сделайте запланированные на сегодня задачи своей ежедневной целью"
+msgstr ""
+"Используйте запланированные на сегодня задачи в качестве своей ежедневной "
+"цели"
 
 #: src/Dialogs/ProductivityReport/ProductivityReport.vala:103
 msgid "Fixed Goals"
@@ -7093,7 +7095,7 @@ msgstr "Фиксированные цели"
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:121
 #: src/Widgets/ProductivityMiniWidget.vala:76
 msgid "(scheduled)"
-msgstr "(запланированные)"
+msgstr "(запланировано)"
 
 #: src/Dialogs/ProductivityReport/ProductivitySection.vala:313
 msgid "Goals"
@@ -7338,7 +7340,8 @@ msgstr "Местоположение резервных копий"
 #: src/Widgets/MultiSelectToolbar.vala:719
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
-"Перемещение задач на доску Nextcloud Deck или с неё пока не поддерживается"
+"Перемещение задач на доску Карточек Nextcloud или с неё пока не "
+"поддерживается"
 
 #: src/Layouts/ItemRow.vala:1817 src/Layouts/ItemRow.vala:1829
 #: src/Layouts/ItemRow.vala:1837 src/Layouts/ItemRow.vala:1849
@@ -7381,14 +7384,14 @@ msgstr "Отложить на 10 минут"
 #: src/Services/Notification.vala:206 src/Services/Notification.vala:224
 #: src/Services/Notification.vala:225
 msgid "30m Snooze"
-msgstr "Отложить на 30 минут"
+msgstr "Отложено на 30 минут"
 
 #: src/Services/Notification.vala:104 src/Services/Notification.vala:146
 #: src/Services/Notification.vala:200 src/Services/Notification.vala:207
 #: src/Services/Notification.vala:208 src/Services/Notification.vala:226
 #: src/Services/Notification.vala:227
 msgid "1h Snooze"
-msgstr "Отложить на 1 час"
+msgstr "Отложено на 1 час"
 
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:241
 #: core/Widgets/ReminderPicker/ReminderPicker.vala:242
@@ -7409,10 +7412,10 @@ msgstr "Предложения"
 #: src/Widgets/MultiSelectToolbar.vala:680
 #: src/Widgets/MultiSelectToolbar.vala:716
 #: src/Widgets/MultiSelectToolbar.vala:727
-#, fuzzy, c-format
+#, c-format
 msgid "%d task moved to %s"
 msgid_plural "%d tasks moved to %s"
-msgstr[0] "Задача перемещена в %s"
+msgstr[0] "Задача %d перемещена в %s"
 msgstr[1] "%d задач перемещены в %s"
 
 #: core/Services/CalDAV/Core.vala:193
@@ -7421,7 +7424,7 @@ msgstr[1] "%d задач перемещены в %s"
 #: core/Services/CalDAV/Providers/Nextcloud.vala:69
 #, c-format
 msgid "Failed to load client certificate: %s"
-msgstr "Не удалось загрузить сертификат клиента: %s"
+msgstr "Не удалось загрузить клиентский сертификат: %s"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:358
@@ -7454,14 +7457,14 @@ msgstr "Недействительный сертификат: %s"
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate updated"
-msgstr "Сертификат клиента обновлен"
+msgstr "Клиентский сертификат обновлён"
 
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:370
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:400
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:406
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:424
 msgid "Client certificate removed"
-msgstr "Сертификат клиента удалён"
+msgstr "Клиентский сертификат удалён"
 
 #: src/Widgets/ClientCertificateRow.vala:49
 msgid "Client certificate (mTLS)"
@@ -7557,7 +7560,7 @@ msgstr ""
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:32
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:142
 msgid "Google Tasks"
-msgstr "Google Tasks"
+msgstr "Google Задачи"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:71
 #: core/Services/GoogleTasks/GoogleTasks.vala:73
@@ -7603,7 +7606,7 @@ msgstr "Вы успешно вошли. Можно закрыть эту вкл�
 
 #: core/Services/GoogleTasks/GoogleTasksAuth.vala:114
 msgid "Sign-in took too long"
-msgstr "Вход занял слишком много времени"
+msgstr "Слишком долгая попытка входа"
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:45
 msgid "Connect to Google Tasks"
@@ -7634,247 +7637,253 @@ msgid ""
 "through a reverse proxy, check that it passes on the Host and X-Forwarded-* "
 "headers and allows MOVE."
 msgstr ""
+"Сервер не разрешил переместить задачу в другой список. Если вы подключаетесь "
+"через обратный прокси-сервер, убедитесь, что он передает заголовки Host и X-"
+"Forwarded-* и разрешает команду MOVE."
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:514
 #: core/Services/GoogleTasks/GoogleTasks.vala:559
 #: core/Services/GoogleTasks/GoogleTasks.vala:617
 #: core/Services/GoogleTasks/GoogleTasks.vala:619
 msgid "No connection. Check your network and try again."
-msgstr ""
+msgstr "Нет подключения. Проверьте подключение к сети и повторите попытку."
 
 #: src/Utils/TaskUtils.vala:146 src/Utils/TaskUtils.vala:149
 #: src/Utils/TaskUtils.vala:153 src/Utils/TaskUtils.vala:183
 msgid "A task with subtasks can't become a subtask in Google Tasks"
-msgstr ""
+msgstr "Задача с подзадачами не может стать подзадачей в Google Задачах"
 
 #: core/Services/GoogleTasks/GoogleTasks.vala:553
 #: core/Services/GoogleTasks/GoogleTasks.vala:555
 msgid "Google didn't delete this list. The default list can't be deleted."
-msgstr ""
+msgstr "Google не удалил этот список. Список по умолчанию удалить нельзя."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:77
 msgid "Your tasks are stored on this device and in your Google account."
-msgstr ""
+msgstr "Ваши задачи хранятся на этом устройстве и в вашем аккаунте Google."
 
 #: src/Dialogs/Preferences/Pages/Accounts/GoogleTasksSetup.vala:128
 msgid ""
 "Finish signing in in your browser. You can close the tab when it's done."
-msgstr ""
+msgstr "Завершите вход в браузере. После этого можно закрыть вкладку."
 
 #: core/Enum.vala:355
 msgid "Without Label"
-msgstr ""
+msgstr "Не имеет метки"
 
 #: core/Widgets/LabelPicker/LabelRow.vala:99
 msgid "Excluded"
-msgstr ""
+msgstr "Исключать"
 
 #: src/Dialogs/LabelPicker.vala:79
 msgid "Right-click a label to exclude it"
-msgstr ""
+msgstr "Щелкните правой кнопкой мыши по метке, чтобы исключить ее"
 
 #: src/Layouts/HeaderBar.vala:149 src/Layouts/HeaderBar.vala:150
 msgid "Open in New Window"
-msgstr ""
+msgstr "Открыть в новом окне"
 
 #: core/Utils/Util.vala:220 src/Dialogs/Preferences/Pages/Appearance.vala:62
 #: src/Dialogs/Preferences/Pages/General.vala:163 core/Utils/Util.vala:221
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: core/Utils/Util.vala:227 src/Dialogs/Preferences/Pages/Appearance.vala:120
 #: core/Utils/Util.vala:228
 msgid "Adwaita"
-msgstr ""
+msgstr "Адвайта"
 
 #: core/Utils/Util.vala:230 core/Utils/Util.vala:231
 msgid "Planify Blue"
-msgstr ""
+msgstr "Голубой Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:74
 msgid "Style"
-msgstr ""
+msgstr "Стиль"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:94
 msgid "Colors"
-msgstr ""
+msgstr "Цвета"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:97
 msgid "Dark Gray"
-msgstr ""
+msgstr "Тёмно-серый"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:114
 msgid "Planify's light and dark colors"
-msgstr ""
+msgstr "Светлые и темные цвета Planify"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:120
 msgid "Standard GNOME colors"
-msgstr ""
+msgstr "Стандартные цвета GNOME"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:340
 msgid "Pink"
-msgstr ""
+msgstr "Розовый"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:342
 msgid "Purple"
-msgstr ""
+msgstr "Пурпурный"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:344
 msgid "Slate"
-msgstr ""
+msgstr "Грифельный"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:383
 msgid "Your system is using the dark style"
-msgstr ""
+msgstr "Ваша система использует тёмный стиль"
 
 #: src/Dialogs/Preferences/Pages/Appearance.vala:384
 msgid "Your system is using the light style"
-msgstr ""
+msgstr "Ваша система использует светлый стиль"
 
 #: src/Dialogs/Preferences/Pages/General.vala:88
 msgid "Task Details"
-msgstr ""
+msgstr "Подробности задачи"
 
 #: src/Dialogs/Preferences/Pages/General.vala:121
 msgid "Remind Me"
-msgstr ""
+msgstr "Напомнить мне"
 
 #: src/Dialogs/Preferences/Pages/General.vala:132
 msgid "Automatic Reminders"
-msgstr ""
+msgstr "Автоматические Напоминания"
 
 #: src/Dialogs/Preferences/Pages/General.vala:133
 msgid "Add a reminder before the task’s due time by default"
 msgstr ""
+"По умолчанию добавить напоминание до установленного срока выполнения задачи"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:80
 #: src/Dialogs/Preferences/PreferencesWindow.vala:88
 msgid "Tasks, reminders, dates and system"
-msgstr ""
+msgstr "Задачи, напоминания, даты и система"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:136
 msgid "Add tasks from anywhere"
-msgstr ""
+msgstr "Добавлять задачи из любого места"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:147
 msgid "Back up or migrate from Planner"
-msgstr ""
+msgstr "Создать резервную копию или выполнить миграцию из Planner"
 
 #: src/Dialogs/Preferences/PreferencesWindow.vala:327
 #: src/Dialogs/Preferences/PreferencesWindow.vala:331
 #, c-format
 msgid "%d account connected"
 msgid_plural "%d accounts connected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d аккаунт подключен"
+msgstr[1] "%d аккаунтов подключено"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:61
 #: data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Select All Tasks in a Project"
-msgstr ""
+msgstr "Выбрать все задачи в проекте"
 
 #: data/resources/ui/shortcuts.ui:43 data/resources/ui/shortcuts.ui:49
 #: data/resources/ui/shortcuts.ui:55 data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Delete the Focused Task"
-msgstr ""
+msgstr "Удалить сфокусированную задачу"
 
 #: data/resources/ui/shortcuts.ui:57 data/resources/ui/shortcuts.ui:63
 #: data/resources/ui/shortcuts.ui:69 data/resources/ui/shortcuts.ui:93
 msgctxt "shortcut window"
 msgid "Selected Tasks"
-msgstr ""
+msgstr "Выбранные Задачи"
 
 #: data/resources/ui/shortcuts.ui:61 data/resources/ui/shortcuts.ui:67
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Complete"
-msgstr ""
+msgstr "Завершить"
 
 #: data/resources/ui/shortcuts.ui:67 data/resources/ui/shortcuts.ui:73
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Schedule for Today"
-msgstr ""
+msgstr "Расписание на сегодня"
 
 #: data/resources/ui/shortcuts.ui:73 data/resources/ui/shortcuts.ui:79
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:109
 #: data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Set Priority"
-msgstr ""
+msgstr "Задать Важность"
 
 #: data/resources/ui/shortcuts.ui:79 data/resources/ui/shortcuts.ui:85
 #: data/resources/ui/shortcuts.ui:91 data/resources/ui/shortcuts.ui:115
 #: data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
 #: data/resources/ui/shortcuts.ui:85 data/resources/ui/shortcuts.ui:91
 #: data/resources/ui/shortcuts.ui:97 data/resources/ui/shortcuts.ui:121
 #: data/resources/ui/shortcuts.ui:127
 msgctxt "shortcut window"
 msgid "Cancel Selection"
-msgstr ""
+msgstr "Отменить выбор"
 
 #: data/resources/ui/shortcuts.ui:43
 msgctxt "shortcut window"
 msgid "Undo the Last Delete"
-msgstr ""
+msgstr "Отменить последнее удаление"
 
 #: data/resources/ui/shortcuts.ui:121 data/resources/ui/shortcuts.ui:127
 #: data/resources/ui/shortcuts.ui:151 data/resources/ui/shortcuts.ui:157
 msgctxt "shortcut window"
 msgid "Close Window"
-msgstr ""
+msgstr "Закрыть окно"
 
 #: data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Move the Focused Task Up or Down"
-msgstr ""
+msgstr "Переместить сфокусированную задачу вверх или вниз"
 
 #: data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "Move Between Tasks in a Project"
-msgstr ""
+msgstr "Переходить между задачами в проекте"
 
 #: data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Move Between Board Columns"
-msgstr ""
+msgstr "Перемещение между столбцами доски"
 
 #: data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Open the Focused Task"
-msgstr ""
+msgstr "Открыть сфокусированную задачу"
 
 #: data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Complete the Focused Task"
-msgstr ""
+msgstr "Завершить сфокусированную задачу"
 
 #: core/Services/CalDAV/CalDAVClient.vala:81
 msgid "Task ID conflict"
-msgstr ""
+msgstr "Конфликт ID Задач"
 
 #: core/Services/CalDAV/CalDAVClient.vala:82
 msgid ""
 "Some tasks share an identifier with another task. Planify kept the existing "
 "tasks and will retry on the next sync."
 msgstr ""
+"Некоторые задачи имеют общий идентификатор с другой задачей. Planify "
+"сохранит существующие задачи и повторит попытку при следующей синхронизации."
 
 #: src/Views/Label/Labels.vala:154 src/Views/Label/Labels.vala:141
 #: src/Views/Label/Labels.vala:136
 msgid "Remove Unused Labels…"
-msgstr ""
+msgstr "Удалить неиспользуемые метки…"
 
 #: src/Views/Label/Labels.vala:233 src/Views/Label/Labels.vala:220
 #: src/Views/Label/Labels.vala:215
 msgid "No unused labels"
-msgstr ""
+msgstr "Нет неиспользуемых меток"
 
 #: src/Views/Label/Labels.vala:240 src/Views/Label/Labels.vala:227
 #: src/Views/Label/Labels.vala:222
@@ -7882,52 +7891,54 @@ msgid ""
 "These labels aren't used by any task, including completed tasks. The "
 "selected ones will be deleted. This can not be undone"
 msgstr ""
+"Эти метки не используются ни в одной задаче, в том числе в выполненных "
+"задачах. Выбранные метки будут удалены. Отменить это действие невозможно"
 
 #: src/Views/Label/Labels.vala:251 src/Views/Label/Labels.vala:238
 #: src/Views/Label/Labels.vala:233
 msgid "Remove"
-msgstr ""
+msgstr "Удалять"
 
 #: src/Views/Label/Labels.vala:278 src/Views/Label/Labels.vala:265
 #: src/Views/Label/Labels.vala:260
 #, c-format
 msgid "%d label removed"
 msgid_plural "%d labels removed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d метка удаляется"
+msgstr[1] "%d меток удаляется"
 
 #: src/Views/Label/Labels.vala:298 src/Views/Label/Labels.vala:285
 #: src/Views/Label/Labels.vala:280
 #, c-format
 msgid "Remove %d Unused Label?"
 msgid_plural "Remove %d Unused Labels?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Удалять %d неиспользуемую метку?"
+msgstr[1] "Удалять %d неиспользуемые метки?"
 
 #: src/Views/Label/Labels.vala:299 src/Views/Label/Labels.vala:286
 #: src/Views/Label/Labels.vala:281
 msgid "Remove Unused Labels?"
-msgstr ""
+msgstr "Удалить неиспользуемые метки?"
 
 #: core/Widgets/ProjectPicker/ProjectPickerRow.vala:87
 #: src/Dialogs/ProjectPicker.vala:307
 msgid "Current"
-msgstr ""
+msgstr "Текущее"
 
 #: src/Dialogs/ProjectPicker.vala:235
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d секция"
+msgstr[1] "%d секции"
 
 #: src/Widgets/ColorPickerRow.vala:108
 msgid "Custom Color…"
-msgstr ""
+msgstr "Пользовательский цвет…"
 
 #: src/Widgets/ColorPickerRow.vala:178
 msgid "Custom Color"
-msgstr ""
+msgstr "Пользовательский цвет"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:221
 msgid "Pinned"
@@ -7940,32 +7951,32 @@ msgstr "Все"
 #: src/Dialogs/ItemChangeHistory.vala:127
 #, c-format
 msgid "Created %s"
-msgstr ""
+msgstr "Создано %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:130
 #, c-format
 msgid "Updated %s"
-msgstr ""
+msgstr "Обновлено %s"
 
 #: src/Dialogs/ItemChangeHistory.vala:133
 #, c-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d изменение"
+msgstr[1] "%d изменений"
 
 #: src/Dialogs/ItemChangeHistory.vala:159
 msgid "Dates"
-msgstr ""
+msgstr "Даты"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 #, c-format
 msgid "Created in %s"
-msgstr ""
+msgstr "Создано в %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:169
 msgid "Created"
-msgstr ""
+msgstr "Создано"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:176
 #: src/Widgets/ItemChangeHistoryRow.vala:177
@@ -7973,25 +7984,25 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 #, c-format
 msgid "%s the task"
-msgstr ""
+msgstr "%s задача"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:177
 msgid "Reopened"
-msgstr ""
+msgstr "Переоткрыть"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 #, c-format
 msgid "Edited the %s"
-msgstr ""
+msgstr "Отредактировано %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:182
 msgid "title"
-msgstr ""
+msgstr "заголовок"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:187
 msgid "description"
-msgstr ""
+msgstr "описание"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:192
 #: src/Widgets/ItemChangeHistoryRow.vala:208
@@ -7999,79 +8010,79 @@ msgstr ""
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 #, c-format
 msgid "Changed the %s"
-msgstr ""
+msgstr "Изменено %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 #, c-format
 msgid "Made the task %s"
-msgstr ""
+msgstr "Задача сделана %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:201
 msgid "repeat"
-msgstr ""
+msgstr "повторяется"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:203
 #, c-format
 msgid "Stopped the task %s"
-msgstr ""
+msgstr "Задача остановлена %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 #, c-format
 msgid "Changed how the task %s"
-msgstr ""
+msgstr "Изменен способ выполнения задачи %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:205
 msgid "repeats"
-msgstr ""
+msgstr "повторяемая"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:208
 msgid "due date"
-msgstr ""
+msgstr "сроки"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:213
 msgid "deadline"
-msgstr ""
+msgstr "крайний срок"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:217
 msgid "priority"
-msgstr ""
+msgstr "приоритет"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:222
 msgid "Unpinned"
-msgstr ""
+msgstr "Откреплено"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:245
 msgid "No longer a subtask"
-msgstr ""
+msgstr "Больше не подзадача"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:249
 #, c-format
 msgid "Made a subtask of %s"
-msgstr ""
+msgstr "Создал подзадачу %s"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:426
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show All"
-msgstr ""
+msgstr "Показать Всё"
 
 #: src/Widgets/ItemChangeHistoryRow.vala:453
 msgid "Show Less"
-msgstr ""
+msgstr "Показать Меньше"
 
 #: src/Dialogs/Preferences/Pages/Backup.vala:481
 msgid "Backup Actions"
-msgstr ""
+msgstr "Действия по резервному копированию"
 
 #: src/Layouts/ItemRow.vala:484 src/Layouts/ItemSidebarView.vala:87
 #: src/Widgets/TaskEditor.vala:166
 msgid "Task Actions"
-msgstr ""
+msgstr "Действия по задаче"
 
 #: src/Layouts/SectionBoard.vala:117 src/Layouts/SectionRow.vala:141
 #: src/Widgets/SectionItemRow.vala:86 src/Layouts/SectionBoard.vala:102
 #: src/Layouts/SectionRow.vala:77
 msgid "Section Actions"
-msgstr ""
+msgstr "Действия раздела"
 
 #: src/Views/Scheduled/ScheduledSection.vala:116
 #: src/Widgets/MultiSelectToolbar.vala:102
@@ -8080,7 +8091,7 @@ msgstr ""
 #: src/Widgets/MultiSelectToolbar.vala:115
 #: src/Widgets/MultiSelectToolbar.vala:126
 msgid "More Actions"
-msgstr ""
+msgstr "Больше действий"
 
 #: src/MainWindow.vala:1062 src/MainWindow.vala:1064 src/MainWindow.vala:1063
 msgid "Support Planify"
@@ -8088,43 +8099,43 @@ msgstr "Поддержите Planify"
 
 #: src/MainWindow.vala:1053 src/MainWindow.vala:1055 src/MainWindow.vala:1054
 msgid "Forget about forgetting things"
-msgstr ""
+msgstr "Забудьте о забывании чего либо"
 
 #: src/MainWindow.vala:1056 src/MainWindow.vala:1058 src/MainWindow.vala:1057
 msgid "translator-credits"
-msgstr ""
+msgstr "Fraxinus Acer, 2027"
 
 #: src/MainWindow.vala:1059 src/MainWindow.vala:1061 src/MainWindow.vala:1060
 msgid "Source Code"
-msgstr ""
+msgstr "Исходный код"
 
 #: src/MainWindow.vala:1060 src/MainWindow.vala:1062 src/MainWindow.vala:1061
 msgid "Help Translate"
-msgstr ""
+msgstr "Помочь с переводом"
 
 #: src/MainWindow.vala:1061 src/MainWindow.vala:1063 src/MainWindow.vala:1062
 msgid "Contributors"
-msgstr ""
+msgstr "Контрибуторы"
 
 #: src/Widgets/MultiSelectToolbar.vala:599
 #: src/Widgets/MultiSelectToolbar.vala:635
 #: src/Widgets/MultiSelectToolbar.vala:646
 msgid "Use as a Task"
-msgstr ""
+msgstr "Использовать как задачу"
 
 #: data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Use as a Note or a Task"
-msgstr ""
+msgstr "Использовать как заметку или задачу"
 
 #: src/Layouts/ItemSortFilter.vala:91 src/Layouts/ItemSortFilter.vala:286
 #: src/Views/Project/Project.vala:644 src/Views/Project/Project.vala:844
 msgid "Started"
-msgstr ""
+msgstr "Начато"
 
 #: src/Layouts/ItemSortFilter.vala:91 src/Views/Project/Project.vala:644
 msgid "Hide tasks whose date hasn't come yet"
-msgstr ""
+msgstr "Скрыть задачи, срок выполнения которых еще не наступил"
 
 # # c-format
 #, c-format
