@@ -1718,7 +1718,11 @@ public class Objects.Item : Objects.BaseObject {
         }
         bool writes_deadline = civil_deadline != null || (has_deadline && deadline_datetime != null);
         if (has_due) {
-            var date_kind = writes_deadline ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
+            bool start_only = !has_deadline && original != null &&
+                original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) != null &&
+                original.get_first_property (ICal.PropertyKind.DUE_PROPERTY) == null &&
+                original.get_first_property (ICal.PropertyKind.DURATION_PROPERTY) == null;
+            var date_kind = writes_deadline || start_only ? ICal.PropertyKind.DTSTART_PROPERTY : ICal.PropertyKind.DUE_PROPERTY;
             ical.add_property (build_caldav_time_property (date_kind, due.datetime, original_calendar, original));
         }
 
