@@ -191,7 +191,7 @@ class Recording:
     def globals(self):
         assert self.sql('SELECT count(*) FROM Items')[0][0] == 5000
         views = ['inbox', 'today', 'scheduled', 'pinboard', 'labels', 'completed',
-                 'tomorrow-view', 'anytime-view', 'repeating-view', 'unlabeled-view',
+                 'tomorrow-view', 'anytime-view', 'in-progress-view', 'repeating-view', 'unlabeled-view',
                  'all-items-view', 'priority-4', 'priority-3', 'priority-2', 'priority-1']
         if self.args.views:
             views = self.args.views.split(',')

@@ -245,6 +245,8 @@ public class Views.Filter : Adw.Bin {
             return store.get_items_pinned (false);
         } else if (filter is Objects.Filters.Anytime) {
             return store.get_items_no_date (false);
+        } else if (filter is Objects.Filters.InProgress) {
+            return store.get_items_in_progress (false);
         } else if (filter is Objects.Filters.Repeating) {
             return store.get_items_repeating (false);
         } else if (filter is Objects.Filters.Unlabeled) {

@@ -14,6 +14,7 @@ core/Objects/Filters/AllItems.vala
 core/Objects/Filters/Anytime.vala
 core/Objects/Filters/Completed.vala
 core/Objects/Filters/FilterItem.vala
+core/Objects/Filters/InProgress.vala
 core/Objects/Filters/Inbox.vala
 core/Objects/Filters/Labels.vala
 core/Objects/Filters/Pinboard.vala
