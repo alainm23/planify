@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.alainm23.planify\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:50+0000\n"
+"POT-Creation-Date: 2027-01-02 17:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -250,19 +250,19 @@ msgstr ""
 msgid "Pinboard"
 msgstr ""
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:169
 msgid "Priority 1: high"
 msgstr ""
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:171
 msgid "Priority 2: medium"
 msgstr ""
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:173
 msgid "Priority 3: low"
 msgstr ""
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:175
 msgid "Priority 4: none"
 msgstr ""
 
@@ -343,23 +343,23 @@ msgstr ""
 msgid "unlabeled"
 msgstr ""
 
-#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2089 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr ""
 
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2114
 msgid "Task copied to clipboard"
 msgstr ""
 
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2131
 msgid "iCalendar Files"
 msgstr ""
 
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2147
 msgid "Task exported successfully"
 msgstr ""
 
-#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2626 core/Utils/Util.vala:943
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238

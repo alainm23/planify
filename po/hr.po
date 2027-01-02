@@ -340,25 +340,25 @@ msgstr "Oglasna ploča"
 
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:145
 #: core/Objects/Item.vala:151 core/Objects/Item.vala:152
-#: core/Objects/Item.vala:164
+#: core/Objects/Item.vala:164 core/Objects/Item.vala:169
 msgid "Priority 1: high"
 msgstr "Prioritet 1: visoki"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:147
 #: core/Objects/Item.vala:153 core/Objects/Item.vala:154
-#: core/Objects/Item.vala:166
+#: core/Objects/Item.vala:166 core/Objects/Item.vala:171
 msgid "Priority 2: medium"
 msgstr "Prioritet 2: srednji"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:149
 #: core/Objects/Item.vala:155 core/Objects/Item.vala:156
-#: core/Objects/Item.vala:168
+#: core/Objects/Item.vala:168 core/Objects/Item.vala:173
 msgid "Priority 3: low"
 msgstr "Prioritet 3: niski"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:151
 #: core/Objects/Item.vala:157 core/Objects/Item.vala:158
-#: core/Objects/Item.vala:170
+#: core/Objects/Item.vala:170 core/Objects/Item.vala:175
 msgid "Priority 4: none"
 msgstr "Prioritet 4.: bez"
 
@@ -480,6 +480,7 @@ msgstr "bez etikete"
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
 #: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
 #: core/Objects/Item.vala:2066 core/Objects/Item.vala:2081
+#: core/Objects/Item.vala:2089
 msgid "Deadline:"
 msgstr "Rok:"
 
@@ -489,7 +490,7 @@ msgstr "Rok:"
 #: core/Objects/Item.vala:2042 core/Objects/Item.vala:2055
 #: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
 #: core/Objects/Item.vala:2087 core/Objects/Item.vala:2091
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2106 core/Objects/Item.vala:2114
 msgid "Task copied to clipboard"
 msgstr "Zadatak je kopiran u međuspremnik"
 
@@ -499,7 +500,7 @@ msgstr "Zadatak je kopiran u međuspremnik"
 #: core/Objects/Item.vala:2059 core/Objects/Item.vala:2072
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2123 core/Objects/Item.vala:2131
 msgid "iCalendar Files"
 msgstr "iCalendar datoteke"
 
@@ -509,7 +510,7 @@ msgstr "iCalendar datoteke"
 #: core/Objects/Item.vala:2075 core/Objects/Item.vala:2088
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 #: core/Objects/Item.vala:2120 core/Objects/Item.vala:2124
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2139 core/Objects/Item.vala:2147
 msgid "Task exported successfully"
 msgstr "Zadatak je uspješno izvezen"
 
@@ -524,6 +525,7 @@ msgstr "Zadatak je uspješno izvezen"
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
 #: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
 #: core/Objects/Item.vala:2603 core/Objects/Item.vala:2618
+#: core/Objects/Item.vala:2626
 #, c-format
 msgid "Moved to %s"
 msgstr "Premješteno u %s"
