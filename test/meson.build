@@ -36,6 +36,7 @@ test_core_sources = [
     'core/test-label-unique.vala',
     'core/test-section-cache.vala',
     'core/test-caldav-completion.vala',
+    'core/test-caldav-duplicate.vala',
     'core/test-caldav-roundtrip.vala',
     'core/test-caldav-sync-failure.vala',
     'core/test-caldav-uid.vala',
