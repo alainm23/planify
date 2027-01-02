@@ -23,6 +23,7 @@ public class Widgets.TextView : Gtk.TextView {
     private Gee.HashMap<ulong, weak GLib.Object> signal_map = new Gee.HashMap<ulong, weak GLib.Object> ();
 
     private bool showing_placeholder = false;
+    private uint settle_id = 0;
 
     public string placeholder_text { get; set; default = ""; }
     public signal void enter ();
@@ -58,6 +59,7 @@ public class Widgets.TextView : Gtk.TextView {
         })] = gesture;
 
         signal_map[vadjustment.changed.connect (fit_text)] = vadjustment;
+        signal_map[map.connect (settle_size)] = this;
 
         destroy.connect (() => {
             foreach (var entry in signal_map.entries) {
@@ -69,11 +71,32 @@ public class Widgets.TextView : Gtk.TextView {
         update_placeholder_visibility ();
     }
 
-    // GTK lays the text out while it allocates the view, when a request for more height gets lost.
     private void fit_text () {
-        if (vadjustment.upper > vadjustment.page_size) {
+        if (vadjustment.upper != vadjustment.page_size) {
             Idle.add_once (queue_resize);
         }
+    }
+
+    private void settle_size () {
+        if (settle_id != 0) {
+            return;
+        }
+
+        int frames = 6;
+        settle_id = add_tick_callback (() => {
+            int minimum, natural;
+            measure (Gtk.Orientation.VERTICAL, get_width (), out minimum, out natural, null, null);
+            if (get_height () > natural) {
+                queue_resize ();
+            }
+
+            if (--frames > 0) {
+                return GLib.Source.CONTINUE;
+            }
+
+            settle_id = 0;
+            return GLib.Source.REMOVE;
+        });
     }
 
     private void handle_focus_in () {
