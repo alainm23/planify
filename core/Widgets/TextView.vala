@@ -58,7 +58,7 @@ public class Widgets.TextView : Gtk.TextView {
             update_placeholder_visibility ();
         })] = gesture;
 
-        signal_map[vadjustment.changed.connect (fit_text)] = vadjustment;
+        vadjustment.changed.connect (fit_text);
         signal_map[map.connect (settle_size)] = this;
 
         destroy.connect (() => {
