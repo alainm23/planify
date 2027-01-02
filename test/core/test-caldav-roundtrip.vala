@@ -209,8 +209,12 @@ namespace Planify.Tests.CalDAVRoundtrip {
 
     private void test_preserves_raw_relative_alarms_after_reload () {
         string relative = "BEGIN:VALARM\r\nTRIGGER;RELATED=END:-PT10M\r\nACTION:DISPLAY\r\n" +
-            "DESCRIPTION:Folded text\r\n END:VALARM\r\n" +
-            "EXAMPLE-FUTURE-PROPERTY;X-META=abc:opaque\r\n value\r\nEND:VALARM\r\n";
+            "DESCRIPTION:Folded text\r\n END:VALARM\r\n";
+        #if IS_LIBICAL4
+        // libical 3 drops unknown properties.
+        relative += "EXAMPLE-FUTURE-PROPERTY;X-META=abc:opaque\r\n value\r\n";
+        #endif
+        relative += "END:VALARM\r\n";
         string distinct = relative.replace ("-PT10M", "-PT15M");
         string stamp = "20990102T100000Z";
         string absolute = "BEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:" + stamp +
