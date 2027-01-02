@@ -39,7 +39,40 @@ public class Objects.Project : Objects.BaseObject {
     public string source_id { get; set; default = SourceType.LOCAL.to_string (); }
     public string calendar_url { get; set; default = ""; }
     public string calendar_source_uid { get; set; default = ""; }
-    public string extra_data { get; set; default = ""; }
+
+    private string _extra_data = "";
+    public string extra_data {
+        get {
+            return _extra_data;
+        }
+        set {
+            _extra_data = value;
+            extra_data_read = false;
+        }
+    }
+
+    private bool extra_data_read = false;
+    private void read_extra_data () {
+        if (extra_data_read) {
+            return;
+        }
+
+        var json = Util.parse_json_object (extra_data);
+        // Not the same as an id above 0: a board created offline has the id 0 until it is sent.
+        has_deck_board = json.has_member ("deck_board_id");
+        _deck_board_id = (int) json.get_int_member_with_default ("deck_board_id", 0);
+        extra_data_read = true;
+    }
+
+    private bool has_deck_board = false;
+    private int _deck_board_id = 0;
+    public int deck_board_id {
+        get {
+            read_extra_data ();
+            return _deck_board_id;
+        }
+    }
+
     public MarkdownSetting markdown_setting { get; set; default = MarkdownSetting.GLOBAL_DEFAULT; }
 
     public bool is_markdown_enabled {
@@ -257,12 +290,8 @@ public class Objects.Project : Objects.BaseObject {
                 return true;
             }
 
-            if (extra_data == null || extra_data == "") {
-                return false;
-            }
-
-            var json_object = Utils.JsonUtils.get_object (extra_data);
-            return json_object != null && json_object.has_member ("deck_board_id");
+            read_extra_data ();
+            return has_deck_board;
         }
     }
 

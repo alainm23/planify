@@ -240,19 +240,19 @@ msgstr "标签"
 msgid "Pinboard"
 msgstr "标记板"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:187
 msgid "Priority 1: high"
 msgstr "优先级 1：高"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:189
 msgid "Priority 2: medium"
 msgstr "优先级 2 ：中"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:191
 msgid "Priority 3: low"
 msgstr "优先级 3 ：低"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:193
 msgid "Priority 4: none"
 msgstr "优先级 4 ：无"
 
@@ -333,23 +333,23 @@ msgstr "无标签"
 msgid "unlabeled"
 msgstr "尚无标签"
 
-#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2122 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "截止日期："
 
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2147
 msgid "Task copied to clipboard"
 msgstr "任务已复制到剪贴板"
 
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2165
 msgid "iCalendar Files"
 msgstr "iCalendar 文件"
 
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2181
 msgid "Task exported successfully"
 msgstr "任务导出成功"
 
-#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2660 core/Utils/Util.vala:963
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -362,17 +362,17 @@ msgstr "已移至 %s"
 msgid "Delete Label %s"
 msgstr "已删除标签%s"
 
-#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
-#: core/Objects/Section.vala:455
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:953
+#: core/Objects/Section.vala:486
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:614 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "无法撤销"
 
-#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:458
-#: core/Objects/Section.vala:536 core/Utils/Util.vala:490
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:956
+#: core/Objects/Project.vala:1018 core/Objects/Section.vala:489
+#: core/Objects/Section.vala:567 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -392,8 +392,8 @@ msgstr "无法撤销"
 msgid "Cancel"
 msgstr "取消"
 
-#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
-#: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:957
+#: core/Objects/Section.vala:490 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -405,25 +405,25 @@ msgstr "取消"
 msgid "Delete"
 msgstr "删除"
 
-#: core/Objects/Project.vala:887
+#: core/Objects/Project.vala:916
 msgid "The project was copied to the Clipboard."
 msgstr "该项目已复制到剪贴板。"
 
-#: core/Objects/Project.vala:923
+#: core/Objects/Project.vala:952
 #, c-format
 msgid "Delete Project %s?"
 msgstr "删除项目%s？"
 
-#: core/Objects/Project.vala:985 core/Objects/Section.vala:532
+#: core/Objects/Project.vala:1014 core/Objects/Section.vala:563
 msgid "Archive?"
 msgstr "归档？"
 
-#: core/Objects/Project.vala:986 core/Objects/Section.vala:533
+#: core/Objects/Project.vala:1015 core/Objects/Section.vala:564
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "将会归档%s及其所有任务。"
 
-#: core/Objects/Project.vala:990 core/Objects/Section.vala:537
+#: core/Objects/Project.vala:1019 core/Objects/Section.vala:568
 #: src/Layouts/ProjectRow.vala:685 src/Layouts/SectionBoard.vala:278
 #: src/Layouts/SectionRow.vala:167 src/Views/Project/Project.vala:430
 msgid "Archive"
@@ -434,7 +434,7 @@ msgstr "归档"
 msgid "%s · Next occurrence"
 msgstr "%s · 下次发生"
 
-#: core/Objects/Section.vala:186
+#: core/Objects/Section.vala:217
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
 #: core/Widgets/SectionPicker/SectionButton.vala:89
@@ -443,7 +443,7 @@ msgstr "%s · 下次发生"
 msgid "No Section"
 msgstr "无分区"
 
-#: core/Objects/Section.vala:454
+#: core/Objects/Section.vala:485
 #, c-format
 msgid "Delete Section %s"
 msgstr "删除分区 %s"
@@ -764,36 +764,36 @@ msgstr ""
 "期间变更将保留，\n"
 "届时一并同步。"
 
-#: core/Services/Todoist/Todoist.vala:1045 src/Widgets/ErrorView.vala:187
+#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
 msgstr "所提请求不正确。"
 
-#: core/Services/Todoist/Todoist.vala:1046 src/Widgets/ErrorView.vala:188
+#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "需要认证：认证失败或缺少凭据。"
 
-#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:189
+#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
 msgstr "请求有效，但访问被禁止。"
 
-#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:190
+#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:190
 msgid "The requested resource could not be found."
 msgstr "找不到请求的资源。"
 
-#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:192
+#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:192
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "用户在短时间内发送了过多请求。"
 
-#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:193
+#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:193
 msgid "The request failed due to a server error."
 msgstr "请求因服务器错误而失败。"
 
-#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:194
+#: core/Services/Todoist/Todoist.vala:1053 src/Widgets/ErrorView.vala:194
 msgid "The server is currently unable to handle the request."
 msgstr "服务器当前无法处理该请求。"
 
-#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:197
+#: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
 msgstr "未知错误"
 
@@ -1204,49 +1204,49 @@ msgstr "🏡️家庭"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️跟进"
 
-#: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
+#: core/Utils/Util.vala:883 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:719
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "暂不支持从 Nextcloud Deck board 移入或移出任务"
 
-#: core/Utils/Util.vala:1067
+#: core/Utils/Util.vala:1087
 msgid "Task duplicated"
 msgstr "任务已复制"
 
-#: core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1136
 msgid "Section duplicated"
 msgstr "已复制分区"
 
-#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
+#: core/Utils/Util.vala:1162 core/Utils/Util.vala:1194
 msgid "Project duplicated"
 msgstr "项目已复制"
 
-#: core/Utils/Util.vala:1216 src/Dialogs/Preferences/Pages/General.vala:112
+#: core/Utils/Util.vala:1236 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "到期时"
 
-#: core/Utils/Util.vala:1219 src/Dialogs/Preferences/Pages/General.vala:113
+#: core/Utils/Util.vala:1239 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "提前 10 分钟"
 
-#: core/Utils/Util.vala:1222 src/Dialogs/Preferences/Pages/General.vala:114
+#: core/Utils/Util.vala:1242 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "提前 30 分钟"
 
-#: core/Utils/Util.vala:1225 src/Dialogs/Preferences/Pages/General.vala:115
+#: core/Utils/Util.vala:1245 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "提前 45 分钟"
 
-#: core/Utils/Util.vala:1228 src/Dialogs/Preferences/Pages/General.vala:116
+#: core/Utils/Util.vala:1248 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "提前 1 小时"
 
-#: core/Utils/Util.vala:1231 src/Dialogs/Preferences/Pages/General.vala:117
+#: core/Utils/Util.vala:1251 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "提前 2 小时"
 
-#: core/Utils/Util.vala:1234 src/Dialogs/Preferences/Pages/General.vala:118
+#: core/Utils/Util.vala:1254 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "提前 3 小时"
 

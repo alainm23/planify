@@ -259,19 +259,19 @@ msgstr "oznake"
 msgid "Pinboard"
 msgstr "Tabla pripetih nalog"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:164
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:187
 msgid "Priority 1: high"
 msgstr "Prednost 1: visoka"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:166
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:189
 msgid "Priority 2: medium"
 msgstr "Prednost 2: srednja"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:168
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:191
 msgid "Priority 3: low"
 msgstr "Prednost 3: nizka"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:170
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:193
 msgid "Priority 4: none"
 msgstr "Prednost 4: brez"
 
@@ -352,23 +352,23 @@ msgstr "brez oznake"
 msgid "unlabeled"
 msgstr "neoznačeno"
 
-#: core/Objects/Item.vala:2081 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2122 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Skrajni rok:"
 
-#: core/Objects/Item.vala:2106
+#: core/Objects/Item.vala:2147
 msgid "Task copied to clipboard"
 msgstr "Naloga je bila kopirana v odložišče"
 
-#: core/Objects/Item.vala:2123
+#: core/Objects/Item.vala:2165
 msgid "iCalendar Files"
 msgstr "Datoteke iCalendar"
 
-#: core/Objects/Item.vala:2139
+#: core/Objects/Item.vala:2181
 msgid "Task exported successfully"
 msgstr "Naloga je bila uspešno izvožena"
 
-#: core/Objects/Item.vala:2618 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2660 core/Utils/Util.vala:963
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -381,17 +381,17 @@ msgstr "Premaknjeno v %s"
 msgid "Delete Label %s"
 msgstr "Izbriši oznako %s"
 
-#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
-#: core/Objects/Section.vala:455
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:953
+#: core/Objects/Section.vala:486
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:614 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Tega ni mogoče razveljaviti"
 
-#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:458
-#: core/Objects/Section.vala:536 core/Utils/Util.vala:490
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:956
+#: core/Objects/Project.vala:1018 core/Objects/Section.vala:489
+#: core/Objects/Section.vala:567 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -411,8 +411,8 @@ msgstr "Tega ni mogoče razveljaviti"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
-#: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:957
+#: core/Objects/Section.vala:490 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -424,25 +424,25 @@ msgstr "Prekliči"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: core/Objects/Project.vala:887
+#: core/Objects/Project.vala:916
 msgid "The project was copied to the Clipboard."
 msgstr "Projekt je bil kopiran v odložišče."
 
-#: core/Objects/Project.vala:923
+#: core/Objects/Project.vala:952
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Izbriši projekt %s?"
 
-#: core/Objects/Project.vala:985 core/Objects/Section.vala:532
+#: core/Objects/Project.vala:1014 core/Objects/Section.vala:563
 msgid "Archive?"
 msgstr "Arhiviram?"
 
-#: core/Objects/Project.vala:986 core/Objects/Section.vala:533
+#: core/Objects/Project.vala:1015 core/Objects/Section.vala:564
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "S tem boste arhivirali %s in vse pripadajoče naloge."
 
-#: core/Objects/Project.vala:990 core/Objects/Section.vala:537
+#: core/Objects/Project.vala:1019 core/Objects/Section.vala:568
 #: src/Layouts/ProjectRow.vala:685 src/Layouts/SectionBoard.vala:278
 #: src/Layouts/SectionRow.vala:167 src/Views/Project/Project.vala:430
 msgid "Archive"
@@ -453,7 +453,7 @@ msgstr "Arhiviraj"
 msgid "%s · Next occurrence"
 msgstr ""
 
-#: core/Objects/Section.vala:186
+#: core/Objects/Section.vala:217
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
 #: core/Widgets/SectionPicker/SectionButton.vala:89
@@ -462,7 +462,7 @@ msgstr ""
 msgid "No Section"
 msgstr "Brez razdelka"
 
-#: core/Objects/Section.vala:454
+#: core/Objects/Section.vala:485
 #, c-format
 msgid "Delete Section %s"
 msgstr "Izbriši razdelek %s"
@@ -790,36 +790,36 @@ msgid ""
 "and will be synced then."
 msgstr ""
 
-#: core/Services/Todoist/Todoist.vala:1045 src/Widgets/ErrorView.vala:187
+#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
 msgstr "Zahteva je bila napačna."
 
-#: core/Services/Todoist/Todoist.vala:1046 src/Widgets/ErrorView.vala:188
+#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "Zahtevana je avtentikacija, ki ni uspela ali pa še ni bila opravljena."
 
-#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:189
+#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
 msgstr "Zahteva je bila veljavna, vendar za nekaj, kar je prepovedano."
 
-#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:190
+#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:190
 msgid "The requested resource could not be found."
 msgstr "Zahtevanega vira ni bilo mogoče najti."
 
-#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:192
+#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:192
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "Uporabnik je v danem časovnem obdobju poslal preveč zahtev."
 
-#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:193
+#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:193
 msgid "The request failed due to a server error."
 msgstr "Zahteva ni uspela zaradi napake strežnika."
 
-#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:194
+#: core/Services/Todoist/Todoist.vala:1053 src/Widgets/ErrorView.vala:194
 msgid "The server is currently unable to handle the request."
 msgstr "Strežnik trenutno ne more obdelati zahteve."
 
-#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:197
+#: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
 msgstr "Neznana napaka"
 
@@ -1252,49 +1252,49 @@ msgstr "🏡️Dom"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Nadaljnji koraki"
 
-#: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
+#: core/Utils/Util.vala:883 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:719
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr "Premikanje nalog na tablo Nextcloud Deck ali z nje še ni podprto"
 
-#: core/Utils/Util.vala:1067
+#: core/Utils/Util.vala:1087
 msgid "Task duplicated"
 msgstr "Naloga je podvojena"
 
-#: core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1136
 msgid "Section duplicated"
 msgstr "Razdelek je podvojen"
 
-#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
+#: core/Utils/Util.vala:1162 core/Utils/Util.vala:1194
 msgid "Project duplicated"
 msgstr "Projekt je podvojen"
 
-#: core/Utils/Util.vala:1216 src/Dialogs/Preferences/Pages/General.vala:112
+#: core/Utils/Util.vala:1236 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "Ob času zapadlosti"
 
-#: core/Utils/Util.vala:1219 src/Dialogs/Preferences/Pages/General.vala:113
+#: core/Utils/Util.vala:1239 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 minut prej"
 
-#: core/Utils/Util.vala:1222 src/Dialogs/Preferences/Pages/General.vala:114
+#: core/Utils/Util.vala:1242 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 minut prej"
 
-#: core/Utils/Util.vala:1225 src/Dialogs/Preferences/Pages/General.vala:115
+#: core/Utils/Util.vala:1245 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 minut prej"
 
-#: core/Utils/Util.vala:1228 src/Dialogs/Preferences/Pages/General.vala:116
+#: core/Utils/Util.vala:1248 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 uro prej"
 
-#: core/Utils/Util.vala:1231 src/Dialogs/Preferences/Pages/General.vala:117
+#: core/Utils/Util.vala:1251 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 uri prej"
 
-#: core/Utils/Util.vala:1234 src/Dialogs/Preferences/Pages/General.vala:118
+#: core/Utils/Util.vala:1254 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 ure prej"
 

@@ -29,23 +29,54 @@ public class Objects.Section : Objects.BaseObject {
     public bool is_archived { get; set; default = false; }
     public string description { get; set; default = ""; }
     public bool hidded { get; set; default = false; }
-    public string extra_data { get; set; default = ""; }
+
+    private string _extra_data = "";
+    public string extra_data {
+        get {
+            return _extra_data;
+        }
+        set {
+            _extra_data = value;
+            extra_data_read = false;
+        }
+    }
+
+    private bool extra_data_read = false;
+    private void read_extra_data () {
+        if (extra_data_read) {
+            return;
+        }
+
+        var json = Util.parse_json_object (extra_data);
+        _ical_url = json.get_string_member_with_default ("ical_url", "");
+        _etag = json.get_string_member_with_default ("etag", "");
+        _deck_stack_id = (int) json.get_int_member_with_default ("deck_stack_id", 0);
+        extra_data_read = true;
+    }
 
     public static string CALDAV_PREFIX = "List : ";
 
-    string _ical_url = "";
+    private string _ical_url = "";
     public string ical_url {
         get {
-            _ical_url = Utils.JsonUtils.get_string (extra_data, "ical_url");
+            read_extra_data ();
             return _ical_url;
         }
     }
 
-    string _etag = "";
+    private string _etag = "";
     public string etag {
         get {
-            _etag = Utils.JsonUtils.get_string (extra_data, "etag");
+            read_extra_data ();
             return _etag;
+        }
+    }
+
+    private int _deck_stack_id = 0;
+    public int deck_stack_id {
+        get {
+            read_extra_data ();
+            return _deck_stack_id;
         }
     }
 

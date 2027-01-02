@@ -20,6 +20,11 @@
  */
 
 public class Objects.Item : Objects.BaseObject {
+    static construct {
+        // Keep properties libical doesn't know.
+        ICal.set_unknown_token_handling_setting (ICal.Unknowntokenhandling.ASSUME_IANA_TOKEN);
+    }
+
     public string content { get; set; default = ""; }
     public string description { get; set; default = ""; }
 
@@ -77,17 +82,35 @@ public class Objects.Item : Objects.BaseObject {
         }
         set {
             _extra_data = value;
-            _extra_data_object = null;
-            extra_data_parsed = false;
+            extra_data_read = false;
         }
+    }
+
+    // Keeps the small values only: the JSON also holds the whole iCalendar text.
+    private bool extra_data_read = false;
+    private void read_extra_data () {
+        if (extra_data_read) {
+            return;
+        }
+
+        var json = Util.parse_json_object (extra_data);
+        _ics = json.get_string_member_with_default ("ics", "");
+        _ical_url = json.get_string_member_with_default ("ical_url", "");
+        _etag = json.get_string_member_with_default ("etag", "");
+        _google_due = json.get_string_member_with_default ("google_due", "");
+        _google_position = json.get_string_member_with_default ("google_position", "");
+        _deck_card_id = (int) json.get_int_member_with_default ("deck_card_id", 0);
+        _deck_stack_id = (int) json.get_int_member_with_default ("deck_stack_id", 0);
+        _deck_board_id = (int) json.get_int_member_with_default ("deck_board_id", 0);
+        _deck_etag = json.get_string_member_with_default ("deck_etag", "");
+        extra_data_read = true;
     }
 
     // Store loads the searchable task fields up front, but CalDAV payloads are only
     // needed when a task is opened, edited or synced.
     public void defer_extra_data () {
         _extra_data = null;
-        extra_data_parsed = false;
-        _extra_data_object = null;
+        extra_data_read = false;
     }
 
     public ItemType item_type { get; set; default = ItemType.TASK; }
@@ -270,69 +293,81 @@ public class Objects.Item : Objects.BaseObject {
         }
     }
 
-    bool extra_data_parsed = false;
-    Json.Object ? _extra_data_object = null;
-
-    private Json.Object ? get_extra_data_object () {
-        if (!extra_data_parsed) {
-            _extra_data_object = Utils.JsonUtils.get_object (extra_data);
-            extra_data_parsed = true;
-        }
-
-        return _extra_data_object;
-    }
-
-    private string get_extra_data_member (string member) {
-        var json_object = get_extra_data_object ();
-
-        if (json_object != null && json_object.has_member (member) && !json_object.get_null_member (member)) {
-            return json_object.get_string_member (member);
-        }
-
-        return "";
-    }
-
-    string _ical_url = "";
+    // Tasks stored before 4.14 and not changed since only have the file name.
+    private string _ics = "";
+    private string _ical_url = "";
     public string ical_url {
         get {
-            var json_object = get_extra_data_object ();
-
-            // Nothing writes "ics" any more; kept for databases written by older versions.
-            if (json_object != null && json_object.has_member ("ics")) {
-                _ical_url = "%s/%s".printf (project.calendar_url, json_object.get_string_member ("ics"));
-            } else {
-                _ical_url = get_extra_data_member ("ical_url");
+            read_extra_data ();
+            if (_ics != "") {
+                _ical_url = "%s/%s".printf (project.calendar_url, _ics);
             }
+
             return _ical_url;
         }
     }
 
-    string _calendar_data = "";
+    // Parsed on each read, as the text can be long and is rarely needed.
     public string calendar_data {
-        get {
-            _calendar_data = get_extra_data_member ("calendar-data");
-            return _calendar_data;
+        owned get {
+            return Util.parse_json_object (extra_data).get_string_member_with_default ("calendar-data", "");
         }
     }
 
-    string _etag = "";
+    private string _etag = "";
     public string etag {
         get {
-            _etag = get_extra_data_member ("etag");
+            read_extra_data ();
             return _etag;
         }
     }
 
     // Last due date the server returned (YYYY-MM-DD), to send "due" only when it changes.
+    private string _google_due = "";
     public string google_due {
-        owned get {
-            return get_extra_data_member ("google_due");
+        get {
+            read_extra_data ();
+            return _google_due;
         }
     }
 
+    private string _google_position = "";
     public string google_position {
-        owned get {
-            return get_extra_data_member ("google_position");
+        get {
+            read_extra_data ();
+            return _google_position;
+        }
+    }
+
+    private int _deck_card_id = 0;
+    public int deck_card_id {
+        get {
+            read_extra_data ();
+            return _deck_card_id;
+        }
+    }
+
+    private int _deck_stack_id = 0;
+    public int deck_stack_id {
+        get {
+            read_extra_data ();
+            return _deck_stack_id;
+        }
+    }
+
+    private int _deck_board_id = 0;
+    public int deck_board_id {
+        get {
+            read_extra_data ();
+            return _deck_board_id;
+        }
+    }
+
+    private string _deck_etag = "";
+    public string deck_etag {
+        get {
+            read_extra_data ();
+            return _deck_etag;
         }
     }
 
@@ -407,7 +442,8 @@ public class Objects.Item : Objects.BaseObject {
     public void set_deadline_from_picker (GLib.DateTime? date) {
         var destination = project;
         if (date != null && destination?.source_type == SourceType.CALDAV && !destination.is_deck) {
-            ICal.Component? calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
+            string data = calendar_data;
+            ICal.Component? calendar = data != "" ? ICal.Parser.parse_string (data) : null;
             var original = calendar?.get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
             if (!has_due && original != null &&
                 original.get_first_property (ICal.PropertyKind.DTSTART_PROPERTY) == null &&
@@ -1104,11 +1140,12 @@ public class Objects.Item : Objects.BaseObject {
         bool restored = false;
 
         #if WITH_EVOLUTION
-        if (calendar_data == "" || project == null) {
+        string data = calendar_data;
+        if (data == "" || project == null) {
             return false;
         }
 
-        ICal.Component ? ical = ICal.Parser.parse_string (calendar_data);
+        ICal.Component ? ical = ICal.Parser.parse_string (data);
         if (ical == null) {
             return false;
         }
@@ -1684,7 +1721,8 @@ public class Objects.Item : Objects.BaseObject {
 
     public string to_vtodo () {
         ICal.Component ical = new ICal.Component.vtodo ();
-        ICal.Component ? original_calendar = calendar_data != "" ? ICal.Parser.parse_string (calendar_data) : null;
+        string data = calendar_data;
+        ICal.Component ? original_calendar = data != "" ? ICal.Parser.parse_string (data) : null;
         ICal.Component ? original = original_calendar != null ?
             original_calendar.get_first_component (ICal.ComponentKind.VTODO_COMPONENT) : null;
 
@@ -1900,7 +1938,10 @@ public class Objects.Item : Objects.BaseObject {
         var vtodo_string = ical.as_ical_string ();
         var valarms = build_valarm_strings (original);
         if (valarms != "") {
-            vtodo_string = vtodo_string.replace ("END:VTODO", valarms + "END:VTODO");
+            int end = vtodo_string.last_index_of ("\nEND:VTODO");
+            if (end >= 0) {
+                vtodo_string = vtodo_string.splice (end + 1, end + 1, valarms);
+            }
         }
 
         var timezones = new StringBuilder ();
@@ -2108,7 +2149,8 @@ public class Objects.Item : Objects.BaseObject {
     }
 
     public string get_ics_content () {
-        return calendar_data != null && calendar_data != "" ? calendar_data : to_vtodo ();
+        string data = calendar_data;
+        return data != "" ? data : to_vtodo ();
     }
 
     public void export_ics (Gtk.Window window) {
