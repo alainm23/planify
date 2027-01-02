@@ -330,6 +330,45 @@ public class Views.Board : Adw.Bin {
         return false;
     }
 
+    public bool move_beside (Models.TaskRow row, int step) {
+        var columns = new Gee.ArrayList<Layouts.SectionBoard> ();
+        foreach (unowned Gtk.Widget child in Util.get_default ().get_flowbox_children (flowbox)) {
+            if (child.get_mapped ()) {
+                columns.add ((Layouts.SectionBoard) child);
+            }
+        }
+
+        int index = -1;
+        for (int i = 0; i < columns.size && index < 0; i++) {
+            if (columns[i].open_rows ().index_of (row) >= 0) {
+                index = i;
+            }
+        }
+
+        if (index < 0) {
+            return false;
+        }
+
+        if (index + step < 0 || index + step >= columns.size) {
+            return true;
+        }
+
+        var item = row.item;
+        var target = columns[index + step];
+        Utils.TaskUtils.move_to_end (item, target.section);
+
+        // The column rebuilds its rows on a HIGH_IDLE source, so focus the task after that.
+        GLib.Idle.add (() => {
+            if (target.get_mapped ()) {
+                target.focus_item (item);
+            }
+
+            return GLib.Source.REMOVE;
+        });
+
+        return true;
+    }
+
     public void prepare_new_item (string content = "") {
         foreach (Objects.Section section in project.sections) {
             if (sections_map.has_key (section.id)) {

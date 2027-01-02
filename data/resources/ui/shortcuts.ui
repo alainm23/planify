@@ -50,6 +50,12 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id="move-focused-task-column">
+                <property name="accelerator">&lt;alt&gt;Left &lt;alt&gt;Right</property>
+                <property name="title" translatable="yes" context="shortcut window">Move the Focused Task to the Previous or Next Column</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id="move-between-tasks">
                 <property name="accelerator">Up Down</property>
                 <property name="title" translatable="yes" context="shortcut window">Move Between Tasks in a Project</property>

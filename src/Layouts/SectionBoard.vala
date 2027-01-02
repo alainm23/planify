@@ -267,6 +267,16 @@ public class Layouts.SectionBoard : Gtk.FlowBoxChild {
         return page.focus_row (row);
     }
 
+    public bool focus_item (Objects.Item item) {
+        foreach (var row in open_rows ()) {
+            if (row.item == item) {
+                return focus_row (row);
+            }
+        }
+
+        return false;
+    }
+
     private Gtk.Popover build_context_menu () {
         var add_item = new Widgets.ContextMenu.MenuItem (_ ("Add Task"), "plus-large-symbolic");
         var edit_item = new Widgets.ContextMenu.MenuItem (_ ("Edit Section"), "edit-symbolic");
