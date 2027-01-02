@@ -61,7 +61,6 @@ core/Services/Todoist/TodoistItems.vala
 core/Services/Todoist/TodoistProjects.vala
 core/Utils/ClockJumpDetector.vala
 core/Utils/Datetime.vala
-core/Utils/JsonUtils.vala
 core/Utils/MarkdownProcessor.vala
 core/Utils/Util.vala
 core/Utils/Weak.vala

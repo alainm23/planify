@@ -192,15 +192,15 @@ namespace PlanifyCLI {
 
         // Same as the new task dialog: a card goes to its section's stack, or the first one.
         private static void prepare_deck_card (Objects.Item item) {
-            int board_id = (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
+            int board_id = item.project.deck_board_id;
             int stack_id = 0;
 
             if (item.section_id != "") {
-                stack_id = (int) Utils.JsonUtils.get_int (item.section.extra_data, "deck_stack_id");
+                stack_id = item.section.deck_stack_id;
             } else {
                 var sections = Services.Store.instance ().get_sections_by_project (item.project);
                 if (sections.size > 0) {
-                    stack_id = (int) Utils.JsonUtils.get_int (sections[0].extra_data, "deck_stack_id");
+                    stack_id = sections[0].deck_stack_id;
                     item.section_id = sections[0].id;
                 }
             }

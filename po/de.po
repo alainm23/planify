@@ -246,19 +246,19 @@ msgstr "Labels"
 msgid "Pinboard"
 msgstr "Pinnwand"
 
-#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:169
+#: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:187
 msgid "Priority 1: high"
 msgstr "Priorität 1: hoch"
 
-#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:171
+#: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:189
 msgid "Priority 2: medium"
 msgstr "Priorität 2: mittel"
 
-#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:173
+#: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:191
 msgid "Priority 3: low"
 msgstr "Priorität 3: niedrig"
 
-#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:175
+#: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:193
 msgid "Priority 4: none"
 msgstr "Priorität 4: keine"
 
@@ -339,23 +339,23 @@ msgstr "kein Label"
 msgid "unlabeled"
 msgstr "nicht gelabelt"
 
-#: core/Objects/Item.vala:2089 src/Services/ExportService.vala:138
+#: core/Objects/Item.vala:2122 src/Services/ExportService.vala:138
 msgid "Deadline:"
 msgstr "Frist:"
 
-#: core/Objects/Item.vala:2114
+#: core/Objects/Item.vala:2147
 msgid "Task copied to clipboard"
 msgstr "Aufgabe in die Zwischenablage kopiert"
 
-#: core/Objects/Item.vala:2131
+#: core/Objects/Item.vala:2165
 msgid "iCalendar Files"
 msgstr "iCalendar-Dateien"
 
-#: core/Objects/Item.vala:2147
+#: core/Objects/Item.vala:2181
 msgid "Task exported successfully"
 msgstr "Aufgabe erfolgreich exportiert"
 
-#: core/Objects/Item.vala:2626 core/Utils/Util.vala:943
+#: core/Objects/Item.vala:2660 core/Utils/Util.vala:963
 #: src/Widgets/ItemChangeHistoryRow.vala:226
 #: src/Widgets/ItemChangeHistoryRow.vala:234
 #: src/Widgets/ItemChangeHistoryRow.vala:238
@@ -369,17 +369,17 @@ msgstr "Verschoben nach: %s"
 msgid "Delete Label %s"
 msgstr "Label %s löschen"
 
-#: core/Objects/Label.vala:238 core/Objects/Project.vala:924
-#: core/Objects/Section.vala:455
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:953
+#: core/Objects/Section.vala:486
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:243
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:329
 #: src/Layouts/ItemSidebarView.vala:614 src/Services/BackupManager.vala:286
 msgid "This can not be undone"
 msgstr "Dies kann nicht rückgängig gemacht werden"
 
-#: core/Objects/Label.vala:241 core/Objects/Project.vala:927
-#: core/Objects/Project.vala:989 core/Objects/Section.vala:458
-#: core/Objects/Section.vala:536 core/Utils/Util.vala:490
+#: core/Objects/Label.vala:241 core/Objects/Project.vala:956
+#: core/Objects/Project.vala:1018 core/Objects/Section.vala:489
+#: core/Objects/Section.vala:567 core/Utils/Util.vala:490
 #: src/Dialogs/CompletedTasks.vala:175
 #: src/Dialogs/Preferences/Pages/Accounts/Accounts.vala:646
 #: src/Dialogs/Preferences/Pages/Accounts/CalDAVSetup.vala:151
@@ -399,8 +399,8 @@ msgstr "Dies kann nicht rückgängig gemacht werden"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: core/Objects/Label.vala:242 core/Objects/Project.vala:928
-#: core/Objects/Section.vala:459 core/QuickAddCore.vala:1052
+#: core/Objects/Label.vala:242 core/Objects/Project.vala:957
+#: core/Objects/Section.vala:490 core/QuickAddCore.vala:1052
 #: core/Widgets/DeadlineButton.vala:251 src/Dialogs/CompletedTasks.vala:176
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:246
 #: src/Dialogs/Preferences/Pages/Accounts/SourceView.vala:332
@@ -412,27 +412,27 @@ msgstr "Abbrechen"
 msgid "Delete"
 msgstr "Löschen"
 
-#: core/Objects/Project.vala:887
+#: core/Objects/Project.vala:916
 msgid "The project was copied to the Clipboard."
 msgstr "Das Projekt wurde in die Zwischenablage kopiert."
 
 # # c-format
-#: core/Objects/Project.vala:923
+#: core/Objects/Project.vala:952
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Projekt %s löschen?"
 
-#: core/Objects/Project.vala:985 core/Objects/Section.vala:532
+#: core/Objects/Project.vala:1014 core/Objects/Section.vala:563
 msgid "Archive?"
 msgstr "Archivieren?"
 
 # # c-format
-#: core/Objects/Project.vala:986 core/Objects/Section.vala:533
+#: core/Objects/Project.vala:1015 core/Objects/Section.vala:564
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dies wird %s und alle seine Aufgaben archivieren."
 
-#: core/Objects/Project.vala:990 core/Objects/Section.vala:537
+#: core/Objects/Project.vala:1019 core/Objects/Section.vala:568
 #: src/Layouts/ProjectRow.vala:685 src/Layouts/SectionBoard.vala:278
 #: src/Layouts/SectionRow.vala:167 src/Views/Project/Project.vala:430
 msgid "Archive"
@@ -443,7 +443,7 @@ msgstr "Archivieren"
 msgid "%s · Next occurrence"
 msgstr "%s · Nächstes Vorkommen"
 
-#: core/Objects/Section.vala:186
+#: core/Objects/Section.vala:217
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:94
 #: core/Widgets/ProjectPicker/ProjectPickerButton.vala:132
 #: core/Widgets/SectionPicker/SectionButton.vala:89
@@ -453,7 +453,7 @@ msgid "No Section"
 msgstr "Ohne Abschnitt"
 
 # # c-format
-#: core/Objects/Section.vala:454
+#: core/Objects/Section.vala:485
 #, c-format
 msgid "Delete Section %s"
 msgstr "Abschnitt %s löschen"
@@ -794,39 +794,39 @@ msgstr ""
 "Zwischenzeitlich gemachte Änderungen werden gespeichert\n"
 "und dann synchronisiert."
 
-#: core/Services/Todoist/Todoist.vala:1045 src/Widgets/ErrorView.vala:187
+#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:187
 msgid "The request was incorrect."
 msgstr "Die Anfrage war fehlerhaft."
 
-#: core/Services/Todoist/Todoist.vala:1046 src/Widgets/ErrorView.vala:188
+#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:188
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr ""
 "Authentifizierung ist erforderlich und fehlgeschlagen oder wurde noch nicht "
 "übermittelt."
 
-#: core/Services/Todoist/Todoist.vala:1047 src/Widgets/ErrorView.vala:189
+#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:189
 msgid "The request was valid, but for something that is forbidden."
 msgstr "Die Anfrage war gültig, aber für etwas, das verboten ist."
 
-#: core/Services/Todoist/Todoist.vala:1048 src/Widgets/ErrorView.vala:190
+#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:190
 msgid "The requested resource could not be found."
 msgstr "Die angeforderte Ressource konnte nicht gefunden werden."
 
-#: core/Services/Todoist/Todoist.vala:1049 src/Widgets/ErrorView.vala:192
+#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:192
 msgid "The user has sent too many requests in a given amount of time."
 msgstr ""
 "Der Nutzer hat zu viele Anfragen in einer bestimmten Zeitspanne gesendet."
 
-#: core/Services/Todoist/Todoist.vala:1050 src/Widgets/ErrorView.vala:193
+#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:193
 msgid "The request failed due to a server error."
 msgstr "Die Anfrage ist aufgrund eines Serverfehlers fehlgeschlagen."
 
-#: core/Services/Todoist/Todoist.vala:1051 src/Widgets/ErrorView.vala:194
+#: core/Services/Todoist/Todoist.vala:1053 src/Widgets/ErrorView.vala:194
 msgid "The server is currently unable to handle the request."
 msgstr "Der Server ist derzeit nicht in der Lage, die Anfrage zu bearbeiten."
 
-#: core/Services/Todoist/Todoist.vala:1052 src/Widgets/ErrorView.vala:197
+#: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:197
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
@@ -1262,7 +1262,7 @@ msgstr "🏡️Zuhause"
 msgid "🏃‍♀️️Follow Up"
 msgstr "🏃‍♀️️Nochmal aufgreifen"
 
-#: core/Utils/Util.vala:863 src/Layouts/ItemSidebarView.vala:596
+#: core/Utils/Util.vala:883 src/Layouts/ItemSidebarView.vala:596
 #: src/Layouts/TaskDrag.vala:194 src/Utils/TaskUtils.vala:27
 #: src/Widgets/MultiSelectToolbar.vala:719
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
@@ -1270,43 +1270,43 @@ msgstr ""
 "Aufgaben von oder zu Nextcloud Deck zu verschieben wird noch nicht "
 "unterstützt"
 
-#: core/Utils/Util.vala:1067
+#: core/Utils/Util.vala:1087
 msgid "Task duplicated"
 msgstr "Dupliziert"
 
-#: core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1136
 msgid "Section duplicated"
 msgstr "Abschnitt dupliziert"
 
-#: core/Utils/Util.vala:1142 core/Utils/Util.vala:1174
+#: core/Utils/Util.vala:1162 core/Utils/Util.vala:1194
 msgid "Project duplicated"
 msgstr "Projekt dupliziert"
 
-#: core/Utils/Util.vala:1216 src/Dialogs/Preferences/Pages/General.vala:112
+#: core/Utils/Util.vala:1236 src/Dialogs/Preferences/Pages/General.vala:112
 msgid "At due time"
 msgstr "Wenn fällig"
 
-#: core/Utils/Util.vala:1219 src/Dialogs/Preferences/Pages/General.vala:113
+#: core/Utils/Util.vala:1239 src/Dialogs/Preferences/Pages/General.vala:113
 msgid "10 minutes before"
 msgstr "10 Minuten davor"
 
-#: core/Utils/Util.vala:1222 src/Dialogs/Preferences/Pages/General.vala:114
+#: core/Utils/Util.vala:1242 src/Dialogs/Preferences/Pages/General.vala:114
 msgid "30 minutes before"
 msgstr "30 Minuten davor"
 
-#: core/Utils/Util.vala:1225 src/Dialogs/Preferences/Pages/General.vala:115
+#: core/Utils/Util.vala:1245 src/Dialogs/Preferences/Pages/General.vala:115
 msgid "45 minutes before"
 msgstr "45 Minuten davor"
 
-#: core/Utils/Util.vala:1228 src/Dialogs/Preferences/Pages/General.vala:116
+#: core/Utils/Util.vala:1248 src/Dialogs/Preferences/Pages/General.vala:116
 msgid "1 hour before"
 msgstr "1 Stunde davor"
 
-#: core/Utils/Util.vala:1231 src/Dialogs/Preferences/Pages/General.vala:117
+#: core/Utils/Util.vala:1251 src/Dialogs/Preferences/Pages/General.vala:117
 msgid "2 hours before"
 msgstr "2 Stunden davor"
 
-#: core/Utils/Util.vala:1234 src/Dialogs/Preferences/Pages/General.vala:118
+#: core/Utils/Util.vala:1254 src/Dialogs/Preferences/Pages/General.vala:118
 msgid "3 hours before"
 msgstr "3 Stunden davor"
 

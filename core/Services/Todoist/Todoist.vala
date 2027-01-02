@@ -834,99 +834,101 @@ public class Services.Todoist : GLib.Object {
         builder.begin_array ();
 
         foreach (var q in queue) {
+            var args = Util.parse_json_object (q.args);
+
             if (q.query == "project_add") {
                 begin_command (builder, "project_add", q.uuid, q.temp_id);
-                builder.set_member_name ("name"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "name"));
-                builder.set_member_name ("color"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "color"));
+                builder.set_member_name ("name"); builder.add_string_value (args.get_string_member_with_default ("name", ""));
+                builder.set_member_name ("color"); builder.add_string_value (args.get_string_member_with_default ("color", ""));
                 end_command (builder);
             } else if (q.query == "project_update") {
                 begin_command (builder, "project_update", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
-                builder.set_member_name ("name"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "name"));
-                builder.set_member_name ("color"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "color"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
+                builder.set_member_name ("name"); builder.add_string_value (args.get_string_member_with_default ("name", ""));
+                builder.set_member_name ("color"); builder.add_string_value (args.get_string_member_with_default ("color", ""));
                 end_command (builder);
             } else if (q.query == "project_delete") {
                 begin_command (builder, "project_delete", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
                 end_command (builder);
             } else if (q.query == "section_add") {
                 begin_command (builder, "section_add", q.uuid, q.temp_id);
-                builder.set_member_name ("name"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "name"));
-                builder.set_member_name ("project_id"); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, "project_id")));
+                builder.set_member_name ("name"); builder.add_string_value (args.get_string_member_with_default ("name", ""));
+                builder.set_member_name ("project_id"); builder.add_string_value (resolve_id (args.get_string_member_with_default ("project_id", "")));
                 end_command (builder);
             } else if (q.query == "section_update") {
                 begin_command (builder, "section_update", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
-                builder.set_member_name ("name"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "name"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
+                builder.set_member_name ("name"); builder.add_string_value (args.get_string_member_with_default ("name", ""));
                 end_command (builder);
             } else if (q.query == "section_delete") {
                 begin_command (builder, "section_delete", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
                 end_command (builder);
             } else if (q.query == "section_move") {
                 begin_command (builder, "section_move", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
-                builder.set_member_name ("project_id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "project_id"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
+                builder.set_member_name ("project_id"); builder.add_string_value (args.get_string_member_with_default ("project_id", ""));
                 end_command (builder);
             } else if (q.query == "project_move") {
                 begin_command (builder, "project_move", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "id"));
-                builder.set_member_name ("parent_id"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "parent_id"));
+                builder.set_member_name ("id"); builder.add_string_value (args.get_string_member_with_default ("id", ""));
+                builder.set_member_name ("parent_id"); builder.add_string_value (args.get_string_member_with_default ("parent_id", ""));
                 end_command (builder);
             } else if (q.query == "item_add") {
                 begin_command (builder, "item_add", q.uuid, q.temp_id);
-                builder.set_member_name ("content"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "content"));
-                builder.set_member_name ("description"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "description"));
-                builder.set_member_name ("priority"); builder.add_int_value (Utils.JsonUtils.get_int (q.args, "priority"));
-                string item_project_id = resolve_id (Utils.JsonUtils.get_string (q.args, "project_id"));
+                builder.set_member_name ("content"); builder.add_string_value (args.get_string_member_with_default ("content", ""));
+                builder.set_member_name ("description"); builder.add_string_value (args.get_string_member_with_default ("description", ""));
+                builder.set_member_name ("priority"); builder.add_int_value (args.get_int_member_with_default ("priority", 0));
+                string item_project_id = resolve_id (args.get_string_member_with_default ("project_id", ""));
                 builder.set_member_name ("project_id"); builder.add_string_value (item_project_id);
-                var section_id = Utils.JsonUtils.get_string (q.args, "section_id");
+                var section_id = args.get_string_member_with_default ("section_id", "");
                 if (section_id != "") {
                     builder.set_member_name ("section_id"); builder.add_string_value (resolve_id (section_id));
                 }
-                var parent_id = Utils.JsonUtils.get_string (q.args, "parent_id");
+                var parent_id = args.get_string_member_with_default ("parent_id", "");
                 if (parent_id != "") {
                     builder.set_member_name ("parent_id"); builder.add_string_value (parent_id);
                 }
-                if (Utils.JsonUtils.is_null_member (q.args, "due")) {
+                if (args.has_member ("due") && args.get_null_member ("due")) {
                     builder.set_member_name ("due"); builder.add_null_value ();
                 } else {
                     builder.set_member_name ("due");
                     builder.begin_object ();
-                    builder.set_member_name ("date"); builder.add_string_value (Utils.JsonUtils.get_object_member (q.args, "due").get_string_member ("date"));
-                    builder.set_member_name ("string"); builder.add_string_value (Utils.JsonUtils.get_object_member (q.args, "due").get_string_member ("string"));
+                    builder.set_member_name ("date"); builder.add_string_value (args.get_object_member ("due").get_string_member ("date"));
+                    builder.set_member_name ("string"); builder.add_string_value (args.get_object_member ("due").get_string_member ("string"));
                     builder.end_object ();
                 }
                 end_command (builder);
             } else if (q.query == "item_update") {
                 begin_command (builder, "item_update", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, "id")));
-                builder.set_member_name ("content"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "content"));
-                builder.set_member_name ("description"); builder.add_string_value (Utils.JsonUtils.get_string (q.args, "description"));
-                builder.set_member_name ("priority"); builder.add_int_value (Utils.JsonUtils.get_int (q.args, "priority"));
-                if (Utils.JsonUtils.is_null_member (q.args, "due")) {
+                builder.set_member_name ("id"); builder.add_string_value (resolve_id (args.get_string_member_with_default ("id", "")));
+                builder.set_member_name ("content"); builder.add_string_value (args.get_string_member_with_default ("content", ""));
+                builder.set_member_name ("description"); builder.add_string_value (args.get_string_member_with_default ("description", ""));
+                builder.set_member_name ("priority"); builder.add_int_value (args.get_int_member_with_default ("priority", 0));
+                if (args.has_member ("due") && args.get_null_member ("due")) {
                     builder.set_member_name ("due"); builder.add_null_value ();
                 } else {
                     builder.set_member_name ("due");
                     builder.begin_object ();
-                    builder.set_member_name ("date"); builder.add_string_value (Utils.JsonUtils.get_object_member (q.args, "due").get_string_member ("date"));
-                    builder.set_member_name ("string"); builder.add_string_value (Utils.JsonUtils.get_object_member (q.args, "due").get_string_member ("string"));
+                    builder.set_member_name ("date"); builder.add_string_value (args.get_object_member ("due").get_string_member ("date"));
+                    builder.set_member_name ("string"); builder.add_string_value (args.get_object_member ("due").get_string_member ("string"));
                     builder.end_object ();
                 }
                 end_command (builder);
             } else if (q.query == "item_delete") {
                 begin_command (builder, "item_delete", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, "id")));
+                builder.set_member_name ("id"); builder.add_string_value (resolve_id (args.get_string_member_with_default ("id", "")));
                 end_command (builder);
             } else if (q.query == "item_move") {
                 begin_command (builder, "item_move", q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, "id")));
-                string move_type = Utils.JsonUtils.get_string (q.args, "type");
-                builder.set_member_name (move_type); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, move_type)));
+                builder.set_member_name ("id"); builder.add_string_value (resolve_id (args.get_string_member_with_default ("id", "")));
+                string move_type = args.get_string_member_with_default ("type", "");
+                builder.set_member_name (move_type); builder.add_string_value (resolve_id (args.get_string_member_with_default (move_type, "")));
                 end_command (builder);
             } else if (q.query == "item_complete" || q.query == "item_uncomplete" || q.query == "item_close") {
                 begin_command (builder, q.query, q.uuid);
-                builder.set_member_name ("id"); builder.add_string_value (resolve_id (Utils.JsonUtils.get_string (q.args, "id")));
+                builder.set_member_name ("id"); builder.add_string_value (resolve_id (args.get_string_member_with_default ("id", "")));
                 end_command (builder);
             }
         }
