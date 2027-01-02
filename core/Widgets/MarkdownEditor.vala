@@ -135,7 +135,6 @@ public class Widgets.MarkdownEditor : Adw.Bin {
         
         buffer.changed.connect (on_buffer_changed);
         buffer.notify["has-selection"].connect (on_selection_lost);
-        buffer.notify["cursor-position"].connect (on_cursor_moved);
         
         var click_controller = new Gtk.EventControllerLegacy ();
         click_controller.event.connect (on_event);
@@ -702,25 +701,6 @@ public class Widgets.MarkdownEditor : Adw.Bin {
         }
     }
     
-    private void on_cursor_moved () {
-        Gtk.TextIter start, end;
-        if (!buffer.get_selection_bounds (out start, out end)) {
-            var cursor = buffer.get_insert ();
-            Gtk.TextIter iter;
-            buffer.get_iter_at_mark (out iter, cursor);
-            
-            if (!iter.has_tag (bold_tag) && !iter.has_tag (italic_tag) && 
-                !iter.has_tag (strikethrough_tag) && !iter.has_tag (code_tag) && 
-                !iter.has_tag (link_tag)) {
-                return;
-            }
-            
-            if (iter.get_line_offset () == 0 || iter.ends_line ()) {
-                clear_cursor_formatting ();
-            }
-        }
-    }
-    
     private void handle_focus_in () {
         Services.EventBus.get_default ().disconnect_typing_accel ();
         
@@ -760,39 +740,10 @@ public class Widgets.MarkdownEditor : Adw.Bin {
                 return true;
             }
 
-            clear_cursor_formatting ();
             return_pressed ();
         }
         
-        if (keyval == Gdk.Key.space) {
-            clear_cursor_formatting ();
-        }
-        
-        if (keyval >= 32 && keyval <= 126) {
-            clear_cursor_formatting ();
-        }
-        
         return false;
-    }
-    
-    private void clear_cursor_formatting () {
-        var cursor = buffer.get_insert ();
-        Gtk.TextIter iter;
-        buffer.get_iter_at_mark (out iter, cursor);
-        
-        if (iter.has_tag (bold_tag) || iter.has_tag (italic_tag) || 
-            iter.has_tag (strikethrough_tag) || iter.has_tag (code_tag) || 
-            iter.has_tag (link_tag)) {
-            
-            var next_iter = iter;
-            next_iter.forward_char ();
-            
-            buffer.remove_tag (bold_tag, iter, next_iter);
-            buffer.remove_tag (italic_tag, iter, next_iter);
-            buffer.remove_tag (strikethrough_tag, iter, next_iter);
-            buffer.remove_tag (code_tag, iter, next_iter);
-            buffer.remove_tag (link_tag, iter, next_iter);
-        }
     }
     
     private bool handle_list_enter () {

@@ -98,3 +98,14 @@ test_date_time_picker = executable(
 test('date-time-picker', test_date_time_picker, timeout: 30, suite: ['widgets'], depends: test_schemas,
     env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
           'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
+
+test_markdown_editor = executable(
+    'test-markdown-editor',
+    'test-markdown-editor.vala',
+    dependencies: [ core_dep, glib_dep ],
+    install: false
+)
+
+test('markdown-editor', test_markdown_editor, timeout: 30, suite: ['widgets'], depends: test_schemas,
+    env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
+          'GSETTINGS_BACKEND=memory', 'GTK_A11Y=none'])
