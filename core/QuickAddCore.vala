@@ -894,14 +894,14 @@ public class Layouts.QuickAddCore : Adw.Bin {
             is_loading = true;
             item.id = Util.get_default ().generate_id ();
             if (item.project.is_deck) {
-                int board_id = (int) Utils.JsonUtils.get_int (item.project.extra_data, "deck_board_id");
+                int board_id = item.project.deck_board_id;
                 int stack_id = 0;
                 if (item.section_id != "") {
-                    stack_id = (int) Utils.JsonUtils.get_int (item.section.extra_data, "deck_stack_id");
+                    stack_id = item.section.deck_stack_id;
                 } else {
                     var sections = Services.Store.instance ().get_sections_by_project (item.project);
                     if (sections.size > 0) {
-                        stack_id = (int) Utils.JsonUtils.get_int (sections[0].extra_data, "deck_stack_id");
+                        stack_id = sections[0].deck_stack_id;
                         item.section_id = sections[0].id;
                     }
                 }

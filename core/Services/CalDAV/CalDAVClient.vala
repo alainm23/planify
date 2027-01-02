@@ -105,7 +105,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
     private bool is_project_create_pending (Objects.Project project) {
         foreach (Objects.Queue q in Services.Database.get_default ().get_all_queue (project.source_id)) {
             if (q.uuid == project_put_uuid (project)) {
-                return Utils.JsonUtils.get_bool (q.args, "create");
+                return Util.parse_json_object (q.args).get_boolean_member_with_default ("create", false);
             }
         }
 
@@ -240,7 +240,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
             if (q.query == PENDING_PROJECT_PUT) {
                 pending_project_ids.add (q.object_id);
             } else if (q.query == PENDING_PROJECT_DELETE) {
-                pending_deleted_project_urls.add (Utils.JsonUtils.get_string (q.args, "ical_url"));
+                pending_deleted_project_urls.add (Util.parse_json_object (q.args).get_string_member_with_default ("ical_url", ""));
             }
 
             if (q.query == PENDING_PUT || q.query == PENDING_MOVE) {
@@ -330,7 +330,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         }
 
         HttpResponse response;
-        if (Utils.JsonUtils.get_bool (q.args, "create")) {
+        if (Util.parse_json_object (q.args).get_boolean_member_with_default ("create", false)) {
             response = yield mkcol_project (project);
         } else {
             response = yield proppatch_project (project);
@@ -361,7 +361,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         }
 
         if (q.query == PENDING_DELETE || q.query == PENDING_SECTION_DELETE || q.query == PENDING_PROJECT_DELETE) {
-            string url = Utils.JsonUtils.get_string (q.args, "ical_url");
+            string url = Util.parse_json_object (q.args).get_string_member_with_default ("ical_url", "");
             try {
                 yield send_request ("DELETE", url, "", null, null, null,
                                     { Soup.Status.NO_CONTENT, Soup.Status.OK, Soup.Status.MULTI_STATUS,
@@ -387,7 +387,7 @@ public class Services.CalDAV.CalDAVClient : Services.CalDAV.WebDAVClient {
         if (q.query == PENDING_MOVE) {
             // Already moved by a later write, or moved back to the calendar it is in.
             string destination = GLib.Path.build_path ("/", item.project.calendar_url, "%s.ics".printf (item.id));
-            if (item.ical_url != Utils.JsonUtils.get_string (q.args, "ical_url") || item.ical_url == destination) {
+            if (item.ical_url != Util.parse_json_object (q.args).get_string_member_with_default ("ical_url", "") || item.ical_url == destination) {
                 return true;
             }
 

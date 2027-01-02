@@ -346,28 +346,28 @@ msgstr "Prikbord"
 #: core/Objects/Filters/Priority.vala:127 core/Objects/Item.vala:139
 #: core/Objects/Item.vala:145 core/Objects/Item.vala:151
 #: core/Objects/Item.vala:152 core/Objects/Item.vala:164
-#: core/Objects/Item.vala:169
+#: core/Objects/Item.vala:169 core/Objects/Item.vala:187
 msgid "Priority 1: high"
 msgstr "Prioriteit 1: hoog"
 
 #: core/Objects/Filters/Priority.vala:129 core/Objects/Item.vala:141
 #: core/Objects/Item.vala:147 core/Objects/Item.vala:153
 #: core/Objects/Item.vala:154 core/Objects/Item.vala:166
-#: core/Objects/Item.vala:171
+#: core/Objects/Item.vala:171 core/Objects/Item.vala:189
 msgid "Priority 2: medium"
 msgstr "Prioriteit 2: gemiddeld"
 
 #: core/Objects/Filters/Priority.vala:131 core/Objects/Item.vala:143
 #: core/Objects/Item.vala:149 core/Objects/Item.vala:155
 #: core/Objects/Item.vala:156 core/Objects/Item.vala:168
-#: core/Objects/Item.vala:173
+#: core/Objects/Item.vala:173 core/Objects/Item.vala:191
 msgid "Priority 3: low"
 msgstr "Prioriteit 3: laag"
 
 #: core/Objects/Filters/Priority.vala:133 core/Objects/Item.vala:145
 #: core/Objects/Item.vala:151 core/Objects/Item.vala:157
 #: core/Objects/Item.vala:158 core/Objects/Item.vala:170
-#: core/Objects/Item.vala:175
+#: core/Objects/Item.vala:175 core/Objects/Item.vala:193
 msgid "Priority 4: none"
 msgstr "Prioriteit 4: geen"
 
@@ -497,7 +497,7 @@ msgstr "ongelabeld"
 #: core/Objects/Item.vala:2030 core/Objects/Item.vala:2046
 #: core/Objects/Item.vala:2050 core/Objects/Item.vala:2062
 #: core/Objects/Item.vala:2066 core/Objects/Item.vala:2081
-#: core/Objects/Item.vala:2089
+#: core/Objects/Item.vala:2089 core/Objects/Item.vala:2122
 msgid "Deadline:"
 msgstr "Deadline:"
 
@@ -511,6 +511,7 @@ msgstr "Deadline:"
 #: core/Objects/Item.vala:2071 core/Objects/Item.vala:2075
 #: core/Objects/Item.vala:2087 core/Objects/Item.vala:2091
 #: core/Objects/Item.vala:2106 core/Objects/Item.vala:2114
+#: core/Objects/Item.vala:2147
 msgid "Task copied to clipboard"
 msgstr "Taak gekopieerd naar klembord"
 
@@ -524,6 +525,7 @@ msgstr "Taak gekopieerd naar klembord"
 #: core/Objects/Item.vala:2088 core/Objects/Item.vala:2092
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 #: core/Objects/Item.vala:2123 core/Objects/Item.vala:2131
+#: core/Objects/Item.vala:2165
 msgid "iCalendar Files"
 msgstr "iCalendar Bestanden"
 
@@ -537,6 +539,7 @@ msgstr "iCalendar Bestanden"
 #: core/Objects/Item.vala:2104 core/Objects/Item.vala:2108
 #: core/Objects/Item.vala:2120 core/Objects/Item.vala:2124
 #: core/Objects/Item.vala:2139 core/Objects/Item.vala:2147
+#: core/Objects/Item.vala:2181
 msgid "Task exported successfully"
 msgstr "Taak succesvol geëxporteerd"
 
@@ -557,7 +560,8 @@ msgstr "Taak succesvol geëxporteerd"
 #: core/Objects/Item.vala:2568 core/Objects/Item.vala:2580
 #: core/Utils/Util.vala:943 core/Objects/Item.vala:2599
 #: core/Objects/Item.vala:2603 core/Objects/Item.vala:2618
-#: core/Objects/Item.vala:2626
+#: core/Objects/Item.vala:2626 core/Objects/Item.vala:2660
+#: core/Utils/Util.vala:963
 #, c-format
 msgid "Moved to %s"
 msgstr "Verplaatst naar %s"
@@ -586,7 +590,8 @@ msgstr "Label %s verwijderen"
 #: src/Layouts/ItemSidebarView.vala:615 src/Layouts/ItemSidebarView.vala:616
 #: core/Objects/Section.vala:455 core/Objects/Project.vala:924
 #: src/Layouts/ItemSidebarView.vala:613 src/Layouts/ItemSidebarView.vala:614
-#: core/Objects/Label.vala:238
+#: core/Objects/Label.vala:238 core/Objects/Project.vala:953
+#: core/Objects/Section.vala:486
 msgid "This can not be undone"
 msgstr "Dit kan niet ongedaan gemaakt worden"
 
@@ -651,6 +656,8 @@ msgstr "Dit kan niet ongedaan gemaakt worden"
 #: src/Layouts/ItemSidebarView.vala:617 src/Widgets/MultiSelectToolbar.vala:558
 #: core/Utils/Util.vala:490 src/Widgets/MultiSelectToolbar.vala:594
 #: src/Widgets/MultiSelectToolbar.vala:605 core/Objects/Label.vala:241
+#: core/Objects/Project.vala:956 core/Objects/Project.vala:1018
+#: core/Objects/Section.vala:489 core/Objects/Section.vala:567
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -702,12 +709,14 @@ msgstr "Annuleren"
 #: src/Widgets/MultiSelectToolbar.vala:595
 #: src/Widgets/MultiSelectToolbar.vala:426
 #: src/Widgets/MultiSelectToolbar.vala:606 core/Objects/Label.vala:242
+#: core/Objects/Project.vala:957 core/Objects/Section.vala:490
 msgid "Delete"
 msgstr "Verwijderen"
 
 #: core/Objects/Project.vala:879 core/Objects/Project.vala:890
 #: core/Objects/Project.vala:893 core/Objects/Project.vala:896
 #: core/Objects/Project.vala:897 core/Objects/Project.vala:887
+#: core/Objects/Project.vala:916
 msgid "The project was copied to the Clipboard."
 msgstr "Het project werd naar het klembord gekopieerd."
 
@@ -715,6 +724,7 @@ msgstr "Het project werd naar het klembord gekopieerd."
 #: core/Objects/Project.vala:915 core/Objects/Project.vala:926
 #: core/Objects/Project.vala:929 core/Objects/Project.vala:932
 #: core/Objects/Project.vala:933 core/Objects/Project.vala:923
+#: core/Objects/Project.vala:952
 #, c-format
 msgid "Delete Project %s?"
 msgstr "Project %s verwijderen?"
@@ -725,6 +735,7 @@ msgstr "Project %s verwijderen?"
 #: core/Objects/Project.vala:994 core/Objects/Section.vala:506
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:505
 #: core/Objects/Project.vala:985 core/Objects/Section.vala:532
+#: core/Objects/Project.vala:1014 core/Objects/Section.vala:563
 msgid "Archive?"
 msgstr "Archiveren?"
 
@@ -735,6 +746,7 @@ msgstr "Archiveren?"
 #: core/Objects/Project.vala:995 core/Objects/Section.vala:507
 #: core/Objects/Project.vala:996 core/Objects/Section.vala:506
 #: core/Objects/Project.vala:986 core/Objects/Section.vala:533
+#: core/Objects/Project.vala:1015 core/Objects/Section.vala:564
 #, c-format
 msgid "This will archive %s and all its tasks."
 msgstr "Dit zal %s en alle bijhorende taken archiveren."
@@ -756,6 +768,7 @@ msgstr "Dit zal %s en alle bijhorende taken archiveren."
 #: core/Objects/Project.vala:990 core/Objects/Section.vala:537
 #: src/Layouts/ProjectRow.vala:685 src/Layouts/SectionBoard.vala:278
 #: src/Layouts/SectionRow.vala:167 src/Views/Project/Project.vala:430
+#: core/Objects/Project.vala:1019 core/Objects/Section.vala:568
 msgid "Archive"
 msgstr "Archiveren"
 
@@ -767,6 +780,7 @@ msgstr "%s · Volgende herhaling"
 # # c-format
 #: core/Objects/Section.vala:426 core/Objects/Section.vala:445
 #: core/Objects/Section.vala:455 core/Objects/Section.vala:454
+#: core/Objects/Section.vala:485
 #, c-format
 msgid "Delete Section %s"
 msgstr "Onderverdeling %s verwijderen"
@@ -1155,12 +1169,14 @@ msgstr ""
 #: core/Services/Todoist/Todoist.vala:1054 src/Widgets/ErrorView.vala:187
 #: core/Services/Todoist/Todoist.vala:1056
 #: core/Services/Todoist/Todoist.vala:1045
+#: core/Services/Todoist/Todoist.vala:1047
 msgid "The request was incorrect."
 msgstr "De aanvraag was incorrect."
 
 #: core/Services/Todoist/Todoist.vala:1055 src/Widgets/ErrorView.vala:188
 #: core/Services/Todoist/Todoist.vala:1057
 #: core/Services/Todoist/Todoist.vala:1046
+#: core/Services/Todoist/Todoist.vala:1048
 msgid ""
 "Authentication is required, and has failed, or has not yet been provided."
 msgstr "Aanmelden is vereist en is mislukt of werd nog niet ingesteld."
@@ -1168,36 +1184,42 @@ msgstr "Aanmelden is vereist en is mislukt of werd nog niet ingesteld."
 #: core/Services/Todoist/Todoist.vala:1056 src/Widgets/ErrorView.vala:189
 #: core/Services/Todoist/Todoist.vala:1058
 #: core/Services/Todoist/Todoist.vala:1047
+#: core/Services/Todoist/Todoist.vala:1049
 msgid "The request was valid, but for something that is forbidden."
 msgstr "De aanvraag was geldig, maar er werd geen toegang gegeven."
 
 #: core/Services/Todoist/Todoist.vala:1057 src/Widgets/ErrorView.vala:190
 #: core/Services/Todoist/Todoist.vala:1059
 #: core/Services/Todoist/Todoist.vala:1048
+#: core/Services/Todoist/Todoist.vala:1050
 msgid "The requested resource could not be found."
 msgstr "De opgevraagde bron kon niet teruggevonden worden."
 
 #: core/Services/Todoist/Todoist.vala:1058 src/Widgets/ErrorView.vala:192
 #: core/Services/Todoist/Todoist.vala:1060
 #: core/Services/Todoist/Todoist.vala:1049
+#: core/Services/Todoist/Todoist.vala:1051
 msgid "The user has sent too many requests in a given amount of time."
 msgstr "De gebruiker heeft te veel aanvragen verstuurd op korte tijd."
 
 #: core/Services/Todoist/Todoist.vala:1059 src/Widgets/ErrorView.vala:193
 #: core/Services/Todoist/Todoist.vala:1061
 #: core/Services/Todoist/Todoist.vala:1050
+#: core/Services/Todoist/Todoist.vala:1052
 msgid "The request failed due to a server error."
 msgstr "De aanvraag is mislukt door een fout aan de serverkant."
 
 #: core/Services/Todoist/Todoist.vala:1060 src/Widgets/ErrorView.vala:194
 #: core/Services/Todoist/Todoist.vala:1062
 #: core/Services/Todoist/Todoist.vala:1051
+#: core/Services/Todoist/Todoist.vala:1053
 msgid "The server is currently unable to handle the request."
 msgstr "De server kan de aanvraag momenteel niet behandelen."
 
 #: core/Services/Todoist/Todoist.vala:1061 src/Widgets/ErrorView.vala:197
 #: core/Services/Todoist/Todoist.vala:1063
 #: core/Services/Todoist/Todoist.vala:1052
+#: core/Services/Todoist/Todoist.vala:1054
 msgid "Unknown error"
 msgstr "Onbekende fout"
 
@@ -1726,7 +1748,7 @@ msgstr "🏃‍♀️️ Opvolging"
 #: src/Layouts/ItemSidebarView.vala:595 src/Layouts/ItemSidebarView.vala:596
 #: src/Widgets/MultiSelectToolbar.vala:672 core/Utils/Util.vala:863
 #: src/Layouts/TaskDrag.vala:194 src/Widgets/MultiSelectToolbar.vala:708
-#: src/Widgets/MultiSelectToolbar.vala:719
+#: src/Widgets/MultiSelectToolbar.vala:719 core/Utils/Util.vala:883
 msgid "Moving tasks to or from a Nextcloud Deck board isn't supported yet"
 msgstr ""
 "Taken van en naar een Nextcloud Deck-bord verplaatsen wordt nog niet "
@@ -1736,7 +1758,7 @@ msgstr ""
 #: core/Utils/Util.vala:1032 core/Utils/Util.vala:1044
 #: core/Utils/Util.vala:1042 core/Utils/Util.vala:1059
 #: core/Utils/Util.vala:1063 core/Utils/Util.vala:1061
-#: core/Utils/Util.vala:1067
+#: core/Utils/Util.vala:1067 core/Utils/Util.vala:1087
 msgid "Task duplicated"
 msgstr "Taak gedupliceerd"
 
@@ -1745,7 +1767,7 @@ msgstr "Taak gedupliceerd"
 #: core/Utils/Util.vala:1080 core/Utils/Util.vala:1078
 #: core/Utils/Util.vala:1095 core/Utils/Util.vala:1099
 #: core/Utils/Util.vala:1097 core/Utils/Util.vala:1103
-#: core/Utils/Util.vala:1116
+#: core/Utils/Util.vala:1116 core/Utils/Util.vala:1136
 msgid "Section duplicated"
 msgstr "Onderverdeling gedupliceerd"
 
@@ -1759,7 +1781,8 @@ msgstr "Onderverdeling gedupliceerd"
 #: core/Utils/Util.vala:1151 core/Utils/Util.vala:1123
 #: core/Utils/Util.vala:1149 core/Utils/Util.vala:1129
 #: core/Utils/Util.vala:1155 core/Utils/Util.vala:1142
-#: core/Utils/Util.vala:1174
+#: core/Utils/Util.vala:1174 core/Utils/Util.vala:1162
+#: core/Utils/Util.vala:1194
 msgid "Project duplicated"
 msgstr "Project gedupliceerd"
 
@@ -1769,7 +1792,7 @@ msgstr "Project gedupliceerd"
 #: core/Utils/Util.vala:1172 core/Utils/Util.vala:1189
 #: core/Utils/Util.vala:1193 src/Dialogs/Preferences/Pages/General.vala:112
 #: core/Utils/Util.vala:1191 core/Utils/Util.vala:1197
-#: core/Utils/Util.vala:1216
+#: core/Utils/Util.vala:1216 core/Utils/Util.vala:1236
 msgid "At due time"
 msgstr "Met deadline"
 
@@ -1779,7 +1802,7 @@ msgstr "Met deadline"
 #: core/Utils/Util.vala:1175 core/Utils/Util.vala:1192
 #: core/Utils/Util.vala:1196 src/Dialogs/Preferences/Pages/General.vala:113
 #: core/Utils/Util.vala:1194 core/Utils/Util.vala:1200
-#: core/Utils/Util.vala:1219
+#: core/Utils/Util.vala:1219 core/Utils/Util.vala:1239
 msgid "10 minutes before"
 msgstr "10 minuten ervoor"
 
@@ -1789,7 +1812,7 @@ msgstr "10 minuten ervoor"
 #: core/Utils/Util.vala:1178 core/Utils/Util.vala:1195
 #: core/Utils/Util.vala:1199 src/Dialogs/Preferences/Pages/General.vala:114
 #: core/Utils/Util.vala:1197 core/Utils/Util.vala:1203
-#: core/Utils/Util.vala:1222
+#: core/Utils/Util.vala:1222 core/Utils/Util.vala:1242
 msgid "30 minutes before"
 msgstr "30 minuten ervoor"
 
@@ -1799,7 +1822,7 @@ msgstr "30 minuten ervoor"
 #: core/Utils/Util.vala:1181 core/Utils/Util.vala:1198
 #: core/Utils/Util.vala:1202 src/Dialogs/Preferences/Pages/General.vala:115
 #: core/Utils/Util.vala:1200 core/Utils/Util.vala:1206
-#: core/Utils/Util.vala:1225
+#: core/Utils/Util.vala:1225 core/Utils/Util.vala:1245
 msgid "45 minutes before"
 msgstr "45 minuten ervoor"
 
@@ -1809,7 +1832,7 @@ msgstr "45 minuten ervoor"
 #: core/Utils/Util.vala:1184 core/Utils/Util.vala:1201
 #: core/Utils/Util.vala:1205 src/Dialogs/Preferences/Pages/General.vala:116
 #: core/Utils/Util.vala:1203 core/Utils/Util.vala:1209
-#: core/Utils/Util.vala:1228
+#: core/Utils/Util.vala:1228 core/Utils/Util.vala:1248
 msgid "1 hour before"
 msgstr "1 uur ervoor"
 
@@ -1819,7 +1842,7 @@ msgstr "1 uur ervoor"
 #: core/Utils/Util.vala:1187 core/Utils/Util.vala:1204
 #: core/Utils/Util.vala:1208 src/Dialogs/Preferences/Pages/General.vala:117
 #: core/Utils/Util.vala:1206 core/Utils/Util.vala:1212
-#: core/Utils/Util.vala:1231
+#: core/Utils/Util.vala:1231 core/Utils/Util.vala:1251
 msgid "2 hours before"
 msgstr "2 uren ervoor"
 
@@ -1829,7 +1852,7 @@ msgstr "2 uren ervoor"
 #: core/Utils/Util.vala:1190 core/Utils/Util.vala:1207
 #: core/Utils/Util.vala:1211 src/Dialogs/Preferences/Pages/General.vala:118
 #: core/Utils/Util.vala:1209 core/Utils/Util.vala:1215
-#: core/Utils/Util.vala:1234
+#: core/Utils/Util.vala:1234 core/Utils/Util.vala:1254
 msgid "3 hours before"
 msgstr "3 uren ervoor"
 
@@ -2485,7 +2508,7 @@ msgstr "Je secties zullen hier getoond worden."
 #: src/Widgets/CompletedTaskRow.vala:77 src/Widgets/ItemDetailCompleted.vala:80
 #: core/Widgets/SectionPicker/SectionButton.vala:89
 #: core/Objects/Section.vala:186 src/Dialogs/ProjectPicker.vala:291
-#: src/Widgets/ItemDetailCompleted.vala:81
+#: src/Widgets/ItemDetailCompleted.vala:81 core/Objects/Section.vala:217
 msgid "No Section"
 msgstr "Zonder onderverdeling"
 
