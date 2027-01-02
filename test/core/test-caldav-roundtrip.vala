@@ -271,6 +271,48 @@ namespace Planify.Tests.CalDAVRoundtrip {
         assert_false (item.has_deadline);
     }
 
+    private void test_in_process_survives_an_edit () {
+        var item = read_item (calendar ("STATUS:IN-PROCESS\r\nPERCENT-COMPLETE:40\r\n"));
+        assert_false (item.checked);
+
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_true (saved.get_status () == ICal.PropertyStatus.INPROCESS);
+        assert_cmpint (saved.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY).get_percentcomplete (),
+                       CompareOperator.EQ, 40);
+    }
+
+    private void test_completing_an_in_process_task_writes_completed () {
+        var item = read_item (calendar ("STATUS:IN-PROCESS\r\nPERCENT-COMPLETE:40\r\n"));
+        item.checked = true;
+
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_true (saved.get_status () == ICal.PropertyStatus.COMPLETED);
+        assert_cmpint (saved.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY).get_percentcomplete (),
+                       CompareOperator.EQ, 100);
+    }
+
+    private void test_cancelled_is_a_closed_task () {
+        var item = read_item (calendar ("STATUS:CANCELLED\r\n"));
+        assert_true (item.checked);
+    }
+
+    private void test_cancelled_survives_an_edit () {
+        var item = read_item (calendar ("STATUS:CANCELLED\r\n"));
+
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_true (saved.get_status () == ICal.PropertyStatus.CANCELLED);
+        assert_null (saved.get_first_property (ICal.PropertyKind.COMPLETED_PROPERTY));
+        assert_null (saved.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY));
+    }
+
+    private void test_reopening_a_cancelled_task_needs_action () {
+        var item = read_item (calendar ("STATUS:CANCELLED\r\n"));
+        item.checked = false;
+
+        var saved = saved_calendar (item).get_first_component (ICal.ComponentKind.VTODO_COMPONENT);
+        assert_true (saved.get_status () == ICal.PropertyStatus.NEEDSACTION);
+    }
+
     private void test_only_start_is_the_date () {
         var item = read_item (calendar ("DTSTART;VALUE=DATE:20301030\r\n"));
         assert_cmpstr (item.due.datetime.format ("%F"), CompareOperator.EQ, "2030-10-30");
@@ -558,6 +600,13 @@ namespace Planify.Tests.CalDAVRoundtrip {
             test_moving_a_task_with_same_start_and_due_moves_due);
         Test.add_func ("/core/caldav_roundtrip/same_start_and_due_clears_a_deadline_read_before",
             test_same_start_and_due_clears_a_deadline_read_before);
+        Test.add_func ("/core/caldav_roundtrip/in_process_survives_an_edit", test_in_process_survives_an_edit);
+        Test.add_func ("/core/caldav_roundtrip/completing_an_in_process_task_writes_completed",
+            test_completing_an_in_process_task_writes_completed);
+        Test.add_func ("/core/caldav_roundtrip/cancelled_is_a_closed_task", test_cancelled_is_a_closed_task);
+        Test.add_func ("/core/caldav_roundtrip/cancelled_survives_an_edit", test_cancelled_survives_an_edit);
+        Test.add_func ("/core/caldav_roundtrip/reopening_a_cancelled_task_needs_action",
+            test_reopening_a_cancelled_task_needs_action);
         Test.add_func ("/core/caldav_roundtrip/only_start_is_the_date", test_only_start_is_the_date);
         Test.add_func ("/core/caldav_roundtrip/renaming_preserves_start_only_dates", test_renaming_preserves_start_only_dates);
         Test.add_func ("/core/caldav_roundtrip/changing_a_recurring_start_only_date", test_changing_a_recurring_start_only_date);

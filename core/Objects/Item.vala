@@ -836,7 +836,10 @@ public class Objects.Item : Objects.BaseObject {
         ICal.Property ? percent_property = ical_vtodo.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY);
         bool is_percent_complete = percent_property != null && percent_property.get_percentcomplete () == 100;
 
-        if (ical.get_status () == ICal.PropertyStatus.COMPLETED || is_percent_complete) {
+        // A cancelled task is closed too, so it leaves the lists like a completed one.
+        var server_status = ical.get_status ();
+        if (server_status == ICal.PropertyStatus.COMPLETED || server_status == ICal.PropertyStatus.CANCELLED ||
+            is_percent_complete) {
             checked = true;
             ICal.Property ? completed_property = ical_vtodo.get_first_property (ICal.PropertyKind.COMPLETED_PROPERTY);
             if (completed_property != null) {
@@ -1844,7 +1847,12 @@ public class Objects.Item : Objects.BaseObject {
             ical.add_property (new ICal.Property.relatedto (section_id));
         }
 
-        if (checked) {
+        // Statuses set by other clients that Planify has no UI for: kept while the task stays in that state.
+        var original_status = original != null ? original.get_status () : ICal.PropertyStatus.NONE;
+
+        if (checked && original_status == ICal.PropertyStatus.CANCELLED) {
+            ical.set_status (ICal.PropertyStatus.CANCELLED);
+        } else if (checked) {
             ical.set_status (ICal.PropertyStatus.COMPLETED);
             ical.add_property (new ICal.Property.percentcomplete (100));
             // RFC requires Date-Time (https://datatracker.ietf.org/doc/html/rfc5545#section-3.8.2.1)
@@ -1854,6 +1862,13 @@ public class Objects.Item : Objects.BaseObject {
             #else
             ical.add_property (new ICal.Property.completed (new ICal.Time.from_timet_with_zone ((time_t) new GLib.DateTime.now_utc ().to_unix (), 0, ICal.Timezone.get_utc_timezone ())));
             #endif
+        } else if (original_status == ICal.PropertyStatus.INPROCESS) {
+            ical.set_status (ICal.PropertyStatus.INPROCESS);
+
+            var original_percent = original.get_first_property (ICal.PropertyKind.PERCENTCOMPLETE_PROPERTY);
+            if (original_percent != null) {
+                ical.add_property (new ICal.Property.percentcomplete (original_percent.get_percentcomplete ()));
+            }
         } else {
             ical.set_status (ICal.PropertyStatus.NEEDSACTION);
         }
