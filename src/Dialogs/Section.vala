@@ -276,7 +276,7 @@ public class Dialogs.Section : Adw.Dialog {
             submit_button.is_loading = true;
             section.id = Util.get_default ().generate_id (section);
             if (section.project.is_deck) {
-                int board_id = (int) Utils.JsonUtils.get_int (section.project.extra_data, "deck_board_id");
+                int board_id = section.project.deck_board_id;
                 section.section_order = section.project.sections.size;
                 section.extra_data = Services.Deck.Core.build_stack_extra_data (0, board_id, "");
                 Services.Deck.Core.get_default ().save_stack.begin (section, (obj, res) => {

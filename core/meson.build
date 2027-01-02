@@ -7,7 +7,6 @@ core_files = files(
     'Utils/Datetime.vala',
     'Utils/ClockJumpDetector.vala',
     'Utils/MarkdownProcessor.vala',
-    'Utils/JsonUtils.vala',
     'Utils/Weak.vala',
 
     'Services/Settings.vala',

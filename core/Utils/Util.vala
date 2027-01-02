@@ -832,6 +832,26 @@ We hope you’ll enjoy using Planify!""");
         return 0;
     }
 
+    // Empty or broken JSON gives an empty object.
+    public static Json.Object parse_json_object (string? text) {
+        if (text == null || text == "") {
+            return new Json.Object ();
+        }
+
+        try {
+            var root = Json.from_string (text);
+            if (root != null && root.get_node_type () == Json.NodeType.OBJECT) {
+                return root.get_object ();
+            }
+
+            warning ("Stored JSON is not an object");
+        } catch (Error e) {
+            warning ("Stored JSON can't be read: %s", e.message);
+        }
+
+        return new Json.Object ();
+    }
+
     public static string generate_extra_data (string ical_url, string etag, string data) {
         var builder = new Json.Builder ();
         builder.begin_object ();
